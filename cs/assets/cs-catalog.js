@@ -91,8 +91,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "context-switch",
    "title": "Context Switch",
-   "summary": "",
-   "built": false
+   "summary": "Watch registers saved into one PCB and loaded from another; measure switching overhead.",
+   "built": true
   },
   {
    "subject": "os",

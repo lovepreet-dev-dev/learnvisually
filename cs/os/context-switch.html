@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Context Switch — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Watch a context switch register by register: a timer interrupt, context save into the PCB, context load from the next PCB. Then measure how much CPU time switching wastes for your quantum and switch cost. GATE 2011 included." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/context-switch.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Context Switch — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Watch a context switch register by register: a timer interrupt, context save into the PCB, context load from the next PCB. Then measure how much CPU time switching wastes for your quantum and switch cost. GATE 2011 included." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/context-switch.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Context Switch — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Watch a context switch register by register: a timer interrupt, context save into the PCB, context load from the next PCB. Then measure how much CPU time switching wastes for your quantum and switch cost. GATE 2011 included." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216d" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216d"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216d"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .cx-wrap { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 14px; align-items: start; }
+      .cx-box { border: 2px solid var(--line-strong); border-radius: 12px; overflow: hidden; font-size: .88rem; background: var(--surface); }
+      .cx-box.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+      .cx-box h4 { margin: 0; padding: 8px 10px; background: var(--surface-sunk); font-size: .9rem; display: flex; justify-content: space-between; }
+      .cx-box h4 small { color: var(--muted); font-weight: 600; }
+      .cx-reg { display: flex; justify-content: space-between; padding: 5px 10px; border-top: 1px solid var(--line); font-family: var(--mono); }
+      .cx-reg b { font-weight: 600; color: var(--accent-deep); }
+      .cx-reg.fly { background: var(--warm-soft); animation: cx-pulse .7s; }
+      .cx-cpu { border-color: var(--warm); }
+      .cx-cpu h4 { background: var(--warm-soft); }
+      @keyframes cx-pulse { from { background: color-mix(in srgb, var(--warm) 45%, transparent); } to { background: var(--warm-soft); } }
+      .cx-mode { text-align: center; font-weight: 700; padding: 6px; border-top: 1px solid var(--line); }
+      .cx-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .cx-tl rect.u { fill: var(--accent); } .cx-tl rect.s { fill: var(--danger); opacity: .75; }
+      .cx-tl text { font-size: 11px; }
+      .cx-tl .muted { fill: var(--muted) !important; }
+      .cx-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .cx-stats span { background: var(--surface-sunk); border-radius: 10px; padding: 6px 12px; font-size: .88rem; }
+      .cx-stats b { font-family: var(--mono); color: var(--accent-deep); }
+      .cx-tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .cx-tbl th, .cx-tbl td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .cx-tbl th { color: var(--muted); font-weight: 600; }
+      @media (max-width: 760px) { .cx-wrap { grid-template-columns: 1fr 1fr; } .cx-wrap .cx-cpu { grid-column: 1 / -1; order: -1; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="context-switch">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 7</div>
+        <h1>Context Switch</h1>
+        <p class="page-lead">Pause a YouTube video at 3:42, reply on WhatsApp, come back — it resumes at 3:42. Behind that, the CPU swaps one program's entire "where was I" for another's, thousands of times a second.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine one desk, two students</h2>
+            <div class="cs-story">
+              <p>Two students share one study table in a crowded library. Every 20 minutes the librarian says "switch!". The first student puts a bookmark in her book, writes her half-finished sum on a sticky note and clears the table. The second student lays out his notes exactly as he left them and continues from his own sticky note.</p>
+              <p>Clearing and re-arranging the table is not studying — it is pure overhead. Switch every 20 minutes and it barely matters; switch every 20 seconds and nobody gets anything done.</p>
+              <p>The table is the <b>CPU</b>, the sticky notes are the <b>PCBs</b>, and the librarian's "switch!" is a <b>context switch</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 230" role="img" aria-labelledby="cx-hero-t">
+                <title id="cx-hero-t">P1 runs, an interrupt arrives, the dispatcher saves P1's registers into PCB1 and loads P2's registers from PCB2, then P2 runs. The switch time in the middle is overhead.</title>
+                <rect x="20" y="30" width="200" height="40" rx="8" style="fill: var(--accent)" /><text x="120" y="55" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700">P1 running</text>
+                <rect x="230" y="30" width="110" height="40" rx="8" style="fill: var(--danger); opacity:.75" /><text x="285" y="49" text-anchor="middle" style="fill: var(--c-on-fill); font-size:12px">save P1</text><text x="285" y="63" text-anchor="middle" style="fill: var(--c-on-fill); font-size:11px">→ PCB1</text>
+                <rect x="345" y="30" width="110" height="40" rx="8" style="fill: var(--danger); opacity:.75" /><text x="400" y="49" text-anchor="middle" style="fill: var(--c-on-fill); font-size:12px">load P2</text><text x="400" y="63" text-anchor="middle" style="fill: var(--c-on-fill); font-size:11px">← PCB2</text>
+                <rect x="465" y="30" width="195" height="40" rx="8" style="fill: var(--accent)" /><text x="562" y="55" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700">P2 running</text>
+                <path d="M230,90 L455,90" style="stroke: var(--danger); stroke-width:2" /><text x="342" y="108" text-anchor="middle" style="font-size:12px">dispatch latency — no useful work</text>
+                <text x="225" y="22" text-anchor="middle" style="font-size:12px">⚡ timer interrupt</text>
+                <rect x="140" y="140" width="150" height="70" rx="10" style="fill: var(--surface-sunk); stroke: var(--line-strong)" /><text x="215" y="166" text-anchor="middle" style="font-weight:700">PCB1</text><text x="215" y="188" text-anchor="middle" style="font-size:12px">PC, SP, registers…</text>
+                <rect x="390" y="140" width="150" height="70" rx="10" style="fill: var(--surface-sunk); stroke: var(--line-strong)" /><text x="465" y="166" text-anchor="middle" style="font-weight:700">PCB2</text><text x="465" y="188" text-anchor="middle" style="font-size:12px">PC, SP, registers…</text>
+                <path d="M285,72 C285,110 240,120 225,138" style="fill:none; stroke: var(--warm); stroke-width:2.5" />
+                <path d="M455,138 C430,118 405,110 400,72" style="fill:none; stroke: var(--warm); stroke-width:2.5" />
+              </svg>
+              <figcaption>Context switch = <b>context save</b> (CPU registers → old PCB) + <b>context load</b> (new PCB → CPU registers), done by the dispatcher in kernel mode.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-regs">
+            <h2>Lab 1 — Switch, register by register</h2>
+            <p>Two processes each add to their own counter. Set how many instructions fit in one time slice, then step: you'll see every register copied out of the CPU into P1's PCB and in from P2's PCB. The counters prove nothing was lost.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="cx-row">
+                <label>Instructions per time slice <input type="number" id="cx-q" min="1" max="6" value="3" /></label>
+                <label>Time slices to show <input type="number" id="cx-n" min="2" max="6" value="3" /></label>
+              </div>
+              <div class="cx-wrap">
+                <div class="cx-box" id="cx-pcb0"></div>
+                <div class="cx-box cx-cpu" id="cx-cpu"></div>
+                <div class="cx-box" id="cx-pcb1"></div>
+              </div>
+              <div id="cx-step"></div>
+              <div class="cx-stats">
+                <span>Useful instructions: <b id="cx-useful">0</b></span>
+                <span>Register copies (overhead): <b id="cx-copies">0</b></span>
+                <span>Context switches: <b id="cx-sw">0</b></span>
+              </div>
+              <div class="cs-log" id="cx-log" aria-live="polite">Press <b>Step ▸</b>.</div>
+            </div>
+          </section>
+
+          <section id="lab-cost">
+            <h2>Lab 2 — How much time does switching waste?</h2>
+            <p>Round robin gives each process a time quantum <b>q</b>, then pays a switch cost <b>s</b>. Out of every <b>q + s</b> milliseconds only q is useful, so <b>CPU efficiency = q / (q + s)</b>.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="cx-row">
+                <label>Quantum q (ms) <input type="number" id="cc-q" min="0.5" max="200" step="0.5" value="4" /></label>
+                <label>Switch cost s (ms) <input type="number" id="cc-s" min="0" max="50" step="0.1" value="1" /></label>
+                <label>Processes <input type="number" id="cc-n" min="2" max="6" value="3" /></label>
+              </div>
+              <div class="cs-scroll"><svg id="cc-tl" class="cx-tl" viewBox="0 0 640 110" style="min-width:520px" role="img" aria-label="Timeline of useful and wasted time"></svg></div>
+              <div class="cx-stats">
+                <span>Efficiency: <b id="cc-eff">–</b></span>
+                <span>Wasted: <b id="cc-waste">–</b></span>
+                <span>Wait for your next turn: <b id="cc-wait">–</b></span>
+              </div>
+              <div class="cs-log" id="cc-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · What is the "context"?</h3><p>Everything needed to resume a process: program counter, stack pointer, general registers, flags, state, memory-management info. It lives in the process's <b>PCB</b>.</p></div>
+              <div class="cs-idea"><h3>2 · Save + load</h3><p><b>Context save:</b> copy the CPU registers of the running process into its PCB. <b>Context load:</b> copy the next process's PCB into the CPU registers.</p></div>
+              <div class="cs-idea"><h3>3 · Who does it?</h3><p>The <b>dispatcher</b>, a kernel routine. The short-term scheduler only <i>chooses</i> the next process; the dispatcher switches context, switches to user mode and jumps to the saved PC.</p></div>
+              <div class="cs-idea"><h3>4 · When does it happen?</h3><p>A time slice ends (timer interrupt), the process blocks for I/O, a higher-priority process becomes ready, or the process exits.</p></div>
+              <div class="cs-idea"><h3>5 · Pure overhead</h3><p>No user work is done during a switch. Its time is the <b>dispatch latency</b> — typically a few microseconds, plus hidden costs: cold caches and TLB misses afterwards.</p></div>
+              <div class="cs-idea"><h3>6 · Mode switch ≠ context switch</h3><p>A system call is a <b>mode switch</b>: same process, user → kernel → user. A context switch changes the <b>process</b>; it needs a mode switch plus saving and loading PCBs, so it costs more.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Mode switch vs context switch</h3>
+            <div class="cs-scroll">
+              <table class="cx-tbl">
+                <tr><th></th><th>Mode switch</th><th>Context switch</th></tr>
+                <tr><td><b>What changes</b></td><td>CPU privilege (user ↔ kernel)</td><td>which process owns the CPU</td></tr>
+                <tr><td><b>Caused by</b></td><td>system call, interrupt, exception</td><td>time-out, block, preemption, exit</td></tr>
+                <tr><td><b>PCB save/load?</b></td><td>no</td><td>yes</td></tr>
+                <tr><td><b>Cost</b></td><td>smaller (t1)</td><td>larger (t2 &gt; t1)</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>It is what lets one CPU core run many programs and lets you pause and resume anything without losing work.</div>
+              <div><b>Practical use</b>Smooth music while you scroll and type: the audio and window processes get switched in hundreds of times a second. Too many runnable threads (or a tiny quantum) and the machine feels sluggish because switching eats the CPU.</div>
+              <div><b>In a real system</b>Linux saves registers in <code>task_struct</code> via <code>switch_to()</code>; <code>vmstat 1</code> shows context switches per second in the <b>cs</b> column, and <code>/proc/PID/status</code> lists voluntary vs involuntary switches. On a Mac, <code>top -o csw</code> sorts processes by context switches — WindowServer and coreaudiod lead, because every screen frame and audio buffer needs one.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"A system call is a context switch."</b> No — it is only a mode switch; the same process continues after it (unless it blocks).</li>
+              <li><b>"The short-term scheduler performs the switch."</b> It selects; the <b>dispatcher</b> performs it.</li>
+              <li><b>"Smaller quantum is always better."</b> Smaller quantum = quicker response but more switches; when q is close to s, most CPU time is wasted.</li>
+              <li><b>"The process saves its own context."</b> The kernel does it, into the PCB in the protected OS area — the process cannot even read its PCB.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Context = contents of the PCB (PC, SP, registers, state, memory info).</li>
+              <li>Context switch = context save (old) + context load (new), by the dispatcher.</li>
+              <li>Pure overhead; its time = dispatch latency.</li>
+              <li>Round robin efficiency = q / (q + s).</li>
+              <li>Mode switch &lt; context switch (GATE 2011).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2011","q":"Let the time taken to switch between user mode and kernel mode be t1, and the time taken to switch between two processes be t2. Which of the following is TRUE?","options":["t1 &gt; t2","t1 = t2","t1 &lt; t2","Nothing can be said about the relation between t1 and t2"],"answer":2,"solution":["Switching processes happens in kernel mode, so it includes a mode switch …","… plus saving the old PCB and loading the new one. Hence t1 &lt; t2."]},
+ {"exam":"Practice","label":"Practice","q":"In round robin, the time quantum is 4 ms and each context switch takes 1 ms. What fraction of CPU time does useful work?","options":["75%","80%","20%","25%"],"answer":1,"solution":["Efficiency = q / (q + s) = 4 / (4 + 1) = <b>0.8 = 80%</b>. (Lab 2 with its default values shows the same.)"]},
+ {"exam":"Practice","label":"Practice","q":"The context of a process is stored in its","options":["Stack segment","Heap","Process Control Block","Page table only"],"answer":2,"solution":["PC, registers, state and memory info are saved in the PCB during a context save."]},
+ {"exam":"Practice","label":"Practice","q":"The component of the OS that actually gives the CPU to the process chosen by the short-term scheduler is the","options":["Long-term scheduler","Dispatcher","Swapper","Loader"],"answer":1,"solution":["Dispatcher: context switch → switch to user mode → jump to the saved PC. Its time is the dispatch latency."]},
+ {"exam":"Practice","label":"Practice","q":"With 5 processes in round robin, quantum 10 ms and switch cost 2 ms, how long does a process wait (at most) between the end of its slice and the start of its next one, if all stay busy?","options":["40 ms","48 ms","50 ms","60 ms"],"answer":2,"solution":["After our slice: switch → P2 → switch → P3 → switch → P4 → switch → P5 → switch → us.","That is 4 other slices (4 × 10 = 40 ms) and 5 switches (5 × 2 = 10 ms) = <b>50 ms</b>, i.e. (n − 1)(q + s) + s. Lab 2 with q = 10, s = 2, 5 processes shows the same."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Context switching is considered","options":["useful work for the user","pure overhead","a type of system call","a hardware failure"],"answer":1,"solution":["During a switch the CPU does no work for any user process — it is pure overhead."]},
+ {"exam":"Practice","label":"Practice","q":"Which of these does NOT normally cause a context switch?","options":["The running process's time slice ends","The running process asks for disk I/O and blocks","The running process calls getpid() and continues","A higher-priority process becomes ready in a preemptive system"],"answer":2,"solution":["getpid() is a short system call: mode switch into the kernel and straight back to the same process — no context switch."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var REGS = ["PC", "SP", "R1 (counter)", "FLAGS"];
+          var qIn = document.getElementById("cx-q"), nIn = document.getElementById("cx-n");
+          function hex(n) { return "0x" + n.toString(16); }
+          function init() {
+            return {
+              pcb: [
+                { name: "P1 (music)", st: "Running", PC: 0x400, SP: 0x7f00, "R1 (counter)": 0, FLAGS: "0010" },
+                { name: "P2 (editor)", st: "Ready", PC: 0x900, SP: 0x6f00, "R1 (counter)": 100, FLAGS: "0001" }
+              ],
+              cpu: { PC: 0x400, SP: 0x7f00, "R1 (counter)": 0, FLAGS: "0010", owner: 0, mode: "user" }
+            };
+          }
+          function clone(o) { return JSON.parse(JSON.stringify(o)); }
+          /* build the full list of micro-steps */
+          function plan() {
+            var q = Math.max(1, Math.min(6, Number(qIn.value) || 1)), n = Math.max(2, Math.min(6, Number(nIn.value) || 2));
+            var s = init(), out = [], useful = 0, copies = 0, sw = 0;
+            function push(text, fly, where) { out.push({ s: clone(s), text: text, fly: fly || null, where: where || null, useful: useful, copies: copies, sw: sw }); }
+            for (var slice = 0; slice < n; slice++) {
+              var who = s.cpu.owner, P = s.pcb[who];
+              for (var k = 0; k < q; k++) {
+                s.cpu["R1 (counter)"] += who === 0 ? 1 : 10; s.cpu.PC += 4; useful++;
+                push("<b>" + P.name + "</b> executes <code>ADD R1, " + (who === 0 ? 1 : 10) + "</code>: counter = <b>" + s.cpu["R1 (counter)"] + "</b>, PC → " + hex(s.cpu.PC) + ". (useful work)", ["PC", "R1 (counter)"], "cpu");
+              }
+              if (slice === n - 1) break;
+              s.cpu.mode = "kernel";
+              push("⚡ <b>Timer interrupt</b>: the time slice of " + q + " instruction" + (q > 1 ? "s" : "") + " is over. Hardware switches to <b>kernel mode</b> and the dispatcher starts. From here on, nothing useful happens for any user.", null, "cpu");
+              REGS.forEach(function (r) {
+                P[r] = s.cpu[r]; copies++;
+                push("Context <b>save</b>: copy " + r + " = <b>" + (r === "PC" || r === "SP" ? hex(s.cpu[r]) : s.cpu[r]) + "</b> from the CPU into " + P.name.split(" ")[0] + "'s PCB.", [r], "pcb" + who);
+              });
+              P.st = "Ready";
+              var nx = 1 - who, N = s.pcb[nx];
+              sw++;
+              push(P.name.split(" ")[0] + " → <b>Ready</b> (back of the queue). The scheduler picks <b>" + N.name.split(" ")[0] + "</b>.", null, "pcb" + who);
+              REGS.forEach(function (r) {
+                s.cpu[r] = N[r]; copies++;
+                push("Context <b>load</b>: copy " + r + " = <b>" + (r === "PC" || r === "SP" ? hex(N[r]) : N[r]) + "</b> from " + N.name.split(" ")[0] + "'s PCB into the CPU.", [r], "cpu");
+              });
+              N.st = "Running"; s.cpu.owner = nx; s.cpu.mode = "user";
+              push("Switch back to <b>user mode</b> and jump to PC " + hex(s.cpu.PC) + ": <b>" + N.name + "</b> continues exactly where it stopped (its counter is still " + s.cpu["R1 (counter)"] + ").", null, "cpu");
+            }
+            out[out.length - 1].text += "<br><b>Totals:</b> " + useful + " useful instructions, " + copies + " register copies for " + sw + " switch" + (sw === 1 ? "" : "es") + ". Shrink the slice and watch the overhead share grow.";
+            return out;
+          }
+          var PL = plan();
+          function box(el, title, sub, vals, fly, active, isCpu) {
+            el.classList.toggle("active", !!active);
+            var h = "<h4>" + title + "<small>" + sub + "</small></h4>";
+            REGS.forEach(function (r) {
+              var v = vals[r]; if (r === "PC" || r === "SP") v = hex(v);
+              h += '<div class="cx-reg' + (fly && fly.indexOf(r) >= 0 ? " fly" : "") + '"><span>' + r + "</span><b>" + v + "</b></div>";
+            });
+            if (isCpu) h += '<div class="cx-mode">mode: ' + vals.mode + " · owner: P" + (vals.owner + 1) + "</div>";
+            el.innerHTML = h;
+          }
+          function render(i) {
+            var st = i > 0 ? PL[i - 1] : { s: init(), fly: null, where: null, useful: 0, copies: 0, sw: 0, text: "P1 is on the CPU. P2's registers wait in its PCB. Press <b>Step ▸</b>." };
+            var s = st.s;
+            box(document.getElementById("cx-pcb0"), "PCB of P1", s.pcb[0].st, s.pcb[0], st.where === "pcb0" ? st.fly : null, st.where === "pcb0");
+            box(document.getElementById("cx-cpu"), "CPU registers", "", s.cpu, st.where === "cpu" ? st.fly : null, false, true);
+            box(document.getElementById("cx-pcb1"), "PCB of P2", s.pcb[1].st, s.pcb[1], st.where === "pcb1" ? st.fly : null, st.where === "pcb1");
+            document.getElementById("cx-useful").textContent = st.useful;
+            document.getElementById("cx-copies").textContent = st.copies;
+            document.getElementById("cx-sw").textContent = st.sw;
+            document.getElementById("cx-log").innerHTML = st.text;
+          }
+          var stepper = new CS.Stepper(document.getElementById("cx-step"), { total: function () { return PL.length; }, render: render, speed: 800 });
+          [qIn, nIn].forEach(function (x) { x.addEventListener("input", function () { PL = plan(); stepper.reset(); }); });
+
+          /* ---------- Lab 2 ---------- */
+          var cq = document.getElementById("cc-q"), cs = document.getElementById("cc-s"), cn = document.getElementById("cc-n");
+          function cost() {
+            var q = Math.max(0.5, Number(cq.value) || 0.5), s = Math.max(0, Number(cs.value) || 0), n = Math.max(2, Math.min(6, Number(cn.value) || 2));
+            var eff = q / (q + s), cycle = n * (q + s), W = 600, scale = W / Math.max(cycle * 2, 1), g = "", x = 20;
+            for (var r = 0; r < 2 * n; r++) {
+              g += '<rect class="s" x="' + x + '" y="30" width="' + Math.max(s * scale, 0.5) + '" height="34"/>'; x += s * scale;
+              g += '<rect class="u" x="' + x + '" y="30" width="' + (q * scale - 1) + '" height="34" rx="3"/>';
+              if (q * scale > 18) g += '<text x="' + (x + q * scale / 2) + '" y="52" text-anchor="middle" style="fill:var(--c-on-fill);font-weight:700">P' + (r % n + 1) + "</text>";
+              x += q * scale;
+            }
+            g += '<text x="20" y="20" class="muted">two full rounds of ' + n + " processes = " + (2 * cycle).toFixed(1) + " ms</text>";
+            g += '<text x="20" y="90" class="muted">blue = useful (q), red = switching (s)</text>';
+            document.getElementById("cc-tl").innerHTML = g;
+            document.getElementById("cc-eff").textContent = (eff * 100).toFixed(1) + "%";
+            document.getElementById("cc-waste").textContent = ((1 - eff) * 100).toFixed(1) + "%";
+            var wait = (n - 1) * (q + s) + s;
+            document.getElementById("cc-wait").textContent = wait.toFixed(1) + " ms";
+            var tip = q <= s ? "The quantum is no bigger than the switch cost — at least half the CPU is thrown away!" : q / s < 5 ? "The quantum is small compared with the switch cost: a big chunk of CPU time goes to switching." : q / s > 100 ? "Switching is cheap here, but a long quantum makes users wait longer for their turn." : "A reasonable balance between responsiveness and overhead.";
+            document.getElementById("cc-log").innerHTML = "Efficiency = q / (q + s) = " + q + " / (" + q + " + " + s + ") = <b>" + (eff * 100).toFixed(1) + "%</b>. " +
+              "With " + n + " processes, after your slice ends you wait for " + (n - 1) + " other slices and " + n + " switches = " + (n - 1) + " × (" + q + " + " + s + ") + " + s + " = <b>" + wait.toFixed(1) + " ms</b>. " + tip;
+          }
+          [cq, cs, cn].forEach(function (x) { x.addEventListener("input", cost); });
+          cost();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
