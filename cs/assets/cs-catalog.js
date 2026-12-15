@@ -119,8 +119,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "priority-scheduling",
    "title": "Priority Scheduling",
-   "summary": "",
-   "built": false
+   "summary": "Preemptive vs non-preemptive priority on the notes' examples; starve a job, then rescue it with aging.",
+   "built": true
   },
   {
    "subject": "os",

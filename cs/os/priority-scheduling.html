@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Priority Scheduling — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Priority CPU scheduling, preemptive and non-preemptive, with both priority conventions: step the Gantt chart on the notes' examples, then watch a low-priority job starve and get rescued by aging. Exam questions included." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/priority-scheduling.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Priority Scheduling — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Priority CPU scheduling, preemptive and non-preemptive, with both priority conventions: step the Gantt chart on the notes' examples, then watch a low-priority job starve and get rescued by aging. Exam questions included." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/priority-scheduling.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Priority Scheduling — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Priority CPU scheduling, preemptive and non-preemptive, with both priority conventions: step the Gantt chart on the notes' examples, then watch a low-priority job starve and get rescued by aging. Exam questions included." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216e" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/sched.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text, .pr-ag text { fill: var(--ink); font-family: var(--body); }
+      .pr-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .pr-ag .rani { fill: var(--c-b); } .pr-ag .other { fill: var(--c-c); } .pr-ag .idle { fill: var(--surface-sunk); }
+      .pr-ag .line { fill: none; stroke: var(--c-b); stroke-width: 2.5; }
+      .pr-ag .grid { stroke: var(--line); }
+      .pr-ag .muted { fill: var(--muted) !important; font-size: 11px; }
+      .pr-ag .now { stroke: var(--ink); stroke-width: 1.5; }
+      .pr-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .pr-stats span { background: var(--surface-sunk); border-radius: 10px; padding: 6px 12px; font-size: .88rem; }
+      .pr-stats b { font-family: var(--mono); color: var(--accent-deep); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="priority-scheduling">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 11</div>
+        <h1>Priority Scheduling</h1>
+        <p class="page-lead">Some work simply matters more — a phone call beats a background backup. Priority scheduling serves the most important process first, and aging makes sure the least important one isn't forgotten forever.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a hospital emergency ward</h2>
+            <div class="cs-story">
+              <p>In a casualty ward, an accident victim is treated before someone with a sprained wrist, even if the wrist arrived first. That's <b>priority</b>.</p>
+              <p>If a serious case comes in while the doctor is bandaging the wrist, the doctor leaves the wrist and rushes to the accident — <b>preemptive</b> priority. A doctor who first finishes the bandage is <b>non-preemptive</b>.</p>
+              <p>On a festival night with accidents all evening, the sprained wrist could wait till morning — <b>starvation</b>. A good nurse moves people up the list the longer they wait — <b>aging</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 200" role="img" aria-labelledby="pr-hero-t" id="pr-hero">
+                <title id="pr-hero-t">The same four processes under non-preemptive and preemptive priority scheduling (larger number = higher priority).</title>
+              </svg>
+              <figcaption>Notes Q2: P1 (pr 10) … P4 (pr 40), each newcomer more important than the last. Preemptive: every newcomer takes the CPU at once (all RT = 0). Non-preemptive: P1 keeps the CPU until it finishes.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-prio">
+            <h2>Lab 1 — Priority scheduling, both ways</h2>
+            <p>Pick preemptive or non-preemptive, and which convention the question uses. The engine breaks ties by arrival (FCFS), exactly as the notes do.</p>
+            <div id="pr-lab"></div>
+          </section>
+
+          <section id="lab-aging">
+            <h2>Lab 2 — Starvation, then aging</h2>
+            <p><b>Rani's backup job</b> (priority 1, needs 4 units) arrives at t = 0. Every few units an important job (priority 5) arrives. Preemptive priority, larger number = higher. Turn aging on and see what changes.</p>
+            <div class="cs-lab">
+              <div class="pr-row">
+                <label>Important job every <input type="number" id="ag-gap" min="2" max="10" value="3" /> units</label>
+                <label>each needing <input type="number" id="ag-b" min="1" max="10" value="3" /> units</label>
+                <label><input type="checkbox" id="ag-on" /> aging</label>
+                <label>+1 priority per <input type="number" id="ag-k" min="1" max="10" value="3" /> units waited</label>
+              </div>
+              <div class="cs-scroll"><svg id="ag-svg" class="pr-ag" viewBox="0 0 640 190" style="min-width:540px" role="img" aria-label="CPU timeline and Rani's priority"></svg></div>
+              <div id="ag-step"></div>
+              <div class="pr-stats">
+                <span>Time: <b id="ag-t">0</b></span>
+                <span>Rani's priority: <b id="ag-p">1</b></span>
+                <span>Rani's work done: <b id="ag-d">0 / 4</b></span>
+              </div>
+              <div class="cs-log" id="ag-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Rule</h3><p>Run the ready process with the <b>highest priority</b>. Ties → FCFS. The OS assigns priorities (by type of work, user, or policy).</p></div>
+              <div class="cs-idea"><h3>2 · Which number is "high"?</h3><p>Questions differ: some say a <b>lower number</b> is higher priority (UNIX nice values), some say a <b>higher number</b>. Read it first — it changes the whole answer.</p></div>
+              <div class="cs-idea"><h3>3 · Two types</h3><p><b>Non-preemptive</b>: a newcomer, however important, waits for the running one to finish. <b>Preemptive</b>: a more important newcomer takes the CPU immediately.</p></div>
+              <div class="cs-idea"><h3>4 · Static vs dynamic</h3><p><b>Static</b> priority is fixed (most exam questions). <b>Dynamic</b> priority can change while the process lives — needed for aging.</p></div>
+              <div class="cs-idea"><h3>5 · Starvation</h3><p>If important processes keep arriving, a low-priority one can wait <b>indefinitely</b>. No fairness.</p></div>
+              <div class="cs-idea"><h3>6 · Aging</h3><p>Raise the priority of every waiting process after each fixed interval. Eventually the waiter becomes the most important and runs.</p></div>
+              <div class="cs-idea"><h3>7 · Why OSes like it</h3><p>It doesn't need burst times (which SJF does). The OS can't know how long you'll keep the browser open, but it knows a keyboard handler matters more than a backup.</p></div>
+              <div class="cs-idea"><h3>8 · SJF is a special case</h3><p>SJF = priority scheduling where priority = 1 / (burst time). FCFS = priority by arrival.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Not all work is equal: audio playback, your cursor and a phone call must never stutter, while indexing and backups can wait.</div>
+              <div><b>Practical use</b>On a Mac, background apps get lower QoS than the window you're typing in; on Windows, the foreground app gets a priority boost; on Android, the visible app outranks cached ones.</div>
+              <div><b>In a real system</b>Linux: <code>nice -n 10 ./backup</code> lowers priority (nice −20 … 19, lower = more important) and <code>renice</code> changes it later; real-time threads use priorities 1–99 with <code>chrt</code>. Windows has 32 priority levels and temporarily boosts threads that wait — a form of aging.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Not checking the convention.</b> "Lower number = higher priority" and the opposite give completely different Gantt charts.</li>
+              <li><b>RT = first CPU time.</b> The notebook's Q2 RT column (0, 1, 2, 4) listed start times; RT = first CPU time − AT = 0, 0, 0, 0.</li>
+              <li><b>Breaking ties by ID before arrival.</b> Equal priority → FCFS (earlier arrival). In notes Q1, P4 and P5 both have priority 5 and P4 arrived first.</li>
+              <li><b>"Aging works with static priority."</b> Aging needs <b>dynamic</b> priority — priorities have to change.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Highest priority first; tie → FCFS; preemptive or non-preemptive.</li>
+              <li>Always check whether a larger or smaller number is "higher".</li>
+              <li>Static (default) vs dynamic priority.</li>
+              <li>Starvation of low priority → fix with aging (dynamic priority).</li>
+              <li>SJF and FCFS are special cases of priority scheduling.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Numerical answers are computed with the same engine as Lab 1 (the notes' examples are presets there).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2010","q":"Which statements are true? I. Shortest remaining time first scheduling may cause starvation. II. Preemptive scheduling may cause starvation. III. Round robin is better than FCFS in terms of response time.","options":["I only","I and III only","II and III only","I, II and III"],"answer":3,"solution":["Preemptive priority (and SRTF) can postpone a low-priority process forever — statement II.","All three statements are true."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Non-preemptive priority, larger number = higher. P1 (AT 0, BT 4, pr 2), P2 (1, 3, 3), P3 (2, 1, 4), P4 (3, 5, 5), P5 (4, 2, 5). In which order do they run?","options":["P1, P2, P3, P4, P5","P1, P4, P5, P3, P2","P1, P5, P4, P3, P2","P4, P5, P3, P2, P1"],"answer":1,"solution":["P1 is alone at t = 0 and, being non-preemptive, runs to t = 4.","At t = 4 all have arrived: P4 and P5 tie at 5 → FCFS → P4, then P5, then P3 (4), then P2 (3)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Preemptive priority, larger number = higher. P1 (AT 0, BT 5, pr 10), P2 (1, 4, 20), P3 (2, 2, 30), P4 (4, 1, 40). What is the average waiting time?","options":["2.5","3.0","5.5","0"],"answer":0,"solution":["Gantt: P1 0–1, P2 1–2, P3 2–4, P4 4–5, P2 5–8, P1 8–12.","WT = 7, 3, 0, 0 → 10 / 4 = <b>2.5</b>. (Average TAT = 22 / 4 = 5.5; every RT = 0.)"]},
+ {"exam":"Practice","label":"Practice","q":"The technique of gradually increasing the priority of processes that wait in the system for a long time is called","options":["Swapping","Aging","Thrashing","Spooling"],"answer":1,"solution":["Aging raises the priority of long-waiting processes, preventing starvation."]},
+ {"exam":"Practice","label":"Practice","q":"Which of these statements about priority scheduling is FALSE?","options":["It can be preemptive or non-preemptive","It may cause starvation","Aging needs priorities that can change","It requires the burst time of each process in advance"],"answer":3,"solution":["Priority scheduling only needs priorities, not burst times — that is why OSes prefer it to SJF."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A major problem with priority scheduling algorithms is","options":["Deadlock","Aging","Starvation (indefinite blocking)","Convoy effect"],"answer":2,"solution":["Low-priority processes may wait indefinitely. Aging is the solution, not the problem."]},
+ {"exam":"Practice","label":"Practice","q":"In Lab 2 with an important job every 3 units needing 3 units, and aging OFF, when does Rani's backup job finish within the 40-unit window?","options":["At t = 4","At t = 16","At t = 31","Never — it starves"],"answer":3,"solution":["Rani gets only t = 0–1, while nobody else is there. From t = 1 the important jobs keep the CPU 100% busy (3 units every 3 units) and always outrank priority 1.","Without aging Rani never finishes (1 of 4 units done): starvation. Switch aging on to see it finish."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS || !window.CSSched) return setTimeout(start, 30);
+          var S = CSSched;
+          var Q2 = [{ n: "P1", at: 0, bt: 5, pr: 10 }, { n: "P2", at: 1, bt: 4, pr: 20 }, { n: "P3", at: 2, bt: 2, pr: 30 }, { n: "P4", at: 4, bt: 1, pr: 40 }];
+          /* hero from engine */
+          var g = "", unit = 520 / 12;
+          [[S.run(Q2, "prio", { high: true }), 30, "Non-preemptive"], [S.run(Q2, "prio-p", { high: true }), 110, "Preemptive"]].forEach(function (r) {
+            g += '<text x="8" y="' + (r[1] + 20) + '" style="font-weight:700;font-size:13px">' + r[2] + "</text>";
+            r[0].segs.forEach(function (s) {
+              var i = Number(s.p.slice(1)) - 1, x = 140 + s.s * unit, w = (s.e - s.s) * unit;
+              g += '<rect class="sch-c' + i + '" x="' + x + '" y="' + r[1] + '" width="' + (w - 1) + '" height="30" rx="4"/><text x="' + (x + w / 2) + '" y="' + (r[1] + 20) + '" text-anchor="middle" style="fill:var(--c-on-fill);font-weight:700;font-size:12px">' + s.p + "</text>";
+            });
+            g += '<text x="140" y="' + (r[1] + 48) + '" style="font-size:12px">avg WT ' + S.fmt(r[0].avg.wt) + " · avg RT " + S.fmt(r[0].avg.rt) + "</text>";
+          });
+          document.getElementById("pr-hero").insertAdjacentHTML("beforeend", g);
+
+          var Q1 = [{ n: "P1", at: 0, bt: 4, pr: 2 }, { n: "P2", at: 1, bt: 3, pr: 3 }, { n: "P3", at: 2, bt: 1, pr: 4 }, { n: "P4", at: 3, bt: 5, pr: 5 }, { n: "P5", at: 4, bt: 2, pr: 5 }];
+          var Q34 = [{ n: "P1", at: 0, bt: 4, pr: 4 }, { n: "P2", at: 1, bt: 2, pr: 5 }, { n: "P3", at: 2, bt: 3, pr: 6 }, { n: "P4", at: 3, bt: 1, pr: 10 }, { n: "P5", at: 4, bt: 2, pr: 9 }, { n: "P6", at: 5, bt: 6, pr: 7 }];
+          S.lab(document.getElementById("pr-lab"), {
+            algos: ["prio", "prio-p"], algo: "prio-p", procs: Q2, prio: true, high: true,
+            presets: {
+              "Notes Q1 — non-preemptive (tie at 5)": { procs: Q1, algo: "prio", high: true },
+              "Notes Q2 — preemptive (all RT 0)": { procs: Q2, algo: "prio-p", high: true },
+              "Notes Q3 — non-preemptive, 6 processes": { procs: Q34, algo: "prio", high: true },
+              "Notes Q4 — same data, preemptive": { procs: Q34, algo: "prio-p", high: true },
+              "Same Q4 data, smaller number = higher": { procs: Q34, algo: "prio-p", high: false }
+            }
+          });
+
+          /* aging lab */
+          var gapIn = document.getElementById("ag-gap"), bIn = document.getElementById("ag-b"), onIn = document.getElementById("ag-on"), kIn = document.getElementById("ag-k");
+          var T = 40, SIM;
+          function simulate() {
+            var gap = Math.max(2, Number(gapIn.value) || 3), b = Math.max(1, Number(bIn.value) || 3), k = Math.max(1, Number(kIn.value) || 3), aging = onIn.checked;
+            var jobs = [{ n: "Rani", at: 0, bt: 4, pr: 1, rem: 4, waited: 0, done: -1 }], id = 1;
+            for (var a = 1; a < T; a += gap) jobs.push({ n: "J" + id++, at: a, bt: b, pr: 5, rem: b, waited: 0, done: -1 });
+            var tl = [], prHist = [], logs = [];
+            for (var t = 0; t < T; t++) {
+              var ready = jobs.filter(function (j) { return j.at <= t && j.rem > 0; });
+              var pick = null;
+              ready.forEach(function (j) { if (!pick || j.pr > pick.pr || (j.pr === pick.pr && j.at < pick.at)) pick = j; });
+              var rani = jobs[0], msg;
+              if (pick) {
+                pick.rem--; if (pick.rem === 0) pick.done = t + 1;
+                msg = "t = " + t + "→" + (t + 1) + ": <b>" + pick.n + "</b> (priority " + pick.pr + ") runs" + (pick === rani ? " — Rani finally gets the CPU!" : "") + ".";
+              } else msg = "t = " + t + "→" + (t + 1) + ": CPU idle.";
+              var aged = [];
+              ready.forEach(function (j) {
+                if (j === pick || j.rem === 0) return;
+                j.waited++;
+                if (aging && j.waited % k === 0) { j.pr++; aged.push(j.n + " → " + j.pr); }
+              });
+              if (rani.rem > 0 && pick !== rani) msg += " Rani waits (priority " + rani.pr + ", waited " + rani.waited + ").";
+              if (aged.length) msg += " Aging: " + aged.join(", ") + ".";
+              if (rani.done === t + 1) msg += " <b>Rani's job is done at t = " + (t + 1) + ".</b>";
+              tl.push(pick ? pick.n : null); prHist.push(rani.pr); logs.push(msg);
+            }
+            return { tl: tl, pr: prHist, logs: logs, rani: jobs[0], busy: Math.min(1, b / gap) };
+          }
+          function render(i) {
+            var s = SIM, unit = 560 / T, left = 60, g = "";
+            g += '<text x="0" y="34" class="muted">CPU</text><text x="0" y="110" class="muted">Rani\'s</text><text x="0" y="124" class="muted">priority</text>';
+            for (var t = 0; t < i; t++) {
+              var who = s.tl[t];
+              g += '<rect class="' + (who === "Rani" ? "rani" : who ? "other" : "idle") + '" x="' + (left + t * unit) + '" y="20" width="' + (unit - 0.8) + '" height="24"/>';
+            }
+            var maxP = Math.max(6, Math.max.apply(null, s.pr)), base = 170, h = 90;
+            [1, 5, maxP].forEach(function (v) { var y = base - (v / maxP) * h; g += '<line class="grid" x1="' + left + '" y1="' + y + '" x2="' + (left + 560) + '" y2="' + y + '"/><text class="muted" x="' + (left - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + v + "</text>"; });
+            var d = "";
+            for (t = 0; t < i; t++) { var y = base - (s.pr[t] / maxP) * h; d += (t ? " L" : "M") + (left + t * unit) + "," + y + " L" + (left + (t + 1) * unit) + "," + y; }
+            if (d) g += '<path class="line" d="' + d + '"/>';
+            g += '<text x="' + (left + 560) + '" y="' + (base - (5 / maxP) * h - 4) + '" text-anchor="end" class="muted">important jobs = 5</text>';
+            if (i > 0) g += '<line class="now" x1="' + (left + i * unit) + '" y1="14" x2="' + (left + i * unit) + '" y2="' + base + '"/>';
+            for (t = 0; t <= T; t += 5) g += '<text class="muted" x="' + (left + t * unit) + '" y="' + (base + 16) + '" text-anchor="middle">' + t + "</text>";
+            document.getElementById("ag-svg").innerHTML = g;
+            var doneUnits = 0; for (t = 0; t < i; t++) if (s.tl[t] === "Rani") doneUnits++;
+            document.getElementById("ag-t").textContent = i;
+            document.getElementById("ag-p").textContent = i ? s.pr[i - 1] : 1;
+            document.getElementById("ag-d").textContent = doneUnits + " / 4";
+            var log = i ? s.logs[i - 1] : "Orange = Rani's job, blue = important jobs. The important jobs keep the CPU " + Math.round(s.busy * 100) + "% busy. Press <b>Step ▸</b> or <b>Play</b>.";
+            if (i === T) log += s.rani.done > 0 ? "<br><b>Summary:</b> Rani finished at t = " + s.rani.done + (onIn.checked ? " thanks to aging." : ".") : "<br><b>Summary:</b> after " + T + " units Rani has done " + doneUnits + " of 4 units — <b>starvation</b>." + (onIn.checked ? "" : " Tick <b>aging</b> and run again.");
+            document.getElementById("ag-log").innerHTML = log;
+          }
+          SIM = simulate();
+          var st = new CS.Stepper(document.getElementById("ag-step"), { total: function () { return T; }, render: render, speed: 1700 });
+          [gapIn, bIn, kIn].forEach(function (x) { x.addEventListener("input", function () { SIM = simulate(); st.reset(); }); });
+          onIn.addEventListener("change", function () { SIM = simulate(); st.reset(); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
