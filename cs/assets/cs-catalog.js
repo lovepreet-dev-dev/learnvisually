@@ -105,8 +105,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "fcfs",
    "title": "FCFS Scheduling",
-   "summary": "",
-   "built": false
+   "summary": "Step FCFS on the notes' examples (idle CPU included) and watch the convoy effect live.",
+   "built": true
   },
   {
    "subject": "os",

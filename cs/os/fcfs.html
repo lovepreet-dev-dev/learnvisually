@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FCFS Scheduling — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="First Come First Serve CPU scheduling, step by step: edit processes, animate the Gantt chart with idle gaps, compute CT/TAT/WT, and feel the convoy effect with a live slider. Notebook examples and GATE-style questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/fcfs.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="FCFS Scheduling — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="First Come First Serve CPU scheduling, step by step: edit processes, animate the Gantt chart with idle gaps, compute CT/TAT/WT, and feel the convoy effect with a live slider. Notebook examples and GATE-style questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/fcfs.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="FCFS Scheduling — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="First Come First Serve CPU scheduling, step by step: edit processes, animate the Gantt chart with idle gaps, compute CT/TAT/WT, and feel the convoy effect with a live slider. Notebook examples and GATE-style questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216e" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/sched.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text, .fc-cv text { fill: var(--ink); font-family: var(--body); }
+      .fc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .fc-cv .muted { fill: var(--muted) !important; font-size: 11px; }
+      .fc-cv .long { fill: var(--c-b); } .fc-cv .short { fill: var(--c-a); }
+      .fc-cv .lbl { fill: var(--c-on-fill) !important; font-size: 11px; font-weight: 700; }
+      .fc-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+      .fc-cmp div { background: var(--surface-sunk); border-radius: 10px; padding: 10px 12px; }
+      .fc-cmp b { display: block; font-family: var(--mono); font-size: 1.15rem; color: var(--accent-deep); }
+      @keyframes fc-drive { from { transform: translateX(0); } to { transform: translateX(470px); } }
+      .fc-truck { animation: fc-drive 9s linear infinite; }
+      .fc-car { animation: fc-drive 9s linear infinite; }
+      @media (prefers-reduced-motion: reduce) { .fc-truck, .fc-car { animation: none; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="fcfs">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 9</div>
+        <h1>FCFS Scheduling</h1>
+        <p class="page-lead">First come, first served — exactly like a ticket queue. It's the simplest and fairest-looking rule, until one big job arrives first and everyone else is stuck behind it.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a single-lane ghat road</h2>
+            <div class="cs-story">
+              <p>On a narrow hill road there is no overtaking. A loaded truck crawls up at 20 km/h, and behind it ten small cars that could do 60 are forced to crawl at 20 too. Nobody broke a rule — the truck simply came first.</p>
+              <p>A medical-store counter works the same way when one customer has a long list of medicines and everyone behind them only wants one strip of paracetamol.</p>
+              <p>That is <b>FCFS</b>: whoever arrives first is served first, completely. The traffic jam behind the truck is the <b>convoy effect</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 140" role="img" aria-labelledby="fc-hero-t">
+                <title id="fc-hero-t">A slow truck leads a line of fast cars on a one-lane road: the cars must move at truck speed.</title>
+                <rect x="0" y="60" width="680" height="50" rx="8" style="fill: var(--surface-sunk)" />
+                <line x1="0" y1="85" x2="680" y2="85" style="stroke: var(--line-strong); stroke-dasharray: 14 10" />
+                <g class="fc-car"><rect x="20" y="70" width="34" height="22" rx="6" style="fill: var(--c-a)" /><rect x="64" y="70" width="34" height="22" rx="6" style="fill: var(--c-c)" /><rect x="108" y="70" width="34" height="22" rx="6" style="fill: var(--c-d)" /></g>
+                <g class="fc-truck"><rect x="152" y="64" width="70" height="34" rx="6" style="fill: var(--c-b)" /><text x="187" y="86" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700; font-size:12px">P1 = 30</text></g>
+                <text x="70" y="50" text-anchor="middle" style="font-size:12px">P2 = 5, P3 = 5 … stuck</text>
+                <text x="340" y="130" text-anchor="middle" style="font-size:12px">FCFS order: P1 (30) → P2 (5) → P3 (5). Average waiting = (0 + 30 + 35) / 3 ≈ 21.67</text>
+              </svg>
+              <figcaption>The convoy effect: short jobs inherit the long job's delay. Put the short ones first and the average wait falls to (0 + 5 + 10) / 3 = 5.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-fcfs">
+            <h2>Lab 1 — Run FCFS on your own processes</h2>
+            <p>The three examples are the worked questions from the notes, including one where the CPU starts idle. Edit any number and step again.</p>
+            <div id="fc-lab"></div>
+          </section>
+
+          <section id="lab-convoy">
+            <h2>Lab 2 — Feel the convoy effect</h2>
+            <p>One long job and some short jobs all arrive at t = 0. FCFS serves them in arrival order — compare "long one listed first" with "long one listed last".</p>
+            <div class="cs-lab">
+              <div class="fc-row">
+                <label>Long job burst <input type="range" id="fc-long" min="5" max="60" value="30" /> <b id="fc-longv" class="mono">30</b></label>
+                <label>Short jobs <input type="number" id="fc-n" min="1" max="6" value="2" /></label>
+                <label>Each short burst <input type="number" id="fc-s" min="1" max="10" value="5" /></label>
+              </div>
+              <div class="cs-scroll"><svg id="fc-cv" class="fc-cv" viewBox="0 0 640 130" style="min-width:520px" role="img" aria-label="Two FCFS orders compared"></svg></div>
+              <div class="fc-cmp" id="fc-cmp"></div>
+              <div class="cs-log" id="fc-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Rule</h3><p>Pick the process with the <b>smallest arrival time</b>. Ties go to the <b>smaller process ID</b> (P1 before P2).</p></div>
+              <div class="cs-idea"><h3>2 · Non-preemptive</h3><p>Once a process starts it runs to completion. So in FCFS, <b>RT = WT</b> for every process.</p></div>
+              <div class="cs-idea"><h3>3 · Idle CPU</h3><p>If nobody has arrived yet, the CPU sits <b>idle</b> until the next arrival. Draw it on the Gantt chart — it affects CT and the schedule length.</p></div>
+              <div class="cs-idea"><h3>4 · Convoy effect</h3><p>A long job at the front makes every short job behind it wait. Only FCFS suffers from it, and it makes the average waiting time poor.</p></div>
+              <div class="cs-idea"><h3>5 · No starvation</h3><p>Everyone eventually reaches the front of the queue. FCFS is simple, predictable and fair in order — just not efficient.</p></div>
+              <div class="cs-idea"><h3>6 · Where it fits</h3><p>Batch work where all jobs are similar in length, and as the tie-breaker inside other algorithms (SJF, priority, RR queues).</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>It is the baseline every other algorithm is compared with, and it needs no knowledge of burst times — which real systems rarely have.</div>
+              <div><b>Practical use</b>Printer spoolers, simple job queues, network packet queues (a router's default FIFO queue) and most ticket counters are FCFS.</div>
+              <div><b>In a real system</b>Linux offers <code>SCHED_FIFO</code> for real-time threads: within one priority level they run first-come first-served until they block or yield (<code>chrt -f 10 ./prog</code>). Disk request queues and message queues also default to FIFO order.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Ordering by process number instead of arrival.</b> In the notes' Q3, P4 (AT 5) runs before P3 (AT 6) even though 3 &lt; 4 — arrival comes first, ID only breaks ties.</li>
+              <li><b>Forgetting idle time.</b> If the first process arrives at t = 2, the CPU is idle 0–2. Schedule length = max CT − min AT = 23 − 2 = 21, not 23.</li>
+              <li><b>"FCFS can starve a process."</b> No — every process eventually reaches the front.</li>
+              <li><b>"FCFS is preemptive when a shorter job arrives."</b> No — FCFS never preempts.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Criteria: arrival time; tie → smaller ID; non-preemptive.</li>
+              <li>RT = WT; CPU idle until the first arrival.</li>
+              <li>Convoy effect: long job first → poor average WT.</li>
+              <li>No starvation; simple; baseline for all other algorithms.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Answers are computed with the same engine as the labs.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2015","q":"Processes A (AT 0, BT 3), B (AT 1, BT 6), C (AT 4, BT 4), D (AT 6, BT 2). Which algorithm gives the lowest average turnaround time? (FCFS is one of the options.)","options":["First Come First Serve","Non-preemptive Shortest Job First","Shortest Remaining Time","Round Robin with quantum 2"],"answer":2,"solution":["FCFS: A 0–3, B 3–9, C 9–13, D 13–15 → TAT 3, 8, 9, 9 → 7.25.","SJF 6.75, SRT <b>6.25</b>, RR(2) 8.25 — so FCFS is not the best here; SRT is."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"P1 (BT 30), P2 (BT 5), P3 (BT 5) all arrive at t = 0 in that order. Under FCFS, the average waiting time is","options":["5","10","21.67","35"],"answer":2,"solution":["Gantt: P1 0–30, P2 30–35, P3 35–40.","WT = 0, 30, 35 → 65 / 3 ≈ <b>21.67</b>. That huge number is the convoy effect."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"P1 (AT 4, BT 4), P2 (AT 8, BT 2), P3 (AT 6, BT 3), P4 (AT 5, BT 3), P5 (AT 2, BT 1), P6 (AT 7, BT 7). Under FCFS, the schedule length is","options":["21","23","19","25"],"answer":0,"solution":["Gantt: idle 0–2, P5 2–3, idle 3–4, P1 4–8, P4 8–11, P3 11–14, P6 14–21, P2 21–23.","L = max CT − min AT = 23 − 2 = <b>21</b>."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"P1 (AT 0, BT 4), P2 (1, 2), P3 (2, 3), P4 (3, 5), P5 (4, 6), P6 (5, 1). FCFS average turnaround time is about","options":["6.33","9.83","8.00","10.50"],"answer":1,"solution":["CT = 4, 6, 9, 14, 20, 21 → TAT = 4, 5, 7, 11, 16, 16 = 59.","59 / 6 ≈ <b>9.83</b>. (Average WT = 38 / 6 ≈ 6.33.)"]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The convoy effect is associated with which scheduling algorithm?","options":["Round Robin","FCFS","SRTF","Multilevel feedback queue"],"answer":1,"solution":["In FCFS a long job at the front holds up all the short jobs behind it."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"FCFS scheduling is","options":["preemptive","non-preemptive","priority-based","deadline-based"],"answer":1,"solution":["A process keeps the CPU until it completes (or blocks)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS || !window.CSSched) return setTimeout(start, 30);
+          var NOTE1 = [{ n: "P1", at: 0, bt: 30 }, { n: "P2", at: 0, bt: 5 }, { n: "P3", at: 0, bt: 5 }];
+          var NOTE2 = [{ n: "P1", at: 0, bt: 4 }, { n: "P2", at: 1, bt: 2 }, { n: "P3", at: 2, bt: 3 }, { n: "P4", at: 3, bt: 5 }, { n: "P5", at: 4, bt: 6 }, { n: "P6", at: 5, bt: 1 }];
+          var NOTE3 = [{ n: "P1", at: 4, bt: 4 }, { n: "P2", at: 8, bt: 2 }, { n: "P3", at: 6, bt: 3 }, { n: "P4", at: 5, bt: 3 }, { n: "P5", at: 2, bt: 1 }, { n: "P6", at: 7, bt: 7 }];
+          CSSched.lab(document.getElementById("fc-lab"), {
+            algos: ["fcfs"], procs: NOTE2,
+            presets: { "Notes Q1 — convoy (30, 5, 5)": { procs: NOTE1 }, "Notes Q2 — six processes": { procs: NOTE2 }, "Notes Q3 — CPU idle at start": { procs: NOTE3 } }
+          });
+          /* convoy lab */
+          var L = document.getElementById("fc-long"), N = document.getElementById("fc-n"), S = document.getElementById("fc-s");
+          function draw() {
+            var long = Number(L.value), n = Math.max(1, Math.min(6, Number(N.value) || 1)), sb = Math.max(1, Number(S.value) || 1);
+            document.getElementById("fc-longv").textContent = long;
+            var shorts = [], k;
+            for (k = 0; k < n; k++) shorts.push({ n: "S" + (k + 1), at: 0, bt: sb });
+            var A = CSSched.run([{ n: "L", at: 0, bt: long }].concat(shorts), "fcfs");
+            var B = CSSched.run(shorts.concat([{ n: "L", at: 0, bt: long }]), "fcfs");
+            var total = long + n * sb, unit = 560 / total, g = "";
+            [[A, 20, "Long first"], [B, 72, "Long last"]].forEach(function (row) {
+              g += '<text x="0" y="' + (row[1] - 4) + '" class="muted">' + row[2] + " · avg WT " + CSSched.fmt(row[0].avg.wt) + "</text>";
+              row[0].segs.forEach(function (s) {
+                var x = 60 + s.s * unit, w = (s.e - s.s) * unit;
+                g += '<rect class="' + (s.p === "L" ? "long" : "short") + '" x="' + x + '" y="' + row[1] + '" width="' + Math.max(w - 1, 1) + '" height="30" rx="3"/>';
+                if (w > 18) g += '<text class="lbl" x="' + (x + w / 2) + '" y="' + (row[1] + 19) + '" text-anchor="middle">' + s.p + "</text>";
+              });
+            });
+            document.getElementById("fc-cv").innerHTML = g;
+            document.getElementById("fc-cmp").innerHTML =
+              "<div>Long job first: average WT<b>" + CSSched.fmt(A.avg.wt) + "</b></div>" +
+              "<div>Long job last: average WT<b>" + CSSched.fmt(B.avg.wt) + "</b></div>" +
+              "<div>Each short job waits extra<b>" + long + "</b>when the long job is ahead</div>";
+            var waitsA = A.rows.map(function (r) { return r.wt; }), waitsB = B.rows.map(function (r) { return r.wt; });
+            document.getElementById("fc-log").innerHTML = "Long first: waits " + waitsA.join(" + ") + " = " + A.sum.wt + " → avg <b>" + CSSched.fmt(A.avg.wt) + "</b>. Long last: waits " + waitsB.join(" + ") + " = " + B.sum.wt + " → avg <b>" + CSSched.fmt(B.avg.wt) +
+              "</b>. Same jobs, same CPU — only the order changed. That gap is the convoy effect" + (A.avg.wt > 0 ? ", about " + (A.avg.wt / Math.max(B.avg.wt, 0.01)).toFixed(1) + "× worse" : "") + ".";
+          }
+          [L, N, S].forEach(function (x) { x.addEventListener("input", draw); });
+          draw();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
