@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kernel, Shell &amp; System Calls — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="See how a program talks to the kernel: step through printf, fopen, malloc and fork as real system calls, grow a fork() process tree, and practise GATE, ISRO and bank SO IT questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/kernel-shell-system-calls.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Kernel, Shell &amp; System Calls — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="See how a program talks to the kernel: step through printf, fopen, malloc and fork as real system calls, grow a fork() process tree, and practise GATE, ISRO and bank SO IT questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/kernel-shell-system-calls.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kernel, Shell &amp; System Calls — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="See how a program talks to the kernel: step through printf, fopen, malloc and fork as real system calls, grow a fork() process tree, and practise GATE, ISRO and bank SO IT questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216c" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216b"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216b"></script>
+    <style>
+      /* page-only pieces (colours come from the shared tokens) */
+      .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .ks-band-u { fill: var(--accent-soft); }
+      .ks-band-k { fill: var(--warm-soft); }
+      .ks-band-h { fill: var(--surface-sunk); }
+      .ks-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; transition: fill .25s, stroke .25s; }
+      .ks-box.on { fill: var(--accent); stroke: var(--accent-deep); }
+      .ks-box.on.k { fill: var(--warm); stroke: var(--warm); }
+      .cs-lab svg text.lit { fill: var(--c-on-fill); font-weight: 700; }
+      .ks-door { stroke: var(--warm); stroke-width: 3; stroke-dasharray: 8 6; }
+      .ks-arrow { stroke: var(--muted); stroke-width: 1.6; fill: none; marker-end: url(#ks-head); }
+      .ks-token { fill: var(--warm); }
+      .ks-small { font-size: 12px; fill: var(--muted) !important; }
+      .ks-bold { font-weight: 700; }
+      .ks-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; align-items: start; }
+      .ks-prog { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: .9rem; }
+      .ks-prog li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; border: 1px solid transparent; }
+      .ks-prog li.cur { background: var(--accent-soft); border-color: var(--accent); }
+      .ks-prog li.done { color: var(--muted); }
+      .ks-prog li .tag { margin-left: auto; font-family: var(--body); font-size: .75rem; padding: 2px 8px; border-radius: 999px; }
+      .ks-prog li .tag.sys { background: var(--warm-soft); color: var(--warm); }
+      .ks-prog li .tag.lib { background: var(--surface-sunk); color: var(--muted); }
+      .ks-prog button.x { border: 0; background: none; color: var(--faint); cursor: pointer; font-size: 1rem; padding: 0 4px; }
+      .ks-palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+      .ks-palette button { font-family: var(--mono); font-size: .8rem; border: 1px dashed var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+      .ks-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+      .ks-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+      .ks-stats span { background: var(--surface-sunk); border-radius: 10px; padding: 6px 12px; font-size: .88rem; }
+      .ks-stats b { font-family: var(--mono); color: var(--accent-deep); }
+      .ks-mode { font-family: var(--mono); font-weight: 700; }
+      .ks-tree line, .ks-tree path { stroke: var(--line-strong); stroke-width: 2; fill: none; }
+      .ks-tree .life { stroke: var(--accent); stroke-width: 3; }
+      .ks-tree .life.new { stroke: var(--warm); }
+      .ks-tree circle { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+      .ks-tree circle.new { stroke: var(--warm); fill: var(--warm-soft); }
+      .ks-tree text { font-size: 11px; fill: var(--ink); font-family: var(--mono); }
+      .ks-tree .col { stroke: var(--line); stroke-dasharray: 3 4; stroke-width: 1; }
+      .ks-tree .colLbl { fill: var(--muted); font-size: 11px; }
+      .ks-code { font-family: var(--mono); background: var(--surface-sunk); border-radius: 10px; padding: 10px 14px; white-space: pre; overflow-x: auto; font-size: .88rem; line-height: 1.6; }
+      .ks-types { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ks-types th, .ks-types td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .ks-types th { color: var(--muted); font-weight: 600; }
+      @media (max-width: 760px) { .ks-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="kernel-shell-system-calls">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 1</div>
+        <h1>Kernel, Shell &amp; System Calls</h1>
+        <p class="page-lead">Your app never touches the disk or the screen itself. It asks the kernel, through one narrow door called a system call. Here you'll watch that door open, line by line.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>ISRO</span><span>UGC NET CS</span><span>Bank SO IT</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine there were no kernel</h2>
+            <div class="cs-story">
+              <p>Picture a busy dhaba with no head chef. Every customer walks into the kitchen, grabs the one gas stove, opens the fridge and cooks for themselves. Two people fight over the same burner, someone leaves the gas on, and one careless customer spoils the whole fridge.</p>
+              <p>A computer with no kernel is the same. A game, WhatsApp Web and a downloaded <code>.exe</code> would all poke the disk, memory and Wi-Fi card directly. One buggy or malicious app could wipe your files or freeze the whole machine.</p>
+              <p>So the computer gets a <b>head chef — the kernel</b>. Customers stay at the counter and place <b>orders — system calls</b>. The waiter who takes your order in plain language is the <b>shell</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ks-hero" viewBox="0 0 680 330" role="img" aria-labelledby="ks-hero-t">
+                <title id="ks-hero-t">Applications and the shell live in user space. A system call is the only door into the kernel, which drives the hardware.</title>
+                <defs>
+                  <marker id="ks-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M0,0 L10,5 L0,10 z" style="fill: var(--muted)" />
+                  </marker>
+                </defs>
+                <rect class="ks-band-u" x="0" y="0" width="680" height="120" rx="12" />
+                <rect class="ks-band-k" x="0" y="150" width="680" height="96" rx="12" />
+                <rect class="ks-band-h" x="0" y="262" width="680" height="66" rx="12" />
+                <text x="16" y="22" class="ks-bold">User space</text>
+                <text x="16" y="40" class="ks-small">user mode · mode bit = 1</text>
+                <text x="16" y="172" class="ks-bold">Kernel space</text>
+                <text x="16" y="190" class="ks-small">kernel mode · mode bit = 0</text>
+                <text x="16" y="284" class="ks-bold">Hardware</text>
+
+                <rect class="ks-box" x="150" y="52" width="120" height="48" rx="10" /><text x="210" y="81" text-anchor="middle">You → Shell</text>
+                <rect class="ks-box" x="300" y="52" width="120" height="48" rx="10" /><text x="360" y="81" text-anchor="middle">Chrome</text>
+                <rect class="ks-box" x="450" y="52" width="120" height="48" rx="10" /><text x="510" y="81" text-anchor="middle">Word / Game</text>
+
+                <line class="ks-door" x1="140" y1="135" x2="660" y2="135" />
+                <text x="406" y="130" text-anchor="middle" class="ks-small">system-call interface — the only legal door</text>
+
+                <rect class="ks-box" x="150" y="196" width="460" height="40" rx="10" />
+                <text x="380" y="221" text-anchor="middle">Kernel: processes · memory · files · devices</text>
+
+                <rect class="ks-box" x="150" y="290" width="100" height="30" rx="8" /><text x="200" y="310" text-anchor="middle">CPU</text>
+                <rect class="ks-box" x="270" y="290" width="100" height="30" rx="8" /><text x="320" y="310" text-anchor="middle">RAM</text>
+                <rect class="ks-box" x="390" y="290" width="100" height="30" rx="8" /><text x="440" y="310" text-anchor="middle">Disk</text>
+                <rect class="ks-box" x="510" y="290" width="100" height="30" rx="8" /><text x="560" y="310" text-anchor="middle">Screen</text>
+
+                <path class="ks-arrow" d="M360,100 L360,192" />
+                <path class="ks-arrow" d="M440,236 L440,288" />
+                <path id="ks-route" d="M360,100 L360,216 L440,216 L440,300 L440,216 L360,216 L360,100" fill="none" stroke="none" />
+                <circle class="ks-token" r="8">
+                  <animateMotion id="ks-move" dur="5s" repeatCount="indefinite" rotate="0">
+                    <mpath href="#ks-route" />
+                  </animateMotion>
+                </circle>
+              </svg>
+              <figcaption>The orange dot is one system call: Chrome asks to save a download, the CPU traps into kernel mode, the kernel writes to the disk, and control returns to user mode.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-syscalls">
+            <h2>Lab 1 — Run a tiny C program, watch every trap</h2>
+            <p>Build a small program from the buttons below (or pick a preset), then press <b>Step</b>. Pure library functions finish inside user space. Functions that need hardware or kernel data must <b>trap</b> through the door, so the mode bit flips to 0 and back to 1.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ks-row">
+                <label>Preset
+                  <select id="ks-preset" style="width:auto">
+                    <option value="hello">Hello, world</option>
+                    <option value="file">Read a file</option>
+                    <option value="mem">Big array + PID</option>
+                    <option value="mixed">Mixed bag</option>
+                  </select>
+                </label>
+                <button type="button" class="cs-btn" id="ks-clear">Clear program</button>
+              </div>
+              <div class="ks-palette" id="ks-palette" aria-label="Add a line"></div>
+              <div class="ks-grid">
+                <div>
+                  <ol class="ks-prog" id="ks-prog"></ol>
+                  <div class="ks-stats">
+                    <span>Mode bit: <b class="ks-mode" id="ks-bit">1</b></span>
+                    <span>Traps so far: <b id="ks-traps">0</b></span>
+                    <span>Lines run: <b id="ks-lines">0</b></span>
+                  </div>
+                </div>
+                <svg id="ks-lane" viewBox="0 0 360 300" role="img" aria-label="Where the current step is running">
+                  <rect class="ks-band-u" x="0" y="0" width="360" height="120" rx="10" />
+                  <rect class="ks-band-k" x="0" y="132" width="360" height="104" rx="10" />
+                  <rect class="ks-band-h" x="0" y="246" width="360" height="54" rx="10" />
+                  <text x="8" y="16" class="ks-small">USER MODE</text>
+                  <text x="8" y="148" class="ks-small">KERNEL MODE</text>
+                  <text x="8" y="262" class="ks-small">HARDWARE</text>
+                  <rect class="ks-box" data-n="app" x="20" y="26" width="150" height="38" rx="8" /><text x="95" y="50" text-anchor="middle" class="on-lbl">your code</text>
+                  <rect class="ks-box" data-n="lib" x="190" y="26" width="150" height="38" rx="8" /><text x="265" y="50" text-anchor="middle" class="on-lbl">C library (libc)</text>
+                  <line class="ks-door" x1="10" y1="126" x2="350" y2="126" />
+                  <rect class="ks-box k" data-n="trap" x="190" y="78" width="150" height="34" rx="8" /><text x="265" y="100" text-anchor="middle" class="on-lbl">trap instruction</text>
+                  <rect class="ks-box k" data-n="table" x="20" y="158" width="150" height="34" rx="8" /><text x="95" y="180" text-anchor="middle" class="on-lbl">syscall table</text>
+                  <rect class="ks-box k" data-n="kfn" x="190" y="158" width="150" height="34" rx="8" /><text x="265" y="180" text-anchor="middle" class="on-lbl" id="ks-kfn">kernel function</text>
+                  <rect class="ks-box k" data-n="ret" x="105" y="198" width="150" height="30" rx="8" /><text x="180" y="218" text-anchor="middle" class="on-lbl">return to user</text>
+                  <rect class="ks-box" data-n="hw" x="105" y="256" width="150" height="34" rx="8" /><text x="180" y="278" text-anchor="middle" class="on-lbl" id="ks-hw">device</text>
+                </svg>
+              </div>
+              <div id="ks-step1"></div>
+              <div class="cs-log" id="ks-log1" aria-live="polite">Press <b>Step ▸</b> to run the first line.</div>
+            </div>
+          </section>
+
+          <section id="lab-fork">
+            <h2>Lab 2 — Grow a fork() family tree</h2>
+            <p><code>fork()</code> is the system call that makes a new process. The surprising part: after a fork, <b>both</b> parent and child continue from the next line — so every later <code>fork()</code> is run by everyone alive. Change the loop and watch the family double.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="ks-row">
+                <label>Loop count n
+                  <input type="number" id="kf-n" min="1" max="10" value="3" />
+                </label>
+                <label>fork() when
+                  <select id="kf-cond" style="width:auto">
+                    <option value="all">every i</option>
+                    <option value="even">i % 2 == 0</option>
+                    <option value="three">i % 3 == 0</option>
+                    <option value="odd">i % 2 == 1</option>
+                  </select>
+                </label>
+              </div>
+              <div class="ks-code" id="kf-code"></div>
+              <div id="kf-step"></div>
+              <div class="cs-scroll"><svg id="kf-tree" class="ks-tree" role="img" aria-label="Process tree"></svg></div>
+              <div class="ks-stats">
+                <span>Processes alive: <b id="kf-total">1</b></span>
+                <span>Children created: <b id="kf-kids">0</b></span>
+                <span>Formula: <b id="kf-formula">2^0 − 1</b></span>
+              </div>
+              <div class="cs-log" id="kf-log" aria-live="polite">Press <b>Step ▸</b>.</div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · The kernel is the core</h3><p>It is the first part of the OS to load at boot and it stays in RAM until shutdown. It shares the CPU and memory between programs and manages files and devices.</p></div>
+              <div class="cs-idea"><h3>2 · The shell is a translator</h3><p>The shell reads your command (<code>ls</code>, a double-click), works out which program you mean and starts it. It is an ordinary <b>user program</b>, not part of the kernel.</p></div>
+              <div class="cs-idea"><h3>3 · A system call is the only door</h3><p>When a program needs something only the kernel may do — open a file, print, make a process — it makes a system call. The CPU <b>traps</b> into kernel mode, the kernel does the job, then returns.</p></div>
+              <div class="cs-idea"><h3>4 · Library ≠ system call</h3><p><code>printf()</code> is a C library function. It formats your text in user space and then calls the real system call <code>write()</code>. <code>strlen()</code> never needs the kernel at all.</p></div>
+              <div class="cs-idea"><h3>5 · fork() copies a process</h3><p>It returns <b>0 in the child</b>, the <b>child's PID in the parent</b> and <b>−1</b> on failure. n forks in a row give <b>2ⁿ</b> processes, so <b>2ⁿ − 1</b> new children.</p></div>
+              <div class="cs-idea"><h3>6 · How the shell runs ls</h3><p>Shell calls <code>fork()</code> → the child calls <code>exec("ls")</code> and becomes <code>ls</code> → <code>ls</code> reads the folder and <code>write()</code>s names → <code>exit()</code>. The shell was in <code>wait()</code>, now it prints the prompt again.</p></div>
+            </div>
+            <h3 style="margin-top:26px">The six kinds of system call</h3>
+            <div class="cs-scroll">
+              <table class="ks-types">
+                <tr><th>Kind</th><th>What it does</th><th>Linux / UNIX</th><th>Windows</th></tr>
+                <tr><td><b>Process control</b></td><td>create, run, wait for, end a process</td><td><code>fork() exec() wait() exit()</code></td><td>CreateProcess, ExitProcess</td></tr>
+                <tr><td><b>File management</b></td><td>create, open, read, write, close files</td><td><code>open() read() write() close()</code></td><td>CreateFile, ReadFile, WriteFile</td></tr>
+                <tr><td><b>Device management</b></td><td>request, release and control devices</td><td><code>ioctl() read() write()</code></td><td>SetConsoleMode, ReadConsole</td></tr>
+                <tr><td><b>Information</b></td><td>time, process ids, system data</td><td><code>getpid() time() sleep()</code></td><td>GetCurrentProcessId, Sleep</td></tr>
+                <tr><td><b>Communication</b></td><td>send data between processes</td><td><code>pipe() shmget() mmap()</code></td><td>CreatePipe, CreateFileMapping</td></tr>
+                <tr><td><b>Protection</b></td><td>who may access what</td><td><code>chmod() chown() umask()</code></td><td>SetFileSecurity</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Many programs share one CPU, one disk and one screen. Someone trusted has to referee, or one bad app could crash or spy on all the others.</div>
+              <div><b>Practical use</b>Every save, every print, every network packet, every new tab in Chrome is a system call. Antivirus and sandboxes (Android apps, browser tabs) work by <i>limiting</i> which system calls a program may make.</div>
+              <div><b>In a real system</b>Linux has about 450 numbered system calls; on x86-64 the <code>syscall</code> instruction enters the kernel. You can watch them live with <code>strace ls</code> on Linux or <code>dtruss</code> on macOS. Windows programs call the Win32 API, which enters the NT kernel through <code>ntdll.dll</code>.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"A right-click is a system call."</b> No. A right-click is a GUI event that the window manager and the app handle. Good system-call examples are <code>open()</code>, <code>read()</code>, <code>write()</code>, <code>fork()</code>, <code>exit()</code>.</li>
+              <li><b>"The shell is part of the kernel."</b> No. It is a user-level command interpreter and uses system calls like every other program.</li>
+              <li><b>"printf() is a system call."</b> No. It is a library function that calls <code>write()</code> inside.</li>
+              <li><b>"3 forks make 3 (or 6) children."</b> No. Every process alive runs each later fork, so 3 forks make 2³ = 8 processes, i.e. 7 children.</li>
+              <li><b>"The kernel shows the 'Do you want to save?' dialog."</b> No. The app (Word) shows it in user space. The kernel's job is to enforce file permissions.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Kernel = core of the OS: loads first, stays in RAM, manages CPU, memory, files and devices.</li>
+              <li>Shell = command interpreter (bash, zsh, PowerShell, Finder) — a user program.</li>
+              <li>System call = the only way into the kernel; it works by a trap (mode bit 1 → 0 → 1).</li>
+              <li>Six kinds: process, file, device, information, communication, protection.</li>
+              <li><code>printf → write</code>, <code>fopen → open</code>, big <code>malloc → mmap</code>; <code>strlen</code> needs no system call.</li>
+              <li><code>fork()</code>: 0 in child, child PID in parent, −1 on error; n forks → 2ⁿ processes, 2ⁿ − 1 children.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2012","q":"A process executes the code<br><code>fork(); fork(); fork();</code><br>The total number of <b>child</b> processes created is","options":["3","4","7","8"],"answer":2,"solution":["After the 1st fork there are 2 processes; both run the 2nd fork → 4; all 4 run the 3rd fork → 8 processes.","8 processes include the original parent, so children = 8 − 1 = <b>7</b>."]},
+ {"exam":"GATE CS","label":"GATE CS 2019","q":"The following C program is executed on a Unix/Linux system:<br><code>int main() { int i; for (i = 0; i &lt; 10; i++) if (i % 2 == 0) fork(); return 0; }</code><br>The total number of child processes created is ____.","options":["5","10","31","1023"],"answer":2,"solution":["fork() runs only for i = 0, 2, 4, 6, 8 → 5 forks in a row.","5 forks → 2⁵ = 32 processes, so 32 − 1 = <b>31</b> children. (Try it in Lab 2: 10 iterations, i % 2 == 0.)"]},
+ {"exam":"GATE CS","label":"GATE CS 2021 (Set 1)","q":"Which of the following standard C library functions will <b>always</b> invoke a system call when executed from a single-threaded process in a UNIX/Linux operating system?","options":["exit","malloc","sleep","strlen"],"answer":[0,2],"solution":["<code>exit</code> must ask the kernel to end the process (exit_group) — always a system call.","<code>sleep</code> must ask the kernel to block the process for a time — always a system call.","<code>malloc</code> often reuses heap memory already obtained, so it does not <i>always</i> call brk/mmap.","<code>strlen</code> just counts bytes in user space — never a system call."]},
+ {"exam":"GATE CS","label":"GATE CS 2011","q":"Let the time taken to switch between user mode and kernel mode be t1, and the time taken to switch between two processes be t2. Which of the following is TRUE?","options":["t1 &gt; t2","t1 = t2","t1 &lt; t2","Nothing can be said about the relation between t1 and t2"],"answer":2,"solution":["A mode switch (what a system call does) only flips the mode bit and jumps into the kernel.","A process switch happens inside the kernel, so it includes a mode switch <i>plus</i> saving one PCB and loading another.","So t1 &lt; t2."]},
+ {"exam":"ISRO","label":"ISRO Scientist/Engineer CS 2008","q":"The <code>fork()</code> system call is used for","options":["Creation of a new job","Dispatching a task","Increasing the priority of a task","Creation of a new process"],"answer":3,"solution":["fork() duplicates the calling process: the copy is a new (child) process.","Answer: <b>creation of a new process</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which part of the operating system loads first at boot and stays in main memory until shutdown?","options":["Shell","Kernel","Compiler","File explorer"],"answer":1,"solution":["The kernel is <b>resident</b>: it is loaded at boot and is always in RAM, managing CPU, memory, files and devices."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which of these is a system call?","options":["printf","strlen","fork","scanf"],"answer":2,"solution":["printf, strlen and scanf are C library functions (printf and scanf call write/read inside).","fork is a real system call — it asks the kernel to create a process."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The shell is best described as","options":["A part of the kernel","A user program that interprets commands","A device driver","The bootloader"],"answer":1,"solution":["The shell is a command interpreter that runs as an ordinary user program and asks the kernel for services through system calls."]},
+ {"exam":"Practice","label":"Practice","q":"A C program calls <code>fork()</code> four times one after another (no loop, no if). How many processes exist at the end?","options":["4","5","15","16"],"answer":3,"solution":["Each fork doubles the number of processes: 1 → 2 → 4 → 8 → 16.","Total = 2⁴ = <b>16</b> (15 of them are new children)."]},
+ {"exam":"Practice","label":"Practice","q":"A system call moves the CPU from user mode to kernel mode by means of a","options":["software interrupt (trap)","polling loop","context switch","DMA transfer"],"answer":0,"solution":["The program executes a trap / syscall instruction — a software interrupt. The hardware sets the mode bit to 0 and jumps to a fixed kernel entry point."]},
+ {"exam":"Practice","label":"Practice","q":"In the parent process, what does <code>fork()</code> return after a successful call?","options":["0","The child's PID","The parent's own PID","−1"],"answer":1,"solution":["Child gets 0, parent gets the child's PID (a positive number), and −1 means fork failed."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* reduced motion: freeze the hero animation */
+          var hero = document.getElementById("ks-hero");
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && hero.pauseAnimations) hero.pauseAnimations();
+
+          /* ---------- Lab 1: library call vs system call ---------- */
+          var FN = {
+            'printf("Hi\\n");': { sys: "write", hw: "screen", why: "printf formats the text in user space, then (newline → flush) calls <b>write(1, …)</b> to put it on the terminal." },
+            "strlen(name);": { sys: null, why: "strlen just counts bytes in memory the program already owns. <b>No kernel help needed</b> — it never leaves user mode." },
+            "sqrt(2.0);": { sys: null, why: "sqrt is pure arithmetic done by the CPU's floating-point unit. <b>No system call.</b>" },
+            'fopen("a.txt","r");': { sys: "openat", hw: "disk", why: "fopen sets up a FILE buffer in user space and calls <b>openat()</b> so the kernel can find the file and check permissions." },
+            "fgets(buf,99,f);": { sys: "read", hw: "disk", why: "fgets finds its buffer empty, so libc calls <b>read()</b> to pull a block of the file from disk (later fgets calls may need no trap)." },
+            "fclose(f);": { sys: "close", hw: null, why: "fclose frees the FILE buffer and calls <b>close()</b> so the kernel releases the file descriptor." },
+            "malloc(100<<20);": { sys: "mmap", hw: "RAM", why: "A 100 MB request is too big for the existing heap, so glibc calls <b>mmap()</b> to get fresh pages from the kernel." },
+            "getpid();": { sys: "getpid", hw: null, why: "Only the kernel knows the process id, so <b>getpid()</b> is a (very short) system call." },
+            "fork();": { sys: "clone", hw: "RAM", why: "fork asks the kernel to copy this process — on Linux glibc does it with the <b>clone()</b> system call." },
+            "exit(0);": { sys: "exit_group", hw: null, why: "Ending a process frees its memory and files — kernel work, so exit makes the <b>exit_group()</b> system call. It never returns." }
+          };
+          var PRESETS = {
+            hello: ['printf("Hi\\n");', "strlen(name);", "exit(0);"],
+            file: ['fopen("a.txt","r");', "fgets(buf,99,f);", 'printf("Hi\\n");', "fclose(f);", "exit(0);"],
+            mem: ["malloc(100<<20);", "sqrt(2.0);", "getpid();", "exit(0);"],
+            mixed: ["strlen(name);", "fork();", "getpid();", "sqrt(2.0);", 'printf("Hi\\n");', "exit(0);"]
+          };
+          var prog = PRESETS.hello.slice();
+          var palette = document.getElementById("ks-palette");
+          Object.keys(FN).forEach(function (k) {
+            var b = document.createElement("button");
+            b.type = "button"; b.textContent = "+ " + k; b.setAttribute("data-k", k);
+            palette.appendChild(b);
+          });
+          palette.addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b) return;
+            if (prog.length >= 10) return;
+            prog.push(b.getAttribute("data-k")); rebuild();
+          });
+          document.getElementById("ks-preset").addEventListener("change", function () {
+            prog = PRESETS[this.value].slice(); rebuild();
+          });
+          document.getElementById("ks-clear").addEventListener("click", function () { prog = []; rebuild(); });
+          document.getElementById("ks-prog").addEventListener("click", function (e) {
+            var b = e.target.closest("button.x"); if (!b) return;
+            prog.splice(Number(b.getAttribute("data-i")), 1); rebuild();
+          });
+
+          /* expand the program into micro-steps */
+          function steps() {
+            var out = [];
+            prog.forEach(function (k, li) {
+              var f = FN[k];
+              out.push({ li: li, node: ["app"], bit: 1, text: "Line " + (li + 1) + ": your code calls <code>" + esc(k) + "</code>." });
+              out.push({ li: li, node: ["lib"], bit: 1, text: f.why });
+              if (f.sys) {
+                out.push({ li: li, node: ["trap"], bit: 0, trap: true, text: "libc executes the <b>trap</b> (x86-64 <code>syscall</code>) with the number of <code>" + f.sys + "</code>. Hardware sets the <b>mode bit to 0</b> — we are in kernel mode." });
+                out.push({ li: li, node: ["table", "kfn"], bit: 0, sys: f.sys, text: "The kernel looks up <code>" + f.sys + "</code> in its system-call table and runs it, checking permissions first." });
+                if (f.hw) out.push({ li: li, node: ["hw"], bit: 0, sys: f.sys, hw: f.hw, text: "The kernel (through a driver) touches the <b>" + f.hw + "</b> — something user code may never do directly." });
+                if (f.sys === "exit_group") {
+                  out.push({ li: li, node: ["kfn"], bit: 0, sys: f.sys, end: true, text: "The process is destroyed. There is <b>no return</b> to user mode for it — the program has ended." });
+                } else {
+                  out.push({ li: li, node: ["ret"], bit: 1, text: "Return-from-trap: <b>mode bit back to 1</b>, and the result goes back to your code." });
+                }
+              } else {
+                out.push({ li: li, node: ["app"], bit: 1, text: "Done in user mode. <b>No trap</b>, the mode bit stayed 1 the whole time." });
+              }
+            });
+            return out;
+          }
+          var S = steps();
+          var log1 = document.getElementById("ks-log1");
+          function render1(i) {
+            var list = document.getElementById("ks-prog");
+            var cur = i > 0 ? S[i - 1] : null;
+            Array.prototype.forEach.call(list.children, function (li, k) {
+              li.classList.toggle("cur", !!cur && cur.li === k);
+              li.classList.toggle("done", !!cur && k < cur.li);
+            });
+            var on = cur ? cur.node : [];
+            Array.prototype.forEach.call(document.querySelectorAll("#ks-lane .ks-box"), function (r) {
+              var isOn = on.indexOf(r.getAttribute("data-n")) >= 0;
+              r.classList.toggle("on", isOn);
+              if (r.nextElementSibling) r.nextElementSibling.classList.toggle("lit", isOn);
+            });
+            document.getElementById("ks-kfn").textContent = cur && cur.sys ? "sys_" + cur.sys + "()" : "kernel function";
+            document.getElementById("ks-hw").textContent = cur && cur.hw ? cur.hw : "device";
+            var traps = 0, lines = {};
+            for (var k = 0; k < i; k++) { if (S[k].trap) traps++; lines[S[k].li] = 1; }
+            document.getElementById("ks-bit").textContent = cur ? cur.bit : 1;
+            document.getElementById("ks-traps").textContent = traps;
+            document.getElementById("ks-lines").textContent = Object.keys(lines).length;
+            if (!prog.length) { log1.innerHTML = "The program is empty — add lines with the <b>+</b> buttons."; return; }
+            if (!cur) { log1.innerHTML = "Press <b>Step ▸</b> to run the first line."; return; }
+            var tail = "";
+            if (i === S.length) {
+              var sc = prog.filter(function (p) { return FN[p].sys; }).length;
+              tail = "<br><b>Finished:</b> " + prog.length + " lines, " + sc + " of them needed the kernel (" + traps + " traps), " + (prog.length - sc) + " stayed in user mode.";
+            }
+            log1.innerHTML = cur.text + tail;
+          }
+          var st1 = new CS.Stepper(document.getElementById("ks-step1"), { total: function () { return S.length; }, render: render1, speed: 1000 });
+          function rebuild() {
+            var list = document.getElementById("ks-prog");
+            list.innerHTML = prog.map(function (k, i) {
+              var f = FN[k];
+              return "<li><span>" + esc(k) + "</span><span class=\"tag " + (f.sys ? "sys\">→ " + f.sys + "()" : "lib\">library only") + "</span>" +
+                "<button type=\"button\" class=\"x\" data-i=\"" + i + "\" aria-label=\"Remove line " + (i + 1) + "\">×</button></li>";
+            }).join("");
+            S = steps();
+            st1.reset();
+          }
+          rebuild();
+
+          /* ---------- Lab 2: fork tree ---------- */
+          var nIn = document.getElementById("kf-n"), cIn = document.getElementById("kf-cond");
+          var COND = {
+            all: function () { return true; }, even: function (i) { return i % 2 === 0; },
+            three: function (i) { return i % 3 === 0; }, odd: function (i) { return i % 2 === 1; }
+          };
+          var CTEXT = { all: "", even: "if (i % 2 == 0) ", three: "if (i % 3 == 0) ", odd: "if (i % 2 == 1) " };
+          function forkIters() {
+            var n = Math.max(1, Math.min(10, Number(nIn.value) || 1)), out = [];
+            for (var i = 0; i < n; i++) if (COND[cIn.value](i)) out.push(i);
+            return { n: n, iters: out };
+          }
+          var F = forkIters();
+          var MAXDRAW = 6; /* 2^6 = 64 rows is the most we draw */
+          function render2(step) {
+            var n = F.n, its = F.iters;
+            document.getElementById("kf-code").textContent =
+              "for (i = 0; i < " + n + "; i++)\n    " + CTEXT[cIn.value] + "fork();";
+            /* build the tree up to `step` fork rounds: every alive process forks once per round */
+            var procs = [{ id: 0, parent: -1, born: 0, kids: [] }];
+            for (var r = 1; r <= step; r++) {
+              var alive = procs.length;
+              for (var p = 0; p < alive; p++) {
+                var c = { id: procs.length, parent: p, born: r, kids: [] };
+                procs[p].kids.push(c.id); procs.push(c);
+              }
+            }
+            var total = procs.length;
+            document.getElementById("kf-total").textContent = total;
+            document.getElementById("kf-kids").textContent = total - 1;
+            document.getElementById("kf-formula").textContent = "2^" + step + " − 1 = " + (total - 1);
+            var svg = document.getElementById("kf-tree");
+            var rounds = its.length;
+            if (rounds > MAXDRAW) {
+              svg.setAttribute("viewBox", "0 0 600 60"); svg.setAttribute("width", "600"); svg.setAttribute("height", "60");
+              svg.innerHTML = '<text x="10" y="34">' + rounds + " fork rounds → 2^" + rounds + " = " + Math.pow(2, rounds) +
+                " processes: too many to draw. Step through to see the counts grow.</text>";
+            } else {
+              /* row order: DFS, latest child first, so connectors never cross */
+              var order = [];
+              (function dfs(id) { order.push(id); procs[id].kids.slice().reverse().forEach(dfs); })(0);
+              var rowH = 22, colW = 70, left = 70, top = 26;
+              var W = left + colW * (rounds + 1) + 20, H = top + rowH * Math.max(order.length, 1) + 10;
+              var row = {}; order.forEach(function (id, k) { row[id] = k; });
+              var g = "";
+              for (var cI = 0; cI <= rounds; cI++) {
+                var x = left + colW * cI;
+                g += '<line class="col" x1="' + x + '" y1="14" x2="' + x + '" y2="' + (H - 4) + '"/>';
+                g += '<text class="colLbl" x="' + x + '" y="12" text-anchor="middle">' + (cI === 0 ? "start" : "i=" + its[cI - 1]) + "</text>";
+              }
+              var xEnd = left + colW * rounds + 14;
+              procs.forEach(function (pr) {
+                var y = top + rowH * row[pr.id], x0 = left + colW * pr.born, isNew = pr.born === step && step > 0;
+                if (pr.parent >= 0) {
+                  var yp = top + rowH * row[pr.parent];
+                  g += '<path d="M' + x0 + "," + yp + " L" + x0 + "," + y + '"/>';
+                }
+                g += '<line class="life' + (isNew ? " new" : "") + '" x1="' + x0 + '" y1="' + y + '" x2="' + xEnd + '" y2="' + y + '"/>';
+                g += '<circle class="' + (isNew ? "new" : "") + '" cx="' + x0 + '" cy="' + y + '" r="5"/>';
+                g += '<text x="' + (pr.id === 0 ? 8 : x0 + 8) + '" y="' + (y - 5) + '">' + (pr.id === 0 ? "P0" : "P" + pr.id) + "</text>";
+              });
+              svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+              svg.setAttribute("width", W); svg.setAttribute("height", H);
+              svg.innerHTML = g;
+            }
+            var log = document.getElementById("kf-log");
+            if (!its.length) { log.innerHTML = "With this condition no iteration calls fork(), so the program stays <b>1 process, 0 children</b>."; return; }
+            if (step === 0) {
+              log.innerHTML = "One process (P0) starts the loop. fork() will run at i = <b>" + its.join(", ") + "</b> — that is " + its.length +
+                " fork round" + (its.length > 1 ? "s" : "") + ". Press <b>Step ▸</b>.";
+              return;
+            }
+            var before = total / 2;
+            log.innerHTML = "At <b>i = " + its[step - 1] + "</b> all <b>" + before + "</b> process" + (before > 1 ? "es" : "") +
+              " alive run fork(). Each makes one child → <b>" + before + "</b> new (orange) → total <b>" + total + "</b>." +
+              (step === its.length ? "<br><b>Loop over:</b> " + its.length + " forks ran in sequence → 2^" + its.length + " = " + total +
+                " processes, so <b>" + (total - 1) + " children</b>." : "");
+          }
+          var st2 = new CS.Stepper(document.getElementById("kf-step"), { total: function () { return F.iters.length; }, render: render2, speed: 1100 });
+          function refork() { F = forkIters(); st2.reset(); }
+          nIn.addEventListener("input", refork); cIn.addEventListener("change", refork);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

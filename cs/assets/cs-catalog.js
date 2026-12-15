@@ -49,8 +49,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "kernel-shell-system-calls",
    "title": "Kernel, Shell & System Calls",
-   "summary": "",
-   "built": false
+   "summary": "Step through printf, fopen and fork as real system calls; grow a fork() tree.",
+   "built": true
   },
   {
    "subject": "os",
