@@ -112,8 +112,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "sjf-srtf",
    "title": "SJF & SRTF",
-   "summary": "",
-   "built": false
+   "summary": "Watch SRTF preempt at each arrival on GATE 2014–2017 data; predict bursts by exponential averaging.",
+   "built": true
   },
   {
    "subject": "os",

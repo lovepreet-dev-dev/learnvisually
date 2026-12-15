@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SJF &amp; SRTF — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Shortest Job First and Shortest Remaining Time First, animated: step the Gantt chart, watch preemption happen at each arrival, predict bursts with exponential averaging, and solve GATE 2014, 2015, 2016, 2017 and 2006 questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/sjf-srtf.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="SJF &amp; SRTF — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Shortest Job First and Shortest Remaining Time First, animated: step the Gantt chart, watch preemption happen at each arrival, predict bursts with exponential averaging, and solve GATE 2014, 2015, 2016, 2017 and 2006 questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/sjf-srtf.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SJF &amp; SRTF — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Shortest Job First and Shortest Remaining Time First, animated: step the Gantt chart, watch preemption happen at each arrival, predict bursts with exponential averaging, and solve GATE 2014, 2015, 2016, 2017 and 2006 questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216e" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/sched.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text, .sj-ch text { fill: var(--ink); font-family: var(--body); }
+      .sj-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .sj-row input[type=text] { width: 220px !important; }
+      .sj-ch .grid { stroke: var(--line); }
+      .sj-ch .act { fill: var(--c-a); } .sj-ch .pred { fill: none; stroke: var(--c-b); stroke-width: 2.5; }
+      .sj-ch .pdot { fill: var(--c-b); }
+      .sj-ch .muted { fill: var(--muted) !important; font-size: 11px; }
+      .sj-tbl { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; }
+      .sj-tbl th, .sj-tbl td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: center; }
+      .sj-tbl th { color: var(--muted); font-weight: 600; }
+      .sj-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .sj-cmp th, .sj-cmp td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; }
+      .sj-cmp th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="sjf-srtf">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 10</div>
+        <h1>SJF &amp; SRTF</h1>
+        <p class="page-lead">Serve the shortest job first and the average wait drops as low as it can go. Let a newcomer with less work interrupt the current job and it drops even further — at the cost of long jobs that may wait forever.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the photocopy shop near college</h2>
+            <div class="cs-story">
+              <p>Exam season. One student wants 400 pages of notes copied, and five others need a single page each. A kind shopkeeper says, "You five, come first — it'll take a minute." Everyone's average wait drops sharply. That's <b>Shortest Job First</b>.</p>
+              <p>Now he has already started the 400 pages when someone runs in with 1 page. If he pauses the big job, does the single page, and resumes, that is <b>Shortest Remaining Time First</b> — the preemptive version.</p>
+              <p>But on a busy day, if single-page customers keep arriving, the 400-page student may never be served at all. That is <b>starvation</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 190" role="img" aria-labelledby="sj-hero-t" id="sj-hero">
+                <title id="sj-hero-t">The same three jobs under FCFS and under SJF. Putting the short jobs first cuts average waiting from 21.67 to 5.</title>
+              </svg>
+              <figcaption>Same three jobs (30, 5, 5), same CPU. Short jobs first cuts the average wait from 21.67 to 5 — that's why SJF gives the minimum average waiting time.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-sjf">
+            <h2>Lab 1 — SJF, SRTF (and their opposites)</h2>
+            <p>Load a GATE question, switch between SJF and SRTF, and step. In SRTF, watch the log at each arrival: the new process is compared with the <i>remaining</i> time of the running one.</p>
+            <div id="sj-lab"></div>
+          </section>
+
+          <section id="lab-predict">
+            <h2>Lab 2 — Guessing the next burst</h2>
+            <p>The OS can't know a burst before it runs, so real schedulers <b>predict</b> it from the past: <b>τ<sub>n+1</sub> = α·t<sub>n</sub> + (1 − α)·τ<sub>n</sub></b>. Type the actual burst lengths and drag α.</p>
+            <div class="cs-lab">
+              <div class="sj-row">
+                <label>Actual bursts t<sub>n</sub> <input type="text" id="sj-t" value="6 4 6 4 13 13 13" /></label>
+                <label>τ<sub>0</sub> <input type="number" id="sj-t0" min="0" max="50" value="10" /></label>
+                <label>α <input type="range" id="sj-a" min="0" max="1" step="0.05" value="0.5" /> <b id="sj-av" class="mono">0.50</b></label>
+              </div>
+              <div class="cs-scroll"><svg id="sj-ch" class="sj-ch" viewBox="0 0 640 220" style="min-width:500px" role="img" aria-label="Predicted versus actual bursts"></svg></div>
+              <div class="cs-scroll"><table class="sj-tbl" id="sj-tbl"></table></div>
+              <div class="cs-log" id="sj-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · SJF rule</h3><p>Among processes that have <b>arrived</b>, run the one with the <b>smallest burst time</b>. Tie → FCFS. Non-preemptive.</p></div>
+              <div class="cs-idea"><h3>2 · Why it's "optimal"</h3><p>Moving a short job ahead of a long one saves the short job more waiting than it costs the long one. So SJF gives the <b>minimum average waiting time</b> among non-preemptive algorithms.</p></div>
+              <div class="cs-idea"><h3>3 · SRTF = preemptive SJF</h3><p>At <b>every arrival</b>, compare the newcomer's burst with the <b>remaining</b> time of the running process. Smaller wins the CPU. It gives the lowest average WT and TAT of all.</p></div>
+              <div class="cs-idea"><h3>4 · Three problems</h3><p>Burst times are <b>unknown in advance</b>; long jobs can <b>starve</b>; it is <b>unfair</b> to long jobs. HRRN and aging are the fixes.</p></div>
+              <div class="cs-idea"><h3>5 · Predicting bursts</h3><p>Exponential averaging: α = 0 ignores history entirely except τ₀; α = 1 trusts only the last burst; α = ½ is the usual balance.</p></div>
+              <div class="cs-idea"><h3>6 · The opposites: LJF, LRTF</h3><p>Longest Job First and Longest Remaining Time First pick the <i>largest</i>. They are exam favourites (GATE 2006) but terrible for waiting time.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Same data, three answers (from the notes)</h3>
+            <div class="cs-scroll">
+              <table class="sj-cmp" id="sj-cmp"></table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>When most work is short (clicks, key presses, small requests), finishing short jobs quickly makes the whole system feel faster and frees memory sooner.</div>
+              <div><b>Practical use</b>Batch clusters let users declare a runtime and backfill short jobs into gaps. Web servers and databases often serve quick queries ahead of heavy reports. "Express counters" in supermarkets are SJF for humans.</div>
+              <div><b>In a real system</b>No general-purpose OS runs pure SJF, because bursts are unknown. Instead, interactive (I/O-bound) threads with short bursts get favoured: Linux's EEVDF gives tasks that sleep a lot an earlier virtual deadline, and macOS/Windows boost threads that just woke from I/O — SJF's idea, using history instead of knowledge.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Running SJF in burst order regardless of arrival.</b> Only processes that have already arrived can be chosen. At t = 0 in GATE 2014, P1 (BT 12) is the only one there, so it starts.</li>
+              <li><b>Drawing FCFS and calling it SJF.</b> The notebook's p.24 "SJF" chart was really FCFS order (P1 → P2 → … → P6). At t = 6 SJF must pick P3 (BT 1), then P5, P4, P6, P2.</li>
+              <li><b>Comparing with the original burst in SRTF.</b> Compare the newcomer with the running process's <b>remaining</b> time.</li>
+              <li><b>"SRTF checks every time unit."</b> It only needs to re-decide at arrivals and completions — the running job's remaining time only goes down. (LRTF is different: it does need to re-check every unit.)</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>SJF: smallest BT among arrived, tie FCFS, non-preemptive, min avg WT (non-preemptive).</li>
+              <li>SRTF: smallest remaining time, re-decide at each arrival, preemptive, lowest avg WT/TAT overall.</li>
+              <li>Problems: burst unknown, starvation, unfair to long jobs.</li>
+              <li>Prediction: τ<sub>n+1</sub> = α·t<sub>n</sub> + (1 − α)·τ<sub>n</sub>.</li>
+              <li>GATE: 2014 SRTF avg WT 5.5 · 2016 SRTF avg TAT 8.25 · 2017 SRTF avg WT 3.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Every numerical answer is recomputed by this page's engine (load the matching preset in Lab 1 to watch it).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2014","q":"An operating system uses SRTF scheduling. P1 (AT 0, BT 12), P2 (AT 2, BT 4), P3 (AT 3, BT 6), P4 (AT 8, BT 5). The average waiting time (in ms) of the processes is ____.","options":["4.5","5.0","5.5","6.5"],"answer":2,"solution":["Gantt: P1 0–2, P2 2–6, P3 6–12, P4 12–17, P1 17–27.","WT = 15, 0, 3, 4 → 22 / 4 = <b>5.5</b>."]},
+ {"exam":"GATE CS","label":"GATE CS 2016","q":"Preemptive shortest remaining time first scheduling: P1 (AT 0, BT 10), P2 (AT 3, BT 6), P3 (AT 7, BT 1), P4 (AT 8, BT 3). The average turnaround time (in ms) is ____.","options":["7.75","8.25","8.75","9.50"],"answer":1,"solution":["Gantt: P1 0–3, P2 3–7, P3 7–8, P2 8–10, P4 10–13, P1 13–20.","TAT = 20, 7, 1, 5 → 33 / 4 = <b>8.25</b>."]},
+ {"exam":"GATE CS","label":"GATE CS 2017","q":"Preemptive SRTF: P1 (AT 0, BT 7), P2 (AT 3, BT 3), P3 (AT 5, BT 5), P4 (AT 6, BT 2). The average waiting time across all processes is ____.","options":["2.5","3","3.5","4"],"answer":1,"solution":["Gantt: P1 0–3, P2 3–6, P4 6–8, P1 8–12, P3 12–17.","WT = 5, 0, 7, 0 → 12 / 4 = <b>3</b>."]},
+ {"exam":"GATE CS","label":"GATE CS 2015","q":"A (AT 0, BT 3), B (AT 1, BT 6), C (AT 4, BT 4), D (AT 6, BT 2). Which gives the lowest average turnaround time?","options":["FCFS","Non-preemptive SJF","Shortest Remaining Time","Round Robin, quantum 2"],"answer":2,"solution":["Avg TAT: FCFS 7.25, SJF 6.75, <b>SRT 6.25</b>, RR(2) 8.25."]},
+ {"exam":"GATE CS","label":"GATE CS 2006","q":"Three processes with ids 0, 1, 2 have CPU bursts 2, 4 and 8, all arriving at time 0. Scheduling is Longest Remaining Time First (LRTF), ties broken in favour of the lowest process id. The average turnaround time is","options":["13","14","15","16"],"answer":0,"solution":["LRTF keeps switching to whichever has the most left; the three end up finishing at t = 12, 13 and 14 (P0, P1, P2).","Average TAT = (12 + 13 + 14) / 3 = <b>13</b>. Choose LRTF in Lab 1 with bursts 2, 4, 8 to watch it."]},
+ {"exam":"GATE CS","label":"GATE CS 2010","q":"Which statements are true? I. SRTF scheduling may cause starvation. II. Preemptive scheduling may cause starvation. III. Round robin is better than FCFS in terms of response time.","options":["I only","I and III only","II and III only","I, II and III"],"answer":3,"solution":["A long job under SRTF can lose to new short jobs forever (I, II). RR gives quicker first response than FCFS (III)."]},
+ {"exam":"Practice","label":"Practice","q":"Exponential averaging with α = 0.5 and τ₀ = 10. The first actual burst is 6. What is the predicted next burst τ₁?","options":["6","8","10","16"],"answer":1,"solution":["τ₁ = α·t₀ + (1 − α)·τ₀ = 0.5 × 6 + 0.5 × 10 = <b>8</b>. (Lab 2's first row shows the same.)"]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"P1 (AT 0, BT 6), P2 (1, 4), P3 (2, 1), P4 (3, 2), P5 (4, 1), P6 (5, 3). Average waiting time under SRTF is","options":["3.33","4.83","6.50","5.00"],"answer":0,"solution":["SRTF Gantt: P1 0–1, P2 1–2, P3 2–3, P4 3–5, P5 5–6, P2 6–9, P6 9–12, P1 12–17.","WT = 11, 4, 0, 0, 1, 4 = 20 → 20 / 6 ≈ <b>3.33</b>. (SJF gives 4.83, FCFS 6.50.)"]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which scheduling algorithm gives the minimum average waiting time for a given set of processes (all known in advance)?","options":["FCFS","Round Robin","Shortest Job First","Priority"],"answer":2,"solution":["SJF (and its preemptive form SRTF) minimise average waiting time."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS || !window.CSSched) return setTimeout(start, 30);
+          var esc = CS.esc, S = CSSched;
+          /* hero drawn by the engine */
+          var J = [{ n: "P1", at: 0, bt: 30 }, { n: "P2", at: 0, bt: 5 }, { n: "P3", at: 0, bt: 5 }];
+          var F = S.run(J, "fcfs"), Sj = S.run(J, "sjf"), g = "", unit = 520 / 40;
+          [[F, 30, "FCFS"], [Sj, 110, "SJF"]].forEach(function (r) {
+            g += '<text x="10" y="' + (r[1] + 20) + '" style="font-weight:700">' + r[2] + "</text>";
+            r[0].segs.forEach(function (s, k) {
+              var x = 110 + s.s * unit, w = (s.e - s.s) * unit, cls = s.p === "P1" ? "sch-c1" : s.p === "P2" ? "sch-c0" : "sch-c2";
+              g += '<rect class="' + cls + '" x="' + x + '" y="' + r[1] + '" width="' + (w - 1) + '" height="30" rx="4"/><text x="' + (x + w / 2) + '" y="' + (r[1] + 20) + '" text-anchor="middle" style="fill:var(--c-on-fill);font-weight:700;font-size:12px">' + s.p + "</text>";
+            });
+            g += '<text x="110" y="' + (r[1] + 48) + '" style="font-size:12px">waits ' + r[0].rows.map(function (x) { return x.wt; }).join(", ") + " → average " + S.fmt(r[0].avg.wt) + "</text>";
+          });
+          document.getElementById("sj-hero").insertAdjacentHTML("beforeend", g);
+
+          var G14 = [{ n: "P1", at: 0, bt: 12 }, { n: "P2", at: 2, bt: 4 }, { n: "P3", at: 3, bt: 6 }, { n: "P4", at: 8, bt: 5 }];
+          var NOTE = [{ n: "P1", at: 0, bt: 6 }, { n: "P2", at: 1, bt: 4 }, { n: "P3", at: 2, bt: 1 }, { n: "P4", at: 3, bt: 2 }, { n: "P5", at: 4, bt: 1 }, { n: "P6", at: 5, bt: 3 }];
+          S.lab(document.getElementById("sj-lab"), {
+            algos: ["sjf", "srtf", "ljf", "lrtf"], algo: "srtf", procs: G14,
+            presets: {
+              "GATE 2014 (SRTF, avg WT 5.5)": { procs: G14, algo: "srtf" },
+              "GATE 2016 (SRTF, avg TAT 8.25)": { procs: [{ n: "P1", at: 0, bt: 10 }, { n: "P2", at: 3, bt: 6 }, { n: "P3", at: 7, bt: 1 }, { n: "P4", at: 8, bt: 3 }], algo: "srtf" },
+              "GATE 2017 (SRTF, avg WT 3)": { procs: [{ n: "P1", at: 0, bt: 7 }, { n: "P2", at: 3, bt: 3 }, { n: "P3", at: 5, bt: 5 }, { n: "P4", at: 6, bt: 2 }], algo: "srtf" },
+              "GATE 2006 (LRTF, avg TAT 13)": { procs: [{ n: "P0", at: 0, bt: 2 }, { n: "P1", at: 0, bt: 4 }, { n: "P2", at: 0, bt: 8 }], algo: "lrtf" },
+              "Notes p.22 (six processes)": { procs: NOTE, algo: "srtf" },
+              "Notes p.19 SJF (seven processes)": { procs: [{ n: "P1", at: 0, bt: 6 }, { n: "P2", at: 0, bt: 3 }, { n: "P3", at: 1, bt: 4 }, { n: "P4", at: 2, bt: 2 }, { n: "P5", at: 3, bt: 1 }, { n: "P6", at: 4, bt: 5 }, { n: "P7", at: 6, bt: 2 }], algo: "sjf" }
+            }
+          });
+          /* comparison table from the engine */
+          var rows = [["FCFS", "fcfs"], ["SJF", "sjf"], ["SRTF", "srtf"]].map(function (a) {
+            var r = S.run(NOTE, a[1]);
+            return "<tr><td><b>" + a[0] + "</b></td><td>" + r.sum.tat + "/6 = " + S.fmt(r.avg.tat) + "</td><td>" + r.sum.wt + "/6 = " + S.fmt(r.avg.wt) + "</td><td>" + r.segs.map(function (s) { return s.p; }).join(" → ") + "</td></tr>";
+          }).join("");
+          document.getElementById("sj-cmp").innerHTML = "<tr><th>Algorithm</th><th>Avg TAT</th><th>Avg WT</th><th>Order on the CPU</th></tr>" + rows;
+
+          /* exponential averaging */
+          var tIn = document.getElementById("sj-t"), t0In = document.getElementById("sj-t0"), aIn = document.getElementById("sj-a");
+          function pred() {
+            var ts = tIn.value.trim().split(/[\s,]+/).map(Number).filter(function (x) { return x >= 0 && x < 100; }).slice(0, 12);
+            var a = Number(aIn.value), tau = [Math.max(0, Number(t0In.value) || 0)];
+            document.getElementById("sj-av").textContent = a.toFixed(2);
+            ts.forEach(function (t, i) { tau.push(a * t + (1 - a) * tau[i]); });
+            var max = Math.max.apply(null, ts.concat(tau).concat([1])), W = 600, H = 190, left = 36, n = Math.max(ts.length + 1, 2), bw = (W - left) / n, g = "";
+            [0, 0.5, 1].forEach(function (f) { var y = H - f * (H - 20); g += '<line class="grid" x1="' + left + '" y1="' + y + '" x2="' + W + '" y2="' + y + '"/><text class="muted" x="' + (left - 4) + '" y="' + (y + 4) + '" text-anchor="end">' + S.fmt(max * f) + "</text>"; });
+            ts.forEach(function (t, i) { var h = t / max * (H - 20); g += '<rect class="act" x="' + (left + i * bw + bw * 0.25) + '" y="' + (H - h) + '" width="' + bw * 0.5 + '" height="' + h + '" rx="3"/><text class="muted" x="' + (left + i * bw + bw / 2) + '" y="' + (H + 14) + '" text-anchor="middle">n=' + i + "</text>"; });
+            var d = "";
+            tau.forEach(function (v, i) { var x = left + i * bw + bw / 2, y = H - v / max * (H - 20); d += (i ? " L" : "M") + x + "," + y; g += '<circle class="pdot" cx="' + x + '" cy="' + y + '" r="4"/>'; });
+            g += '<path class="pred" d="' + d + '"/>';
+            g += '<text x="' + left + '" y="12" class="muted">bars = actual burst tₙ · orange line = prediction τₙ</text>';
+            document.getElementById("sj-ch").innerHTML = g;
+            document.getElementById("sj-tbl").innerHTML = "<tr><th>n</th><th>τₙ (guess)</th><th>tₙ (actual)</th><th>τₙ₊₁ = α·tₙ + (1 − α)·τₙ</th></tr>" + ts.map(function (t, i) {
+              return "<tr><td>" + i + "</td><td>" + S.fmt(tau[i]) + "</td><td>" + t + "</td><td>" + a.toFixed(2) + "×" + t + " + " + (1 - a).toFixed(2) + "×" + S.fmt(tau[i]) + " = <b>" + S.fmt(tau[i + 1]) + "</b></td></tr>";
+            }).join("");
+            var errs = ts.map(function (t, i) { return Math.abs(t - tau[i]); }), mae = errs.reduce(function (x, y) { return x + y; }, 0) / Math.max(errs.length, 1);
+            document.getElementById("sj-log").innerHTML = "Next predicted burst: <b>" + S.fmt(tau[tau.length - 1]) + "</b>. Average guessing error so far: <b>" + S.fmt(mae) + "</b>. " +
+              (a === 0 ? "α = 0: the guess never changes from τ₀ — history is ignored." : a === 1 ? "α = 1: the guess is always just the last burst." : "Smaller α reacts slowly but smooths noise; larger α reacts fast to change.");
+          }
+          [tIn, t0In, aIn].forEach(function (x) { x.addEventListener("input", pred); });
+          pred();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
