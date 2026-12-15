@@ -44,9 +44,11 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - 2026-12-16 R1: cs/ scaffold (roadmap, catalog with 114 topics, shared CSS/JS, hub + 7 subject indexes).
 - 2026-12-16 R2: 13 OS pages built and verified — kernel-shell-system-calls, user-mode-kernel-mode, os-structures,
   types-of-os, process-and-pcb, process-states-schedulers, context-switch, cpu-scheduling-basics, fcfs, sjf-srtf,
-  priority-scheduling, round-robin, hrrn, multilevel-queues (own MLFQ simulator inline) — plus `cs/assets/sched.js`.
+  priority-scheduling, round-robin, hrrn, multilevel-queues (own MLFQ simulator inline), real-time-scheduling
+  (RM/EDF simulator inline, port of gate-notes youtube/_shared/rt_sched.py) — plus `cs/assets/sched.js`.
   All commits local; **not pushed** (no push-ok.txt).
-- Next: os/real-time-scheduling (RM/EDF), then race-condition-critical-section … (see cs/ROADMAP.md).
+- Next: os/race-condition-critical-section, software-sync-peterson, … (see cs/ROADMAP.md).
+- Gotcha: `CS.Stepper` renders once in its constructor — create it only after the data its render() reads exists.
 
 ## Verified (and how)
 - Engine: node script compared `CSSched.run` with the notes' Python simulator on 21 notebook + GATE cases
