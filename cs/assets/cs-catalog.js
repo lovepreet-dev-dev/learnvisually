@@ -140,8 +140,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "multilevel-queues",
    "title": "Multilevel Queues",
-   "summary": "",
-   "built": false
+   "summary": "Watch processes sink from q=8 to q=16 to FCFS, get preempted by newcomers, and rise with aging.",
+   "built": true
   },
   {
    "subject": "os",

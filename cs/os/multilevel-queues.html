@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multilevel Queues — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Multilevel queue and multilevel feedback queue scheduling, animated: watch processes sink from an 8-unit queue to a 16-unit queue to FCFS, get preempted by newcomers, and rise again with aging." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/multilevel-queues.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Multilevel Queues — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Multilevel queue and multilevel feedback queue scheduling, animated: watch processes sink from an 8-unit queue to a 16-unit queue to FCFS, get preempted by newcomers, and rise again with aging." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/multilevel-queues.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multilevel Queues — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Multilevel queue and multilevel feedback queue scheduling, animated: watch processes sink from an 8-unit queue to a 16-unit queue to FCFS, get preempted by newcomers, and rise again with aging." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216e" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .ml-q0 { fill: var(--accent-soft); } .ml-q1 { fill: var(--warm-soft); } .ml-q2 { fill: var(--surface-sunk); }
+      .ml-l0 { fill: var(--c-a); } .ml-l1 { fill: var(--c-b); } .ml-l2 { fill: var(--c-d); }
+      .ml-lbl { fill: var(--c-on-fill) !important; font-size: 11px; font-weight: 700; }
+      .ml-muted { fill: var(--muted) !important; font-size: 11px; }
+      .ml-tok { stroke: var(--surface); stroke-width: 2; }
+      .ml-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .ml-in { border-collapse: collapse; font-size: .9rem; }
+      .ml-in td, .ml-in th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+      .ml-in th { color: var(--muted); font-weight: 600; }
+      .ml-out { width: 100%; border-collapse: collapse; font-size: .9rem; margin-top: 8px; }
+      .ml-out td, .ml-out th { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+      .ml-out th { color: var(--muted); font-weight: 600; }
+      .ml-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ml-cmp th, .ml-cmp td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .ml-cmp th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="multilevel-queues">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 14</div>
+        <h1>Multilevel Queues</h1>
+        <p class="page-lead">Why pick one algorithm when you can have several? Split the ready queue into levels — quick turns for interactive work, long turns for heavy work — and let the scheduler learn which job belongs where.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine an airport check-in</h2>
+            <div class="cs-story">
+              <p>An airport has separate counters: business class, web check-in bag drop, and the long economy line. Business passengers never stand in the economy line — each group has its own queue and its own rules. That is a <b>multilevel queue</b>.</p>
+              <p>Now imagine a smarter airport. Everyone starts at a fast "quick help" counter with a 2-minute limit. If your problem takes longer, you're sent to a desk with 10-minute slots, and if it's still not solved, to the back office that handles you fully. Someone stuck too long in the back office gets moved forward again.</p>
+              <p>Moving people between queues based on how they behave is a <b>multilevel feedback queue</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 220" role="img" aria-labelledby="ml-hero-t">
+                <title id="ml-hero-t">Three queues: quantum 8 at the top, quantum 16 in the middle, FCFS at the bottom. A process that uses its whole quantum drops one level; aging lifts long-waiting processes up.</title>
+                <rect class="ml-q0" x="40" y="20" width="420" height="46" rx="10" /><text x="56" y="48" style="font-weight:700">Queue 0 · RR, q = 8</text><text x="300" y="48" class="ml-muted">highest priority, new arrivals</text>
+                <rect class="ml-q1" x="40" y="86" width="420" height="46" rx="10" /><text x="56" y="114" style="font-weight:700">Queue 1 · RR, q = 16</text><text x="300" y="114" class="ml-muted">runs only if Q0 is empty</text>
+                <rect class="ml-q2" x="40" y="152" width="420" height="46" rx="10" /><text x="56" y="180" style="font-weight:700">Queue 2 · FCFS</text><text x="300" y="180" class="ml-muted">runs only if Q0, Q1 empty</text>
+                <circle cx="590" cy="110" r="44" style="fill: var(--accent)" /><text x="590" y="115" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700">CPU</text>
+                <path d="M460,43 L548,92 M460,109 L546,110 M460,175 L548,128" style="stroke: var(--muted); stroke-width: 1.5; fill:none" />
+                <path d="M20,43 C5,60 5,95 38,109" style="stroke: var(--warm); stroke-width: 2.5; fill:none" /><text x="0" y="82" style="font-size:11px">used</text><text x="0" y="95" style="font-size:11px">all 8?</text>
+                <path d="M20,109 C5,128 5,160 38,175" style="stroke: var(--warm); stroke-width: 2.5; fill:none" />
+                <path d="M478,175 C500,140 500,70 470,48" style="stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 4; fill:none" /><text x="486" y="78" style="font-size:11px">aging ↑</text>
+              </svg>
+              <figcaption>Feedback: a process that burns its full quantum is probably CPU-bound, so it sinks; short interactive bursts stay on top. Aging stops the bottom queue from starving.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-mlfq">
+            <h2>Lab 1 — Multilevel feedback queue</h2>
+            <p>Three queues as in the notes: Q0 round robin (q0), Q1 round robin (q1), Q2 FCFS. Higher queues always win; a newcomer in Q0 preempts a job from a lower queue. Step through and watch tokens sink (and rise, with aging).</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ml-row">
+                <label>q0 <input type="number" id="ml-q0" min="1" max="20" value="8" /></label>
+                <label>q1 <input type="number" id="ml-q1" min="1" max="40" value="16" /></label>
+                <label><input type="checkbox" id="ml-age" /> aging: promote after waiting</label>
+                <label><input type="number" id="ml-a" min="2" max="60" value="10" /> units</label>
+              </div>
+              <div class="cs-scroll"><table class="ml-in" id="ml-in"></table></div>
+              <div class="cs-scroll"><svg id="ml-svg" viewBox="0 0 640 300" style="min-width:540px" role="img" aria-label="Queues and Gantt chart"></svg></div>
+              <div id="ml-step"></div>
+              <div class="cs-log" id="ml-log" aria-live="polite"></div>
+              <div class="cs-scroll"><table class="ml-out" id="ml-out"></table></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Multilevel queue (MLQ)</h3><p>Split the ready queue into several queues by process <b>type</b> — system, interactive (foreground), batch (background). A process stays in its queue <b>forever</b>.</p></div>
+              <div class="cs-idea"><h3>2 · Own algorithm per queue</h3><p>Each queue can use its own algorithm — e.g. RR for interactive, FCFS for batch, SJF for system processes.</p></div>
+              <div class="cs-idea"><h3>3 · Between the queues</h3><p><b>Fixed priority</b>: a lower queue runs only when all higher ones are empty (can starve batch). Or <b>time slicing</b>: e.g. 80% CPU to foreground, 20% to background.</p></div>
+              <div class="cs-idea"><h3>4 · Feedback (MLFQ)</h3><p>Processes <b>move</b>. A new process starts at the top (q = 8). Used the whole quantum? Down to q = 16. Still not done? Down to FCFS.</p></div>
+              <div class="cs-idea"><h3>5 · It learns the job type</h3><p>Short, interactive bursts finish within q0 and stay on top; CPU-hungry jobs sink. No burst time needs to be known in advance — the behaviour reveals it.</p></div>
+              <div class="cs-idea"><h3>6 · Aging</h3><p>A process that waits too long in a low queue is moved up, so MLFQ has <b>no starvation</b>. It is the most general — and most complex — scheduler.</p></div>
+            </div>
+            <h3 style="margin-top:26px">MLQ vs MLFQ</h3>
+            <div class="cs-scroll">
+              <table class="ml-cmp">
+                <tr><th></th><th>Multilevel queue</th><th>Multilevel feedback queue</th></tr>
+                <tr><td><b>Moving between queues</b></td><td>not allowed — permanent</td><td>allowed — down for CPU use, up for waiting</td></tr>
+                <tr><td><b>Queue chosen by</b></td><td>process type / property</td><td>observed behaviour</td></tr>
+                <tr><td><b>Starvation</b></td><td>possible in low queues</td><td>prevented by aging</td></tr>
+                <tr><td><b>Flexibility</b></td><td>less</td><td>most general, most complex</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A real machine runs a mix: typing, audio, compiling, backups. No single algorithm suits all of them; levels let each kind get the treatment it needs.</div>
+              <div><b>Practical use</b>Your keyboard and video call stay smooth while a big compile runs in the background: interactive threads sit in the fast, high-priority levels, the compiler sinks to the long-quantum levels.</div>
+              <div><b>In a real system</b>Windows uses 32 priority levels with round robin inside each and boosts threads after I/O (feedback). macOS/iOS group work into QoS classes (user-interactive, user-initiated, utility, background). Classic BSD and Solaris time-sharing classes are textbook MLFQs. Linux uses separate policy classes (deadline, real-time FIFO/RR, normal, idle) — a multilevel queue across classes.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"In MLQ a process can change queue."</b> No — that is MLFQ. MLQ assignment is permanent.</li>
+              <li><b>"Lower queues run in parallel with higher ones."</b> With fixed priority, a lower queue runs only when every higher queue is empty.</li>
+              <li><b>Demoting a process that blocked early.</b> Only a process that uses its <b>whole</b> quantum is pushed down; one that finishes or blocks earlier stays.</li>
+              <li><b>Forgetting preemption between levels.</b> A new arrival in Q0 takes the CPU from a job running in Q1 or Q2.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>MLQ: fixed queues by type, own algorithm per queue, no movement, starvation possible.</li>
+              <li>MLFQ: start at top (q = 8) → 16 → FCFS; full quantum used = demotion.</li>
+              <li>Higher queue always first; newcomers in Q0 preempt lower queues.</li>
+              <li>Aging moves long-waiting processes up → no starvation.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>We haven't verified an exact past-paper question for this topic yet, so these are <b>practice in exam style</b>; the numerical ones are computed by Lab 1.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"In which scheduling scheme can a process move between queues?","options":["Multilevel queue","Multilevel feedback queue","FCFS","Non-preemptive priority"],"answer":1,"solution":["MLFQ demotes processes that use their full quantum and promotes long-waiting ones (aging). In MLQ the assignment is permanent."]},
+ {"exam":"Practice","label":"Practice (notes setup)","q":"MLFQ with Q0 = RR (8), Q1 = RR (16), Q2 = FCFS. A single process with a 30-unit burst arrives alone. How long does it spend in Q2?","options":["0","6","14","22"],"answer":1,"solution":["8 units in Q0 (full quantum → demoted), 16 units in Q1 (full quantum → demoted), remaining 30 − 24 = <b>6</b> in Q2 (FCFS)."]},
+ {"exam":"Practice","label":"Practice","q":"Using the default Lab 1 data (q0 = 8, q1 = 16, aging off), at what time does P1 (AT 0, BT 30) complete?","options":["30","48","56","60"],"answer":3,"solution":["P1 keeps losing the CPU to newcomers in higher queues and, after sinking to Q2, runs only when Q0 and Q1 are empty.","The engine's schedule finishes P1 last, at <b>t = 60</b> (the total of all bursts, since the CPU is never idle). Step the lab to see each preemption."]},
+ {"exam":"Practice","label":"Practice","q":"Which mechanism prevents starvation in a multilevel feedback queue?","options":["Demotion","Aging (promotion)","Larger quanta in lower queues","FCFS in the last queue"],"answer":1,"solution":["Aging moves a process that has waited too long to a higher queue."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"In a multilevel queue scheduler, foreground (interactive) processes are typically scheduled with ____ and background (batch) processes with ____.","options":["FCFS, RR","RR, FCFS","SJF, priority","Priority, SJF"],"answer":1,"solution":["Interactive work needs quick response → round robin; batch work just needs to finish → FCFS."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The most general CPU-scheduling algorithm, which can be configured to behave like many others, is","options":["FCFS","Round robin","Multilevel feedback queue","SJF"],"answer":2,"solution":["With the number of queues, quanta, promotion and demotion rules as parameters, MLFQ can imitate RR, FCFS, priority and more."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          var procs = [{ n: "P1", at: 0, bt: 30 }, { n: "P2", at: 0, bt: 6 }, { n: "P3", at: 5, bt: 20 }, { n: "P4", at: 12, bt: 4 }];
+          var q0In = document.getElementById("ml-q0"), q1In = document.getElementById("ml-q1"), ageIn = document.getElementById("ml-age"), aIn = document.getElementById("ml-a");
+          function drawInputs() {
+            document.getElementById("ml-in").innerHTML = "<tr><th>Process</th><th>Arrival</th><th>Burst</th></tr>" + procs.map(function (p, i) {
+              return "<tr><td>" + p.n + '</td><td><input type="number" min="0" max="60" data-i="' + i + '" data-f="at" value="' + p.at + '" aria-label="' + p.n + ' arrival"></td><td><input type="number" min="1" max="60" data-i="' + i + '" data-f="bt" value="' + p.bt + '" aria-label="' + p.n + ' burst"></td></tr>';
+            }).join("");
+          }
+          /* unit-time simulation; returns segments with queue snapshots */
+          function simulate() {
+            var Q = [Math.max(1, Number(q0In.value) || 8), Math.max(1, Number(q1In.value) || 16)], aging = ageIn.checked, A = Math.max(2, Number(aIn.value) || 20);
+            var P = procs.map(function (p, i) { return { n: p.n, at: p.at, bt: p.bt, rem: p.bt, lvl: 0, used: 0, wait: 0, ct: -1, first: -1, i: i, arrived: false }; });
+            var qs = [[], [], []], run = null, t = 0, ticks = [], guard = 0;
+            var total = P.reduce(function (s, p) { return s + p.bt; }, 0) + Math.max.apply(null, P.map(function (p) { return p.at; })) + 5;
+            while (P.some(function (p) { return p.ct < 0; }) && guard++ < 1000) {
+              var ev = [];
+              P.forEach(function (p) { if (!p.arrived && p.at <= t) { p.arrived = true; qs[0].push(p); ev.push(p.n + " arrives → Q0"); } });
+              if (run) {
+                var higher = false;
+                for (var l = 0; l < run.lvl; l++) if (qs[l].length) higher = true;
+                if (higher) { ev.push(run.n + " is preempted by a higher queue → back of Q" + run.lvl); qs[run.lvl].push(run); run = null; }
+              }
+              if (!run) { for (l = 0; l < 3; l++) if (qs[l].length) { run = qs[l].shift(); ev.push("CPU takes " + run.n + " from Q" + l + (l < 2 ? " (quantum " + Q[l] + ", " + (Q[l] - run.used) + " left)" : " (FCFS, runs to the end)")); break; } }
+              var snap = qs.map(function (q) { return q.map(function (p) { return p.n; }); });
+              if (run) { if (run.first < 0) run.first = t; run.rem--; run.used++; run.wait = 0; }
+              ticks.push({ t: t, p: run ? run.n : null, lvl: run ? run.lvl : -1, ev: ev, qs: snap });
+              qs.forEach(function (q) { q.forEach(function (p) { p.wait++; }); });
+              t++;
+              if (run) {
+                if (run.rem === 0) { run.ct = t; ticks[ticks.length - 1].ev.push(run.n + " finishes at t = " + t); run = null; }
+                else if (run.lvl < 2 && run.used >= Q[run.lvl]) { ticks[ticks.length - 1].ev.push(run.n + " used its full quantum of " + Q[run.lvl] + " → demoted to Q" + (run.lvl + 1)); run.lvl++; run.used = 0; qs[run.lvl].push(run); run = null; }
+              }
+              if (aging) {
+                [1, 2].forEach(function (lv) {
+                  qs[lv].slice().forEach(function (p) {
+                    if (p.wait >= A) { qs[lv].splice(qs[lv].indexOf(p), 1); p.lvl = lv - 1; p.used = 0; p.wait = 0; qs[lv - 1].push(p); ticks[ticks.length - 1].ev.push("Aging: " + p.n + " waited " + A + " units → promoted to Q" + (lv - 1)); }
+                  });
+                });
+              }
+              if (t > total + 200) break;
+            }
+            /* merge ticks into segments */
+            var segs = [];
+            ticks.forEach(function (k) {
+              var last = segs[segs.length - 1];
+              if (last && last.p === k.p && last.lvl === k.lvl && !k.ev.some(function (e) { return /CPU takes|preempted|arrives/.test(e); })) { last.e = k.t + 1; last.ev = last.ev.concat(k.ev); }
+              else segs.push({ p: k.p, lvl: k.lvl, s: k.t, e: k.t + 1, ev: k.ev.slice(), qs: k.qs });
+            });
+            return { segs: segs, P: P, end: t };
+          }
+          var R;
+          function render(i) {
+            var segs = R.segs, cur = i > 0 ? segs[i - 1] : null, g = "";
+            var qsNow = cur ? cur.qs : [[], [], []];
+            ["Q0 · RR q=" + q0In.value, "Q1 · RR q=" + q1In.value, "Q2 · FCFS"].forEach(function (lbl, l) {
+              var y = 10 + l * 50;
+              g += '<rect class="ml-q' + l + '" x="0" y="' + y + '" width="440" height="40" rx="8"/><text x="10" y="' + (y + 25) + '" style="font-weight:700;font-size:12px">' + lbl + "</text>";
+              qsNow[l].forEach(function (n, k) { var idx = procs.map(function (p) { return p.n; }).indexOf(n); g += '<circle class="ml-tok sch-c' + idx + '" cx="' + (150 + k * 34) + '" cy="' + (y + 20) + '" r="14"/><text class="ml-lbl" x="' + (150 + k * 34) + '" y="' + (y + 24) + '" text-anchor="middle">' + esc(n) + "</text>"; });
+            });
+            g += '<circle cx="540" cy="85" r="44" style="fill:var(--surface-sunk);stroke:var(--line-strong)"/>';
+            if (cur && cur.p) { var ci = procs.map(function (p) { return p.n; }).indexOf(cur.p); g += '<circle class="ml-tok sch-c' + ci + '" cx="540" cy="85" r="24"/><text class="ml-lbl" x="540" y="89" text-anchor="middle">' + esc(cur.p) + '</text><text x="540" y="146" text-anchor="middle" class="ml-muted">from Q' + cur.lvl + "</text>"; }
+            else g += '<text x="540" y="89" text-anchor="middle" class="ml-muted">CPU</text>';
+            var unit = 620 / Math.max(R.end, 1), y0 = 180;
+            g += '<text x="0" y="' + (y0 - 6) + '" class="ml-muted">Gantt (colour = queue level)</text>';
+            for (var k = 0; k < i; k++) {
+              var s = segs[k]; if (!s.p) continue;
+              var x = 10 + s.s * unit, w = (s.e - s.s) * unit;
+              g += '<rect class="ml-l' + s.lvl + '" x="' + x + '" y="' + y0 + '" width="' + Math.max(w - 1, 1) + '" height="30" rx="3"/>';
+              if (w > 20) g += '<text class="ml-lbl" x="' + (x + w / 2) + '" y="' + (y0 + 19) + '" text-anchor="middle">' + esc(s.p) + "</text>";
+              g += '<text class="ml-muted" x="' + x + '" y="' + (y0 + 46) + '" text-anchor="middle">' + s.s + "</text>";
+            }
+            if (i > 0) g += '<text class="ml-muted" x="' + (10 + segs[i - 1].e * unit) + '" y="' + (y0 + 46) + '" text-anchor="middle">' + segs[i - 1].e + "</text>";
+            g += '<rect class="ml-l0" x="10" y="' + (y0 + 60) + '" width="14" height="10"/><text x="30" y="' + (y0 + 69) + '" class="ml-muted">Q0</text><rect class="ml-l1" x="70" y="' + (y0 + 60) + '" width="14" height="10"/><text x="90" y="' + (y0 + 69) + '" class="ml-muted">Q1</text><rect class="ml-l2" x="130" y="' + (y0 + 60) + '" width="14" height="10"/><text x="150" y="' + (y0 + 69) + '" class="ml-muted">Q2</text>';
+            document.getElementById("ml-svg").innerHTML = g;
+            document.getElementById("ml-log").innerHTML = cur ? "<b>t = " + cur.s + " → " + cur.e + ":</b> " + (cur.p ? "<b>" + esc(cur.p) + "</b> runs from Q" + cur.lvl + ". " : "CPU idle. ") + cur.ev.map(esc).join("; ") + "." +
+              (i === segs.length ? "<br><b>All done at t = " + R.end + ".</b>" : "") : "Edit the processes or quanta, then press <b>Step ▸</b>.";
+            var endT = cur ? cur.e : 0;
+            document.getElementById("ml-out").innerHTML = "<tr><th>Process</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th><th>RT</th><th>Lowest queue</th></tr>" + R.P.map(function (p) {
+              var f = p.ct > 0 && p.ct <= endT, lowest = Math.max.apply(null, R.segs.filter(function (s) { return s.p === p.n && s.s < endT; }).map(function (s) { return s.lvl; }).concat([0]));
+              return "<tr><td>" + p.n + "</td><td>" + p.at + "</td><td>" + p.bt + "</td><td>" + (f ? p.ct : "·") + "</td><td>" + (f ? p.ct - p.at : "·") + "</td><td>" + (f ? p.ct - p.at - p.bt : "·") + "</td><td>" + (f ? p.first - p.at : "·") + "</td><td>Q" + lowest + "</td></tr>";
+            }).join("");
+          }
+          R = simulate();
+          var st = new CS.Stepper(document.getElementById("ml-step"), { total: function () { return R.segs.length; }, render: render, speed: 1100 });
+          function redo() { R = simulate(); st.reset(); }
+          document.getElementById("ml-in").addEventListener("input", function (e) { var f = e.target.getAttribute("data-f"); if (!f) return; var v = Number(e.target.value); if (f === "bt" && !(v >= 1)) return; procs[Number(e.target.getAttribute("data-i"))][f] = v; redo(); });
+          [q0In, q1In, aIn].forEach(function (x) { x.addEventListener("input", redo); });
+          ageIn.addEventListener("change", redo);
+          drawInputs(); redo();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
