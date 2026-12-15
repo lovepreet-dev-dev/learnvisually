@@ -44,8 +44,9 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - 2026-12-16 R1: cs/ scaffold (roadmap, catalog with 114 topics, shared CSS/JS, hub + 7 subject indexes).
 - 2026-12-16 R2: 13 OS pages built and verified — kernel-shell-system-calls, user-mode-kernel-mode, os-structures,
   types-of-os, process-and-pcb, process-states-schedulers, context-switch, cpu-scheduling-basics, fcfs, sjf-srtf,
-  priority-scheduling, round-robin, hrrn — plus `cs/assets/sched.js`. All commits local; **not pushed** (no push-ok.txt).
-- Next: os/multilevel-queues, then real-time-scheduling, race-condition … (see cs/ROADMAP.md).
+  priority-scheduling, round-robin, hrrn, multilevel-queues (own MLFQ simulator inline) — plus `cs/assets/sched.js`.
+  All commits local; **not pushed** (no push-ok.txt).
+- Next: os/real-time-scheduling (RM/EDF), then race-condition-critical-section … (see cs/ROADMAP.md).
 
 ## Verified (and how)
 - Engine: node script compared `CSSched.run` with the notes' Python simulator on 21 notebook + GATE cases

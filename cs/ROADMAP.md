@@ -16,7 +16,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (67821c1) os/priority-scheduling — Priority Scheduling (os2)
 - [x] (f503996) os/round-robin — Round Robin (os2)
 - [x] (06d5893) os/hrrn — HRRN (os2)
-- [ ] os/multilevel-queues — Multilevel Queues (os2)
+- [x] (091b511) os/multilevel-queues — Multilevel Queues (os2)
 - [ ] os/real-time-scheduling — Real-time Scheduling (RM & EDF) (os2)
 - [ ] os/race-condition-critical-section — Race Condition & Critical Section (os2)
 - [ ] os/software-sync-peterson — Software Sync & Peterson (os2)
@@ -133,4 +133,4 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 ## Run log
 
 - 2026-12-16 00:35 · R1 · scaffold only (ROADMAP, catalog 114 topics, cs.css/cs.js with Stepper + PYQ widget, hub + 7 subject indexes, AGENTS.md, topbar links, sitemap) · stopped at usage limit before any topic page; next = os/kernel-shell-system-calls · checks: node --check OK, headless DOM render of hub/subject index only (no interactive browser check yet) · 5h usage 96% · pushed no (no push-ok.txt)
-- 2026-12-16 02:40 · R2 · 13 OS pages built (kernel-shell-system-calls … hrrn) + shared scheduling engine `cs/assets/sched.js` (port of notes sched.py, 21/21 notebook+GATE cases match) · stopped at 82% of the 5h window; next = os/multilevel-queues · checks per page: node --check, Claude Browser (labs stepped, numbers vs notes, PYQ clicks, dark theme, 375 px no overflow, console clean) · 5h usage 82% · pushed no (no push-ok.txt)
+- 2026-12-16 02:40 · R2 · 14 OS pages built (kernel-shell-system-calls … multilevel-queues) + shared scheduling engine `cs/assets/sched.js` (port of notes sched.py, 21/21 notebook+GATE cases match) · stopped at ~86% of the 5h window; next = os/real-time-scheduling (RM/EDF — notes os2 §9; rt_sched idea in youtube/_shared/rt_sched.py) · checks per page: node --check, Claude Browser (labs stepped, numbers vs notes, PYQ clicks, dark theme, 375 px no overflow, console clean) · 5h usage ~86% · pushed no (no push-ok.txt)
