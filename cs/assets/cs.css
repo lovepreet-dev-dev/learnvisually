@@ -142,3 +142,35 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
   .cs-figure { overflow-x: auto; padding: 12px; }
   .cs-figure svg { min-width: 540px; }
 }
+
+/* ---------- shared CPU-scheduling lab (cs/assets/sched.js) ---------- */
+.sch-lab { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); }
+.sch-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+.sch-lab select, .sch-lab input[type=number] { padding: 5px 6px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface-sunk); color: var(--ink); font: inherit; }
+.sch-lab input[type=number] { width: 64px; }
+.sch-alg1 { font-weight: 700; color: var(--accent-deep); }
+.sch-in, .sch-out { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.sch-in th, .sch-in td, .sch-out th, .sch-out td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: center; }
+.sch-in th, .sch-out th { color: var(--muted); font-weight: 600; }
+.sch-out tr.fin td { background: color-mix(in srgb, var(--ok) 8%, transparent); }
+.sch-del { border: 0; background: none; color: var(--faint); font-size: 1.1rem; cursor: pointer; }
+.sch-err { color: var(--danger); font-weight: 600; }
+.sch-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.sch-c0 { fill: var(--c-a); background: var(--c-a); } .sch-c1 { fill: var(--c-b); background: var(--c-b); }
+.sch-c2 { fill: var(--c-c); background: var(--c-c); } .sch-c3 { fill: var(--c-d); background: var(--c-d); }
+.sch-c4 { fill: var(--c-neutral); background: var(--c-neutral); } .sch-c5 { fill: var(--c-danger); background: var(--c-danger); }
+.sch-idle { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-dasharray: 3 3; }
+.sch-track { fill: none; stroke: var(--line); }
+.sch-gantt text { font-family: var(--body); }
+.sch-seglbl { fill: var(--c-on-fill); font-size: 12px; font-weight: 700; }
+.sch-seglbl.idle { fill: var(--muted); font-weight: 400; }
+.sch-tick { fill: var(--muted); font-size: 11px; font-family: var(--mono) !important; }
+.sch-new { animation: sch-grow .45s ease-out; transform-box: fill-box; transform-origin: left; }
+@keyframes sch-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.sch-queue { font-size: .9rem; color: var(--muted); margin: 8px 0 2px; min-height: 1.4em; }
+.sch-queue b { color: var(--ink); font-family: var(--mono); }
+.sch-avg { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: .88rem; }
+.sch-avg span { background: var(--surface-sunk); border-radius: 10px; padding: 6px 10px; }
+.sch-avg b { font-family: var(--mono); color: var(--accent-deep); }
+.sch-stepper { margin-top: 6px; }
+@media (max-width: 480px) { .sch-lab { padding: 14px; } }
