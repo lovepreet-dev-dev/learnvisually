@@ -147,8 +147,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "real-time-scheduling",
    "title": "Real-time Scheduling (RM & EDF)",
-   "summary": "",
-   "built": false
+   "summary": "Periodic tasks, utilization and the RM bound; watch RM miss a deadline that EDF meets.",
+   "built": true
   },
   {
    "subject": "os",
