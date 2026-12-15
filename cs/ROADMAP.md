@@ -3,19 +3,19 @@
 Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = notes folder in the gate-notes repo (`notes-src/<x>/`), or `(syllabus)` when no notebook covers it.
 
 ## Operating Systems
-- [ ] os/kernel-shell-system-calls — Kernel, Shell & System Calls (os1)
-- [ ] os/user-mode-kernel-mode — User Mode & Kernel Mode (os1)
-- [ ] os/os-structures — OS Structures (os1)
-- [ ] os/types-of-os — Types of Operating Systems (os1)
-- [ ] os/process-and-pcb — Process & PCB (os1)
-- [ ] os/process-states-schedulers — Process States & Schedulers (os1)
-- [ ] os/context-switch — Context Switch (os1)
-- [ ] os/cpu-scheduling-basics — CPU Scheduling Basics (os2)
-- [ ] os/fcfs — FCFS Scheduling (os2)
-- [ ] os/sjf-srtf — SJF & SRTF (os2)
-- [ ] os/priority-scheduling — Priority Scheduling (os2)
-- [ ] os/round-robin — Round Robin (os2)
-- [ ] os/hrrn — HRRN (os2)
+- [x] (bf0f29d) os/kernel-shell-system-calls — Kernel, Shell & System Calls (os1)
+- [x] (1d32154) os/user-mode-kernel-mode — User Mode & Kernel Mode (os1)
+- [x] (87bcdfe) os/os-structures — OS Structures (os1)
+- [x] (80ca7c8) os/types-of-os — Types of Operating Systems (os1)
+- [x] (1003623) os/process-and-pcb — Process & PCB (os1)
+- [x] (ceb31c0) os/process-states-schedulers — Process States & Schedulers (os1)
+- [x] (dca562a) os/context-switch — Context Switch (os1)
+- [x] (ce4b8d8) os/cpu-scheduling-basics — CPU Scheduling Basics (os2)
+- [x] (675f4e8) os/fcfs — FCFS Scheduling (os2)
+- [x] (8af8ac3) os/sjf-srtf — SJF & SRTF (os2)
+- [x] (67821c1) os/priority-scheduling — Priority Scheduling (os2)
+- [x] (f503996) os/round-robin — Round Robin (os2)
+- [x] (06d5893) os/hrrn — HRRN (os2)
 - [ ] os/multilevel-queues — Multilevel Queues (os2)
 - [ ] os/real-time-scheduling — Real-time Scheduling (RM & EDF) (os2)
 - [ ] os/race-condition-critical-section — Race Condition & Critical Section (os2)
@@ -133,3 +133,4 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 ## Run log
 
 - 2026-12-16 00:35 · R1 · scaffold only (ROADMAP, catalog 114 topics, cs.css/cs.js with Stepper + PYQ widget, hub + 7 subject indexes, AGENTS.md, topbar links, sitemap) · stopped at usage limit before any topic page; next = os/kernel-shell-system-calls · checks: node --check OK, headless DOM render of hub/subject index only (no interactive browser check yet) · 5h usage 96% · pushed no (no push-ok.txt)
+- 2026-12-16 02:40 · R2 · 13 OS pages built (kernel-shell-system-calls … hrrn) + shared scheduling engine `cs/assets/sched.js` (port of notes sched.py, 21/21 notebook+GATE cases match) · stopped at 82% of the 5h window; next = os/multilevel-queues · checks per page: node --check, Claude Browser (labs stepped, numbers vs notes, PYQ clicks, dark theme, 375 px no overflow, console clean) · 5h usage 82% · pushed no (no push-ok.txt)

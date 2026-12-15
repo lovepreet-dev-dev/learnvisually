@@ -25,6 +25,10 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - `cs/assets/cs.js` — injects topbar + breadcrumbs + theme toggle, subject sidebar, on-page contents
   (from `section[id] > h2`), prev/next among built topics, `CS.Stepper` (Step/Play/Pause/Reset/speed, ←/→),
   and the PYQ widget (renders `<script type="application/json" class="pyq-data">`).
+- `cs/assets/sched.js` — shared CPU-scheduling engine `CSSched.run(procs, algo, {q, high})` (fcfs, sjf, srtf, ljf,
+  lrtf, prio, prio-p, rr, hrrn) + `CSSched.lab(el, cfg)` widget (editable table, presets, animated Gantt, per-step
+  "why" log, CT/TAT/WT/RT table). Port of the notes' `notes-src/os2/sched.py`: same tie rules (key, then arrival, then
+  list order; RR queues new arrivals before the preempted process). Used by every scheduling page.
 - `cs/index.html` hub, `cs/<subject>/index.html` topic lists (subjects: os, dbms, algo, ds, toc, cd, coa),
   `cs/<subject>/<slug>.html` topic pages (body `data-cs-root="../../" data-cs-subject data-cs-slug`, content in `.cs-layout > .cs-main`).
 
@@ -37,8 +41,22 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   `~/.claude/scheduled-tasks/learnvisually-cs-pages/push-ok.txt` exists.
 
 ## Status
-- 2026-12-16: cs/ scaffold (roadmap, catalog with 114 topics, shared CSS/JS, hub + 7 subject indexes) committed
-  locally, not pushed. No topic page built yet. Next: os/kernel-shell-system-calls.
+- 2026-12-16 R1: cs/ scaffold (roadmap, catalog with 114 topics, shared CSS/JS, hub + 7 subject indexes).
+- 2026-12-16 R2: 13 OS pages built and verified — kernel-shell-system-calls, user-mode-kernel-mode, os-structures,
+  types-of-os, process-and-pcb, process-states-schedulers, context-switch, cpu-scheduling-basics, fcfs, sjf-srtf,
+  priority-scheduling, round-robin, hrrn — plus `cs/assets/sched.js`. All commits local; **not pushed** (no push-ok.txt).
+- Next: os/multilevel-queues, then real-time-scheduling, race-condition … (see cs/ROADMAP.md).
+
+## Verified (and how)
+- Engine: node script compared `CSSched.run` with the notes' Python simulator on 21 notebook + GATE cases
+  (Gantt + CT + RT identical); LRTF re-checked on GATE 2006 (avg TAT 13).
+- Every built page: `node --check` on extracted inline scripts; opened in the Claude Browser at localhost:4173 —
+  labs stepped to the end with numbers compared to the notes' worked examples / GATE answers, PYQ options and
+  solutions clicked, dark theme screenshot, 375 px width has no horizontal overflow, console clean.
+- Not checked: real phones/Safari; keyboard-only use beyond ←/→ in labs; AdSense rendering.
+- Page conventions: each topic page = hero + "Imagine" story + one SVG picture + 1–2 labs (CS.Stepper) +
+  idea cards + why/practical/real-system box + common mistakes (incl. notebook corrections) + recap + PYQs last.
+  Practice questions whose answers come from a lab state that in the solution, so the lab doubles as a check.
 
 ## Git
 Work on `main`, one commit per finished page, never rewrite history or force-push.
