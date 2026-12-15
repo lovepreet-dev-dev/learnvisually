@@ -56,8 +56,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "user-mode-kernel-mode",
    "title": "User Mode & Kernel Mode",
-   "summary": "",
-   "built": false
+   "summary": "Be the CPU: watch the mode bit flip on traps, interrupts and exceptions.",
+   "built": true
   },
   {
    "subject": "os",

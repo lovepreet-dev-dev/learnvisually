@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Mode &amp; Kernel Mode — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Dual mode made visual: run instructions as an app or as a driver, watch the mode bit flip on system calls, interrupts and exceptions, sort privileged instructions, and practise GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/user-mode-kernel-mode.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="User Mode &amp; Kernel Mode — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Dual mode made visual: run instructions as an app or as a driver, watch the mode bit flip on system calls, interrupts and exceptions, sort privileged instructions, and practise GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/user-mode-kernel-mode.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="User Mode &amp; Kernel Mode — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Dual mode made visual: run instructions as an app or as a driver, watch the mode bit flip on system calls, interrupts and exceptions, sort privileged instructions, and practise GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216d" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216c"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216c"></script>
+    <style>
+      .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .um-u { fill: var(--accent-soft); }
+      .um-k { fill: var(--warm-soft); }
+      .um-wave { fill: none; stroke: var(--accent); stroke-width: 3; }
+      .um-wave-k { fill: var(--warm-soft); }
+      .um-tick { stroke: var(--line); stroke-dasharray: 3 4; }
+      .um-dot { fill: var(--warm); }
+      .um-muted { fill: var(--muted) !important; font-size: 12px; }
+      .um-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .um-palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+      .um-palette button { font-family: var(--mono); font-size: .8rem; border: 1px dashed var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 4px 8px; cursor: pointer; }
+      .um-prog { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: .9rem; display: grid; gap: 4px; }
+      .um-prog li { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; border: 1px solid transparent; }
+      .um-prog li.cur { background: var(--accent-soft); border-color: var(--accent); }
+      .um-prog li.done { color: var(--muted); }
+      .um-prog li.dead { text-decoration: line-through; color: var(--faint); }
+      .um-prog .tag { margin-left: auto; font-family: var(--body); font-size: .74rem; padding: 2px 8px; border-radius: 999px; background: var(--surface-sunk); color: var(--muted); }
+      .um-prog .tag.p { background: var(--warm-soft); color: var(--warm); }
+      .um-prog .tag.e { background: color-mix(in srgb, var(--danger) 14%, transparent); color: var(--danger); }
+      .um-prog .tag.i { background: var(--accent-soft); color: var(--accent-deep); }
+      .um-prog button.x { border: 0; background: none; color: var(--faint); cursor: pointer; font-size: 1rem; }
+      .um-banner { margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-weight: 600; display: none; }
+      .um-banner.show { display: block; }
+      .um-banner.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+      .um-banner.app { background: var(--warm-soft); color: var(--warm); }
+      .um-banner.sys { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+      .um-sort { display: grid; gap: 8px; }
+      .um-sort .it { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+      .um-sort .it span { flex: 1 1 200px; }
+      .um-sort .it.right { border-color: var(--ok); }
+      .um-sort .it.wrong { border-color: var(--danger); }
+      .um-sort .it small { flex-basis: 100%; color: var(--muted); }
+      .um-score { font-family: var(--mono); color: var(--accent-deep); font-weight: 700; }
+      .um-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .um-cmp th, .um-cmp td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .um-cmp th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="user-mode-kernel-mode">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 2</div>
+        <h1>User Mode &amp; Kernel Mode</h1>
+        <p class="page-lead">One bit inside the CPU decides whether the code running right now may touch the hardware. Flip it, and you'll understand why an app crash is small but a driver crash takes down the whole computer.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine one mode for everyone</h2>
+            <div class="cs-story">
+              <p>At your bank branch, you fill a withdrawal slip at the counter. You never walk into the cash vault — only the cashier, with the key, may go in. That one rule is why a stranger in the queue cannot empty everybody's account.</p>
+              <p>Now imagine the vault had no lock and no cashier: every customer walks in and takes cash themselves. One mistake — or one thief — and the bank is ruined.</p>
+              <p>A CPU without dual mode is that unlocked vault. Any app could switch off the timer, rewrite another app's memory or format the disk. So the CPU has a <b>mode bit</b>: apps run in <b>user mode</b> (the counter), and only the kernel runs in <b>kernel mode</b> (the vault key).</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="um-hero" viewBox="0 0 680 250" role="img" aria-labelledby="um-hero-t">
+                <title id="um-hero-t">The mode bit is 1 while the app runs. A system call, an interrupt or an exception switches it to 0, the kernel handles it, then a return switches it back to 1.</title>
+                <rect class="um-u" x="0" y="0" width="680" height="110" rx="12" />
+                <rect class="um-k" x="0" y="130" width="680" height="110" rx="12" />
+                <text x="14" y="22" style="font-weight:700">User mode · mode bit = 1</text>
+                <text x="14" y="40" class="um-muted">apps: Word, Chrome, games — no direct hardware access</text>
+                <text x="14" y="228" style="font-weight:700">Kernel mode · mode bit = 0</text>
+                <text x="14" y="210" class="um-muted">kernel + drivers — may run privileged instructions</text>
+                <path id="um-path" d="M30,75 L180,75 L230,175 L430,175 L480,75 L650,75" fill="none" style="stroke: var(--accent); stroke-width: 3" />
+                <text x="160" y="125" class="um-muted">trap / interrupt / exception → bit 0</text>
+                <text x="440" y="125" class="um-muted">return → bit 1</text>
+                <text x="330" y="165" text-anchor="middle">kernel does the privileged work</text>
+                <circle class="um-dot" r="9">
+                  <animateMotion dur="4.5s" repeatCount="indefinite"><mpath href="#um-path" /></animateMotion>
+                </circle>
+              </svg>
+              <figcaption>The orange dot is the CPU. It spends most of its life up in user mode and dips into kernel mode only when the kernel is needed — then climbs straight back.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-cpu">
+            <h2>Lab 1 — Be the CPU: who may run this?</h2>
+            <p>Build a short program, choose whether it runs <b>as an app</b> (user mode) or <b>as a kernel driver</b> (kernel mode), and step through it. The square wave underneath records the mode bit after every step.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="um-row">
+                <label>Runs as
+                  <select id="um-as" style="width:auto">
+                    <option value="app">an app (starts in user mode, bit = 1)</option>
+                    <option value="drv">a kernel driver (kernel mode, bit = 0)</option>
+                  </select>
+                </label>
+                <label>Preset
+                  <select id="um-preset" style="width:auto">
+                    <option value="save">Save a file</option>
+                    <option value="cheat">App tries to cheat</option>
+                    <option value="bug">Buggy pointer</option>
+                    <option value="busy">Busy app + timer</option>
+                  </select>
+                </label>
+                <button type="button" class="cs-btn" id="um-clear">Clear</button>
+              </div>
+              <div class="um-palette" id="um-palette" aria-label="Add an instruction"></div>
+              <ol class="um-prog" id="um-prog"></ol>
+              <div id="um-step"></div>
+              <div class="cs-scroll"><svg id="um-wave" role="img" aria-label="Mode bit over time"></svg></div>
+              <div class="um-banner" id="um-banner" aria-live="polite"></div>
+              <div class="cs-log" id="um-log" aria-live="polite">Press <b>Step ▸</b>.</div>
+            </div>
+          </section>
+
+          <section id="lab-sort">
+            <h2>Lab 2 — Privileged or not?</h2>
+            <p>For each instruction, decide: may an ordinary app run it in user mode, or must it be <b>privileged</b> (kernel mode only)? The rule of thumb: if a careless app doing it could hurt <i>other</i> programs or the machine, it is privileged.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="um-row"><span>Score: <span class="um-score" id="um-score">0 / 0</span></span><button type="button" class="cs-btn" id="um-sort-reset">Shuffle &amp; restart</button></div>
+              <div class="um-sort" id="um-sort"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · One bit, two modes</h3><p>The CPU keeps a hardware <b>mode bit</b>. In the usual textbook convention <b>1 = user mode</b> and <b>0 = kernel mode</b> (also called supervisor, system or privileged mode).</p></div>
+              <div class="cs-idea"><h3>2 · Why bother?</h3><p>Protection. Apps run with limited power; only the trusted kernel may touch hardware, change memory maps or stop the timer.</p></div>
+              <div class="cs-idea"><h3>3 · Three ways down to kernel mode</h3><p><b>System call</b> (the app asks), <b>interrupt</b> (hardware asks: key press, timer, network packet) and <b>exception</b> (the app made a mistake: divide by zero, bad address). All three set the bit to 0.</p></div>
+              <div class="cs-idea"><h3>4 · Only one way back up</h3><p>The kernel runs a special <b>return-from-trap</b> instruction that sets the bit to 1 and resumes the app. That instruction is itself privileged — an app cannot "promote" itself.</p></div>
+              <div class="cs-idea"><h3>5 · Privileged instructions</h3><p>Set the timer, clear memory, disable interrupts, do I/O, change memory-management registers. Tried in user mode, the CPU refuses and traps to the kernel as an illegal instruction.</p></div>
+              <div class="cs-idea"><h3>6 · Mode switch is cheap, context switch is not</h3><p>A mode switch only flips the bit and jumps. A context switch already happens in kernel mode and also saves one PCB and loads another — so it costs more (GATE 2011).</p></div>
+            </div>
+            <h3 style="margin-top:26px">Side by side</h3>
+            <div class="cs-scroll">
+              <table class="um-cmp">
+                <tr><th></th><th>User mode</th><th>Kernel mode</th></tr>
+                <tr><td><b>Mode bit</b></td><td>1</td><td>0</td></tr>
+                <tr><td><b>Who runs here</b></td><td>apps, the shell, libraries</td><td>the kernel, device drivers</td></tr>
+                <tr><td><b>Hardware access</b></td><td>none directly — must ask by system call</td><td>full</td></tr>
+                <tr><td><b>Memory it can touch</b></td><td>only its own address space</td><td>all memory</td></tr>
+                <tr><td><b>If the code crashes</b></td><td>only that app dies ("quit unexpectedly")</td><td>whole system stops (Blue Screen / kernel panic)</td></tr>
+                <tr><td><b>x86 name</b></td><td>ring 3</td><td>ring 0</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Without it, one buggy or malicious program could freeze, spy on or destroy every other program and the OS itself.</div>
+              <div><b>Practical use</b>It is why Chrome can crash while Spotify keeps playing, why a website cannot read your disk, and why antivirus and anti-cheat software ship kernel drivers — they need ring 0 to see everything.</div>
+              <div><b>In a real system</b>x86 CPUs have rings 0–3 (Windows, Linux and macOS use only 0 and 3); ARM has EL0 (apps) and EL1 (kernel). On a Mac, Activity Monitor's CPU tab shows <b>User</b> vs <b>System</b> time; on Linux, <code>time ./prog</code> prints <code>user</code> and <code>sys</code>. In July 2024 one faulty CrowdStrike kernel driver crashed about 8.5 million Windows PCs — a kernel-mode bug takes everything down.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Kernel mode = the admin / root user."</b> No. A program run by root or Administrator still runs in <b>user mode</b>; it just has more permissions to <i>ask</i> for. Mode is a CPU state, not a user account.</li>
+              <li><b>"Issuing a trap is privileged."</b> No — the trap (syscall) instruction must be allowed in user mode, or apps could never ask for anything. Reading the clock is also allowed.</li>
+              <li><b>"The kernel shows the 'Do you want to save?' prompt."</b> No. That dialog is the app's own code in user space. The kernel's job is to enforce permissions, e.g. refuse writes to protected system folders.</li>
+              <li><b>"A context switch is cheaper than a mode switch."</b> No, it's the other way round: a context switch includes a mode switch plus saving and loading PCBs.</li>
+              <li><b>"Bit 0 = user mode."</b> In the standard textbook (and GATE) convention, user = 1, kernel = 0. Read the question carefully if it defines its own convention.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Dual mode = hardware protection via a mode bit: user = 1, kernel = 0.</li>
+              <li>Into kernel mode: system call, interrupt, exception. Back: return-from-trap (privileged).</li>
+              <li>Privileged: set timer, clear memory, disable interrupts, I/O, change MMU registers, switch user → kernel.</li>
+              <li>Non-privileged: read clock, issue trap, ordinary arithmetic and logic.</li>
+              <li>Privileged instruction in user mode → hardware traps it as illegal; the OS usually kills the app.</li>
+              <li>Mode switch &lt; context switch (GATE 2011).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2011","q":"Let the time taken to switch between user mode and kernel mode be t1, and the time taken to switch between two processes be t2. Which of the following is TRUE?","options":["t1 &gt; t2","t1 = t2","t1 &lt; t2","Nothing can be said about the relation between t1 and t2"],"answer":2,"solution":["A process (context) switch is done by the kernel, so it already contains a user → kernel mode switch.","On top of that it saves the old process's PCB and loads the new one.","So t1 &lt; t2."]},
+ {"exam":"GATE CS","label":"GATE CS 2001","q":"A CPU has two modes — privileged and non-privileged. In order to change the mode from privileged to non-privileged,","options":["a hardware interrupt is needed","a software interrupt is needed","a privileged instruction (which does not generate an interrupt) is needed","a non-privileged instruction (which does not generate an interrupt) is needed"],"answer":2,"solution":["Going <i>down</i> into privileged mode needs an interrupt or trap.","Going <i>back up</i> to user mode is done by the kernel itself with a special instruction (return-from-trap / iret / sysret).","That instruction must be privileged — otherwise any user program could fiddle with the mode — and it does not raise an interrupt."]},
+ {"exam":"Practice","label":"Practice","q":"Which of these instructions may run in <b>user mode</b>?","options":["Set the value of the timer","Read the clock","Disable interrupts","Clear all of memory"],"answer":1,"solution":["Reading the clock cannot hurt anyone, so it is non-privileged.","Setting the timer (could stop the OS from ever getting the CPU back), disabling interrupts and clearing memory are privileged."]},
+ {"exam":"Practice","label":"Practice","q":"A user-mode program executes a privileged instruction. What happens?","options":["The instruction runs normally","The CPU switches to kernel mode and runs it for the program","The hardware does not execute it and traps to the OS as an illegal instruction","The computer reboots"],"answer":2,"solution":["The CPU checks the mode bit before a privileged instruction.","In user mode it refuses and raises an exception; the kernel then usually terminates the program."]},
+ {"exam":"Practice","label":"Practice","q":"Which of these does NOT switch the CPU from user mode to kernel mode?","options":["A system call","A timer interrupt","A divide-by-zero exception","A function call to strlen()"],"answer":3,"solution":["System calls, interrupts and exceptions are the three ways into kernel mode.","strlen() is an ordinary function in user space — no mode switch."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"In the usual convention, the mode bit value when the CPU is executing the operating system kernel is","options":["0","1","2","It has no mode bit"],"answer":0,"solution":["Kernel (supervisor) mode = 0, user mode = 1."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Kernel mode is also known as","options":["Protected user mode","Supervisor (privileged) mode","Safe mode","Real mode"],"answer":1,"solution":["Kernel mode = supervisor mode = system mode = privileged mode.","(Safe mode and real mode mean different things.)"]},
+ {"exam":"Practice","label":"Practice","q":"Why does a bug in a device driver usually crash the whole computer while a bug in an app does not?","options":["Drivers are written in C","Drivers run in kernel mode, where the hardware does not stop a bad access","Apps have more memory","The kernel never checks apps"],"answer":1,"solution":["In user mode a bad access becomes an exception and the kernel kills just that app.","Driver code is part of the kernel, so there is no higher authority to catch it — the kernel must stop the whole system (Blue Screen / kernel panic)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          var hero = document.getElementById("um-hero");
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && hero.pauseAnimations) hero.pauseAnimations();
+
+          /* ---------- Lab 1 ---------- */
+          /* kind: n = normal, np = non-privileged special, p = privileged, sc = system call, ex = exception, irq = interrupt */
+          var INS = {
+            "ADD R1, R2": { kind: "n", tag: "normal" },
+            "READ CLOCK": { kind: "np", tag: "allowed" },
+            "SYSCALL write": { kind: "sc", tag: "system call" },
+            "SET TIMER 10ms": { kind: "p", tag: "privileged" },
+            "DISABLE INTERRUPTS": { kind: "p", tag: "privileged" },
+            "OUT disk-port": { kind: "p", tag: "privileged I/O" },
+            "LOAD page-table reg": { kind: "p", tag: "privileged" },
+            "DIV R1, 0": { kind: "ex", tag: "exception" },
+            "LOAD [0x0] (null)": { kind: "ex", tag: "exception" },
+            "⚡ timer interrupt": { kind: "irq", tag: "hardware event" }
+          };
+          var PRE = {
+            save: ["ADD R1, R2", "SYSCALL write", "READ CLOCK", "ADD R1, R2"],
+            cheat: ["ADD R1, R2", "DISABLE INTERRUPTS", "OUT disk-port", "ADD R1, R2"],
+            bug: ["ADD R1, R2", "LOAD [0x0] (null)", "ADD R1, R2"],
+            busy: ["ADD R1, R2", "ADD R1, R2", "⚡ timer interrupt", "ADD R1, R2", "SYSCALL write"]
+          };
+          var prog = PRE.save.slice();
+          var asSel = document.getElementById("um-as");
+          var pal = document.getElementById("um-palette");
+          Object.keys(INS).forEach(function (k) {
+            var b = document.createElement("button"); b.type = "button"; b.textContent = "+ " + k; b.setAttribute("data-k", k); pal.appendChild(b);
+          });
+          pal.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || prog.length >= 9) return; prog.push(b.getAttribute("data-k")); rebuild(); });
+          document.getElementById("um-preset").addEventListener("change", function () { prog = PRE[this.value].slice(); rebuild(); });
+          document.getElementById("um-clear").addEventListener("click", function () { prog = []; rebuild(); });
+          asSel.addEventListener("change", rebuild);
+          document.getElementById("um-prog").addEventListener("click", function (e) {
+            var b = e.target.closest("button.x"); if (!b) return; prog.splice(Number(b.getAttribute("data-i")), 1); rebuild();
+          });
+
+          /* simulate → list of micro-steps {li, bit, text, end} */
+          function simulate() {
+            var drv = asSel.value === "drv", base = drv ? 0 : 1, out = [];
+            for (var li = 0; li < prog.length; li++) {
+              var k = prog[li], kind = INS[k].kind, c = "<code>" + esc(k) + "</code>";
+              if (kind === "n" || kind === "np") {
+                out.push({ li: li, bit: base, text: c + (kind === "n" ? " is ordinary arithmetic" : " is harmless, so it is <b>not privileged</b>") + " — it runs in " + (drv ? "kernel" : "user") + " mode with no switch." });
+              } else if (kind === "p") {
+                if (drv) out.push({ li: li, bit: 0, text: c + " is privileged. The mode bit is already <b>0</b>, so the CPU simply executes it." });
+                else {
+                  out.push({ li: li, bit: 0, text: "The CPU checks the mode bit before " + c + ": it is <b>1</b>, but this instruction is privileged. The hardware <b>refuses</b> and raises an illegal-instruction exception → mode bit <b>0</b>." });
+                  out.push({ li: li, bit: 0, end: "app", text: "The kernel's exception handler decides the app broke the rules and <b>terminates only this app</b> (on Linux: signal SIGILL). Every other program keeps running." });
+                  return out;
+                }
+              } else if (kind === "sc") {
+                if (drv) out.push({ li: li, bit: 0, text: "Kernel code needs no system call — it is already inside the kernel and calls the write routine directly. Bit stays <b>0</b>." });
+                else {
+                  out.push({ li: li, bit: 0, text: c + ": the app executes the <b>trap</b> instruction (allowed in user mode). Hardware sets the mode bit to <b>0</b> and jumps to the kernel's system-call handler." });
+                  out.push({ li: li, bit: 0, text: "The kernel checks the request and does the privileged part (talking to the disk driver) on the app's behalf." });
+                  out.push({ li: li, bit: 1, text: "The kernel executes <b>return-from-trap</b> (a privileged instruction): mode bit back to <b>1</b>, the app continues on the next line." });
+                }
+              } else if (kind === "ex") {
+                out.push({ li: li, bit: 0, text: c + " cannot be completed — the hardware raises an <b>exception</b>. Mode bit is now <b>0</b> and the kernel's exception handler runs." });
+                if (drv) { out.push({ li: li, bit: 0, end: "sys", text: "The fault happened <b>inside kernel code</b>. There is nobody above the kernel to clean up, so it stops the whole machine: <b>Blue Screen</b> on Windows, <b>kernel panic</b> on Linux/macOS." }); }
+                else { out.push({ li: li, bit: 0, end: "app", text: "The fault was in an app, so the kernel <b>kills just this app</b> (SIGFPE / SIGSEGV — \"quit unexpectedly\"). The rest of the system is fine." }); }
+                return out;
+              } else if (kind === "irq") {
+                out.push({ li: li, bit: 0, text: "The timer chip raises an <b>interrupt</b> between two instructions. Whatever was running, the CPU saves a little state and enters kernel mode: bit <b>0</b>." });
+                out.push({ li: li, bit: 0, text: "The kernel's timer handler runs: it may update the clock or let the scheduler pick another process." });
+                out.push({ li: li, bit: base, text: "The handler returns" + (drv ? " to the interrupted driver code — bit stays <b>0</b>." : " to the app with return-from-interrupt — bit back to <b>1</b>.") });
+              }
+            }
+            if (prog.length) out.push({ li: prog.length, bit: base, end: "ok", text: "All instructions finished." });
+            return out;
+          }
+          var S = simulate();
+          var stepper;
+          function drawWave(i) {
+            var svg = document.getElementById("um-wave");
+            var n = S.length, w = 34, left = 64, W = left + w * Math.max(n, 1) + 20, H = 86;
+            var yU = 22, yK = 62;
+            var bits = [asSel.value === "drv" ? 0 : 1];
+            for (var k = 0; k < i; k++) bits.push(S[k].bit);
+            var g = '<text x="4" y="' + (yU + 4) + '" class="um-muted">user 1</text><text x="4" y="' + (yK + 4) + '" class="um-muted">kernel 0</text>';
+            for (var t = 0; t <= n; t++) g += '<line class="um-tick" x1="' + (left + w * t) + '" y1="8" x2="' + (left + w * t) + '" y2="' + (H - 8) + '"/>';
+            var d = "", x = left;
+            bits.forEach(function (b, k) {
+              var y = b ? yU : yK;
+              if (!b) g += '<rect class="um-wave-k" x="' + x + '" y="' + (yU) + '" width="' + w + '" height="' + (yK - yU) + '" opacity=".55"/>';
+              d += (k === 0 ? "M" + x + "," + y : " L" + x + "," + y) + " L" + (x + w) + "," + y;
+              x += w;
+            });
+            g += '<path class="um-wave" d="' + d + '"/>';
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+            svg.innerHTML = g;
+          }
+          function render(i) {
+            var cur = i > 0 ? S[i - 1] : null, endAt = -1;
+            S.forEach(function (s, k) { if (s.end && s.end !== "ok" && endAt < 0) endAt = s.li; });
+            Array.prototype.forEach.call(document.getElementById("um-prog").children, function (li, k) {
+              li.classList.toggle("cur", !!cur && cur.li === k);
+              li.classList.toggle("done", !!cur && k < cur.li);
+              li.classList.toggle("dead", !!cur && cur.end && cur.end !== "ok" && k > cur.li);
+            });
+            drawWave(i);
+            var ban = document.getElementById("um-banner");
+            ban.className = "um-banner";
+            var log = document.getElementById("um-log");
+            if (!prog.length) { log.innerHTML = "Add some instructions with the <b>+</b> buttons."; return; }
+            if (!cur) { log.innerHTML = "Mode bit starts at <b>" + (asSel.value === "drv" ? 0 : 1) + "</b>. Press <b>Step ▸</b>."; return; }
+            log.innerHTML = "<b>Mode bit = " + cur.bit + ".</b> " + cur.text;
+            if (cur.end) {
+              var mswitch = 0, prev = asSel.value === "drv" ? 0 : 1;
+              for (var k = 0; k < i; k++) { if (S[k].bit !== prev) mswitch++; prev = S[k].bit; }
+              ban.classList.add("show", cur.end === "ok" ? "ok" : cur.end);
+              ban.textContent = (cur.end === "ok" ? "✓ Program finished." : cur.end === "app" ? "✕ App terminated — the rest of the system is safe." : "✕ Whole system crashed (Blue Screen / kernel panic).") +
+                " Mode switches counted: " + mswitch + ".";
+            }
+          }
+          stepper = new CS.Stepper(document.getElementById("um-step"), { total: function () { return S.length; }, render: render, speed: 1000 });
+          function rebuild() {
+            document.getElementById("um-prog").innerHTML = prog.map(function (k, i) {
+              var kind = INS[k].kind, cls = kind === "p" ? "p" : kind === "ex" ? "e" : kind === "irq" || kind === "sc" ? "i" : "";
+              return "<li><span>" + esc(k) + '</span><span class="tag ' + cls + '">' + INS[k].tag + '</span><button type="button" class="x" data-i="' + i + '" aria-label="Remove">×</button></li>';
+            }).join("");
+            S = simulate(); stepper.reset();
+          }
+          rebuild();
+
+          /* ---------- Lab 2: sorter ---------- */
+          var ITEMS = [
+            ["Set the value of the timer", true, "An app could set it so the OS never gets the CPU back."],
+            ["Read the clock", false, "Reading the time harms nobody."],
+            ["Clear (zero) all of memory", true, "It would wipe other programs and the kernel."],
+            ["Disable interrupts", true, "The OS could never take the CPU back; keyboard and timer go dead."],
+            ["Issue a trap (system call) instruction", false, "It is the legal way for apps to ask the kernel — it must be allowed."],
+            ["Add two registers", false, "Plain arithmetic on the app's own data."],
+            ["Access an I/O device directly", true, "Devices are shared; only the kernel's drivers may drive them."],
+            ["Change the memory-management (page-table) register", true, "An app could map in another program's memory."],
+            ["Switch from user mode to kernel mode directly", true, "Otherwise any app could give itself full power."],
+            ["Modify the device-status table", true, "It is kernel bookkeeping for shared devices."],
+            ["Compare two numbers and jump", false, "Ordinary control flow inside the app."]
+          ];
+          var sortBox = document.getElementById("um-sort"), answered = 0, right = 0;
+          function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+          function buildSort() {
+            answered = 0; right = 0; updateScore();
+            sortBox.innerHTML = shuffle(ITEMS.slice()).map(function (it, i) {
+              return '<div class="it" data-p="' + (it[1] ? 1 : 0) + '" data-why="' + esc(it[2]) + '"><span>' + esc(it[0]) + "</span>" +
+                '<button type="button" class="cs-btn" data-v="1">Privileged</button><button type="button" class="cs-btn" data-v="0">User mode OK</button></div>';
+            }).join("");
+          }
+          function updateScore() { document.getElementById("um-score").textContent = right + " / " + answered + (answered === ITEMS.length ? "  — done!" : ""); }
+          sortBox.addEventListener("click", function (e) {
+            var b = e.target.closest("button[data-v]"); if (!b) return;
+            var it = b.closest(".it"); if (it.classList.contains("right") || it.classList.contains("wrong")) return;
+            var ok = b.getAttribute("data-v") === it.getAttribute("data-p");
+            answered++; if (ok) right++;
+            it.classList.add(ok ? "right" : "wrong");
+            var sm = document.createElement("small");
+            sm.textContent = (ok ? "✓ " : "✕ ") + (it.getAttribute("data-p") === "1" ? "Privileged. " : "Allowed in user mode. ") + it.getAttribute("data-why");
+            it.appendChild(sm);
+            updateScore();
+          });
+          document.getElementById("um-sort-reset").addEventListener("click", buildSort);
+          buildSort();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
