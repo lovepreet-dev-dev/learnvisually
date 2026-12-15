@@ -63,8 +63,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "os-structures",
    "title": "OS Structures",
-   "summary": "",
-   "built": false
+   "summary": "Route a file read and a driver crash through simple, monolithic, layered, micro and hybrid kernels.",
+   "built": true
   },
   {
    "subject": "os",

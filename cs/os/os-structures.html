@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OS Structures — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Simple, monolithic, layered, microkernel and hybrid OS structures compared visually: route a file read through each design, crash a driver, count mode switches, and practise exam-style questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/os-structures.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="OS Structures — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Simple, monolithic, layered, microkernel and hybrid OS structures compared visually: route a file read through each design, crash a driver, count mode switches, and practise exam-style questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/os-structures.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OS Structures — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Simple, monolithic, layered, microkernel and hybrid OS structures compared visually: route a file read through each design, crash a driver, count mode switches, and practise exam-style questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216d" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216d"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216d"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .st-u { fill: var(--accent-soft); } .st-k { fill: var(--warm-soft); } .st-h { fill: var(--surface-sunk); }
+      .st-node { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; transition: fill .2s; }
+      .st-node.k { stroke: var(--warm); }
+      .st-node.on { fill: var(--accent); stroke: var(--accent-deep); }
+      .st-node.k.on { fill: var(--warm); stroke: var(--warm); }
+      .st-node.dead { fill: color-mix(in srgb, var(--danger) 30%, transparent); stroke: var(--danger); stroke-dasharray: 4 3; }
+      text.lit { fill: var(--c-on-fill) !important; font-weight: 700; }
+      .st-edge { stroke: var(--line-strong); stroke-width: 1.4; fill: none; }
+      .st-edge.walk { stroke: var(--warm); stroke-width: 3; }
+      .st-muted { fill: var(--muted) !important; font-size: 12px; }
+      .st-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .st-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+      .st-tabs button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; }
+      .st-tabs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--c-on-fill); }
+      .st-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .st-stats span { background: var(--surface-sunk); border-radius: 10px; padding: 6px 12px; font-size: .88rem; }
+      .st-stats b { font-family: var(--mono); color: var(--accent-deep); }
+      .st-bars { display: grid; gap: 8px; margin-top: 8px; }
+      .st-bar { display: grid; grid-template-columns: 110px 1fr 70px; gap: 10px; align-items: center; font-size: .9rem; }
+      .st-bar i { display: block; height: 16px; border-radius: 8px; background: var(--accent); transition: width .4s; }
+      .st-bar.cur i { background: var(--warm); }
+      .st-bar b { font-family: var(--mono); font-weight: 600; text-align: right; }
+      .st-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .st-cmp th, .st-cmp td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .st-cmp th { color: var(--muted); font-weight: 600; }
+      @media (max-width: 480px) { .st-bar { grid-template-columns: 86px 1fr 56px; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="os-structures">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 3</div>
+        <h1>OS Structures</h1>
+        <p class="page-lead">How the pieces of an operating system are arranged decides three things: how fast it is, how badly one bug can hurt, and how easy it is to change. Route a request through five real designs and see the trade-off yourself.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>ISRO</span><span>Bank SO IT</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine one building, five floor plans</h2>
+            <div class="cs-story">
+              <p>A hospital can be built many ways. In a tiny clinic, every visitor walks straight into the medicine store — quick, but one careless visitor can ruin everything. In a big open hall, doctors, lab and pharmacy all sit together — very fast to talk, but a fire spreads everywhere.</p>
+              <p>A tall building puts each department on its own floor — neat and easy to inspect, but every file must travel floor by floor. Another design keeps only the reception inside and puts every department in a separate block — a fire in the lab stays in the lab, but every message needs a runner.</p>
+              <p>Operating systems face exactly these choices. They are called <b>simple</b>, <b>monolithic</b>, <b>layered</b>, <b>microkernel</b> and <b>hybrid</b> structures.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 250" role="img" aria-labelledby="st-hero-t">
+                <title id="st-hero-t">Monolithic kernel versus microkernel: in a monolithic kernel the file system and drivers live inside the kernel; in a microkernel they run as user-space servers and talk by messages.</title>
+                <rect class="st-u" x="0" y="0" width="330" height="110" rx="10" /><rect class="st-k" x="0" y="122" width="330" height="80" rx="10" /><rect class="st-h" x="0" y="212" width="330" height="36" rx="10" />
+                <rect class="st-u" x="350" y="0" width="330" height="110" rx="10" /><rect class="st-k" x="350" y="122" width="330" height="80" rx="10" /><rect class="st-h" x="350" y="212" width="330" height="36" rx="10" />
+                <text x="165" y="20" text-anchor="middle" style="font-weight:700">Monolithic (Linux core)</text>
+                <text x="515" y="20" text-anchor="middle" style="font-weight:700">Microkernel (QNX, MINIX)</text>
+                <rect class="st-node" x="105" y="44" width="120" height="40" rx="8" /><text x="165" y="69" text-anchor="middle">App</text>
+                <rect class="st-node k" x="20" y="134" width="290" height="58" rx="8" /><text x="165" y="158" text-anchor="middle">one big kernel:</text><text x="165" y="178" text-anchor="middle" class="st-muted">scheduler · memory · file system · drivers</text>
+                <text x="165" y="235" text-anchor="middle" class="st-muted">hardware</text>
+                <rect class="st-node" x="362" y="44" width="92" height="40" rx="8" /><text x="408" y="69" text-anchor="middle">App</text>
+                <rect class="st-node" x="468" y="44" width="92" height="40" rx="8" /><text x="514" y="62" text-anchor="middle">File</text><text x="514" y="77" text-anchor="middle">server</text>
+                <rect class="st-node" x="574" y="44" width="92" height="40" rx="8" /><text x="620" y="62" text-anchor="middle">Driver</text><text x="620" y="77" text-anchor="middle">server</text>
+                <rect class="st-node k" x="440" y="140" width="150" height="44" rx="8" /><text x="515" y="160" text-anchor="middle">microkernel</text><text x="515" y="177" text-anchor="middle" class="st-muted">IPC · scheduling · memory</text>
+                <path class="st-edge" d="M408,84 L480,140 M514,84 L514,140 M620,84 L560,140" />
+                <text x="515" y="235" text-anchor="middle" class="st-muted">hardware</text>
+                <text x="165" y="104" text-anchor="middle" class="st-muted">user space</text><text x="515" y="104" text-anchor="middle" class="st-muted">file system &amp; drivers moved to user space</text>
+              </svg>
+              <figcaption>Left: everything below the system-call interface is one program — fast, but one bad driver can crash it all. Right: only the bare minimum stays in kernel mode; the rest are separate user-space servers that talk by messages.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-route">
+            <h2>Lab 1 — Send a request through each design</h2>
+            <p>Pick a structure and a situation, then step. The lab walks the request through the real components, counts every <b>user ↔ kernel crossing</b> and every hop, and works out a rough cost. For a crash it shows which parts go down.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="st-row"><div class="st-tabs" id="st-tabs" role="group" aria-label="Structure"></div></div>
+              <div class="st-row">
+                <label>Situation
+                  <select id="st-sit" style="width:auto">
+                    <option value="read">An app reads a file</option>
+                    <option value="crash">The disk driver crashes</option>
+                    <option value="add">Install a new Wi-Fi driver</option>
+                  </select>
+                </label>
+                <label>Cost of one mode switch <input type="number" id="st-cm" min="0" max="20" step="0.5" value="1" /></label>
+                <label>Cost of one hop <input type="number" id="st-ch" min="0" max="20" step="0.1" value="0.2" /></label>
+              </div>
+              <div class="cs-scroll"><svg id="st-svg" viewBox="0 0 640 340" style="min-width:520px" role="img" aria-label="Structure diagram"></svg></div>
+              <div id="st-step"></div>
+              <div class="st-stats">
+                <span>Mode switches: <b id="st-sw">0</b></span>
+                <span>Hops: <b id="st-hops">0</b></span>
+                <span>Cost so far: <b id="st-cost">0</b></span>
+              </div>
+              <div class="cs-log" id="st-log" aria-live="polite">Press <b>Step ▸</b>.</div>
+              <h3 style="margin:20px 0 6px;font-size:1.05rem">Total cost of "read a file" in every design (your costs)</h3>
+              <div class="st-bars" id="st-bars"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Simple (MS-DOS)</h3><p>Not really structured. Apps can reach the BIOS, drivers and hardware directly. Fast and tiny — but one buggy app writing into RAM can crash or hack the whole machine.</p></div>
+              <div class="cs-idea"><h3>2 · Monolithic (classic UNIX)</h3><p>Everything below the system-call interface — scheduler, memory, files, drivers — is one big program in kernel mode. <b>Fastest</b>, but hard to maintain: changing one feature can mean touching the whole kernel.</p></div>
+              <div class="cs-idea"><h3>3 · Layered (THE OS)</h3><p>Layer 0 is hardware, layer N is the user interface. Each layer uses <b>only the layers below it</b>. Easy to build and debug one layer at a time — but hard to decide the order, and slow because a request passes every layer.</p></div>
+              <div class="cs-idea"><h3>4 · Microkernel (Mach, QNX, MINIX)</h3><p>Only IPC, basic scheduling and basic memory management stay in the kernel. File systems and drivers run as user-space <b>servers</b>. Very reliable; slower because of message passing.</p></div>
+              <div class="cs-idea"><h3>5 · Modular / Hybrid</h3><p>A fast monolithic-style core plus <b>loadable modules</b> that can be added or removed while running. Linux (LKMs), Windows NT and macOS (XNU = Mach + BSD) work this way.</p></div>
+              <div class="cs-idea"><h3>6 · The layers of the whole computer</h3><p>Applications → operating system → organisation of logic gates and components → flip-flops and gates → transistors. Each level hides the messy details of the one below.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Side by side</h3>
+            <div class="cs-scroll">
+              <table class="st-cmp">
+                <tr><th>Structure</th><th>Example</th><th>Speed</th><th>Safety when a part fails</th><th>Easy to change?</th></tr>
+                <tr><td><b>Simple</b></td><td>MS-DOS</td><td>fast</td><td>very low — apps touch hardware</td><td>no</td></tr>
+                <tr><td><b>Monolithic</b></td><td>classic UNIX, Linux core</td><td>fastest</td><td>low — one bug crashes the kernel</td><td>no</td></tr>
+                <tr><td><b>Layered</b></td><td>THE OS</td><td>slow — every layer</td><td>good</td><td>yes, layer by layer</td></tr>
+                <tr><td><b>Microkernel</b></td><td>Mach, QNX, MINIX</td><td>slower — IPC</td><td>high — drivers outside kernel</td><td>yes</td></tr>
+                <tr><td><b>Hybrid / modular</b></td><td>Linux LKMs, Windows NT, macOS</td><td>fast</td><td>medium–high</td><td>yes, load modules</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>An OS has millions of lines of code written by thousands of people. A structure decides who may call whom, so that the system stays fast, safe and changeable.</div>
+              <div><b>Practical use</b>Plug in a new printer and its driver loads without a reboot (modules). Cars and medical devices use QNX because a crashed driver can simply be restarted. Phones use hybrid kernels (Android = Linux, iOS = XNU).</div>
+              <div><b>In a real system</b>On Linux, <code>lsmod</code> lists loaded kernel modules and <code>modprobe</code> loads one. On macOS, <code>kmutil showloaded</code> lists kernel extensions, and Apple now pushes drivers out to user-space <b>DriverKit</b> — a step towards microkernel safety. The July 2024 CrowdStrike outage was a kernel-mode driver crashing a hybrid kernel.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Microkernel is faster because it is small."</b> No. Small means safer and easier to verify; it is usually <i>slower</i>, because file and device requests become messages between processes.</li>
+              <li><b>"Layered OS: any layer can call any other."</b> No — a layer may use only the layers <b>below</b> it. That is exactly why ordering is hard (the disk layer must sit below memory management, because memory management uses the disk).</li>
+              <li><b>"Linux is a microkernel because it has modules."</b> No. Loadable modules still run in kernel mode inside one address space; Linux is monolithic with modules (often called modular/hybrid).</li>
+              <li><b>"Monolithic means it cannot be changed at all."</b> It can — but changing one part may need rebuilding the kernel, and a bug anywhere affects everything.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Simple (MS-DOS): apps touch hardware → unsafe.</li>
+              <li>Monolithic (UNIX): one big kernel → fastest, hard to maintain, one bug crashes all.</li>
+              <li>Layered: use only lower layers → easy debug, hard design, slow.</li>
+              <li>Microkernel (Mach, QNX, MINIX): minimum in kernel, servers in user space → reliable, IPC overhead.</li>
+              <li>Hybrid / modular (Linux LKM, Windows NT, macOS XNU): speed + loadable modules.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>We haven't verified an exact past-paper question on this topic yet, so everything below is <b>practice in exam style</b> — the kind of one-liners GATE, UGC NET and bank SO IT papers ask about OS structure.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"In a microkernel operating system, which of these normally runs in <b>user space</b>?","options":["Inter-process communication","Basic CPU scheduling","Device drivers and file systems","Low-level interrupt handling"],"answer":2,"solution":["A microkernel keeps only IPC, basic scheduling, basic memory management and low-level interrupt handling in kernel mode.","Drivers and file systems are moved out as user-space servers."]},
+ {"exam":"Practice","label":"Practice","q":"The main disadvantage of the microkernel approach is","options":["Poor reliability","Overhead of message passing between servers","Huge kernel size","It cannot support drivers"],"answer":1,"solution":["Each file or device request becomes several messages through the kernel, each with mode switches.","That extra IPC work makes it slower than a monolithic kernel."]},
+ {"exam":"Practice","label":"Practice","q":"In a layered operating system, a layer can use the services of","options":["Any layer","Only the layer directly above it","Only layers below it","Only layer 0"],"answer":2,"solution":["Layer i uses only layers 0 … i−1. This makes debugging easy (layers below are already tested) but ordering hard."]},
+ {"exam":"Practice","label":"Practice","q":"Which OS structure is easiest to debug but slowest, because every request passes through each level?","options":["Simple","Monolithic","Layered","Hybrid"],"answer":2,"solution":["Layered: debug one layer at a time; every I/O request walks all layers down to the hardware and back."]},
+ {"exam":"Practice","label":"Practice","q":"In MS-DOS (simple structure), why could one buggy application crash the whole computer?","options":["It had no file system","Applications could access hardware and memory directly","It used a microkernel","It supported only one user"],"answer":1,"solution":["MS-DOS had no dual-mode protection: apps could write to any memory, BIOS routines or device ports.","So a bad write anywhere could bring the whole system down."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which of the following operating systems is based on a microkernel?","options":["MS-DOS","QNX","Classic UNIX","Windows 98"],"answer":1,"solution":["QNX (and MINIX, Mach) are microkernels. MS-DOS is simple; classic UNIX is monolithic; Windows 98 was MS-DOS-based."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A piece of code that can be loaded into the Linux kernel while it is running, such as a new device driver, is called a","options":["Kernel module","Shell script","Daemon","System call"],"answer":0,"solution":["Loadable kernel modules (insmod / modprobe) add features such as drivers without rebooting."]},
+ {"exam":"Practice","label":"Practice","q":"Using this page's lab costs (mode switch = 1, hop = 0.2), an app reading a file in the <b>monolithic</b> design makes 2 mode switches and 5 hops. What is the cost?","options":["2.0","3.0","5.0","7.0"],"answer":1,"solution":["Cost = 2 × 1 + 5 × 0.2 = 2 + 1.0 = <b>3.0</b>. Check it in Lab 1 by choosing Monolithic → read a file."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          /* zones: u = user space, k = kernel space, h = hardware. Node geometry per structure. */
+          var STRUCT = {
+            simple: { name: "Simple", nodes: {
+                app: ["App (game)", "u", 40, 40, 140], shell: ["COMMAND.COM", "u", 240, 40, 140],
+                bios: ["BIOS + DOS drivers", "k", 160, 170, 200], disk: ["Disk", "h", 240, 298, 120], wifi: ["Wi-Fi card", "h", 420, 298, 120] },
+              edges: [["app", "bios"], ["shell", "bios"], ["bios", "disk"], ["app", "disk"], ["bios", "wifi"]],
+              read: ["app", "disk", "app"],
+              readNote: { disk: "MS-DOS has no protection: the app talks to the disk controller <b>directly</b> (or calls a BIOS routine with no mode change)." },
+              crash: { bad: "bios", dead: ["app", "shell", "bios"], text: "There is no protection at all, so the faulty driver can scribble anywhere in memory. <b>The whole machine hangs</b> — reboot." },
+              add: "Copy the driver file and add a line to CONFIG.SYS, then <b>reboot</b>. Any mistake can freeze the machine.",
+              band: "no user/kernel split" },
+            mono: { name: "Monolithic", nodes: {
+                app: ["App", "u", 60, 40, 140], shell: ["Shell", "u", 260, 40, 140],
+                sci: ["system-call interface", "k", 40, 118, 520], kern: ["kernel: sched · mem · FS · drivers", "k", 40, 170, 520],
+                disk: ["Disk", "h", 240, 298, 120], wifi: ["Wi-Fi card", "h", 420, 298, 120] },
+              edges: [["app", "sci"], ["shell", "sci"], ["sci", "kern"], ["kern", "disk"], ["kern", "wifi"]],
+              read: ["app", "sci", "kern", "disk", "kern", "app"],
+              crash: { bad: "kern", dead: ["app", "shell", "sci", "kern"], text: "The driver is part of the single kernel program, sharing its memory. Its bug corrupts the kernel → <b>kernel panic, whole system down</b>." },
+              add: "Change the kernel source, <b>recompile the whole kernel</b> and reboot.",
+              band: "" },
+            layer: { name: "Layered", nodes: {
+                app: ["L5 user programs", "u", 160, 40, 300], fs: ["L4 file system", "k", 160, 104, 300], io: ["L3 I/O buffering", "k", 160, 148, 300],
+                mm: ["L2 memory management", "k", 160, 192, 300], cpu: ["L1 CPU scheduling", "k", 160, 236, 300], disk: ["L0 hardware (disk)", "h", 160, 298, 300] },
+              edges: [["app", "fs"], ["fs", "io"], ["io", "mm"], ["mm", "cpu"], ["cpu", "disk"]],
+              read: ["app", "fs", "io", "mm", "cpu", "disk", "cpu", "mm", "io", "fs", "app"],
+              crash: { bad: "io", dead: ["app", "fs", "io", "mm", "cpu"], text: "All OS layers still run in kernel mode, so a bug in the I/O layer can corrupt the others → <b>system down</b>. But finding it is easy: test layer by layer." },
+              add: "Write the code for one layer only, re-test that layer, rebuild and reboot. <b>Easy to debug</b>, still a rebuild.",
+              band: "" },
+            micro: { name: "Microkernel", nodes: {
+                app: ["App", "u", 20, 40, 120], fsrv: ["File server", "u", 170, 40, 130], dsrv: ["Disk-driver server", "u", 330, 40, 150], wsrv: ["Wi-Fi server", "u", 500, 40, 120],
+                mk: ["microkernel: IPC · sched · mem", "k", 120, 160, 400], disk: ["Disk", "h", 240, 298, 120] },
+              edges: [["app", "mk"], ["fsrv", "mk"], ["dsrv", "mk"], ["wsrv", "mk"], ["mk", "disk"]],
+              read: ["app", "mk", "fsrv", "mk", "dsrv", "mk", "disk", "mk", "dsrv", "mk", "fsrv", "mk", "app"],
+              readNote: { fsrv: "The file server is an ordinary user-space process: the kernel delivered the message and switched back to user mode.", dsrv: "The disk driver is also a user-space process — the request travels as another message." },
+              crash: { bad: "dsrv", dead: ["dsrv"], text: "The driver is just a user process. The kernel notices it died and <b>restarts only that server</b>. Apps keep running; at worst one file request is retried." },
+              add: "Start a new user-space driver server. <b>No kernel change, no reboot.</b>",
+              band: "" },
+            hybrid: { name: "Hybrid", nodes: {
+                app: ["App", "u", 60, 40, 140], shell: ["Shell", "u", 260, 40, 140], usrv: ["user-space services", "u", 440, 40, 160],
+                core: ["kernel core", "k", 40, 160, 200], mod: ["disk module", "k", 270, 160, 140], wmod: ["Wi-Fi module", "k", 430, 160, 150],
+                disk: ["Disk", "h", 280, 298, 120] },
+              edges: [["app", "core"], ["shell", "core"], ["usrv", "core"], ["core", "mod"], ["core", "wmod"], ["mod", "disk"]],
+              read: ["app", "core", "mod", "disk", "mod", "core", "app"],
+              crash: { bad: "mod", dead: ["app", "shell", "usrv", "core", "mod", "wmod"], text: "Loaded modules run in kernel mode inside the kernel's address space, so a bad one still takes everything down → <b>Blue Screen / kernel panic</b> (CrowdStrike, July 2024)." },
+              add: "Load a module while the system runs: <code>modprobe</code> on Linux, a driver package on Windows. <b>No rebuild, usually no reboot.</b>",
+              band: "" }
+          };
+          var ORDER = ["simple", "mono", "layer", "micro", "hybrid"];
+          var cur = "mono";
+          var tabs = document.getElementById("st-tabs");
+          tabs.innerHTML = ORDER.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + STRUCT[k].name + "</button>"; }).join("");
+          tabs.addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b) return;
+            cur = b.getAttribute("data-k");
+            Array.prototype.forEach.call(tabs.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+            rebuild();
+          });
+          var sit = document.getElementById("st-sit"), cm = document.getElementById("st-cm"), ch = document.getElementById("st-ch");
+          sit.addEventListener("change", rebuild);
+          [cm, ch].forEach(function (inp) { inp.addEventListener("input", function () { bars(); stepper.redraw(); }); });
+
+          function zone(s, id) { return s.nodes[id][1]; }
+          /* walk metrics for a path: hop = one edge travelled; mode switch = crossing between u and k (hardware access counts as kernel side) */
+          function metrics(key, upto) {
+            var s = STRUCT[key], p = s.read, sw = 0, hops = 0;
+            for (var i = 1; i < Math.min(upto, p.length); i++) {
+              hops++;
+              var a = zone(s, p[i - 1]), b = zone(s, p[i]);
+              if (key !== "simple" && ((a === "u") !== (b === "u"))) sw++;
+            }
+            return { sw: sw, hops: hops, cost: sw * Number(cm.value || 0) + hops * Number(ch.value || 0) };
+          }
+          function plan() {
+            var s = STRUCT[cur], out = [];
+            if (sit.value === "read") {
+              s.read.forEach(function (id, i) {
+                var prev = i ? s.read[i - 1] : null, n = s.nodes[id][0], t;
+                if (!prev) t = "The app calls <code>read()</code> on a file.";
+                else {
+                  var a = zone(s, prev), b = zone(s, id);
+                  if (cur === "simple") t = (s.readNote && s.readNote[id]) || ("Back in <b>" + n + "</b> with the data.");
+                  else if (a === "u" && b !== "u") t = "Trap from <b>" + s.nodes[prev][0] + "</b> into <b>" + n + "</b> — a <b>user → kernel</b> mode switch.";
+                  else if (a !== "u" && b === "u") t = "The kernel hands control to <b>" + n + "</b> in user space — a <b>kernel → user</b> mode switch." + ((s.readNote && s.readNote[id]) ? " " + s.readNote[id] : "");
+                  else if (b === "h") t = "<b>" + s.nodes[prev][0] + "</b> drives the <b>disk</b> and gets the block.";
+                  else t = "Passes to <b>" + n + "</b> (still in kernel mode, one more hop).";
+                }
+                out.push({ on: [id], walk: prev ? [prev, id] : null, upto: i + 1, text: t });
+              });
+              var m = metrics(cur, 999);
+              out[out.length - 1].text += "<br><b>Done:</b> " + m.sw + " mode switches, " + m.hops + " hops → cost " + m.sw + " × " + cm.value + " + " + m.hops + " × " + ch.value + " = <b>" + fmt(m.cost) + "</b>.";
+            } else if (sit.value === "crash") {
+              out.push({ on: [s.crash.bad], text: "A bug fires inside <b>" + s.nodes[s.crash.bad][0] + "</b> (say, a bad pointer)." });
+              out.push({ on: [], dead: s.crash.dead, text: s.crash.text + "<br>Parts lost: <b>" + s.crash.dead.length + "</b> of " + Object.keys(s.nodes).filter(function (k) { return zone(s, k) !== "h"; }).length + " software components." });
+            } else {
+              out.push({ on: [], text: "Goal: support a new Wi-Fi card." });
+              out.push({ on: Object.keys(s.nodes).filter(function (k) { return /wifi|wsrv|wmod/.test(k); }), text: s.add });
+            }
+            return out;
+          }
+          function fmt(x) { return Math.round(x * 100) / 100; }
+          var P = plan(), stepper;
+          function draw(st) {
+            var s = STRUCT[cur], g = "";
+            g += '<rect class="st-u" x="0" y="0" width="640" height="90" rx="10"/><rect class="st-k" x="0" y="94" width="640" height="196" rx="10"/><rect class="st-h" x="0" y="294" width="640" height="44" rx="10"/>';
+            g += '<text x="8" y="16" class="st-muted">USER SPACE</text><text x="8" y="108" class="st-muted">KERNEL SPACE</text><text x="8" y="324" class="st-muted">HW</text>';
+            if (s.band) g += '<text x="632" y="108" text-anchor="end" class="st-muted">' + s.band + "</text>";
+            var c = function (id) { var n = s.nodes[id]; return [n[2] + n[4] / 2, n[3] + 18]; };
+            s.edges.forEach(function (e) {
+              var a = c(e[0]), b = c(e[1]);
+              var walk = st && st.walk && ((st.walk[0] === e[0] && st.walk[1] === e[1]) || (st.walk[0] === e[1] && st.walk[1] === e[0]));
+              g += '<path class="st-edge' + (walk ? " walk" : "") + '" d="M' + a[0] + "," + a[1] + " L" + b[0] + "," + b[1] + '"/>';
+            });
+            Object.keys(s.nodes).forEach(function (id) {
+              var n = s.nodes[id], on = st && st.on.indexOf(id) >= 0, dead = st && st.dead && st.dead.indexOf(id) >= 0;
+              g += '<rect class="st-node' + (n[1] === "k" ? " k" : "") + (on ? " on" : "") + (dead ? " dead" : "") + '" x="' + n[2] + '" y="' + n[3] + '" width="' + n[4] + '" height="36" rx="8"/>';
+              g += '<text x="' + (n[2] + n[4] / 2) + '" y="' + (n[3] + 23) + '" text-anchor="middle"' + (on ? ' class="lit"' : "") + ">" + (dead ? "✕ " : "") + n[0] + "</text>";
+            });
+            document.getElementById("st-svg").innerHTML = g;
+          }
+          function render(i) {
+            var st = i > 0 ? P[i - 1] : null;
+            draw(st);
+            var m = sit.value === "read" ? metrics(cur, st ? st.upto : 0) : { sw: 0, hops: 0, cost: 0 };
+            document.getElementById("st-sw").textContent = m.sw;
+            document.getElementById("st-hops").textContent = m.hops;
+            document.getElementById("st-cost").textContent = fmt(m.cost);
+            document.getElementById("st-log").innerHTML = st ? st.text : "<b>" + STRUCT[cur].name + "</b> structure. Press <b>Step ▸</b> to begin.";
+          }
+          function bars() {
+            var vals = ORDER.map(function (k) { return metrics(k, 999); });
+            var max = Math.max.apply(null, vals.map(function (v) { return v.cost; })) || 1;
+            document.getElementById("st-bars").innerHTML = ORDER.map(function (k, i) {
+              var v = vals[i];
+              return '<div class="st-bar' + (k === cur ? " cur" : "") + '"><span>' + STRUCT[k].name + '</span><span><i style="width:' + Math.max(2, v.cost / max * 100) + '%"></i></span><b>' + fmt(v.cost) + "</b></div>";
+            }).join("");
+          }
+          stepper = new CS.Stepper(document.getElementById("st-step"), { total: function () { return P.length; }, render: render, speed: 900 });
+          function rebuild() { P = plan(); bars(); stepper.reset(); }
+          rebuild();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
