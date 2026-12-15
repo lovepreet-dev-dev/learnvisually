@@ -126,8 +126,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "round-robin",
    "title": "Round Robin",
-   "summary": "",
-   "built": false
+   "summary": "Rotate the ready queue with the arrival-first rule; sweep the quantum against response, TAT and switches.",
+   "built": true
   },
   {
    "subject": "os",

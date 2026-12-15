@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Round Robin — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Round Robin CPU scheduling step by step: watch the ready queue rotate with the new-arrival-first rule, then sweep the time quantum to see response time, turnaround and context switches trade off. GATE 2013, 2015 and 2010 included." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/round-robin.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Round Robin — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Round Robin CPU scheduling step by step: watch the ready queue rotate with the new-arrival-first rule, then sweep the time quantum to see response time, turnaround and context switches trade off. GATE 2013, 2015 and 2010 included." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/round-robin.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Round Robin — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Round Robin CPU scheduling step by step: watch the ready queue rotate with the new-arrival-first rule, then sweep the time quantum to see response time, turnaround and context switches trade off. GATE 2013, 2015 and 2010 included." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216e" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/sched.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text, .rr-sw text { fill: var(--ink); font-family: var(--body); }
+      .rr-sw .grid { stroke: var(--line); } .rr-sw .muted { fill: var(--muted) !important; font-size: 11px; }
+      .rr-sw .l1 { fill: none; stroke: var(--c-a); stroke-width: 2.5; } .rr-sw .l2 { fill: none; stroke: var(--c-b); stroke-width: 2.5; } .rr-sw .l3 { fill: none; stroke: var(--c-d); stroke-width: 2.5; stroke-dasharray: 6 4; }
+      .rr-sw .d1 { fill: var(--c-a); } .rr-sw .d2 { fill: var(--c-b); } .rr-sw .d3 { fill: var(--c-d); }
+      .rr-sw .sel { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
+      .rr-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--muted); margin: 4px 0 8px; }
+      .rr-legend i { display: inline-block; width: 18px; height: 3px; margin-right: 6px; vertical-align: middle; }
+      .rr-legend .a { background: var(--c-a); } .rr-legend .b { background: var(--c-b); } .rr-legend .c { background: var(--c-d); }
+      .rr-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      @keyframes rr-spin { to { transform: rotate(360deg); } }
+      .rr-ring { transform-origin: 340px 105px; animation: rr-spin 10s linear infinite; }
+      @media (prefers-reduced-motion: reduce) { .rr-ring { animation: none; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="round-robin">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 12</div>
+        <h1>Round Robin</h1>
+        <p class="page-lead">Everyone gets a short turn, in a circle, over and over. Nobody waits forever and everybody hears back quickly — which is why every desktop and phone OS is built on this idea.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a teacher checking notebooks</h2>
+            <div class="cs-story">
+              <p>Thirty students crowd the teacher's desk with notebooks. If she checks one notebook completely before the next, the last student waits the whole period. Instead she gives each student two minutes, then says "next", and those who aren't done go to the back of the line.</p>
+              <p>Every student gets attention within a few minutes. Nobody finishes in one go — but nobody is ignored either.</p>
+              <p>The two minutes is the <b>time quantum</b>, the line is the <b>ready queue</b>, and the cycle is <b>Round Robin</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 210" role="img" aria-labelledby="rr-hero-t">
+                <title id="rr-hero-t">Processes sit on a ring around the CPU. The CPU serves each for one quantum, then the ring turns to the next.</title>
+                <circle cx="340" cy="105" r="34" style="fill: var(--accent)" /><text x="340" y="110" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700">CPU</text>
+                <g class="rr-ring">
+                  <circle cx="340" cy="105" r="82" style="fill:none; stroke: var(--line-strong); stroke-dasharray: 6 6" />
+                  <circle cx="340" cy="23" r="18" class="sch-c0" /><text x="340" y="28" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700; font-size:12px">P1</text>
+                  <circle cx="422" cy="105" r="18" class="sch-c1" /><text x="422" y="110" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700; font-size:12px">P2</text>
+                  <circle cx="340" cy="187" r="18" class="sch-c2" /><text x="340" y="192" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700; font-size:12px">P3</text>
+                  <circle cx="258" cy="105" r="18" class="sch-c3" /><text x="258" y="110" text-anchor="middle" style="fill: var(--c-on-fill); font-weight:700; font-size:12px">P4</text>
+                </g>
+                <text x="40" y="60" style="font-size:13px">each turn = one</text><text x="40" y="78" style="font-size:13px; font-weight:700">time quantum q</text>
+                <text x="500" y="60" style="font-size:13px">not finished?</text><text x="500" y="78" style="font-size:13px; font-weight:700">back of the queue</text>
+                <text x="500" y="140" style="font-size:13px">wait ≤ (n − 1)·q</text><text x="500" y="158" style="font-size:13px">→ no starvation</text>
+              </svg>
+              <figcaption>Round Robin = FCFS + a timer. With n processes, each one is back on the CPU within (n − 1)·q.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-rr">
+            <h2>Lab 1 — Rotate the ready queue</h2>
+            <p>The line above the Gantt chart shows the queue (front → back) at each pick. Watch the rule at t = 2 in the notes' example: P3 arrives exactly when P1's quantum ends, and <b>P3 goes in front of P1</b>.</p>
+            <div id="rr-lab"></div>
+          </section>
+
+          <section id="lab-sweep">
+            <h2>Lab 2 — Choosing the quantum</h2>
+            <p>Same processes as Lab 1. For every quantum from 1 up to the longest burst, the engine runs the whole schedule and plots the averages and the number of context switches. Pick a q to highlight it.</p>
+            <div class="cs-lab">
+              <div class="rr-row"><label>Highlight q = <input type="number" id="rr-hq" min="1" max="40" value="2" /></label></div>
+              <div class="rr-legend"><span><i class="a"></i>avg response time</span><span><i class="b"></i>avg turnaround time</span><span><i class="c"></i>context switches</span></div>
+              <div class="cs-scroll"><svg id="rr-sw" class="rr-sw" viewBox="0 0 640 240" style="min-width:520px" role="img" aria-label="Effect of time quantum"></svg></div>
+              <div class="cs-log" id="rr-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Rule</h3><p>Take the process at the <b>front</b> of the ready queue, run it for at most <b>q</b> units. Finished → leaves. Not finished → goes to the <b>back</b>.</p></div>
+              <div class="cs-idea"><h3>2 · The tie rule</h3><p>If a new process arrives at the same instant a quantum ends, the <b>new arrival is queued first</b>, then the preempted process.</p></div>
+              <div class="cs-idea"><h3>3 · Preemptive FCFS</h3><p>Order is still arrival order; only the timer is new. That is why RR is called preemptive FCFS.</p></div>
+              <div class="cs-idea"><h3>4 · Best response time</h3><p>Every process gets its first turn quickly, so RR suits <b>time-sharing</b> and interactive systems.</p></div>
+              <div class="cs-idea"><h3>5 · No starvation</h3><p>With n processes in the queue, the longest wait for the next turn is (n − 1)·q (plus switch costs).</p></div>
+              <div class="cs-idea"><h3>6 · q too large</h3><p>If q ≥ the longest burst, nobody is ever preempted: RR <b>becomes FCFS</b>.</p></div>
+              <div class="cs-idea"><h3>7 · q too small</h3><p>Lots of context switches; the CPU spends its time switching instead of working. Rule of thumb: about 80% of bursts should fit in one quantum.</p></div>
+              <div class="cs-idea"><h3>8 · Average TAT</h3><p>RR usually has a <b>higher average turnaround</b> than SJF — fairness costs throughput when jobs are long.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>When many people (or apps) share one machine, the main complaint is "it's not responding". RR guarantees everyone a slice soon.</div>
+              <div><b>Practical use</b>Multitasking desktops and phones, timesharing servers, network routers that share a link fairly between flows (round-robin queuing), and load balancers that send requests to servers in turn.</div>
+              <div><b>In a real system</b>Linux has <code>SCHED_RR</code> for real-time threads (default slice 100 ms, see <code>/proc/sys/kernel/sched_rr_timeslice_ms</code>); its normal scheduler gives each task a slice of a few milliseconds in proportion to its weight. Windows uses priority round robin with quanta of a few clock ticks; foreground apps get longer quanta.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Putting the preempted process before a simultaneous arrival.</b> New arrival first, then the preempted process (unless the question says otherwise).</li>
+              <li><b>Running a full quantum on a short remainder.</b> A process with 1 unit left uses 1 unit, and the next one starts immediately.</li>
+              <li><b>"RR has the lowest average waiting time."</b> No — SRTF does. RR has the best <b>response</b> time.</li>
+              <li><b>Forgetting the queue is a queue.</b> Order matters: keep a "time → queue" table as the notes do.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>RR = preemptive FCFS with time quantum q; finished leaves, unfinished to the back.</li>
+              <li>New arrival is queued before the process whose quantum just ended.</li>
+              <li>Best response time; no starvation; wait ≤ (n − 1)·q.</li>
+              <li>Large q → FCFS; small q → too many context switches.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Numerical answers are computed with the same engine as the labs.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2013","q":"A scheduling algorithm assigns priority proportional to the waiting time of a process. Every process starts with priority zero (the lowest). The scheduler re-evaluates priorities every T time units and decides the next process to schedule. If processes have no I/O and all arrive at time zero, the algorithm is equivalent to","options":["First-come-first-serve","Round robin","Shortest job first","Shortest remaining time first"],"answer":1,"solution":["Whoever has waited longest gets the CPU for the next T units; meanwhile the one just served drops to the lowest priority (it waited 0).","So processes take turns of T units in a cycle — that is <b>round robin</b> with quantum T."]},
+ {"exam":"GATE CS","label":"GATE CS 2015","q":"A (AT 0, BT 3), B (AT 1, BT 6), C (AT 4, BT 4), D (AT 6, BT 2). One option is Round Robin with quantum 2. What is its average turnaround time, and is it the lowest among FCFS, SJF, SRT and RR(2)?","options":["8.25 — and it is the lowest","8.25 — but SRT is lower (6.25)","6.25 — the lowest","7.25 — same as FCFS"],"answer":1,"solution":["RR(2): A 0–2, B 2–4, A 4–5, C 5–7, B 7–9, D 9–11, C 11–13, B 13–15 → TAT 5, 14, 9, 5 = 33 → 8.25.","SRT gives 6.25, the lowest. (Load the GATE 2015 preset in Lab 1.)"]},
+ {"exam":"GATE CS","label":"GATE CS 2010","q":"Which statements are true? I. SRTF may cause starvation. II. Preemptive scheduling may cause starvation. III. Round robin is better than FCFS in terms of response time.","options":["I only","I and III only","II and III only","I, II and III"],"answer":3,"solution":["III: RR gives each process its first turn within one round, so response time beats FCFS. I and II are also true."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"RR with q = 2: P1 (AT 0, BT 5), P2 (1, 4), P3 (2, 2), P4 (4, 1). What is the average waiting time?","options":["4.75","3.25","5.50","7.75"],"answer":0,"solution":["Gantt: P1 0–2, P2 2–4, P3 4–6, P1 6–8, P4 8–9, P2 9–11, P1 11–12.","WT = 7, 6, 2, 4 = 19 → 19 / 4 = <b>4.75</b>. (Avg TAT = 7.75.)"]},
+ {"exam":"Practice","label":"Practice","q":"P1 (BT 24), P2 (BT 3), P3 (BT 3), all arriving at 0, RR with q = 4. What is the average waiting time?","options":["17","5.67","4.33","3"],"answer":1,"solution":["Gantt: P1 0–4, P2 4–7, P3 7–10, then P1 alone 10–30.","WT = 6, 4, 7 = 17 → 17 / 3 ≈ <b>5.67</b>."]},
+ {"exam":"Practice","label":"Practice","q":"If the time quantum in round robin is larger than the longest CPU burst of any process, the policy behaves like","options":["Shortest job first","Priority scheduling","First come first serve","SRTF"],"answer":2,"solution":["No process is ever preempted, so they simply run in arrival order — FCFS. (Lab 2: the curves go flat once q ≥ longest burst.)"]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which scheduling algorithm is designed especially for time-sharing systems?","options":["FCFS","SJF","Round Robin","Priority"],"answer":2,"solution":["Round robin gives every user a short, regular turn — the basis of time-sharing."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS || !window.CSSched) return setTimeout(start, 30);
+          var S = CSSched, cur = null, lab = null, hq = document.getElementById("rr-hq");
+          var NOTE = [{ n: "P1", at: 0, bt: 5 }, { n: "P2", at: 1, bt: 4 }, { n: "P3", at: 2, bt: 2 }, { n: "P4", at: 4, bt: 1 }];
+          lab = S.lab(document.getElementById("rr-lab"), {
+            algos: ["rr"], q: 2, procs: NOTE,
+            presets: {
+              "Notes p.14 (q = 2)": { procs: NOTE, q: 2 },
+              "GATE 2015 data (q = 2)": { procs: [{ n: "A", at: 0, bt: 3 }, { n: "B", at: 1, bt: 6 }, { n: "C", at: 4, bt: 4 }, { n: "D", at: 6, bt: 2 }], q: 2 },
+              "24, 3, 3 (q = 4)": { procs: [{ n: "P1", at: 0, bt: 24 }, { n: "P2", at: 0, bt: 3 }, { n: "P3", at: 0, bt: 3 }], q: 4 }
+            },
+            onRender: function (R) { if (R !== cur) { cur = R; if (lab) sweep(); } }
+          });
+          setTimeout(sweep, 0);
+          function switches(R) {
+            var n = 0, prev = null;
+            R.segs.forEach(function (s) { if (s.p === "idle") return; if (prev !== null && prev !== s.p) n++; prev = s.p; });
+            return n;
+          }
+          function sweep() {
+            var procs = lab.state.procs, maxB = Math.max.apply(null, procs.map(function (p) { return p.bt; }));
+            var qs = [], data = [];
+            for (var q = 1; q <= Math.max(maxB, 2); q++) { qs.push(q); var r = S.run(procs, "rr", { q: q }); data.push({ q: q, rt: r.avg.rt, tat: r.avg.tat, sw: switches(r), wt: r.avg.wt }); }
+            var W = 600, H = 200, left = 40, top = 14, maxY = Math.max.apply(null, data.map(function (d) { return Math.max(d.tat, d.sw, d.rt); })) || 1;
+            var x = function (q) { return left + (q - 1) / Math.max(qs.length - 1, 1) * (W - left - 10); }, y = function (v) { return top + (1 - v / maxY) * (H - top); };
+            var g = "";
+            [0, 0.5, 1].forEach(function (f) { g += '<line class="grid" x1="' + left + '" y1="' + y(maxY * f) + '" x2="' + (W - 10) + '" y2="' + y(maxY * f) + '"/><text class="muted" x="' + (left - 6) + '" y="' + (y(maxY * f) + 4) + '" text-anchor="end">' + S.fmt(maxY * f) + "</text>"; });
+            [["rt", "l1", "d1"], ["tat", "l2", "d2"], ["sw", "l3", "d3"]].forEach(function (k) {
+              var d = data.map(function (p, i) { return (i ? "L" : "M") + x(p.q) + "," + y(p[k[0]]); }).join(" ");
+              g += '<path class="' + k[1] + '" d="' + d + '"/>';
+              data.forEach(function (p) { g += '<circle class="' + k[2] + '" cx="' + x(p.q) + '" cy="' + y(p[k[0]]) + '" r="3"/>'; });
+            });
+            qs.forEach(function (q) { if (qs.length <= 16 || q % 2 === 1) g += '<text class="muted" x="' + x(q) + '" y="' + (H + 16) + '" text-anchor="middle">' + q + "</text>"; });
+            g += '<text class="muted" x="' + (W - 10) + '" y="' + (H + 30) + '" text-anchor="end">time quantum q →</text>';
+            var h = Math.max(1, Math.min(qs.length, Number(hq.value) || 1));
+            g += '<line class="sel" x1="' + x(h) + '" y1="' + top + '" x2="' + x(h) + '" y2="' + H + '"/>';
+            var svg = document.getElementById("rr-sw"); svg.setAttribute("viewBox", "0 0 640 " + (H + 36)); svg.innerHTML = g;
+            var d = data[h - 1], f = S.run(procs, "fcfs");
+            document.getElementById("rr-log").innerHTML = "q = <b>" + h + "</b>: avg response <b>" + S.fmt(d.rt) + "</b>, avg turnaround <b>" + S.fmt(d.tat) + "</b>, avg waiting " + S.fmt(d.wt) + ", <b>" + d.sw + "</b> context switches. " +
+              (h >= maxB ? "q ≥ longest burst (" + maxB + "): identical to FCFS (avg TAT " + S.fmt(f.avg.tat) + ")." : "Small q → quicker first response but more switches; as q grows the curves flatten into FCFS (avg TAT " + S.fmt(f.avg.tat) + ").");
+          }
+          hq.addEventListener("input", sweep);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
