@@ -1,0 +1,847 @@
+/* Catalog of CS topic pages. built:true only for finished pages. */
+window.CSCatalog = {
+ "subjects": [
+  {
+   "id": "os",
+   "title": "Operating Systems",
+   "blurb": "Processes, scheduling, synchronization, deadlock, memory, files.",
+   "color": "a"
+  },
+  {
+   "id": "dbms",
+   "title": "DBMS",
+   "blurb": "ER model, relational algebra, SQL, normalization, transactions, indexing.",
+   "color": "c"
+  },
+  {
+   "id": "algo",
+   "title": "Algorithms",
+   "blurb": "Asymptotics, recurrences, sorting, DP, graphs, backtracking.",
+   "color": "b"
+  },
+  {
+   "id": "ds",
+   "title": "Data Structures",
+   "blurb": "Trees, traversals, binary search trees and counting.",
+   "color": "d"
+  },
+  {
+   "id": "toc",
+   "title": "Theory of Computation",
+   "blurb": "Languages, DFA, grammars, Turing machines, decidability.",
+   "color": "a"
+  },
+  {
+   "id": "cd",
+   "title": "Compiler Design",
+   "blurb": "Phases, lexing, FIRST/FOLLOW, LL/LR parsing, SDT, optimization.",
+   "color": "c"
+  },
+  {
+   "id": "coa",
+   "title": "Computer Organization",
+   "blurb": "CPU, registers, buses, instruction formats, addressing modes.",
+   "color": "b"
+  }
+ ],
+ "topics": [
+  {
+   "subject": "os",
+   "slug": "kernel-shell-system-calls",
+   "title": "Kernel, Shell & System Calls",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "user-mode-kernel-mode",
+   "title": "User Mode & Kernel Mode",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "os-structures",
+   "title": "OS Structures",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "types-of-os",
+   "title": "Types of Operating Systems",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "process-and-pcb",
+   "title": "Process & PCB",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "process-states-schedulers",
+   "title": "Process States & Schedulers",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "context-switch",
+   "title": "Context Switch",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "cpu-scheduling-basics",
+   "title": "CPU Scheduling Basics",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "fcfs",
+   "title": "FCFS Scheduling",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "sjf-srtf",
+   "title": "SJF & SRTF",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "priority-scheduling",
+   "title": "Priority Scheduling",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "round-robin",
+   "title": "Round Robin",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "hrrn",
+   "title": "HRRN",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "multilevel-queues",
+   "title": "Multilevel Queues",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "real-time-scheduling",
+   "title": "Real-time Scheduling (RM & EDF)",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "race-condition-critical-section",
+   "title": "Race Condition & Critical Section",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "software-sync-peterson",
+   "title": "Software Sync & Peterson",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "hardware-sync-tsl",
+   "title": "Hardware Sync (TSL, Swap)",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "semaphores",
+   "title": "Semaphores",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "classic-sync-problems",
+   "title": "Classic Sync Problems",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "deadlock-conditions-rag",
+   "title": "Deadlock Conditions & RAG",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "deadlock-prevention",
+   "title": "Deadlock Prevention",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "bankers-algorithm",
+   "title": "Banker's Algorithm",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "deadlock-detection-recovery",
+   "title": "Deadlock Detection & Recovery",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "threads",
+   "title": "Threads",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "fork-ipc",
+   "title": "fork() & IPC",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "contiguous-memory-allocation",
+   "title": "Contiguous Memory Allocation",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "paging-tlb",
+   "title": "Paging & TLB",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "multilevel-paging",
+   "title": "Multilevel Paging",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "segmentation",
+   "title": "Segmentation",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "virtual-memory-page-faults",
+   "title": "Virtual Memory & Page Faults",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "page-replacement",
+   "title": "Page Replacement",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "thrashing-working-set",
+   "title": "Thrashing & Working Set",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "file-systems",
+   "title": "File Systems",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "disk-scheduling",
+   "title": "Disk Scheduling",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "os",
+   "slug": "io-dma",
+   "title": "I/O & DMA",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "dbms-vs-file-system",
+   "title": "DBMS vs File System",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "three-schema-architecture",
+   "title": "Three-Schema Architecture",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "er-model",
+   "title": "ER Model",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "relationships-cardinality",
+   "title": "Relationships & Cardinality",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "weak-entity-er-to-tables",
+   "title": "Weak Entities & ER to Tables",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "relational-model-keys",
+   "title": "Relational Model & Keys",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "foreign-keys-integrity",
+   "title": "Foreign Keys & Integrity",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "relational-algebra",
+   "title": "Relational Algebra",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "joins-division",
+   "title": "Joins & Division",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "tuple-relational-calculus",
+   "title": "Tuple Relational Calculus",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "sql-basics",
+   "title": "SQL Basics",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "sql-joins",
+   "title": "SQL Joins",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "sql-group-by-having",
+   "title": "GROUP BY & HAVING",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "sql-subqueries",
+   "title": "SQL Subqueries",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "sql-nulls-views",
+   "title": "NULLs & Views",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "functional-dependencies-closure",
+   "title": "Functional Dependencies & Closure",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "candidate-keys",
+   "title": "Finding Candidate Keys",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "minimal-cover-equivalence",
+   "title": "Minimal Cover & Equivalence",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "normal-forms",
+   "title": "Normal Forms",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "lossless-dependency-preserving",
+   "title": "Lossless & Dependency-Preserving",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "transactions-acid",
+   "title": "Transactions & ACID",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "schedules-serializability",
+   "title": "Schedules & Serializability",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "recoverability",
+   "title": "Recoverability",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "locking-2pl",
+   "title": "Locking & 2PL",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "timestamp-ordering",
+   "title": "Timestamp Ordering",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "deadlock-wait-die-wound-wait",
+   "title": "Wait-Die & Wound-Wait",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "log-based-recovery",
+   "title": "Log-based Recovery",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "isolation-levels-mvcc",
+   "title": "Isolation Levels & MVCC",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "indexing-bplus-trees",
+   "title": "Indexing & B+ Trees",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "dbms",
+   "slug": "hashing",
+   "title": "Hashing",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "asymptotic-notation",
+   "title": "Asymptotic Notation",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "loop-analysis",
+   "title": "Loop Analysis",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "recurrences-master-theorem",
+   "title": "Recurrences & Master Theorem",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "simple-sorts",
+   "title": "Bubble, Selection & Insertion Sort",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "merge-sort",
+   "title": "Merge Sort",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "quick-sort",
+   "title": "Quick Sort",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "heap-sort",
+   "title": "Heap Sort",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "growth-rate-ranking",
+   "title": "Growth-Rate Ranking",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "floyd-warshall",
+   "title": "Floyd–Warshall",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "dynamic-programming-intro",
+   "title": "Dynamic Programming",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "lcs",
+   "title": "Longest Common Subsequence",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "matrix-chain",
+   "title": "Matrix Chain Multiplication",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "minimum-spanning-tree",
+   "title": "Minimum Spanning Tree",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "backtracking-branch-bound",
+   "title": "Backtracking & Branch and Bound",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "sum-of-subsets-graph-colouring",
+   "title": "Sum of Subsets & Graph Colouring",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "articulation-points-topological-sort",
+   "title": "Articulation Points & Topological Sort",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "algo",
+   "slug": "max-flow",
+   "title": "Max Flow (Ford–Fulkerson)",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "ds",
+   "slug": "tree-terminology",
+   "title": "Tree Terminology",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "ds",
+   "slug": "binary-tree-formulas",
+   "title": "Binary Tree Formulas",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "ds",
+   "slug": "tree-traversals",
+   "title": "Tree Traversals",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "ds",
+   "slug": "tree-from-traversals",
+   "title": "Building a Tree from Traversals",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "ds",
+   "slug": "expression-trees",
+   "title": "Expression Trees",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "ds",
+   "slug": "bst-operations",
+   "title": "BST Search, Insert & Delete",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "ds",
+   "slug": "bst-counting",
+   "title": "Counting BSTs & Search Paths",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "toc",
+   "slug": "strings-languages",
+   "title": "Strings & Languages",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "toc",
+   "slug": "dfa-basics",
+   "title": "DFA Basics",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "toc",
+   "slug": "dfa-design",
+   "title": "DFA Design",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "toc",
+   "slug": "dfa-product-minimization",
+   "title": "DFA Product & Minimization",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "toc",
+   "slug": "grammars-chomsky",
+   "title": "Grammars & Chomsky Hierarchy",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "toc",
+   "slug": "cfg-simplification-cyk",
+   "title": "CFG Simplification & CYK",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "toc",
+   "slug": "turing-machines",
+   "title": "Turing Machines",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "toc",
+   "slug": "decidability",
+   "title": "Decidability",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "compiler-phases",
+   "title": "Compiler Phases",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "lexical-analysis",
+   "title": "Lexical Analysis",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "first-follow",
+   "title": "FIRST & FOLLOW",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "ll1-parsing",
+   "title": "LL(1) Parsing",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "lr0-slr",
+   "title": "LR(0) & SLR",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "clr-lalr",
+   "title": "CLR(1) & LALR(1)",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "operator-precedence",
+   "title": "Operator Precedence",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "sdt-attributes",
+   "title": "SDT & Attributes",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "intermediate-code-dag",
+   "title": "Intermediate Code & DAG",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "code-optimization-liveness",
+   "title": "Code Optimization & Liveness",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "cd",
+   "slug": "activation-records",
+   "title": "Activation Records",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "coa",
+   "slug": "cpu-registers-buses",
+   "title": "CPU, Registers & Buses",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "coa",
+   "slug": "cpu-organizations-risc-cisc",
+   "title": "CPU Organizations, RISC & CISC",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "coa",
+   "slug": "instruction-formats-expanding-opcodes",
+   "title": "Instruction Formats & Expanding Opcodes",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "coa",
+   "slug": "instruction-cycle",
+   "title": "Instruction Cycle",
+   "summary": "",
+   "built": false
+  },
+  {
+   "subject": "coa",
+   "slug": "addressing-modes",
+   "title": "Addressing Modes",
+   "summary": "",
+   "built": false
+  }
+ ]
+};
