@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPU Scheduling Basics — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Arrival, burst, completion, turnaround, waiting and response time made visual: edit a process table, step a Gantt chart, and see every time drawn on its own timeline. Preemptive vs non-preemptive, with GATE 2010 and 2015 questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/cpu-scheduling-basics.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="CPU Scheduling Basics — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Arrival, burst, completion, turnaround, waiting and response time made visual: edit a process table, step a Gantt chart, and see every time drawn on its own timeline. Preemptive vs non-preemptive, with GATE 2010 and 2015 questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/cpu-scheduling-basics.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CPU Scheduling Basics — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Arrival, burst, completion, turnaround, waiting and response time made visual: edit a process table, step a Gantt chart, and see every time drawn on its own timeline. Preemptive vs non-preemptive, with GATE 2010 and 2015 questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216e" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/sched.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text, .bs-tl text { fill: var(--ink); font-family: var(--body); }
+      .bs-tl .wait { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 3 3; }
+      .bs-tl .muted { fill: var(--muted) !important; font-size: 11px; }
+      .bs-tl .arr { fill: var(--ink); }
+      .bs-tl .brace { stroke: var(--warm); stroke-width: 1.6; fill: none; }
+      .bs-tl .b2 { stroke: var(--accent); }
+      .bs-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 6px; }
+      .bs-pick button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; font: inherit; }
+      .bs-pick button[aria-pressed="true"] { background: var(--accent); color: var(--c-on-fill); border-color: var(--accent); }
+      .bs-tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .bs-tbl th, .bs-tbl td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .bs-tbl th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="cpu-scheduling-basics">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 8</div>
+        <h1>CPU Scheduling Basics</h1>
+        <p class="page-lead">Every scheduling question uses the same six times — arrival, burst, completion, turnaround, waiting, response. Learn to see them on one timeline and every numerical becomes bookkeeping.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine one bank counter</h2>
+            <div class="cs-story">
+              <p>Your branch has one cashier and a queue. Rahul comes at 10:00 to deposit cash (4 minutes of work). Priya comes at 10:01 to update her passbook (2 minutes). An old uncle comes at 10:02 with a pension form (3 minutes).</p>
+              <p>Who goes first? If the cashier serves in arrival order, Priya waits behind Rahul. If she serves the shortest job first, Priya is out sooner but Rahul may wait. Either way, someone asks: "How long did I wait? When did I finish? How long until someone even looked at me?"</p>
+              <p>The cashier is the <b>CPU</b>, the queue is the <b>ready queue</b>, the rule she follows is the <b>scheduling algorithm</b>, and those questions are <b>WT, CT and RT</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 210" role="img" aria-labelledby="bs-hero-t">
+                <title id="bs-hero-t">One process on a timeline: it arrives, waits, first runs, waits again, runs and completes. Turnaround spans arrival to completion, response spans arrival to first run, and waiting is turnaround minus burst.</title>
+                <line x1="40" y1="90" x2="620" y2="90" style="stroke: var(--line-strong); stroke-width: 2" />
+                <path d="M100,70 L100,110" style="stroke: var(--ink); stroke-width: 2" /><text x="100" y="128" text-anchor="middle" style="font-size:12px">AT = 1</text><text x="100" y="62" text-anchor="middle" style="font-size:12px">arrives</text>
+                <line x1="100" y1="90" x2="220" y2="90" style="stroke: var(--muted); stroke-width: 3; stroke-dasharray: 4 4" />
+                <rect x="220" y="74" width="120" height="32" rx="5" style="fill: var(--accent)" /><text x="280" y="95" text-anchor="middle" style="fill: var(--c-on-fill); font-weight: 700">runs 2</text>
+                <line x1="340" y1="90" x2="460" y2="90" style="stroke: var(--muted); stroke-width: 3; stroke-dasharray: 4 4" />
+                <rect x="460" y="74" width="120" height="32" rx="5" style="fill: var(--accent)" /><text x="520" y="95" text-anchor="middle" style="fill: var(--c-on-fill); font-weight: 700">runs 2</text>
+                <text x="580" y="128" text-anchor="middle" style="font-size:12px">CT = 9</text>
+                <text x="220" y="128" text-anchor="middle" style="font-size:12px">first run = 3</text>
+                <path d="M100,150 L100,158 L580,158 L580,150" style="fill: none; stroke: var(--warm); stroke-width: 2" /><text x="340" y="176" text-anchor="middle" style="font-size:13px">TAT = CT − AT = 9 − 1 = 8</text>
+                <path d="M100,36 L100,28 L220,28 L220,36" style="fill: none; stroke: var(--accent); stroke-width: 2" /><text x="160" y="20" text-anchor="middle" style="font-size:13px">RT = 3 − 1 = 2</text>
+                <text x="350" y="200" text-anchor="middle" style="font-size:13px">BT = 2 + 2 = 4 → WT = TAT − BT = 8 − 4 = 4 (the two dashed gaps)</text>
+              </svg>
+              <figcaption>Turnaround = everything from arrival to finish. Waiting = the dashed parts only. Response = the first dashed part only.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-sched">
+            <h2>Lab 1 — Schedule it and read off every time</h2>
+            <p>Edit arrivals and bursts, pick an algorithm, then step through the Gantt chart. The engine computes CT, TAT, WT and RT itself. Below the lab, pick a process to see its times drawn on its own line.</p>
+            <div id="bs-lab"></div>
+            <div class="bs-pick" id="bs-pick" role="group" aria-label="Show timeline for process"></div>
+            <div class="cs-scroll"><svg id="bs-tl" class="bs-tl" role="img" aria-label="Times of the chosen process"></svg></div>
+            <div class="cs-log" id="bs-log" aria-live="polite"></div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · What CPU scheduling decides</h3><p>Which process from the <b>ready queue</b> gets the CPU next. The short-term scheduler makes this choice every few milliseconds.</p></div>
+              <div class="cs-idea"><h3>2 · Preemptive</h3><p>A running process <b>can be forced off</b> the CPU — a higher-priority process arrives or its time slice ends. (SRTF, RR, preemptive priority.)</p></div>
+              <div class="cs-idea"><h3>3 · Non-preemptive</h3><p>Once a process starts, it keeps the CPU until it finishes or blocks by itself. (FCFS, SJF, HRRN, non-preemptive priority.) Here <b>RT = WT</b>.</p></div>
+              <div class="cs-idea"><h3>4 · Given times</h3><p><b>AT</b> — when it joins the ready queue. <b>BT</b> — how much CPU it needs. Numericals assume no I/O: each process is pure CPU.</p></div>
+              <div class="cs-idea"><h3>5 · Computed times</h3><p><b>CT</b> from the Gantt chart. <b>TAT = CT − AT</b>. <b>WT = TAT − BT</b>. <b>RT = first run − AT</b>.</p></div>
+              <div class="cs-idea"><h3>6 · Whole-schedule numbers</h3><p><b>Length L = max CT − min AT</b>. <b>Throughput = n / L</b>. CPU idle gaps count in L. Averages divide by n.</p></div>
+              <div class="cs-idea"><h3>7 · How to solve any numerical</h3><p>List who is ready at each arrival/completion → draw the Gantt chart from 0 (idle if nobody is there) → fill CT → derive TAT, WT, RT → average.</p></div>
+              <div class="cs-idea"><h3>8 · What "good" means</h3><p>High CPU utilization and throughput; low turnaround, waiting and response time. No single algorithm wins all of these.</p></div>
+            </div>
+            <h3 style="margin-top:26px">All the algorithms at a glance</h3>
+            <div class="cs-scroll">
+              <table class="bs-tbl">
+                <tr><th>Algorithm</th><th>Picks by</th><th>Type</th><th>Starvation?</th><th>Remember</th></tr>
+                <tr><td><b>FCFS</b></td><td>arrival time</td><td>non-preemptive</td><td>no</td><td>convoy effect</td></tr>
+                <tr><td><b>SJF</b></td><td>smallest burst</td><td>non-preemptive</td><td>yes</td><td>min avg WT among non-preemptive</td></tr>
+                <tr><td><b>SRTF</b></td><td>smallest remaining</td><td>preemptive</td><td>yes</td><td>min avg WT overall</td></tr>
+                <tr><td><b>Priority</b></td><td>priority number</td><td>both</td><td>yes → aging</td><td>check which number is "high"</td></tr>
+                <tr><td><b>Round Robin</b></td><td>queue + quantum</td><td>preemptive</td><td>no</td><td>best response time</td></tr>
+                <tr><td><b>HRRN</b></td><td>(W + S) / S</td><td>non-preemptive</td><td>no</td><td>helps long jobs</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>There are always more runnable processes than cores. The choice of who runs next decides whether your mouse feels instant and whether a long video export ever finishes.</div>
+              <div><b>Practical use</b>Interactive apps want low <b>response time</b>; batch jobs (payroll, backups) want high <b>throughput</b>; servers watch <b>waiting time</b> in their request queues. The same six numbers describe every queue — even a railway ticket counter.</div>
+              <div><b>In a real system</b>Linux schedules threads with EEVDF (formerly CFS), Windows with priority-based preemptive round robin, macOS with priority bands and QoS classes. All are preemptive; pure FCFS/SJF survive in batch systems and as building blocks.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Start the Gantt chart at the first arrival."</b> Start at 0; if nobody has arrived the CPU is <b>idle</b> — and that idle time counts in CT.</li>
+              <li><b>"WT = start time − AT" in preemptive questions.</b> Only true for non-preemptive. With preemption the process can wait several times; always use WT = TAT − BT.</li>
+              <li><b>"L = max CT."</b> L = max CT − <b>min AT</b>. If the first process arrives at 2, subtract 2.</li>
+              <li><b>"The PCB of a New process is on disk."</b> The PCB is created with the process and kept in the OS area of main memory.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>TAT = CT − AT · WT = TAT − BT · RT = first CPU time − AT.</li>
+              <li>L = max CT − min AT · Throughput = n / L.</li>
+              <li>Non-preemptive → RT = WT.</li>
+              <li>Preemptive: forced off the CPU allowed; non-preemptive: not.</li>
+              <li>Starvation: SJF, SRTF, priority. Convoy effect: FCFS. Best response: RR.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Answers were re-computed with this page's scheduling engine, which matches the notes' checked simulator on all 21 notebook and GATE cases.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2015","q":"Consider processes A (AT 0, BT 3), B (AT 1, BT 6), C (AT 4, BT 4), D (AT 6, BT 2). Which scheduling algorithm gives the <b>lowest average turnaround time</b>?","options":["First Come First Serve","Non-preemptive Shortest Job First","Shortest Remaining Time","Round Robin with quantum 2"],"answer":2,"solution":["Average TAT: FCFS 29/4 = 7.25; SJF 27/4 = 6.75; SRT 25/4 = <b>6.25</b>; RR(q = 2) 33/4 = 8.25.","Try each one in Lab 1 with these four processes."]},
+ {"exam":"GATE CS","label":"GATE CS 2010","q":"Which of the following statements are true?<br>I. Shortest remaining time first scheduling may cause starvation.<br>II. Preemptive scheduling may cause starvation.<br>III. Round robin is better than FCFS in terms of response time.","options":["I only","I and III only","II and III only","I, II and III"],"answer":3,"solution":["I: a long job can keep losing to new short jobs → starvation.","II: preemptive priority/SRTF can postpone a process forever.","III: RR gives every process a turn within one round, so response is better than FCFS."]},
+ {"exam":"Practice","label":"Practice","q":"A process arrives at t = 2, needs 5 units of CPU, first gets the CPU at t = 4 and completes at t = 12. Its waiting time is","options":["2","5","8","10"],"answer":1,"solution":["TAT = CT − AT = 12 − 2 = 10.","WT = TAT − BT = 10 − 5 = <b>5</b>. (RT = 4 − 2 = 2: it waited again later, so this was preemptive.)"]},
+ {"exam":"Practice","label":"Practice","q":"In a non-preemptive algorithm, the response time of every process equals its","options":["Turnaround time","Burst time","Waiting time","Completion time"],"answer":2,"solution":["Once started, a process runs to completion, so all its waiting happens before its first run: RT = WT."]},
+ {"exam":"Practice","label":"Practice","q":"Five processes arrive between t = 2 and t = 6 and the last one completes at t = 22. Throughput is","options":["5/22","5/20","20/5","22/5"],"answer":1,"solution":["L = max CT − min AT = 22 − 2 = 20.","Throughput = n / L = 5 / 20 = 0.25 processes per unit."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The time from submission of a process until its completion is called","options":["Waiting time","Response time","Turnaround time","Burst time"],"answer":2,"solution":["Turnaround time = completion − arrival."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which type of scheduling allows the OS to take the CPU away from a running process?","options":["Non-preemptive","Preemptive","Batch","Cooperative"],"answer":1,"solution":["Preemptive scheduling can force a running process back to ready (time slice over, higher priority arrived)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS || !window.CSSched) return setTimeout(start, 30);
+          var esc = CS.esc, pickBox = document.getElementById("bs-pick"), chosen = "P1", last = null, lastI = 0;
+          function timeline() {
+            var R = last, i = lastI;
+            if (!R) return;
+            var names = R.rows.map(function (r) { return r.n; });
+            if (names.indexOf(chosen) < 0) chosen = names[0];
+            pickBox.innerHTML = names.map(function (n) { return '<button type="button" data-n="' + esc(n) + '" aria-pressed="' + (n === chosen) + '">' + esc(n) + "</button>"; }).join("");
+            var row = R.rows.filter(function (r) { return r.n === chosen; })[0];
+            var shownEnd = i > 0 ? R.segs[i - 1].e : R.start;
+            var unit = Math.max(16, Math.min(40, 600 / Math.max(R.end, 1))), left = 20, W = left + R.end * unit + 30, H = 150, g = "", y = 60;
+            g += '<line x1="' + left + '" y1="' + y + '" x2="' + (left + R.end * unit) + '" y2="' + y + '" style="stroke:var(--line)"/>';
+            var runs = R.segs.slice(0, i).filter(function (s) { return s.p === chosen; });
+            var ax = left + row.at * unit;
+            g += '<path d="M' + ax + "," + (y - 18) + " L" + ax + "," + (y + 18) + '" style="stroke:var(--ink);stroke-width:2"/><text x="' + ax + '" y="' + (y + 32) + '" text-anchor="middle" style="font-size:11px">AT ' + row.at + "</text>";
+            var t = row.at;
+            runs.forEach(function (s) {
+              if (s.s > t) g += '<line class="wait" x1="' + (left + t * unit) + '" y1="' + y + '" x2="' + (left + s.s * unit) + '" y2="' + y + '"/>';
+              g += '<rect x="' + (left + s.s * unit) + '" y="' + (y - 14) + '" width="' + ((s.e - s.s) * unit - 1) + '" height="28" rx="4" style="fill:var(--accent)"/>';
+              t = s.e;
+            });
+            var fin = row.ct <= shownEnd && i > 0, log;
+            if (fin) {
+              var cx = left + row.ct * unit, fx = left + (row.at + row.rt) * unit;
+              g += '<text x="' + cx + '" y="' + (y + 32) + '" text-anchor="middle" style="font-size:11px">CT ' + row.ct + "</text>";
+              g += '<path class="brace" d="M' + ax + "," + (y + 44) + " L" + ax + "," + (y + 52) + " L" + cx + "," + (y + 52) + " L" + cx + "," + (y + 44) + '"/><text x="' + ((ax + cx) / 2) + '" y="' + (y + 68) + '" text-anchor="middle" style="font-size:12px">TAT ' + row.tat + "</text>";
+              g += '<path class="brace b2" d="M' + ax + "," + (y - 26) + " L" + ax + "," + (y - 34) + " L" + fx + "," + (y - 34) + " L" + fx + "," + (y - 26) + '"/><text x="' + ((ax + fx) / 2) + '" y="' + (y - 40) + '" text-anchor="middle" style="font-size:12px">RT ' + row.rt + "</text>";
+              log = "<b>" + esc(chosen) + "</b>: arrived at " + row.at + ", first ran at " + (row.at + row.rt) + ", finished at <b>" + row.ct + "</b>. TAT = " + row.ct + " − " + row.at + " = <b>" + row.tat + "</b>; WT = " + row.tat + " − " + row.bt + " = <b>" + row.wt +
+                "</b> (the dashed gaps add up to " + row.wt + "); RT = " + (row.at + row.rt) + " − " + row.at + " = <b>" + row.rt + "</b>." + (row.rt === row.wt ? " Here RT = WT: it never waited again after starting." : " RT ≠ WT: it was preempted and waited again.");
+            } else log = "<b>" + esc(chosen) + "</b> hasn't finished yet at this step — keep stepping the lab above.";
+            for (var k = 0; k <= R.end; k += (R.end > 24 ? 2 : 1)) g += '<text class="muted" x="' + (left + k * unit) + '" y="' + (H - 4) + '" text-anchor="middle">' + k + "</text>";
+            var svg = document.getElementById("bs-tl");
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+            svg.innerHTML = g;
+            document.getElementById("bs-log").innerHTML = log;
+          }
+          pickBox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; chosen = b.getAttribute("data-n"); timeline(); });
+          CSSched.lab(document.getElementById("bs-lab"), {
+            algos: ["fcfs", "sjf", "srtf", "rr", "prio", "prio-p", "hrrn"], algo: "fcfs", q: 2,
+            procs: [{ n: "A", at: 0, bt: 3 }, { n: "B", at: 1, bt: 6 }, { n: "C", at: 4, bt: 4 }, { n: "D", at: 6, bt: 2 }],
+            presets: {
+              "GATE 2015 (A–D)": { procs: [{ n: "A", at: 0, bt: 3 }, { n: "B", at: 1, bt: 6 }, { n: "C", at: 4, bt: 4 }, { n: "D", at: 6, bt: 2 }] },
+              "CPU idle at start (notes)": { procs: [{ n: "P1", at: 4, bt: 4 }, { n: "P2", at: 8, bt: 2 }, { n: "P3", at: 6, bt: 3 }, { n: "P4", at: 5, bt: 3 }, { n: "P5", at: 2, bt: 1 }, { n: "P6", at: 7, bt: 7 }], algo: "fcfs" },
+              "Bank counter story": { procs: [{ n: "Rahul", at: 0, bt: 4 }, { n: "Priya", at: 1, bt: 2 }, { n: "Uncle", at: 2, bt: 3 }] }
+            },
+            onRender: function (R, i) { last = R; lastI = i; timeline(); }
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

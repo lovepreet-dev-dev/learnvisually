@@ -98,8 +98,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "cpu-scheduling-basics",
    "title": "CPU Scheduling Basics",
-   "summary": "",
-   "built": false
+   "summary": "AT, BT, CT, TAT, WT, RT on one timeline; step any algorithm on your own process table.",
+   "built": true
   },
   {
    "subject": "os",
