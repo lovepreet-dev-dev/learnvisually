@@ -77,8 +77,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "process-and-pcb",
    "title": "Process & PCB",
-   "summary": "",
-   "built": false
+   "summary": "Step a C program: stack, heap, data and code grow while the PCB updates live.",
+   "built": true
   },
   {
    "subject": "os",

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Process &amp; PCB — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="What a process really is: step a C program and watch its stack, heap, data and code grow in memory while its PCB (PID, PC, state, open files) updates live. Includes a stack-overflow demo and exam practice." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/process-and-pcb.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Process &amp; PCB — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="What a process really is: step a C program and watch its stack, heap, data and code grow in memory while its PCB (PID, PC, state, open files) updates live. Includes a stack-overflow demo and exam practice." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/process-and-pcb.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Process &amp; PCB — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="What a process really is: step a C program and watch its stack, heap, data and code grow in memory while its PCB (PID, PC, state, open files) updates live. Includes a stack-overflow demo and exam practice." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216d" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216d"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216d"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .pc-seg { stroke: var(--line-strong); stroke-width: 1.2; }
+      .pc-codeS { fill: var(--surface-sunk); } .pc-dataS { fill: var(--accent-soft); }
+      .pc-heapS { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); } .pc-stackS { fill: color-mix(in srgb, var(--warm) 45%, var(--surface)); }
+      .pc-freeS { fill: var(--surface); stroke-dasharray: 4 4; }
+      .pc-boom { fill: color-mix(in srgb, var(--danger) 35%, var(--surface)); }
+      .pc-muted { fill: var(--muted) !important; font-size: 11px; }
+      .pc-frame { fill: color-mix(in srgb, var(--warm) 22%, var(--surface)); stroke: var(--warm); }
+      .pc-blk { fill: color-mix(in srgb, var(--accent) 25%, var(--surface)); stroke: var(--accent); }
+      .pc-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) 220px minmax(0, 1fr); gap: 16px; align-items: start; }
+      .pc-src { font-family: var(--mono); font-size: .84rem; line-height: 1.55; background: var(--surface-sunk); border-radius: 10px; padding: 10px 0; margin: 0; overflow-x: auto; }
+      .pc-src span { display: block; padding: 0 12px; white-space: pre; }
+      .pc-src span.cur { background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
+      .pc-pcb { border: 2px solid var(--line-strong); border-radius: 12px; overflow: hidden; font-size: .86rem; }
+      .pc-pcb div { display: flex; justify-content: space-between; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+      .pc-pcb div:last-child { border-bottom: 0; }
+      .pc-pcb .h { background: var(--surface-sunk); font-weight: 700; justify-content: center; }
+      .pc-pcb b { font-family: var(--mono); font-weight: 600; color: var(--accent-deep); text-align: right; }
+      .pc-pcb .chg { animation: pc-flash .8s; }
+      @keyframes pc-flash { from { background: var(--warm-soft); } to { background: transparent; } }
+      #pc-mem { width: 100%; max-width: 240px; margin: 0 auto; display: block; }
+      .pc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .pc-sort { display: grid; gap: 8px; }
+      .pc-sort .it { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+      .pc-sort .it code { flex: 1 1 220px; }
+      .pc-sort .it.right { border-color: var(--ok); } .pc-sort .it.wrong { border-color: var(--danger); }
+      .pc-sort small { flex-basis: 100%; color: var(--muted); }
+      .pc-tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .pc-tbl th, .pc-tbl td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .pc-tbl th { color: var(--muted); font-weight: 600; }
+      @media (max-width: 1240px) { .pc-grid { grid-template-columns: 200px minmax(0, 1fr); } .pc-grid .pc-src { grid-column: 1 / -1; } }
+      @media (max-width: 520px) { .pc-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="process-and-pcb">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 5</div>
+        <h1>Process &amp; PCB</h1>
+        <p class="page-lead">A program is a file sitting on disk. A process is that program alive in memory — with its own stack, heap and a little ID card the OS keeps about it. Run one and watch both change.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a recipe that never gets cooked</h2>
+            <div class="cs-story">
+              <p>Your mother's rajma recipe is written in a notebook. On its own it does nothing — it is just text. The moment she starts cooking, there is suddenly a lot of <i>live</i> information: which step she is on, what is on the stove, which spices she has measured out, how many minutes are left.</p>
+              <p>If the doorbell rings, she remembers exactly where she stopped ("step 4, onions half-brown") so she can come back to it.</p>
+              <p>The notebook is a <b>program</b>. The cooking is a <b>process</b>. The little mental note "step 4, onions half-brown" is what the OS stores in the <b>Process Control Block (PCB)</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 300" role="img" aria-labelledby="pc-hero-t">
+                <title id="pc-hero-t">A process in memory: code and data at low addresses, heap growing up, stack growing down from high addresses, and a PCB stored separately in the protected OS area.</title>
+                <text x="140" y="18" text-anchor="middle" style="font-weight:700">Process image (user area)</text>
+                <rect class="pc-seg pc-stackS" x="70" y="30" width="140" height="56" /><text x="140" y="56" text-anchor="middle">Stack ↓</text><text x="140" y="74" text-anchor="middle" class="pc-muted">locals · params · return addr</text>
+                <rect class="pc-seg pc-freeS" x="70" y="86" width="140" height="80" /><text x="140" y="130" text-anchor="middle" class="pc-muted">free — room to grow</text>
+                <rect class="pc-seg pc-heapS" x="70" y="166" width="140" height="44" /><text x="140" y="186" text-anchor="middle">Heap ↑</text><text x="140" y="202" text-anchor="middle" class="pc-muted">malloc / new</text>
+                <rect class="pc-seg pc-dataS" x="70" y="210" width="140" height="36" /><text x="140" y="232" text-anchor="middle">Data <tspan class="pc-muted">globals · static</tspan></text>
+                <rect class="pc-seg pc-codeS" x="70" y="246" width="140" height="36" /><text x="140" y="268" text-anchor="middle">Code (text)</text>
+                <text x="62" y="40" text-anchor="end" class="pc-muted">high addr</text><text x="62" y="280" text-anchor="end" class="pc-muted">low addr</text>
+                <text x="500" y="18" text-anchor="middle" style="font-weight:700">PCB (protected OS area)</text>
+                <rect x="400" y="30" width="200" height="252" rx="10" style="fill: var(--surface); stroke: var(--line-strong)" />
+                <text x="415" y="56">PID: 4211</text><text x="415" y="82">State: Running</text><text x="415" y="108">Program counter: 0x10f4</text>
+                <text x="415" y="134">Registers: R1… SP</text><text x="415" y="160">Priority: 20</text><text x="415" y="186">Memory limits</text>
+                <text x="415" y="212">Open files: song.mp3</text><text x="415" y="238">Devices · type · size</text>
+                <path d="M210,120 C300,120 320,150 398,150" style="fill:none; stroke: var(--muted); stroke-width:1.6; stroke-dasharray: 5 4" />
+                <text x="300" y="112" text-anchor="middle" class="pc-muted">OS keeps track via the PCB</text>
+              </svg>
+              <figcaption>The process image lives in the user area. Its PCB — the OS's notes about it — lives in the protected OS area, where the process itself cannot touch it.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-mem">
+            <h2>Lab 1 — Run a program, watch the process grow</h2>
+            <p>Choose how deep the recursion goes, how many heap blocks to <code>malloc</code>, and how much free room the process has. Then step through. Every address below is worked out from your numbers.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="pc-row">
+                <label>fact(N), N = <input type="number" id="pc-n" min="1" max="14" value="4" /></label>
+                <label>malloc blocks <input type="number" id="pc-k" min="0" max="6" value="2" /></label>
+                <label>Free gap (bytes) <select id="pc-gap" style="width:auto"><option value="512">512</option><option value="768" selected>768</option><option value="1024">1024</option></select></label>
+              </div>
+              <div class="pc-grid">
+                <pre class="pc-src" id="pc-src"></pre>
+                <svg id="pc-mem" viewBox="0 0 220 440" role="img" aria-label="Process memory layout"></svg>
+                <div>
+                  <div class="pc-pcb" id="pc-pcb"></div>
+                </div>
+              </div>
+              <div id="pc-step"></div>
+              <div class="cs-log" id="pc-log" aria-live="polite">Press <b>Step ▸</b>.</div>
+            </div>
+          </section>
+
+          <section id="lab-sort">
+            <h2>Lab 2 — Where does it live?</h2>
+            <p>For each piece of a C program, pick the section of the process where it is stored.</p>
+            <div class="cs-lab"><div class="pc-sort" id="pc-sort"></div></div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Program vs process</h3><p>A <b>program</b> is passive code on disk. A <b>process</b> = program + runtime activity: the program in execution. Open Chrome twice → one program, two processes.</p></div>
+              <div class="cs-idea"><h3>2 · Five ways exams define it</h3><p>A program under execution · an instance of a program · a schedulable / dispatchable unit · a unit of execution · a locus of control for the OS.</p></div>
+              <div class="cs-idea"><h3>3 · Memory layout</h3><p><b>Code</b> (instructions) and <b>data</b> (globals, static) at the bottom; <b>heap</b> (malloc/new) grows up; <b>stack</b> (locals, parameters, return addresses) grows down. The gap lets both grow.</p></div>
+              <div class="cs-idea"><h3>4 · When they meet</h3><p>Deep recursion pushes the stack down into the heap → <b>stack overflow</b>. Endless malloc pushes the heap up → <b>out of memory</b>.</p></div>
+              <div class="cs-idea"><h3>5 · Operations</h3><p><b>Create</b> (resources allocated) → schedule/run → wait/block → suspend &amp; resume → <b>terminate</b> (resources freed).</p></div>
+              <div class="cs-idea"><h3>6 · PCB = the ID card</h3><p>The Process Control Block (process descriptor) holds every attribute: PID, PC, registers, state, priority, memory limits, open files, devices, type, size. Its contents are the process's <b>context</b>.</p></div>
+              <div class="cs-idea"><h3>7 · PCBs are protected</h3><p>PCBs sit in the <b>OS area</b> of main memory. A running process cannot read or change its own PCB — only the kernel can.</p></div>
+              <div class="cs-idea"><h3>8 · Why the PCB matters</h3><p>To pause a process, the OS saves its registers and PC into the PCB; to resume, it loads them back. That save + load is the <b>context switch</b> (next topics).</p></div>
+            </div>
+            <h3 style="margin-top:26px">The PCB, field by field</h3>
+            <div class="cs-scroll">
+              <table class="pc-tbl">
+                <tr><th>Field</th><th>What it stores</th></tr>
+                <tr><td><b>Process ID (PID)</b></td><td>unique number the OS uses to identify the process</td></tr>
+                <tr><td><b>Program counter</b></td><td>address of the next instruction to execute</td></tr>
+                <tr><td><b>CPU registers</b></td><td>values of the general-purpose registers, stack pointer, flags</td></tr>
+                <tr><td><b>State</b></td><td>new / ready / running / blocked / terminated</td></tr>
+                <tr><td><b>Priority</b></td><td>importance for scheduling</td></tr>
+                <tr><td><b>Memory limits</b></td><td>where the process starts and ends in memory (base/limit or page table)</td></tr>
+                <tr><td><b>Open files</b></td><td>files in use — e.g. the movie a media player is showing</td></tr>
+                <tr><td><b>Devices, type, size</b></td><td>devices in use, kind of process, its size</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Many programs share one CPU. To pause one and resume it later without losing anything, the OS must remember exactly where it was — that memory is the PCB.</div>
+              <div><b>Practical use</b>Task Manager and Activity Monitor are windows onto the OS's PCB table: PID, state, memory, CPU time, open files. "Force quit" tells the kernel to terminate a PCB's process and free everything it held.</div>
+              <div><b>In a real system</b>In Linux the PCB is <code>struct task_struct</code> (several KB per process). Try <code>ps -o pid,stat,pri,rss,comm</code>, <code>cat /proc/self/maps</code> (the real memory layout: text, heap, stack) or <code>lsof -p PID</code> (open files). Windows keeps an <code>EPROCESS</code> structure for each process.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"A running process can read its own PCB."</b> False — the PCB is in the protected OS area; only the kernel can access it.</li>
+              <li><b>"The PCB is swapped out with the process."</b> No — when a process is swapped out, its image goes to disk, but its PCB stays in the OS area of main memory so the OS still knows about it.</li>
+              <li><b>"Local variables are on the heap."</b> No — locals and parameters are on the <b>stack</b>; only what you <code>malloc</code>/<code>new</code> is on the heap.</li>
+              <li><b>"Program and process are the same thing."</b> One program can have many processes (two Chrome windows, two terminal tabs running the same shell).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Process = program + runtime activity = program in execution.</li>
+              <li>Layout: stack (locals, params, return addr) ↓ · free · heap (dynamic) ↑ · data (global/static) · code.</li>
+              <li>Operations: create, schedule/run, block, suspend/resume, terminate.</li>
+              <li>PCB = process descriptor = context: PID, PC, registers, state, priority, memory limits, files, devices.</li>
+              <li>PCBs live in the protected OS area; the OS controls processes through them.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>We haven't verified an exact past-paper question for this topic yet, so the questions below are <b>practice in exam style</b> (including the practice questions from the original notes).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"While running, a process can access its own PCB in main memory.","options":["True","False"],"answer":1,"solution":["PCBs are kept in the OS (protected) area of main memory.","Only the kernel can read or write them, so the statement is <b>false</b>."]},
+ {"exam":"Practice","label":"Practice","q":"A process, in the context of computing, is","options":["a program stored on disk","a program in execution","a compiled binary file","a user's login session"],"answer":1,"solution":["A process is a program in execution (an active instance); the program itself is passive."]},
+ {"exam":"Practice","label":"Practice","q":"Which technique was introduced because a single job could not keep both the CPU and the I/O devices busy?","options":["Time-sharing","Multiprogramming","Spooling","Virtual memory"],"answer":1,"solution":["With several jobs in memory, the CPU runs another job while one waits for I/O — that is multiprogramming."]},
+ {"exam":"Practice","label":"Practice","q":"Local variables and function parameters of a running C program are stored in the","options":["Code segment","Data segment","Heap","Stack"],"answer":3,"solution":["Each function call pushes a stack frame holding its parameters, local variables and return address."]},
+ {"exam":"Practice","label":"Practice","q":"Memory obtained with <code>malloc()</code> comes from the","options":["Stack","Heap","Data segment","PCB"],"answer":1,"solution":["malloc/new allocate from the heap, which grows towards higher addresses."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The data structure the OS uses to store all information about a process is the","options":["File Allocation Table","Process Control Block","Page Frame Table","Interrupt Vector Table"],"answer":1,"solution":["The PCB (process descriptor) holds the PID, state, PC, registers, priority, memory limits, open files and more."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which of the following is NOT normally stored in a PCB?","options":["Process state","Program counter","Source code of the program","List of open files"],"answer":2,"solution":["The program's code is in the process image (code segment), not in the PCB. The PCB stores attributes about the process."]},
+ {"exam":"Practice","label":"Practice","q":"In Lab 1 each stack frame takes 64 bytes and main's frame is on the stack. With a free gap of 512 bytes and no heap blocks, what is the largest N for which fact(N) does <b>not</b> overflow?","options":["6","7","8","512"],"answer":1,"solution":["main uses 1 frame; fact(N) adds N frames → (N + 1) × 64 bytes.","Need (N + 1) × 64 ≤ 512 → N + 1 ≤ 8 → <b>N = 7</b>. Try N = 8 in the lab with 0 malloc blocks and a 512-byte gap to see the overflow."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          var FRAME = 64, BLOCK = 128;
+          var SRC = [
+            "int count = 0;               // data",
+            "int fact(int n) {",
+            "    count++;",
+            "    if (n <= 1) return 1;",
+            "    return n * fact(n - 1);",
+            "}",
+            "int main(void) {",
+            "    FILE *f = fopen(\"song.mp3\", \"r\");",
+            "    for (i = 0; i < K; i++)",
+            "        p[i] = malloc(128);       // heap",
+            "    int r = fact(N);",
+            "    fclose(f);",
+            "    return 0;",
+            "}"
+          ];
+          var nIn = document.getElementById("pc-n"), kIn = document.getElementById("pc-k"), gIn = document.getElementById("pc-gap");
+          /* layout: code 0x1000 (size 0x200), data 0x1200 (0x40), heap starts 0x1240, gap = user value, stack top = heap start + gap + main frame room */
+          function plan() {
+            var N = Math.max(1, Math.min(14, Number(nIn.value) || 1)), K = Math.max(0, Math.min(6, Number(kIn.value) || 0)), GAP = Number(gIn.value);
+            var heapBase = 0x1240, stackTop = heapBase + GAP; /* stack grows down from stackTop */
+            var S = [], st = { pc: 6, state: "New", frames: [], heap: 0, files: [], count: 0, r: null, over: false };
+            function snap(line, text, extra) {
+              var o = JSON.parse(JSON.stringify(st)); o.line = line; o.text = text; o.changed = extra || []; S.push(o);
+            }
+            st.state = "Ready"; snap(-1, "The OS creates the process: it loads <b>code</b> at 0x1000 and the global <code>count</code> into the <b>data</b> section, gives it PID 4211 and a PCB. State: <b>Ready</b>.", ["state", "pid"]);
+            st.state = "Running"; st.frames.push("main"); snap(6, "The scheduler picks it: state <b>Running</b>. Calling <code>main</code> pushes its stack frame (" + FRAME + " bytes).", ["state", "sp", "pc"]);
+            st.files.push("song.mp3"); snap(7, "<code>fopen</code> asks the kernel to open a file. The kernel adds <b>song.mp3</b> to the open-files list in the PCB.", ["files", "pc"]);
+            function used() { return st.frames.length * FRAME + st.heap * BLOCK; }
+            for (var i = 0; i < K; i++) {
+              st.heap++;
+              if (used() > GAP) { st.over = "heap"; snap(9, "<code>malloc(128)</code> #" + (i + 1) + ": the heap would cross into the stack (" + used() + " &gt; " + GAP + " bytes). <b>Out of memory</b> — malloc fails.", ["heap"]); st.state = "Terminated"; snap(9, "The program can't continue; the OS terminates it and frees everything. State: <b>Terminated</b>.", ["state"]); return { S: S, N: N, K: K, GAP: GAP, heapBase: heapBase, stackTop: stackTop }; }
+              snap(9, "<code>malloc(128)</code> #" + (i + 1) + ": heap grows <b>up</b> to 0x" + (heapBase + st.heap * BLOCK).toString(16) + ". Stack + heap now use " + used() + " of " + GAP + " bytes.", ["heap", "pc"]);
+            }
+            for (var d = N; d >= 1; d--) {
+              st.frames.push("fact(" + d + ")"); st.count++;
+              if (used() > GAP) {
+                st.over = "stack";
+                snap(4, "Calling <code>fact(" + d + ")</code> needs one more frame, but stack + heap would be " + used() + " bytes &gt; the " + GAP + "-byte gap. The stack hits the heap: <b>stack overflow</b> (segmentation fault).", ["sp", "count"]);
+                st.state = "Terminated"; snap(4, "The kernel kills the process (SIGSEGV) and frees its memory and files. State: <b>Terminated</b>.", ["state"]);
+                return { S: S, N: N, K: K, GAP: GAP, heapBase: heapBase, stackTop: stackTop };
+              }
+              snap(d === N ? 10 : 4, "Call <code>fact(" + d + ")</code>: a new frame (param n=" + d + ", return address) is pushed — stack grows <b>down</b>. <code>count</code> in data = " + st.count + ".", ["sp", "count", "pc"]);
+            }
+            var val = 1;
+            for (d = 1; d <= N; d++) {
+              val *= d; st.frames.pop();
+              snap(d === N ? 10 : 4, "<code>fact(" + d + ")</code> returns " + val + " and its frame is <b>popped</b>.", ["sp", "pc"]);
+            }
+            st.r = val;
+            st.files = []; snap(11, "<code>fclose</code>: the kernel removes the file from the PCB.", ["files", "pc"]);
+            st.frames = []; st.heap = 0; st.state = "Terminated";
+            snap(12, "<code>return 0</code>: the process exits. The OS frees stack, heap, data, code and finally the PCB. State: <b>Terminated</b>. Result r = " + val + ".", ["state"]);
+            return { S: S, N: N, K: K, GAP: GAP, heapBase: heapBase, stackTop: stackTop };
+          }
+          var R = plan(), stepper;
+          var prevKey = {};
+          function render(i) {
+            var s = i > 0 ? R.S[i - 1] : null;
+            var src = document.getElementById("pc-src");
+            src.innerHTML = SRC.map(function (l, k) {
+              var t = l.replace("K;", R.K + ";").replace("fact(N)", "fact(" + R.N + ")");
+              return '<span class="' + (s && s.line === k ? "cur" : "") + '">' + esc(t) + "</span>";
+            }).join("");
+            /* memory picture: 0x1000 at bottom, stackTop at top */
+            var H = 440, codeH = 50, dataH = 34, gapPx = 300, top = 20, base = H - 10;
+            var pxPerByte = gapPx / R.GAP;
+            var heapBytes = s ? s.heap * BLOCK : 0, frames = s ? s.frames : [], stackBytes = frames.length * FRAME;
+            var g = "";
+            var yCode = base - codeH, yData = yCode - dataH, yHeap0 = yData, yStackTop = yHeap0 - gapPx;
+            g += '<rect class="pc-seg pc-codeS" x="60" y="' + yCode + '" width="150" height="' + codeH + '"/><text x="135" y="' + (yCode + 30) + '" text-anchor="middle">Code</text>';
+            g += '<rect class="pc-seg pc-dataS" x="60" y="' + yData + '" width="150" height="' + dataH + '"/><text x="135" y="' + (yData + 22) + '" text-anchor="middle">Data: count=' + (s ? s.count : 0) + "</text>";
+            g += '<rect class="pc-seg pc-freeS" x="60" y="' + yStackTop + '" width="150" height="' + gapPx + '"/>';
+            var hb = Math.min(heapBytes, R.GAP) * pxPerByte;
+            for (var b = 0; b < (s ? s.heap : 0); b++) {
+              var y = yHeap0 - (b + 1) * BLOCK * pxPerByte;
+              var over = y < yStackTop;
+              g += '<rect class="pc-seg ' + (over ? "pc-boom" : "pc-blk") + '" x="62" y="' + Math.max(y, yStackTop - 20) + '" width="146" height="' + (BLOCK * pxPerByte - 2) + '" rx="3"/><text x="135" y="' + (Math.max(y, yStackTop - 20) + BLOCK * pxPerByte / 2 + 4) + '" text-anchor="middle" style="font-size:10px">heap block ' + (b + 1) + "</text>";
+            }
+            frames.forEach(function (f, k) {
+              var y = yStackTop + k * FRAME * pxPerByte, boom = (k + 1) * FRAME + heapBytes > R.GAP;
+              g += '<rect class="pc-seg ' + (boom ? "pc-boom" : "pc-frame") + '" x="62" y="' + y + '" width="146" height="' + (FRAME * pxPerByte - 1.5) + '" rx="3"/>';
+              g += '<text x="135" y="' + (y + FRAME * pxPerByte / 2 + 4) + '" text-anchor="middle" style="font-size:10px">' + esc(f) + "</text>";
+            });
+            g += '<text x="56" y="' + (base - 2) + '" text-anchor="end" class="pc-muted">0x1000</text>';
+            g += '<text x="56" y="' + (yHeap0 + 4) + '" text-anchor="end" class="pc-muted">0x' + R.heapBase.toString(16) + "</text>";
+            g += '<text x="56" y="' + (yStackTop + 4) + '" text-anchor="end" class="pc-muted">0x' + R.stackTop.toString(16) + "</text>";
+            g += '<text x="135" y="' + (yStackTop - 6) + '" text-anchor="middle" class="pc-muted">stack grows ↓ · heap grows ↑</text>';
+            document.getElementById("pc-mem").innerHTML = g;
+            /* PCB */
+            var sp = s && frames.length ? "0x" + (R.stackTop - stackBytes).toString(16) : "—";
+            var fields = [
+              ["pid", "PID", s ? "4211" : "—"], ["state", "State", s ? s.state : "—"],
+              ["pc", "Program counter", s && s.line >= 0 ? "line " + (s.line + 1) : "—"], ["sp", "Stack pointer", sp],
+              ["heap", "Heap top", s ? "0x" + (R.heapBase + heapBytes).toString(16) : "—"], ["prio", "Priority", "20"],
+              ["mem", "Memory limits", "0x1000–0x" + R.stackTop.toString(16)], ["files", "Open files", s && s.files.length ? s.files.join(", ") : "none"]
+            ];
+            var pcb = document.getElementById("pc-pcb");
+            pcb.innerHTML = '<div class="h">PCB · process descriptor</div>' + fields.map(function (f) {
+              var flash = s && s.changed.indexOf(f[0]) >= 0 && prevKey[f[0]] !== f[2];
+              prevKey[f[0]] = f[2];
+              return '<div class="' + (flash ? "chg" : "") + '"><span>' + f[1] + "</span><b>" + esc(f[2]) + "</b></div>";
+            }).join("");
+            document.getElementById("pc-log").innerHTML = s ? s.text : "Program <code>fact.c</code> is on disk — a passive program, no process yet. Press <b>Step ▸</b>.";
+          }
+          stepper = new CS.Stepper(document.getElementById("pc-step"), { total: function () { return R.S.length; }, render: render, speed: 1000 });
+          [nIn, kIn, gIn].forEach(function (x) { x.addEventListener("input", function () { R = plan(); prevKey = {}; stepper.reset(); }); x.addEventListener("change", function () { R = plan(); prevKey = {}; stepper.reset(); }); });
+
+          /* sorter */
+          var SECS = ["Stack", "Heap", "Data", "Code", "PCB (OS area)"];
+          var ITEMS = [
+            ["int total = 0;   // global", "Data", "Globals (initialised or not) live in the data section (BSS for zero-initialised)."],
+            ["int x = 5;   // local inside a function", "Stack", "Locals are created in the function's stack frame and vanish when it returns."],
+            ["char *buf = malloc(4096);   // the 4096 bytes", "Heap", "malloc'd memory comes from the heap. (The pointer buf itself is a local on the stack.)"],
+            ["static int calls;   // inside a function", "Data", "static locals keep their value between calls, so they live in data, not on the stack."],
+            ["The machine instructions of printf_total()", "Code", "Compiled instructions are in the code (text) section, usually read-only."],
+            ["Return address of a function call", "Stack", "Each call pushes the return address in its stack frame."],
+            ["The process's current state (Ready / Running…)", "PCB (OS area)", "State is an attribute the OS keeps in the PCB."],
+            ["Saved program counter while the process is paused", "PCB (OS area)", "On a context switch the PC and registers are saved into the PCB."]
+          ];
+          var box = document.getElementById("pc-sort");
+          box.innerHTML = ITEMS.map(function (it, i) {
+            return '<div class="it" data-i="' + i + '"><code>' + esc(it[0]) + "</code>" + SECS.map(function (s) { return '<button type="button" class="cs-btn" data-s="' + s + '">' + s + "</button>"; }).join("") + "</div>";
+          }).join("");
+          box.addEventListener("click", function (e) {
+            var b = e.target.closest("button[data-s]"); if (!b) return;
+            var it = b.closest(".it"), d = ITEMS[Number(it.getAttribute("data-i"))], ok = b.getAttribute("data-s") === d[1];
+            it.classList.remove("right", "wrong"); it.classList.add(ok ? "right" : "wrong");
+            var sm = it.querySelector("small") || it.appendChild(document.createElement("small"));
+            sm.textContent = ok ? "✓ " + d[2] : "✕ Not " + b.getAttribute("data-s") + " — try again.";
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
