@@ -133,8 +133,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "hrrn",
    "title": "HRRN",
-   "summary": "",
-   "built": false
+   "summary": "See every response ratio at each decision; compare HRRN with SJF on average and worst-case wait.",
+   "built": true
   },
   {
    "subject": "os",
