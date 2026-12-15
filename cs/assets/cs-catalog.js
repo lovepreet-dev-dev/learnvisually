@@ -84,8 +84,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "process-states-schedulers",
    "title": "Process States & Schedulers",
-   "summary": "",
-   "built": false
+   "summary": "Drive Game, Mail, Music and WhatsApp through the 7-state model as all three schedulers.",
+   "built": true
   },
   {
    "subject": "os",

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Process States &amp; Schedulers — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Drive processes through the 5-state and 7-state models yourself: admit, dispatch, block, swap out and swap in, with long-, short- and mid-term schedulers explained. Includes GATE 2015, GATE 2020 and ISRO 2023 questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/process-states-schedulers.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Process States &amp; Schedulers — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Drive processes through the 5-state and 7-state models yourself: admit, dispatch, block, swap out and swap in, with long-, short- and mid-term schedulers explained. Includes GATE 2015, GATE 2020 and ISRO 2023 questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/process-states-schedulers.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Process States &amp; Schedulers — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Drive processes through the 5-state and 7-state models yourself: admit, dispatch, block, swap out and swap in, with long-, short- and mid-term schedulers explained. Includes GATE 2015, GATE 2020 and ISRO 2023 questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216d" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216d"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216d"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .ps-st { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.6; }
+      .ps-st.ready { fill: var(--accent-soft); } .ps-st.run { fill: color-mix(in srgb, var(--accent) 35%, var(--surface)); }
+      .ps-st.wait { fill: var(--warm-soft); } .ps-st.susp { fill: var(--surface-sunk); stroke-dasharray: 5 4; }
+      .ps-st.hot { stroke: var(--warm); stroke-width: 3; }
+      .ps-ar { fill: none; stroke: var(--muted); stroke-width: 1.5; marker-end: url(#ps-head); }
+      .ps-ar.hot { stroke: var(--warm); stroke-width: 3; marker-end: url(#ps-head-hot); }
+      .ps-ar.pre { stroke-dasharray: 6 4; }
+      .ps-lbl { font-size: 11px; fill: var(--muted) !important; }
+      .ps-tok circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+      .ps-tok text { font-size: 10px; fill: var(--c-on-fill) !important; font-weight: 700; }
+      .ps-tok.sel circle { fill: var(--warm); }
+      .ps-ram rect { fill: var(--surface-sunk); stroke: var(--line-strong); }
+      .ps-ram rect.used { fill: color-mix(in srgb, var(--accent) 30%, var(--surface)); }
+      .ps-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .ps-procs { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: 8px; }
+      .ps-procs td, .ps-procs th { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; }
+      .ps-procs th { color: var(--muted); font-weight: 600; }
+      .ps-procs .acts { display: flex; flex-wrap: wrap; gap: 4px; }
+      .ps-procs .acts button { font-size: .78rem; padding: 3px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-sunk); color: var(--ink); cursor: pointer; }
+      .ps-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; background: var(--surface-sunk); }
+      .ps-err { color: var(--danger); font-weight: 600; }
+      .ps-calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 10px; }
+      .ps-calc div { background: var(--surface-sunk); border-radius: 10px; padding: 10px 12px; }
+      .ps-calc b { display: block; font-family: var(--mono); font-size: 1.1rem; color: var(--accent-deep); }
+      .ps-tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ps-tbl th, .ps-tbl td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .ps-tbl th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="process-states-schedulers">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 6</div>
+        <h1>Process States &amp; Schedulers</h1>
+        <p class="page-lead">Every process is always in exactly one state — waiting in line, on the CPU, stuck on I/O, or parked on disk. Three schedulers move it between them. Here you get to be all three.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>ISRO</span><span>UGC NET CS</span><span>Bank SO IT</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a hospital OPD with no system</h2>
+            <div class="cs-story">
+              <p>At a government hospital OPD there is one doctor. Patients get a token at the gate (<b>new</b>), sit in the waiting hall (<b>ready</b>), go in one at a time (<b>running</b>), get sent for a blood test and wait for the report (<b>blocked</b>), and finally go home (<b>terminated</b>).</p>
+              <p>A patient back from the lab does not barge into the doctor's cabin — they sit in the waiting hall again. And when the hall overflows, the staff ask some patients who are waiting for reports to wait outside the building for a while (<b>suspended</b>).</p>
+              <p>The gatekeeper, the person calling the next token, and the staff moving people outside are the OS's <b>long-term</b>, <b>short-term</b> and <b>mid-term schedulers</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 330" role="img" aria-labelledby="ps-hero-t" id="ps-hero"></svg>
+              <figcaption id="ps-hero-t">The 7-state model. The dashed Running → Ready arrow exists only in preemptive systems. Grey dashed states are on disk (swapped out). Note there is no arrow from Blocked to Running.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-states">
+            <h2>Lab 1 — Be the scheduler</h2>
+            <p>Step through a real phone-style day (Game, Mail, Music, WhatsApp in a phone that fits only a few apps in RAM) — or press any action button yourself. Illegal moves are refused with the reason, exactly as an OS would refuse them.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ps-row">
+                <label>CPUs <input type="number" id="ps-m" min="1" max="2" value="1" /></label>
+                <label>RAM slots <input type="number" id="ps-r" min="2" max="4" value="3" /></label>
+                <label><input type="checkbox" id="ps-pre" checked /> preemptive</label>
+              </div>
+              <div class="cs-scroll"><svg id="ps-svg" viewBox="0 0 680 360" style="min-width:540px" role="img" aria-label="Process state diagram with processes"></svg></div>
+              <div id="ps-step"></div>
+              <div class="cs-log" id="ps-log" aria-live="polite">Press <b>Step ▸</b>, or use the buttons in the table.</div>
+              <div class="cs-scroll">
+                <table class="ps-procs" id="ps-procs"></table>
+              </div>
+            </div>
+          </section>
+
+          <section id="lab-count">
+            <h2>Lab 2 — How many can be in each state?</h2>
+            <p>With <b>n</b> processes and <b>m</b> CPUs (m &lt; n), what are the smallest and largest possible counts?</p>
+            <div class="cs-lab">
+              <div class="ps-row">
+                <label>n processes <input type="number" id="pc-n" min="2" max="99" value="10" /></label>
+                <label>m CPUs <input type="number" id="pc-m" min="1" max="98" value="4" /></label>
+              </div>
+              <div class="ps-calc" id="pc-out"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Five basic states</h3><p><b>New</b> (being created) → <b>Ready</b> (waiting for a CPU) → <b>Running</b> → <b>Blocked/Waiting</b> (for I/O or an event) → <b>Terminated</b>.</p></div>
+              <div class="cs-idea"><h3>2 · Blocked never jumps to Running</h3><p>When the I/O finishes, the process goes back to <b>Ready</b> and waits its turn. The CPU may be busy with someone else.</p></div>
+              <div class="cs-idea"><h3>3 · Only two moves are the process's own</h3><p><b>Running → Blocked</b> (it asks for I/O) and <b>Running → Terminated</b> (it exits). Every other move is made by the OS.</p></div>
+              <div class="cs-idea"><h3>4 · Preemption</h3><p>The forced move <b>Running → Ready</b> — e.g. its time slice ended or a more important process arrived. It does not exist in a non-preemptive system.</p></div>
+              <div class="cs-idea"><h3>5 · Queues hold PCBs</h3><p><b>Job queue</b> (new), <b>ready queue</b>, and one <b>device queue per device</b>. What moves between queues is the PCB, not the program.</p></div>
+              <div class="cs-idea"><h3>6 · Long-term scheduler</h3><p>The gatekeeper: <b>New → Ready</b>. Runs rarely. Controls the <b>degree of multiprogramming</b> and keeps a good mix of CPU-bound and I/O-bound processes.</p></div>
+              <div class="cs-idea"><h3>7 · Short-term scheduler</h3><p>The CPU scheduler: <b>Ready → Running</b>, every few milliseconds, so it <b>must be very fast</b>. The <b>dispatcher</b> then does the actual context switch.</p></div>
+              <div class="cs-idea"><h3>8 · Mid-term scheduler = swapper</h3><p>When RAM is full it <b>swaps out</b> an inactive process to disk (→ Suspended Ready / Suspended Blocked) and <b>swaps it in</b> later. Only the process image moves; the <b>PCB stays in RAM</b>.</p></div>
+              <div class="cs-idea"><h3>9 · CPU-bound vs I/O-bound</h3><p>CPU-bound: compiling, antivirus scan, video render. I/O-bound: playing a movie, printing, downloading. A good mix keeps both CPU and devices busy.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Three schedulers side by side</h3>
+            <div class="cs-scroll">
+              <table class="ps-tbl">
+                <tr><th>Scheduler</th><th>Move it manages</th><th>How often</th><th>Main job</th></tr>
+                <tr><td><b>Long-term</b> (job scheduler)</td><td>New → Ready</td><td>rarely</td><td>admit new processes; controls degree of multiprogramming</td></tr>
+                <tr><td><b>Short-term</b> (CPU scheduler)</td><td>Ready → Running</td><td>every few ms</td><td>pick the next process; must be very fast</td></tr>
+                <tr><td><b>Mid-term</b> (swapper)</td><td>Ready ⇄ Suspended Ready, Blocked ⇄ Suspended Blocked</td><td>sometimes</td><td>swap out / swap in to free RAM</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Hundreds of processes share a few CPUs and limited RAM. States let the OS know who can run now, who is waiting for what, and who can be moved out of the way.</div>
+              <div><b>Practical use</b>When Android or iOS "freezes" a background app and later restores it exactly where you left it, that is a suspended state at work. A Windows app showing "Not responding" is usually stuck blocked on something.</div>
+              <div><b>In a real system</b>On Linux and macOS, <code>ps -eo pid,stat,comm</code> shows states: <b>R</b> running/ready, <b>S</b> sleeping (blocked, interruptible), <b>D</b> blocked on disk I/O, <b>T</b> stopped (suspended by Ctrl+Z), <b>Z</b> zombie. Linux merges ready and running into one R state; its short-term scheduler (EEVDF, earlier CFS) runs every few milliseconds.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Every installed app is in the New state."</b> No — an installed app on disk is just a program with no state. It becomes New only when it is launched and being created.</li>
+              <li><b>"Blocked → Running when I/O completes."</b> Never directly. It must go Blocked → Ready first.</li>
+              <li><b>"The PCB is swapped out with the process."</b> No — only the process image (code, data, heap, stack) goes to swap space; the PCB stays in RAM.</li>
+              <li><b>"The short-term scheduler does the context switch."</b> It only <i>chooses</i>; the <b>dispatcher</b> performs the switch.</li>
+              <li><b>"A zombie is still holding all its memory."</b> No — a zombie has finished and freed its memory; only its process-table entry (PID + exit status) waits for the parent's <code>wait()</code>. An <b>orphan</b> is the opposite: still running after its parent ended.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>5 states: New, Ready, Running, Blocked, Terminated; + Suspended Ready, Suspended Blocked = 7.</li>
+              <li>Blocked → Ready, never Blocked → Running. Preemption = Running → Ready (forced).</li>
+              <li>Voluntary: Running → Blocked, Running → Terminated.</li>
+              <li>Max running = m (CPUs); max ready = max blocked = n; all minimums are 0.</li>
+              <li>LTS: new → ready, controls degree of multiprogramming. STS: ready → running, fastest. MTS: swapping.</li>
+              <li>Swapping moves the process image only; the PCB stays in RAM.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2015 (Set 3)","q":"The maximum number of processes that can be in the <b>Ready</b> state for a computer system with n CPUs is","options":["n","n²","2ⁿ","Independent of n"],"answer":3,"solution":["Only the Running state is limited by the number of CPUs (at most n running).","The ready queue can hold any number of processes — it depends on memory and OS limits, not on n."]},
+ {"exam":"GATE CS","label":"GATE CS 2020","q":"Consider the following statements about process state transitions for a system using <b>preemptive</b> scheduling.<br>I. A running process can move to ready state.<br>II. A ready process can move to running state.<br>III. A blocked process can move to running state.<br>IV. A blocked process can move to ready state.<br>Which of the above statements are TRUE?","options":["I, II and III only","II and III only","I, II and IV only","I, II, III and IV"],"answer":2,"solution":["I — yes, that is preemption. II — yes, dispatch. IV — yes, when its I/O or event completes.","III — no: a blocked process always goes to Ready first, never straight to Running."]},
+ {"exam":"ISRO","label":"ISRO Scientist/Engineer CS 2023","q":"Match the schedulers (i) Long-term (ii) Medium-term (iii) Short-term with (P) must be very fast (Q) controls the degree of multiprogramming (R) swapping.","options":["i–Q, ii–R, iii–P","i–P, ii–R, iii–Q","i–R, ii–Q, iii–P","i–Q, ii–P, iii–R"],"answer":0,"solution":["Long-term admits processes → controls degree of multiprogramming (Q).","Medium-term swaps processes out and in (R).","Short-term runs every few ms → must be very fast (P).","(The matching is from the paper; the option lines here are re-created.)"]},
+ {"exam":"Practice","label":"Practice","q":"Which of these state changes is/are initiated by the process itself?","options":["Ready → Running","Running → Ready","Running → Blocked","New → Ready"],"answer":2,"solution":["The process itself asks for I/O (Running → Blocked) or exits (Running → Terminated).","Ready → Running (dispatch), Running → Ready (preemption) and New → Ready (admission) are done by the OS."]},
+ {"exam":"Practice","label":"Practice","q":"A system has 10 processes and 4 CPUs. What is the maximum number of processes that can be in the Running state and in the Blocked state at the same time?","options":["Running 4, Blocked 6","Running 4, Blocked 10","Running 10, Blocked 10","Running 4, Blocked 4"],"answer":0,"solution":["Each bound alone: Running ≤ 4, Blocked ≤ 10.","But <i>at the same time</i> they share the 10 processes: if 4 are running, at most 10 − 4 = 6 can be blocked. (Lab 2 gives the separate maximums.)"]},
+ {"exam":"Practice","label":"NIELIT style","q":"Which scheduler is also called the CPU scheduler?","options":["Long-term scheduler","Medium-term scheduler","Short-term scheduler","I/O scheduler"],"answer":2,"solution":["The short-term scheduler chooses which ready process gets the CPU next."]},
+ {"exam":"Practice","label":"NIELIT style","q":"A process that has finished but still has an entry in the process table (because its parent has not called wait()) is called a","options":["Orphan process","Zombie process","Daemon process","Suspended process"],"answer":1,"solution":["Zombie: finished, memory freed, but PID + exit status remain until the parent collects them.","Orphan: still running after its parent has ended."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"When a process is swapped out to disk by the medium-term scheduler, its PCB","options":["is also moved to the swap space","stays in main memory","is deleted","is copied to the CPU registers"],"answer":1,"solution":["Only the process image (code, data, heap, stack) is copied to swap space. The PCB stays in the OS area of RAM so the OS still tracks the process."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          /* ---------- geometry of the 7-state diagram ---------- */
+          var ST = {
+            new: { x: 70, y: 44, rx: 50, ry: 22, cls: "", name: "New" },
+            ready: { x: 250, y: 120, rx: 62, ry: 26, cls: "ready", name: "Ready" },
+            run: { x: 520, y: 120, rx: 62, ry: 26, cls: "run", name: "Running" },
+            term: { x: 615, y: 36, rx: 60, ry: 22, cls: "", name: "Terminated" },
+            wait: { x: 420, y: 240, rx: 74, ry: 26, cls: "wait", name: "Blocked" },
+            sready: { x: 95, y: 220, rx: 80, ry: 24, cls: "susp", name: "Suspended Ready" },
+            sblock: { x: 215, y: 310, rx: 86, ry: 24, cls: "susp", name: "Suspended Blocked" }
+          };
+          /* transitions: key, from, to, label, path */
+          var TR = [
+            ["admit", "new", "ready", "admit (LTS)", "M110,58 C160,80 190,95 200,104"],
+            ["dispatch", "ready", "run", "dispatch (STS)", "M312,112 L456,112"],
+            ["preempt", "run", "ready", "preempt / time-out", "M456,132 L312,132"],
+            ["block", "run", "wait", "I/O request", "M530,146 C530,200 500,225 492,232"],
+            ["wake", "wait", "ready", "I/O done", "M350,232 C300,215 270,180 260,147"],
+            ["exit", "run", "term", "exit", "M560,98 C580,80 595,70 605,58"],
+            ["swapOutR", "ready", "sready", "swap out", "M205,140 C170,165 140,185 128,197"],
+            ["swapInR", "sready", "ready", "swap in", "M150,200 C190,180 215,160 230,146"],
+            ["swapOutB", "wait", "sblock", "swap out", "M370,258 C330,290 310,300 300,304"],
+            ["swapInB", "sblock", "wait", "swap in", "M290,292 C320,270 345,262 360,256"],
+            ["ioDoneS", "sblock", "sready", "I/O done", "M150,292 C120,270 105,255 100,245"]
+          ];
+          var TRK = {}; TR.forEach(function (t) { TRK[t[0]] = t; });
+          function diagram(svg, hot, tokens, sel, preemptive) {
+            var g = '<defs><marker id="ps-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>' +
+              '<marker id="ps-head-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--warm)"/></marker></defs>';
+            TR.forEach(function (t) {
+              if (t[0] === "preempt" && !preemptive) return;
+              g += '<path class="ps-ar' + (t[0] === "preempt" ? " pre" : "") + (hot && hot.tr === t[0] ? " hot" : "") + '" d="' + t[4] + '"/>';
+            });
+            var L = { admit: [120, 96], dispatch: [384, 105], preempt: [384, 148], block: [548, 196], wake: [270, 205], exit: [570, 64], swapOutR: [118, 160], swapInR: [205, 166], swapOutB: [330, 314], swapInB: [338, 270], ioDoneS: [60, 274] };
+            TR.forEach(function (t) {
+              if (t[0] === "preempt" && !preemptive) return;
+              g += '<text class="ps-lbl" x="' + L[t[0]][0] + '" y="' + L[t[0]][1] + '" text-anchor="middle">' + t[3] + "</text>";
+            });
+            Object.keys(ST).forEach(function (k) {
+              var s = ST[k];
+              g += '<ellipse class="ps-st ' + s.cls + (hot && hot.st === k ? " hot" : "") + '" cx="' + s.x + '" cy="' + s.y + '" rx="' + s.rx + '" ry="' + s.ry + '"/>';
+              g += '<text x="' + s.x + '" y="' + (s.y + (tokens ? -6 : 5)) + '" text-anchor="middle" style="font-weight:700;font-size:13px">' + s.name + "</text>";
+            });
+            if (tokens) {
+              var per = {};
+              tokens.forEach(function (tk) {
+                var s = ST[tk.st], k = (per[tk.st] = (per[tk.st] || 0) + 1) - 1, n = tokens.filter(function (o) { return o.st === tk.st; }).length;
+                var x = s.x + (k - (n - 1) / 2) * 24, y = s.y + 12;
+                g += '<g class="ps-tok' + (sel === tk.id ? " sel" : "") + '"><circle cx="' + x + '" cy="' + y + '" r="11"/><text x="' + x + '" y="' + (y + 3.5) + '" text-anchor="middle">' + esc(tk.short) + "</text></g>";
+              });
+            }
+            svg.innerHTML = g;
+          }
+          diagram(document.getElementById("ps-hero"), null, null, null, true);
+
+          /* ---------- state machine ---------- */
+          var PROCS = [{ id: 0, name: "Game", short: "G" }, { id: 1, name: "Mail", short: "M" }, { id: 2, name: "Music", short: "Mu" }, { id: 3, name: "WhatsApp", short: "W" }];
+          var mIn = document.getElementById("ps-m"), rIn = document.getElementById("ps-r"), preIn = document.getElementById("ps-pre");
+          var IN_RAM = { ready: 1, run: 1, wait: 1 };
+          var WHO = { admit: "long-term scheduler (OS)", dispatch: "short-term scheduler + dispatcher (OS)", preempt: "OS (timer interrupt → preemption)", block: "process itself", wake: "OS (device interrupt)", exit: "process itself",
+            swapOutR: "mid-term scheduler (OS)", swapInR: "mid-term scheduler (OS)", swapOutB: "mid-term scheduler (OS)", swapInB: "mid-term scheduler (OS)", ioDoneS: "OS (device interrupt)" };
+          function fresh() { return { st: PROCS.map(function () { return "new"; }) }; }
+          function counts(S) { var c = {}; S.st.forEach(function (s) { c[s] = (c[s] || 0) + 1; }); return c; }
+          /* apply action a ("dispatch"…) to process p; returns {ok, tr, text} and mutates S on success */
+          function apply(S, a, p) {
+            var cur = S.st[p], name = PROCS[p].name, c = counts(S), ram = (c.ready || 0) + (c.run || 0) + (c.wait || 0);
+            var m = Number(mIn.value) || 1, R = Number(rIn.value) || 3;
+            var t = TRK[a];
+            if (!t) return { ok: false, text: "Unknown action." };
+            if (a === "preempt" && !preIn.checked) return { ok: false, text: "Refused: this system is <b>non-preemptive</b>, so the OS cannot force " + name + " off the CPU — it must block or exit by itself." };
+            if (t[1] !== cur) {
+              var why = "Refused: <b>" + t[3] + "</b> needs " + name + " to be <b>" + ST[t[1]].name + "</b>, but it is <b>" + ST[cur].name + "</b>.";
+              if (a === "dispatch" && cur === "wait") why += " A blocked process must first go to Ready when its I/O finishes — <b>Blocked → Running is impossible</b>.";
+              if (a === "dispatch" && cur === "new") why += " It must be admitted by the long-term scheduler first.";
+              return { ok: false, text: why };
+            }
+            if (a === "dispatch" && (c.run || 0) >= m) return { ok: false, text: "Refused: all <b>" + m + "</b> CPU" + (m > 1 ? "s are" : " is") + " busy. At most m = " + m + " process" + (m > 1 ? "es" : "") + " can be Running." };
+            if ((a === "admit" || a === "swapInR" || a === "swapInB") && ram >= R) return { ok: false, text: "Refused: RAM is full (" + ram + " of " + R + " slots). The mid-term scheduler must <b>swap something out</b> first (pick a long-idle process)." };
+            S.st[p] = t[2];
+            var extra = { admit: "Resources (RAM, files) are allocated.", dispatch: "The dispatcher context-switches it onto the CPU.", preempt: "Its time slice ended; it rejoins the ready queue.", block: "It waits in the device queue.",
+              wake: "It rejoins the ready queue — not the CPU.", exit: "Resources are freed.", swapOutR: "Its image goes to swap space; the PCB stays in RAM.", swapOutB: "Its image goes to swap space; the PCB stays in RAM.",
+              swapInR: "Its image is copied back into RAM.", swapInB: "Its image is copied back into RAM; it is still waiting for its I/O.", ioDoneS: "Its I/O finished while it was on disk — now ready, but still swapped out." }[a];
+            return { ok: true, tr: a, st: t[2], text: "<b>" + name + "</b>: " + ST[t[1]].name + " → <b>" + ST[t[2]].name + "</b> (" + t[3] + ", done by the " + WHO[a] + "). " + extra };
+          }
+          var SCRIPT = [
+            ["admit", 0, "You open the game."], ["dispatch", 0, ""], ["block", 0, "You pause the game — it now waits for your input."],
+            ["admit", 1, "You open Mail."], ["dispatch", 1, ""], ["admit", 2, "You start Music."], ["preempt", 1, "Mail's time slice is over."],
+            ["dispatch", 2, ""], ["block", 2, "Music waits for the next audio buffer from storage."],
+            ["admit", 3, "A WhatsApp message arrives and you tap it…"], ["swapOutB", 0, "The game has been idle longest, so it is moved out."],
+            ["admit", 3, "Now WhatsApp fits."], ["dispatch", 3, ""], ["wake", 2, "Music's audio data has arrived."], ["exit", 3, "You reply and close WhatsApp."],
+            ["ioDoneS", 0, "You tap the paused game — its input event arrives while it is on disk."], ["swapInR", 0, "There is room again: the game is swapped back in."],
+            ["dispatch", 1, "Mail gets the CPU again."], ["exit", 1, "You close Mail."], ["dispatch", 0, "The game runs again exactly where it stopped."]
+          ];
+          var S = fresh(), manual = [], sel = 0, lastHot = null;
+          function replay(i) {
+            var s = fresh(), last = null;
+            for (var k = 0; k < i; k++) last = apply(s, SCRIPT[k][0], SCRIPT[k][1]);
+            return { s: s, last: last };
+          }
+          function draw(hot, text) {
+            diagram(document.getElementById("ps-svg"), hot, PROCS.map(function (p) { return { id: p.id, short: p.short, st: S.st[p.id] }; }), sel, preIn.checked);
+            var c = counts(S), ram = (c.ready || 0) + (c.run || 0) + (c.wait || 0), R = Number(rIn.value) || 3;
+            var g = '<g class="ps-ram"><text x="470" y="318" class="ps-lbl">RAM</text>';
+            for (var k = 0; k < R; k++) g += '<rect class="' + (k < ram ? "used" : "") + '" x="' + (505 + k * 30) + '" y="306" width="26" height="16" rx="4"/>';
+            g += '<text x="470" y="345" class="ps-lbl">CPU busy: ' + (c.run || 0) + " / " + (Number(mIn.value) || 1) + "</text></g>";
+            document.getElementById("ps-svg").insertAdjacentHTML("beforeend", g);
+            var acts = [["admit", "Admit"], ["dispatch", "Dispatch"], ["preempt", "Preempt"], ["block", "I/O request"], ["wake", "I/O done"], ["exit", "Exit"], ["swapOutR", "Swap out (ready)"], ["swapOutB", "Swap out (blocked)"], ["swapInR", "Swap in (ready)"], ["swapInB", "Swap in (blocked)"], ["ioDoneS", "I/O done (on disk)"]];
+            document.getElementById("ps-procs").innerHTML = "<tr><th>Process</th><th>State</th><th>Try an action</th></tr>" + PROCS.map(function (p) {
+              return '<tr><td><b>' + p.name + '</b></td><td><span class="ps-badge">' + ST[S.st[p.id]].name + '</span></td><td class="acts">' +
+                acts.map(function (a) { return '<button type="button" data-a="' + a[0] + '" data-p="' + p.id + '">' + a[1] + "</button>"; }).join("") + "</td></tr>";
+            }).join("");
+            if (text != null) document.getElementById("ps-log").innerHTML = text;
+          }
+          function renderStep(i) {
+            var r = replay(i); S = r.s; manual = [];
+            if (i === 0) { draw(null, "All four apps are installed programs — nothing is running yet. Press <b>Step ▸</b>."); return; }
+            var sc = SCRIPT[i - 1]; sel = sc[1];
+            var res = r.last;
+            var story = sc[2] ? sc[2] + " " : "";
+            draw(res && res.ok ? { tr: res.tr, st: res.st } : null, story + (res ? (res.ok ? res.text : '<span class="ps-err">' + res.text + "</span>") : ""));
+          }
+          /* scripted step 10 is deliberately refused (RAM full) – the log shows why */
+          var stepper = new CS.Stepper(document.getElementById("ps-step"), { total: function () { return SCRIPT.length; }, render: renderStep, speed: 1300 });
+          document.getElementById("ps-procs").addEventListener("click", function (e) {
+            var b = e.target.closest("button[data-a]"); if (!b) return;
+            stepper.stop();
+            var p = Number(b.getAttribute("data-p")); sel = p;
+            var res = apply(S, b.getAttribute("data-a"), p);
+            manual.push(b.getAttribute("data-a"));
+            draw(res.ok ? { tr: res.tr, st: res.st } : null, (res.ok ? res.text : '<span class="ps-err">' + res.text + "</span>") + ' <small>(your own move — pressing Step returns to the story)</small>');
+          });
+          [mIn, rIn, preIn].forEach(function (x) { x.addEventListener("change", function () { stepper.redraw(); }); });
+
+          /* ---------- Lab 2 ---------- */
+          var nI = document.getElementById("pc-n"), mI = document.getElementById("pc-m");
+          function calc() {
+            var n = Math.max(2, Number(nI.value) || 2), m = Math.max(1, Number(mI.value) || 1), note = "";
+            if (m >= n) note = '<div style="grid-column:1/-1" class="ps-err">The question assumes m &lt; n. With m ≥ n, max running is n.</div>';
+            var mr = Math.min(m, n);
+            document.getElementById("pc-out").innerHTML =
+              "<div>Running<b>0 … " + mr + "</b>one per CPU at most</div>" +
+              "<div>Ready<b>0 … " + n + "</b>all could be waiting for a CPU</div>" +
+              "<div>Blocked<b>0 … " + n + "</b>all could be waiting for I/O</div>" +
+              "<div>Running + Blocked together<b>≤ " + n + "</b>e.g. " + mr + " running → at most " + (n - mr) + " blocked</div>" + note;
+          }
+          [nI, mI].forEach(function (x) { x.addEventListener("input", calc); });
+          calc();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
