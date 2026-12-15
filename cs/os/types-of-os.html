@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Types of Operating Systems — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Uni-programming, multiprogramming, time-sharing, multiuser, multiprocessing, embedded and real-time OS explained visually: simulate CPU utilization tick by tick, plot 1 − pⁿ, and practise exam questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/types-of-os.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Types of Operating Systems — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Uni-programming, multiprogramming, time-sharing, multiuser, multiprocessing, embedded and real-time OS explained visually: simulate CPU utilization tick by tick, plot 1 − pⁿ, and practise exam questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/types-of-os.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Types of Operating Systems — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Uni-programming, multiprogramming, time-sharing, multiuser, multiprocessing, embedded and real-time OS explained visually: simulate CPU utilization tick by tick, plot 1 − pⁿ, and practise exam questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216d" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216d"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216d"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .ty-c { fill: var(--accent); } .ty-i { fill: var(--warm); } .ty-r { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-dasharray: 2 2; }
+      .ty-idle { fill: color-mix(in srgb, var(--danger) 22%, transparent); }
+      .ty-grid { stroke: var(--line); stroke-width: 1; }
+      .ty-now { stroke: var(--ink); stroke-width: 2; }
+      .ty-muted { fill: var(--muted) !important; font-size: 11px; }
+      .ty-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .ty-procs { display: grid; gap: 6px; margin-bottom: 10px; }
+      .ty-procs label { display: flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: .9rem; }
+      .ty-procs input[type=text] { width: 150px !important; }
+      .ty-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--muted); margin: 6px 0; }
+      .ty-legend i { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+      .ty-legend .c { background: var(--accent); } .ty-legend .i { background: var(--warm); } .ty-legend .r { border: 1px dashed var(--line-strong); }
+      .ty-legend .x { background: color-mix(in srgb, var(--danger) 22%, transparent); }
+      .ty-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .ty-stats span { background: var(--surface-sunk); border-radius: 10px; padding: 6px 12px; font-size: .88rem; }
+      .ty-stats b { font-family: var(--mono); color: var(--accent-deep); }
+      .ty-bars rect.b { fill: var(--accent); } .ty-bars rect.b.sel { fill: var(--warm); }
+      .ty-match { display: grid; gap: 8px; }
+      .ty-match .it { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+      .ty-match .it span { flex: 1 1 220px; }
+      .ty-match select { width: auto !important; }
+      .ty-match .it.right { border-color: var(--ok); } .ty-match .it.wrong { border-color: var(--danger); }
+      .ty-match small { flex-basis: 100%; color: var(--muted); }
+      .ty-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ty-cmp th, .ty-cmp td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .ty-cmp th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="types-of-os">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 4</div>
+        <h1>Types of Operating Systems</h1>
+        <p class="page-lead">Your laptop has maybe 8 CPU cores but runs hundreds of processes at once. Each "type" of OS is one idea for squeezing more out of the CPU — watch each idea win, tick by tick.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine one cook, one order at a time</h2>
+            <div class="cs-story">
+              <p>A roadside chai stall has one cook. He takes the first order, puts the milk on the stove — and then stands there doing nothing for three minutes while it boils. The next customer waits even though the cook is free.</p>
+              <p>A smarter cook keeps several orders going: while one pot boils, he cuts ginger for the next. Even smarter, when many customers are shouting, he gives each one a few seconds of attention in turn so nobody feels ignored.</p>
+              <p>The idle cook is <b>uni-programming</b>. Keeping many orders in hand is <b>multiprogramming</b>. Giving everyone a short turn is <b>time-sharing</b>. The CPU is the cook; boiling milk is I/O.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 210" role="img" aria-labelledby="ty-hero-t">
+                <title id="ty-hero-t">With one process the CPU is idle whenever the process waits for I/O. With three processes in memory, the CPU switches to another process and the idle gaps disappear.</title>
+                <text x="10" y="24" style="font-weight:700">Uni-programming</text>
+                <text x="10" y="44" class="ty-muted">1 process in RAM</text>
+                <g id="ty-hero-a"></g>
+                <text x="10" y="118" style="font-weight:700">Multiprogramming</text>
+                <text x="10" y="138" class="ty-muted">3 processes in RAM</text>
+                <g id="ty-hero-b"></g>
+              </svg>
+              <figcaption>Same work, same CPU. Top: red gaps are the CPU sitting idle while the only process waits for the disk. Bottom: another process fills each gap, so the CPU finishes sooner.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-util">
+            <h2>Lab 1 — Keep the CPU busy</h2>
+            <p>Each process alternates <b>CPU bursts</b> and <b>I/O waits</b>: <code>2 3 2</code> means 2 ticks of CPU, 3 ticks of I/O, then 2 more ticks of CPU. Pick an OS type and step through time. The lab schedules everything itself and measures how busy the CPU was.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ty-row">
+                <label>OS type
+                  <select id="ty-mode" style="width:auto">
+                    <option value="uni">Uni-programming (one process in RAM)</option>
+                    <option value="multi" selected>Multiprogramming (non-preemptive)</option>
+                    <option value="rr">Time-sharing (round robin)</option>
+                  </select>
+                </label>
+                <label>Time quantum <input type="number" id="ty-q" min="1" max="9" value="1" /></label>
+                <label>Processes <input type="number" id="ty-n" min="1" max="5" value="3" /></label>
+              </div>
+              <div class="ty-procs" id="ty-procs"></div>
+              <div class="ty-legend"><span><i class="c"></i>on CPU</span><span><i class="i"></i>doing I/O</span><span><i class="r"></i>ready, waiting for CPU</span><span><i class="x"></i>CPU idle</span></div>
+              <div class="cs-scroll"><svg id="ty-gantt" role="img" aria-label="Timeline"></svg></div>
+              <div id="ty-step"></div>
+              <div class="ty-stats">
+                <span>Time: <b id="ty-t">0</b></span>
+                <span>CPU busy: <b id="ty-busy">0</b></span>
+                <span>CPU utilization: <b id="ty-util">–</b></span>
+                <span>Avg response time: <b id="ty-resp">–</b></span>
+              </div>
+              <div class="cs-log" id="ty-log" aria-live="polite">Press <b>Step ▸</b>.</div>
+            </div>
+          </section>
+
+          <section id="lab-degree">
+            <h2>Lab 2 — How many programs keep the CPU busy?</h2>
+            <p>Suppose each process spends a fraction <b>p</b> of its time waiting for I/O. If n processes are in memory and they wait independently, the CPU is idle only when <b>all n</b> are waiting at once, which has chance pⁿ. So <b>CPU utilization ≈ 1 − pⁿ</b>. Drag the sliders.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="ty-row">
+                <label>I/O wait fraction p <input type="range" id="ty-p" min="0.1" max="0.95" step="0.05" value="0.8" /> <b id="ty-pv" class="mono">0.80</b></label>
+                <label>Degree of multiprogramming n <input type="range" id="ty-dn" min="1" max="10" step="1" value="4" /> <b id="ty-nv" class="mono">4</b></label>
+              </div>
+              <div class="cs-scroll"><svg id="ty-bars" class="ty-bars" viewBox="0 0 620 230" style="min-width:480px" role="img" aria-label="CPU utilization for n = 1 to 10"></svg></div>
+              <div class="cs-log" id="ty-log2" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Uni-programming</h3><p>Only <b>one process</b> in main memory. When it goes for I/O, the CPU has nothing to do → poor CPU utilization. (MS-DOS.)</p></div>
+              <div class="cs-idea"><h3>2 · Multiprogramming</h3><p><b>Many processes</b> in memory. When one waits for I/O, the CPU runs another. Goal: <b>maximize CPU utilization</b>. The number in memory is the <b>degree of multiprogramming</b>.</p></div>
+              <div class="cs-idea"><h3>3 · Non-preemptive vs preemptive</h3><p><b>Non-preemptive:</b> a process keeps the CPU until it ends or goes for I/O by itself. <b>Preemptive:</b> the OS may take the CPU away (e.g. when a time quantum ends).</p></div>
+              <div class="cs-idea"><h3>4 · Time-sharing / multitasking</h3><p>Multiprogramming + <b>round robin</b>: each process gets a short time quantum in turn. One core still runs one process at a time; fast switching makes it feel simultaneous. Goal: <b>minimize response time</b>.</p></div>
+              <div class="cs-idea"><h3>5 · More is not always better</h3><p>Raising the degree of multiprogramming raises CPU utilization only up to a limit. Beyond it, memory overflows, the OS keeps swapping pages, and utilization <b>falls</b> — this is <b>thrashing</b>.</p></div>
+              <div class="cs-idea"><h3>6 · Multiuser</h3><p>Many users use <b>one system</b> at the same time, each through their own terminal or remote login. UNIX, Linux, Windows Server.</p></div>
+              <div class="cs-idea"><h3>7 · Multiprocessing</h3><p>A system with <b>multiple CPUs</b>. <b>Tightly coupled</b>: all CPUs share one main memory (multi-core laptop). <b>Loosely coupled</b> (distributed): each CPU has its own memory, linked by a network.</p></div>
+              <div class="cs-idea"><h3>8 · Embedded &amp; hand-held</h3><p>Embedded OS: built for <b>one specific job</b> with minimal user interaction — washing machine, AC, microwave. Hand-held OS: phones and tablets — Android, iOS (battery and touch first).</p></div>
+              <div class="cs-idea"><h3>9 · Real-time OS</h3><p>Every task has a <b>deadline</b>. <b>Hard RTOS</b>: a miss = failure (airbag, pacemaker, rocket control). <b>Soft RTOS</b>: an occasional miss is tolerable (live video).</p></div>
+            </div>
+            <h3 style="margin-top:26px">Side by side</h3>
+            <div class="cs-scroll">
+              <table class="ty-cmp">
+                <tr><th>Type</th><th>Key idea</th><th>Main goal</th><th>Example</th></tr>
+                <tr><td><b>Uni-programming</b></td><td>1 process in RAM</td><td>—</td><td>MS-DOS</td></tr>
+                <tr><td><b>Multiprogramming</b></td><td>many processes in RAM</td><td>max CPU utilization</td><td>early batch systems</td></tr>
+                <tr><td><b>Time-sharing</b></td><td>round robin + quantum</td><td>min response time</td><td>Windows, Linux, macOS</td></tr>
+                <tr><td><b>Multiuser</b></td><td>many users, one machine</td><td>share one system</td><td>Linux server over SSH</td></tr>
+                <tr><td><b>Multiprocessing</b></td><td>many CPUs</td><td>throughput, reliability</td><td>multi-core PCs, clusters</td></tr>
+                <tr><td><b>Embedded</b></td><td>one specific task</td><td>reliability, low cost</td><td>AC, microwave</td></tr>
+                <tr><td><b>Real-time</b></td><td>deadlines</td><td>respond in time</td><td>airbag, rocket control</td></tr>
+                <tr><td><b>Hand-held</b></td><td>mobile devices</td><td>battery, touch</td><td>Android, iOS</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="lab-match">
+            <h2>Quick check — which type fits?</h2>
+            <div class="cs-lab"><div class="ty-match" id="ty-match"></div></div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>The CPU is the most expensive, fastest part of the machine; disks and networks are thousands of times slower. Without multiprogramming it would spend most of its life waiting.</div>
+              <div><b>Practical use</b>Music, a download and a document editor all running on one laptop (time-sharing); 50 students logged into one college server (multiuser); a car's airbag controller (hard real-time).</div>
+              <div><b>In a real system</b>Windows, Linux and macOS are all multiprogrammed, time-sharing, multiuser, multiprocessing (SMP) systems at once. On Linux or macOS, <code>ps -A | wc -l</code> shows hundreds of processes, but <code>ps -Ao stat</code> shows only a handful in state R (running/ready) — most are sleeping on I/O. Real-time variants: FreeRTOS, QNX, VxWorks, Linux PREEMPT_RT.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Non-primitive / primitive."</b> The words are <b>non-preemptive</b> and <b>preemptive</b> — from "preempt", to take away.</li>
+              <li><b>"Windows is not multi-user."</b> Only old MS-DOS / Windows 95/98. Windows NT, 10, 11 and Server are multi-user (many accounts, Remote Desktop sessions).</li>
+              <li><b>"Multiprocessing = multiple users."</b> No — it means <b>multiple CPUs / processors</b>.</li>
+              <li><b>"Time-sharing runs processes truly in parallel."</b> On one core, only one process runs at any instant; it only <i>looks</i> parallel.</li>
+              <li><b>"More processes in RAM always means more CPU use."</b> Only up to a limit; past it, thrashing makes utilization drop.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Uni = 1 process, CPU idle during I/O. Multi = many in RAM, max CPU use.</li>
+              <li>Degree of multiprogramming = processes in RAM; too many → thrashing.</li>
+              <li>Preemptive = OS can take the CPU away; non-preemptive = process gives it up.</li>
+              <li>Time-sharing = round robin + quantum → small response time.</li>
+              <li>Multiprocessing: tightly coupled (shared RAM) vs loosely coupled (own RAM + links).</li>
+              <li>Hard RTOS: deadline miss = failure; soft RTOS: some slack allowed.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS","q":"Match List-I with List-II:<br>(a) Batch multiprogramming (b) Time sharing (c) Monitor (d) Re-entrant procedures<br>(i) Efficient use of main memory (ii) User no longer has direct access to the processor (iii) Maximize processor use (iv) Minimize response time","options":["a-iii, b-iv, c-ii, d-i","a-iv, b-iii, c-i, d-ii","a-iii, b-iv, c-i, d-ii","a-ii, b-iv, c-iii, d-i"],"answer":0,"solution":["Batch multiprogramming exists to keep the processor busy → maximize processor use (iii).","Time sharing exists to answer each user quickly → minimize response time (iv).","A monitor (resident supervisor) means user jobs no longer drive the processor directly (ii).","Re-entrant procedures let many processes share one copy of code → efficient use of main memory (i).","(The matching is from the paper; the four option lines here are re-created.)"]},
+ {"exam":"Practice","label":"Practice","q":"Each process waits for I/O 80% of the time. Using CPU utilization ≈ 1 − pⁿ, what is the utilization with 4 processes in memory?","options":["20%","41%","59%","80%"],"answer":2,"solution":["p = 0.8, n = 4 → pⁿ = 0.8⁴ = 0.4096.","Utilization = 1 − 0.4096 = 0.5904 ≈ <b>59%</b>. (Lab 2 shows the same bar.)"]},
+ {"exam":"Practice","label":"Practice","q":"The main goal of a time-sharing operating system is to","options":["Maximize CPU utilization","Minimize response time","Minimize the number of processes","Avoid I/O"],"answer":1,"solution":["Multiprogramming maximizes CPU utilization; time-sharing adds a short quantum per process so that every user gets a quick response."]},
+ {"exam":"Practice","label":"Practice","q":"Multiprogramming systems","options":["are easier to develop than single-programming systems","execute each job faster","execute more jobs in the same time","are used only on mainframes"],"answer":2,"solution":["One job does not run faster — it may even wait longer — but the CPU is rarely idle, so <b>throughput</b> (jobs per unit time) increases."]},
+ {"exam":"Practice","label":"Practice","q":"In a tightly coupled multiprocessor system, the processors","options":["each have their own private main memory only","share a common main memory","communicate only over the Internet","cannot run the same OS"],"answer":1,"solution":["Tightly coupled = shared main memory (multi-core chips). Loosely coupled = each CPU has its own memory, connected by links (distributed systems)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"An OS used in a car's airbag controller, where missing a deadline could cost a life, is a","options":["Batch OS","Soft real-time OS","Hard real-time OS","Time-sharing OS"],"answer":2,"solution":["Hard real-time: a missed deadline counts as system failure. Soft real-time tolerates occasional misses (video streaming)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The number of processes held in main memory at a time is called the","options":["Degree of multiprogramming","Time quantum","Throughput","Turnaround time"],"answer":0,"solution":["Degree of multiprogramming = processes in memory. The long-term scheduler controls it."]},
+ {"exam":"Practice","label":"Practice","q":"Run Lab 1 with the default three processes (each <code>2 3 2</code>) under <b>uni-programming</b>. What CPU utilization do you get?","options":["about 43%","about 57%","about 75%","100%"],"answer":1,"solution":["Each process needs 2 + 2 = 4 CPU ticks and 3 I/O ticks; alone in RAM it takes 7 ticks.","Three run one after another: 21 ticks, CPU busy 12 → 12 / 21 ≈ <b>57%</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- scheduler simulation (shared by hero + lab) ---------- */
+          function parse(str) {
+            var a = String(str).trim().split(/[\s,]+/).map(Number).filter(function (x) { return x > 0 && x < 20; }).slice(0, 7);
+            if (!a.length) a = [1];
+            if (a.length % 2 === 0) a.pop(); /* must start and end with CPU */
+            return a;
+          }
+          /* returns { rows: [ [state per tick] per process ], cpu: [pid or -1], events: [text per tick], T } */
+          function simulate(patterns, mode, q) {
+            var n = patterns.length, P = patterns.map(function (segs, i) {
+              return { id: i, segs: segs, k: 0, left: segs[0], st: "new", first: -1, done: -1 };
+            });
+            var ready = [], run = -1, used = 0, t = 0, rows = P.map(function () { return []; }), cpu = [], events = [];
+            function admit() {
+              P.forEach(function (p) {
+                if (p.st !== "new") return;
+                if (mode === "uni") {
+                  var busy = P.some(function (o) { return o.st !== "new" && o.st !== "done"; });
+                  var earlier = P.some(function (o) { return o.id < p.id && o.st !== "done"; });
+                  if (busy || earlier) return;
+                }
+                p.st = "ready"; ready.push(p.id);
+              });
+            }
+            admit();
+            while (P.some(function (p) { return p.st !== "done"; }) && t < 300) {
+              var ev = [];
+              if (run >= 0 && mode === "rr" && used >= q && ready.length) {
+                ev.push("P" + (run + 1) + "'s quantum is used up → back of the queue");
+                P[run].st = "ready"; ready.push(run); run = -1;
+              }
+              if (run < 0 && ready.length) {
+                run = ready.shift(); used = 0; P[run].st = "run";
+                if (P[run].first < 0) P[run].first = t;
+                ev.push("CPU picks P" + (run + 1));
+              }
+              /* record this tick */
+              P.forEach(function (p, i) {
+                rows[i].push(p.st === "run" ? "C" : p.st === "io" ? "I" : p.st === "ready" ? "r" : p.st === "new" ? "." : " ");
+              });
+              cpu.push(run);
+              var idleIo = P.filter(function (p) { return p.st === "io"; }).map(function (p) { return "P" + (p.id + 1); });
+              /* advance one tick */
+              var finishedIo = [];
+              P.forEach(function (p) {
+                if (p.st === "run" || p.st === "io") {
+                  p.left--;
+                  if (p.left === 0) {
+                    p.k++;
+                    if (p.k >= p.segs.length) { p.st = "done"; p.done = t + 1; ev.push("P" + (p.id + 1) + " finishes at t=" + (t + 1)); if (p.id === run) run = -1; }
+                    else if (p.st === "run") { p.st = "io"; p.left = p.segs[p.k]; ev.push("P" + (p.id + 1) + " leaves the CPU for I/O"); if (p.id === run) run = -1; }
+                    else { p.left = p.segs[p.k]; finishedIo.push(p.id); }
+                  }
+                }
+              });
+              if (run >= 0) used++;
+              finishedIo.forEach(function (id) { P[id].st = "ready"; ready.push(id); ev.push("P" + (id + 1) + "'s I/O completes → ready"); });
+              admit();
+              events.push({ cpu: cpu[t], io: idleIo, ev: ev });
+              t++;
+            }
+            return { rows: rows, cpu: cpu, events: events, T: t, P: P };
+          }
+
+          /* ---------- hero (static, drawn from the same engine) ---------- */
+          function heroRow(g, sim, y0) {
+            var html = "", w = 15, x0 = 150;
+            sim.cpu.forEach(function (pid, t) {
+              var cls = pid < 0 ? "ty-idle" : "ty-c";
+              html += '<rect class="' + cls + '" x="' + (x0 + t * w) + '" y="' + y0 + '" width="' + (w - 1.5) + '" height="30" rx="3"/>';
+              if (pid >= 0) html += '<text x="' + (x0 + t * w + w / 2 - 0.7) + '" y="' + (y0 + 20) + '" text-anchor="middle" style="font-size:10px;fill:var(--c-on-fill)">' + (pid + 1) + "</text>";
+            });
+            html += '<text x="' + (x0 + sim.T * w + 8) + '" y="' + (y0 + 20) + '" class="ty-muted">' + sim.T + " ticks</text>";
+            document.getElementById(g).innerHTML = html;
+          }
+          var demo = [[2, 3, 2], [2, 3, 2], [2, 3, 2]];
+          heroRow("ty-hero-a", simulate(demo, "uni", 1), 54);
+          heroRow("ty-hero-b", simulate(demo, "multi", 1), 148);
+
+          /* ---------- Lab 1 ---------- */
+          var modeSel = document.getElementById("ty-mode"), qIn = document.getElementById("ty-q"), nIn = document.getElementById("ty-n");
+          var box = document.getElementById("ty-procs");
+          var pats = ["2 3 2", "2 3 2", "2 3 2", "1 4 1", "3 1 3"];
+          function buildInputs() {
+            var n = Math.max(1, Math.min(5, Number(nIn.value) || 1)), html = "";
+            for (var i = 0; i < n; i++) html += '<label>P' + (i + 1) + ' <input type="text" data-i="' + i + '" value="' + esc(pats[i]) + '" aria-label="P' + (i + 1) + ' CPU and I/O bursts"/></label>';
+            box.innerHTML = html;
+          }
+          box.addEventListener("input", function (e) { var i = e.target.getAttribute("data-i"); if (i != null) { pats[i] = e.target.value; rebuild(); } });
+          [modeSel, qIn].forEach(function (x) { x.addEventListener("input", rebuild); x.addEventListener("change", rebuild); });
+          nIn.addEventListener("input", function () { buildInputs(); rebuild(); });
+          var SIM, stepper;
+          function current() {
+            var n = Math.max(1, Math.min(5, Number(nIn.value) || 1)), list = [];
+            for (var i = 0; i < n; i++) list.push(parse(pats[i]));
+            return simulate(list, modeSel.value, Math.max(1, Number(qIn.value) || 1));
+          }
+          function render(i) {
+            var s = SIM, w = 24, left = 46, top = 18, rh = 26, n = s.rows.length;
+            var W = left + w * s.T + 30, H = top + rh * (n + 1) + 22, g = "";
+            g += '<text x="4" y="' + (top + 17) + '" style="font-weight:700">CPU</text>';
+            for (var p = 0; p < n; p++) g += '<text x="4" y="' + (top + rh * (p + 1) + 17) + '">P' + (p + 1) + "</text>";
+            for (var t = 0; t <= s.T; t++) {
+              g += '<line class="ty-grid" x1="' + (left + t * w) + '" y1="' + top + '" x2="' + (left + t * w) + '" y2="' + (top + rh * (n + 1)) + '"/>';
+              if (t % 2 === 0) g += '<text x="' + (left + t * w) + '" y="' + (H - 4) + '" text-anchor="middle" class="ty-muted">' + t + "</text>";
+            }
+            for (t = 0; t < i; t++) {
+              var c = s.cpu[t];
+              g += '<rect class="' + (c < 0 ? "ty-idle" : "ty-c") + '" x="' + (left + t * w + 1) + '" y="' + (top + 2) + '" width="' + (w - 2) + '" height="' + (rh - 4) + '" rx="3"/>';
+              if (c >= 0) g += '<text x="' + (left + t * w + w / 2) + '" y="' + (top + 17) + '" text-anchor="middle" style="font-size:11px;fill:var(--c-on-fill)">P' + (c + 1) + "</text>";
+              for (p = 0; p < n; p++) {
+                var ch = s.rows[p][t], y = top + rh * (p + 1) + 2;
+                if (ch === "C") g += '<rect class="ty-c" x="' + (left + t * w + 1) + '" y="' + y + '" width="' + (w - 2) + '" height="' + (rh - 4) + '" rx="3"/>';
+                if (ch === "I") g += '<rect class="ty-i" x="' + (left + t * w + 1) + '" y="' + y + '" width="' + (w - 2) + '" height="' + (rh - 4) + '" rx="3"/>';
+                if (ch === "r") g += '<rect class="ty-r" x="' + (left + t * w + 2) + '" y="' + (y + 1) + '" width="' + (w - 4) + '" height="' + (rh - 6) + '" rx="3"/>';
+              }
+            }
+            if (i > 0 && i <= s.T) g += '<line class="ty-now" x1="' + (left + i * w) + '" y1="' + (top - 4) + '" x2="' + (left + i * w) + '" y2="' + (top + rh * (n + 1) + 2) + '"/>';
+            var svg = document.getElementById("ty-gantt");
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+            svg.innerHTML = g;
+            var busy = 0; for (t = 0; t < i; t++) if (s.cpu[t] >= 0) busy++;
+            document.getElementById("ty-t").textContent = i;
+            document.getElementById("ty-busy").textContent = busy;
+            document.getElementById("ty-util").textContent = i ? Math.round(busy / i * 100) + "%" : "–";
+            var log = document.getElementById("ty-log");
+            if (i === 0) {
+              document.getElementById("ty-resp").textContent = "–";
+              log.innerHTML = "t = 0. " + (modeSel.value === "uni" ? "Only P1 is loaded; the others wait outside memory." : "All " + n + " processes are in memory and ready.") + " Press <b>Step ▸</b>.";
+              return;
+            }
+            var e = s.events[i - 1];
+            var txt = "<b>t = " + (i - 1) + " → " + i + ":</b> " + (e.cpu >= 0 ? "P" + (e.cpu + 1) + " runs on the CPU." : "<b>CPU idle</b> — no process is ready" + (e.io.length ? " (" + e.io.join(", ") + " busy with I/O)" : "") + ".");
+            if (e.ev.length) txt += " " + e.ev.join("; ") + ".";
+            if (i === s.T) {
+              var resp = s.P.map(function (p) { return p.first; }), avg = resp.reduce(function (a, b) { return a + b; }, 0) / resp.length;
+              document.getElementById("ty-resp").textContent = (Math.round(avg * 100) / 100) + "";
+              txt += "<br><b>All done at t = " + s.T + ".</b> CPU busy " + busy + " of " + s.T + " ticks = <b>" + Math.round(busy / s.T * 100) + "%</b> utilization. Response times (first time on CPU): " +
+                resp.map(function (r, k) { return "P" + (k + 1) + "=" + r; }).join(", ") + ". Try the other OS types and compare.";
+            } else document.getElementById("ty-resp").textContent = "–";
+            log.innerHTML = txt;
+          }
+          function rebuild() { SIM = current(); stepper.reset(); }
+          buildInputs(); SIM = current();
+          stepper = new CS.Stepper(document.getElementById("ty-step"), { total: function () { return SIM.T; }, render: render, speed: 700 });
+
+          /* ---------- Lab 2: 1 - p^n ---------- */
+          var pIn = document.getElementById("ty-p"), dIn = document.getElementById("ty-dn");
+          function bars() {
+            var p = Number(pIn.value), sel = Number(dIn.value), g = "", left = 44, bw = 50, base = 196, hmax = 170;
+            document.getElementById("ty-pv").textContent = p.toFixed(2);
+            document.getElementById("ty-nv").textContent = sel;
+            [0, 25, 50, 75, 100].forEach(function (v) {
+              var y = base - hmax * v / 100;
+              g += '<line class="ty-grid" x1="' + left + '" y1="' + y + '" x2="610" y2="' + y + '"/><text x="' + (left - 6) + '" y="' + (y + 4) + '" text-anchor="end" class="ty-muted">' + v + "%</text>";
+            });
+            for (var n = 1; n <= 10; n++) {
+              var u = 1 - Math.pow(p, n), h = hmax * u, x = left + 8 + (n - 1) * (bw + 6);
+              g += '<rect class="b' + (n === sel ? " sel" : "") + '" x="' + x + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="4"/>';
+              g += '<text x="' + (x + bw / 2) + '" y="' + (base - h - 5) + '" text-anchor="middle" style="font-size:11px">' + Math.round(u * 100) + "%</text>";
+              g += '<text x="' + (x + bw / 2) + '" y="' + (base + 16) + '" text-anchor="middle" class="ty-muted">n=' + n + "</text>";
+            }
+            document.getElementById("ty-bars").innerHTML = g;
+            var u = 1 - Math.pow(p, sel), u1 = 1 - p;
+            var need = Math.ceil(Math.log(0.1) / Math.log(p));
+            document.getElementById("ty-log2").innerHTML = "With p = <b>" + p.toFixed(2) + "</b> and n = <b>" + sel + "</b>: idle chance = " + p.toFixed(2) + "<sup>" + sel + "</sup> = " +
+              Math.pow(p, sel).toFixed(4) + ", so utilization ≈ <b>" + (u * 100).toFixed(1) + "%</b> (versus " + (u1 * 100).toFixed(0) + "% with a single process). " +
+              "To reach 90% you need about <b>n = " + need + "</b> processes — if they all fit in RAM. Past the memory limit, swapping (thrashing) would pull utilization down instead.";
+          }
+          [pIn, dIn].forEach(function (x) { x.addEventListener("input", bars); });
+          bars();
+
+          /* ---------- matcher ---------- */
+          var TYPES = ["Uni-programming", "Multiprogramming", "Time-sharing", "Multiuser", "Multiprocessing (tightly coupled)", "Distributed (loosely coupled)", "Embedded", "Hard real-time", "Soft real-time"];
+          var CASES = [
+            ["A car's airbag must fire within 30 ms of a crash.", "Hard real-time", "A late airbag is a failed airbag."],
+            ["A washing machine's controller runs one fixed program with a few buttons.", "Embedded", "One specific job, minimal user interaction."],
+            ["50 students log in to one college Linux server over SSH at the same time.", "Multiuser", "Many users share one machine simultaneously."],
+            ["A live cricket stream can drop a frame now and then without real harm.", "Soft real-time", "Deadlines matter but an occasional miss is tolerable."],
+            ["An 8-core laptop where all cores share the same RAM.", "Multiprocessing (tightly coupled)", "Several CPUs, one shared main memory."],
+            ["Google's search runs on thousands of servers, each with its own memory, talking over a network.", "Distributed (loosely coupled)", "Each node has its own memory; links connect them."],
+            ["MS-DOS keeps exactly one program in memory; the CPU waits during disk reads.", "Uni-programming", "One process in RAM, idle CPU during I/O."],
+            ["Your music, a download and a document editor all feel responsive on one core.", "Time-sharing", "Short quanta in round-robin give quick response to each."]
+          ];
+          var mbox = document.getElementById("ty-match");
+          mbox.innerHTML = CASES.map(function (c, i) {
+            return '<div class="it" data-i="' + i + '"><span>' + esc(c[0]) + '</span><select aria-label="OS type"><option value="">choose…</option>' +
+              TYPES.map(function (t) { return "<option>" + esc(t) + "</option>"; }).join("") + "</select></div>";
+          }).join("");
+          mbox.addEventListener("change", function (e) {
+            var it = e.target.closest(".it"); if (!it) return;
+            var c = CASES[Number(it.getAttribute("data-i"))], ok = e.target.value === c[1];
+            it.classList.remove("right", "wrong"); it.classList.add(ok ? "right" : "wrong");
+            var sm = it.querySelector("small") || it.appendChild(document.createElement("small"));
+            sm.textContent = ok ? "✓ " + c[2] : "✕ Not quite — think about what matters most here.";
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

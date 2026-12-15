@@ -70,8 +70,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "types-of-os",
    "title": "Types of Operating Systems",
-   "summary": "",
-   "built": false
+   "summary": "Simulate uni-, multi-programming and time-sharing tick by tick; plot CPU use = 1 − pⁿ.",
+   "built": true
   },
   {
    "subject": "os",
