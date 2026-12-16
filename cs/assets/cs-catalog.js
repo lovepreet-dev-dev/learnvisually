@@ -280,8 +280,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "file-systems",
    "title": "File Systems",
-   "summary": "",
-   "built": false
+   "summary": "Inode max-file-size and byte-offset calculator; contiguous vs linked vs indexed reads on a disk map (GATE 2004/2008/2012/2019).",
+   "built": true
   },
   {
    "subject": "os",
