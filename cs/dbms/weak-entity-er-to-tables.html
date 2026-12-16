@@ -29,11 +29,12 @@
       })();
     </script>
     <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
-    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217e"></script>
-    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217f"></script>
+    <script defer src="../../cs/data/pyq/dbms/weak-entity-er-to-tables.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
       .we-a { opacity: 0; animation: weIn .5s ease forwards; }
@@ -193,17 +194,13 @@
             <h2>Previous year questions</h2>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2004","q":"E1(A11 key, A12, A13) has a 1:M relationship with E2(A21 key, A22, A23), where A23 is multivalued. What is the minimum number of tables needed to represent this in 3NF?","options":["2","3","4","5"],"answer":1,"solution":["E1(A11, A12, A13).","E2(A21, A22, A11) — 1:M puts E1's key on the M side.","A23 is multivalued → E2_A23(A21, A23).","Total <b>3</b>. (Lab: GATE 2004 example.)"]},
- {"exam":"GATE CS","label":"GATE CS (linked Q, year not verified)","q":"M(M1, M2, M3) is many-to-one with P(P1, P2) through R1, with total participation of M. N(N1, N2) is a weak entity set whose owner is P (relationship R2). Minimum number of tables?","options":["2","3","4","5"],"answer":1,"solution":["M(M1, M2, M3, P1) — R1 is M:1, so P1 goes into M; total participation means no NULLs.","P(P1, P2).","N(P1, N1, N2) — PK (P1, N1); R2 needs no table.","Total <b>3</b>."]},
- {"exam":"GATE CS","label":"GATE CS (linked Q, year not verified)","q":"Same ER model as above. Which of these is a correct attribute set for one of the tables?","options":["{M1, M2, M3, P1}","{M1, P1, N1, N2}","{M1, P1, N1}","{M1, P1}"],"answer":0,"solution":["R1 is many-to-one from M to P, so M's table carries P1: {M1, M2, M3, P1}.","N's table is {P1, N1, N2} — it never contains M1."]},
- {"exam":"UGC NET","label":"UGC NET CS Jan 2017","q":"Entity sets M and N: M 1–R1–M N (one-to-many) and M M–R2–N N (many-to-many). Minimum number of tables?","options":["2","3","4","5"],"answer":1,"solution":["M; N with FK of M (for R1); a table for R2.","Total <b>3</b>. (Lab: UGC NET Jan 2017 example.)"]},
- {"exam":"UGC NET","label":"UGC NET CS Dec 2015","q":"E1 1–R1–M E2 and E1 M–R2–M E2. Minimum number of tables?","options":["2","3","4","5"],"answer":1,"solution":["E1; E2 with FK of E1 (R1 is 1:M); a table for the M:M R2.","Total <b>3</b>."]},
- {"exam":"GATE CS","label":"GATE CS (year not verified)","q":"A M–R–1 B (many-to-one from A to B). Under which condition can R be represented without a separate table and without NULL values?","options":["R is many-to-one and the participation of A in R is total","R is many-to-one and the participation of B in R is total","R is many-to-one and both participations are partial","Never — R always needs its own table"],"answer":0,"solution":["For M:1, R becomes B's key stored as a column in A's table.","If every A takes part (total), every A row has a value → no NULLs."]},
- {"exam":"UGC NET","label":"UGC NET CS Dec 2004","q":"The entity type on which a weak entity type depends is called the","options":["Identifying owner","Discriminator","Partial key","Dependent entity"],"answer":0,"solution":["The strong entity set a weak set depends on is its <b>identifying owner</b>; the link is the identifying relationship."]},
- {"exam":"Practice","label":"Practice","q":"An ER diagram has 3 strong entity sets, 1 weak entity set, 2 M:N relationships, 1 1:N relationship and 1 multivalued attribute. Minimum number of tables?","options":["6","7","8","9"],"answer":1,"solution":["3 strong + 1 weak + 2 M:N + 1 multivalued = <b>7</b>. The 1:N relationship is just an FK."]},
- {"exam":"Practice","label":"Bank SO IT style","q":"Table Instalment(loan_no, inst_no, due_date, amount) stores EMIs of a loan. Its primary key should be","options":["inst_no","loan_no","(loan_no, inst_no)","(inst_no, due_date)"],"answer":2,"solution":["Instalment is weak: inst_no repeats for every loan. PK = owner key loan_no + discriminator inst_no."]},
- {"exam":"Practice","label":"UGC NET style","q":"In an ER diagram, a weak entity set is drawn as","options":["a dashed ellipse","a double rectangle","a double ellipse","a diamond"],"answer":1,"solution":["Double rectangle = weak entity set. Double ellipse = multivalued, dashed ellipse = derived."]},
- {"exam":"Practice","label":"Practice","q":"Which statement about a weak entity set is FALSE?","options":["It always has total participation in its identifying relationship","Its table's primary key includes the owner's primary key","Its identifying relationship needs a separate table","Its discriminator is unique only within one owner"],"answer":2,"solution":["The identifying relationship is already stored in the weak table (owner key column), so it needs <b>no</b> separate table."]}
+ {"exam": "UGC NET CS", "label": "UGC NET CS Jan 2017", "q": "Entity sets M and N: M 1–R1–M N (one-to-many) and M M–R2–N N (many-to-many). Minimum number of tables?", "options": ["2", "3", "4", "5"], "answer": 1, "solution": ["M; N with FK of M (for R1); a table for R2.", "Total <b>3</b>. (Lab: UGC NET Jan 2017 example.)"]},
+ {"exam": "UGC NET CS", "label": "UGC NET CS Dec 2015", "q": "E1 1–R1–M E2 and E1 M–R2–M E2. Minimum number of tables?", "options": ["2", "3", "4", "5"], "answer": 1, "solution": ["E1; E2 with FK of E1 (R1 is 1:M); a table for the M:M R2.", "Total <b>3</b>."]},
+ {"exam": "UGC NET CS", "label": "UGC NET CS Dec 2004", "q": "The entity type on which a weak entity type depends is called the", "options": ["Identifying owner", "Discriminator", "Partial key", "Dependent entity"], "answer": 0, "solution": ["The strong entity set a weak set depends on is its <b>identifying owner</b>; the link is the identifying relationship."]},
+ {"exam": "Practice", "label": "Practice", "q": "An ER diagram has 3 strong entity sets, 1 weak entity set, 2 M:N relationships, 1 1:N relationship and 1 multivalued attribute. Minimum number of tables?", "options": ["6", "7", "8", "9"], "answer": 1, "solution": ["3 strong + 1 weak + 2 M:N + 1 multivalued = <b>7</b>. The 1:N relationship is just an FK."]},
+ {"exam": "Practice", "label": "Bank SO IT style", "q": "Table Instalment(loan_no, inst_no, due_date, amount) stores EMIs of a loan. Its primary key should be", "options": ["inst_no", "loan_no", "(loan_no, inst_no)", "(inst_no, due_date)"], "answer": 2, "solution": ["Instalment is weak: inst_no repeats for every loan. PK = owner key loan_no + discriminator inst_no."]},
+ {"exam": "Practice", "label": "UGC NET style", "q": "In an ER diagram, a weak entity set is drawn as", "options": ["a dashed ellipse", "a double rectangle", "a double ellipse", "a diamond"], "answer": 1, "solution": ["Double rectangle = weak entity set. Double ellipse = multivalued, dashed ellipse = derived."]},
+ {"exam": "Practice", "label": "Practice", "q": "Which statement about a weak entity set is FALSE?", "options": ["It always has total participation in its identifying relationship", "Its table's primary key includes the owner's primary key", "Its identifying relationship needs a separate table", "Its discriminator is unique only within one owner"], "answer": 2, "solution": ["The identifying relationship is already stored in the weak table (owner key column), so it needs <b>no</b> separate table."]}
 ]}
             </script>
           </section>

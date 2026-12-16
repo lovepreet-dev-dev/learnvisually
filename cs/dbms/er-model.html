@@ -29,11 +29,12 @@
       })();
     </script>
     <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
-    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217c"></script>
-    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217f"></script>
+    <script defer src="../../cs/data/pyq/dbms/er-model.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
       .er-ent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
@@ -165,7 +166,7 @@
             <h2>Previous year questions</h2>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2004","q":"E1(A11 key, A12, A13) has a 1:M relationship with E2(A21 key, A22, A23), where A23 is multivalued. The minimum number of tables needed in 3NF is","options":["2","3","4","5"],"answer":1,"solution":["E1(A11, A12, A13); E2(A21, A22, A11) — the FK goes on the many side; and a separate table for the multivalued A23: E2_A23(A21, A23).","Minimum = <b>3</b>. (The notebook left A23 inside E2 — that breaks 1NF.)"]},
+ {"exam":"GATE CS","label":"GATE IT 2004","q":"E1(A11 key, A12, A13) has a 1:M relationship with E2(A21 key, A22, A23), where A23 is multivalued. The minimum number of tables needed in 3NF is","options":["2","3","4","5"],"answer":1,"solution":["E1(A11, A12, A13); E2(A21, A22, A11) — the FK goes on the many side; and a separate table for the multivalued A23: E2_A23(A21, A23).","Minimum = <b>3</b>. (The notebook left A23 inside E2 — that breaks 1NF.)"]},
  {"exam":"Practice","label":"Practice","q":"Student(roll key, name composite of first and last, phones multivalued, dob, age derived). How many tables, and which columns does the Student table get?","options":["1 table: roll, name, phones, dob, age","2 tables: Student(roll, first, last, dob) and Student_phones(roll, phone)","2 tables: Student(roll, name, dob, age) and Phones(phone)","3 tables"],"answer":1,"solution":["Composite → parts; derived age not stored; multivalued phones → own table with roll. (Lab: Student example.)"]},
  {"exam":"Practice","label":"Bank SO IT style","q":"In an ER diagram, a double ellipse represents","options":["a key attribute","a multivalued attribute","a derived attribute","a weak entity"],"answer":1,"solution":["Double ellipse = <b>multivalued</b>. A double rectangle is a weak entity."]},
  {"exam":"Practice","label":"Bank SO IT style","q":"Age computed from date of birth is an example of a","options":["composite attribute","multivalued attribute","derived attribute","key attribute"],"answer":2,"solution":["It is <b>derived</b> — shown with a dashed ellipse and usually not stored."]},

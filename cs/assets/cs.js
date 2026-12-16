@@ -185,49 +185,91 @@
   }
 
   /* ---------- PYQ widget ----------
-     JSON: { "questions": [ { "exam": "GATE CS" | "UGC NET CS" | "Bank SO IT" | "ISRO" | "Practice",
-              "label": "GATE CS 2014", "q": "html", "options": ["..",".."], "answer": 1 (index or array),
-              "solution": ["step html", ...] } ] } */
+     Questions come from two places, merged on the page:
+       1. inline  <script type="application/json" class="pyq-data">{ "questions": [...] }</script>
+       2. the shared bank  cs/data/pyq/<subject>/<slug>.js  →  window.CSPyqBank["<subject>/<slug>"] = [...]
+     Item: { "exam": "GATE CS" | "UGC NET CS" | "Bank SO IT" | "ISRO" | "Practice",
+             "label": "GATE CS 2014 Set 1", "year": 2014, "q": "html",
+             "options": ["..",".."], "answer": 1 (index) or [0,2] (MSQ),
+             "nat": [min, max] (numerical answer instead of options),
+             "solution": ["step html", ...], "src": "where the question was found" } */
   var GROUPS = ["GATE CS", "UGC NET CS", "Bank SO IT", "ISRO"];
-  function renderPyq(block) {
-    var data;
-    try { data = JSON.parse(block.textContent); } catch (e) { console.error("pyq-data JSON", e); return; }
-    var host = el("div", { "class": "pyq" });
-    var present = GROUPS.filter(function (g) { return data.questions.some(function (q) { return q.exam === g; }); });
-    var chips = el("div", { "class": "pyq-chips", role: "group", "aria-label": "Filter by exam" });
-    ["All"].concat(present).forEach(function (g, k) {
-      var b = el("button", { type: "button", "aria-pressed": k === 0 ? "true" : "false", "data-g": g }, esc(g));
-      chips.appendChild(b);
-    });
-    host.appendChild(chips);
-    var real = el("div", { "class": "pyq-list" }), prac = el("div", { "class": "pyq-list" });
-    data.questions.forEach(function (q, n) {
-      var card = el("article", { "class": "pyq-card", "data-g": q.exam });
-      var ans = [].concat(q.answer);
-      var html = '<div class="pyq-head"><span class="pyq-badge">' + esc(q.label || q.exam) + "</span>" +
-        (ans.length > 1 ? "<small>more than one correct</small>" : "") + "</div>" +
-        '<div class="pyq-q">' + q.q + '</div><div class="pyq-opts">';
+  function bankFor() {
+    var b = window.CSPyqBank || {}, key = document.body.getAttribute("data-cs-subject") + "/" + document.body.getAttribute("data-cs-slug");
+    return b[key] || [];
+  }
+  function pyqCard(q) {
+    var card = el("article", { "class": "pyq-card", "data-g": q.exam });
+    var ans = q.nat ? [] : [].concat(q.answer);
+    var kind = q.nat ? "numerical answer" : ans.length > 1 ? "more than one correct (MSQ)" : "";
+    var html = '<div class="pyq-head"><span class="pyq-badge">' + esc(q.label || q.exam) + "</span>" +
+      (kind ? "<small>" + kind + "</small>" : "") + "</div>" + '<div class="pyq-q">' + q.q + "</div>";
+    if (q.nat) {
+      html += '<div class="pyq-nat"><label>Your answer <input type="text" inputmode="decimal" aria-label="Your numerical answer"></label>' +
+        '<button type="button" class="pyq-check">Check</button></div>';
+    } else {
+      html += '<div class="pyq-opts">';
       (q.options || []).forEach(function (o, k) {
         html += '<button type="button" data-k="' + k + '"><b>' + String.fromCharCode(65 + k) + "</b> " + o + "</button>";
       });
-      html += '</div><p class="pyq-verdict" aria-live="polite"></p>' +
-        '<details class="pyq-sol"><summary>Show solution</summary><ol>' +
-        (q.solution || []).map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol></details>";
-      card.innerHTML = html;
+      html += "</div>";
+    }
+    html += '<p class="pyq-verdict" aria-live="polite"></p>' +
+      '<details class="pyq-sol"><summary>Show solution</summary><ol>' +
+      (q.solution || []).map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>" +
+      (q.src ? '<p class="pyq-src">Question as asked in ' + esc(q.label || q.exam) + " (reworded); answer worked out and checked here.</p>" : "") +
+      "</details>";
+    card.innerHTML = html;
+    var verdict = card.querySelector(".pyq-verdict");
+    if (q.nat) {
+      var inp = card.querySelector("input");
+      function check() {
+        var v = parseFloat(String(inp.value).replace(/,/g, ""));
+        if (isNaN(v)) { verdict.textContent = "Type a number first."; return; }
+        var ok = v >= q.nat[0] - 1e-9 && v <= q.nat[1] + 1e-9;
+        inp.classList.toggle("right", ok); inp.classList.toggle("wrong", !ok);
+        verdict.textContent = ok ? "Correct!" : "Not this one — try again or open the solution.";
+      }
+      card.querySelector(".pyq-check").addEventListener("click", check);
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") check(); });
+    } else {
       card.querySelector(".pyq-opts").addEventListener("click", function (e) {
         var b = e.target.closest("button");
         if (!b) return;
         var k = Number(b.getAttribute("data-k")), ok = ans.indexOf(k) >= 0;
         b.classList.add(ok ? "right" : "wrong");
-        card.querySelector(".pyq-verdict").textContent = ok ? "Correct!" : "Not this one — try again or open the solution.";
+        var found = card.querySelectorAll(".pyq-opts button.right").length;
+        verdict.textContent = ok ? (ans.length > 1 && found < ans.length ? "Correct — " + (ans.length - found) + " more to find." : "Correct!")
+          : "Not this one — try again or open the solution.";
       });
-      (q.exam === "Practice" ? prac : real).appendChild(card);
-      void n;
+    }
+    return card;
+  }
+  function renderPyq(block, extra) {
+    var data = { questions: [] };
+    if (block) {
+      try { data = JSON.parse(block.textContent); } catch (e) { console.error("pyq-data JSON", e); return; }
+    }
+    var all = data.questions.concat(extra || []);
+    all.forEach(function (q) { if (/^UGC NET$/.test(q.exam)) q.exam = "UGC NET CS"; if (/^GATE( IT)?$/.test(q.exam)) q.exam = "GATE CS"; });
+    var host = el("div", { "class": "pyq" });
+    var present = GROUPS.filter(function (g) { return all.some(function (q) { return q.exam === g; }); });
+    var chips = el("div", { "class": "pyq-chips", role: "group", "aria-label": "Filter by exam" });
+    ["All"].concat(present).forEach(function (g, k) {
+      var n = g === "All" ? all.filter(function (q) { return q.exam !== "Practice"; }).length : all.filter(function (q) { return q.exam === g; }).length;
+      chips.appendChild(el("button", { type: "button", "aria-pressed": k === 0 ? "true" : "false", "data-g": g }, esc(g) + " · " + n));
     });
-    if (real.children.length) host.appendChild(real);
-    if (prac.children.length) {
+    host.appendChild(chips);
+    var real = all.filter(function (q) { return q.exam !== "Practice"; }), prac = all.filter(function (q) { return q.exam === "Practice"; });
+    function yr(q) { return q.year || Number((String(q.label || "").match(/(19|20)\d\d/) || [0])[0]); }
+    real.sort(function (a, b) { return GROUPS.indexOf(a.exam) - GROUPS.indexOf(b.exam) || yr(b) - yr(a); });
+    var list = el("div", { "class": "pyq-list" }), plist = el("div", { "class": "pyq-list" });
+    real.forEach(function (q) { list.appendChild(pyqCard(q)); });
+    prac.forEach(function (q) { plist.appendChild(pyqCard(q)); });
+    if (real.length) host.appendChild(list);
+    if (prac.length) {
       host.appendChild(el("h3", { "class": "pyq-prac-title" }, "Practice — exam style (not from a paper)"));
-      host.appendChild(prac);
+      host.appendChild(plist);
     }
     chips.addEventListener("click", function (e) {
       var b = e.target.closest("button");
@@ -239,7 +281,8 @@
         c.hidden = !(g === "All" || cg === g || cg === "Practice");
       });
     });
-    block.parentNode.insertBefore(host, block.nextSibling);
+    if (block) block.parentNode.insertBefore(host, block.nextSibling);
+    else document.getElementById("pyq").appendChild(host);
   }
 
   /* ---------- init ---------- */
@@ -264,7 +307,9 @@
       if (toc) main.insertBefore(toc, main.querySelector("section"));
       main.appendChild(buildPager(subject, slug));
     }
-    Array.prototype.forEach.call(document.querySelectorAll("script.pyq-data"), renderPyq);
+    var blocks = document.querySelectorAll("script.pyq-data"), bank = bankFor();
+    if (blocks.length) Array.prototype.forEach.call(blocks, function (b, i) { renderPyq(b, i === 0 ? bank : null); });
+    else if (bank.length && document.getElementById("pyq")) renderPyq(null, bank);
   }
 
   window.CS = { init: init, Stepper: Stepper, esc: esc, el: el, catalog: cat };

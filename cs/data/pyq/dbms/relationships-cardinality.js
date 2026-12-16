@@ -1,0 +1,4 @@
+/* GATE PYQs for dbms/relationships-cardinality — reworded; answers checked here. */
+(window.CSPyqBank = window.CSPyqBank || {})["dbms/relationships-cardinality"] = [
+ {"exam":"GATE CS","label":"GATE IT 2005","year":2005,"q":"Entities <b>Hotel Room</b> and <b>Person</b> are linked by a many-to-many relationship <b>Lodging</b>. We want to store the rent paid by the person(s) staying in each room. The rent should be an attribute of","options":["Person","Hotel Room","Lodging","None of these"],"answer":2,"solution":["Rent depends on <i>which</i> person stays in <i>which</i> room — on the pair, not on either entity alone.","A person may stay in many rooms (different rents) and a room has many guests, so the value belongs to the relationship: a <b>descriptive attribute of Lodging</b>.","In tables, Lodging(room_no, person_id, rent) — the M:N junction table carries it."],"src":"gfg:gate-it-2005-gq"}
+];
