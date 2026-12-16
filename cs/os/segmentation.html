@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Segmentation — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Segmentation visually: a program as code, data, stack and heap segments, a segment table of base and limit, and a translator that checks each (segment, offset) against the limit and builds the physical address — or traps." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/segmentation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Segmentation — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Segmentation visually: a program as code, data, stack and heap segments, a segment table of base and limit, and a translator that checks each (segment, offset) against the limit and builds the physical address — or traps." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/segmentation.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Segmentation — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Segmentation visually: a program as code, data, stack and heap segments, a segment table of base and limit, and a translator that checks each (segment, offset) against the limit and builds the physical address — or traps." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216t"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .sg-a { opacity: 0; animation: sgIn .45s ease forwards; }
+      @keyframes sgIn { from { opacity: 0; } to { opacity: 1; } }
+      .sg-mem { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .sg-onfill { fill: var(--c-on-fill) !important; font-size: 11px; font-weight: 700; }
+      .sg-muted { fill: var(--muted) !important; font-size: 11px; }
+      .sg-hit { stroke: var(--ink); stroke-width: 3; fill: none; }
+      .sg-bad { fill: var(--danger) !important; font-weight: 700; }
+      .sg-dot { fill: var(--warm); stroke: var(--surface); stroke-width: 1.5; }
+      .sg-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .sg-row input[type=text] { width: 22em; max-width: 100%; font-family: var(--mono); }
+      .sg-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; }
+      .sg-tab { border-collapse: collapse; font-size: .88rem; }
+      .sg-tab th, .sg-tab td { padding: 4px 7px; border-bottom: 1px solid var(--line); text-align: center; }
+      .sg-tab th { color: var(--muted); font-weight: 600; }
+      .sg-tab input { width: 5.4em; padding: 3px; }
+      .sg-tab tr.hl td { background: var(--warm-soft); }
+      .sg-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+      .sg-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .sg-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .sg-res .bad b { color: var(--danger); }
+      .sg-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .sg-cmp th, .sg-cmp td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .sg-cmp th { color: var(--muted); font-weight: 600; }
+      @media (max-width: 700px) { .sg-cols { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="segmentation">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 30</div>
+        <h1>Segmentation</h1>
+        <p class="page-lead">Programmers don't think of memory as equal pages; they think of "my code", "my array", "my stack". Segmentation gives each of those its own variable-size piece of memory with its own size limit and permissions.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a school bag with compartments</h2>
+            <div class="cs-story">
+              <p>A student's bag has separate compartments — books, lunch box, water bottle, geometry box — each a different size, each holding one kind of thing. "Third item in the lunch compartment" is a perfectly clear address.</p>
+              <p>If you ask for the "seventh item" in a compartment that holds only four, the answer is "there is no such item" — not something from the next compartment. That check is the <b>limit</b>.</p>
+              <p>In the cupboard at home, the compartments can be stored anywhere; a card says where each one starts. That card is the <b>segment table</b>: for every segment, its <b>base</b> (where it starts in RAM) and <b>limit</b> (how long it is).</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="sg-hero" viewBox="0 0 680 250" role="img" aria-labelledby="sg-hero-t">
+                <title id="sg-hero-t">Logical view: segments code, data, stack, heap of different sizes. Physical memory: the segments are placed at different places in any order, with free gaps between them.</title>
+              </svg>
+              <figcaption>Each segment is placed anywhere in physical memory as one contiguous block. Address = (segment number s, offset d); if d &lt; limit[s] the physical address is base[s] + d, otherwise the hardware traps.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-seg">
+            <h2>Lab — Translate (segment, offset) addresses</h2>
+            <p>Edit the segment table, list logical addresses as <code>s,d</code> pairs, and step. Each step checks the offset against the limit and either adds the base or raises a trap.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="sg-row"><label>Addresses (s,d) <input type="text" id="sg-addr" value="0,430 1,10 2,500 3,400 4,112 2,99"></label><button type="button" class="cs-btn" id="sg-tb">Textbook table</button></div>
+              <div class="sg-cols">
+                <div class="cs-scroll"><table class="sg-tab" id="sg-tab"></table></div>
+                <div class="cs-scroll"><svg id="sg-svg" role="img" aria-label="Physical memory map"></svg></div>
+              </div>
+              <div class="sg-res" id="sg-res"></div>
+              <div id="sg-step"></div>
+              <div class="cs-log" id="sg-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · The programmer's view</h3><p>A program is a set of logical units — main code, functions, global data, stack, heap, symbol table. Segmentation makes each one a <b>segment</b> with its own length.</p></div>
+              <div class="cs-idea"><h3>2 · Two-part address</h3><p>Logical address = <b>(s, d)</b>: segment number and offset inside it. The compiler/loader assigns segment numbers.</p></div>
+              <div class="cs-idea"><h3>3 · Segment table</h3><p>One entry per segment: <b>base</b> (start in physical memory) and <b>limit</b> (length). The STBR register points to the table; STLR holds the number of segments.</p></div>
+              <div class="cs-idea"><h3>4 · Translation</h3><p>If s ≥ STLR or d ≥ limit[s] → <b>trap</b> (addressing error). Otherwise physical = base[s] + d. Note: it's an <b>addition</b>, not a concatenation as in paging.</p></div>
+              <div class="cs-idea"><h3>5 · Protection and sharing</h3><p>Each segment carries its own bits — code read/execute only, data read/write — and two processes can share a whole segment (e.g. a library's code) by pointing to the same base.</p></div>
+              <div class="cs-idea"><h3>6 · The catch</h3><p>Segments have different sizes, so memory develops holes: <b>external fragmentation</b>, just like variable partitions. Fix: <b>segmentation with paging</b> — page each segment.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Paging vs segmentation</h3>
+            <div class="cs-scroll">
+              <table class="sg-cmp">
+                <tr><th></th><th>Paging</th><th>Segmentation</th></tr>
+                <tr><td><b>Unit</b></td><td>fixed-size page, invisible to the programmer</td><td>variable-size logical unit, visible</td></tr>
+                <tr><td><b>Address</b></td><td>single number split by bits (p, d)</td><td>pair (s, d)</td></tr>
+                <tr><td><b>Physical address</b></td><td>frame × page size + d (bits concatenated)</td><td>base + d (after limit check)</td></tr>
+                <tr><td><b>Fragmentation</b></td><td>internal (last page)</td><td>external (holes between segments)</td></tr>
+                <tr><td><b>Sharing / protection</b></td><td>per page</td><td>per logical unit — more natural</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Different parts of a program need different sizes, growth and permissions — code must not be written, the stack must grow, data must not be executed. Segments express that directly.</div>
+              <div><b>Practical use</b>"Segmentation fault" is the name you still see when a C program touches memory it shouldn't — a reminder of segment limit checks, though today it's usually raised by page protection.</div>
+              <div><b>In a real system</b>Intel x86 had real segmentation (CS, DS, SS, ES registers with descriptor tables) and the 8086's address = segment × 16 + offset. In 64-bit mode segmentation is essentially switched off (flat model, base 0) except FS/GS, which Linux and Windows use to point at per-thread data (thread-local storage). Modern OSes get protection from paging with per-page R/W/X bits; tools like <code>size a.out</code> and <code>readelf -S</code> still show a program's text, data and bss "segments".</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Using ≤ for the limit check.</b> Valid offsets are 0 … limit − 1; d = limit is already outside the segment (a trap).</li>
+              <li><b>Concatenating base and offset.</b> Segmentation <b>adds</b> base + d; only paging concatenates frame bits and offset bits.</li>
+              <li><b>"Segmentation has internal fragmentation."</b> Segments are exactly as large as needed; the waste is external (holes).</li>
+              <li><b>Adding the offset to the limit.</b> The limit is only for checking; the base is what gets added.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Logical address (s, d); segment table entry = (base, limit).</li>
+              <li>d &lt; limit ? base + d : trap.</li>
+              <li>Variable-size, programmer-visible units; per-segment protection and sharing.</li>
+              <li>External fragmentation → segmentation with paging.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>We have not yet verified an exact past-paper segmentation question for this page, so these are <b>practice in exam style</b>; every number comes from the lab's textbook table.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (textbook table)","q":"Segment table: 0 → (base 219, limit 600), 1 → (2300, 14), 2 → (90, 100), 3 → (1327, 580), 4 → (1952, 96). Physical address of logical (0, 430)?","options":["430","649","819","Trap"],"answer":1,"solution":["430 &lt; 600, so 219 + 430 = <b>649</b>."]},
+ {"exam":"Practice","label":"Practice (textbook table)","q":"Same table. Which logical address causes a trap?","options":["(1, 10)","(3, 400)","(2, 500)","(0, 0)"],"answer":2,"solution":["Segment 2 has limit 100; offset 500 ≥ 100 → <b>trap</b>. (4, 112) also traps: limit 96."]},
+ {"exam":"Practice","label":"Practice","q":"In segmentation, the physical address is obtained by","options":["concatenating segment number and offset","adding the offset to the segment's base after checking it is below the limit","multiplying segment number by page size","looking up the offset in the TLB"],"answer":1,"solution":["Check d &lt; limit, then base + d."]},
+ {"exam":"Practice","label":"Practice","q":"Segmentation suffers from","options":["internal fragmentation only","external fragmentation","no fragmentation","Belady's anomaly"],"answer":1,"solution":["Variable-size segments leave holes between them — <b>external</b> fragmentation."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which memory-management scheme supports the user's view of a program as a collection of logical units like main program, functions and arrays?","options":["Paging","Segmentation","Swapping","Overlays"],"answer":1,"solution":["<b>Segmentation</b>."]},
+ {"exam":"Practice","label":"UGC NET style","q":"A segment has base 1400 and limit 1000. Which offset is valid?","options":["1000","999","1400","2400"],"answer":1,"solution":["Valid offsets are 0 … 999. Offset 999 → physical 2399."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          var COL = ["sch-c0", "sch-c1", "sch-c2", "sch-c3", "sch-c4", "sch-c5"];
+
+          /* ---------- hero ---------- */
+          (function () {
+            var segs = [["code", 120, 260], ["data", 70, 20], ["stack", 90, 460], ["heap", 60, 150]], g = '<text x="20" y="20" style="font-weight:700">logical view</text><text x="300" y="20" style="font-weight:700">physical memory</text>';
+            var y = 30;
+            segs.forEach(function (s, i) {
+              g += '<rect x="20" y="' + y + '" width="140" height="' + (s[1] * 0.45) + '" rx="4" class="' + COL[i] + '"/><text x="90" y="' + (y + s[1] * 0.225 + 4) + '" text-anchor="middle" class="sg-onfill">segment ' + i + " · " + s[0] + "</text>";
+              s.ly = y + s[1] * 0.225; y += s[1] * 0.45 + 8;
+            });
+            g += '<rect x="300" y="30" width="360" height="200" rx="6" class="sg-mem"/>';
+            segs.forEach(function (s, i) {
+              var x = 300 + s[2] * 0.6, w = s[1] * 0.9;
+              g += '<g class="sg-a" style="animation-delay:' + (0.4 + i * 0.7).toFixed(1) + 's"><rect x="' + x + '" y="60" width="' + w + '" height="140" rx="4" class="' + COL[i] + '"/><text x="' + (x + w / 2) + '" y="135" text-anchor="middle" class="sg-onfill">' + s[0] + '</text><text x="' + x + '" y="218" class="sg-muted">base ' + s[2] + "</text>" +
+                '<path d="M160 ' + s.ly + " C 230 " + s.ly + " 240 130 " + (x - 2) + ' 130" style="stroke:var(--line-strong);stroke-width:1.2;fill:none"/></g>';
+            });
+            document.getElementById("sg-hero").innerHTML += g;
+          })();
+
+          /* ---------- lab ---------- */
+          var TB = [[219, 600], [2300, 14], [90, 100], [1327, 580], [1952, 96]], ST = TB.map(function (r) { return r.slice(); }), trace = [], st = null;
+          var addrIn = document.getElementById("sg-addr");
+          function table(hl) {
+            document.getElementById("sg-tab").innerHTML = "<tr><th>seg</th><th>base</th><th>limit</th><th>ends at</th></tr>" + ST.map(function (r, s) {
+              return '<tr class="' + (s === hl ? "hl" : "") + '"><td>' + s + '</td><td><input type="number" min="0" max="4000" value="' + r[0] + '" data-s="' + s + '" data-k="0" aria-label="base ' + s + '"></td><td><input type="number" min="1" max="2000" value="' + r[1] + '" data-s="' + s + '" data-k="1" aria-label="limit ' + s + '"></td><td>' + (r[0] + r[1] - 1) + "</td></tr>";
+            }).join("");
+          }
+          function simulate() {
+            trace = (addrIn.value.match(/\d+\s*,\s*\d+/g) || []).slice(0, 16).map(function (t) {
+              var m = t.split(/\s*,\s*/).map(Number), s = m[0], d = m[1], r = { s: s, d: d };
+              if (s >= ST.length) r.err = "segment " + s + " does not exist (only " + ST.length + " segments)";
+              else if (d >= ST[s][1]) r.err = "offset " + d + " ≥ limit " + ST[s][1];
+              else r.pa = ST[s][0] + d;
+              return r;
+            });
+            if (st) st.reset();
+          }
+          function memMap(r) {
+            var maxA = Math.max.apply(null, ST.map(function (x) { return x[0] + x[1]; }).concat([1000])), W = 360, H = 260, sc = (H - 30) / maxA, g = '<rect x="60" y="10" width="140" height="' + (maxA * sc) + '" class="sg-mem"/>';
+            ST.forEach(function (x, s) {
+              var y = 10 + x[0] * sc, h = Math.max(3, x[1] * sc);
+              g += '<rect x="60" y="' + y.toFixed(1) + '" width="140" height="' + h.toFixed(1) + '" class="' + COL[s % 6] + '"/>' + (h > 12 ? '<text x="130" y="' + (y + h / 2 + 4).toFixed(1) + '" text-anchor="middle" class="sg-onfill">seg ' + s + "</text>" : "") +
+                '<text x="54" y="' + (y + 4).toFixed(1) + '" text-anchor="end" class="sg-muted">' + x[0] + "</text>";
+              if (r && r.s === s) g += '<rect x="58" y="' + (y - 2).toFixed(1) + '" width="144" height="' + (h + 4).toFixed(1) + '" class="sg-hit"/>';
+            });
+            /* overlaps warning */
+            var ov = []; ST.forEach(function (a, i) { ST.forEach(function (b, j) { if (i < j && a[0] < b[0] + b[1] && b[0] < a[0] + a[1]) ov.push(i + "&" + j); }); });
+            if (r && r.pa != null) { var py = 10 + r.pa * sc; g += '<circle cx="200" cy="' + py.toFixed(1) + '" r="6" class="sg-dot"/><text x="212" y="' + (py + 4).toFixed(1) + '" style="font-weight:700;font-size:12px">' + r.pa + "</text>"; }
+            if (r && r.err) g += '<text x="212" y="40" class="sg-bad" style="font-size:12px">TRAP</text>';
+            if (ov.length) g += '<text x="212" y="' + (H - 10) + '" class="sg-bad" style="font-size:11px">overlap: seg ' + ov.join(", ") + "</text>";
+            g += '<text x="54" y="' + (10 + maxA * sc + 4).toFixed(1) + '" text-anchor="end" class="sg-muted">' + maxA + "</text>";
+            var svg = document.getElementById("sg-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          function render(i) {
+            var r = i > 0 ? trace[i - 1] : null, active = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute("data-s");
+            if (!active) table(r ? r.s : -1);
+            memMap(r);
+            var done = trace.slice(0, i), traps = done.filter(function (x) { return x.err; }).length;
+            document.getElementById("sg-res").innerHTML = "<div>Translated<b>" + (done.length - traps) + "</b></div>" + '<div class="' + (traps ? "bad" : "") + '">Traps<b>' + traps + "</b></div><div>Segments<b>" + ST.length + "</b></div>";
+            var log = document.getElementById("sg-log");
+            if (!r) { log.innerHTML = "Each address is (segment, offset). Press <b>Step ▸</b>."; return; }
+            log.innerHTML = "<b>(" + r.s + ", " + r.d + ")</b>: " + (r.s < ST.length ? "segment " + r.s + " has base " + ST[r.s][0] + ", limit " + ST[r.s][1] + ". " : "") +
+              (r.err ? '<span class="ps-bad">Trap — ' + esc(r.err) + ".</span> The OS gets an addressing-error interrupt (in C: \"segmentation fault\")." : "Is " + r.d + " &lt; " + ST[r.s][1] + "? Yes → physical = " + ST[r.s][0] + " + " + r.d + " = <b>" + r.pa + "</b>.");
+          }
+          table(-1); simulate();
+          st = new CS.Stepper(document.getElementById("sg-step"), { total: function () { return trace.length; }, render: render, speed: 1300 });
+          addrIn.addEventListener("input", simulate);
+          document.getElementById("sg-tab").addEventListener("change", function (e) {
+            var s = e.target.getAttribute("data-s"); if (s == null || e.target.value === "") return;
+            ST[Number(s)][Number(e.target.getAttribute("data-k"))] = Math.max(e.target.getAttribute("data-k") === "1" ? 1 : 0, Math.round(Number(e.target.value)) || 0);
+            table(-1); simulate();
+          });
+          document.getElementById("sg-tb").addEventListener("click", function () { ST = TB.map(function (r) { return r.slice(); }); table(-1); simulate(); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

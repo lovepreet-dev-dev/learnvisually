@@ -252,8 +252,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "segmentation",
    "title": "Segmentation",
-   "summary": "",
-   "built": false
+   "summary": "Segment table of base and limit; translate (s, d) with the limit check on a live memory map.",
+   "built": true
   },
   {
    "subject": "os",
