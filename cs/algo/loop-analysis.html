@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loop Analysis — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Count loop iterations by running them: build a loop nest, step through every pass with a live counter, then compare the exact count with the formula and the Θ class — with every GATE loop-counting question." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/loop-analysis.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Loop Analysis — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Count loop iterations by running them: build a loop nest, step through every pass with a live counter, then compare the exact count with the formula and the Θ class — with every GATE loop-counting question." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/loop-analysis.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Loop Analysis — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Count loop iterations by running them: build a loop nest, step through every pass with a live counter, then compare the exact count with the formula and the Θ class — with every GATE loop-counting question." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/algo/loop-analysis.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .la-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .la-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .cs-lab .la-row select { width: auto; min-width: 0; max-width: 100%; font-family: var(--mono); font-size: .88rem; }
+      .cs-lab .la-row input[type=number] { width: 6em; }
+      .la-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .la-code { background: var(--surface-sunk); border-radius: 10px; padding: 12px 16px; font-family: var(--mono); font-size: .9rem; line-height: 1.6; overflow-x: auto; margin: 0 0 10px; white-space: pre; }
+      .la-code .hl { background: var(--accent-soft); color: var(--accent-deep); border-radius: 4px; padding: 0 3px; }
+      .la-top { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+      .la-meter { flex: 0 0 auto; min-width: 150px; background: var(--accent-soft); border-radius: 12px; padding: 10px 16px; text-align: center; }
+      .la-meter b { display: block; font-size: 2.1rem; color: var(--accent-deep); font-family: var(--mono); line-height: 1.2; }
+      .la-meter span { font-size: .8rem; color: var(--muted); }
+      .la-bars { flex: 1 1 280px; min-width: 0; }
+      .la-bars svg { width: 100%; height: auto; display: block; background: var(--surface-sunk); border-radius: 10px; }
+      .la-bars text { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+      .la-bar { fill: var(--c-a); opacity: .35; }
+      .la-bar.done { opacity: .85; }
+      .la-bar.cur { fill: var(--warm); opacity: 1; }
+      .la-check { margin: 12px 0 0; font-weight: 600; }
+      .la-check .ok { color: var(--ok); } .la-check .bad { color: var(--danger); }
+      .la-tab { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .la-tab th, .la-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .la-tab th { color: var(--muted); font-weight: 600; }
+      .la-tab code { white-space: nowrap; }
+      /* hero animation: 16 cells, i++ visits all, i /= 2 visits 5 */
+      .lx-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1; }
+      .lx-lin { fill: var(--c-a); opacity: 0; animation: lxOn 7s linear infinite; }
+      .lx-half { fill: var(--warm); opacity: 0; animation: lxOn 7s linear infinite; }
+      .lx-lbl { font-size: 14px; font-weight: 700; }
+      .lx-n { font-family: var(--mono); font-size: 11px; }
+      .pyq-q pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; font-variant-ligatures: none; }
+      .cs-main code, .la-code, .cs-lab select, .lx-lbl { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+      @media (prefers-reduced-motion: reduce) { .lx-lin, .lx-half { animation: none; opacity: .9; } }
+      @keyframes lxOn { 0% { opacity: 0; } 3% { opacity: .9; } 80% { opacity: .9; } 90%, 100% { opacity: 0; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="loop-analysis">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 2</div>
+        <h1>Loop Analysis</h1>
+        <p class="page-lead">Most running times come from loops. Learn to count how many times a loop body runs — exactly, then in Θ — by building a loop nest, stepping through every pass and watching the counter.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine checking 1,024 answer sheets</h2>
+            <div class="cs-story">
+              <p>A teacher has 1,024 answer sheets sorted by roll number and must find Riya's. One way: turn the sheets one by one — up to 1,024 looks. Another way: open the pile in the middle, see whether Riya's roll number is before or after, throw away the wrong half, repeat. That takes at most 11 looks.</p>
+              <p>Both are loops. The first one moves <b>i = i + 1</b>; the second one moves <b>i = i / 2</b>. Same pile, same goal — 1,024 steps against 11, and the gap only grows with bigger piles.</p>
+              <p>Loop analysis is simply this: read how the loop variable moves, count how many times the body runs, and keep only the part that grows fastest. Once you can do that, you can read the running time of most code at a glance.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 230" role="img" aria-labelledby="la-hero-t">
+                <title id="la-hero-t">Two rows of 16 cells. In the top row a loop with i plus plus lights every cell one after another: 16 passes. In the bottom row a loop with i divided by 2 lights only cells 16, 8, 4, 2 and 1: 5 passes.</title>
+                <text class="lx-lbl" x="20" y="28">for (i = 1; i &lt;= 16; i++)</text>
+                <text class="lx-lbl" x="20" y="128">for (i = 16; i &gt; 0; i /= 2)</text>
+                <g id="lx-rows"></g>
+                <text x="660" y="74" text-anchor="end" style="fill:var(--c-a);font-weight:700">16 passes → Θ(n)</text>
+                <text x="660" y="174" text-anchor="end" style="fill:var(--warm);font-weight:700">5 passes → Θ(log n)</text>
+                <text x="20" y="214" style="fill:var(--muted);font-size:13px">⌊log₂16⌋ + 1 = 5. Double the input to 32 and the top row needs 16 more passes, the bottom row just 1 more.</text>
+              </svg>
+              <figcaption>How the loop variable moves decides everything: <b>adding</b> a constant gives about n passes, <b>multiplying or dividing</b> by a constant gives about log n passes.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-loops">
+            <h2>Lab — Build a loop nest and count it</h2>
+            <p>Pick an outer loop and an inner loop (or load a notes / GATE example), choose n, and press <b>Step ▸</b> or <b>▶ Play</b>. Each step runs one pass of the outer loop for real: you see the value of i, the values the inner loop takes, and the counter of body runs. At the end the exact count is compared with the formula, and the formula is pushed to huge n to find the Θ class.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="la-row"><label>Example <select id="la-pre" style="flex:1 1 220px"></select></label></div>
+              <div class="la-row">
+                <label>Outer <select id="la-out" aria-label="Outer loop"></select></label>
+                <label>Inner <select id="la-in" aria-label="Inner loop"></select></label>
+                <label>n = <input type="number" id="la-n" min="1" max="4096" step="1" value="20"></label>
+              </div>
+              <p class="la-err" id="la-err" aria-live="polite"></p>
+              <pre class="la-code" id="la-code"></pre>
+              <div class="la-top">
+                <div class="la-meter"><b id="la-count">0</b><span>body runs so far</span><br><span id="la-pass">pass 0</span></div>
+                <div class="la-bars cs-scroll"><svg id="la-svg" viewBox="0 0 520 150" role="img" aria-label="Bar chart: body runs in each outer pass"></svg></div>
+              </div>
+              <div id="la-step"></div>
+              <div class="cs-log" id="la-log" aria-live="polite"></div>
+              <p class="la-check" id="la-check" aria-live="polite"></p>
+              <div class="cs-scroll"><table class="la-tab" id="la-grow"></table></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Count the body, not the seconds</h3><p>Pick the basic operation (usually the innermost statement) and count how many times it runs as a function of n. That count is the order of magnitude of the code.</p></div>
+              <div class="cs-idea"><h3>2 · How i moves decides the count</h3><p>i += c or i −= c → about n/c passes → Θ(n). i *= c or i /= c → about log_c n passes → Θ(log n). i = i·i → Θ(log log n). while (i·i ≤ n) → Θ(√n).</p></div>
+              <div class="cs-idea"><h3>3 · One after another → add</h3><p>A loop of n followed by a loop of m costs n + m. Followed by a nested n² loop: n + n² = Θ(n²) — keep only the biggest term.</p></div>
+              <div class="cs-idea"><h3>4 · Nested and independent → multiply</h3><p>If the inner loop does not look at i, the total is (outer passes) × (inner passes): n × log n = Θ(n log n).</p></div>
+              <div class="cs-idea"><h3>5 · Inner depends on i → add up</h3><p>Then write a sum. j ≤ i gives 1 + 2 + … + n = n(n+1)/2. j += i gives n/1 + n/2 + … + n/n = n·Hₙ ≈ n ln n. j *= 2 up to i gives Σ log i = log(n!) = Θ(n log n).</p></div>
+              <div class="cs-idea"><h3>6 · Count passes, not values</h3><p>A loop can run only log n times and still build a big value: in <code>for(i=n, j=0; i&gt;0; i/=2, j+=i)</code> j ends near n. Read what the question asks — passes, comparisons or the final value.</p></div>
+            </div>
+            <h3 style="margin-top:26px">The patterns from the notes (every count re-run in the lab)</h3>
+            <div class="cs-scroll">
+              <table class="la-tab">
+                <tr><th>Code</th><th>Body runs</th><th>Order</th></tr>
+                <tr><td><code>for(i=0;i&lt;N;i++) a=a+1;</code></td><td>N</td><td>Θ(n)</td></tr>
+                <tr><td><code>for(i=0;i&lt;N;i++) for(j=N;j&gt;i;j--)</code></td><td>N + (N−1) + … + 1 = N(N+1)/2</td><td>Θ(n²)</td></tr>
+                <tr><td><code>i=0; while(i&lt;=n) i=i+2;</code></td><td>⌊n/2⌋ + 1</td><td>Θ(n)</td></tr>
+                <tr><td><code>i=N; while(i&gt;0) i=i/2;</code></td><td>⌊log₂N⌋ + 1</td><td>Θ(log n)</td></tr>
+                <tr><td><code>for(i=n/2;i&lt;=n;i++) for(j=2;j&lt;=n;j=j*2)</code></td><td>(n − ⌊n/2⌋ + 1) · ⌊log₂n⌋</td><td>Θ(n log n)</td></tr>
+                <tr><td><code>for(i=1;i&lt;n;i=i*k)</code></td><td>⌈log_k n⌉</td><td>Θ(log n)</td></tr>
+                <tr><td><code>i=0; while(i*i&lt;=n) i=i+1;</code></td><td>⌊√n⌋ + 1</td><td>Θ(√n)</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — the halving loop with N = 20</h3>
+            <div class="cs-story">
+              <p><code>i = N; while (i &gt; 0) { a = a + i; i = i / 2; }</code> with integer division.</p>
+              <p>i takes the values <b>20, 10, 5, 2, 1</b>, then becomes 0 and the loop stops. That is <b>5</b> passes.</p>
+              <p>The formula is ⌊log₂N⌋ + 1. log₂20 is about 4.32 (not 5), so ⌊4.32⌋ + 1 = 5. The order is Θ(log n). The lab opens with exactly this example — step it and watch the counter stop at 5.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Before you run code on a million records you want to know whether it will take a second or a day. Counting loop passes tells you that from the source code alone.</div>
+              <div><b>Practical use</b>A nested "compare every pair" loop is n²/2 comparisons: fine for a class of 60, about 5 × 10¹¹ for 10 lakh rows. Spotting that pattern in a code review is the most common use of this topic.</div>
+              <div><b>In a real system</b>Profilers such as Linux <code>perf</code> or Python's <code>cProfile</code> report how many times each line or function ran — the same counter as in the lab. Database query planners pick between a nested-loop join (rows × rows) and a hash join (rows + rows) by exactly this kind of count.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Writing log₂20 = 5.</b> The notes did this for the halving loop. log₂20 ≈ 4.32; the loop still runs 5 times because the count is ⌊log₂N⌋ + 1.</li>
+              <li><b>Forgetting the last failing test.</b> <code>while(j&lt;=n) j*=2</code> runs the body ⌊log n⌋ + 1 times but makes ⌊log n⌋ + 2 comparisons (GATE 2007).</li>
+              <li><b>Multiplying when the inner loop depends on i.</b> For <code>j += i</code> the answer is n log n, not n · n. Write the sum first.</li>
+              <li><b>Mixing up passes and values.</b> A loop with log n passes can produce a value of order n (GATE 2006) or n² log n (GATE 2013 returns k, not the pass count).</li>
+              <li><b>Assuming every loop runs fully.</b> A <code>return</code> inside the loop (like the prime test) makes the best case Θ(1): the bound is O(√n) and only Ω(1).</li>
+              <li><b>Giving O(n²) for a "two loops" amortised case.</b> In GATE 2004 the inner work f(counter) adds up to at most n over the whole run, so the total is Θ(n).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Count how many times the innermost statement runs, as a function of n.</li>
+              <li>i ± c → n · i × or ÷ c → log n · i = i² → log log n · i·i ≤ n → √n.</li>
+              <li>Sequence → add (keep the biggest). Nested, independent → multiply. Nested, depends on i → sum.</li>
+              <li>Σ i = n²/2 · Σ n/i = n·Hₙ ≈ n ln n · Σ log i = Θ(n log n) · n + n/2 + n/4 + … &lt; 2n.</li>
+              <li>Read the question: passes, comparisons (one extra) or the final value of a variable.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"With integer division, how many times does the body of <code>i = 20; while (i &gt; 0) { a = a + i; i = i / 2; }</code> run?","nat":[5,5],"solution":["i = 20, 10, 5, 2, 1 → 5 passes, then i = 0 stops the loop.","Formula ⌊log₂20⌋ + 1 = 4 + 1 = 5 (log₂20 ≈ 4.32)."]},
+ {"exam":"Practice","label":"Practice","q":"For n = 10, how many times does the body of <code>i = 0; while (i*i &lt;= n) i = i + 1;</code> run?","nat":[4,4],"solution":["i = 0, 1, 2, 3 pass the test (0, 1, 4, 9 ≤ 10); i = 4 fails (16 &gt; 10).","4 passes = ⌊√10⌋ + 1."]},
+ {"exam":"Practice","label":"Practice","q":"What is the order of <code>for (i = 2; i &lt;= n; i = i*i) x++;</code>?","options":["Θ(log n)","Θ(√n)","Θ(log log n)","Θ(1)"],"answer":2,"solution":["i = 2, 4, 16, 256, 65536, … = 2^(2^k). The loop stops when 2^(2^k) &gt; n, i.e. 2^k &gt; log₂ n, k &gt; log₂ log₂ n.","So Θ(log log n) passes."]},
+ {"exam":"Practice","label":"Practice","q":"What is the order of <code>for (i = 1; i &lt;= n; i++) for (j = 1; j &lt;= i; j = j*2) x++;</code>?","options":["Θ(n)","Θ(n log n)","Θ(n²)","Θ(log² n)"],"answer":1,"solution":["For a given i the inner loop runs ⌊log₂ i⌋ + 1 times.","Σ (log i) for i = 1…n = log(n!) = Θ(n log n)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which loop runs about log₂ n times?","options":["for (i = 0; i &lt; n; i += 2)","for (i = 1; i &lt; n; i *= 2)","for (i = 0; i*i &lt; n; i++)","for (i = n; i &gt; 0; i -= 2)"],"answer":1,"solution":["Doubling i reaches n after about log₂ n steps.","Adding or subtracting 2 needs about n/2 steps; i*i &lt; n needs about √n steps."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+          // ---- loop engine: every count below comes from really running the loops ----
+          var lg = function (x) { return Math.floor(Math.log2(x) + 1e-12); };
+          function isqrt(n) { var r = Math.floor(Math.sqrt(n)); while (r * r > n) r--; while ((r + 1) * (r + 1) <= n) r++; return r; }
+          // outer loops: each(n, cb) really runs the loop header and calls cb(i) once per pass
+          var OUTER = [
+            { id: "o8", code: "for (i = 0; i < n; i++)", each: function (n, cb) { for (var i = 0; i < n; i++) cb(i); }, cnt: "n", f: function (n) { return n; } },
+            { id: "o1", code: "for (i = 1; i <= n; i++)", each: function (n, cb) { for (var i = 1; i <= n; i++) cb(i); }, cnt: "n", f: function (n) { return n; } },
+            { id: "o7", code: "for (i = n/2; i <= n; i++)", each: function (n, cb) { for (var i = Math.floor(n / 2); i <= n; i++) cb(i); }, cnt: "n − ⌊n/2⌋ + 1", f: function (n) { return n - Math.floor(n / 2) + 1; } },
+            { id: "o2", code: "i = 0; while (i <= n) i += 2;", each: function (n, cb) { var i = 0; while (i <= n) { cb(i); i += 2; } }, cnt: "⌊n/2⌋ + 1", f: function (n) { return Math.floor(n / 2) + 1; } },
+            { id: "o3", code: "for (i = n; i > 0; i /= 2)", each: function (n, cb) { for (var i = n; i > 0; i = Math.floor(i / 2)) cb(i); }, cnt: "⌊log₂n⌋ + 1", f: function (n) { return n >= 1 ? lg(n) + 1 : 0; } },
+            { id: "o4", code: "for (i = 1; i < n; i *= 2)", each: function (n, cb) { for (var i = 1; i < n; i *= 2) cb(i); }, cnt: "⌈log₂n⌉", f: function (n) { return n > 1 ? Math.ceil(Math.log2(n) - 1e-12) : 0; } },
+            { id: "o6", code: "i = 0; while (i*i <= n) i++;", each: function (n, cb) { var i = 0; while (i * i <= n) { cb(i); i++; } }, cnt: "⌊√n⌋ + 1", f: function (n) { return isqrt(n) + 1; } },
+            { id: "o5", code: "for (i = 2; i <= n; i = i*i)", each: function (n, cb) { for (var i = 2; i <= n; i = i * i) cb(i); }, cnt: "⌊log₂log₂n⌋ + 1", f: function (n) { return n >= 2 ? lg(Math.log2(n)) + 1 : 0; } }
+          ];
+          // inner loops: run(i, n, cb) really runs it; c(i, n) is the exact count by formula; dep = depends on i
+          var INNER = [
+            { id: "i0", code: "", run: function (i, n, cb) { cb(null); }, c: function () { return 1; }, cnt: "1", dep: false },
+            { id: "i1", code: "for (j = 1; j <= n; j++)", run: function (i, n, cb) { for (var j = 1; j <= n; j++) cb(j); }, c: function (i, n) { return Math.max(n, 0); }, cnt: "n", dep: false },
+            { id: "i4", code: "for (j = 1; j <= n; j *= 2)", run: function (i, n, cb) { for (var j = 1; j <= n; j *= 2) cb(j); }, c: function (i, n) { return n >= 1 ? lg(n) + 1 : 0; }, cnt: "⌊log₂n⌋ + 1", dep: false },
+            { id: "i7", code: "for (j = 2; j <= n; j *= 2)", run: function (i, n, cb) { for (var j = 2; j <= n; j *= 2) cb(j); }, c: function (i, n) { return n >= 2 ? lg(n) : 0; }, cnt: "⌊log₂n⌋", dep: false },
+            { id: "i2", code: "for (j = 1; j <= i; j++)", run: function (i, n, cb) { for (var j = 1; j <= i; j++) cb(j); }, c: function (i) { return Math.max(i, 0); }, cnt: "i", dep: true },
+            { id: "i3", code: "for (j = i; j <= n; j++)", run: function (i, n, cb) { for (var j = i; j <= n; j++) cb(j); }, c: function (i, n) { return Math.max(n - i + 1, 0); }, cnt: "n − i + 1", dep: true },
+            { id: "i8", code: "for (j = n; j > i; j--)", run: function (i, n, cb) { for (var j = n; j > i; j--) cb(j); }, c: function (i, n) { return Math.max(n - i, 0); }, cnt: "n − i", dep: true },
+            { id: "i5", code: "for (j = 1; j <= i; j *= 2)", run: function (i, n, cb) { for (var j = 1; j <= i; j *= 2) cb(j); }, c: function (i) { return i >= 1 ? lg(i) + 1 : 0; }, cnt: "⌊log₂i⌋ + 1", dep: true },
+            { id: "i6", code: "for (j = 1; j < n; j += i)", run: function (i, n, cb) { if (i <= 0) throw new Error("j += 0 never ends — this inner loop needs i ≥ 1"); for (var j = 1; j < n; j += i) cb(j); }, c: function (i, n) { return n > 1 ? Math.ceil((n - 1) / i) : 0; }, cnt: "⌈(n − 1)/i⌉", dep: true },
+            { id: "i9", code: "for (k = 1; k <= n; k++) for (j = 1; j <= n; j++)", run: function (i, n, cb) { for (var k = 1; k <= n; k++) for (var j = 1; j <= n; j++) cb(j); }, c: function (i, n) { return n * n; }, cnt: "n²", dep: false }
+          ];
+          function byId(arr, id) { for (var k = 0; k < arr.length; k++) if (arr[k].id === id) return arr[k]; return null; }
+          // exact count by formula: product when the inner loop ignores i, otherwise a sum over the outer values
+          function formula(O, I, n) {
+            if (!I.dep) return { txt: "(" + O.cnt + ") × (" + I.cnt + ")", v: O.f(n) * I.c(0, n) };
+            var closed = {
+              "o1|i2": ["n(n + 1)/2", function (n) { return n * (n + 1) / 2; }],
+              "o1|i3": ["n(n + 1)/2", function (n) { return n * (n + 1) / 2; }],
+              "o8|i8": ["n(n + 1)/2", function (n) { return n * (n + 1) / 2; }],
+              "o8|i3": ["(n + 1)(n + 2)/2 − 1", function (n) { return (n + 1) * (n + 2) / 2 - 1; }],
+              "o8|i2": ["n(n − 1)/2", function (n) { return n * (n - 1) / 2; }],
+              "o1|i8": ["n(n − 1)/2", function (n) { return n * (n - 1) / 2; }]
+            }[O.id + "|" + I.id];
+            if (closed) return { txt: closed[0], v: closed[1](n) };
+            var s = 0, bad = false;
+            O.each(n, function (i) { if (I.id === "i6" && i <= 0) bad = true; else s += I.c(i, n); });
+            return { txt: "Σ over the outer values of (" + I.cnt + ")", v: bad ? Infinity : s };
+          }
+          // simulate: really run both loops for this n. Returns passes [{i, js(first 40), runs}] and the total
+          function simulate(O, I, n, cap) {
+            var passes = [], total = 0;
+            O.each(n, function (i) {
+              var runs = 0, js = [];
+              I.run(i, n, function (j) { runs++; total++; if (js.length < 40) js.push(j); if (total > cap) throw new Error("more than " + cap.toLocaleString() + " body runs — pick a smaller n"); });
+              passes.push({ i: i, js: js, runs: runs });
+              if (passes.length > 5000) throw new Error("more than 5000 outer passes — pick a smaller n");
+            });
+            return { passes: passes, total: total };
+          }
+          // growth class: compare the formula count with candidate functions at three large n
+          var CLASSES = [
+            ["1", function () { return 1; }], ["log log n", function (n) { return Math.log2(Math.log2(n)); }], ["log n", function (n) { return Math.log2(n); }], ["log n · log log n", function (n) { return Math.log2(n) * Math.log2(Math.log2(n)); }],
+            ["(log n)²", function (n) { return Math.pow(Math.log2(n), 2); }], ["√n", function (n) { return Math.sqrt(n); }], ["√n log n", function (n) { return Math.sqrt(n) * Math.log2(n); }], ["n", function (n) { return n; }], ["n log log n", function (n) { return n * Math.log2(Math.log2(n)); }],
+            ["n log n", function (n) { return n * Math.log2(n); }], ["n log n · log log n", function (n) { return n * Math.log2(n) * Math.log2(Math.log2(n)); }], ["n (log n)²", function (n) { return n * Math.pow(Math.log2(n), 2); }], ["n√n", function (n) { return n * Math.sqrt(n); }], ["n²", function (n) { return n * n; }],
+            ["n² log n", function (n) { return n * n * Math.log2(n); }], ["n² log log n", function (n) { return n * n * Math.log2(Math.log2(n)); }], ["n²√n", function (n) { return n * n * Math.sqrt(n); }], ["n³", function (n) { return n * n * n; }]
+          ];
+          function growth(O, I) {
+            var few = O.f(Math.pow(2, 24)) < 1000; // few outer passes → we can afford huge n, where floors of log log n are exact
+            var ns = few ? [Math.pow(2, 16), Math.pow(2, 32), Math.pow(2, 64)] : [Math.pow(2, 8), Math.pow(2, 16), Math.pow(2, 24)], vals = ns.map(function (n) { return formula(O, I, n).v; });
+            if (vals.some(function (v) { return !isFinite(v); })) return null;
+            var best = null;
+            CLASSES.forEach(function (c) {
+              if (c[0] === "1" && vals[2] > vals[0]) return; // a count that still grows is not Θ(1) (floors hide log log n otherwise)
+              var r = ns.map(function (n, k) { return vals[k] / c[1](n); });
+              var drift = Math.abs(Math.log(r[2] / r[1])) + 0.5 * Math.abs(Math.log(r[1] / r[0]));
+              if (!best || drift < best.drift) best = { name: c[0], drift: drift, ratio: r[2], ns: ns, vals: vals, r: r };
+            });
+            if (best && best.drift > 0.3) best.unclear = true;
+            return best;
+          }
+          // ---- hero cells ----
+          (function () {
+            var g = $("lx-rows"), o = "", k, x;
+            var half = [16, 8, 4, 2, 1];
+            for (k = 1; k <= 16; k++) {
+              x = 20 + (k - 1) * 28;
+              o += '<rect class="lx-cell" x="' + x + '" y="40" width="24" height="28" rx="5"/><rect class="lx-lin" x="' + x + '" y="40" width="24" height="28" rx="5" style="animation-delay:' + (k * 0.3).toFixed(1) + 's"/><text class="lx-n" x="' + (x + 12) + '" y="84" text-anchor="middle">' + k + "</text>";
+              var h = half.indexOf(k);
+              o += '<rect class="lx-cell" x="' + x + '" y="140" width="24" height="28" rx="5"/>' + (h >= 0 ? '<rect class="lx-half" x="' + x + '" y="140" width="24" height="28" rx="5" style="animation-delay:' + ((h + 1) * 0.9).toFixed(1) + 's"/>' : "") + '<text class="lx-n" x="' + (x + 12) + '" y="184" text-anchor="middle">' + k + "</text>";
+            }
+            g.innerHTML = o;
+          })();
+
+          var PRE = [
+            { t: "Notes: halving loop, N = 20 (count 5)", o: "o3", i: "i0", n: 20 },
+            { t: "Notes: single loop for(i<N)", o: "o8", i: "i0", n: 12 },
+            { t: "Notes: for(i<N) for(j=N; j>i; j--)", o: "o8", i: "i8", n: 8 },
+            { t: "Notes: while(i<=n) i += 2", o: "o2", i: "i0", n: 10 },
+            { t: "Notes + GATE 2013: i = n/2…n, j = 2, 4, … ≤ n", o: "o7", i: "i7", n: 16 },
+            { t: "Notes: while(i*i <= n), n = 10", o: "o6", i: "i0", n: 10 },
+            { t: "Notes: i = i*2 (k = 2), n = 8", o: "o4", i: "i0", n: 8 },
+            { t: "GATE 2017: j += i (harmonic)", o: "o1", i: "i6", n: 24 },
+            { t: "Triangle: j from i to n", o: "o1", i: "i3", n: 10 },
+            { t: "Σ log i: j *= 2 up to i", o: "o1", i: "i5", n: 16 },
+            { t: "i = i*i (log log n)", o: "o5", i: "i0", n: 300 },
+            { t: "Three nested loops of n", o: "o1", i: "i9", n: 5 }
+          ];
+          $("la-pre").innerHTML = PRE.map(function (p, k) { return '<option value="' + k + '">' + esc(p.t) + "</option>"; }).join("");
+          $("la-out").innerHTML = OUTER.map(function (o) { return '<option value="' + o.id + '">' + esc(o.code) + "</option>"; }).join("");
+          $("la-in").innerHTML = INNER.map(function (o) { return '<option value="' + o.id + '">' + esc(o.code || "(no inner loop)") + "</option>"; }).join("");
+
+          var O, I, N, sim = null, prefix = [], st = null;
+          function code(hlOuter, hlInner) {
+            var oc = O.code, ic = I.code, body = "count++;";
+            var a = hlOuter ? '<span class="hl">' + esc(oc) + "</span>" : esc(oc);
+            if (/while/.test(oc)) { // while-style outer loops: body goes before the step
+              var m = /^(.*while \(.*?\)) (.*);$/.exec(oc);
+              var head = esc(m[1].replace(/^i = [^;]*; /, "")), init = /^(i = [^;]*;)/.exec(oc)[1];
+              a = esc(init) + "\n" + (hlOuter ? '<span class="hl">' + head + "</span>" : head) + " {";
+              if (!ic) return a + "\n    " + body + "\n    " + esc(m[2]) + ";\n}";
+              return a + "\n    " + (hlInner ? '<span class="hl">' + esc(ic) + "</span>" : esc(ic)) + "\n        " + body + "\n    " + esc(m[2]) + ";\n}";
+            }
+            if (!ic) return a + "\n    " + body;
+            return a + "\n    " + (hlInner ? '<span class="hl">' + esc(ic) + "</span>" : esc(ic)) + "\n        " + body;
+          }
+          function fmt(v) { return v >= 1e15 ? v.toExponential(3) : Math.round(v).toLocaleString("en-IN"); }
+          function build() {
+            O = byId(OUTER, $("la-out").value); I = byId(INNER, $("la-in").value);
+            var err = $("la-err"); err.textContent = "";
+            N = Math.floor(+$("la-n").value);
+            if (!(N >= 1 && N <= 4096)) { err.textContent = "Choose n between 1 and 4096."; sim = null; draw(0); if (st) st.reset(); return; }
+            try { sim = simulate(O, I, N, 300000); } catch (e) { err.textContent = e.message; sim = null; }
+            prefix = [0];
+            if (sim) sim.passes.forEach(function (p, k) { prefix.push(prefix[k] + p.runs); });
+            $("la-code").innerHTML = code(false, false);
+            growthTable();
+            if (st) st.reset();
+          }
+          function draw(i) {
+            var svg = $("la-svg");
+            if (!sim) { svg.innerHTML = '<text x="260" y="80" text-anchor="middle">nothing to run</text>'; return; }
+            var P = sim.passes, W = 520, H = 150, x0 = 30, x1 = 510, y0 = 128, y1 = 10;
+            var mx = Math.max.apply(null, P.map(function (p) { return p.runs; }).concat([1]));
+            var show = Math.min(P.length, 120), bw = (x1 - x0) / Math.max(show, 1), o = "";
+            o += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" style="stroke:var(--c-axis)"/>';
+            for (var k = 0; k < show; k++) {
+              var h = (y0 - y1) * P[k].runs / mx, cls = "la-bar" + (k + 1 < i ? " done" : k + 1 === i ? " cur" : "");
+              o += '<rect class="' + cls + '" x="' + (x0 + k * bw + bw * 0.12).toFixed(1) + '" y="' + (y0 - h).toFixed(1) + '" width="' + Math.max(bw * 0.76, 0.8).toFixed(1) + '" height="' + Math.max(h, 0).toFixed(1) + '"/>';
+            }
+            o += '<text x="' + x0 + '" y="146">pass 1</text><text x="' + x1 + '" y="146" text-anchor="end">pass ' + show + (P.length > show ? " (of " + P.length + ")" : "") + "</text>";
+            o += '<text x="' + (x0 - 4) + '" y="' + (y1 + 10) + '" text-anchor="end">' + mx + '</text><text x="' + (x0 - 4) + '" y="' + y0 + '" text-anchor="end">0</text>';
+            svg.innerHTML = o;
+          }
+          function render(i) {
+            draw(i);
+            var log = $("la-log"), chk = $("la-check");
+            if (!sim) { log.textContent = "Fix the input above."; $("la-count").textContent = "–"; chk.innerHTML = ""; return; }
+            $("la-count").textContent = fmt(prefix[i]); $("la-pass").textContent = "pass " + i + " of " + sim.passes.length;
+            $("la-code").innerHTML = code(i > 0, i > 0 && !!I.code);
+            if (i === 0) { log.innerHTML = "n = " + N + ". The outer loop will make <b>" + sim.passes.length + "</b> passes. Press <b>Step ▸</b> to run the first one."; chk.innerHTML = ""; return; }
+            var p = sim.passes[i - 1], s = "<b>Pass " + i + ": i = " + p.i + "</b> → ";
+            if (!I.code) s += "the body runs once.";
+            else if (I.id === "i9") s += "the two inner loops run n × n = " + p.runs + " times.";
+            else if (!p.runs) s += "the inner loop's test fails at once — 0 body runs.";
+            else s += "the inner loop takes j = " + p.js.slice(0, 16).join(", ") + (p.runs > 16 ? ", … (" + p.runs + " values)" : "") + " → <b>" + p.runs + "</b> body run" + (p.runs === 1 ? "" : "s") + " (formula " + esc(I.cnt) + " = " + I.c(p.i, N) + ").";
+            s += " Counter: " + fmt(prefix[i - 1]) + " + " + p.runs + " = <b>" + fmt(prefix[i]) + "</b>.";
+            log.innerHTML = s;
+            if (i === sim.passes.length) {
+              var F = formula(O, I, N), okk = F.v === sim.total;
+              chk.innerHTML = "Exact count by running: <b>" + fmt(sim.total) + "</b>. Formula " + esc(F.txt) + " at n = " + N + " gives <b>" + fmt(F.v) + "</b> → " + (okk ? '<span class="ok">they match ✓</span>' : '<span class="bad">they differ ✗</span>');
+            } else chk.innerHTML = "";
+          }
+          function growthTable() {
+            var t = $("la-grow"), g = growth(O, I);
+            if (!g) { t.innerHTML = "<tr><td>This loop never ends for i = 0 (j += 0), so it has no growth class. Choose another pair.</td></tr>"; return; }
+            var nTxt = function (n) { return "2<sup>" + Math.round(Math.log2(n)) + "</sup>"; };
+            var o = "<tr><th>n</th><th>count by formula</th><th>count ÷ " + esc(g.name) + "</th></tr>";
+            g.ns.forEach(function (n, k) { o += "<tr><td>" + nTxt(n) + "</td><td>" + fmt(g.vals[k]) + "</td><td>" + g.r[k].toPrecision(4) + "</td></tr>"; });
+            o += '<tr><td colspan="3">' + (g.unclear
+              ? "No function in the list keeps a steady ratio — this pair has no clean Θ class (the best fit is " + esc(g.name) + ", still drifting)."
+              : "The ratio settles near " + g.r[2].toPrecision(3) + " → the count is <b>Θ(" + esc(g.name) + ")</b>. (Compared with " + CLASSES.length + " growth functions, from 1 to n³, at these three sizes.)") + "</td></tr>";
+            t.innerHTML = o;
+          }
+          function load(k) { var p = PRE[k]; $("la-out").value = p.o; $("la-in").value = p.i; $("la-n").value = p.n; build(); }
+          ["la-out", "la-in", "la-n"].forEach(function (id) { $(id).addEventListener("change", build); });
+          $("la-pre").addEventListener("change", function () { load(+this.value); });
+          load(0);
+          st = new CS.Stepper($("la-step"), { total: function () { return sim ? sim.passes.length : 0; }, render: render, speed: 900 });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

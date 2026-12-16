@@ -518,8 +518,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "loop-analysis",
    "title": "Loop Analysis",
-   "summary": "",
-   "built": false
+   "summary": "Build a loop nest, run each pass with a live counter, compare the exact count with the formula and Θ class; 16 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "algo",
