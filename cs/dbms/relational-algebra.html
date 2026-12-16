@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relational Algebra — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Relational algebra made visual: run σ, π, ρ, ∪, ∩, − and × on tables you edit, watch the result build row by row, learn degree and cardinality rules — with every GATE question on the basic operators." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/relational-algebra.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Relational Algebra — DBMS | Learn Visually" />
+    <meta property="og:description" content="Relational algebra made visual: run σ, π, ρ, ∪, ∩, − and × on tables you edit, watch the result build row by row, learn degree and cardinality rules — with every GATE question on the basic operators." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/relational-algebra.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Relational Algebra — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Relational algebra made visual: run σ, π, ρ, ∪, ∩, − and × on tables you edit, watch the result build row by row, learn degree and cardinality rules — with every GATE question on the basic operators." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217h"></script>
+    <script defer src="../../cs/data/pyq/dbms/relational-algebra.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .ra-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1; }
+      .ra-head { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+      .ra-b { font-weight: 700; font-size: 13px; } .ra-s { font-size: 12.5px; } .ra-m { fill: var(--muted) !important; font-size: 12px; }
+      .ra-op { fill: var(--warm) !important; font-weight: 700; font-size: 15px; }
+      .ra-arrow { stroke: var(--warm); stroke-width: 2; fill: none; }
+      .ra-fade { animation: raFade 6s ease infinite; }
+      @keyframes raFade { 0%, 25% { opacity: 1; } 40%, 85% { opacity: .18; } 100% { opacity: 1; } }
+      .ra-in { opacity: 0; animation: raIn 6s ease infinite; }
+      @keyframes raIn { 0%, 45% { opacity: 0; } 55%, 92% { opacity: 1; } 100% { opacity: 0; } }
+      .ra-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .ra-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .cs-lab .ra-row select { width: auto; min-width: min(15em, 100%); }
+      .cs-lab .ra-row input[type=text] { width: 16em; }
+      .cs-lab table.ra-t { width: auto; }
+      .ra-row select, .ra-row input[type=text] { max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .ra-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .ra-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+      .ra-inputs label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+      .ra-inputs input { width: 9em; min-width: 9em; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .ra-inputs textarea { width: 100%; box-sizing: border-box; min-height: 7.5em; font-family: var(--mono); font-size: .85rem; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+      .ra-tables { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+      .ra-t { border-collapse: collapse; font-size: .88rem; width: auto; }
+      .ra-t caption { font-weight: 700; text-align: left; padding: 4px 0; font-family: var(--mono); }
+      .ra-t th, .ra-t td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; font-family: var(--mono); }
+      .ra-t th { background: var(--surface-sunk); text-transform: none; letter-spacing: 0; color: var(--ink); font-size: .85rem; }
+      .ra-t tr.cur td { background: var(--warm-soft); outline: 2px solid var(--warm); outline-offset: -2px; }
+      .ra-t tr.new td { background: var(--accent-soft); }
+      .ra-t tr.drop td { color: var(--muted); text-decoration: line-through; }
+      .ra-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 6px 0; }
+      .ra-sum { font-weight: 600; margin: 8px 0; }
+      .ra-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ra-tab th, .ra-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .ra-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="relational-algebra">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 8</div>
+        <h1>Relational Algebra</h1>
+        <p class="page-lead">Seven small operators — pick rows, pick columns, rename, combine — and every SQL query you will ever write is built out of them.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine shopping on Flipkart with ₹500</h2>
+            <div class="cs-story">
+              <p>You open the electronics list: earphones ₹450, phone cover ₹199, smartwatch ₹2,499, USB cable ₹149, power bank ₹999. You tap the filter "price under ₹500". Three cards stay, two vanish. That is <b>selection σ</b> — keep the rows that pass a test.</p>
+              <p>On the compact view each card shows only the name and price, not the seller or the rating. That is <b>projection π</b> — keep only some columns. You save the list as "My cheap picks": that is <b>rename ρ</b>.</p>
+              <p>Later you compare your wishlist with your friend's: items on both lists (∩), on either (∪), only on yours (−). Relational algebra is just these everyday moves written as maths, so a database can plan and speed them up.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ra-hero" viewBox="0 0 700 250" role="img" aria-labelledby="ra-hero-t">
+                <title id="ra-hero-t">Product table with five rows. σ price below 500 fades out the smartwatch and power bank rows; then π name, price keeps only two columns of the three remaining rows.</title>
+              </svg>
+              <figcaption>σ cuts the table <b>horizontally</b> (rows), π cuts it <b>vertically</b> (columns). Every operator takes relations in and gives one relation out, so they chain: π<sub>name, price</sub>(σ<sub>price &lt; 500</sub>(Product)).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-ra">
+            <h2>Lab — Run an operator, row by row</h2>
+            <p>Edit the two tables (first line = column names, then one row per line, values separated by commas). Choose an operator, press <b>Run</b>, then step through: every step says which row was looked at and why it was kept or dropped. <b>Use result as left table</b> lets you chain operators — try the GATE 2019 preset: × then σ then π.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ra-row">
+                <label>Preset <select id="ra-pre" style="flex:1 1 220px;min-width:min(260px,100%)">
+                  <option value="shop">Flipkart products (σ, π)</option>
+                  <option value="set">Notes: R(A,B) and S(A,B) — ∪ ∩ −</option>
+                  <option value="g19">GATE 2019: P and R (× then σ then π)</option>
+                  <option value="max">Notes: maximum loan with ρ and ×</option>
+                </select></label>
+              </div>
+              <div class="ra-inputs">
+                <div><label>Left table name <input type="text" id="ra-ln" value="R"></label><textarea id="ra-l" aria-label="Left table rows" spellcheck="false"></textarea></div>
+                <div><label>Right table name <input type="text" id="ra-rn" value="S"></label><textarea id="ra-r" aria-label="Right table rows" spellcheck="false"></textarea></div>
+              </div>
+              <div class="ra-row">
+                <label>Operator <select id="ra-op">
+                  <option value="sel">σ select rows</option>
+                  <option value="proj">π project columns</option>
+                  <option value="ren">ρ rename</option>
+                  <option value="uni">∪ union</option>
+                  <option value="int">∩ intersection</option>
+                  <option value="dif">− difference (left − right)</option>
+                  <option value="cross">× Cartesian product</option>
+                </select></label>
+                <label id="ra-argl"><span id="ra-argt">Condition</span> <input type="text" id="ra-arg" style="width:16em"></label>
+                <button type="button" id="ra-run">Run</button>
+                <button type="button" id="ra-use">Use result as left table</button>
+              </div>
+              <p class="ra-err" id="ra-err" aria-live="polite"></p>
+              <div class="cs-scroll"><div class="ra-tables" id="ra-tables"></div></div>
+              <p class="ra-sum" id="ra-sum"></p>
+              <div id="ra-step"></div>
+              <div class="cs-log" id="ra-log" aria-live="polite"></div>
+            </div>
+            <p style="font-size:.9rem;color:var(--muted)">Conditions: <code>price &lt; 500</code>, <code>A = 'x' AND B &gt;= 2</code>, <code>P.Y = R.Y AND V = 'V2'</code> (operators = != &lt; &lt;= &gt; &gt;=; AND binds tighter than OR). π takes a column list like <code>name, price</code>; ρ takes <code>NewName</code> or <code>NewName(c1, c2)</code>.</p>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Procedural and closed</h3><p>Relational algebra says <b>how</b> to get the answer, step by step. Each operator takes one or two relations and returns a new relation — so you can feed one result into the next.</p></div>
+              <div class="cs-idea"><h3>2 · Sets, not lists</h3><p>A relation is a set: no duplicate rows, no row order. That is the main difference from SQL, which keeps duplicates unless you say DISTINCT.</p></div>
+              <div class="cs-idea"><h3>3 · σ picks rows</h3><p>σ<sub>condition</sub>(R) keeps rows that satisfy the condition (∧ AND, ∨ OR, ¬ NOT). Columns stay the same. Two σ's in a row = one σ with AND.</p></div>
+              <div class="cs-idea"><h3>4 · π picks columns</h3><p>π<sub>list</sub>(R) keeps the listed columns and <b>removes duplicate rows</b> that appear after cutting. Only the outer of two π's matters.</p></div>
+              <div class="cs-idea"><h3>5 · ρ renames</h3><p>ρ<sub>X(A,B)</sub>(R) gives the result a name and new column names. You need it to compare a table with itself (who earns more than whom).</p></div>
+              <div class="cs-idea"><h3>6 · ∪ ∩ − need union compatibility</h3><p>Same number of columns and same domains, column by column. Names may differ; the result uses the left table's names. R ∩ S = R − (R − S).</p></div>
+              <div class="cs-idea"><h3>7 · × pairs everything</h3><p>R × S joins every row of R with every row of S: degree adds, cardinality multiplies. With a σ on top it becomes a join (next topic).</p></div>
+            </div>
+            <h3 style="margin-top:26px">Degree and cardinality of results</h3>
+            <p>R has n columns and |R| rows; S has m columns and |S| rows.</p>
+            <div class="cs-scroll">
+              <table class="ra-tab">
+                <tr><th>Operation</th><th>Degree (columns)</th><th>Rows — minimum</th><th>Rows — maximum</th></tr>
+                <tr><td>σ<sub>c</sub>(R)</td><td>n</td><td>0</td><td>|R|</td></tr>
+                <tr><td>π<sub>k columns</sub>(R)</td><td>k</td><td>1 (if R is not empty)</td><td>|R|</td></tr>
+                <tr><td>ρ(R)</td><td>n</td><td>|R|</td><td>|R|</td></tr>
+                <tr><td>R ∪ S</td><td>n (= m)</td><td>max(|R|, |S|)</td><td>|R| + |S|</td></tr>
+                <tr><td>R ∩ S</td><td>n</td><td>0</td><td>min(|R|, |S|)</td></tr>
+                <tr><td>R − S</td><td>n</td><td>max(0, |R| − |S|)</td><td>|R|</td></tr>
+                <tr><td>R × S</td><td>n + m</td><td>|R| · |S|</td><td>|R| · |S|</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — the maximum with ρ and ×</h3>
+            <div class="cs-story">
+              <p>loan(loan_no, amount) = (L1, 100), (L2, 200), (L3, 300). No MAX operator exists in basic RA, so compare the table with a renamed copy:</p>
+              <p>π<sub>A.amount</sub>(σ<sub>A.amount &lt; B.amount</sub>(ρ<sub>A</sub>(loan) × ρ<sub>B</sub>(loan))) = {100, 200} — every amount that is smaller than some other amount.</p>
+              <p>π<sub>amount</sub>(loan) − {100, 200} = <b>{300}</b>, the maximum. Load "maximum loan" in the lab and run ×, σ, π yourself.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>SQL says what you want; the database still has to decide the steps. Relational algebra is that list of steps, with exact rules for which rewrites keep the answer the same — so the system can pick the fastest plan safely.</div>
+              <div><b>Practical use</b>Every filter on a shopping site (σ), every report showing chosen columns (π), every "customers with an account but no loan" list (−) is one of these operators. Knowing the rules lets you predict row counts and spot wrong queries.</div>
+              <div><b>In a real system</b>PostgreSQL's <code>EXPLAIN</code> shows the plan tree: "Seq Scan … Filter" is σ, the output list is π, "Nested Loop" without a condition is ×. Optimisers push σ down below joins (GATE IT 2007), merge σ's, and estimate sizes from statistics exactly like GATE 2021's 820-row estimate. Spark DataFrames use the same idea: <code>filter</code> = σ, <code>select</code> = π.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Thinking SQL SELECT = σ.</b> SELECT chooses columns, so it is π (and keeps duplicates); WHERE is σ (GATE 2015).</li>
+              <li><b>Forgetting π removes duplicates.</b> π<sub>city</sub> of 5 customers from 2 cities has 2 rows, not 5.</li>
+              <li><b>Applying σ after π on a column you already dropped.</b> π<sub>A1</sub>(σ<sub>C</sub>(R)) ≠ σ<sub>C</sub>(π<sub>A1</sub>(R)) when C uses other columns (GATE 1998).</li>
+              <li><b>Thinking union compatibility needs the same column names.</b> It needs the same degree and domains; names may differ.</li>
+              <li><b>Treating − as commutative.</b> R − S ≠ S − R. With a foreign key B → C, π<sub>B</sub>(r1) − π<sub>C</sub>(r2) is empty, the reverse need not be (GATE 2012).</li>
+              <li><b>Expecting SUM, COUNT or "all reachable" from basic RA.</b> Aggregates need the extended 𝒢 operator, and transitive closure needs recursion (GATE 2000, 2001).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Basic six: σ π ρ ∪ − ×. Derived: ∩, joins, ÷.</li>
+              <li>σ = rows, π = columns (no duplicates), ρ = rename (needed for self-comparison).</li>
+              <li>∪ ∩ −: same degree + domains; left names kept; ∩ = R − (R − S).</li>
+              <li>×: degree n + m, rows |R|·|S|.</li>
+              <li>σ's merge with AND; outer π wins; push σ down for speed.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS June 2013","year":2013,"q":"If D1, D2, …, Dn are the domains of a relation's attributes, the relation is a subset of","options":["D1 ∪ D2 ∪ … ∪ Dn","D1 × D2 × … × Dn","D1 ∩ D2 ∩ … ∩ Dn","D1 − D2 − … − Dn"],"answer":1,"solution":["Each tuple picks one value from every domain, so all possible tuples = D1 × D2 × … × Dn; a table holds some of them.","Example: D1 = {1, 2}, D2 = {a, b} → possible tuples (1,a) (1,b) (2,a) (2,b)."]},
+ {"exam":"Practice","label":"Practice","q":"R has 5 rows and 3 columns, S has 4 rows and 2 columns. Degree and cardinality of R × S?","options":["5 and 9","5 and 20","6 and 20","3 and 20"],"answer":1,"solution":["Degree adds: 3 + 2 = 5. Cardinality multiplies: 5 × 4 = 20."]},
+ {"exam":"Practice","label":"Practice","q":"depositor(customer_name, acc_no) and borrower(customer_name, loan_no). Which expression gives customers with an account but no loan?","options":["π<sub>customer_name</sub>(borrower) − π<sub>customer_name</sub>(depositor)","π<sub>customer_name</sub>(depositor) − π<sub>customer_name</sub>(borrower)","π<sub>customer_name</sub>(depositor) ∩ π<sub>customer_name</sub>(borrower)","depositor − borrower"],"answer":1,"solution":["Project both to the common column first (union compatibility), then subtract borrowers from depositors.","Option D is invalid: acc_no and loan_no make the tables incompatible."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Table City(name, state) has 8 rows from 3 different states. How many rows does π<sub>state</sub>(City) return?","options":["8","3","1","0"],"answer":1,"solution":["π keeps one copy of each distinct value: 3 states → 3 rows. (SQL SELECT state would return 8.)"]},
+ {"exam":"Practice","label":"Practice","q":"|R| = 6 and |S| = 4, union compatible. Minimum possible size of R ∪ S?","options":["4","6","10","0"],"answer":1,"solution":["Smallest when S ⊆ R: R ∪ S = R, so 6 = max(|R|, |S|)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        /*ENGINE*/
+        var RA = (function () {
+          function parseVal(s) { s = s.trim(); if (/^'.*'$|^".*"$/.test(s)) return s.slice(1, -1); if (s !== "" && !isNaN(+s)) return +s; if (/^null$/i.test(s)) return null; return s; }
+          function parseTable(name, text) {
+            var lines = text.split(/\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l; });
+            if (!lines.length) throw new Error(name + ": write the column names on the first line.");
+            var cols = lines[0].split(",").map(function (c) { return c.trim(); });
+            if (cols.some(function (c) { return !c; })) throw new Error(name + ": empty column name.");
+            var rows = lines.slice(1).map(function (l, i) {
+              var v = l.split(",").map(parseVal);
+              if (v.length !== cols.length) throw new Error(name + " row " + (i + 1) + " has " + v.length + " values but " + cols.length + " columns.");
+              return v;
+            });
+            return { name: name, cols: cols, rows: rows };
+          }
+          function key(r) { return JSON.stringify(r); }
+          function colIndex(t, ref) {
+            ref = ref.trim();
+            var i = t.cols.indexOf(ref); if (i >= 0) return i;
+            var hits = []; t.cols.forEach(function (c, k) { var p = c.split("."); if (p[p.length - 1] === ref || (ref.indexOf(".") > 0 && c === ref.split(".").pop() && ref.split(".")[0] === t.name)) hits.push(k); });
+            if (hits.length === 1) return hits[0];
+            if (hits.length > 1) throw new Error("Column " + ref + " is ambiguous — write it as Table.column.");
+            throw new Error("No column " + ref + " in " + t.cols.join(", ") + ".");
+          }
+          // condition: OR of ANDs of  operand op operand
+          function parseCond(t, s) {
+            if (!s.trim()) throw new Error("Write a condition, e.g. price < 500.");
+            return s.split(/\s+(?:OR|∨)\s+/i).map(function (part) {
+              return part.split(/\s+(?:AND|∧)\s+/i).map(function (atom) {
+                var m = atom.trim().match(/^(.+?)\s*(<=|>=|!=|<>|≠|≤|≥|=|<|>)\s*(.+)$/);
+                if (!m) throw new Error("Can't read \"" + atom.trim() + "\" — use column op value.");
+                function side(x) { x = x.trim(); if (/^'.*'$|^".*"$/.test(x) || (x !== "" && !isNaN(+x))) return { v: parseVal(x) }; return { c: colIndex(t, x), n: x }; }
+                return { a: side(m[1]), op: { "<>": "!=", "≠": "!=", "≤": "<=", "≥": ">=" }[m[2]] || m[2], b: side(m[3]), text: atom.trim() };
+              });
+            });
+          }
+          function evalAtom(at, r) {
+            var x = "v" in at.a ? at.a.v : r[at.a.c], y = "v" in at.b ? at.b.v : r[at.b.c];
+            if (x === null || y === null) return false;
+            switch (at.op) { case "=": return x === y; case "!=": return x !== y; case "<": return x < y; case "<=": return x <= y; case ">": return x > y; default: return x >= y; }
+          }
+          function show(r) { return "(" + r.map(function (v) { return v === null ? "NULL" : v; }).join(", ") + ")"; }
+          function compat(L, R) {
+            if (L.cols.length !== R.cols.length) return L.name + " has " + L.cols.length + " columns but " + R.name + " has " + R.cols.length + " — not union compatible.";
+            for (var i = 0; i < L.cols.length; i++) {
+              var tl = L.rows.length ? typeof L.rows[0][i] : null, tr = R.rows.length ? typeof R.rows[0][i] : null;
+              if (tl && tr && tl !== tr) return "Column " + (i + 1) + " is " + (tl === "number" ? "a number" : "text") + " in " + L.name + " but " + (tr === "number" ? "a number" : "text") + " in " + R.name + " — domains differ, not union compatible.";
+            }
+            return "";
+          }
+          // returns {cols, name, steps:[{msg, l, r, out:[rows], mark:{idx,state}}], rows}
+          function run(op, L, R, arg) {
+            var out = [], seen = {}, steps = [], cols = L.cols.slice(), name = "result";
+            function add(row) { var k = key(row); if (seen[k]) return false; seen[k] = 1; out.push(row); return true; }
+            function snap(msg, l, r, st) { steps.push({ msg: msg, l: l, r: r, out: out.slice(), st: st }); }
+            if (op === "sel") {
+              var C = parseCond(L, arg);
+              L.rows.forEach(function (row, i) {
+                var why = C.map(function (and) { return and.map(function (at) { return at.text + " is " + (evalAtom(at, row) ? "true" : "false"); }).join(" and "); }).join("; or ");
+                var ok = C.some(function (and) { return and.every(function (at) { return evalAtom(at, row); }); });
+                if (ok) add(row);
+                snap("Row " + show(row) + ": " + why + " → " + (ok ? "<b>kept</b>." : "dropped."), i, -1, ok ? "new" : "drop");
+              });
+              name = "σ(" + L.name + ")";
+            } else if (op === "proj") {
+              var list = arg.split(",").map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+              if (!list.length) throw new Error("List the columns to keep, e.g. name, price.");
+              var idx = list.map(function (c) { return colIndex(L, c); });
+              cols = idx.map(function (k) { return L.cols[k]; });
+              L.rows.forEach(function (row, i) {
+                var p = idx.map(function (k) { return row[k]; }), fresh = add(p);
+                snap("Row " + show(row) + " → cut to " + show(p) + (fresh ? " → <b>added</b>." : " → already in the result, so this <b>duplicate is removed</b>."), i, -1, fresh ? "new" : "drop");
+              });
+              name = "π(" + L.name + ")";
+            } else if (op === "ren") {
+              var m = arg.trim().match(/^([^\s(]+)\s*(?:\(([^)]*)\))?$/);
+              if (!m) throw new Error("Write ρ as NewName or NewName(c1, c2, …).");
+              name = m[1];
+              if (m[2] !== undefined) {
+                var nc = m[2].split(",").map(function (s) { return s.trim(); });
+                if (nc.length !== L.cols.length) throw new Error("Give exactly " + L.cols.length + " new column names.");
+                cols = nc;
+              }
+              steps.push({ msg: "Rename " + L.name + "(" + L.cols.join(", ") + ") → <b>" + name + "(" + cols.join(", ") + ")</b>. The rows are untouched; only the names change. The original " + L.name + " still exists.", l: -1, r: -1, out: [], st: "" });
+              L.rows.forEach(function (row, i) { add(row); snap("Copy " + show(row) + " into " + name + ".", i, -1, "new"); });
+            } else if (op === "uni" || op === "int" || op === "dif") {
+              var bad = compat(L, R); if (bad) throw new Error(bad);
+              var inR = {}; R.rows.forEach(function (r) { inR[key(r)] = 1; });
+              var sym = { uni: "∪", int: "∩", dif: "−" }[op];
+              name = L.name + " " + sym + " " + R.name;
+              if (op === "uni") {
+                L.rows.forEach(function (row, i) { var f = add(row); snap("From " + L.name + ": " + show(row) + (f ? " → <b>added</b>." : " → duplicate, skipped."), i, -1, f ? "new" : "drop"); });
+                R.rows.forEach(function (row, j) { var f = add(row); snap("From " + R.name + ": " + show(row) + (f ? " → not there yet → <b>added</b>." : " → already in the result (it was in " + L.name + ") → not added again."), -1, j, f ? "new" : "drop"); });
+              } else {
+                L.rows.forEach(function (row, i) {
+                  var there = !!inR[key(row)], keep = op === "int" ? there : !there;
+                  if (keep) add(row);
+                  snap(show(row) + (there ? " is also in " + R.name : " is not in " + R.name) + " → " + (keep ? "<b>kept</b>." : "dropped."), i, -1, keep ? "new" : "drop");
+                });
+              }
+              steps.forEach(function (s) { s.cols = L.cols; });
+            } else if (op === "cross") {
+              if (L.rows.length * R.rows.length > 200) throw new Error("That is " + L.rows.length * R.rows.length + " pairs — keep × under 200 rows in this lab.");
+              cols = L.cols.map(function (c) { return R.cols.indexOf(c) >= 0 && c.indexOf(".") < 0 ? L.name + "." + c : c; })
+                .concat(R.cols.map(function (c) { return L.cols.indexOf(c) >= 0 && c.indexOf(".") < 0 ? R.name + "." + c : c; }));
+              name = L.name + " × " + R.name;
+              L.rows.forEach(function (a, i) { R.rows.forEach(function (b, j) { var row = a.concat(b); add(row); snap("Pair " + L.name + " row " + (i + 1) + " " + show(a) + " with " + R.name + " row " + (j + 1) + " " + show(b) + " → " + show(row) + ".", i, j, "new"); }); });
+            }
+            return { name: name, cols: cols, rows: out, steps: steps };
+          }
+          return { parseTable: parseTable, run: run, show: show };
+        })();
+        /*END*/
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var rows = [["Earphones", 450, "Boat"], ["Phone cover", 199, "Spigen"], ["Smartwatch", 2499, "Noise"], ["USB cable", 149, "Amkette"], ["Power bank", 999, "Mi"]];
+            var ws = [100, 60, 80], x0 = 20, y0 = 40, h = 30, g = '<text x="' + x0 + '" y="26" class="ra-b">Product</text>';
+            var heads = ["name", "price", "seller"], cx = x0;
+            heads.forEach(function (c, i) { g += '<rect x="' + cx + '" y="' + y0 + '" width="' + ws[i] + '" height="' + h + '" class="ra-head"/><text x="' + (cx + ws[i] / 2) + '" y="' + (y0 + 20) + '" text-anchor="middle" class="ra-b">' + c + "</text>"; cx += ws[i]; });
+            rows.forEach(function (r, j) {
+              var cx2 = x0, out = r[1] >= 500;
+              g += '<g class="' + (out ? "ra-fade" : "") + '">';
+              r.forEach(function (v, i) { g += '<rect x="' + cx2 + '" y="' + (y0 + h * (j + 1)) + '" width="' + ws[i] + '" height="' + h + '" class="ra-cell"/><text x="' + (cx2 + ws[i] / 2) + '" y="' + (y0 + h * (j + 1) + 20) + '" text-anchor="middle" class="ra-s">' + v + "</text>"; cx2 += ws[i]; });
+              g += "</g>";
+            });
+            g += '<path d="M275 125 L 395 125" class="ra-arrow"/><path d="M387 119 L395 125 L387 131" class="ra-arrow"/>';
+            g += '<text x="335" y="112" text-anchor="middle" class="ra-op">σ price &lt; 500</text><text x="335" y="150" text-anchor="middle" class="ra-op">then π name, price</text>';
+            var kept = rows.filter(function (r) { return r[1] < 500; }), x1 = 420;
+            g += '<g class="ra-in"><text x="' + x1 + '" y="26" class="ra-b">My cheap picks</text>';
+            cx = x1; ["name", "price"].forEach(function (c, i) { g += '<rect x="' + cx + '" y="' + y0 + '" width="' + ws[i] + '" height="' + h + '" class="ra-head"/><text x="' + (cx + ws[i] / 2) + '" y="' + (y0 + 20) + '" text-anchor="middle" class="ra-b">' + c + "</text>"; cx += ws[i]; });
+            kept.forEach(function (r, j) { var cx2 = x1; [r[0], r[1]].forEach(function (v, i) { g += '<rect x="' + cx2 + '" y="' + (y0 + h * (j + 1)) + '" width="' + ws[i] + '" height="' + h + '" class="ra-cell"/><text x="' + (cx2 + ws[i] / 2) + '" y="' + (y0 + h * (j + 1) + 20) + '" text-anchor="middle" class="ra-s">' + v + "</text>"; cx2 += ws[i]; }); });
+            g += '<text x="' + x1 + '" y="' + (y0 + h * 4 + 26) + '" class="ra-m">3 rows (σ) · 2 columns (π) · named with ρ</text></g>';
+            document.getElementById("ra-hero").innerHTML += g;
+          })();
+
+          // ---- lab ----
+          var PRE = {
+            shop: { ln: "Product", l: "name, price, seller\nEarphones, 450, Boat\nPhone cover, 199, Spigen\nSmartwatch, 2499, Noise\nUSB cable, 149, Amkette\nPower bank, 999, Mi", rn: "Wishlist", r: "name, price, seller\nEarphones, 450, Boat\nTripod, 799, Digitek", op: "sel", arg: "price < 500" },
+            set: { ln: "R", l: "A, B\nα, 1\nα, 2\nβ, 1", rn: "S", r: "A, B\nα, 2\nβ, 3", op: "uni", arg: "" },
+            g19: { ln: "P", l: "X, Y, Z\nX1, Y1, Z1\nX1, Y1, Z2\nX2, Y2, Z2\nX2, Y4, Z4", rn: "R", r: "Y, V\nY1, V1\nY3, V2\nY2, V3\nY2, V2", op: "cross", arg: "" },
+            max: { ln: "A", l: "loan_no, amount\nL1, 100\nL2, 200\nL3, 300", rn: "B", r: "loan_no, amount\nL1, 100\nL2, 200\nL3, 300", op: "cross", arg: "" }
+          };
+          var HINT = { g19: "Run ×, press “Use result as left table”, then σ with P.Y = R.Y AND V = 'V2', use it again, then π X. Answer part 1 = {X2}.", max: "Both tables are loan renamed (ρ) as A and B. Run ×, use the result, σ A.amount < B.amount, use it, π A.amount → {100, 200}. All amounts minus these = {300}." };
+          var ARGT = { sel: ["Condition", "price < 500"], proj: ["Columns", "name, price"], ren: ["New name", "Cheap(item, cost, shop)"] };
+          var $ = function (id) { return document.getElementById(id); };
+          var sim = null, st;
+
+          function tableHTML(t, curIdx, mark, title) {
+            var h = '<table class="ra-t"><caption>' + esc(title || t.name) + " · degree " + t.cols.length + " · " + t.rows.length + " row" + (t.rows.length === 1 ? "" : "s") + "</caption><tr>" + t.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>";
+            t.rows.forEach(function (r, j) { h += '<tr class="' + (j === curIdx ? (mark || "cur") : "") + '">' + r.map(function (v) { return "<td>" + (v === null ? "NULL" : esc(String(v))) + "</td>"; }).join("") + "</tr>"; });
+            return h + "</table>";
+          }
+          function render(k) {
+            var log = $("ra-log");
+            if (!sim) { $("ra-tables").innerHTML = ""; log.innerHTML = "Choose an operator and press <b>Run</b>."; return; }
+            var s = k > 0 ? sim.res.steps[k - 1] : null, binary = /uni|int|dif|cross/.test(sim.op);
+            var outT = { name: sim.res.name, cols: sim.res.cols, rows: s ? s.out : [] };
+            var newIdx = s && s.st === "new" ? s.out.length - 1 : -1;
+            $("ra-tables").innerHTML = tableHTML(sim.L, s ? s.l : -1, "cur") + (binary ? tableHTML(sim.R, s ? s.r : -1, "cur") : "") + tableHTML(outT, newIdx, "new", sim.res.name + " (building)");
+            if (!s) { log.innerHTML = "Ready: " + sim.res.steps.length + " steps. Press <b>Step ▸</b> or <b>Play</b>."; return; }
+            log.innerHTML = "<b>Step " + k + ":</b> " + s.msg + (k === sim.res.steps.length ? "<br><b>Done.</b> " + esc(sim.res.name) + " has degree " + sim.res.cols.length + " and " + sim.res.rows.length + " row" + (sim.res.rows.length === 1 ? "" : "s") + "." + (HINT[sim.pre] ? " " + esc(HINT[sim.pre]) : "") : "");
+          }
+          function setArg() {
+            var op = $("ra-op").value, a = ARGT[op];
+            $("ra-argl").style.display = a ? "" : "none";
+            if (a) { $("ra-argt").textContent = a[0]; $("ra-arg").placeholder = a[1]; }
+          }
+          function bounds(op, L, R) {
+            var a = L.rows.length, b = R.rows.length;
+            return { sel: "0 … " + a, proj: (a ? 1 : 0) + " … " + a, ren: a + " … " + a, uni: Math.max(a, b) + " … " + (a + b), int: "0 … " + Math.min(a, b), dif: Math.max(0, a - b) + " … " + a, cross: a * b + " … " + a * b }[op];
+          }
+          function runNow() {
+            $("ra-err").textContent = "";
+            try {
+              var L = RA.parseTable($("ra-ln").value.trim() || "R", $("ra-l").value), R = RA.parseTable($("ra-rn").value.trim() || "S", $("ra-r").value), op = $("ra-op").value;
+              var res = RA.run(op, L, R, $("ra-arg").value);
+              sim = { L: L, R: R, op: op, res: res, pre: $("ra-pre").value };
+              $("ra-sum").textContent = "Result: degree " + res.cols.length + ", " + res.rows.length + " row" + (res.rows.length === 1 ? "" : "s") + ". Possible row count for this operator with these sizes: " + bounds(op, L, R) + ".";
+            } catch (e) { sim = null; $("ra-err").textContent = "✗ " + e.message; $("ra-sum").textContent = ""; }
+            st.reset();
+          }
+          function load(k) {
+            var p = PRE[k]; $("ra-ln").value = p.ln; $("ra-l").value = p.l; $("ra-rn").value = p.rn; $("ra-r").value = p.r; $("ra-op").value = p.op; $("ra-arg").value = p.arg; setArg();
+            runNow();
+          }
+          st = new CS.Stepper($("ra-step"), { total: function () { return sim ? sim.res.steps.length : 0; }, render: render, speed: 1000 });
+          load("shop");
+          $("ra-pre").addEventListener("change", function () { load(this.value); });
+          $("ra-op").addEventListener("change", function () { setArg(); var a = ARGT[this.value]; $("ra-arg").value = a ? a[1] : ""; if (this.value === "proj" && sim) $("ra-arg").value = sim.L.cols.slice(0, 2).join(", "); });
+          $("ra-run").addEventListener("click", runNow);
+          $("ra-use").addEventListener("click", function () {
+            if (!sim) return;
+            var r = sim.res, nm = r.name.replace(/[^\w.]+/g, "") || "T";
+            $("ra-ln").value = /^\w+$/.test(nm) ? nm : "T";
+            $("ra-l").value = r.cols.join(", ") + "\n" + r.rows.map(function (row) { return row.map(function (v) { return v === null ? "NULL" : v; }).join(", "); }).join("\n");
+            $("ra-op").value = "sel"; setArg(); $("ra-arg").value = sim.pre === "g19" ? "P.Y = R.Y AND V = 'V2'" : sim.pre === "max" ? "A.amount < B.amount" : "";
+            sim = null; $("ra-sum").textContent = "The result is now the left table. Pick the next operator and press Run."; st.reset();
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

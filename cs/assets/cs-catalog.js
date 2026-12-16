@@ -350,8 +350,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "relational-algebra",
    "title": "Relational Algebra",
-   "summary": "",
-   "built": false
+   "summary": "Run σ, π, ρ, ∪, ∩, − and × on tables you edit and watch the result build row by row; degree/cardinality rules; 16 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",
