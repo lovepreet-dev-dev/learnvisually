@@ -329,8 +329,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "weak-entity-er-to-tables",
    "title": "Weak Entities & ER to Tables",
-   "summary": "",
-   "built": false
+   "summary": "Weak entities, discriminators and owners, plus an ER-to-tables converter that counts the minimum tables step by step (GATE 2004, UGC NET).",
+   "built": true
   },
   {
    "subject": "dbms",

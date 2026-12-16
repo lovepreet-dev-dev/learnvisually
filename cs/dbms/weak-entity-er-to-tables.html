@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weak Entities &amp; ER to Tables — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Weak entity sets made visual: why a transaction needs its account, discriminators, identifying relationships — and an interactive converter that turns any ER model into tables step by step and counts the minimum number of tables (GATE 2004, UGC NET)." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/weak-entity-er-to-tables.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Weak Entities &amp; ER to Tables — DBMS | Learn Visually" />
+    <meta property="og:description" content="Weak entity sets made visual: why a transaction needs its account, discriminators, identifying relationships — and an interactive converter that turns any ER model into tables step by step and counts the minimum number of tables (GATE 2004, UGC NET)." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/weak-entity-er-to-tables.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Weak Entities &amp; ER to Tables — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Weak entity sets made visual: why a transaction needs its account, discriminators, identifying relationships — and an interactive converter that turns any ER model into tables step by step and counts the minimum number of tables (GATE 2004, UGC NET)." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217e"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .we-a { opacity: 0; animation: weIn .5s ease forwards; }
+      @keyframes weIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      .we-ent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .we-dia { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2; }
+      .we-line { stroke: var(--ink); stroke-width: 1.6; fill: none; }
+      .we-att { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .we-b { font-weight: 700; font-size: 13px; }
+      .we-s { font-size: 12px; }
+      .we-m { fill: var(--muted) !important; font-size: 11.5px; }
+      .we-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1; }
+      .we-pk { fill: var(--accent-soft); stroke: var(--accent); }
+      .we-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; align-items: start; }
+      .we-cols textarea { width: 100%; min-height: 220px; font-family: var(--mono); font-size: .86rem; line-height: 1.5; padding: 10px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); resize: vertical; box-sizing: border-box; }
+      .we-help { font-size: .82rem; color: var(--muted); margin: 6px 0 0; }
+      .we-help code { font-size: .8rem; }
+      .we-err { color: var(--danger); font-size: .88rem; min-height: 1.2em; }
+      .we-tables { display: grid; gap: 10px; }
+      .we-t { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); font-size: .9rem; }
+      .we-t.new { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .we-t.chg { border-color: var(--warm); box-shadow: 0 0 0 2px var(--warm-soft); }
+      .we-t h4 { margin: 0 0 4px; font-family: var(--mono); font-size: .95rem; }
+      .we-t .k { text-decoration: underline; font-weight: 700; }
+      .we-t .fk { color: var(--accent-deep); font-style: italic; }
+      .we-t small { color: var(--muted); display: block; margin-top: 2px; }
+      .we-count { font-size: 1rem; margin: 10px 0; }
+      .we-count b { font-family: var(--mono); font-size: 1.3rem; color: var(--accent-deep); }
+      .we-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .we-tab th, .we-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .we-tab th { color: var(--muted); font-weight: 600; }
+      @media (max-width: 760px) { .we-cols { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="weak-entity-er-to-tables">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 5</div>
+        <h1>Weak Entities &amp; ER to Tables</h1>
+        <p class="page-lead">Some things only make sense when attached to something else — "transaction no. 5" means nothing until you say <i>of which account</i>. Learn how such weak entities are drawn, and how any ER diagram turns into the smallest correct set of tables.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine your passbook without the account number</h2>
+            <div class="cs-story">
+              <p>Open an SBI passbook. Each line is numbered: entry 1, entry 2, entry 3… Your neighbour's passbook also has an entry 1, 2, 3. So "entry no. 3" alone points to thousands of rows across the bank.</p>
+              <p>Only "entry 3 <b>of account 3012…</b>" is unique. The entry borrows its identity from the account. And when the account is closed and purged, its entries have no reason to exist any more.</p>
+              <p>That is a <b>weak entity</b>: it has a partial key (the entry number) and leans on an <b>owner</b> (the account) for the rest. The same story repeats for flat no. inside a building, a seat inside a coach, a dependant of an employee.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="we-hero" viewBox="0 0 680 250" role="img" aria-labelledby="we-hero-t">
+                <title id="we-hero-t">Account, a strong entity, linked through a double diamond Has to Transaction, a weak entity in a double rectangle with total participation; below, the Transaction table whose primary key is account number plus transaction number.</title>
+              </svg>
+              <figcaption>Double rectangle = weak entity, double diamond = its identifying relationship, double line = total participation. Its table's key = owner's key + discriminator (dashed-underlined in the diagram).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-we">
+            <h2>Lab — Turn an ER model into tables</h2>
+            <p>Pick an example (most are from previous papers) or type your own model. Press <b>Step ▸</b> and watch each rule fire: the log explains which table appears or which foreign key moves, using your names.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="rl-row" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:10px">
+                <label style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%">Example <select id="we-pre" style="min-width:0;max-width:100%;flex:1 1 220px">
+                  <option value="bank">Bank: Customer, Account, weak Transaction</option>
+                  <option value="g08">GATE linked Qs: M, P and weak N</option>
+                  <option value="g04">GATE 2004: E1 1:N E2 with multivalued A23</option>
+                  <option value="n17">UGC NET Jan 2017: M, N with R1 (1:N) and R2 (M:N)</option>
+                  <option value="p33">Four entities, four relationships (min = 6)</option>
+                </select></label>
+              </div>
+              <div class="we-cols">
+                <div>
+                  <textarea id="we-src" spellcheck="false" aria-label="ER model"></textarea>
+                  <p class="we-help">One line each. <code>entity Name: key*, attr, multi+</code> · <code>weak Name of Owner: disc~, attr</code> · <code>rel Name A B 1:N</code> (also <code>1:1</code>, <code>N:1</code>, <code>M:N</code>) optionally followed by <code>total A</code> / <code>total B</code>. <code>*</code> key · <code>~</code> discriminator · <code>+</code> multivalued.</p>
+                  <div class="we-err" id="we-err" role="alert"></div>
+                </div>
+                <div>
+                  <div class="we-count" id="we-count"></div>
+                  <div class="we-tables" id="we-tables"></div>
+                </div>
+              </div>
+              <div id="we-step" style="margin-top:12px"></div>
+              <div class="cs-log" id="we-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Strong entity set</h3><p>Has its own primary key. A Student has a roll number; an Account has an account number. Drawn as a single rectangle.</p></div>
+              <div class="cs-idea"><h3>2 · Weak entity set</h3><p>Has <b>no primary key of its own</b>. It has a <b>discriminator</b> (partial key, dashed underline) that is unique only inside one owner. Drawn as a double rectangle.</p></div>
+              <div class="cs-idea"><h3>3 · Owner and identifying relationship</h3><p>The strong set it depends on is the <b>identifying owner</b>. The link between them is the <b>identifying relationship</b>, drawn as a double diamond.</p></div>
+              <div class="cs-idea"><h3>4 · Always total participation</h3><p>Every weak entity must belong to an owner (existence dependency), so its side of the identifying relationship is a double line. Delete the owner → its weak entities go too.</p></div>
+              <div class="cs-idea"><h3>5 · Its table</h3><p>Weak table = owner's PK + its own attributes. <b>PK = owner PK + discriminator</b>; the owner PK is also an FK, usually <code>ON DELETE CASCADE</code>. The identifying relationship needs no table.</p></div>
+              <div class="cs-idea"><h3>6 · Counting tables fast</h3><p>Minimum tables = strong sets + weak sets + M:N relationships + n-ary relationships + multivalued attributes. 1:1 and 1:N relationships cost nothing — they become a foreign key.</p></div>
+            </div>
+            <h3 style="margin-top:26px">ER → tables: the full rule list</h3>
+            <div class="cs-scroll">
+              <table class="we-tab">
+                <tr><th>ER element</th><th>What to do</th><th>Extra table?</th></tr>
+                <tr><td>Strong entity set</td><td>Own table with its simple attributes; composite attributes are split into parts; derived ones are left out</td><td>yes (its own)</td></tr>
+                <tr><td>Weak entity set</td><td>Own table; PK = owner PK (also FK) + discriminator</td><td>yes (its own)</td></tr>
+                <tr><td>1 : 1</td><td>PK of one side as FK in the other; prefer the side with total participation (no NULLs)</td><td>no</td></tr>
+                <tr><td>1 : N</td><td>PK of the "1" side as FK in the "N" side table</td><td>no</td></tr>
+                <tr><td>M : N</td><td>New table with both PKs; together they form its PK (+ relationship attributes)</td><td>yes</td></tr>
+                <tr><td>n-ary (n ≥ 3)</td><td>New table with the PKs of all participants</td><td>yes</td></tr>
+                <tr><td>Multivalued attribute</td><td>New table (entity PK, value), both as the key</td><td>yes, one per attribute</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example from the notes — GATE linked questions</h3>
+            <div class="cs-story">
+              <p>M(M1, M2, M3) is many-to-one with P(P1, P2), and every M takes part. N(N1, N2) is weak with owner P.</p>
+              <p><b>Step 1.</b> Strong M and P get tables. <b>Step 2.</b> Weak N gets N(<u>P1, N1</u>, N2). <b>Step 3.</b> M:1 puts P1 into M: M(<u>M1</u>, M2, M3, P1) — no NULLs because M's participation is total.</p>
+              <p>Minimum = <b>3</b> tables, and {M1, M2, M3, P1} is a valid table. Load "GATE linked Qs" in the lab to watch it.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Without the owner's key, rows like "instalment 3" or "seat 42" collide across owners. Modelling them as weak entities gives a correct composite key and automatic clean-up when the owner goes away.</div>
+              <div><b>Practical use</b>Bank account → transactions, loan → EMI instalments, train coach → berths, order → order lines, building → flats, employee → dependants (for insurance).</div>
+              <div><b>In a real system</b>SQL: <code>CREATE TABLE txn (acc_no INT REFERENCES account(acc_no) ON DELETE CASCADE, txn_no INT, amount DECIMAL, PRIMARY KEY (acc_no, txn_no));</code> Works the same in MySQL (InnoDB), PostgreSQL, Oracle and SQLite (after <code>PRAGMA foreign_keys = ON</code>). In practice many teams still add a surrogate id column, but keep <code>UNIQUE (acc_no, txn_no)</code>.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Calling the double diamond a "weak relationship".</b> Its correct name is the <b>identifying relationship</b> — it connects a weak entity set to its owner.</li>
+              <li><b>"A weak entity has no key at all."</b> It has a discriminator (partial key); combined with the owner's key it is a full primary key.</li>
+              <li><b>Keeping a multivalued attribute inside the entity's table.</b> In GATE 2004, E2(a21, a22, a23, a11) is wrong — a23 is multivalued, so it needs its own table E2_A23(a21, a23). The count stays 3.</li>
+              <li><b>Making a table for the identifying relationship.</b> It is already inside the weak table (the owner's key).</li>
+              <li><b>Giving a weak entity partial participation.</b> It can't exist without its owner, so it is always total.</li>
+              <li><b>Adding a table for every 1:N relationship.</b> 1:1 and 1:N only add a foreign key column.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Weak = double rectangle, discriminator (dashed underline), owner via double diamond, total participation.</li>
+              <li>Weak table PK = owner PK + discriminator; FK ON DELETE CASCADE.</li>
+              <li>1:1 → FK on total side · 1:N → FK on N side · M:N, n-ary, multivalued → new table.</li>
+              <li>Min tables = strong + weak + M:N + n-ary + multivalued.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2004","q":"E1(A11 key, A12, A13) has a 1:M relationship with E2(A21 key, A22, A23), where A23 is multivalued. What is the minimum number of tables needed to represent this in 3NF?","options":["2","3","4","5"],"answer":1,"solution":["E1(A11, A12, A13).","E2(A21, A22, A11) — 1:M puts E1's key on the M side.","A23 is multivalued → E2_A23(A21, A23).","Total <b>3</b>. (Lab: GATE 2004 example.)"]},
+ {"exam":"GATE CS","label":"GATE CS (linked Q, year not verified)","q":"M(M1, M2, M3) is many-to-one with P(P1, P2) through R1, with total participation of M. N(N1, N2) is a weak entity set whose owner is P (relationship R2). Minimum number of tables?","options":["2","3","4","5"],"answer":1,"solution":["M(M1, M2, M3, P1) — R1 is M:1, so P1 goes into M; total participation means no NULLs.","P(P1, P2).","N(P1, N1, N2) — PK (P1, N1); R2 needs no table.","Total <b>3</b>."]},
+ {"exam":"GATE CS","label":"GATE CS (linked Q, year not verified)","q":"Same ER model as above. Which of these is a correct attribute set for one of the tables?","options":["{M1, M2, M3, P1}","{M1, P1, N1, N2}","{M1, P1, N1}","{M1, P1}"],"answer":0,"solution":["R1 is many-to-one from M to P, so M's table carries P1: {M1, M2, M3, P1}.","N's table is {P1, N1, N2} — it never contains M1."]},
+ {"exam":"UGC NET","label":"UGC NET CS Jan 2017","q":"Entity sets M and N: M 1–R1–M N (one-to-many) and M M–R2–N N (many-to-many). Minimum number of tables?","options":["2","3","4","5"],"answer":1,"solution":["M; N with FK of M (for R1); a table for R2.","Total <b>3</b>. (Lab: UGC NET Jan 2017 example.)"]},
+ {"exam":"UGC NET","label":"UGC NET CS Dec 2015","q":"E1 1–R1–M E2 and E1 M–R2–M E2. Minimum number of tables?","options":["2","3","4","5"],"answer":1,"solution":["E1; E2 with FK of E1 (R1 is 1:M); a table for the M:M R2.","Total <b>3</b>."]},
+ {"exam":"GATE CS","label":"GATE CS (year not verified)","q":"A M–R–1 B (many-to-one from A to B). Under which condition can R be represented without a separate table and without NULL values?","options":["R is many-to-one and the participation of A in R is total","R is many-to-one and the participation of B in R is total","R is many-to-one and both participations are partial","Never — R always needs its own table"],"answer":0,"solution":["For M:1, R becomes B's key stored as a column in A's table.","If every A takes part (total), every A row has a value → no NULLs."]},
+ {"exam":"UGC NET","label":"UGC NET CS Dec 2004","q":"The entity type on which a weak entity type depends is called the","options":["Identifying owner","Discriminator","Partial key","Dependent entity"],"answer":0,"solution":["The strong entity set a weak set depends on is its <b>identifying owner</b>; the link is the identifying relationship."]},
+ {"exam":"Practice","label":"Practice","q":"An ER diagram has 3 strong entity sets, 1 weak entity set, 2 M:N relationships, 1 1:N relationship and 1 multivalued attribute. Minimum number of tables?","options":["6","7","8","9"],"answer":1,"solution":["3 strong + 1 weak + 2 M:N + 1 multivalued = <b>7</b>. The 1:N relationship is just an FK."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Table Instalment(loan_no, inst_no, due_date, amount) stores EMIs of a loan. Its primary key should be","options":["inst_no","loan_no","(loan_no, inst_no)","(inst_no, due_date)"],"answer":2,"solution":["Instalment is weak: inst_no repeats for every loan. PK = owner key loan_no + discriminator inst_no."]},
+ {"exam":"Practice","label":"UGC NET style","q":"In an ER diagram, a weak entity set is drawn as","options":["a dashed ellipse","a double rectangle","a double ellipse","a diamond"],"answer":1,"solution":["Double rectangle = weak entity set. Double ellipse = multivalued, dashed ellipse = derived."]},
+ {"exam":"Practice","label":"Practice","q":"Which statement about a weak entity set is FALSE?","options":["It always has total participation in its identifying relationship","Its table's primary key includes the owner's primary key","Its identifying relationship needs a separate table","Its discriminator is unique only within one owner"],"answer":2,"solution":["The identifying relationship is already stored in the weak table (owner key column), so it needs <b>no</b> separate table."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero picture ----
+          (function () {
+            var g = "";
+            g += '<g class="we-a" style="animation-delay:.2s"><rect x="40" y="40" width="130" height="44" rx="4" class="we-ent"/><text x="105" y="67" text-anchor="middle" class="we-b">Account</text>' +
+              '<ellipse cx="70" cy="14" rx="44" ry="12" class="we-att"/><text x="70" y="18" text-anchor="middle" class="we-s" style="text-decoration:underline">acc_no</text><line x1="75" y1="26" x2="90" y2="40" class="we-line"/></g>';
+            g += '<g class="we-a" style="animation-delay:.9s"><line x1="170" y1="62" x2="270" y2="62" class="we-line"/><polygon points="320,32 370,62 320,92 270,62" class="we-dia"/><polygon points="320,40 358,62 320,84 282,62" class="we-dia"/><text x="320" y="66" text-anchor="middle" class="we-b">Has</text></g>';
+            g += '<g class="we-a" style="animation-delay:1.6s"><line x1="370" y1="58" x2="480" y2="58" class="we-line"/><line x1="370" y1="66" x2="480" y2="66" class="we-line"/>' +
+              '<rect x="480" y="36" width="160" height="52" rx="4" class="we-ent"/><rect x="487" y="43" width="146" height="38" rx="3" class="we-ent"/><text x="560" y="67" text-anchor="middle" class="we-b">Transaction</text>' +
+              '<ellipse cx="520" cy="14" rx="42" ry="12" class="we-att"/><text x="520" y="18" text-anchor="middle" class="we-s" style="text-decoration:underline dashed">txn_no</text><line x1="525" y1="26" x2="535" y2="36" class="we-line"/>' +
+              '<ellipse cx="620" cy="14" rx="40" ry="12" class="we-att"/><text x="620" y="18" text-anchor="middle" class="we-s">amount</text><line x1="615" y1="26" x2="605" y2="36" class="we-line"/>' +
+              '<text x="425" y="84" text-anchor="middle" class="we-m">total</text></g>';
+            g += '<g class="we-a" style="animation-delay:2.4s"><path d="M560 92 C560 120 420 120 420 150" class="we-line" stroke-dasharray="5 4"/><polygon points="414,144 420,156 426,144" fill="currentColor" style="fill:var(--ink)"/>' +
+              '<text x="20" y="176" class="we-b">Transaction table</text>';
+            var cols = [["acc_no", 1, "owner PK + FK"], ["txn_no", 1, "discriminator"], ["amount", 0, ""]];
+            cols.forEach(function (c, i) {
+              var x = 230 + i * 130;
+              g += '<rect x="' + x + '" y="160" width="130" height="30" class="we-cell' + (c[1] ? " we-pk" : "") + '"/><text x="' + (x + 65) + '" y="180" text-anchor="middle" class="we-b"' + (c[1] ? ' style="text-decoration:underline"' : "") + ">" + c[0] + "</text>" +
+                '<text x="' + (x + 65) + '" y="208" text-anchor="middle" class="we-m">' + c[2] + "</text>";
+            });
+            g += '<text x="340" y="240" text-anchor="middle" class="we-m">PRIMARY KEY (acc_no, txn_no) · FOREIGN KEY (acc_no) REFERENCES Account ON DELETE CASCADE</text></g>';
+            document.getElementById("we-hero").innerHTML += g;
+          })();
+
+          // ---- lab ----
+          var PRE = {
+            bank: "entity Customer: cust_id*, name, phone+\nentity Account: acc_no*, branch, balance\nweak Transaction of Account: txn_no~, amount, txn_date\nrel Holds Customer Account M:N",
+            g08: "entity M: M1*, M2, M3\nentity P: P1*, P2\nweak N of P: N1~, N2\nrel R1 M P N:1 total M",
+            g04: "entity E1: A11*, A12, A13\nentity E2: A21*, A22, A23+\nrel R E1 E2 1:N",
+            n17: "entity M: m_id*, m_name\nentity N: n_id*, n_name\nrel R1 M N 1:N\nrel R2 M N M:N",
+            p33: "entity A: a*\nentity B: b*\nentity C: c*\nentity D: d*\nrel R1 A B 1:N\nrel R2 A B M:N\nrel R3 A C M:N\nrel R4 B D 1:1"
+          };
+          var src = document.getElementById("we-src"), steps = [], st = null;
+
+          function parse(text) {
+            var ents = {}, order = [], rels = [], errs = [];
+            text.split("\n").forEach(function (raw, ln) {
+              var line = raw.trim(); if (!line || line.charAt(0) === "#") return;
+              var m;
+              if ((m = line.match(/^(entity|weak)\s+(\w+)(?:\s+of\s+(\w+))?\s*:\s*(.+)$/i))) {
+                var weak = m[1].toLowerCase() === "weak";
+                if (weak && !m[3]) { errs.push("Line " + (ln + 1) + ": a weak entity needs “of Owner”."); return; }
+                if (ents[m[2]]) { errs.push("Line " + (ln + 1) + ": " + m[2] + " is defined twice."); return; }
+                var attrs = m[4].split(",").map(function (a) { a = a.trim(); return { name: a.replace(/[*~+]/g, ""), key: /\*/.test(a), disc: /~/.test(a), multi: /\+/.test(a) }; }).filter(function (a) { return a.name; });
+                ents[m[2]] = { name: m[2], weak: weak, owner: m[3] || null, attrs: attrs }; order.push(m[2]);
+              } else if ((m = line.match(/^rel\s+(\w+)\s+(\w+)\s+(\w+)\s+(1:1|1:N|N:1|M:N)(?:\s+total\s+(\w+))?\s*$/i))) {
+                rels.push({ name: m[1], a: m[2], b: m[3], card: m[4].toUpperCase(), total: m[5] || null, ln: ln + 1 });
+              } else errs.push("Line " + (ln + 1) + ": can't read “" + line + "”.");
+            });
+            order.forEach(function (n) {
+              var e = ents[n];
+              if (e.weak) {
+                if (!ents[e.owner]) errs.push("Owner " + e.owner + " of weak " + n + " is not defined.");
+                else if (ents[e.owner].weak) errs.push("Keep it simple: the owner of " + n + " should be a strong entity.");
+                if (!e.attrs.some(function (a) { return a.disc; })) errs.push("Weak " + n + " needs a discriminator (mark it with ~).");
+              } else if (!e.attrs.some(function (a) { return a.key; })) errs.push("Strong " + n + " needs a key attribute (mark it with *).");
+            });
+            rels.forEach(function (r) {
+              if (!ents[r.a] || !ents[r.b]) errs.push("Line " + r.ln + ": relationship " + r.name + " uses an undefined entity.");
+              if (r.total && r.total !== r.a && r.total !== r.b) errs.push("Line " + r.ln + ": “total " + r.total + "” must name " + r.a + " or " + r.b + ".");
+            });
+            return { ents: ents, order: order, rels: rels, errs: errs };
+          }
+
+          function pkOf(tables, ent) { return tables[ent].cols.filter(function (c) { return c.pk; }).map(function (c) { return c.name; }); }
+
+          function build(M) {
+            var tables = {}, list = [], snaps = [];
+            function snap(msg, hi, cls) { snaps.push({ msg: msg, list: list.slice(), tables: JSON.parse(JSON.stringify(tables)), hi: hi, cls: cls }); }
+            function addCol(t, c) { if (!tables[t].cols.some(function (x) { return x.name === c.name; })) tables[t].cols.push(c); }
+            M.order.forEach(function (n) {
+              var e = M.ents[n]; if (e.weak) return;
+              tables[n] = { name: n, cols: e.attrs.filter(function (a) { return !a.multi; }).map(function (a) { return { name: a.name, pk: a.key }; }), note: "strong entity" };
+              list.push(n);
+              var k = e.attrs.filter(function (a) { return a.key; }).map(function (a) { return a.name; });
+              snap("Strong entity <b>" + esc(n) + "</b> → its own table, primary key <b>" + esc(k.join(", ")) + "</b>." + (e.attrs.some(function (a) { return a.multi; }) ? " Its multivalued attribute stays out for now." : ""), n, "new");
+            });
+            M.order.forEach(function (n) {
+              var e = M.ents[n]; if (!e.weak) return;
+              var ok = pkOf(tables, e.owner);
+              tables[n] = { name: n, cols: ok.map(function (k) { return { name: k, pk: true, fk: e.owner }; }).concat(e.attrs.filter(function (a) { return !a.multi; }).map(function (a) { return { name: a.name, pk: a.disc }; })), note: "weak entity · ON DELETE CASCADE from " + e.owner };
+              list.push(n);
+              var d = e.attrs.filter(function (a) { return a.disc; }).map(function (a) { return a.name; });
+              snap("Weak entity <b>" + esc(n) + "</b> → its own table. It borrows owner " + esc(e.owner) + "'s key <b>" + esc(ok.join(", ")) + "</b> (also an FK); PK = " + esc(ok.join(", ")) + " + discriminator <b>" + esc(d.join(", ")) + "</b>. The identifying relationship needs no table.", n, "new");
+            });
+            M.rels.forEach(function (r) {
+              var c = r.card, from, into;
+              if (c === "M:N") {
+                var cols = pkOf(tables, r.a).map(function (k) { return { name: k, pk: true, fk: r.a }; });
+                pkOf(tables, r.b).forEach(function (k) { var nm = cols.some(function (x) { return x.name === k; }) ? k + "_2" : k; cols.push({ name: nm, pk: true, fk: r.b }); });
+                tables[r.name] = { name: r.name, cols: cols, note: "M:N relationship" }; list.push(r.name);
+                snap("<b>" + esc(r.name) + "</b> is M:N — neither side can hold one FK (it would repeat rows), so it gets a new table with both keys as its PK.", r.name, "new");
+                return;
+              }
+              if (c === "1:N") { from = r.a; into = r.b; }
+              else if (c === "N:1") { from = r.b; into = r.a; }
+              else { if (r.total === r.a) { from = r.b; into = r.a; } else { from = r.a; into = r.b; } }
+              pkOf(tables, from).forEach(function (k) { addCol(into, { name: k, pk: false, fk: from }); });
+              var why = c === "1:1" ? (r.total ? "1:1 — put the FK on the total side (" + esc(into) + ") so no row needs NULL." : "1:1 with no total side — the FK can go either way; here it goes into " + esc(into) + " (mark it UNIQUE).")
+                : "1:N — each " + esc(into) + " has at most one " + esc(from) + ", so " + esc(into) + " stores " + esc(from) + "'s key as an FK.";
+              var nul = (c !== "1:1" && r.total !== into) ? " (" + esc(into) + "'s participation is partial, so this FK may be NULL.)" : "";
+              snap("<b>" + esc(r.name) + "</b>: " + why + nul + " No new table.", into, "chg");
+            });
+            M.order.forEach(function (n) {
+              M.ents[n].attrs.filter(function (a) { return a.multi; }).forEach(function (a) {
+                var tn = n + "_" + a.name, k = pkOf(tables, n);
+                tables[tn] = { name: tn, cols: k.map(function (x) { return { name: x, pk: true, fk: n }; }).concat([{ name: a.name, pk: true }]), note: "multivalued attribute of " + n };
+                list.push(tn);
+                snap("<b>" + esc(a.name) + "</b> is multivalued — a cell must hold one value (1NF), so it gets table " + esc(tn) + " with key (" + esc(k.concat([a.name]).join(", ")) + ").", tn, "new");
+              });
+            });
+            return snaps;
+          }
+
+          function drawTables(s) {
+            var host = document.getElementById("we-tables");
+            if (!s) { host.innerHTML = ""; document.getElementById("we-count").innerHTML = "Tables so far: <b>0</b>"; return; }
+            host.innerHTML = s.list.map(function (n) {
+              var t = s.tables[n];
+              return '<div class="we-t' + (n === s.hi ? " " + s.cls : "") + '"><h4>' + esc(n) + "(" + t.cols.map(function (c) {
+                return '<span class="' + (c.pk ? "k " : "") + (c.fk ? "fk" : "") + '"' + (c.fk ? ' title="FK → ' + esc(c.fk) + '"' : "") + ">" + esc(c.name) + "</span>";
+              }).join(", ") + ")</h4><small>" + esc(t.note) + "</small></div>";
+            }).join("");
+            document.getElementById("we-count").innerHTML = "Tables so far: <b>" + s.list.length + "</b>";
+          }
+
+          function recompute() {
+            var M = parse(src.value), err = document.getElementById("we-err");
+            err.textContent = M.errs.join(" ");
+            steps = M.errs.length ? [] : build(M);
+            if (st) st.reset();
+          }
+          function render(k) {
+            var log = document.getElementById("we-log");
+            if (!steps.length) { drawTables(null); log.innerHTML = "Fix the model above to start."; return; }
+            if (k === 0) { drawTables(null); log.innerHTML = "Press <b>Step ▸</b> or <b>▶ Play</b>. Rules fire in order: strong entities, weak entities, relationships, multivalued attributes. <u>Underlined</u> = primary key, <i>italic</i> = foreign key."; return; }
+            var s = steps[k - 1]; drawTables(s);
+            log.innerHTML = "<b>Rule " + k + ":</b> " + s.msg + (k === steps.length ? "<br><b>Done — minimum number of tables = " + s.list.length + ".</b>" : "");
+          }
+          var tmr = null;
+          src.addEventListener("input", function () { clearTimeout(tmr); tmr = setTimeout(recompute, 250); });
+          document.getElementById("we-pre").addEventListener("change", function () { src.value = PRE[this.value]; recompute(); });
+          src.value = PRE.bank;
+          st = new CS.Stepper(document.getElementById("we-step"), { total: function () { return steps.length; }, render: render, speed: 1100 });
+          recompute();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
