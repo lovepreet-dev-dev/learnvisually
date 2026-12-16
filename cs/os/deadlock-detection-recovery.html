@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deadlock Detection &amp; Recovery — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Let deadlocks happen, then find and break them: run the detection algorithm on your own Allocation and Request matrices, pick a victim policy and watch recovery, and check the GATE 2006 condition with your own numbers." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/deadlock-detection-recovery.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Deadlock Detection &amp; Recovery — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Let deadlocks happen, then find and break them: run the detection algorithm on your own Allocation and Request matrices, pick a victim policy and watch recovery, and check the GATE 2006 condition with your own numbers." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/deadlock-detection-recovery.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Deadlock Detection &amp; Recovery — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Let deadlocks happen, then find and break them: run the detection algorithm on your own Allocation and Request matrices, pick a victim policy and watch recovery, and check the GATE 2006 condition with your own numbers." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216n"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .dt-a { opacity: 0; animation: dtIn .45s ease forwards; }
+      @keyframes dtIn { from { opacity: 0; } to { opacity: 1; } }
+      .dt-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .dt-on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .dt-bad { fill: var(--danger) !important; font-weight: 700; }
+      .dt-ok { fill: var(--ok) !important; font-weight: 700; }
+      .dt-muted { fill: var(--muted) !important; font-size: 12px; }
+      .dt-arrow { stroke: var(--muted); stroke-width: 2; fill: none; }
+      .bk-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .bk-row label, .bk-row select { max-width: 100%; }
+      .bk-tab { border-collapse: collapse; font-size: .88rem; }
+      .bk-tab th, .bk-tab td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+      .bk-tab th { color: var(--muted); font-weight: 600; }
+      .bk-tab th.grp { border-bottom: 0; }
+      .bk-tab input { width: 3.2em; padding: 4px 4px; }
+      .bk-tab tr.chk td { background: var(--warm-soft); }
+      .bk-tab tr.yes td { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+      .bk-tab tr.fin td { opacity: .55; }
+      .bk-tab tr.dead td { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+      .bk-tab tr.abort td { opacity: .35; text-decoration: line-through; }
+      .bk-tab td.ord { font-weight: 700; color: var(--ok); }
+      .bk-vec { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .bk-vec div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .bk-vec b { display: block; font-family: var(--mono); font-size: 1.02rem; color: var(--accent-deep); }
+      .bk-vec .bad b { color: var(--danger); } .bk-vec .ok b { color: var(--ok); }
+      .g6-tab { border-collapse: collapse; font-size: .9rem; }
+      .g6-tab th, .g6-tab td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+      .g6-tab th { color: var(--muted); font-weight: 600; }
+      .g6-tab input { width: 3.6em; }
+      .dt-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .dt-tab th, .dt-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .dt-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="deadlock-detection-recovery">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 24</div>
+        <h1>Deadlock Detection &amp; Recovery</h1>
+        <p class="page-lead">Instead of preventing deadlock, let the system run freely, check now and then whether a group of processes is stuck, and if so break the jam by stopping or rolling back a victim — the way databases do it every day.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the last two seats on a flight</h2>
+            <div class="cs-story">
+              <p>Two travel agents book the last two seats, 14A and 14B, for two different families at the same moment. Agent 1 locks 14A and then asks for 14B; agent 2 locks 14B and then asks for 14A. Each waits for the other — forever.</p>
+              <p>The airline's database doesn't try to stop this from ever happening; that would slow down every booking. Instead it notices the loop within a second, picks one booking as the <b>victim</b>, cancels it ("please try again"), and the other one goes through.</p>
+              <p>Find the cycle, choose a victim, roll it back: that is <b>detection and recovery</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="dt-hero" viewBox="0 0 680 220" role="img" aria-labelledby="dt-hero-t">
+                <title id="dt-hero-t">A cycle: run freely, every so often run the detection algorithm, if some processes are deadlocked choose a victim and abort or roll it back, then continue.</title>
+              </svg>
+              <figcaption>Detection costs nothing until you run the check; recovery costs a killed or rolled-back victim. Databases check on every lock wait; an OS might check every few minutes or when CPU use suddenly drops.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-det">
+            <h2>Lab 1 — Detect, then recover</h2>
+            <p>The detection algorithm is the banker's safety check with one change: it uses each process's <b>current Request</b> instead of its maximum Need. Processes that can never be satisfied are deadlocked. Choose a recovery policy and step through detection → victim → detection again.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="bk-row">
+                <label>Example <select id="dt-pre" style="width:auto">
+                  <option value="tb">Textbook: 5 processes, Available 0 0 0 (no deadlock)</option>
+                  <option value="tb2">Same, but P2 asks for one more C</option>
+                  <option value="g">5 units each of X, Y, Z (which process finishes last?)</option>
+                </select></label>
+                <label>Recovery <select id="dt-pol" style="width:auto">
+                  <option value="fewest">abort one victim: fewest resources held</option>
+                  <option value="prio">abort one victim: lowest priority (highest number)</option>
+                  <option value="all">abort all deadlocked processes</option>
+                  <option value="none">detect only</option>
+                </select></label>
+              </div>
+              <div class="cs-scroll"><table class="bk-tab" id="dt-tab"></table></div>
+              <div class="bk-vec" id="dt-vec"></div>
+              <div id="dt-step"></div>
+              <div class="cs-log" id="dt-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-g6">
+            <h2>Lab 2 — The GATE 2006 condition</h2>
+            <p>One resource type, <b>every unit already allocated</b>. Process i holds X<sub>i</sub> units and requests Y<sub>i</sub> more. Exactly the processes with Y = 0 (call them p and q) can finish now. Will the system get out of trouble?</p>
+            <div class="cs-lab" id="lab2">
+              <div class="bk-row"><button type="button" class="cs-btn" id="g6-add">+ Process</button><button type="button" class="cs-btn" id="g6-del">− Process</button><button type="button" class="cs-btn" id="g6-nb">Notes example</button></div>
+              <div class="cs-scroll"><table class="g6-tab" id="g6-tab"></table></div>
+              <div class="bk-vec" id="g6-out"></div>
+              <div class="cs-log" id="g6-log"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Single instance: wait-for graph</h3><p>Keep a graph Pi → Pj ("Pi waits for Pj"). A cycle is a deadlock. Finding it is O(n²). This is what MySQL does on every lock wait.</p></div>
+              <div class="cs-idea"><h3>2 · Several instances: the matrix check</h3><p>Work = Available; Finish[i] = true for processes holding nothing. Find an unfinished Pi with <b>Request<sub>i</sub> ≤ Work</b>; Work += Allocation<sub>i</sub>. Whoever is left is deadlocked. O(m·n²).</p></div>
+              <div class="cs-idea"><h3>3 · Optimistic assumption</h3><p>If a process's current request can be met, we assume it will finish and release everything. If it later asks for more, the next detection run will catch it.</p></div>
+              <div class="cs-idea"><h3>4 · When to run it</h3><p>On every request (expensive but immediate), every few minutes, or when CPU utilization drops sharply (a sign that processes are stuck).</p></div>
+              <div class="cs-idea"><h3>5 · Recovery by termination</h3><p>Abort <b>all</b> deadlocked processes (simple, wasteful), or abort <b>one at a time</b> — cheapest victim first: lowest priority, least work done, fewest resources held — re-running detection after each.</p></div>
+              <div class="cs-idea"><h3>6 · Recovery by pre-emption</h3><p>Take resources from a victim and <b>roll it back</b> to a safe point (a database rolls back a transaction). Count how often a process has been the victim, so it doesn't starve.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Ostrich, detection, avoidance — who uses what</h3>
+            <div class="cs-scroll">
+              <table class="dt-tab">
+                <tr><th>Approach</th><th>Cost</th><th>Used by</th></tr>
+                <tr><td><b>Ignore (ostrich)</b></td><td>nothing — until the user force-quits</td><td>Linux, Windows, macOS for applications</td></tr>
+                <tr><td><b>Detect &amp; recover</b></td><td>periodic check + a killed / rolled-back victim</td><td>MySQL, PostgreSQL, Oracle, SQL Server</td></tr>
+                <tr><td><b>Avoid (banker)</b></td><td>advance knowledge + check on every request</td><td>textbooks, some embedded / real-time systems</td></tr>
+                <tr><td><b>Prevent</b></td><td>design discipline (lock order)</td><td>OS kernels, careful applications</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Prevention and avoidance are not always possible — maximum needs are unknown, code comes from third parties. Detection lets the system run at full speed and pay only when a deadlock really happens.</div>
+              <div><b>Practical use</b>Two bookings, transfers or order updates that lock the same two rows in opposite order — the database notices and asks one to retry. Application code must therefore be ready to <b>retry a failed transaction</b>.</div>
+              <div><b>In a real system</b>MySQL InnoDB detects immediately and rolls back the cheaper transaction: <code>ERROR 1213: Deadlock found when trying to get lock; try restarting transaction</code>. PostgreSQL waits <code>deadlock_timeout</code> (1 s by default), then checks and cancels one transaction with "deadlock detected". Linux reports tasks "blocked for more than 120 seconds" but leaves recovery to you: <code>kill -9 &lt;pid&gt;</code>, Force Quit on macOS, End task in Windows Task Manager.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Using Need in the detection algorithm.</b> Detection uses the <b>current Request</b>; Need (Max − Allocation) is the banker's avoidance check.</li>
+              <li><b>GATE 2006 labelled "GATE 2019".</b> The notebook's p.58 heading was wrong; the question is from GATE CS 2006 (p.49 had it right).</li>
+              <li><b>"Abort all deadlocked processes" is the only recovery.</b> Aborting one victim at a time (re-checking after each) usually loses much less work — compare the policies in Lab 1.</li>
+              <li><b>Forgetting starvation in recovery.</b> If the same process is always the cheapest victim it may never finish; count its rollbacks.</li>
+              <li><b>"Detection prevents deadlock."</b> It lets deadlock happen and then breaks it.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Single instances: cycle in the wait-for graph ⇒ deadlock.</li>
+              <li>Several instances: safety-style check with Request ≤ Work; leftovers are deadlocked.</li>
+              <li>Recovery: abort all, abort one at a time (cheapest victim), or pre-empt and roll back.</li>
+              <li>GATE 2006: with all units allocated, the system escapes only if X<sub>p</sub> + X<sub>q</sub> ≥ min Y<sub>k</sub> (k ≠ p, q).</li>
+              <li>Databases detect and roll back; desktop OSes ignore (ostrich).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Answers are reproduced by the labs.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2006","q":"n processes share a resource type; all units are currently allocated. Process i holds X<sub>i</sub> and requests Y<sub>i</sub> more. Exactly two processes p and q have Y<sub>p</sub> = Y<sub>q</sub> = 0. Which condition guarantees that the system is not approaching a deadlock?","options":["min(X<sub>p</sub>, X<sub>q</sub>) &lt; max<sub>k≠p,q</sub> Y<sub>k</sub>","X<sub>p</sub> + X<sub>q</sub> ≥ min<sub>k≠p,q</sub> Y<sub>k</sub>","max(X<sub>p</sub>, X<sub>q</sub>) &gt; 1","min(X<sub>p</sub>, X<sub>q</sub>) &gt; 1"],"answer":1,"solution":["p and q can finish (they want nothing more) and release X<sub>p</sub> + X<sub>q</sub> units — the only free units there will be.","Someone else can then run only if one waiting request fits: X<sub>p</sub> + X<sub>q</sub> ≥ min Y<sub>k</sub>.","Notes example: each holds 1, requests 3, 4, 0, 0, 5 → 1 + 1 = 2 &lt; 3 → stuck. Try it in Lab 2."]},
+ {"exam":"GATE CS","label":"GATE CS (year not verified)","q":"Three resource types X, Y, Z with 5 units each, shared by P0, P1, P2. Allocation: P0 1 2 1, P1 2 0 1, P2 2 2 1. Each process then requests: P0 1 0 3, P1 0 1 2, P2 1 2 0, and releases everything when done. Which process finishes last?","options":["P0","P1","P2","None — the system is deadlocked"],"answer":2,"solution":["Available = 5 5 5 − 5 4 3 = 0 1 2. Only P1's request 0 1 2 fits → P1 finishes: 0 1 2 + 2 0 1 = 2 1 3.","P0's 1 0 3 now fits → 2 1 3 + 1 2 1 = 3 3 4. Then P2 (1 2 0) finishes <b>last</b>. (Lab 1, third example.)"]},
+ {"exam":"Practice","label":"Practice","q":"In the multi-instance deadlock detection algorithm, a process Pi can be marked finished when","options":["Need<sub>i</sub> ≤ Work","Request<sub>i</sub> ≤ Work","Max<sub>i</sub> ≤ Work","Allocation<sub>i</sub> ≤ Work"],"answer":1,"solution":["Detection uses the <b>current request</b>. Need = Max − Allocation is for avoidance (banker)."]},
+ {"exam":"Practice","label":"Practice","q":"Textbook example: Allocation P0 0 1 0, P1 2 0 0, P2 3 0 3, P3 2 1 1, P4 0 0 2; Request P0 0 0 0, P1 2 0 2, P2 0 0 1, P3 1 0 0, P4 0 0 2; Available 0 0 0. Which processes are deadlocked?","options":["None","P1 and P2 only","P1, P2, P3 and P4","All five"],"answer":2,"solution":["P0 asks for nothing → finishes → Work = 0 1 0. Nobody else fits (each needs some A or C). So P1–P4 are deadlocked. (Lab 1, second example.)"]},
+ {"exam":"Practice","label":"Practice","q":"Which victim-selection rule tends to lose the least work when breaking a deadlock?","options":["Abort all deadlocked processes","Abort the process that has run the longest","Abort processes one at a time, choosing the cheapest each time","Restart the computer"],"answer":2,"solution":["Aborting one cheap victim at a time and re-checking usually frees the cycle with the least lost work. Compare policies in Lab 1."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"When a database finds two transactions waiting for each other, it usually","options":["waits until one finishes","rolls back one of the transactions (the victim)","shuts down","grants both locks"],"answer":1,"solution":["It breaks the cycle by rolling back a victim; the application retries it (MySQL error 1213)."]},
+ {"exam":"Practice","label":"Practice","q":"The approach used by most general-purpose operating systems for application deadlocks is","options":["prevention","avoidance","detection and automatic recovery","ignoring the problem (ostrich algorithm)"],"answer":3,"solution":["Linux, Windows and macOS leave it to the user (force quit / kill)."]},
+ {"exam":"Practice","label":"Practice","q":"With single-instance resources, deadlock detection reduces to","options":["finding a cycle in the wait-for graph","running the banker's algorithm with Max","counting free instances","sorting processes by priority"],"answer":0,"solution":["Pi → Pj when Pi waits for Pj; a cycle ⇔ deadlock."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var B = [["Run freely", 20], ["Detect: any cycle?", 190], ["Pick a victim", 360], ["Abort / roll back", 520]], g = "";
+            B.forEach(function (b, i) {
+              g += '<g class="dt-a" style="animation-delay:' + (0.3 + i * 0.9).toFixed(1) + 's"><rect x="' + b[1] + '" y="60" width="140" height="56" rx="12" class="' + (i === 1 ? "dt-on" : "dt-box") + '"/><text x="' + (b[1] + 70) + '" y="93" text-anchor="middle" style="font-weight:700;font-size:13px">' + b[0] + "</text>" +
+                (i < 3 ? '<path d="M' + (b[1] + 142) + " 88 L" + (B[i + 1][1] - 4) + ' 88" class="dt-arrow" marker-end="url(#dt-ar)"/>' : "") + "</g>";
+            });
+            g += '<g class="dt-a" style="animation-delay:3.9s"><path d="M590 118 C590 190 90 190 90 120" class="dt-arrow" marker-end="url(#dt-ar)"/><text x="340" y="200" text-anchor="middle" class="dt-muted">repeat — detection again until no deadlock is left</text></g>' +
+              '<text x="260" y="40" class="dt-muted">no cycle → keep running</text>' +
+              '<defs><marker id="dt-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--muted)"/></marker></defs>';
+            document.getElementById("dt-hero").innerHTML += g;
+          })();
+
+          /* detection (Request instead of Need) + recovery by aborting victims until no deadlock */
+function detectRecover(avail, alloc, req, policy) {
+  var n = alloc.length, m = avail.length, aborted = alloc.map(function () { return false; }), ev = [], round = 0, firstDead = null, finishedSeq = [];
+  function le(a, b) { for (var k = 0; k < m; k++) if (a[k] > b[k]) return false; return true; }
+  var work0 = avail.slice();
+  for (;;) {
+    round++;
+    var work = work0.slice(), fin = alloc.map(function (r, i) { return aborted[i] || r.every(function (x) { return x === 0; }) && false; }), i = 0, since = 0, seq = [];
+    aborted.forEach(function (a, k) { if (a) fin[k] = true; });
+    ev.push({ t: "start", round: round, work: work.slice() });
+    var live = fin.filter(function (f) { return !f; }).length;
+    while (seq.length < live && since < n) {
+      if (!fin[i]) {
+        var ok = le(req[i], work), e = { t: "chk", p: i, ok: ok, work: work.slice() };
+        if (ok) { fin[i] = true; seq.push(i); work = work.map(function (w, k) { return w + alloc[i][k]; }); e.after = work.slice(); since = 0; } else since++;
+        ev.push(e);
+      } else since++;
+      i = (i + 1) % n;
+    }
+    var dead = []; for (var k = 0; k < n; k++) if (!fin[k]) dead.push(k);
+    if (round === 1) { firstDead = dead.slice(); finishedSeq = seq.slice(); }
+    if (!dead.length) { ev.push({ t: "end", seq: seq }); break; }
+    ev.push({ t: "dead", dead: dead.slice() });
+    if (policy === "none") break;
+    var victims;
+    if (policy === "all") victims = dead.slice();
+    else if (policy === "fewest") { victims = [dead.slice().sort(function (a, b) { var sa = alloc[a].reduce(function (x, y) { return x + y; }, 0), sb = alloc[b].reduce(function (x, y) { return x + y; }, 0); return sa - sb || a - b; })[0]]; }
+    else victims = [dead[dead.length - 1]]; /* lowest priority = highest index */
+    victims.forEach(function (v) { aborted[v] = true; work0 = work0.map(function (w, k) { return w + alloc[v][k]; }); });
+    ev.push({ t: "abort", victims: victims, work: work0.slice() });
+    if (round > n + 1) break;
+  }
+  return { ev: ev, firstDead: firstDead, seq: finishedSeq, aborted: aborted.map(function (a, i) { return a ? i : -1; }).filter(function (i) { return i >= 0; }) };
+}
+
+
+          var PRE = {
+            tb: { R: ["A", "B", "C"], avail: [0, 0, 0], alloc: [[0, 1, 0], [2, 0, 0], [3, 0, 3], [2, 1, 1], [0, 0, 2]], req: [[0, 0, 0], [2, 0, 2], [0, 0, 0], [1, 0, 0], [0, 0, 2]] },
+            tb2: { R: ["A", "B", "C"], avail: [0, 0, 0], alloc: [[0, 1, 0], [2, 0, 0], [3, 0, 3], [2, 1, 1], [0, 0, 2]], req: [[0, 0, 0], [2, 0, 2], [0, 0, 1], [1, 0, 0], [0, 0, 2]] },
+            g: { R: ["X", "Y", "Z"], avail: [0, 1, 2], alloc: [[1, 2, 1], [2, 0, 1], [2, 2, 1]], req: [[1, 0, 3], [0, 1, 2], [1, 2, 0]] }
+          };
+          var S, run, st = null, pol = document.getElementById("dt-pol");
+          function clone(o) { return JSON.parse(JSON.stringify(o)); }
+          function vec(a) { return a.join(" "); }
+          function compute() { run = detectRecover(S.avail, S.alloc, S.req, pol.value); if (st) st.reset(); }
+          function stateAt(k) {
+            var finOrder = {}, cnt = 0, aborted = {}, dead = [], cur = null, work = S.avail.slice(), msg = null;
+            for (var e = 0; e < k; e++) {
+              var x = run.ev[e]; cur = x;
+              if (x.t === "start") { finOrder = {}; cnt = 0; dead = []; work = x.work.slice(); }
+              if (x.t === "chk") { if (x.ok) { finOrder[x.p] = ++cnt; work = x.after.slice(); } }
+              if (x.t === "dead") dead = x.dead.slice();
+              if (x.t === "abort") { x.victims.forEach(function (v) { aborted[v] = true; }); dead = []; work = x.work.slice(); }
+            }
+            return { finOrder: finOrder, aborted: aborted, dead: dead, cur: cur, work: work };
+          }
+          function table(k) {
+            var s = stateAt(k), m = S.R.length, edit = k === 0;
+            var h = '<tr><th class="grp"></th><th class="grp" colspan="' + m + '">Allocation</th><th class="grp" colspan="' + m + '">Request</th><th class="grp">done</th></tr><tr><th>Process</th>';
+            for (var g = 0; g < 2; g++) h += S.R.map(function (r) { return "<th>" + esc(r) + "</th>"; }).join("");
+            h += "<th>#</th></tr>";
+            S.alloc.forEach(function (row, i) {
+              var c = s.cur, cls = s.aborted[i] ? "abort" : c && c.t === "chk" && c.p === i ? (c.ok ? "yes" : "chk") : s.dead.indexOf(i) >= 0 ? "dead" : s.finOrder[i] ? "fin" : "";
+              h += '<tr class="' + cls + '"><th>P' + i + "</th>";
+              ["alloc", "req"].forEach(function (key) { S[key][i].forEach(function (v, j) { h += "<td>" + (edit ? '<input type="number" min="0" max="9" value="' + v + '" data-k="' + key + '" data-i="' + i + '" data-j="' + j + '" aria-label="P' + i + " " + key + " " + esc(S.R[j]) + '">' : v) + "</td>"; }); });
+              h += '<td class="ord">' + (s.aborted[i] ? "✕" : s.finOrder[i] || "") + "</td></tr>";
+            });
+            h += "<tr><th>Available</th>" + S.avail.map(function (v, j) { return "<td>" + (edit ? '<input type="number" min="0" max="9" value="' + v + '" data-k="avail" data-j="' + j + '" aria-label="available ' + esc(S.R[j]) + '">' : v) + "</td>"; }).join("") + '<td colspan="' + (m + 1) + '"></td></tr>';
+            document.getElementById("dt-tab").innerHTML = h;
+            return s;
+          }
+          function render(k) {
+            var s = table(k), log = document.getElementById("dt-log"), x = k > 0 ? run.ev[k - 1] : null;
+            var vh = "<div>Work now<b>" + vec(s.work) + "</b></div>";
+            if (k === run.ev.length) {
+              vh += '<div class="' + (run.firstDead.length ? "bad" : "ok") + '">First detection<b>' + (run.firstDead.length ? "deadlocked: " + run.firstDead.map(function (i) { return "P" + i; }).join(", ") : "no deadlock") + "</b></div>";
+              if (run.aborted.length) vh += '<div class="bad">Victims aborted<b>' + run.aborted.map(function (i) { return "P" + i; }).join(", ") + "</b></div>";
+            }
+            document.getElementById("dt-vec").innerHTML = vh;
+            if (!x) { log.innerHTML = "Edit the tables if you like (only at step 0), then press <b>Step ▸</b>. Work starts as Available = <b>" + vec(S.avail) + "</b>."; return; }
+            if (x.t === "start") log.innerHTML = "<b>Detection run " + x.round + ":</b> Work = " + vec(x.work) + (x.round > 1 ? " (Available plus what the victims released)" : "") + ".";
+            else if (x.t === "chk") log.innerHTML = "Is Request(P" + x.p + ") = " + vec(S.req[x.p]) + " ≤ Work = " + vec(x.work) + "? " + (x.ok ? '<b style="color:var(--ok)">Yes</b> — assume P' + x.p + " finishes and releases " + vec(S.alloc[x.p]) + ": Work = <b>" + vec(x.after) + "</b>." : '<b style="color:var(--warm)">No</b> — it has to wait.');
+            else if (x.t === "dead") log.innerHTML = '<span class="ps-bad">No remaining request can be met: ' + x.dead.map(function (i) { return "P" + i; }).join(", ") + " are DEADLOCKED.</span>" + (pol.value === "none" ? " (Detect-only policy: we stop here.)" : "");
+            else if (x.t === "abort") log.innerHTML = "<b>Recovery:</b> abort " + x.victims.map(function (v) { return "P" + v + " (holds " + vec(S.alloc[v]) + ")"; }).join(", ") + ". Its resources return: Available becomes <b>" + vec(x.work) + "</b>. Run detection again.";
+            else if (x.t === "end") log.innerHTML = "<b>No deadlock" + (run.aborted.length ? " left" : "") + ".</b> Finishing order: " + x.seq.map(function (i) { return "P" + i; }).join(" → ") + (run.aborted.length ? " (victims " + run.aborted.map(function (i) { return "P" + i; }).join(", ") + " must be restarted)." : ".");
+          }
+          function load(k) { S = clone(PRE[k]); compute(); }
+          load("tb");
+          st = new CS.Stepper(document.getElementById("dt-step"), { total: function () { return run.ev.length; }, render: render, speed: 1000 });
+          document.getElementById("dt-pre").addEventListener("change", function () { load(this.value); });
+          pol.addEventListener("change", compute);
+          document.getElementById("dt-tab").addEventListener("input", function (e) {
+            var k = e.target.getAttribute("data-k"); if (!k || e.target.value === "") return;
+            var v = Math.max(0, Math.min(9, Math.round(Number(e.target.value)))); if (!isFinite(v)) return;
+            var j = Number(e.target.getAttribute("data-j"));
+            if (k === "avail") S.avail[j] = v; else S[k][Number(e.target.getAttribute("data-i"))][j] = v;
+            compute();
+            var f = document.querySelector('#dt-tab input[data-k="' + k + '"]' + (k === "avail" ? "" : '[data-i="' + e.target.getAttribute("data-i") + '"]') + '[data-j="' + j + '"]'); if (f) f.focus();
+          });
+
+          /* ---------- Lab 2: GATE 2006 ---------- */
+          var G = { X: [1, 1, 1, 1, 1], Y: [3, 4, 0, 0, 5] };
+          function g6Table() {
+            document.getElementById("g6-tab").innerHTML = "<tr><th></th>" + G.X.map(function (x, i) { return "<th>P" + (i + 1) + "</th>"; }).join("") + "</tr>" +
+              "<tr><th>holds X</th>" + G.X.map(function (x, i) { return '<td><input type="number" min="0" max="9" value="' + x + '" data-g="X" data-i="' + i + '" aria-label="P' + (i + 1) + ' holds"></td>'; }).join("") + "</tr>" +
+              "<tr><th>requests Y</th>" + G.Y.map(function (y, i) { return '<td><input type="number" min="0" max="9" value="' + y + '" data-g="Y" data-i="' + i + '" aria-label="P' + (i + 1) + ' requests"></td>'; }).join("") + "</tr>";
+          }
+          function g6() {
+            var n = G.X.length, alloc = G.X.map(function (x) { return [x]; }), req = G.Y.map(function (y) { return [y]; });
+            var r = detectRecover([0], alloc, req, "none"), zero = G.Y.map(function (y, i) { return y === 0 ? i : -1; }).filter(function (i) { return i >= 0; });
+            var others = G.Y.map(function (y, i) { return y > 0 ? y : null; }).filter(function (y) { return y !== null; });
+            var freed = zero.reduce(function (a, i) { return a + G.X[i]; }, 0), mn = others.length ? Math.min.apply(null, others) : 0;
+            var h = "<div>Processes with Y = 0<b>" + (zero.length ? zero.map(function (i) { return "P" + (i + 1); }).join(", ") : "none") + "</b></div>";
+            if (zero.length === 2) h += "<div>X<sub>p</sub> + X<sub>q</sub> vs min Y<sub>k</sub><b>" + freed + (freed >= mn ? " ≥ " : " &lt; ") + mn + "</b></div>";
+            h += '<div class="' + (r.firstDead.length ? "bad" : "ok") + '">Simulation (all units allocated)<b>' + (r.firstDead.length ? "stuck: " + r.firstDead.map(function (i) { return "P" + (i + 1); }).join(", ") : "everyone finishes") + "</b></div>";
+            document.getElementById("g6-out").innerHTML = h;
+            document.getElementById("g6-log").innerHTML = (zero.length !== 2 ? "The GATE question assumes exactly two processes with Y = 0; the simulation still works for any numbers. " : "") +
+              "Free units at the start: 0 (all allocated). Finishing order found: " + (r.seq.length ? r.seq.map(function (i) { return "P" + (i + 1); }).join(" → ") : "nobody") + "." +
+              (zero.length === 2 ? " The formula predicts <b>" + (freed >= mn ? "no deadlock" : "deadlock") + "</b> — " + (((freed >= mn) === !r.firstDead.length) ? "and the simulation agrees." : "the formula only promises that one more process can run; the full simulation shows what happens after that.") : "");
+          }
+          document.getElementById("g6-tab").addEventListener("input", function (e) {
+            var k = e.target.getAttribute("data-g"); if (!k || e.target.value === "") return;
+            var v = Math.max(0, Math.min(9, Math.round(Number(e.target.value)))); if (!isFinite(v)) return;
+            G[k][Number(e.target.getAttribute("data-i"))] = v; g6();
+          });
+          document.getElementById("g6-add").addEventListener("click", function () { if (G.X.length >= 7) return; G.X.push(1); G.Y.push(2); g6Table(); g6(); });
+          document.getElementById("g6-del").addEventListener("click", function () { if (G.X.length <= 2) return; G.X.pop(); G.Y.pop(); g6Table(); g6(); });
+          document.getElementById("g6-nb").addEventListener("click", function () { G = { X: [1, 1, 1, 1, 1], Y: [3, 4, 0, 0, 5] }; g6Table(); g6(); });
+          g6Table(); g6();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

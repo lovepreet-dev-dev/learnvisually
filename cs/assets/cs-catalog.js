@@ -210,8 +210,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "deadlock-detection-recovery",
    "title": "Deadlock Detection & Recovery",
-   "summary": "",
-   "built": false
+   "summary": "Detection with a Request matrix, victim policies for recovery, and the GATE 2006 condition with your own numbers.",
+   "built": true
   },
   {
    "subject": "os",
