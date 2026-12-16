@@ -69,8 +69,8 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (fa4edc5) dbms/deadlock-wait-die-wound-wait — Wait-Die & Wound-Wait (dbms4)
 - [x] (9911668) dbms/log-based-recovery — Log-based Recovery (dbms4)
 - [x] (90d3abc) dbms/isolation-levels-mvcc — Isolation Levels & MVCC (dbms4)
-- [ ] dbms/indexing-bplus-trees — Indexing & B+ Trees (syllabus)
-- [x] (HASHC) dbms/hashing — Hashing (syllabus)
+- [x] (8c2004b) dbms/indexing-bplus-trees — Indexing & B+ Trees (syllabus)
+- [x] (bf5ea60) dbms/hashing — Hashing (syllabus)
 - [ ] dbms/query-processing-join-cost — Query Processing & Join Cost (syllabus, GATE PYQs 5250 5278 4995 7395; added R8)
 
 ## Algorithms
