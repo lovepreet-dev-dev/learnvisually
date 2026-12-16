@@ -49,7 +49,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (0da5cfc) dbms/relational-model-keys — Relational Model & Keys (dbms2)
 - [x] (6ca57b5) dbms/foreign-keys-integrity — Foreign Keys & Integrity (dbms2)
 - [x] (3ce2806) dbms/relational-algebra — Relational Algebra (dbms3)
-- [ ] dbms/joins-division — Joins & Division (dbms3)
+- [x] dbms/joins-division — Joins & Division (dbms3)
 - [ ] dbms/tuple-relational-calculus — Tuple Relational Calculus (syllabus)
 - [x] (1055da3) dbms/sql-basics — SQL Basics (dbms3)
 - [ ] dbms/sql-joins — SQL Joins (dbms3)

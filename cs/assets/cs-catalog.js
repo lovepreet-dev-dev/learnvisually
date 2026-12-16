@@ -357,8 +357,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "joins-division",
    "title": "Joins & Division",
-   "summary": "",
-   "built": false
+   "summary": "Step through θ, equi, natural and outer joins pair by pair (NULL rows appear), tick the ÷ checklist; 21 GATE PYQs 1996–2024.",
+   "built": true
   },
   {
    "subject": "dbms",

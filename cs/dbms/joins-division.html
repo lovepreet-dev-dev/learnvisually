@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joins &amp; Division — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Joins and division made visual: step through θ, equi, natural and outer joins on tables you edit, watch NULL rows appear, and tick the division checklist — with every GATE question on joins and ÷." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/joins-division.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Joins &amp; Division — DBMS | Learn Visually" />
+    <meta property="og:description" content="Joins and division made visual: step through θ, equi, natural and outer joins on tables you edit, watch NULL rows appear, and tick the division checklist — with every GATE question on joins and ÷." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/joins-division.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Joins &amp; Division — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Joins and division made visual: step through θ, equi, natural and outer joins on tables you edit, watch NULL rows appear, and tick the division checklist — with every GATE question on joins and ÷." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/dbms/joins-division.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .jd-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1; }
+      .jd-head { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+      .jd-ghost { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .jd-b { font-weight: 700; font-size: 13px; } .jd-s { font-size: 12.5px; } .jd-m { fill: var(--muted) !important; font-size: 12px; }
+      .jd-null { fill: var(--danger) !important; font-weight: 700; font-size: 12.5px; }
+      .jd-line { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-dasharray: 260; stroke-dashoffset: 260; animation: jdDraw 7s ease infinite; }
+      .jd-line.n { stroke: var(--danger); stroke-dasharray: 5 4; animation: jdFade 7s ease infinite; opacity: 0; }
+      .jd-d2 { animation-delay: .5s; } .jd-d3 { animation-delay: 1s; } .jd-d4 { animation-delay: 1.6s; }
+      @keyframes jdDraw { 0% { stroke-dashoffset: 260; } 30%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 260; } }
+      @keyframes jdFade { 0%, 30% { opacity: 0; } 45%, 88% { opacity: 1; } 100% { opacity: 0; } }
+      .jd-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .jd-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .cs-lab .jd-row select { width: auto; min-width: min(15em, 100%); max-width: 100%; }
+      .cs-lab .jd-row input[type=text] { width: 18em; max-width: 100%; }
+      .jd-row select, .jd-row input[type=text] { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .jd-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .jd-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px; }
+      .jd-inputs label { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 4px; }
+      .jd-inputs input { width: 9em; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .jd-inputs textarea { width: 100%; box-sizing: border-box; min-height: 7.5em; font-family: var(--mono); font-size: .85rem; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+      .jd-tables { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+      .cs-lab table.jd-t { width: auto; }
+      .jd-t { border-collapse: collapse; font-size: .88rem; }
+      .jd-t caption { font-weight: 700; text-align: left; padding: 4px 0; font-family: var(--mono); }
+      .jd-t th, .jd-t td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; font-family: var(--mono); }
+      .jd-t th { background: var(--surface-sunk); text-transform: none; letter-spacing: 0; color: var(--ink); font-size: .85rem; }
+      .jd-t td.nul { color: var(--danger); font-style: italic; }
+      .jd-t tr.cur td { background: var(--warm-soft); outline: 2px solid var(--warm); outline-offset: -2px; }
+      .jd-t tr.new td { background: var(--accent-soft); }
+      .jd-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 6px 0; }
+      .jd-sum { font-weight: 600; margin: 8px 0; }
+      .jd-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .jd-tab th, .jd-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .jd-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="joins-division">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 9</div>
+        <h1>Joins &amp; Division</h1>
+        <p class="page-lead">Joins glue two tables together along a matching column; division answers every "who did <i>all</i> of these?" question.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the office ID-card printer</h2>
+            <div class="cs-story">
+              <p>HR keeps one sheet of employees — Varun, Amrit, Ravi, Nitin — each with a department code like D1 or D2. Admin keeps another sheet that says D1 = IT on the Delhi floor, D2 = HR in Bombay. The ID card needs the name <i>and</i> the department name. Someone has to sit with both sheets and match the codes: that matching is a <b>join</b>.</p>
+              <p>Nitin joined yesterday and has no department yet. If the printer only prints matched people, Nitin gets no card — that is an <b>inner join</b>. If it prints everyone and leaves the department blank for Nitin, that is a <b>left outer join</b>, and the blank is NULL.</p>
+              <p>At the year-end party, HR wants the people who finished <i>all three</i> safety trainings. "All" is the hard word: you must tick every training for every person. That checklist is <b>division ÷</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="jd-hero" viewBox="0 0 700 270" role="img" aria-labelledby="jd-hero-t">
+                <title id="jd-hero-t">Emp table on the left, Dept table on the right. Lines connect each employee to the department with the same dept_no. Nitin has no department, so his line ends at a dashed NULL box.</title>
+              </svg>
+              <figcaption>A join draws a line between rows whose common column matches. Rows with no line are dropped by an <b>inner</b> join and kept with <b>NULL</b> by an <b>outer</b> join.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-join">
+            <h2>Lab — Join or divide two tables, pair by pair</h2>
+            <p>Edit the tables (first line = column names, then one row per line; write <code>NULL</code> for a missing value). Pick the operation, press <b>Run</b>, then step: every step names the two rows being compared and says why they joined or not. For ÷ the steps are a tick-list for each candidate.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="jd-row">
+                <label>Preset <select id="jd-pre">
+                  <option value="emp">Notes: Emp ⟕ Dept (Nitin has no dept)</option>
+                  <option value="g15">GATE 2015: full outer join R1 ⟗ R2</option>
+                  <option value="g24">GATE 2024: equi-join, then B &lt; C</option>
+                  <option value="theta">Notes: θ-join R1.C &gt; R2.C</option>
+                  <option value="g12">GATE 2012: (A ∪ B) ⋈ C with OR</option>
+                  <option value="two">Notes: natural join on two common columns</option>
+                  <option value="g17">GATE 2017: CR ÷ T1</option>
+                  <option value="task">Notes: student ÷ task</option>
+                </select></label>
+              </div>
+              <div class="jd-inputs">
+                <div><label>Left table name <input type="text" id="jd-ln" value="R"></label><textarea id="jd-l" aria-label="Left table rows" spellcheck="false"></textarea></div>
+                <div><label>Right table name <input type="text" id="jd-rn" value="S"></label><textarea id="jd-r" aria-label="Right table rows" spellcheck="false"></textarea></div>
+              </div>
+              <div class="jd-row">
+                <label>Operation <select id="jd-op">
+                  <option value="theta">⋈θ theta / equi join (condition)</option>
+                  <option value="natural">⋈ natural join</option>
+                  <option value="left">⟕ left outer join (natural)</option>
+                  <option value="right">⟖ right outer join (natural)</option>
+                  <option value="full">⟗ full outer join (natural)</option>
+                  <option value="div">÷ division (left ÷ right)</option>
+                </select></label>
+                <label id="jd-argl">Condition <input type="text" id="jd-arg" placeholder="R.A = S.A AND B < C"></label>
+                <button type="button" id="jd-run">Run</button>
+              </div>
+              <p class="jd-err" id="jd-err" aria-live="polite"></p>
+              <div class="cs-scroll"><div class="jd-tables" id="jd-tables"></div></div>
+              <p class="jd-sum" id="jd-sum"></p>
+              <div id="jd-step"></div>
+              <div class="cs-log" id="jd-log" aria-live="polite"></div>
+            </div>
+            <p style="font-size:.9rem;color:var(--muted)">Conditions: <code>R.A = S.A</code>, <code>R1.C &gt; R2.C</code>, <code>A.Id &gt; 40 OR C.Id &lt; 15</code> (operators = != &lt; &lt;= &gt; &gt;=; AND binds tighter than OR). Write Table.column when both tables have that column. Natural and outer joins match on all columns with the same name.</p>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · A join = × then σ</h3><p>R ⋈<sub>θ</sub> S is σ<sub>θ</sub>(R × S): pair every row with every row, keep the pairs that pass the condition. The join just does it in one step, and a real database does it without building the whole ×.</p></div>
+              <div class="cs-idea"><h3>2 · Theta and equi joins</h3><p>θ can be any comparison (&lt;, ≥, ≠ …). When it uses only "=", it is an <b>equi-join</b>. Both keep <b>both</b> copies of the compared columns: R.C and S.C.</p></div>
+              <div class="cs-idea"><h3>3 · Natural join</h3><p>No condition is written. It matches on <b>every</b> column with the same name and keeps that column once. Two common columns B and C → both must be equal. No common column → it becomes ×.</p></div>
+              <div class="cs-idea"><h3>4 · Outer joins keep the leftovers</h3><p>Inner joins drop rows without a partner (dangling tuples). ⟕ keeps all left rows, ⟖ all right rows, ⟗ both — the missing side is filled with NULL.</p></div>
+              <div class="cs-idea"><h3>5 · How many rows?</h3><p>R ⋈ S has 0 to |R|·|S| rows. If the join column is a <b>key</b> of S, each R row meets at most one S row → at most |R|. Add a foreign key from R to S and it is exactly |R|.</p></div>
+              <div class="cs-idea"><h3>6 · Division answers "all"</h3><p>R(A, B) ÷ S(B) = the A values that appear in R with <b>every</b> B of S. Extra B values do not hurt; one missing B knocks the A value out.</p></div>
+              <div class="cs-idea"><h3>7 · ÷ without ÷</h3><p>R ÷ S = π<sub>A</sub>(R) − π<sub>A</sub>((π<sub>A</sub>(R) × S) − R). Build every pair that <i>should</i> exist, subtract what does exist, and remove anyone with a missing pair.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Which join keeps what?</h3>
+            <div class="cs-scroll">
+              <table class="jd-tab">
+                <tr><th>Join</th><th>Condition</th><th>Common column in output</th><th>Rows without a partner</th></tr>
+                <tr><td>× Cartesian product</td><td>none</td><td>twice (R.C, S.C)</td><td>— every pair is kept</td></tr>
+                <tr><td>⋈<sub>θ</sub> theta join</td><td>any comparison</td><td>twice</td><td>dropped</td></tr>
+                <tr><td>equi-join</td><td>only =</td><td>twice</td><td>dropped</td></tr>
+                <tr><td>⋈ natural join</td><td>automatic: all same-name columns equal</td><td>once</td><td>dropped</td></tr>
+                <tr><td>⟕ ⟖ ⟗ outer joins</td><td>natural (or a given condition)</td><td>once for natural outer joins</td><td>kept, padded with NULL</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — division the long way (from the notes)</h3>
+            <div class="cs-story">
+              <p>R(student, task) = (Fred, DB1), (Fred, DB2), (Eugene, DB1), (Sarah, DB1), (Sarah, DB2); S(task) = DB1, DB2.</p>
+              <p>T1 = π<sub>student</sub>(R) = {Fred, Eugene, Sarah}. T2 = T1 × S = 6 pairs. T3 = T2 − R = {(Eugene, DB2)} — the one missing pair. T4 = π<sub>student</sub>(T3) = {Eugene}.</p>
+              <p>R ÷ S = T1 − T4 = <b>{Fred, Sarah}</b>. Load "student ÷ task" in the lab: its last step prints the same T1 … T4 counts, computed from your table.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Good design splits data into many tables (no repeated department names in every employee row). Joins put the pieces back together at query time, so data is stored once and still read as one picture.</div>
+              <div><b>Practical use</b>Order + customer + product on an invoice, UPI transaction + bank name, student + marks on a result page — all joins. Outer joins find "customers who never ordered" (the NULL rows). Division-style queries find "students who cleared every subject" or "users who used every feature".</div>
+              <div><b>In a real system</b>MySQL, PostgreSQL and Oracle support <code>JOIN … ON</code>, <code>USING</code>, <code>NATURAL JOIN</code> and <code>LEFT/RIGHT/FULL OUTER JOIN</code> (MySQL has no FULL — use a UNION; SQL Server has no NATURAL JOIN). No database has a ÷ keyword: people write it with <code>NOT EXISTS</code> twice or with <code>GROUP BY … HAVING COUNT(*) = (SELECT COUNT(*) …)</code>. Inside, the optimiser chooses nested-loop (smaller table outside, GATE 2014), hash join or sort-merge join.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Calling the natural join "lossy".</b> Rows that find no partner are <i>dangling tuples</i>; outer joins keep them. "Lossy" in exams is about decompositions, not the join operator.</li>
+              <li><b>Treating ON and USING as the same.</b> <code>ON</code> takes any condition and keeps both columns; <code>USING(col)</code> names common columns and keeps one copy.</li>
+              <li><b>Thinking databases dropped NATURAL JOIN.</b> MySQL, PostgreSQL and Oracle have it; SQL Server does not. Many teams avoid it because adding a same-named column silently changes the join.</li>
+              <li><b>Joining on only one of two common columns.</b> A natural join compares <i>all</i> same-name columns: R1(A, B, C) ⋈ R2(B, C, D) needs B and C both equal.</li>
+              <li><b>Inventing outer-join rows.</b> In GATE 2015 (1, 5, null) is <i>not</i> in R ⟗ S: A = 1 found a partner, so only (1, 5, 7) appears.</li>
+              <li><b>Reading ÷ as "some".</b> R ÷ S needs every S value. An extra pair (SD took CD too) is fine; one missing pair is not.</li>
+              <li><b>Mixing up the years.</b> The (A ∪ B) ⋈ C question with 7 tuples is GATE 2012, not 2007.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>R ⋈<sub>θ</sub> S = σ<sub>θ</sub>(R × S); equi-join = θ with only "=".</li>
+              <li>Natural join: all same-name columns equal, kept once; none common → ×.</li>
+              <li>Outer joins keep partnerless rows with NULL: ⟕ left, ⟖ right, ⟗ both.</li>
+              <li>Size: 0 … |R|·|S|; join on a key of S → ≤ |R|; plus FK → exactly |R|.</li>
+              <li>R ÷ S = π<sub>A</sub>(R) − π<sub>A</sub>((π<sub>A</sub>(R) × S) − R) — the "for all" operator.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS Dec 2015 (adapted)","year":2015,"q":"Two intermediate results are π<sub>AB</sub>(R ⋈ T) = (1, 2), (3, 2), (5, 6), (7, 8), (9, 8) and π<sub>BC</sub>(S ⋈ T) = (6, 2), (2, 4), (8, 1), (8, 3), (2, 5). How many tuples are in π<sub>AB</sub>(R ⋈ T) ⋈ π<sub>BC</sub>(S ⋈ T)? (The paper gave R, S and T; here the two projections are given directly.)","options":["5","7","9","25"],"answer":2,"solution":["Join on B. B = 2: two AB rows × two BC rows = 4. B = 6: 1 × 1 = 1. B = 8: 2 × 2 = 4.","Total 4 + 1 + 4 = 9 tuples."]},
+ {"exam":"Practice","label":"Practice","q":"R(A, B, C) and S(C, D). R has 6 rows and S has 4 rows. What is the degree (number of columns) of the natural join R ⋈ S, and of the equi-join R ⋈<sub>R.C = S.C</sub> S?","options":["4 and 4","4 and 5","5 and 5","5 and 4"],"answer":1,"solution":["Natural join keeps C once: A, B, C, D → 4.","Equi-join keeps both copies: A, B, R.C, S.C, D → 5."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which SQL join returns all rows of the left table, with NULLs where the right table has no match?","options":["INNER JOIN","LEFT OUTER JOIN","RIGHT OUTER JOIN","CROSS JOIN"],"answer":1,"solution":["LEFT (OUTER) JOIN keeps every left row; unmatched ones get NULL in the right table's columns."]},
+ {"exam":"Practice","label":"Practice","q":"R(A, B) has 10 rows and S(B, C) has 5 rows; B is the primary key of S and R.B is a foreign key referencing S.B (no NULLs). How many rows does R ⟕ S (left outer join) have?","options":["5","10","15","50"],"answer":1,"solution":["Every R row finds exactly one S row (key + foreign key), so the inner join already has 10 rows and the outer join adds nothing.","Answer 10."]},
+ {"exam":"Practice","label":"Practice","q":"Passed(roll, subject) lists which subject each student cleared; Subjects(subject) lists all 5 subjects. Which expression gives the students who cleared every subject?","options":["Passed ÷ Subjects","Subjects ÷ Passed","π<sub>roll</sub>(Passed ⋈ Subjects)","π<sub>roll</sub>(Passed) − π<sub>roll</sub>(Passed)"],"answer":0,"solution":["\"Every subject\" is division: the roll numbers that appear in Passed with all rows of Subjects.","C would list students who cleared at least one subject."]},
+ {"exam":"Practice","label":"Practice","q":"R(A, B) = (1, x), (2, y) and S(B, C) = (y, 5), (z, 6). How many rows are in the full outer join R ⟗ S?","options":["1","2","3","4"],"answer":2,"solution":["(2, y, 5) matches. (1, x, NULL) keeps the left leftover, (NULL, z, 6) the right leftover.","3 rows."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        var JD = (function () {
+          function parseVal(s) { s = s.trim(); if (/^'.*'$|^".*"$/.test(s)) return s.slice(1, -1); if (/^(null|-|–)$/i.test(s) || s === "") return null; if (!isNaN(+s)) return +s; return s; }
+          function parseTable(name, text) {
+            if (!/^[A-Za-z_]\w*$/.test(name)) throw new Error("Table name \"" + name + "\" — use letters, digits and _ only.");
+            var lines = text.split(/\n/).map(function (l) { return l.trim(); }).filter(function (l) { return l; });
+            if (!lines.length) throw new Error(name + ": write the column names on the first line.");
+            var cols = lines[0].split(",").map(function (c) { return c.trim(); });
+            if (cols.some(function (c) { return !/^[A-Za-z_][\w#]*$/.test(c); })) throw new Error(name + ": column names must be single words (letters, digits, _).");
+            if (new Set(cols).size !== cols.length) throw new Error(name + ": a column name appears twice.");
+            var rows = [], seen = {};
+            lines.slice(1).forEach(function (l, i) {
+              var v = l.split(",").map(parseVal);
+              if (v.length !== cols.length) throw new Error(name + " row " + (i + 1) + " has " + v.length + " values but " + cols.length + " columns.");
+              var k = JSON.stringify(v); if (!seen[k]) { seen[k] = 1; rows.push(v); }
+            });
+            return { name: name, cols: cols, rows: rows };
+          }
+          function key(r) { return JSON.stringify(r); }
+          function show(r) { return "(" + r.map(function (v) { return v === null ? "NULL" : v; }).join(", ") + ")"; }
+          // combined column list for θ-joins: {tab, col, label}
+          function combo(L, R) {
+            var out = [];
+            L.cols.forEach(function (c) { out.push({ tab: L.name, col: c, label: R.cols.indexOf(c) >= 0 ? L.name + "." + c : c }); });
+            R.cols.forEach(function (c) { out.push({ tab: R.name, col: c, label: L.cols.indexOf(c) >= 0 ? R.name + "." + c : c }); });
+            return out;
+          }
+          function resolve(cc, ref) {
+            ref = ref.trim();
+            var hits = [];
+            cc.forEach(function (c, i) {
+              if (ref.indexOf(".") > 0) { if (c.tab + "." + c.col === ref) hits.push(i); }
+              else if (c.col === ref) hits.push(i);
+            });
+            if (hits.length === 1) return hits[0];
+            if (hits.length > 1) throw new Error("Column " + ref + " is in both tables — write it as " + cc[hits[0]].tab + "." + ref + " or " + cc[hits[1]].tab + "." + ref + ".");
+            throw new Error("No column " + ref + ". Columns: " + cc.map(function (c) { return c.tab + "." + c.col; }).join(", ") + ".");
+          }
+          function parseCond(cc, s) {
+            if (!s.trim()) throw new Error("Write a join condition, e.g. R.A = S.A.");
+            return s.split(/\s+(?:OR|∨)\s+/i).map(function (part) {
+              return part.split(/\s+(?:AND|∧)\s+/i).map(function (atom) {
+                var m = atom.trim().match(/^(.+?)\s*(<=|>=|!=|<>|≠|≤|≥|=|<|>)\s*(.+)$/);
+                if (!m) throw new Error("Can't read \"" + atom.trim() + "\" — use column op column (or a value).");
+                function side(x) { x = x.trim(); if (/^'.*'$|^".*"$/.test(x) || (x !== "" && !isNaN(+x))) return { v: parseVal(x) }; return { c: resolve(cc, x) }; }
+                return { a: side(m[1]), op: { "<>": "!=", "≠": "!=", "≤": "<=", "≥": ">=" }[m[2]] || m[2], b: side(m[3]), text: atom.trim() };
+              });
+            });
+          }
+          function atomVal(at, r) {
+            var x = "v" in at.a ? at.a.v : r[at.a.c], y = "v" in at.b ? at.b.v : r[at.b.c];
+            if (x === null || y === null) return null; // unknown
+            switch (at.op) { case "=": return x === y; case "!=": return x !== y; case "<": return x < y; case "<=": return x <= y; case ">": return x > y; default: return x >= y; }
+          }
+          function evalCond(C, r) {
+            var why = [], ok = C.some(function (and) {
+              return and.every(function (at) { var v = atomVal(at, r); why.push(at.text + " " + (v === null ? "unknown (NULL)" : v ? "✓" : "✗")); return v === true; });
+            });
+            return { ok: ok, why: why.join(", ") };
+          }
+          // steps: {msg, l, r, out (row count snapshot), st:'new'|'drop'|'', cand}
+          function run(op, L, R, arg) {
+            var out = [], seen = {}, steps = [], cols, name;
+            function add(row) { var k = key(row); if (seen[k]) return false; seen[k] = 1; out.push(row); return true; }
+            function snap(msg, l, r, st) { steps.push({ msg: msg, l: l, r: r, n: out.length, st: st }); }
+            if (op === "theta") {
+              var cc = combo(L, R), C = parseCond(cc, arg);
+              if (L.rows.length * R.rows.length > 300) throw new Error("That is " + L.rows.length * R.rows.length + " pairs — keep it under 300 in this lab.");
+              cols = cc.map(function (c) { return c.label; }); name = L.name + " ⋈θ " + R.name;
+              L.rows.forEach(function (a, i) { R.rows.forEach(function (b, j) {
+                var row = a.concat(b), e = evalCond(C, row);
+                if (e.ok) add(row);
+                snap("Pair " + show(a) + " with " + show(b) + ": " + e.why + " → " + (e.ok ? "<b>joined</b>." : "skipped."), i, j, e.ok ? "new" : "drop");
+              }); });
+              return { name: name, cols: cols, rows: out, steps: steps };
+            }
+            if (op === "div") {
+              var X = L.cols.filter(function (c) { return R.cols.indexOf(c) < 0; });
+              if (R.cols.some(function (c) { return L.cols.indexOf(c) < 0; })) throw new Error("For " + L.name + " ÷ " + R.name + " every column of " + R.name + " must also be a column of " + L.name + ".");
+              if (!X.length) throw new Error(L.name + " needs at least one column that " + R.name + " does not have — that column is the answer.");
+              var xi = X.map(function (c) { return L.cols.indexOf(c); }), yi = R.cols.map(function (c) { return L.cols.indexOf(c); });
+              var have = {}; L.rows.forEach(function (r, i) { have[key(xi.map(function (k) { return r[k]; })) + "|" + key(yi.map(function (k) { return r[k]; }))] = i; });
+              var cand = [], cs = {}; L.rows.forEach(function (r) { var x = xi.map(function (k) { return r[k]; }), k = key(x); if (!cs[k]) { cs[k] = 1; cand.push(x); } });
+              cols = X; name = L.name + " ÷ " + R.name;
+              snap("Candidates = the distinct " + X.join(", ") + " values of " + L.name + ": " + cand.map(show).join(" ") + ". Each one must appear with <b>every</b> row of " + R.name + " (" + R.rows.length + " row" + (R.rows.length === 1 ? "" : "s") + ").", -1, -1, "");
+              cand.forEach(function (x) {
+                var miss = [];
+                R.rows.forEach(function (s, j) {
+                  var hit = have[key(x) + "|" + key(s)];
+                  if (hit === undefined) miss.push(show(s));
+                  snap("Is " + show(x) + " paired with " + show(s) + " in " + L.name + "? " + (hit !== undefined ? "yes ✓" : "<b>no ✗</b>"), hit === undefined ? -1 : hit, j, "", x);
+                });
+                var ok = !miss.length; if (ok) add(x);
+                snap(show(x) + (ok ? " has a ✓ for every row of " + R.name + " → <b>in the answer</b>." : " is missing " + miss.join(", ") + " → left out."), -1, -1, ok ? "new" : "drop", x);
+              });
+              // the textbook formula, computed independently
+              var T1 = cand, T2 = []; T1.forEach(function (x) { R.rows.forEach(function (s) { T2.push([x, s]); }); });
+              var T3 = T2.filter(function (p) { return have[key(p[0]) + "|" + key(p[1])] === undefined; });
+              var T4 = {}; T3.forEach(function (p) { T4[key(p[0])] = 1; });
+              var T5 = T1.filter(function (x) { return !T4[key(x)]; });
+              var formula = { t1: T1.length, t2: T2.length, t3: T3.length, t4: Object.keys(T4).length, t5: T5.map(show) };
+              return { name: name, cols: cols, rows: out, steps: steps, formula: formula };
+            }
+            // natural family
+            var common = L.cols.filter(function (c) { return R.cols.indexOf(c) >= 0; });
+            var li = common.map(function (c) { return L.cols.indexOf(c); }), ri = common.map(function (c) { return R.cols.indexOf(c); });
+            var rOnly = R.cols.map(function (c, k) { return k; }).filter(function (k) { return L.cols.indexOf(R.cols[k]) < 0; });
+            cols = L.cols.concat(rOnly.map(function (k) { return R.cols[k]; }));
+            name = L.name + " " + { natural: "⋈", left: "⟕", right: "⟖", full: "⟗" }[op] + " " + R.name;
+            if (L.rows.length * R.rows.length > 300) throw new Error("That is " + L.rows.length * R.rows.length + " pairs — keep it under 300 in this lab.");
+            if (!common.length) snap("No common column, so the natural join compares nothing and becomes a Cartesian product.", -1, -1, "");
+            else snap("Common column" + (common.length > 1 ? "s" : "") + ": <b>" + common.join(", ") + "</b>. A pair joins only when " + (common.length > 1 ? "all of them are" : "it is") + " equal (NULL never equals anything). " + common.join(", ") + " appears once in the result.", -1, -1, "");
+            var rMatched = R.rows.map(function () { return false; });
+            L.rows.forEach(function (a, i) {
+              var any = false;
+              R.rows.forEach(function (b, j) {
+                var ok = li.every(function (k, t) { return a[k] !== null && a[k] === b[ri[t]]; });
+                var why = common.map(function (c, t) { return c + ": " + (a[li[t]] === null ? "NULL" : a[li[t]]) + (a[li[t]] !== null && a[li[t]] === b[ri[t]] ? " = " : " ≠ ") + (b[ri[t]] === null ? "NULL" : b[ri[t]]); }).join(", ");
+                if (ok) { any = true; rMatched[j] = true; add(a.concat(rOnly.map(function (k) { return b[k]; }))); }
+                snap(show(a) + " vs " + show(b) + (why ? " — " + why : "") + " → " + (ok ? "<b>joined</b>." : "no match."), i, j, ok ? "new" : "drop");
+              });
+              if (!any && (op === "left" || op === "full")) {
+                add(a.concat(rOnly.map(function () { return null; })));
+                snap(show(a) + " found no partner in " + R.name + ". A " + (op === "left" ? "left" : "full") + " outer join keeps it and fills " + R.name + "'s columns with <b>NULL</b>.", i, -1, "new");
+              }
+            });
+            if (op === "right" || op === "full") {
+              R.rows.forEach(function (b, j) {
+                if (rMatched[j]) return;
+                var row = L.cols.map(function (c) { var k = R.cols.indexOf(c); return k >= 0 ? b[k] : null; }).concat(rOnly.map(function (k) { return b[k]; }));
+                add(row);
+                snap(show(b) + " in " + R.name + " was never matched. A " + (op === "right" ? "right" : "full") + " outer join keeps it and fills " + L.name + "'s other columns with <b>NULL</b>.", -1, j, "new");
+              });
+            }
+            return { name: name, cols: cols, rows: out, steps: steps };
+          }
+          return { parseTable: parseTable, run: run, show: show };
+        })();
+
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var emp = [["E1", "Varun", "D1"], ["E2", "Amrit", "D2"], ["E3", "Ravi", "D1"], ["E4", "Nitin", "NULL"]];
+            var dept = [["D1", "IT", "Delhi"], ["D2", "HR", "Bombay"], ["D3", "Finance", "Pune"]];
+            var h = 30, y0 = 40, g = "";
+            function table(x, title, head, rows, ws) {
+              var s = '<text x="' + x + '" y="26" class="jd-b">' + title + "</text>", cx = x;
+              head.forEach(function (c, i) { s += '<rect x="' + cx + '" y="' + y0 + '" width="' + ws[i] + '" height="' + h + '" class="jd-head"/><text x="' + (cx + ws[i] / 2) + '" y="' + (y0 + 20) + '" text-anchor="middle" class="jd-b">' + c + "</text>"; cx += ws[i]; });
+              rows.forEach(function (r, j) { var c2 = x; r.forEach(function (v, i) { s += '<rect x="' + c2 + '" y="' + (y0 + h * (j + 1)) + '" width="' + ws[i] + '" height="' + h + '" class="jd-cell"/><text x="' + (c2 + ws[i] / 2) + '" y="' + (y0 + h * (j + 1) + 20) + '" text-anchor="middle" class="' + (v === "NULL" ? "jd-null" : "jd-s") + '">' + v + "</text>"; c2 += ws[i]; }); });
+              return s;
+            }
+            g += table(20, "Emp", ["emp_no", "e_name", "dept_no"], emp, [62, 72, 70]);
+            g += table(450, "Dept", ["dept_no", "d_name", "loc"], dept, [70, 72, 72]);
+            var xL = 224, xR = 450, d = ["", "jd-d2", "jd-d3"];
+            emp.forEach(function (e, i) {
+              var y1 = y0 + h * (i + 1) + 15, k = dept.map(function (r) { return r[0]; }).indexOf(e[2]);
+              if (k >= 0) g += '<path class="jd-line ' + (d[i] || "jd-d3") + '" d="M' + xL + " " + y1 + " C " + (xL + 110) + " " + y1 + ", " + (xR - 110) + " " + (y0 + h * (k + 1) + 15) + ", " + xR + " " + (y0 + h * (k + 1) + 15) + '"/>';
+              else { var yg = y0 + h * 4 + 40; g += '<path class="jd-line n jd-d4" d="M' + xL + " " + y1 + " L " + (xR - 6) + " " + (yg + 15) + '"/><rect x="' + xR + '" y="' + yg + '" width="214" height="30" rx="6" class="jd-ghost"/><text x="' + (xR + 107) + '" y="' + (yg + 20) + '" text-anchor="middle" class="jd-null">NULL · NULL · NULL</text>'; }
+            });
+            g += '<text x="20" y="262" class="jd-m">inner join: 3 rows (Nitin dropped) · left outer join: 4 rows (Nitin + NULLs) · D3 Finance has nobody</text>';
+            document.getElementById("jd-hero").innerHTML += g;
+          })();
+
+          // ---- lab ----
+          var PRE = {
+            emp: { ln: "Emp", l: "emp_no, e_name, dept_no\nE1, Varun, D1\nE2, Amrit, D2\nE3, Ravi, D1\nE4, Nitin, NULL", rn: "Dept", r: "dept_no, d_name, loc\nD1, IT, Delhi\nD2, HR, Bombay\nD3, Finance, Pune\nD4, Testing, Pune", op: "left", arg: "" },
+            g15: { ln: "R1", l: "A, B\n1, 5\n3, 7", rn: "R2", r: "A, C\n1, 7\n4, 9", op: "full", arg: "" },
+            g24: { ln: "R", l: "A, B\n10, 20\n20, 30\n30, 40\n30, 50\n50, 95", rn: "S", r: "A, C\n10, 90\n30, 45\n40, 80", op: "theta", arg: "R.A = S.A AND B < C" },
+            theta: { ln: "R1", l: "A, B, C\n1, 4, 7\n2, 5, 8\n3, 6, 9", rn: "R2", r: "C, D\n6, 11\n7, 12\n8, 13\n10, 14", op: "theta", arg: "R1.C > R2.C" },
+            g12: { ln: "AB", l: "Id, Name, Age\n12, Arun, 60\n15, Shreya, 24\n99, Rohit, 11\n25, Hari, 40\n98, Rohit, 20", rn: "C", r: "Id, Phone, Area\n10, 2200, '02'\n99, 2100, '01'", op: "theta", arg: "AB.Id > 40 OR C.Id < 15" },
+            two: { ln: "R1", l: "A, B, C\n1, 4, 11\n2, 7, 5\n3, 8, 6", rn: "R2", r: "B, C, D\n4, 10, 20\n4, 11, 21\n7, 9, 20", op: "natural", arg: "" },
+            g17: { ln: "CR", l: "StudentName, CourseName\nSA, CA\nSA, CB\nSA, CC\nSB, CB\nSB, CC\nSC, CA\nSC, CB\nSC, CC\nSD, CA\nSD, CB\nSD, CC\nSD, CD\nSE, CD\nSE, CA\nSE, CB\nSF, CA\nSF, CB\nSF, CC", rn: "T1", r: "CourseName\nCA\nCB\nCC", op: "div", arg: "" },
+            task: { ln: "R", l: "student, task\nFred, DB1\nFred, DB2\nEugene, DB1\nSarah, DB1\nSarah, DB2", rn: "S", r: "task\nDB1\nDB2", op: "div", arg: "" }
+          };
+          var HINT = {
+            emp: "Nitin's NULL dept_no matches nothing, so he is kept only because this is a left outer join. Switch to ⋈ natural join and Run: 3 rows.",
+            g15: "R contains e = (1, 5, 7), f = (3, 7, NULL) and g = (4, NULL, 9) — not a or b.",
+            g24: "GATE 2024 answer: 2 tuples.",
+            g12: "A ∪ B was already taken (5 distinct rows). GATE 2012 answer: 7 tuples.",
+            two: "Only (1, 4, 11) agrees on both B and C.",
+            g17: "GATE 2017 answer: 4 rows (SA, SC, SD, SF)."
+          };
+          var $ = function (id) { return document.getElementById(id); };
+          var sim = null, st;
+
+          function cellHTML(v) { return v === null ? '<td class="nul">NULL</td>' : "<td>" + esc(String(v)) + "</td>"; }
+          function tableHTML(cols, rows, cap, cur, mark) {
+            var h = '<table class="jd-t"><caption>' + esc(cap) + "</caption><tr>" + cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>";
+            rows.forEach(function (r, j) { h += '<tr class="' + (j === cur ? mark : "") + '">' + r.map(cellHTML).join("") + "</tr>"; });
+            return h + "</table>";
+          }
+          function render(k) {
+            var log = $("jd-log");
+            if (!sim) { $("jd-tables").innerHTML = ""; log.innerHTML = "Choose an operation and press <b>Run</b>."; return; }
+            var s = k > 0 ? sim.res.steps[k - 1] : null, n = s ? s.n : 0;
+            var outRows = sim.res.rows.slice(0, n);
+            $("jd-tables").innerHTML =
+              tableHTML(sim.L.cols, sim.L.rows, sim.L.name + " · " + sim.L.rows.length + " rows", s ? s.l : -1, "cur") +
+              tableHTML(sim.R.cols, sim.R.rows, sim.R.name + " · " + sim.R.rows.length + " rows", s ? s.r : -1, "cur") +
+              tableHTML(sim.res.cols, outRows, sim.res.name + " (building) · " + outRows.length + " rows", s && s.st === "new" ? n - 1 : -1, "new");
+            if (!s) { log.innerHTML = "Ready: " + sim.res.steps.length + " steps. Press <b>Step ▸</b> or <b>Play</b>."; return; }
+            var msg = "<b>Step " + k + ":</b> " + s.msg;
+            if (k === sim.res.steps.length) {
+              msg += "<br><b>Done.</b> " + esc(sim.res.name) + " has " + sim.res.cols.length + " column" + (sim.res.cols.length === 1 ? "" : "s") + " and " + sim.res.rows.length + " row" + (sim.res.rows.length === 1 ? "" : "s") + ".";
+              var f = sim.res.formula;
+              if (f) msg += "<br>Same answer the long way: T1 = π(" + esc(sim.L.name) + ") has " + f.t1 + " candidates; T2 = T1 × " + esc(sim.R.name) + " has " + f.t2 + " pairs; T3 = T2 − " + esc(sim.L.name) + " leaves " + f.t3 + " missing pair" + (f.t3 === 1 ? "" : "s") + "; T4 = π(T3) knocks out " + f.t4 + "; T1 − T4 = " + esc(f.t5.join(" ") || "∅") + ".";
+              if (HINT[sim.pre]) msg += " " + esc(HINT[sim.pre]);
+            }
+            log.innerHTML = msg;
+          }
+          function setArg() { $("jd-argl").style.display = $("jd-op").value === "theta" ? "" : "none"; }
+          function runNow() {
+            $("jd-err").textContent = "";
+            try {
+              var L = JD.parseTable($("jd-ln").value.trim() || "R", $("jd-l").value), R = JD.parseTable($("jd-rn").value.trim() || "S", $("jd-r").value), op = $("jd-op").value;
+              if (L.name === R.name) throw new Error("Give the two tables different names.");
+              var res = JD.run(op, L, R, $("jd-arg").value);
+              sim = { L: L, R: R, op: op, res: res, pre: $("jd-pre").value };
+              $("jd-sum").textContent = "Result: " + res.cols.length + " column" + (res.cols.length === 1 ? "" : "s") + ", " + res.rows.length + " row" + (res.rows.length === 1 ? "" : "s") + (op === "div" ? "." : " (the product " + L.name + " × " + R.name + " would have " + L.rows.length * R.rows.length + ").");
+            } catch (e) { sim = null; $("jd-err").textContent = "✗ " + e.message; $("jd-sum").textContent = ""; }
+            st.reset();
+          }
+          function load(k) {
+            var p = PRE[k]; $("jd-ln").value = p.ln; $("jd-l").value = p.l; $("jd-rn").value = p.rn; $("jd-r").value = p.r; $("jd-op").value = p.op; $("jd-arg").value = p.arg; setArg();
+            runNow();
+          }
+          st = new CS.Stepper($("jd-step"), { total: function () { return sim ? sim.res.steps.length : 0; }, render: render, speed: 900 });
+          load("emp");
+          $("jd-pre").addEventListener("change", function () { load(this.value); });
+          $("jd-op").addEventListener("change", function () { setArg(); if (this.value === "theta" && !$("jd-arg").value) { var lc = ($("jd-l").value.split("\n")[0] || "").split(",").map(function (c) { return c.trim(); }), rc = ($("jd-r").value.split("\n")[0] || "").split(",").map(function (c) { return c.trim(); }), cm = lc.filter(function (c) { return c && rc.indexOf(c) >= 0; })[0]; if (cm) $("jd-arg").value = $("jd-ln").value.trim() + "." + cm + " = " + $("jd-rn").value.trim() + "." + cm; } });
+          $("jd-run").addEventListener("click", runNow);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
