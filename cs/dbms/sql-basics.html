@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Basics: DDL, DML, SELECT — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="SQL basics made visual: run CREATE, INSERT, UPDATE, DELETE and SELECT on your own tables and watch WHERE test each row, AND before OR, DELETE vs TRUNCATE vs DROP — with every GATE question on SQL basics." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/sql-basics.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="SQL Basics: DDL, DML, SELECT — DBMS | Learn Visually" />
+    <meta property="og:description" content="SQL basics made visual: run CREATE, INSERT, UPDATE, DELETE and SELECT on your own tables and watch WHERE test each row, AND before OR, DELETE vs TRUNCATE vs DROP — with every GATE question on SQL basics." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/sql-basics.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SQL Basics: DDL, DML, SELECT — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="SQL basics made visual: run CREATE, INSERT, UPDATE, DELETE and SELECT on your own tables and watch WHERE test each row, AND before OR, DELETE vs TRUNCATE vs DROP — with every GATE question on SQL basics." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/data/pyq/dbms/sql-basics.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .sv-a { opacity: 0; animation: svIn .5s ease forwards; }
+      @keyframes svIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      .sv-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1; }
+      .sv-head { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+      .sv-keep { fill: color-mix(in srgb, var(--ok) 18%, var(--surface)); stroke: var(--ok); stroke-width: 1.2; }
+      .sv-drop { fill: color-mix(in srgb, var(--danger) 14%, var(--surface)); stroke: var(--danger); stroke-width: 1.2; }
+      .sv-warm { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 1.2; }
+      .sv-b { font-weight: 700; font-size: 13px; } .sv-s { font-size: 12.5px; } .sv-m { fill: var(--muted) !important; font-size: 11.5px; }
+      .sv-mono { font-family: var(--mono) !important; font-size: 12px; }
+      .sv-arrow { stroke: var(--warm); stroke-width: 2; fill: none; }
+      .sv-ok { fill: var(--ok) !important; } .sv-bad { fill: var(--danger) !important; } .sv-acc { fill: var(--accent-deep) !important; }
+      .sq-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .sq-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; flex: 1 1 300px; }
+      .sq-row select { min-width: 0; max-width: 100%; flex: 1 1 240px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .sq-run { border: 1px solid var(--accent); background: var(--accent); color: var(--c-on-fill); border-radius: 8px; padding: 6px 14px; cursor: pointer; font: inherit; font-weight: 600; }
+      .sq-io { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+      .sq-io label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: .9rem; min-width: 0; }
+      .sq-io small { font-weight: 400; color: var(--muted); }
+      .sq-io textarea { width: 100%; box-sizing: border-box; font-family: var(--mono); font-size: .84rem; line-height: 1.45; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-sunk); color: var(--ink); resize: vertical; }
+      @media (max-width: 720px) { .sq-io { grid-template-columns: 1fr; } }
+      .sq-subset { font-size: .82rem; color: var(--muted); margin: 8px 0; }
+      .sq-res { font-weight: 600; margin: 8px 0; min-height: 1.3em; }
+      .sq-res.bad, .sq-bad { color: var(--danger); } .sq-res.ok { color: var(--ok); }
+      .sq-path { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 10px 0 6px; font-size: .78rem; }
+      .sq-path span { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-family: var(--mono); }
+      .sq-path span.on { background: var(--accent); border-color: var(--accent); color: var(--c-on-fill); }
+      .sq-path em { color: var(--muted); font-style: normal; }
+      .sq-view { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-bottom: 10px; }
+      .sq-t { border-collapse: collapse; font-size: .86rem; }
+      .sq-t caption { font-weight: 700; text-align: left; padding: 4px 0; font-family: var(--mono); }
+      .sq-t th, .sq-t td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; font-family: var(--mono); white-space: nowrap; }
+      .sq-t th { background: var(--surface-sunk); }
+      .sq-t td.sq-none { color: var(--muted); font-style: italic; }
+      .sq-null { color: var(--warm); font-weight: 700; font-style: normal; }
+      .sq-t tr.keep td { background: color-mix(in srgb, var(--ok) 13%, transparent); }
+      .sq-t tr.drop td { text-decoration: line-through; color: var(--muted); background: color-mix(in srgb, var(--danger) 11%, transparent); }
+      .sq-t tr.cur td { outline: 2px solid var(--warm); outline-offset: -2px; }
+      .sq-t tr.pad td { font-style: italic; background: var(--warm-soft); }
+      .sq-t tr.new td, .sq-t tr.chg td { background: var(--accent-soft); }
+      .sq-t tr.g0 td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+      .sq-t tr.g1 td { background: color-mix(in srgb, var(--warm) 18%, transparent); }
+      .sq-t tr.g2 td { background: color-mix(in srgb, var(--ok) 16%, transparent); }
+      .sq-t tr.g3 td { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+      .sq-t tr.g4 td { background: color-mix(in srgb, var(--accent-deep) 20%, transparent); }
+      .sq-t tr.g5 td { background: color-mix(in srgb, var(--muted) 18%, transparent); }
+      .sq-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .sq-tab th, .sq-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .sq-tab th { color: var(--muted); font-weight: 600; }
+      .sq-tab td code, .cs-story code, .cs-idea code { font-family: var(--mono); font-size: .88em; }
+      pre.sq-code { font-family: var(--mono); font-size: .84rem; background: var(--surface-sunk); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 8px 0; color: var(--ink); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="sql-basics">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 11</div>
+        <h1>SQL Basics: DDL, DML, SELECT</h1>
+        <p class="page-lead">SQL is how every app talks to its database. Learn the few statements that build a table, change its rows and ask it questions — and the hidden order in which a SELECT really runs.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the filter button on a food app</h2>
+            <div class="cs-story">
+              <p>You open a food app and tap <b>Veg only</b>, <b>Rating 4+</b>, <b>Under ₹300</b>, then <b>Sort by delivery time</b>. In a second, 40,000 restaurants shrink to the 25 you care about.</p>
+              <p>Behind the screen, each tap became a line of SQL: <code>WHERE veg = 1 AND rating &gt;= 4 AND price &lt; 300 ORDER BY eta</code>. The app never says <i>how</i> to search — it only says <i>what</i> it wants, and the database works out the rest.</p>
+              <p>Someone also had to <b>create</b> that restaurant table, <b>insert</b> new restaurants, <b>update</b> prices and <b>delete</b> closed ones. Those few statements are what this page is about.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 300" role="img" aria-labelledby="sb-t">
+                <title id="sb-t">On the left, the order in which a SELECT is written: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. On the right, the order in which it is evaluated: FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY. Arrows connect each clause to its place.</title>
+                <text x="40" y="26" class="sv-b">You write it in this order</text>
+                <text x="420" y="26" class="sv-b">The database runs it in this order</text>
+                <g class="sv-a" style="animation-delay:.1s">
+                  <rect x="40" y="40" width="190" height="30" rx="6" class="sv-cell"/><text x="56" y="60" class="sv-mono">SELECT city</text>
+                  <rect x="40" y="76" width="190" height="30" rx="6" class="sv-cell"/><text x="56" y="96" class="sv-mono">FROM weather</text>
+                  <rect x="40" y="112" width="190" height="30" rx="6" class="sv-cell"/><text x="56" y="132" class="sv-mono">WHERE temp &gt;= 60</text>
+                  <rect x="40" y="148" width="190" height="30" rx="6" class="sv-cell"/><text x="56" y="168" class="sv-mono">GROUP BY …</text>
+                  <rect x="40" y="184" width="190" height="30" rx="6" class="sv-cell"/><text x="56" y="204" class="sv-mono">HAVING …</text>
+                  <rect x="40" y="220" width="190" height="30" rx="6" class="sv-cell"/><text x="56" y="240" class="sv-mono">ORDER BY city</text>
+                </g>
+                <g class="sv-a" style="animation-delay:.6s"><rect x="420" y="40" width="200" height="30" rx="6" class="sv-head"/><text x="436" y="60" class="sv-s">1 · FROM — pick the rows</text><path d="M230 91 C320 91 330 55 420 55" class="sv-arrow"/></g>
+                <g class="sv-a" style="animation-delay:1s"><rect x="420" y="76" width="200" height="30" rx="6" class="sv-head"/><text x="436" y="96" class="sv-s">2 · WHERE — test each row</text><path d="M230 127 C320 127 330 91 420 91" class="sv-arrow"/></g>
+                <g class="sv-a" style="animation-delay:1.4s"><rect x="420" y="112" width="200" height="30" rx="6" class="sv-head"/><text x="436" y="132" class="sv-s">3 · GROUP BY — buckets</text><path d="M230 163 C320 163 330 127 420 127" class="sv-arrow"/></g>
+                <g class="sv-a" style="animation-delay:1.8s"><rect x="420" y="148" width="200" height="30" rx="6" class="sv-head"/><text x="436" y="168" class="sv-s">4 · HAVING — test groups</text><path d="M230 199 C320 199 330 163 420 163" class="sv-arrow"/></g>
+                <g class="sv-a" style="animation-delay:2.2s"><rect x="420" y="184" width="200" height="30" rx="6" class="sv-warm"/><text x="436" y="204" class="sv-s">5 · SELECT (+ DISTINCT)</text><path d="M230 55 C330 55 320 199 420 199" class="sv-arrow"/></g>
+                <g class="sv-a" style="animation-delay:2.6s"><rect x="420" y="220" width="200" height="30" rx="6" class="sv-head"/><text x="436" y="240" class="sv-s">6 · ORDER BY — sort last</text><path d="M230 235 L420 235" class="sv-arrow"/></g>
+                <text x="40" y="284" class="sv-m sv-a" style="animation-delay:3s">SELECT is written first but runs late — so WHERE can't use a column alias made in SELECT, while ORDER BY can.</text>
+              </svg>
+              <figcaption>The <b>logical</b> evaluation order: FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY. Real optimisers may reorder the physical work, but the answer is always as if it ran in this order.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-sql">
+            <h2>Lab — Run SQL and watch every clause work</h2>
+            <p>Pick an example or type your own tables and statements, press <b>Run</b>, then <b>Step ▸</b>. WHERE shows each row with its own values plugged in; UPDATE and DELETE show which rows they touch. Try removing the brackets in the weather query, or deleting the WHERE from an UPDATE.</p>
+            <div class="cs-lab sq-lab" id="lab1">
+              <div class="sq-row"><label>Example <select class="sq-pre" aria-label="Load an example"></select></label><button type="button" class="sq-run">▶ Run query</button></div>
+              <div class="sq-io">
+                <label>Tables <small>header <code>Name(col, col)</code>, then one row per line; blank line between tables; NULL = missing</small><textarea class="sq-tables" rows="10" spellcheck="false" aria-label="Tables"></textarea></label>
+                <label>SQL <small>Ctrl/⌘ + Enter runs it</small><textarea class="sq-sql" rows="10" spellcheck="false" aria-label="SQL query"></textarea></label>
+              </div>
+              <p class="sq-subset">This lab runs a real (small) SQL engine written for this page. Subset: SELECT [DISTINCT], FROM with commas / [INNER | LEFT | RIGHT | FULL | NATURAL | CROSS] JOIN … ON / USING, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, UNION / INTERSECT / EXCEPT, WITH, subqueries (IN, EXISTS, ANY / ALL, scalar, correlated), COUNT / SUM / AVG / MIN / MAX, COALESCE, LIKE, BETWEEN, IS NULL, three-valued logic, plus CREATE TABLE / VIEW, INSERT, UPDATE, DELETE, TRUNCATE, DROP. No types, constraints, indexes or window functions. Text comparison is case-sensitive, like SQLite.</p>
+              <p class="sq-res" aria-live="polite"></p>
+              <div class="sq-step"></div>
+              <div class="sq-path" aria-hidden="true"></div>
+              <div class="cs-scroll"><div class="sq-view"></div></div>
+              <div class="cs-log sq-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · SQL says what, not how</h3><p>You describe the rows you want; the database chooses how to find them (scan, index…). That is why SQL is called <b>declarative</b> (non-procedural).</p></div>
+              <div class="cs-idea"><h3>2 · Families of statements</h3><p><b>DDL</b> shapes tables: CREATE, ALTER, DROP, TRUNCATE. <b>DML</b> works on rows: SELECT, INSERT, UPDATE, DELETE. (DCL — GRANT/REVOKE — and TCL — COMMIT/ROLLBACK — come later.)</p></div>
+              <div class="cs-idea"><h3>3 · SELECT–FROM–WHERE</h3><p><code>SELECT a FROM r, s WHERE P</code> means π<sub>a</sub>(σ<sub>P</sub>(r × s)) — except SQL <b>keeps duplicates</b> unless you write DISTINCT. So SQL's SELECT is relational algebra's <b>projection</b>, not selection.</p></div>
+              <div class="cs-idea"><h3>4 · WHERE tests one row at a time</h3><p>Operators: <code>= &lt;&gt; &lt; &gt; &lt;= &gt;=</code>, <code>BETWEEN a AND b</code> (both ends included), <code>IN (…)</code>, <code>LIKE</code> with <code>%</code> (any run of characters) and <code>_</code> (exactly one).</p></div>
+              <div class="cs-idea"><h3>5 · NOT, then AND, then OR</h3><p>Like × before +, AND is evaluated before OR. <code>p OR q AND r</code> means <code>p OR (q AND r)</code>. When in doubt, add brackets.</p></div>
+              <div class="cs-idea"><h3>6 · Changing rows</h3><p>INSERT adds rows (missing columns become NULL). UPDATE and DELETE touch only rows where WHERE is TRUE — with no WHERE they hit <b>every</b> row.</p></div>
+              <div class="cs-idea"><h3>7 · Logical order</h3><p>FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY. Learn this one line and half of the SQL trick questions become easy.</p></div>
+            </div>
+            <h3 style="margin-top:26px">DELETE vs TRUNCATE vs DROP</h3>
+            <div class="cs-scroll">
+              <table class="sq-tab">
+                <tr><th></th><th>DELETE FROM t [WHERE …]</th><th>TRUNCATE TABLE t</th><th>DROP TABLE t</th></tr>
+                <tr><td>Kind</td><td>DML</td><td>DDL</td><td>DDL</td></tr>
+                <tr><td>Removes</td><td>matching rows (all if no WHERE)</td><td>all rows</td><td>rows + the table itself</td></tr>
+                <tr><td>WHERE allowed?</td><td>yes</td><td>no</td><td>no</td></tr>
+                <tr><td>How</td><td>row by row (logs each row, fires triggers)</td><td>deallocates pages in one go — much faster</td><td>removes the definition too</td></tr>
+                <tr><td>Afterwards</td><td>table and structure stay</td><td>empty table, structure stays</td><td>SELECT on it fails</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — brackets change the answer (from the notes)</h3>
+            <div class="cs-story">
+              <p>weather: A (sunny, 70), B (sunny, 50), C (cloudy, 40), D (cloudy, 65). Goal: sunny or cloudy days with temperature ≥ 60.</p>
+              <p><code>WHERE cond = 'sunny' OR cond = 'cloudy' AND temp &gt;= 60</code> is read as sunny OR (cloudy AND ≥ 60) → <b>A, B, D</b>. B is wrong: it is only 50°.</p>
+              <p><code>WHERE (cond = 'sunny' OR cond = 'cloudy') AND temp &gt;= 60</code> → <b>A, D</b>. Load both "Notes" examples in the lab and compare.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Before SQL, every program had its own code to walk through files. One standard language lets any app, report tool or analyst ask any question of the same data.</div>
+              <div><b>Practical use</b>Filters on shopping and food apps, a bank's "last 10 transactions", IRCTC's seat search, a college's result list — each is a SELECT with WHERE and ORDER BY. Sign-ups are INSERTs, profile edits are UPDATEs.</div>
+              <div><b>In a real system</b>MySQL, PostgreSQL, Oracle, SQL Server and SQLite all speak SQL with small dialect differences. MySQL and SQL Server compare text case-insensitively by default; PostgreSQL and SQLite don't. In Oracle and MySQL, TRUNCATE commits at once and can't be rolled back; PostgreSQL and SQL Server can roll it back inside a transaction.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Forgetting that AND binds tighter than OR.</b> <code>sunny OR cloudy AND temp &gt;= 60</code> lets every sunny day in — the notebook's TCS question had exactly this slip.</li>
+              <li><b>"SQL removes duplicate rows."</b> It doesn't — only DISTINCT (or UNION / INTERSECT / EXCEPT) does. Relational algebra's π removes them (GATE 2015, GATE 1999).</li>
+              <li><b>Writing <code>1000 &lt;= balance &lt;= 10000</code>.</b> Use <code>balance BETWEEN 1000 AND 10000</code> — both ends included.</li>
+              <li><b>Using a SELECT alias in WHERE.</b> WHERE runs before SELECT, so the alias doesn't exist yet (ORDER BY can use it).</li>
+              <li><b>UPDATE or DELETE without WHERE.</b> Every row is changed. Run the matching SELECT first.</li>
+              <li><b>Running dependent UPDATEs in the wrong order.</b> If an update can push a row into another update's range, order matters (GATE IT 2005).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>DDL: CREATE, ALTER, DROP, TRUNCATE · DML: SELECT, INSERT, UPDATE, DELETE.</li>
+              <li>SELECT a FROM r, s WHERE P = π(σ<sub>P</sub>(r × s)) but with duplicates kept.</li>
+              <li>Order: FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY.</li>
+              <li>NOT &gt; AND &gt; OR · BETWEEN is inclusive · % = any run, _ = one character.</li>
+              <li>DELETE = rows (WHERE ok) · TRUNCATE = all rows, fast · DROP = table gone.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS Dec 2015","year":2015,"q":"On a table, <code>SELECT name … WHERE age &gt; 21</code> returns 10 rows and <code>SELECT name … WHERE height &gt; 180</code> returns 7 rows. How many rows can <code>SELECT name … WHERE (age &gt; 21) OR (height &gt; 180)</code> return?","options":["Exactly 17","At least 7 and at most 10","At least 10 and at most 17","Any number from 0 to 17"],"answer":2,"solution":["OR returns every row that passes either test — the union of the two row sets.","If all 7 tall people are also older than 21 the union is 10; if no one is in both it is 17. So between 10 and 17."]},
+ {"exam":"UGC NET CS","label":"UGC NET CS Dec 2015","year":2015,"q":"<code>SELECT * FROM customers WHERE city LIKE '%GAhab%'</code> returns customers whose city","options":["starts with GAhab","ends with GAhab","contains GAhab anywhere","is exactly GAhab"],"answer":2,"solution":["% matches any run of characters, including none, on both sides.","So the pattern matches any city containing the substring GAhab."]},
+ {"exam":"Practice","label":"Placement · TCS NQT 2017","q":"weather(city, cond, temp) has A (sunny, 70), B (sunny, 50), C (cloudy, 40), D (cloudy, 65). Which cities does <code>SELECT city FROM weather WHERE cond = 'sunny' OR cond = 'cloudy' AND temp &gt;= 60</code> return?","options":["A, D","A, B, D","A, B, C, D","D only"],"answer":1,"solution":["AND is evaluated before OR: sunny OR (cloudy AND temp ≥ 60).","A and B are sunny; D is cloudy and 65. Answer A, B, D (load the notes example in the lab)."]},
+ {"exam":"Practice","label":"Practice","q":"Which statement removes all rows of a table but keeps its structure, and cannot take a WHERE clause?","options":["DELETE","DROP","TRUNCATE","ALTER"],"answer":2,"solution":["DELETE can take WHERE; DROP removes the table itself; ALTER changes the structure.","TRUNCATE empties the table in one go and keeps its definition."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which of these is a DML command?","options":["CREATE","UPDATE","DROP","TRUNCATE"],"answer":1,"solution":["CREATE, DROP and TRUNCATE are DDL — they work on the table's definition.","UPDATE changes row data, so it is DML."]},
+ {"exam":"Practice","label":"Practice","q":"Why does <code>SELECT marks*2 AS dbl FROM Student WHERE dbl &gt; 100</code> fail in standard SQL?","options":["Aliases need double quotes","WHERE is evaluated before SELECT, so dbl doesn't exist yet","Arithmetic is not allowed in SELECT","WHERE can't compare with numbers"],"answer":1,"solution":["Logical order: FROM → WHERE → … → SELECT. The alias is created in SELECT, after WHERE has run.","Write WHERE marks*2 &gt; 100 instead (ORDER BY dbl would work)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          /* MiniSQL — a small teaching SQL evaluator with a step trace.
+             Subset: SELECT [DISTINCT] … FROM (tables, subqueries, [NATURAL|INNER|LEFT|RIGHT|FULL|CROSS] JOIN … ON/USING)
+             WHERE / GROUP BY / HAVING / ORDER BY / LIMIT, UNION [ALL] / INTERSECT / EXCEPT, WITH,
+             subqueries (scalar, IN, EXISTS, ANY/SOME/ALL, correlated), COUNT/SUM/AVG/MIN/MAX, COALESCE, ABS,
+             LIKE, BETWEEN, IS [NOT] NULL, three-valued logic; CREATE TABLE, CREATE VIEW, INSERT, UPDATE, DELETE, TRUNCATE, DROP. */
+          var MiniSQL = (function () {
+            "use strict";
+            var KW = "SELECT DISTINCT ALL FROM WHERE GROUP BY HAVING ORDER ASC DESC LIMIT AS AND OR NOT NULL IS IN EXISTS ANY SOME BETWEEN LIKE JOIN INNER LEFT RIGHT FULL OUTER CROSS NATURAL ON USING UNION INTERSECT EXCEPT WITH INSERT INTO VALUES UPDATE SET DELETE TRUNCATE DROP CREATE TABLE VIEW TRUE FALSE".split(" ");
+            function SqlError(m) { this.message = m; }
+            function fail(m) { throw new SqlError(m); }
+
+            /* ---------- tokenizer ---------- */
+            function lex(src) {
+              var t = [], i = 0, n = src.length;
+              while (i < n) {
+                var c = src[i];
+                if (/\s/.test(c)) { i++; continue; }
+                if (c === "-" && src[i + 1] === "-") { while (i < n && src[i] !== "\n") i++; continue; }
+                if (/[0-9]/.test(c) || (c === "." && /[0-9]/.test(src[i + 1] || ""))) {
+                  var m = /^[0-9]*\.?[0-9]+(e[+-]?[0-9]+)?/i.exec(src.slice(i)); t.push({ k: "num", v: +m[0] }); i += m[0].length; continue;
+                }
+                if (c === "'" || c === "\u2018" || c === "\u2019" || c === "`") {
+                  var j = i + 1, s = "";
+                  while (j < n) {
+                    if (src[j] === "'" && src[j + 1] === "'") { s += "'"; j += 2; continue; }
+                    if (src[j] === "'" || src[j] === "\u2019" || src[j] === "\u2018" || src[j] === "`") break;
+                    s += src[j++];
+                  }
+                  if (j >= n) fail("A text value is missing its closing quote.");
+                  t.push({ k: "str", v: s }); i = j + 1; continue;
+                }
+                if (c === '"' || c === "\u201c" || c === "\u201d") { // "name" = quoted identifier (we also accept it as text if no such column)
+                  var j2 = i + 1, s2 = "";
+                  while (j2 < n && !/["\u201c\u201d]/.test(src[j2])) s2 += src[j2++];
+                  t.push({ k: "qid", v: s2 }); i = j2 + 1; continue;
+                }
+                if (/[A-Za-z_]/.test(c)) {
+                  var w = /^[A-Za-z_][A-Za-z0-9_]*/.exec(src.slice(i))[0], u = w.toUpperCase();
+                  t.push(KW.indexOf(u) >= 0 ? { k: "kw", v: u } : { k: "id", v: w }); i += w.length; continue;
+                }
+                var two = src.substr(i, 2);
+                if (["<=", ">=", "<>", "!=", "||"].indexOf(two) >= 0) { t.push({ k: "op", v: two === "!=" ? "<>" : two }); i += 2; continue; }
+                if ("=<>+-*/(),.;%".indexOf(c) >= 0) { t.push({ k: "op", v: c }); i++; continue; }
+                if (c === "\u2260") { t.push({ k: "op", v: "<>" }); i++; continue; }
+                if (c === "\u2264") { t.push({ k: "op", v: "<=" }); i++; continue; }
+                if (c === "\u2265") { t.push({ k: "op", v: ">=" }); i++; continue; }
+                fail("I don't understand the character '" + c + "'.");
+              }
+              t.push({ k: "eof" });
+              return t;
+            }
+
+            /* ---------- parser ---------- */
+            function parse(src) {
+              var T = lex(src), p = 0;
+              function pk(o) { return T[p + (o || 0)]; }
+              function isKw(v, o) { var x = pk(o); return x.k === "kw" && x.v === v; }
+              function isOp(v, o) { var x = pk(o); return x.k === "op" && x.v === v; }
+              function acceptKw(v) { if (isKw(v)) { p++; return true; } return false; }
+              function acceptOp(v) { if (isOp(v)) { p++; return true; } return false; }
+              function expectKw(v) { if (!acceptKw(v)) fail("Expected " + v + " near " + near() + "."); }
+              function expectOp(v) { if (!acceptOp(v)) fail("Expected '" + v + "' near " + near() + "."); }
+              function near() { var x = pk(); return x.k === "eof" ? "the end" : "'" + x.v + "'"; }
+              function ident() { var x = pk(); if (x.k === "id" || x.k === "qid") { p++; return x.v; } fail("Expected a name near " + near() + "."); }
+
+              function statements() {
+                var out = [];
+                while (pk().k !== "eof") { if (acceptOp(";")) continue; out.push(statement()); if (pk().k !== "eof") expectOp(";"); }
+                return out;
+              }
+              function statement() {
+                if (isKw("SELECT") || isKw("WITH") || isOp("(")) return { type: "select", q: query() };
+                if (acceptKw("INSERT")) { expectKw("INTO"); var tn = ident(), cols = null; if (acceptOp("(")) { cols = [ident()]; while (acceptOp(",")) cols.push(ident()); expectOp(")"); }
+                  if (isKw("SELECT")) return { type: "insert", t: tn, cols: cols, q: query() };
+                  expectKw("VALUES"); var rows = []; do { expectOp("("); var r = [expr()]; while (acceptOp(",")) r.push(expr()); expectOp(")"); rows.push(r); } while (acceptOp(","));
+                  return { type: "insert", t: tn, cols: cols, rows: rows }; }
+                if (acceptKw("UPDATE")) { var ut = ident(); expectKw("SET"); var sets = []; do { var c = ident(); expectOp("="); sets.push({ c: c, e: expr() }); } while (acceptOp(","));
+                  var w = acceptKw("WHERE") ? expr() : null; return { type: "update", t: ut, sets: sets, where: w }; }
+                if (acceptKw("DELETE")) { expectKw("FROM"); var dt = ident(); var dw = acceptKw("WHERE") ? expr() : null; return { type: "delete", t: dt, where: dw }; }
+                if (acceptKw("TRUNCATE")) { acceptKw("TABLE"); return { type: "truncate", t: ident() }; }
+                if (acceptKw("DROP")) { var isView = acceptKw("VIEW"); if (!isView) expectKw("TABLE"); return { type: "drop", t: ident(), view: isView }; }
+                if (acceptKw("CREATE")) {
+                  if (acceptKw("VIEW")) { var vn = ident(); expectKw("AS"); var st = p, vq = query(); return { type: "view", t: vn, q: vq, text: T.slice(st, p).map(function (x) { return x.k === "str" ? "'" + x.v + "'" : x.v; }).join(" ") }; }
+                  expectKw("TABLE"); var cn = ident(); expectOp("("); var cs = [];
+                  do { if (isKw("NULL") || isKw("NOT")) { p++; continue; } cs.push(ident()); while (!isOp(",") && !isOp(")") && pk().k !== "eof") { if (acceptOp("(")) { while (!acceptOp(")")) p++; } else p++; } } while (acceptOp(","));
+                  expectOp(")"); return { type: "create", t: cn, cols: cs };
+                }
+                fail("A statement must start with SELECT, WITH, INSERT, UPDATE, DELETE, TRUNCATE, DROP or CREATE.");
+              }
+              function query() {
+                var ctes = [];
+                if (acceptKw("WITH")) {
+                  do { var nm = ident(), cc = null; if (acceptOp("(")) { cc = [ident()]; while (acceptOp(",")) cc.push(ident()); expectOp(")"); }
+                    expectKw("AS"); expectOp("("); var cq = query(); expectOp(")"); ctes.push({ name: nm, cols: cc, q: cq }); } while (acceptOp(","));
+                }
+                var left = simple();
+                while (isKw("UNION") || isKw("INTERSECT") || isKw("EXCEPT")) {
+                  var op = pk().v; p++; var all = acceptKw("ALL"); left = { setop: op, all: all, l: left, r: simple() };
+                }
+                if (ctes.length) left = { ctes: ctes, body: left };
+                if (acceptKw("ORDER")) { expectKw("BY"); var ob = []; do { var e = expr(), d = acceptKw("DESC"); if (!d) acceptKw("ASC"); ob.push({ e: e, desc: d }); } while (acceptOp(",")); left = { wrap: left, order: ob }; }
+                if (acceptKw("LIMIT")) { var x = pk(); if (x.k !== "num") fail("LIMIT needs a number."); p++; left = left.wrap ? (left.limit = x.v, left) : { wrap: left, order: [], limit: x.v }; }
+                return left;
+              }
+              function simple() {
+                if (acceptOp("(")) { var q = query(); expectOp(")"); return q; }
+                expectKw("SELECT");
+                var s = { distinct: false, items: [], from: [], where: null, group: [], having: null };
+                if (acceptKw("DISTINCT")) s.distinct = true; else acceptKw("ALL");
+                do {
+                  if (acceptOp("*")) s.items.push({ star: true });
+                  else if ((pk().k === "id") && isOp(".", 1) && isOp("*", 2)) { var tq = ident(); p += 2; s.items.push({ star: true, t: tq }); }
+                  else { var e = expr(), al = null; if (acceptKw("AS")) al = ident(); else if (pk().k === "id" || pk().k === "qid") al = ident(); s.items.push({ e: e, as: al }); }
+                } while (acceptOp(","));
+                if (acceptKw("FROM")) { do s.from.push(fromItem()); while (acceptOp(",")); }
+                if (acceptKw("WHERE")) s.where = expr();
+                if (acceptKw("GROUP")) { expectKw("BY"); do s.group.push(expr()); while (acceptOp(",")); }
+                if (acceptKw("HAVING")) s.having = expr();
+                return s;
+              }
+              function tableRef() {
+                if (isOp("(")) { p++;
+                  if (!isKw("SELECT") && !isKw("WITH")) { // could be a bracketed join: ((sub) AS S NATURAL JOIN (sub) AS T)
+                    var save = p;
+                    try { var q0 = query(); expectOp(")"); if (pk().k === "kw" && pk().v === "AS" || pk().k === "id") { p = save - 1; p++; var q1 = query(); expectOp(")"); return finishSub(q1); } p = save; }
+                    catch (err) { p = save; }
+                    var fi = fromItem(); expectOp(")"); return fi;
+                  }
+                  var q = query(); expectOp(")"); return finishSub(q); }
+                function finishSub(q) { acceptKw("AS"); var a = ident(), cols = null;
+                  if (acceptOp("(")) { cols = [ident()]; while (acceptOp(",")) cols.push(ident()); expectOp(")"); }
+                  return { sub: q, as: a, cols: cols }; }
+                var n = ident(), al = n; if (acceptKw("AS")) al = ident(); else if (pk().k === "id") al = ident();
+                return { table: n, as: al };
+              }
+              function fromItem() {
+                var left = tableRef();
+                for (;;) {
+                  var nat = false, kind = null, save = p;
+                  if (acceptKw("NATURAL")) nat = true;
+                  if (acceptKw("INNER")) kind = "INNER";
+                  else if (acceptKw("LEFT")) { acceptKw("OUTER"); kind = "LEFT"; }
+                  else if (acceptKw("RIGHT")) { acceptKw("OUTER"); kind = "RIGHT"; }
+                  else if (acceptKw("FULL")) { acceptKw("OUTER"); kind = "FULL"; }
+                  else if (acceptKw("CROSS")) kind = "CROSS";
+                  if (!acceptKw("JOIN")) { p = save; break; }
+                  var right = tableRef(), on = null, using = null;
+                  if (!nat && kind !== "CROSS") {
+                    if (acceptKw("ON")) on = expr();
+                    else if (acceptKw("USING")) { expectOp("("); using = [ident()]; while (acceptOp(",")) using.push(ident()); expectOp(")"); }
+                    else fail("JOIN needs ON <condition> or USING (column) — or write NATURAL JOIN / CROSS JOIN.");
+                  }
+                  left = { join: kind || "INNER", natural: nat, l: left, r: right, on: on, using: using };
+                }
+                return left;
+              }
+              function expr() { return orE(); }
+              function orE() { var l = andE(); while (acceptKw("OR")) l = { op: "OR", l: l, r: andE() }; return l; }
+              function andE() { var l = notE(); while (acceptKw("AND")) l = { op: "AND", l: l, r: notE() }; return l; }
+              function notE() { if (acceptKw("NOT")) return { op: "NOT", e: notE() }; return pred(); }
+              function pred() {
+                if (acceptKw("EXISTS")) { expectOp("("); var q = query(); expectOp(")"); return { exists: q }; }
+                var l = add();
+                for (;;) {
+                  var neg = false;
+                  if (acceptKw("IS")) { var n = acceptKw("NOT"); expectKw("NULL"); l = { isnull: l, not: n }; continue; }
+                  if (isKw("NOT") && (isKw("IN", 1) || isKw("LIKE", 1) || isKw("BETWEEN", 1))) { p++; neg = true; }
+                  if (acceptKw("IN")) { expectOp("(");
+                    if (isKw("SELECT") || isKw("WITH")) { var q2 = query(); expectOp(")"); l = { inq: q2, e: l, not: neg }; }
+                    else { var list = [expr()]; while (acceptOp(",")) list.push(expr()); expectOp(")"); l = { inl: list, e: l, not: neg }; }
+                    continue; }
+                  if (acceptKw("LIKE")) { l = { like: add(), e: l, not: neg }; continue; }
+                  if (acceptKw("BETWEEN")) { var lo = add(); expectKw("AND"); l = { between: [lo, add()], e: l, not: neg }; continue; }
+                  var x = pk();
+                  if (x.k === "op" && ["=", "<>", "<", "<=", ">", ">="].indexOf(x.v) >= 0) {
+                    p++;
+                    if (isKw("ANY") || isKw("SOME") || isKw("ALL")) { var qa = pk().v === "ALL" ? "ALL" : "ANY"; p++; expectOp("("); var q3 = query(); expectOp(")"); l = { quant: qa, cmp: x.v, e: l, q: q3 }; continue; }
+                    l = { cmp: x.v, l: l, r: add() }; continue;
+                  }
+                  return l;
+                }
+              }
+              function add() { var l = mul(); for (;;) { if (acceptOp("+")) l = { ar: "+", l: l, r: mul() }; else if (acceptOp("-")) l = { ar: "-", l: l, r: mul() }; else if (acceptOp("||")) l = { ar: "||", l: l, r: mul() }; else return l; } }
+              function mul() { var l = una(); for (;;) { if (acceptOp("*")) l = { ar: "*", l: l, r: una() }; else if (acceptOp("/")) l = { ar: "/", l: l, r: una() }; else if (acceptOp("%")) l = { ar: "%", l: l, r: una() }; else return l; } }
+              function una() { if (acceptOp("-")) return { ar: "neg", e: una() }; return prim(); }
+              function prim() {
+                var x = pk();
+                if (x.k === "num") { p++; return { lit: x.v }; }
+                if (x.k === "str") { p++; return { lit: x.v }; }
+                if (acceptKw("NULL")) return { lit: null };
+                if (acceptKw("TRUE")) return { lit: true };
+                if (acceptKw("FALSE")) return { lit: false };
+                if (acceptOp("(")) {
+                  if (isKw("SELECT") || isKw("WITH")) { var q = query(); expectOp(")"); return { scalar: q }; }
+                  var e = expr();
+                  if (acceptOp(",")) { var tup = [e]; do tup.push(expr()); while (acceptOp(",")); expectOp(")"); return { tuple: tup }; }
+                  expectOp(")"); return e;
+                }
+                if (x.k === "id" || x.k === "qid") {
+                  p++;
+                  if (isOp("(") && x.k === "id") {
+                    p++; var fn = x.v.toUpperCase(), args = [], dist = false;
+                    if (acceptOp("*")) args.push({ star: true });
+                    else if (!isOp(")")) { if (acceptKw("DISTINCT")) dist = true; args.push(expr()); while (acceptOp(",")) args.push(expr()); }
+                    expectOp(")"); return { fn: fn, args: args, distinct: dist };
+                  }
+                  if (acceptOp(".")) return { col: ident(), t: x.v, q: x.k === "qid" };
+                  return { col: x.v, q: x.k === "qid" };
+                }
+                fail("Unexpected " + near() + ".");
+              }
+              return statements();
+            }
+
+            /* ---------- values & 3-valued logic ---------- */
+            var AGG = ["COUNT", "SUM", "AVG", "MIN", "MAX"];
+            function show(v) { return v === null || v === undefined ? "NULL" : v === true ? "TRUE" : v === false ? "FALSE" : typeof v === "string" ? "'" + v + "'" : String(+v.toFixed(4)); }
+            function tv(v) { return v === null ? "UNKNOWN" : v ? "TRUE" : "FALSE"; }
+            function cmpVals(a, b) { // -1/0/1 ; numbers < text (as in SQLite)
+              if (typeof a === "number" && typeof b === "number") return a < b ? -1 : a > b ? 1 : 0;
+              if (typeof a === "number") return -1; if (typeof b === "number") return 1;
+              a = String(a); b = String(b); return a < b ? -1 : a > b ? 1 : 0;
+            }
+            function compare(op, a, b) {
+              if (a === null || b === null) return null;
+              var c = cmpVals(a, b);
+              return op === "=" ? c === 0 : op === "<>" ? c !== 0 : op === "<" ? c < 0 : op === "<=" ? c <= 0 : op === ">" ? c > 0 : c >= 0;
+            }
+            function and3(a, b) { if (a === false || b === false) return false; if (a === null || b === null) return null; return true; }
+            function or3(a, b) { if (a === true || b === true) return true; if (a === null || b === null) return null; return false; }
+            function not3(a) { return a === null ? null : !a; }
+            function key(v) { return v === null ? "\u0000N" : typeof v + ":" + v; }
+            function rowKey(r) { return r.map(key).join("\u0001"); }
+            function exprText(e) {
+              if (!e) return "";
+              if ("lit" in e) return show(e.lit);
+              if (e.col) return (e.t ? e.t + "." : "") + e.col;
+              if (e.fn) return e.fn + "(" + (e.distinct ? "DISTINCT " : "") + e.args.map(function (a) { return a.star ? "*" : exprText(a); }).join(", ") + ")";
+              if (e.ar) return e.ar === "neg" ? "-" + exprText(e.e) : exprText(e.l) + " " + e.ar + " " + exprText(e.r);
+              if (e.cmp && !e.quant) return exprText(e.l) + " " + e.cmp + " " + exprText(e.r);
+              if (e.quant) return exprText(e.e) + " " + e.cmp + " " + e.quant + " (subquery)";
+              if (e.op === "NOT") return "NOT " + exprText(e.e);
+              if (e.op) return exprText(e.l) + " " + e.op + " " + exprText(e.r);
+              if (e.tuple) return "(" + e.tuple.map(exprText).join(", ") + ")";
+              if (e.isnull) return exprText(e.isnull) + " IS " + (e.not ? "NOT " : "") + "NULL";
+              if (e.inq || e.inl) return exprText(e.e) + (e.not ? " NOT" : "") + " IN (…)";
+              if (e.exists) return "EXISTS (subquery)";
+              if (e.scalar) return "(subquery)";
+              if (e.like) return exprText(e.e) + (e.not ? " NOT" : "") + " LIKE " + exprText(e.like);
+              if (e.between) return exprText(e.e) + (e.not ? " NOT" : "") + " BETWEEN " + exprText(e.between[0]) + " AND " + exprText(e.between[1]);
+              return "?";
+            }
+            function hasAgg(e) {
+              if (!e || typeof e !== "object") return false;
+              if (e.fn && AGG.indexOf(e.fn) >= 0) return true;
+              if (e.scalar || e.exists || e.inq || e.q) { /* don't look inside subqueries */ }
+              var ks = ["l", "r", "e", "args", "tuple", "inl", "between", "like", "isnull"];
+              for (var i = 0; i < ks.length; i++) { var v = e[ks[i]]; if (Array.isArray(v)) { for (var j = 0; j < v.length; j++) if (hasAgg(v[j])) return true; } else if (v && typeof v === "object" && hasAgg(v)) return true; }
+              return false;
+            }
+
+            /* ---------- database ---------- */
+            function Database(tables) { this.tables = {}; this.views = {}; var self = this; (tables || []).forEach(function (t) { self.tables[t.name.toLowerCase()] = { name: t.name, cols: t.cols.slice(), rows: t.rows.map(function (r) { return r.slice(); }) }; }); }
+            Database.prototype.clone = function () { var d = new Database([]), self = this; Object.keys(this.tables).forEach(function (k) { var t = self.tables[k]; d.tables[k] = { name: t.name, cols: t.cols.slice(), rows: t.rows.map(function (r) { return r.slice(); }) }; }); Object.keys(this.views).forEach(function (k) { d.views[k] = self.views[k]; }); return d; };
+            Database.prototype.list = function () { var self = this; return Object.keys(this.tables).map(function (k) { return self.tables[k]; }); };
+
+            /* A relation during evaluation: { cols: [{t, c}], rows: [[…]] } */
+            function Env(rel, row, parent, group) { this.rel = rel; this.row = row; this.parent = parent; this.group = group; }
+            function findCol(cols, e) {
+              var hits = [];
+              cols.forEach(function (c, i) { if (c.c.toLowerCase() === e.col.toLowerCase() && (!e.t || (c.t && c.t.toLowerCase() === e.t.toLowerCase()))) hits.push(i); });
+              if (hits.length > 1 && !e.t) { // natural/using merged columns share a name; take the merged one
+                var m = hits.filter(function (i) { return cols[i].merged; }); if (m.length === 1) return m[0];
+                fail("Column '" + e.col + "' is ambiguous — write table." + e.col + ".");
+              }
+              return hits.length ? hits[0] : -1;
+            }
+
+            function Ctx(db, trace) { this.db = db; this.trace = trace; this.ctes = []; this.depth = 0; }
+
+            function evalE(e, env, ctx, notes) {
+              if ("lit" in e) return e.lit;
+              if (e.col) {
+                for (var en = env; en; en = en.parent) {
+                  if (!en.rel) continue;
+                  var i = findCol(en.rel.cols, e);
+                  if (i >= 0) {
+                    if (en.group && en.groupCheck && !en.inAgg) en.groupCheck(e, i);
+                    var r = en.row || (en.group && en.group[0]);
+                    return r ? r[i] : null;
+                  }
+                }
+                if (e.q) return e.col; // "text" written in double quotes
+                fail("Unknown column '" + (e.t ? e.t + "." : "") + e.col + "'.");
+              }
+              if (e.fn) {
+                if (AGG.indexOf(e.fn) >= 0) {
+                  var g = env && env.group; if (!g) fail(e.fn + "() can only be used in SELECT or HAVING, not in WHERE (use a subquery).");
+                  var vals = [];
+                  env.inAgg = true;
+                  try {
+                    g.forEach(function (row) { var sub = new Env(env.rel, row, env.parent); vals.push(e.args[0].star ? 1 : evalE(e.args[0], sub, ctx)); });
+                  } finally { env.inAgg = false; }
+                  var nn = e.args[0].star ? vals : vals.filter(function (v) { return v !== null; });
+                  if (e.distinct) { var seen = {}; nn = nn.filter(function (v) { var k = key(v); if (seen[k]) return false; seen[k] = 1; return true; }); }
+                  var res;
+                  if (e.fn === "COUNT") res = nn.length;
+                  else if (!nn.length) res = null;
+                  else if (e.fn === "SUM") res = nn.reduce(function (a, b) { return a + (+b); }, 0);
+                  else if (e.fn === "AVG") res = nn.reduce(function (a, b) { return a + (+b); }, 0) / nn.length;
+                  else if (e.fn === "MIN") res = nn.reduce(function (a, b) { return cmpVals(b, a) < 0 ? b : a; });
+                  else res = nn.reduce(function (a, b) { return cmpVals(b, a) > 0 ? b : a; });
+                  if (notes) notes.push(exprText(e) + " over " + g.length + " row" + (g.length === 1 ? "" : "s") + (e.args[0].star ? "" : " (non-NULL values: " + (nn.length ? nn.map(show).join(", ") : "none") + ")") + " = " + show(res));
+                  return res;
+                }
+                var a = e.args.map(function (x) { return evalE(x, env, ctx, notes); });
+                if (e.fn === "COALESCE" || e.fn === "IFNULL" || e.fn === "NVL") { for (var k = 0; k < a.length; k++) if (a[k] !== null) return a[k]; return null; }
+                if (e.fn === "ABS") return a[0] === null ? null : Math.abs(a[0]);
+                if (e.fn === "UPPER") return a[0] === null ? null : String(a[0]).toUpperCase();
+                if (e.fn === "LOWER") return a[0] === null ? null : String(a[0]).toLowerCase();
+                if (e.fn === "LENGTH") return a[0] === null ? null : String(a[0]).length;
+                if (e.fn === "ROUND") return a[0] === null ? null : +(+a[0]).toFixed(a[1] || 0);
+                fail("Function " + e.fn + "() isn't in this lab's SQL subset.");
+              }
+              if (e.ar) {
+                if (e.ar === "neg") { var v = evalE(e.e, env, ctx, notes); return v === null ? null : -v; }
+                var l = evalE(e.l, env, ctx, notes), r = evalE(e.r, env, ctx, notes);
+                if (l === null || r === null) return null;
+                if (e.ar === "||") return String(l) + String(r);
+                l = +l; r = +r;
+                return e.ar === "+" ? l + r : e.ar === "-" ? l - r : e.ar === "*" ? l * r : e.ar === "%" ? l % r : r === 0 ? null : l / r;
+              }
+              if (e.op === "AND") { var x1 = evalE(e.l, env, ctx, notes); if (x1 === false) return false; return and3(x1, evalE(e.r, env, ctx, notes)); }
+              if (e.op === "OR") { var y1 = evalE(e.l, env, ctx, notes); if (y1 === true) return true; return or3(y1, evalE(e.r, env, ctx, notes)); }
+              if (e.op === "NOT") return not3(evalE(e.e, env, ctx, notes));
+              if (e.cmp && !e.quant) {
+                if (e.l.tuple || e.r.tuple) fail("Row-value comparisons are only supported with IN in this lab.");
+                var a1 = evalE(e.l, env, ctx, notes), b1 = evalE(e.r, env, ctx, notes), c1 = compare(e.cmp, a1, b1);
+                if (notes) notes.push(exprText(e) + " → " + show(a1) + " " + e.cmp + " " + show(b1) + " → " + tv(c1));
+                return c1;
+              }
+              if (e.isnull) { var vi = evalE(e.isnull, env, ctx, notes), ri = e.not ? vi !== null : vi === null; if (notes) notes.push(exprText(e) + " → value " + show(vi) + " → " + tv(ri)); return ri; }
+              if (e.between) {
+                var vb = evalE(e.e, env, ctx, notes), lo = evalE(e.between[0], env, ctx, notes), hi = evalE(e.between[1], env, ctx, notes);
+                var rb = and3(compare(">=", vb, lo), compare("<=", vb, hi)); if (e.not) rb = not3(rb);
+                if (notes) notes.push(exprText(e) + " → " + show(vb) + " in [" + show(lo) + ", " + show(hi) + "]? → " + tv(rb)); return rb;
+              }
+              if (e.like) {
+                var vl = evalE(e.e, env, ctx, notes), pat = evalE(e.like, env, ctx, notes), rl;
+                if (vl === null || pat === null) rl = null;
+                else { var re = new RegExp("^" + String(pat).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, "[\\s\\S]*").replace(/_/g, "[\\s\\S]") + "$"); rl = re.test(String(vl)); }
+                if (e.not) rl = not3(rl);
+                if (notes) notes.push(exprText(e) + " → " + show(vl) + (e.not ? " NOT" : "") + " LIKE " + show(pat) + " → " + tv(rl)); return rl;
+              }
+              if (e.inl || e.inq) {
+                var lhs = e.e.tuple ? e.e.tuple.map(function (x) { return evalE(x, env, ctx, notes); }) : [evalE(e.e, env, ctx, notes)];
+                var list;
+                if (e.inl) list = e.inl.map(function (x) { return [evalE(x, env, ctx, notes)]; });
+                else { var sr = runQuery(e.inq, ctx, env, true); if (sr.cols.length !== lhs.length) fail("IN: the subquery returns " + sr.cols.length + " column(s) but the left side has " + lhs.length + "."); list = sr.rows; }
+                var res2 = false;
+                for (var li = 0; li < list.length && res2 !== true; li++) {
+                  var m = true; for (var ci = 0; ci < lhs.length; ci++) m = and3(m, compare("=", lhs[ci], list[li][ci]));
+                  res2 = or3(res2, m);
+                }
+                if (e.not) res2 = not3(res2);
+                if (notes) notes.push((lhs.length > 1 ? "(" + lhs.map(show).join(", ") + ")" : show(lhs[0])) + (e.not ? " NOT IN " : " IN ") + "{" + list.map(function (r) { return r.length > 1 ? "(" + r.map(show).join(", ") + ")" : show(r[0]); }).join(", ") + "} → " + tv(res2));
+                return res2;
+              }
+              if (e.exists) { var se = runQuery(e.exists, ctx, env, true), re2 = se.rows.length > 0; if (notes) notes.push("EXISTS: the subquery " + (se.correlated ? "(re-run for this row) " : "") + "returned " + se.rows.length + " row" + (se.rows.length === 1 ? "" : "s") + " → " + tv(re2)); return re2; }
+              if (e.quant) {
+                var vq = evalE(e.e, env, ctx, notes), sq = runQuery(e.q, ctx, env, true);
+                if (sq.cols.length !== 1) fail(e.quant + " needs a subquery with one column.");
+                var vals2 = sq.rows.map(function (r) { return r[0]; }), out = e.quant === "ALL" ? true : false;
+                vals2.forEach(function (w) { var c = compare(e.cmp, vq, w); out = e.quant === "ALL" ? and3(out, c) : or3(out, c); });
+                if (notes) notes.push(show(vq) + " " + e.cmp + " " + e.quant + " {" + vals2.map(show).join(", ") + "}" + (vals2.length ? "" : " (empty set → " + (e.quant === "ALL" ? "ALL is TRUE" : "ANY is FALSE") + ")") + " → " + tv(out));
+                return out;
+              }
+              if (e.scalar) {
+                var ss = runQuery(e.scalar, ctx, env, true);
+                if (ss.cols.length !== 1) fail("A subquery used as a value must return one column.");
+                if (ss.rows.length > 1) fail("A subquery used as a value returned " + ss.rows.length + " rows (it must return at most one).");
+                var sv = ss.rows.length ? ss.rows[0][0] : null;
+                if (notes) notes.push("subquery " + (ss.correlated ? "(re-run for this row) " : "") + "= " + show(sv));
+                return sv;
+              }
+              if (e.tuple) fail("A bracketed list of values can only be used with IN.");
+              fail("Can't evaluate this expression.");
+            }
+
+            /* ---------- FROM ---------- */
+            function relOf(name, alias, ctx) {
+              for (var i = ctx.ctes.length - 1; i >= 0; i--) if (ctx.ctes[i].name.toLowerCase() === name.toLowerCase()) { var c = ctx.ctes[i].rel; return { cols: c.cols.map(function (x) { return { t: alias, c: x.c }; }), rows: c.rows }; }
+              var t = ctx.db.tables[name.toLowerCase()];
+              if (t) return { cols: t.cols.map(function (c) { return { t: alias, c: c }; }), rows: t.rows.map(function (r) { return r.slice(); }) };
+              var v = ctx.db.views[name.toLowerCase()];
+              if (v) { var r = runQuery(v.q, ctx, null, true); return { cols: r.cols.map(function (c) { return { t: alias, c: c }; }), rows: r.rows, view: true }; }
+              fail("There is no table called '" + name + "'.");
+            }
+            function evalFrom(item, ctx, outer, steps) {
+              if (item.table) return relOf(item.table, item.as, ctx);
+              if (item.sub) { var r = runQuery(item.sub, ctx, outer, true); var cn = item.cols || r.cols; return { cols: cn.map(function (c) { return { t: item.as, c: c }; }), rows: r.rows }; }
+              var L = evalFrom(item.l, ctx, outer, steps), R = evalFrom(item.r, ctx, outer, steps);
+              var common = [];
+              if (item.natural) L.cols.forEach(function (c) { if (R.cols.some(function (d) { return d.c.toLowerCase() === c.c.toLowerCase(); }) && common.indexOf(c.c) < 0) common.push(c.c); });
+              if (item.using) common = item.using;
+              var cols = L.cols.concat(R.cols), out = [], log = [];
+              var mergeIdx = common.map(function (c) { return [findCol(L.cols, { col: c }), findCol(R.cols, { col: c })]; });
+              mergeIdx.forEach(function (m, k) { if (m[0] < 0 || m[1] < 0) fail("USING/NATURAL: column '" + common[k] + "' must be in both tables."); });
+              var rMatched = R.rows.map(function () { return false; });
+              L.rows.forEach(function (lr) {
+                var any = false;
+                R.rows.forEach(function (rr, ri) {
+                  var ok;
+                  if (item.join === "CROSS" || (!item.on && !common.length && !item.natural)) ok = true;
+                  else if (common.length) { ok = true; mergeIdx.forEach(function (m) { ok = and3(ok, compare("=", lr[m[0]], rr[m[1]])); }); }
+                  else if (item.natural) ok = true;
+                  else ok = evalE(item.on, new Env({ cols: cols }, lr.concat(rr), outer), ctx);
+                  if (ok === true) { any = true; rMatched[ri] = true; out.push({ r: lr.concat(rr), tag: "match" }); }
+                });
+                if (!any && (item.join === "LEFT" || item.join === "FULL")) out.push({ r: lr.concat(R.cols.map(function () { return null; })), tag: "lpad" });
+              });
+              if (item.join === "RIGHT" || item.join === "FULL") R.rows.forEach(function (rr, ri) { if (!rMatched[ri]) out.push({ r: L.cols.map(function () { return null; }).concat(rr), tag: "rpad" }); });
+              var nm = out.filter(function (o) { return o.tag === "match"; }).length, np = out.length - nm;
+              steps && steps.push({ stage: "FROM", msg: (item.natural ? "NATURAL " : "") + item.join + " JOIN: " + L.rows.length + " × " + R.rows.length + " = " + (L.rows.length * R.rows.length) + " pairs checked" +
+                (item.join === "CROSS" ? " (every pair kept)" : common.length ? " on equal " + common.join(", ") : item.on ? " with ON " + exprText(item.on) : "") + " → " + nm + " matching row" + (nm === 1 ? "" : "s") +
+                (np ? " + " + np + " unmatched row" + (np === 1 ? "" : "s") + " padded with NULL (" + item.join + " OUTER)" : "") + ".",
+                table: { cols: cols.map(function (c) { return (c.t ? c.t + "." : "") + c.c; }), rows: out.map(function (o) { return o.r; }), marks: out.map(function (o) { return o.tag === "match" ? "" : "pad"; }) } });
+              if (common.length) { // merge the common columns
+                var keepL = L.cols.map(function (c, i) { return i; }), dropR = mergeIdx.map(function (m) { return m[1]; });
+                var nc = [], idx = [];
+                L.cols.forEach(function (c, i) { var mk = mergeIdx.filter(function (m) { return m[0] === i; })[0]; nc.push(mk ? { t: null, c: c.c, merged: true } : c); idx.push(mk ? [i, L.cols.length + mk[1]] : [i]); });
+                R.cols.forEach(function (c, i) { if (dropR.indexOf(i) < 0) { nc.push(c); idx.push([L.cols.length + i]); } });
+                // keep table-qualified access to the merged columns too
+                return { cols: nc.concat(mergeIdx.map(function (m) { return { t: L.cols[m[0]].t, c: L.cols[m[0]].c, hidden: true }; })).concat(mergeIdx.map(function (m) { return { t: R.cols[m[1]].t, c: R.cols[m[1]].c, hidden: true }; })),
+                  rows: out.map(function (o) { var r = o.r; return idx.map(function (ix) { return ix.length === 2 ? (r[ix[0]] !== null ? r[ix[0]] : r[ix[1]]) : r[ix[0]]; }).concat(mergeIdx.map(function (m) { return r[m[0]]; })).concat(mergeIdx.map(function (m) { return r[L.cols.length + m[1]]; })); }) };
+              }
+              return { cols: cols, rows: out.map(function (o) { return o.r; }) };
+            }
+            function visible(rel) { return rel.cols.map(function (c, i) { return c.hidden ? -1 : i; }).filter(function (i) { return i >= 0; }); }
+            function relView(rel, marks, notes) { var vi = visible(rel); return { cols: vi.map(function (i) { var c = rel.cols[i]; return (c.t ? c.t + "." : "") + c.c; }), rows: rel.rows.map(function (r) { return vi.map(function (i) { return r[i]; }); }), marks: marks || [], notes: notes }; }
+
+            /* ---------- SELECT ---------- */
+            function usesOuter(q, ctx) { return q._corr; }
+            function runQuery(q, ctx, outer, isSub) {
+              var steps = isSub ? null : ctx.trace;
+              var res = runQ(q, ctx, outer, steps);
+              return res;
+            }
+            function runQ(q, ctx, outer, steps) {
+              if (q.ctes) {
+                var saved = ctx.ctes.length;
+                q.ctes.forEach(function (c) { var r = runQ(c.q, ctx, outer, steps); if (c.cols && c.cols.length !== r.cols.length) fail("WITH " + c.name + ": " + c.cols.length + " names for " + r.cols.length + " columns."); ctx.ctes.push({ name: c.name, rel: { cols: (c.cols || r.cols).map(function (n) { return { t: c.name, c: n }; }), rows: r.rows } });
+                  steps && steps.push({ stage: "WITH", msg: "WITH " + c.name + " is computed first: a temporary table with " + r.rows.length + " row" + (r.rows.length === 1 ? "" : "s") + ".", table: { cols: c.cols || r.cols, rows: r.rows, marks: [] } }); });
+                try { return runQ(q.body, ctx, outer, steps); } finally { ctx.ctes.length = saved; }
+              }
+              if (q.wrap) {
+                var inner = runQ(q.wrap, ctx, outer, steps), rows = inner.rows.map(function (r, i) { return { r: r, src: inner.src ? inner.src[i] : null }; });
+                if (q.order.length) {
+                  rows.sort(function (A, B) {
+                    for (var k = 0; k < q.order.length; k++) {
+                      var o = q.order[k], va = orderVal(o.e, A, inner, ctx), vb = orderVal(o.e, B, inner, ctx);
+                      var c = va === null && vb === null ? 0 : va === null ? -1 : vb === null ? 1 : cmpVals(va, vb); // NULLs first ascending (SQLite)
+                      if (c) return o.desc ? -c : c;
+                    }
+                    return 0;
+                  });
+                  steps && steps.push({ stage: "ORDER BY", msg: "ORDER BY " + q.order.map(function (o) { return exprText(o.e) + (o.desc ? " DESC" : ""); }).join(", ") + " sorts the result (it runs last, after SELECT).", table: { cols: inner.cols, rows: rows.map(function (x) { return x.r; }), marks: [] } });
+                }
+                if (q.limit != null) { rows = rows.slice(0, q.limit); steps && steps.push({ stage: "LIMIT", msg: "LIMIT " + q.limit + " keeps the first " + q.limit + " row(s).", table: { cols: inner.cols, rows: rows.map(function (x) { return x.r; }), marks: [] } }); }
+                return { cols: inner.cols, rows: rows.map(function (x) { return x.r; }), correlated: inner.correlated };
+              }
+              if (q.setop) {
+                var A = runQ(q.l, ctx, outer, steps), B = runQ(q.r, ctx, outer, steps);
+                if (A.cols.length !== B.cols.length) fail(q.setop + ": both sides must have the same number of columns (" + A.cols.length + " vs " + B.cols.length + ").");
+                var out = [], bk = B.rows.map(rowKey), seen = {};
+                if (q.setop === "UNION") { out = A.rows.concat(B.rows); }
+                else if (q.setop === "INTERSECT") { var cnt = {}; bk.forEach(function (k) { cnt[k] = (cnt[k] || 0) + 1; }); A.rows.forEach(function (r) { var k = rowKey(r); if (cnt[k]) { out.push(r); if (q.all) cnt[k]--; } }); }
+                else { var cnt2 = {}; bk.forEach(function (k) { cnt2[k] = (cnt2[k] || 0) + 1; }); A.rows.forEach(function (r) { var k = rowKey(r); if (cnt2[k]) { if (q.all) cnt2[k]--; } else out.push(r); }); }
+                if (!q.all) out = out.filter(function (r) { var k = rowKey(r); if (seen[k]) return false; seen[k] = 1; return true; });
+                steps && steps.push({ stage: q.setop, msg: q.setop + (q.all ? " ALL" : "") + ": " + A.rows.length + " row(s) " + q.setop.toLowerCase() + " " + B.rows.length + " row(s) → " + out.length + (q.all ? " (duplicates kept)" : " (duplicates removed)") + ".", table: { cols: A.cols, rows: out, marks: [] } });
+                return { cols: A.cols, rows: out, correlated: A.correlated || B.correlated };
+              }
+              return runSelect(q, ctx, outer, steps);
+            }
+            function orderVal(e, X, inner, ctx) {
+              if ("lit" in e && typeof e.lit === "number") return X.r[e.lit - 1];
+              if (e.col && !e.t) { var i = inner.cols.map(function (c) { return c.toLowerCase(); }).indexOf(e.col.toLowerCase()); if (i >= 0) return X.r[i]; }
+              if (X.src) return evalE(e, X.src, ctx);
+              fail("ORDER BY " + exprText(e) + ": not a result column.");
+            }
+
+            function runSelect(s, ctx, outer, steps) {
+              var correlated = false;
+              // detect correlation: does evaluating need outer columns? we mark by wrapping the outer env
+              var probe = outer ? { rel: null, parent: outer } : null;
+              var outerEnv = outer;
+              if (outer) {
+                outerEnv = Object.create(outer);
+                // intercept lookups that reach the outer env
+                outerEnv = new Env(outer.rel, outer.row, outer.parent, outer.group);
+                outerEnv.groupCheck = outer.groupCheck; outerEnv.inAgg = outer.inAgg;
+                var origRel = outer.rel;
+                Object.defineProperty(outerEnv, "rel", { get: function () { correlated = true; return origRel; } });
+              }
+              // FROM
+              var rel;
+              if (!s.from.length) rel = { cols: [], rows: [[]] };
+              else {
+                var rels = s.from.map(function (f) { return evalFrom(f, ctx, outerEnv, steps); });
+                rel = rels[0];
+                for (var k = 1; k < rels.length; k++) { var R = rels[k], nr = []; rel.rows.forEach(function (a) { R.rows.forEach(function (b) { nr.push(a.concat(b)); }); }); rel = { cols: rel.cols.concat(R.cols), rows: nr }; }
+                if (steps) {
+                  if (s.from.length > 1) steps.push({ stage: "FROM", msg: "FROM " + s.from.map(function (f) { return f.table ? f.table + (f.as !== f.table ? " " + f.as : "") : "(…)"; }).join(", ") + " — a comma is a cross product: " + rels.map(function (r) { return r.rows.length; }).join(" × ") + " = " + rel.rows.length + " row combinations.", table: relView(rel) });
+                  else if (s.from[0].table || s.from[0].sub) steps.push({ stage: "FROM", msg: "FROM " + (s.from[0].table || "(subquery) " + s.from[0].as) + ": start with its " + rel.rows.length + " row" + (rel.rows.length === 1 ? "" : "s") + ".", table: relView(rel) });
+                }
+              }
+              // WHERE
+              var rows = rel.rows;
+              if (s.where) {
+                var kept = [], marks = [];
+                rows.forEach(function (r, i) {
+                  var notes = [], v = evalE(s.where, new Env(rel, r, outerEnv), ctx, notes);
+                  if (v === true) kept.push(r);
+                  marks[i] = v === true ? "keep" : "drop";
+                  if (steps) {
+                    var mm = marks.slice(); mm[i] = (v === true ? "keep" : "drop") + " cur";
+                    steps.push({ stage: "WHERE", msg: "WHERE, row " + (i + 1) + " of " + rows.length + ": " + notes.join("; ") + " ⇒ " + tv(v) + (v === true ? " — row kept." : v === null ? " — UNKNOWN is not TRUE, so the row is dropped." : " — row dropped."), table: relView(rel, mm) });
+                  }
+                });
+                steps && steps.push({ stage: "WHERE", msg: "WHERE done: " + kept.length + " of " + rows.length + " rows survive.", table: relView({ cols: rel.cols, rows: kept }) });
+                rows = kept;
+              }
+              // GROUP BY / aggregates
+              var grouped = s.group.length || s.items.some(function (it) { return it.e && hasAgg(it.e); }) || (s.having && hasAgg(s.having)) || !!s.having;
+              var outRows = [], outSrc = [], cols = [];
+              s.items.forEach(function (it) {
+                if (it.star) visible(rel).forEach(function (i) { var c = rel.cols[i]; if (!it.t || (c.t && c.t.toLowerCase() === it.t.toLowerCase())) cols.push(c.c); });
+                else cols.push(it.as || (it.e.col ? it.e.col : exprText(it.e)));
+              });
+              function project(env) {
+                var out = [];
+                s.items.forEach(function (it) {
+                  if (it.star) visible(rel).forEach(function (i) { var c = rel.cols[i]; if (!it.t || (c.t && c.t.toLowerCase() === it.t.toLowerCase())) out.push(env.row ? env.row[i] : env.group[0] ? env.group[0][i] : null); });
+                  else out.push(evalE(it.e, env, ctx));
+                });
+                return out;
+              }
+              if (grouped) {
+                var gIdx = s.group.map(function (g) { return g.col ? findCol(rel.cols, g) : -2; });
+                var groups = [], gmap = {};
+                rows.forEach(function (r) {
+                  var kv = s.group.map(function (g) { return evalE(g, new Env(rel, r, outerEnv), ctx); }), k = rowKey(kv);
+                  if (!(k in gmap)) { gmap[k] = groups.length; groups.push({ kv: kv, rows: [] }); }
+                  groups[gmap[k]].rows.push(r);
+                });
+                if (!s.group.length) groups = [{ kv: [], rows: rows }];
+                var check = function (e, i) {
+                  if (gIdx.indexOf(i) >= 0) return;
+                  if (s.group.some(function (g) { return g.col && rel.cols[findCol(rel.cols, g)] && rel.cols[findCol(rel.cols, g)].c.toLowerCase() === rel.cols[i].c.toLowerCase() && (rel.cols[i].merged || rel.cols[findCol(rel.cols, g)].merged); })) return;
+                  fail("Column " + (e.t ? e.t + "." : "") + e.col + " is used in SELECT/HAVING but is neither in GROUP BY nor inside an aggregate — one group has many values of it, so standard SQL rejects the query.");
+                };
+                if (steps && s.group.length) steps.push({ stage: "GROUP BY", msg: "GROUP BY " + s.group.map(exprText).join(", ") + " puts rows with equal values into the same bucket → " + groups.length + " group" + (groups.length === 1 ? "" : "s") + ": " + groups.map(function (g) { return g.kv.map(show).join(", ") + " (" + g.rows.length + " row" + (g.rows.length === 1 ? "" : "s") + ")"; }).join(" · ") + ".", table: { cols: relView(rel).cols, rows: [].concat.apply([], groups.map(function (g) { return g.rows.map(function (r) { return visible(rel).map(function (i) { return r[i]; }); }); })), marks: [].concat.apply([], groups.map(function (g, gi) { return g.rows.map(function () { return "g" + (gi % 6); }); })), groups: true } });
+                else if (steps) steps.push({ stage: "GROUP BY", msg: "No GROUP BY but an aggregate is used, so all " + rows.length + " row" + (rows.length === 1 ? "" : "s") + " form ONE group" + (rows.length ? "" : " (an empty group still gives one result row)") + ".", table: relView({ cols: rel.cols, rows: rows }) });
+                var hv = [];
+                groups.forEach(function (g, gi) {
+                  var env = new Env(rel, null, outerEnv, g.rows); env.groupCheck = check;
+                  if (s.having) {
+                    var notes = [], v = evalE(s.having, env, ctx, notes);
+                    hv.push(v === true);
+                    if (steps) steps.push({ stage: "HAVING", msg: "HAVING, group " + (gi + 1) + (g.kv.length ? " (" + g.kv.map(show).join(", ") + ")" : "") + ": " + notes.join("; ") + " ⇒ " + tv(v) + (v === true ? " — group kept." : " — group dropped."), table: { cols: relView(rel).cols, rows: g.rows.map(function (r) { return visible(rel).map(function (i) { return r[i]; }); }), marks: g.rows.map(function () { return v === true ? "keep" : "drop"; }) } });
+                    if (v !== true) return;
+                  }
+                  var pr = project(env); outRows.push(pr); outSrc.push(env);
+                });
+                if (steps) steps.push({ stage: "SELECT", msg: "SELECT computes one output row per " + (s.having ? "surviving " : "") + "group: " + cols.join(", ") + ".", table: { cols: cols, rows: outRows, marks: [] } });
+              } else {
+                rows.forEach(function (r) { var env = new Env(rel, r, outerEnv); outRows.push(project(env)); outSrc.push(env); });
+                if (steps) steps.push({ stage: "SELECT", msg: "SELECT keeps only the columns " + cols.join(", ") + " (" + outRows.length + " row" + (outRows.length === 1 ? "" : "s") + "; SQL keeps duplicates unless you write DISTINCT).", table: { cols: cols, rows: outRows, marks: [] } });
+              }
+              if (s.distinct) {
+                var seen = {}, d = [], ds = [], mk = [];
+                outRows.forEach(function (r, i) { var k = rowKey(r); mk.push(seen[k] ? "drop" : ""); if (!seen[k]) { seen[k] = 1; d.push(r); ds.push(outSrc[i]); } });
+                if (steps) steps.push({ stage: "DISTINCT", msg: "DISTINCT removes " + (outRows.length - d.length) + " duplicate row" + (outRows.length - d.length === 1 ? "" : "s") + " → " + d.length + " left.", table: { cols: cols, rows: outRows, marks: mk } });
+                outRows = d; outSrc = ds;
+              }
+              return { cols: cols, rows: outRows, src: outSrc, correlated: correlated };
+            }
+
+            /* ---------- statements ---------- */
+            function table(db, n) { var t = db.tables[n.toLowerCase()]; if (!t) fail("There is no table called '" + n + "'."); return t; }
+            function tv2(t) { return { cols: t.cols.slice(), rows: t.rows.map(function (r) { return r.slice(); }), marks: [] }; }
+            function exec(db, sql) {
+              var stmts = parse(sql), trace = [], ctx = new Ctx(db, trace), last = null, msgs = [];
+              stmts.forEach(function (st) {
+                if (st.type === "select") { last = runQ(st.q, ctx, null, trace); trace.push({ stage: "RESULT", msg: "Result: " + last.rows.length + " row" + (last.rows.length === 1 ? "" : "s") + ".", table: { cols: last.cols, rows: last.rows, marks: [] }, result: true }); return; }
+                if (st.type === "create") { if (db.tables[st.t.toLowerCase()]) fail("Table " + st.t + " already exists."); db.tables[st.t.toLowerCase()] = { name: st.t, cols: st.cols, rows: [] }; trace.push({ stage: "CREATE", msg: "CREATE TABLE " + st.t + "(" + st.cols.join(", ") + ") — DDL: a new, empty table (structure only).", table: { cols: st.cols, rows: [], marks: [] } }); return; }
+                if (st.type === "view") { db.views[st.t.toLowerCase()] = { name: st.t, q: st.q, text: st.text }; var vr = runQ(st.q, new Ctx(db, null), null, null); trace.push({ stage: "VIEW", msg: "CREATE VIEW " + st.t + " stores only the query, not the rows. Right now it shows " + vr.rows.length + " row(s); it is recomputed every time you read it.", table: { cols: vr.cols, rows: vr.rows, marks: [] } }); return; }
+                var t = st.type === "drop" && st.view ? null : table(db, st.t);
+                if (st.type === "insert") {
+                  var src = st.rows ? st.rows.map(function (r) { return r.map(function (e) { return evalE(e, null, ctx); }); }) : runQ(st.q, ctx, null, null).rows;
+                  src.forEach(function (vals) {
+                    var row = t.cols.map(function () { return null; });
+                    if (st.cols) { if (st.cols.length !== vals.length) fail("INSERT: " + st.cols.length + " columns but " + vals.length + " values."); st.cols.forEach(function (c, i) { var j = t.cols.map(function (x) { return x.toLowerCase(); }).indexOf(c.toLowerCase()); if (j < 0) fail("Table " + t.name + " has no column " + c + "."); row[j] = vals[i]; }); }
+                    else { if (vals.length !== t.cols.length) fail("INSERT into " + t.name + " needs " + t.cols.length + " values, got " + vals.length + "."); row = vals; }
+                    t.rows.push(row);
+                    var mk = t.rows.map(function (r, i) { return i === t.rows.length - 1 ? "new cur" : ""; });
+                    trace.push({ stage: "INSERT", msg: "INSERT adds (" + row.map(show).join(", ") + ") to " + t.name + (row.some(function (v) { return v === null; }) ? " — columns you didn't give become NULL." : "."), table: { cols: t.cols, rows: t.rows.map(function (r) { return r.slice(); }), marks: mk } });
+                  });
+                  return;
+                }
+                if (st.type === "update" || st.type === "delete") {
+                  var rel = { cols: t.cols.map(function (c) { return { t: t.name, c: c }; }), rows: t.rows }, n = 0, keep = [], marks = [];
+                  var newRows = t.rows.map(function (r) { return r.slice(); });
+                  t.rows.forEach(function (r, i) {
+                    var notes = [], ok = st.where ? evalE(st.where, new Env(rel, r, null), ctx, notes) : true;
+                    var changed = "";
+                    if (ok === true) {
+                      n++;
+                      if (st.type === "update") { // all SET expressions see the OLD row
+                        var upd = st.sets.map(function (s) { var j = t.cols.map(function (x) { return x.toLowerCase(); }).indexOf(s.c.toLowerCase()); if (j < 0) fail("Table " + t.name + " has no column " + s.c + "."); return [j, evalE(s.e, new Env(rel, r, null), ctx)]; });
+                        upd.forEach(function (u) { changed += t.cols[u[0]] + ": " + show(r[u[0]]) + " → " + show(u[1]) + " "; newRows[i][u[0]] = u[1]; });
+                      }
+                    } else keep.push(i);
+                    marks[i] = ok === true ? (st.type === "delete" ? "drop" : "chg") : "";
+                    var mm = marks.slice(); mm[i] = (mm[i] || "") + " cur";
+                    trace.push({ stage: st.type.toUpperCase(), msg: st.type.toUpperCase() + ", row " + (i + 1) + ": " + (st.where ? notes.join("; ") + " ⇒ " + tv(ok) : "no WHERE → every row matches") + (ok === true ? (st.type === "delete" ? " — row deleted." : " — " + changed.trim() + ".") : " — row untouched."), table: { cols: t.cols, rows: (st.type === "update" ? newRows : t.rows).map(function (r) { return r.slice(); }), marks: mm } });
+                  });
+                  if (st.type === "update") t.rows = newRows; else t.rows = keep.map(function (i) { return t.rows[i]; });
+                  trace.push({ stage: st.type.toUpperCase(), msg: st.type.toUpperCase() + " done: " + n + " row" + (n === 1 ? "" : "s") + (st.type === "delete" ? " deleted" : " updated") + "; " + t.name + " now has " + t.rows.length + " row(s)." + (!st.where ? " (No WHERE — it hit every row!)" : ""), table: tv2(t) });
+                  return;
+                }
+                if (st.type === "truncate") { var k = t.rows.length; t.rows = []; trace.push({ stage: "TRUNCATE", msg: "TRUNCATE removed all " + k + " rows at once (no WHERE, no per-row checks); the table structure stays.", table: tv2(t) }); return; }
+                if (st.type === "drop") {
+                  if (st.view) { if (!db.views[st.t.toLowerCase()]) fail("There is no view called '" + st.t + "'."); delete db.views[st.t.toLowerCase()]; trace.push({ stage: "DROP", msg: "DROP VIEW " + st.t + " — only the stored query is removed; base tables are untouched.", table: null }); return; }
+                  delete db.tables[st.t.toLowerCase()]; trace.push({ stage: "DROP", msg: "DROP TABLE " + t.name + " — rows AND structure are gone; a later SELECT on it fails.", table: null }); return; }
+              });
+              return { trace: trace, result: last };
+            }
+
+            /* ---------- table text format:  Name(col1, col2)  then one row per line; blank line between tables ---------- */
+            function parseTables(text) {
+              var out = [], cur = null;
+              text.split(/\n/).forEach(function (line, ln) {
+                var s = line.trim();
+                if (!s) { cur = null; return; }
+                var h = /^([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)\s*:?$/.exec(s);
+                if (h && !cur) { cur = { name: h[1], cols: h[2].split(",").map(function (c) { return c.trim(); }).filter(Boolean), rows: [] }; out.push(cur); return; }
+                if (!cur) fail("Line " + (ln + 1) + ": start a table with a header like  Student(roll, name, marks).");
+                var vals = s.split(",").map(function (v) { v = v.trim(); if (/^null$/i.test(v) || v === "") return null; if (/^-?\d+(\.\d+)?$/.test(v)) return +v; return v.replace(/^'(.*)'$/, "$1"); });
+                if (vals.length !== cur.cols.length) fail("Line " + (ln + 1) + ": " + cur.name + " has " + cur.cols.length + " columns but this row has " + vals.length + " values.");
+                cur.rows.push(vals);
+              });
+              return out;
+            }
+
+            return { parse: parse, exec: exec, Database: Database, parseTables: parseTables, show: show, SqlError: SqlError };
+          })();
+
+          // ---- lab UI: editable tables + SQL box, Step / Play through the evaluation trace ----
+          function SQLLab(root, presets, opt) {
+            opt = opt || {};
+            var q = function (s) { return root.querySelector(s); };
+            var sel = q(".sq-pre"), ta = q(".sq-tables"), sql = q(".sq-sql"), res = q(".sq-res"), view = q(".sq-view"), log = q(".sq-log"), path = q(".sq-path");
+            sel.innerHTML = presets.map(function (p, i) { return '<option value="' + i + '">' + esc(p.label) + "</option>"; }).join("");
+            var run = null, base = null;
+            function fmt(v) { return v === null || v === undefined ? '<i class="sq-null">NULL</i>' : esc(typeof v === "number" ? String(+v.toFixed(4)) : String(v)); }
+            function tableHtml(t, cap) {
+              if (!t) return '<p class="sq-empty">(no table to show)</p>';
+              var h = '<table class="sq-t">' + (cap ? "<caption>" + esc(cap) + "</caption>" : "") + "<tr>" + t.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>";
+              if (!t.rows.length) h += '<tr><td colspan="' + Math.max(1, t.cols.length) + '" class="sq-none">— no rows —</td></tr>';
+              t.rows.forEach(function (r, i) { h += '<tr class="' + esc(((t.marks || [])[i] || "")) + '">' + r.map(function (v) { return "<td>" + fmt(v) + "</td>"; }).join("") + "</tr>"; });
+              return h + "</table>";
+            }
+            function baseTables() { return base.list().map(function (t) { return tableHtml({ cols: t.cols, rows: t.rows }, t.name); }).join(""); }
+            function stages() { var s = []; run.trace.forEach(function (x) { if (s[s.length - 1] !== x.stage) s.push(x.stage); }); return s; }
+            function render(k) {
+              if (!run) { view.innerHTML = base ? baseTables() : ""; path.innerHTML = ""; return; }
+              if (run.err) { view.innerHTML = baseTables(); path.innerHTML = ""; log.innerHTML = '<b class="sq-bad">Error:</b> ' + esc(run.err); return; }
+              var st = stages();
+              if (k === 0) {
+                view.innerHTML = baseTables();
+                path.innerHTML = st.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("<em>→</em>");
+                log.innerHTML = "The query ran: <b>" + run.trace.length + " steps</b>. Press <b>Step ▸</b> (or →) to watch the database evaluate it clause by clause, in this order: " + esc(st.join(" → ")) + ".";
+                return;
+              }
+              var s = run.trace[k - 1];
+              path.innerHTML = st.map(function (x) { return '<span class="' + (x === s.stage ? "on" : "") + '">' + esc(x) + "</span>"; }).join("<em>→</em>");
+              view.innerHTML = tableHtml(s.table, s.result ? "Result" : s.stage);
+              log.innerHTML = "<b>Step " + k + " · " + esc(s.stage) + ":</b> " + esc(s.msg);
+            }
+            function load(i) {
+              var p = presets[i]; ta.value = p.tables; sql.value = p.sql; run = null;
+              try { base = new MiniSQL.Database(MiniSQL.parseTables(p.tables)); } catch (e) { base = null; }
+              res.textContent = ""; res.className = "sq-res"; log.innerHTML = esc(p.note || "Edit the tables or the SQL, then press Run.");
+              if (st) st.reset(); else render(0);
+            }
+            function go() {
+              var db;
+              try { base = new MiniSQL.Database(MiniSQL.parseTables(ta.value)); }
+              catch (e) { run = { err: e.message || String(e), trace: [] }; res.textContent = "✗ Tables: " + run.err; res.className = "sq-res bad"; st.reset(); return; }
+              db = base.clone();
+              try {
+                var out = MiniSQL.exec(db, sql.value);
+                run = out;
+                var r = out.result;
+                res.innerHTML = r ? "✓ " + r.rows.length + " row" + (r.rows.length === 1 ? "" : "s") + " returned" + (r.rows.length === 1 && r.cols.length === 1 ? " — value " + fmt(r.rows[0][0]) : "") + "." : "✓ Done — " + esc(out.trace[out.trace.length - 1].msg);
+                res.className = "sq-res ok";
+                if (opt.keep) { base = db; }
+              } catch (e) {
+                if (!(e instanceof MiniSQL.SqlError)) { console.error(e); }
+                run = { err: e.message || String(e), trace: [] }; res.textContent = "✗ " + run.err; res.className = "sq-res bad";
+              }
+              st.reset(); if (run.trace.length) st.go(opt.startAt === "end" ? run.trace.length : 0);
+            }
+            var st = null;
+            load(0);
+            st = new CS.Stepper(q(".sq-step"), { total: function () { return run && run.trace ? run.trace.length : 0; }, render: render, speed: 1000 });
+            sel.addEventListener("change", function () { load(+sel.value); go(); });
+            q(".sq-run").addEventListener("click", go);
+            sql.addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); go(); } });
+            go();
+            return { load: function (i) { sel.value = String(i); load(i); go(); } };
+          }
+
+          var PRESETS = [
+ {"label":"GATE 2023: girls with marks > 65","tables":"Student(rollNum, name, gender, marks)\n1, Naman, M, 62\n2, Aliya, F, 70\n3, Aliya, F, 80\n4, James, M, 82\n5, Swati, F, 65","sql":"SELECT *\nFROM Student\nWHERE gender = 'F' AND marks > 65;","note":"WHERE is tested on one row at a time. Step through and watch each row pass or fail."},
+ {"label":"Notes: AND binds before OR (no brackets)","tables":"weather(city, cond, temp)\nA, sunny, 70\nB, sunny, 50\nC, cloudy, 40\nD, cloudy, 65","sql":"-- meant: sunny or cloudy days with temp >= 60\nSELECT city, cond, temp\nFROM weather\nWHERE cond = 'sunny' OR cond = 'cloudy' AND temp >= 60;","note":"AND is evaluated first, so this means sunny OR (cloudy AND temp >= 60). City B (50°) sneaks in."},
+ {"label":"Notes: same query with brackets","tables":"weather(city, cond, temp)\nA, sunny, 70\nB, sunny, 50\nC, cloudy, 40\nD, cloudy, 65","sql":"SELECT city, cond, temp\nFROM weather\nWHERE (cond = 'sunny' OR cond = 'cloudy') AND temp >= 60;","note":"With brackets the OR is grouped first: only A and D."},
+ {"label":"DDL + DML: create, insert, update, delete","tables":"account(a_no, b_name, balance)\n1, Delhi, 100\n2, Bathinda, 200\n3, Pune, 300","sql":"CREATE TABLE branch(b_name, city);\nINSERT INTO branch VALUES ('Delhi', 'Delhi'), ('Pune', 'Pune');\nINSERT INTO account (a_no, balance) VALUES (4, 50);\nUPDATE account SET balance = balance * 1.10 WHERE balance < 250;\nDELETE FROM account WHERE b_name IS NULL;\nSELECT * FROM account;","note":"One statement after another. The INSERT that skips b_name leaves it NULL; UPDATE gives 10% interest only where WHERE is TRUE."},
+ {"label":"DELETE vs TRUNCATE vs DROP","tables":"orders(id, item, amount)\n1, Dosa, 120\n2, Thali, 250\n3, Lassi, 60\n4, Biryani, 300","sql":"DELETE FROM orders WHERE amount < 100;\nSELECT * FROM orders;\nTRUNCATE TABLE orders;\nSELECT COUNT(*) FROM orders;\nDROP TABLE orders;","note":"DELETE checks rows one by one, TRUNCATE empties the table in one go, DROP removes the table itself."},
+ {"label":"LIKE, BETWEEN, IN, DISTINCT, ORDER BY","tables":"branch(b_name, city, assets)\nDelhi_E, Delhi, 500000\nDelhi_W, Delhi, 90000\nMumbai_W, Mumbai, 1000000\nPune_C, Pune, 75000\nSanand, Ahmedabad, 120000","sql":"SELECT DISTINCT city\nFROM branch\nWHERE b_name LIKE 'Delhi%'\n   OR assets BETWEEN 75000 AND 120000\n   OR city IN ('Mumbai')\nORDER BY city DESC;","note":"LIKE 'Delhi%' = starts with Delhi; BETWEEN includes both ends; DISTINCT then ORDER BY run after SELECT."},
+ {"label":"GATE 2011: T(X, Y) grows by MAX","tables":"T(X, Y)\n1, 1","sql":"INSERT INTO T SELECT MAX(X) + 1, 2 * MAX(Y) + 1 FROM T;\nINSERT INTO T SELECT MAX(X) + 1, 2 * MAX(Y) + 1 FROM T;\nINSERT INTO T SELECT MAX(X) + 1, 2 * MAX(Y) + 1 FROM T;\nINSERT INTO T SELECT MAX(X) + 1, 2 * MAX(Y) + 1 FROM T;\nINSERT INTO T SELECT MAX(X) + 1, 2 * MAX(Y) + 1 FROM T;\nINSERT INTO T SELECT MAX(X) + 1, 2 * MAX(Y) + 1 FROM T;\nSELECT Y FROM T WHERE X = 7;","note":"Each insert reads the current maximums. Six inserts reach X = 7; the question goes on to 128 inserts, but only the row with X = 7 is asked for."},
+ {"label":"GATE IT 2005: slab updates in the wrong order","tables":"salesinfo(id, commission)\n1, 40000\n2, 50000\n3, 99000\n4, 150000","sql":"UPDATE salesinfo SET commission = commission * 1.02 WHERE commission <= 50000;\nUPDATE salesinfo SET commission = commission * 1.04 WHERE commission > 50000 AND commission <= 100000;\nUPDATE salesinfo SET commission = commission * 1.06 WHERE commission > 100000;\nSELECT * FROM salesinfo;","note":"T1 → T2 → T3: a raised commission can cross into the next slab and get raised again."},
+ {"label":"GATE IT 2005: slab updates T3 → T2 → T1","tables":"salesinfo(id, commission)\n1, 40000\n2, 50000\n3, 99000\n4, 150000","sql":"UPDATE salesinfo SET commission = commission * 1.06 WHERE commission > 100000;\nUPDATE salesinfo SET commission = commission * 1.04 WHERE commission > 50000 AND commission <= 100000;\nUPDATE salesinfo SET commission = commission * 1.02 WHERE commission <= 50000;\nSELECT * FROM salesinfo;","note":"Highest slab first: a raise only moves a value UP, into a slab that has already been processed."}
+];
+          SQLLab(document.getElementById("lab1"), PRESETS);
+
+
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

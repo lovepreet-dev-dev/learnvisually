@@ -371,8 +371,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "sql-basics",
    "title": "SQL Basics",
-   "summary": "",
-   "built": false
+   "summary": "Run CREATE/INSERT/UPDATE/DELETE/SELECT on your own tables; watch WHERE test each row, AND before OR, clause order, DELETE vs TRUNCATE vs DROP.",
+   "built": true
   },
   {
    "subject": "dbms",
