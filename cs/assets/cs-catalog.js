@@ -490,8 +490,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "isolation-levels-mvcc",
    "title": "Isolation Levels & MVCC",
-   "summary": "",
-   "built": false
+   "summary": "Run the same two transactions at all four SQL isolation levels on an MVCC engine: dirty and non-repeatable reads, phantoms, lost updates and write skew.",
+   "built": true
   },
   {
    "subject": "dbms",

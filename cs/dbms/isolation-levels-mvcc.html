@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Isolation Levels &amp; MVCC — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="SQL isolation levels and MVCC made visual: run the same two transactions at READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE and watch dirty reads, non-repeatable reads, phantoms, lost updates and write skew appear or vanish." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/isolation-levels-mvcc.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Isolation Levels &amp; MVCC — DBMS | Learn Visually" />
+    <meta property="og:description" content="SQL isolation levels and MVCC made visual: run the same two transactions at READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE and watch dirty reads, non-repeatable reads, phantoms, lost updates and write skew appear or vanish." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/isolation-levels-mvcc.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Isolation Levels &amp; MVCC — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="SQL isolation levels and MVCC made visual: run the same two transactions at READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE and watch dirty reads, non-repeatable reads, phantoms, lost updates and write skew appear or vanish." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217q"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .iv-ver { fill: var(--surface-sunk); stroke: var(--line-strong); }
+      .iv-ver.new { fill: var(--accent-soft); stroke: var(--accent); }
+      .iv-b { font: 700 14px var(--mono); } .iv-s { font-size: 13px; } .iv-m { fill: var(--muted) !important; font-size: 12px; }
+      .iv-arrow { stroke: var(--accent); stroke-width: 2; fill: none; } .iv-arrow2 { stroke: var(--warm); stroke-width: 2; fill: none; stroke-dasharray: 5 4; }
+      .iv-a { opacity: 0; animation: ivIn .5s ease forwards; }
+      @keyframes ivIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .iv-a { animation: none; opacity: 1; } }
+      .iv-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .iv-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .iv-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .iv-row input[type=text] { width: 12em; min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .iv-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .iv-script { width: 100%; box-sizing: border-box; min-height: 10em; font: .88rem/1.5 var(--mono); padding: 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); resize: vertical; }
+      .iv-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .iv-view { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 12px 0; }
+      .iv-panel { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+      .iv-panel h4 { margin: 0 0 8px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+      .iv-items { display: flex; flex-wrap: wrap; gap: 8px; }
+      .iv-item { border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 12px; font-family: var(--mono); text-align: center; min-width: 70px; }
+      .iv-item b { display: block; font-size: 1.1rem; }
+      .iv-item small { display: block; color: var(--warm); font-size: .75rem; min-height: 1em; }
+      .iv-chip { border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 700; border: 1px solid var(--line-strong); background: var(--surface-sunk); margin-right: 6px; }
+      .iv-chip.active { border-color: var(--accent); color: var(--accent-deep); background: var(--accent-soft); }
+      .iv-chip.waiting, .iv-chip.aborted { border-color: var(--danger); color: var(--danger); }
+      .iv-chip.committed { border-color: var(--ok); color: var(--ok); }
+      .iv-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .iv-tab th, .iv-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .iv-tab th { color: var(--muted); font-weight: 600; }
+      .iv-tab td.y { color: var(--danger); font-weight: 700; } .iv-tab td.n { color: var(--ok); font-weight: 700; }
+      .iv-tab tr.cur td { background: var(--accent-soft); }
+      .iv-ok { color: var(--ok); font-weight: 700; } .iv-bad { color: var(--danger); font-weight: 700; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="isolation-levels-mvcc">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 28</div>
+        <h1>Isolation Levels &amp; MVCC</h1>
+        <p class="page-lead">Full isolation costs speed, so SQL lets each transaction choose how much it needs. Run the same two transactions at all four levels and see exactly which anomalies slip through.</p>
+        <div class="cs-chips"><span>Bank SO IT</span><span>UGC NET CS</span><span>GATE CS</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine two doctors on night duty</h2>
+            <div class="cs-story">
+              <p>A hospital rule says: at least one of Dr Asha and Dr Bilal must be on call. Both feel unwell. Each opens the duty app, sees "the other one is on call", and taps "go off duty". Each check was correct when it was made — and now nobody is on call.</p>
+              <p>Neither doctor read a half-written value, and neither overwrote the other's row. The trouble is subtler: each decision was based on a <b>snapshot</b> that the other one then changed. This is <b>write skew</b>, and only the strongest isolation level stops it.</p>
+              <p>Weaker levels are faster and fine for most screens. Knowing which anomaly each level allows lets you pick the cheapest safe one.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="iv-hero" viewBox="0 0 680 220" role="img" aria-labelledby="iv-hero-t">
+                <title id="iv-hero-t">Row A has two versions: 100 committed by T0 and 300 written by T1, not yet committed. A reader with an older snapshot keeps seeing 100 while the writer works on 300 — readers and writers don't block each other.</title>
+              </svg>
+              <figcaption><b>MVCC</b> keeps several versions of a row. A writer adds a new version; a reader sees the latest version that was committed when its snapshot was taken. Readers never block writers, writers never block readers.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-iso">
+            <h2>Lab — Same transactions, four isolation levels</h2>
+            <p>Script lines: <code>T1 read A</code>, <code>T1 write A 300</code>, <code>T2 insert C 1</code>, <code>T1 count</code> (how many rows it sees), <code>T1 commit</code>, <code>T1 abort</code>. Choose a level and step through, or look at the table that runs the script at all four levels at once.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="iv-row">
+                <label>Example <select id="iv-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">Dirty read</option>
+                  <option value="1">Non-repeatable read</option>
+                  <option value="2">Phantom</option>
+                  <option value="3">Lost update</option>
+                  <option value="4">Write skew: doctors on call</option>
+                  <option value="5">Writer waits for writer</option>
+                </select></label>
+                <label>Level <select id="iv-lv" style="min-width:14em">
+                  <option value="ru">READ UNCOMMITTED</option>
+                  <option value="rc">READ COMMITTED</option>
+                  <option value="rr">REPEATABLE READ (snapshot)</option>
+                  <option value="ser">SERIALIZABLE</option>
+                </select></label>
+              </div>
+              <div class="iv-row">
+                <label>Rows <input type="text" id="iv-rows" spellcheck="false" /></label>
+                <label>Rule to keep (optional) <input type="text" id="iv-rule" placeholder="A + B >= 1" spellcheck="false" /></label>
+              </div>
+              <textarea class="iv-script" id="iv-script" spellcheck="false" aria-label="Transaction script"></textarea>
+              <div class="iv-row" style="margin-top:8px"><button type="button" id="iv-go" class="primary">Run</button></div>
+              <p class="iv-err" id="iv-err" aria-live="polite"></p>
+              <div id="iv-step"></div>
+              <div class="iv-view">
+                <div class="iv-panel"><h4>Rows (latest committed · uncommitted version)</h4><div class="iv-items" id="iv-items"></div></div>
+                <div class="iv-panel"><h4>Transactions</h4><div id="iv-st"></div></div>
+              </div>
+              <div class="cs-log" id="iv-log" aria-live="polite"></div>
+              <div id="iv-verdict" style="margin-top:10px"></div>
+              <h4 style="margin:18px 0 6px">The same script at every level</h4>
+              <div class="cs-scroll"><table class="iv-tab" id="iv-all"></table></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Why levels exist</h3><p>Perfect isolation (serializable) costs waiting or retries. Many jobs — showing a product page, a rough dashboard — can live with less. SQL lets each transaction choose.</p></div>
+              <div class="cs-idea"><h3>2 · READ UNCOMMITTED</h3><p>May see other transactions' uncommitted writes — <b>dirty reads</b>. Almost never used; PostgreSQL silently treats it as READ COMMITTED.</p></div>
+              <div class="cs-idea"><h3>3 · READ COMMITTED</h3><p>Every statement sees only committed data, as of that statement. No dirty reads, but reading the same row twice can give two answers (<b>non-repeatable read</b>). The default in PostgreSQL, Oracle and SQL Server.</p></div>
+              <div class="cs-idea"><h3>4 · REPEATABLE READ</h3><p>Rows you read don't change under you. The standard still allows <b>phantoms</b> (new rows matching your query); snapshot-based systems (PostgreSQL, MySQL InnoDB reads) stop those too. MySQL's default.</p></div>
+              <div class="cs-idea"><h3>5 · SERIALIZABLE</h3><p>The result equals some serial order — no anomalies at all, including write skew. Costs: more waiting or "could not serialize" errors that the app must retry.</p></div>
+              <div class="cs-idea"><h3>6 · MVCC</h3><p>Keep old versions of rows. A reader uses a <b>snapshot</b>: the versions committed when it started (or when the statement started, at READ COMMITTED). Only writer–writer clashes on the same row need locks.</p></div>
+              <div class="cs-idea"><h3>7 · Lost update &amp; write skew</h3><p>Lost update: two read-modify-writes of the same row, one wipes the other. Write skew: two transactions read overlapping data and write <i>different</i> rows, breaking a rule together. Snapshot isolation stops the first, not the second.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">The standard's table</h3>
+            <div class="cs-scroll">
+              <table class="iv-tab">
+                <tr><th>Isolation level</th><th>Dirty read</th><th>Non-repeatable read</th><th>Phantom</th></tr>
+                <tr><td>READ UNCOMMITTED</td><td class="y">possible</td><td class="y">possible</td><td class="y">possible</td></tr>
+                <tr><td>READ COMMITTED</td><td class="n">prevented</td><td class="y">possible</td><td class="y">possible</td></tr>
+                <tr><td>REPEATABLE READ</td><td class="n">prevented</td><td class="n">prevented</td><td class="y">possible</td></tr>
+                <tr><td>SERIALIZABLE</td><td class="n">prevented</td><td class="n">prevented</td><td class="n">prevented</td></tr>
+              </table>
+            </div>
+            <p>Lost updates are not in the standard's table; in practice they are prevented by write locks held to commit, plus first-updater-wins checks at snapshot levels.</p>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Most workloads are read-heavy. Letting reports and page views read without waiting behind writers gives huge speed-ups; the level is the dial between speed and safety.</div>
+              <div><b>Practical use</b>READ COMMITTED for ordinary web requests; SERIALIZABLE (with automatic retry) for money movement or seat booking; long reports on a consistent snapshot so they never block checkout. Fix lost updates with an atomic <code>UPDATE … SET bal = bal - 100</code>, <code>SELECT … FOR UPDATE</code>, or a version column.</div>
+              <div><b>In a real system</b><code>SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;</code> Defaults: PostgreSQL, Oracle, SQL Server — READ COMMITTED; MySQL InnoDB — REPEATABLE READ. PostgreSQL keeps row versions in the table (cleaned by VACUUM) and implements SERIALIZABLE as Serializable Snapshot Isolation (error SQLSTATE 40001); Oracle and InnoDB rebuild old versions from undo segments; SQL Server keeps versions in tempdb for its optional snapshot isolation. Oracle's "SERIALIZABLE" is really snapshot isolation and allows write skew.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"REPEATABLE READ prevents phantoms."</b> Not in the SQL standard — only SERIALIZABLE does. (Snapshot implementations happen to block them for plain reads.)</li>
+              <li><b>"Snapshot isolation is serializable."</b> It still allows write skew (the doctors example). True serializability needs extra checks (SSI) or locks.</li>
+              <li><b>Confusing non-repeatable reads with phantoms.</b> Non-repeatable: the same <i>row</i> changes value. Phantom: the <i>set of rows</i> matching a condition changes.</li>
+              <li><b>"MVCC needs no locks at all."</b> Two writers on the same row still conflict — one waits (or gets a serialization error).</li>
+              <li><b>Assuming READ UNCOMMITTED works everywhere.</b> PostgreSQL never allows dirty reads.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>RU: dirty reads possible. RC: no dirty reads; non-repeatable reads possible.</li>
+              <li>RR: rows stable; phantoms possible by the standard. SERIALIZABLE: nothing possible.</li>
+              <li>Highest level = SERIALIZABLE; most common default = READ COMMITTED (MySQL: REPEATABLE READ).</li>
+              <li>MVCC: readers see a snapshot; readers and writers don't block each other.</li>
+              <li>Snapshot isolation stops lost updates but not write skew.</li>
+              <li>TCL: COMMIT, ROLLBACK, SAVEPOINT, SET TRANSACTION.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p style="color:var(--muted);font-size:.92rem">No GATE paper (1996–2026) has asked about SQL isolation levels directly; they appear in bank SO IT and UGC NET-style MCQs. The questions below are practice in that style — not from a paper.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which isolation level prevents dirty reads but still allows non-repeatable reads?","options":["READ UNCOMMITTED","READ COMMITTED","REPEATABLE READ","SERIALIZABLE"],"answer":1,"solution":["READ COMMITTED shows only committed data (no dirty reads), but each statement sees the latest committed value, so reading a row twice can give different answers."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which is the highest isolation level in the SQL standard?","options":["READ COMMITTED","REPEATABLE READ","SERIALIZABLE","SNAPSHOT"],"answer":2,"solution":["<b>SERIALIZABLE</b>: the result must equal some serial execution; no dirty reads, non-repeatable reads or phantoms."]},
+ {"exam":"Practice","label":"UGC NET style","q":"According to the SQL standard, phantoms are prevented only at","options":["READ UNCOMMITTED","READ COMMITTED","REPEATABLE READ","SERIALIZABLE"],"answer":3,"solution":["The standard allows phantoms at REPEATABLE READ; only <b>SERIALIZABLE</b> forbids them."]},
+ {"exam":"Practice","label":"Practice","q":"Two transactions each read rows A and B (both 1), then T1 sets A = 0 and T2 sets B = 0, and both commit under snapshot isolation. A rule required A + B ≥ 1. This anomaly is called","options":["Dirty read","Lost update","Write skew","Phantom read"],"answer":2,"solution":["They wrote <i>different</i> rows based on the same snapshot, so snapshot isolation saw no write–write conflict — yet together they broke the rule: <b>write skew</b>. SERIALIZABLE (e.g. PostgreSQL SSI) would abort one."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which of these is NOT a TCL (transaction control) command?","options":["COMMIT","ROLLBACK","SAVEPOINT","GRANT"],"answer":3,"solution":["GRANT is DCL (data control). COMMIT, ROLLBACK, SAVEPOINT and SET TRANSACTION are TCL."]},
+ {"exam":"Practice","label":"Practice","q":"In an MVCC database, a long report is reading table X while another transaction updates rows of X. What happens to the report?","options":["It waits for the updater to commit","It reads the versions from its snapshot without waiting","It sees the uncommitted updates","It fails with a deadlock"],"answer":1,"solution":["Under MVCC readers use a snapshot of committed versions, so they neither wait for writers nor see their uncommitted changes."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        var LEVELS = { ru: "READ UNCOMMITTED", rc: "READ COMMITTED", rr: "REPEATABLE READ (snapshot)", ser: "SERIALIZABLE" };
+        function parseScript(text) {
+          var ops = [];
+          String(text).split(/\n/).forEach(function (line, k) {
+            var s = line.trim(), m; if (!s) return;
+            if ((m = s.match(/^T([12])\s+(read|commit|abort|count)\s*([A-Za-z]\w*)?$/i))) {
+              var op = m[2].toLowerCase();
+              if (op === "read" && !m[3]) throw new Error("line " + (k + 1) + ": read needs a row, e.g. T1 read A");
+              ops.push({ t: +m[1], k: op, x: m[3] ? m[3].toUpperCase() : null, line: k + 1 }); return;
+            }
+            if ((m = s.match(/^T([12])\s+(write|insert)\s+([A-Za-z]\w*)\s+(-?\d+)$/i))) { ops.push({ t: +m[1], k: m[2].toLowerCase(), x: m[3].toUpperCase(), v: +m[4], line: k + 1 }); return; }
+            throw new Error("line " + (k + 1) + ": can't read \"" + s + "\" — use T1 read A · T1 write A 5 · T1 insert C 1 · T1 count · T1 commit · T1 abort");
+          });
+          if (!ops.length) throw new Error("the script is empty");
+          return ops;
+        }
+        function parseRows(text) {
+          var rows = {}, order = [];
+          String(text).split(/[,;]/).forEach(function (p) { var s = p.trim(), m; if (!s) return; if (!(m = s.match(/^([A-Za-z]\w*)\s*=\s*(-?\d+)$/))) throw new Error("rows: write them like A=100, B=1"); rows[m[1].toUpperCase()] = +m[2]; order.push(m[1].toUpperCase()); });
+          if (!order.length) throw new Error("give at least one row, e.g. A=100");
+          return { rows: rows, order: order };
+        }
+        function runIso(init, ops, level) {
+          var clock = 0, V = {}, keys = init.order.slice(), frames = [], flags = [];
+          keys.forEach(function (k) { V[k] = [{ v: init.rows[k], by: 0, cts: 0 }]; });
+          var T = { 1: { id: 1, snap: null, status: "idle", reads: {}, counts: [], readVer: {}, pend: [] }, 2: { id: 2, snap: null, status: "idle", reads: {}, counts: [], readVer: {}, pend: [] } };
+          function committedLatest(x) { var l = V[x] || []; for (var i = l.length - 1; i >= 0; i--) if (l[i].cts !== null) return l[i]; return null; }
+          function visible(t, x) {
+            var l = V[x] || [];
+            for (var i = l.length - 1; i >= 0; i--) {
+              var ver = l[i];
+              if (ver.by === t.id && ver.cts === null) return ver;
+              if (level === "ru") return ver;
+              if (ver.cts === null) continue;
+              if (level === "rc") return ver;
+              if (ver.cts <= t.snap) return ver;
+            }
+            return null;
+          }
+          function uncommittedBy(x, notT) { var l = V[x] || []; for (var i = 0; i < l.length; i++) if (l[i].cts === null && l[i].by !== notT) return l[i].by; return 0; }
+          function begin(t) { if (t.status === "idle") { t.status = "active"; t.snap = clock; } }
+          function flag(kind, msg) { flags.push(kind); return " <b>⚠ " + kind + "</b>: " + msg; }
+          function snapF(msg, kind) {
+            var view = {}; keys.forEach(function (k) { var c = committedLatest(k); var l = V[k]; var u = l.filter(function (v) { return v.cts === null; }); view[k] = { c: c ? c.v : null, u: u.length ? { v: u[u.length - 1].v, by: u[u.length - 1].by } : null }; });
+            frames.push({ msg: msg, kind: kind || "", view: view, st: { 1: T[1].status, 2: T[2].status } });
+          }
+          function abortT(t, why) {
+            keys.forEach(function (k) { V[k] = V[k].filter(function (v) { return !(v.by === t.id && v.cts === null); }); });
+            t.status = "aborted"; t.pend = [];
+            return "T" + t.id + " is <b>rolled back</b>" + (why ? " — " + why : "") + ".";
+          }
+          function exec(o) {
+            var t = T[o.t], other = T[3 - o.t];
+            if (t.status === "aborted" || t.status === "committed") return { msg: "T" + o.t + " already " + t.status + " — \"" + o.k + "\" is skipped.", kind: "skip" };
+            begin(t);
+            if (o.k === "read") {
+              var ver = visible(t, o.x);
+              if (!ver) return { msg: "T" + o.t + " reads " + o.x + ": the row doesn't exist in its view.", kind: "read" };
+              var msg = "T" + o.t + " reads " + o.x + " = <b>" + ver.v + "</b>" + (ver.by === t.id ? " (its own write)" : "") + ".";
+              if (ver.cts === null && ver.by !== t.id) msg += flag("Dirty read", "that value was written by T" + ver.by + ", which has not committed.");
+              if (o.x in t.reads && t.reads[o.x] !== ver.v && ver.by !== t.id) msg += flag("Non-repeatable read", "T" + o.t + " read " + o.x + " = " + t.reads[o.x] + " earlier in the same transaction.");
+              else if (o.x in t.reads && (level === "rr" || level === "ser") && committedLatest(o.x).v !== ver.v) msg += " (T" + other.id + " has committed " + committedLatest(o.x).v + " since, but T" + o.t + "'s <b>snapshot</b> still shows " + ver.v + ".)";
+              t.reads[o.x] = ver.v; t.readVer[o.x] = ver;
+              return { msg: msg, kind: "read" };
+            }
+            if (o.k === "count") {
+              var n = keys.filter(function (k) { return visible(t, k); }).length;
+              var m2 = "T" + o.t + " counts the rows: <b>" + n + "</b>.";
+              if (t.counts.length && t.counts[t.counts.length - 1] !== n) m2 += flag("Phantom", "the same count gave " + t.counts[t.counts.length - 1] + " a moment ago — rows appeared/vanished.");
+              t.counts.push(n);
+              return { msg: m2, kind: "read" };
+            }
+            if (o.k === "write" || o.k === "insert") {
+              if (!(o.x in V)) { V[o.x] = []; keys.push(o.x); }
+              var holder = uncommittedBy(o.x, t.id);
+              if (holder && level !== "ru") return { wait: holder };
+              if (holder && level === "ru") return { wait: holder };
+              var latest = committedLatest(o.x);
+              if ((level === "rr" || level === "ser") && latest && latest.cts > t.snap) {
+                return { msg: "T" + o.t + " tries to " + o.k + " " + o.x + ", but T" + other.id + " committed a newer version after T" + o.t + "'s snapshot → <b>ERROR: could not serialize access due to concurrent update</b>. " + abortT(t, "the application must retry it"), kind: "err" };
+              }
+              var lost = "";
+              if (o.x in t.readVer && latest && latest !== t.readVer[o.x] && latest.by !== t.id) lost = flag("Lost update", "T" + o.t + " read " + o.x + " = " + t.readVer[o.x].v + ", but T" + latest.by + " has since committed " + latest.v + "; writing " + o.v + " wipes that change out.");
+              V[o.x] = V[o.x].filter(function (v) { return !(v.by === t.id && v.cts === null); });
+              V[o.x].push({ v: o.v, by: t.id, cts: null });
+              return { msg: "T" + o.t + " " + (o.k === "insert" ? "inserts" : "writes") + " " + o.x + " = " + o.v + " (a new, uncommitted version; the row is now locked for other writers)." + lost, kind: "write" };
+            }
+            if (o.k === "abort") return { msg: abortT(t, "it asked to abort; its versions are thrown away"), kind: "abort" };
+            if (o.k === "commit") {
+              var wroteSome = keys.some(function (k) { return V[k].some(function (v) { return v.by === t.id && v.cts === null; }); });
+              if (level === "ser" && wroteSome) {
+                var bad = Object.keys(t.readVer).filter(function (x) { var c = committedLatest(x); return c && c.cts > t.snap && c.by !== t.id; });
+                if (bad.length) return { msg: "T" + o.t + " tries to commit, but it read " + bad.join(", ") + ", which T" + other.id + " changed and committed after T" + o.t + "'s snapshot — committing both would match no serial order → <b>ERROR: could not serialize access (read/write dependencies)</b>. " + abortT(t, "retry it"), kind: "err" };
+              }
+              clock++;
+              keys.forEach(function (k) { V[k].forEach(function (v) { if (v.by === t.id && v.cts === null) v.cts = clock; }); });
+              t.status = "committed";
+              return { msg: "T" + o.t + " <b>commits</b> — its versions become visible to new snapshots.", kind: "commit" };
+            }
+          }
+          snapF("Start: " + init.order.map(function (k) { return k + " = " + init.rows[k]; }).join(", ") + ". Isolation level: <b>" + LEVELS[level] + "</b>.", "");
+          var queue = ops.slice();
+          var waiting = { 1: [], 2: [] };
+          function step(o) {
+            var t = T[o.t];
+            if (waiting[o.t].length) { waiting[o.t].push(o); snapF("T" + o.t + " is still waiting, so \"" + o.k + (o.x ? " " + o.x : "") + "\" queues behind it.", "wait"); return; }
+            var r = exec(o);
+            if (r.wait) { waiting[o.t].push(o); t.status = "waiting"; snapF("T" + o.t + " wants to " + o.k + " " + o.x + ", but T" + r.wait + " holds an uncommitted version (row lock) → T" + o.t + " <b>waits</b> until T" + r.wait + " commits or aborts.", "wait"); return; }
+            snapF(r.msg, r.kind);
+            if (r.kind === "commit" || r.kind === "abort" || r.kind === "err") {
+              var w = T[3 - o.t];
+              if (waiting[w.id].length) {
+                w.status = "active";
+                var list = waiting[w.id]; waiting[w.id] = [];
+                list.forEach(function (p, i) { if (i === 0) snapF("T" + o.t + " finished, so waiting T" + w.id + " continues.", "wake"); step(p); });
+              }
+            }
+          }
+          queue.forEach(step);
+          ["1", "2"].forEach(function (id) { if (waiting[id].length) snapF("T" + id + " is still waiting at the end of the script.", "wait"); });
+          var final = {}; keys.forEach(function (k) { var c = committedLatest(k); final[k] = c ? c.v : null; });
+          return { frames: frames, flags: flags, final: final, st: { 1: T[1].status, 2: T[2].status }, keys: keys };
+        }
+        // ENGINE END
+        var api = { parseScript: parseScript, parseRows: parseRows, runIso: runIso };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var g = "";
+            g += '<g class="iv-a" style="animation-delay:.1s"><text x="250" y="28" class="iv-b">row A</text><rect x="200" y="40" width="130" height="56" rx="10" class="iv-ver"/><text x="265" y="64" text-anchor="middle" class="iv-b">100</text><text x="265" y="84" text-anchor="middle" class="iv-m">committed (T0)</text></g>';
+            g += '<g class="iv-a" style="animation-delay:.8s"><rect x="350" y="40" width="150" height="56" rx="10" class="iv-ver new"/><text x="425" y="64" text-anchor="middle" class="iv-b">300</text><text x="425" y="84" text-anchor="middle" class="iv-m">new version (T1, not committed)</text></g>';
+            g += '<g class="iv-a" style="animation-delay:1.4s"><rect x="40" y="140" width="150" height="40" rx="20" class="iv-ver"/><text x="115" y="165" text-anchor="middle" class="iv-s">T2 (old snapshot)</text><path d="M150 140 L240 98" class="iv-arrow"/><text x="40" y="206" class="iv-m">reads 100 — doesn\'t wait for T1</text></g>';
+            g += '<g class="iv-a" style="animation-delay:2s"><rect x="470" y="140" width="170" height="40" rx="20" class="iv-ver new"/><text x="555" y="165" text-anchor="middle" class="iv-s">T1 (writer)</text><path d="M520 140 L450 98" class="iv-arrow2"/><text x="470" y="206" class="iv-m">works on 300 — doesn\'t wait for T2</text></g>';
+            $("iv-hero").innerHTML += g;
+          })();
+
+          var PRE = [
+            ["A=100", "T1 write A 150\nT2 read A\nT1 abort\nT2 commit", "", "rc"],
+            ["A=10", "T1 read A\nT2 write A 20\nT2 commit\nT1 read A\nT1 commit", "", "rc"],
+            ["A=1, B=1", "T1 count\nT2 insert C 1\nT2 commit\nT1 count\nT1 commit", "", "rc"],
+            ["A=100", "T1 read A\nT2 read A\nT1 write A 300\nT1 commit\nT2 write A 400\nT2 commit", "", "rc"],
+            ["A=1, B=1", "T1 read A\nT1 read B\nT2 read A\nT2 read B\nT1 write A 0\nT2 write B 0\nT1 commit\nT2 commit", "A + B >= 1", "rr"],
+            ["A=100", "T1 read A\nT1 write A 300\nT2 read A\nT2 write A 400\nT1 commit\nT2 commit", "", "rc"]
+          ];
+          function parseRule(txt) {
+            var s = txt.trim(); if (!s) return null;
+            var m = s.match(/^([A-Za-z]\w*(?:\s*\+\s*[A-Za-z]\w*)*)\s*(>=|<=|=|>|<)\s*(-?\d+)$/);
+            if (!m) throw new Error("rule: write it like A + B >= 1");
+            return { keys: m[1].split("+").map(function (k) { return k.trim().toUpperCase(); }), op: m[2], n: +m[3], txt: s };
+          }
+          function ruleOk(rule, final) {
+            var sum = rule.keys.reduce(function (a, k) { return a + (final[k] || 0); }, 0);
+            return { sum: sum, ok: rule.op === ">=" ? sum >= rule.n : rule.op === "<=" ? sum <= rule.n : rule.op === ">" ? sum > rule.n : rule.op === "<" ? sum < rule.n : sum === rule.n };
+          }
+          var S = null, st, rule = null;
+          function run() {
+            $("iv-err").textContent = "";
+            try {
+              var init = parseRows($("iv-rows").value), ops = parseScript($("iv-script").value); rule = parseRule($("iv-rule").value);
+              S = runIso(init, ops, $("iv-lv").value);
+              var all = ["ru", "rc", "rr", "ser"].map(function (lv) { return { lv: lv, R: runIso(init, ops, lv) }; });
+              var kinds = ["Dirty read", "Non-repeatable read", "Phantom", "Lost update"];
+              var h = "<tr><th>Level</th>" + kinds.map(function (k) { return "<th>" + k + "</th>"; }).join("") + (rule ? "<th>Rule " + esc(rule.txt) + "</th>" : "") + "<th>Errors / rollbacks</th><th>Final</th></tr>";
+              all.forEach(function (a) {
+                var errs = a.R.frames.filter(function (f) { return f.kind === "err"; }).length;
+                h += '<tr class="' + (a.lv === $("iv-lv").value ? "cur" : "") + '"><td>' + LEVELS[a.lv] + "</td>" + kinds.map(function (k) { var y = a.R.flags.indexOf(k) >= 0; return '<td class="' + (y ? "y" : "n") + '">' + (y ? "happened" : "no") + "</td>"; }).join("") +
+                  (rule ? (function () { var r = ruleOk(rule, a.R.final); return '<td class="' + (r.ok ? "n" : "y") + '">' + (r.ok ? "kept" : "broken (" + r.sum + ")") + "</td>"; })() : "") +
+                  "<td>" + (errs ? errs + " serialization error" + (errs > 1 ? "s" : "") : "—") + "</td><td>" + Object.keys(a.R.final).map(function (k) { return k + "=" + a.R.final[k]; }).join(", ") + "</td></tr>";
+              });
+              $("iv-all").innerHTML = h;
+            } catch (e) { S = null; $("iv-err").textContent = "✗ " + e.message; $("iv-all").innerHTML = ""; }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("iv-items").innerHTML = ""; $("iv-st").innerHTML = ""; $("iv-log").innerHTML = "Fix the input above, then press <b>Run</b>."; $("iv-verdict").innerHTML = ""; return; }
+            var f = S.frames[k];
+            $("iv-items").innerHTML = Object.keys(f.view).map(function (x) { var v = f.view[x]; return '<div class="iv-item">' + esc(x) + "<b>" + (v.c === null ? "—" : v.c) + "</b><small>" + (v.u ? "T" + v.u.by + " → " + v.u.v : "&nbsp;") + "</small></div>"; }).join("");
+            $("iv-st").innerHTML = [1, 2].map(function (i) { return '<div style="margin-bottom:6px"><b>T' + i + '</b> <span class="iv-chip ' + f.st[i] + '">' + f.st[i] + "</span></div>"; }).join("");
+            $("iv-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + f.msg;
+            if (k !== S.frames.length - 1) { $("iv-verdict").innerHTML = ""; return; }
+            var fl = S.flags.filter(function (x, i) { return S.flags.indexOf(x) === i; });
+            var h = fl.length ? '<p><span class="iv-bad">Anomalies at this level:</span> ' + fl.join(", ") + ".</p>" : '<p><span class="iv-ok">No read anomaly at this level.</span></p>';
+            if (rule) { var r = ruleOk(rule, S.final); h += "<p>Rule <code>" + esc(rule.txt) + "</code>: " + (r.ok ? '<span class="iv-ok">kept</span>' : '<span class="iv-bad">broken</span> (now ' + r.sum + ")" + (fl.length ? "" : " — with no dirty or non-repeatable read: that's <b>write skew</b>.")) + "</p>"; }
+            $("iv-verdict").innerHTML = h;
+          }
+          st = new CS.Stepper($("iv-step"), { total: function () { return S ? S.frames.length - 1 : 0; }, render: render, speed: 1100 });
+          function load(i) { var p = PRE[i]; $("iv-rows").value = p[0]; $("iv-script").value = p[1]; $("iv-rule").value = p[2]; $("iv-lv").value = p[3]; run(); }
+          $("iv-pre").addEventListener("change", function () { load(+this.value); });
+          $("iv-lv").addEventListener("change", run);
+          $("iv-go").addEventListener("click", run);
+          load(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
