@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Normal Forms — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Normal forms made visual: test 2NF, 3NF and BCNF one functional dependency at a time, find hidden partial dependencies and name the highest normal form — with every GATE question on normalisation." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/normal-forms.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Normal Forms — DBMS | Learn Visually" />
+    <meta property="og:description" content="Normal forms made visual: test 2NF, 3NF and BCNF one functional dependency at a time, find hidden partial dependencies and name the highest normal form — with every GATE question on normalisation." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/normal-forms.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Normal Forms — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Normal forms made visual: test 2NF, 3NF and BCNF one functional dependency at a time, find hidden partial dependencies and name the highest normal form — with every GATE question on normalisation." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/dbms/normal-forms.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .fc-b { font: 600 15px var(--mono); } .fc-s { font: 14px var(--body); } .fc-big { font: 700 20px var(--mono); }
+      .fc-chip { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.5; }
+      .fc-chip.fc-new { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .fc-done { fill: color-mix(in srgb, var(--ok) 18%, transparent); stroke: var(--ok); stroke-width: 2; }
+      .fc-box { fill: var(--surface-sunk); stroke: var(--line); }
+      .fc-arrow { stroke: var(--muted); stroke-width: 2; fill: none; marker-end: none; }
+      .fc-a { opacity: 0; animation: fcIn .5s ease forwards; }
+      @keyframes fcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .fc-a { animation: none; opacity: 1; } }
+      .fc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .fc-row label, .fc-block { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .fc-row select { min-width: 0; width: 22em; max-width: 100%; }
+      .cs-lab input.fc-wide { width: 100%; max-width: 100%; font-family: var(--mono); }
+      .fc-block { margin-bottom: 8px; } .fc-block input { flex: 1 1 14em; }
+      .fc-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .fc-set { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+      .fc-c { min-width: 2.2em; text-align: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--line-strong); font: 700 1.05rem var(--mono); color: var(--muted); }
+      .fc-c.in { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+      .fc-c.start { box-shadow: inset 0 -3px 0 var(--accent); }
+      .fc-c.fresh { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, transparent); }
+      .fc-fds { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+      .fc-fd { font: .95rem var(--mono); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-sunk); }
+      .fc-fd.fire { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 20%, transparent); font-weight: 700; }
+      .fc-fd.noop { border-color: var(--accent); }
+      .fc-fd.skip { border-color: var(--danger); text-decoration: line-through; }
+      .cs-lab textarea.fc-ta { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 8em; font: .95rem var(--mono); padding: 8px; border-radius: var(--radius-xs); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); margin-bottom: 8px; }
+      .fc-t { border-collapse: collapse; font: .92rem var(--mono); width: 100%; }
+      .fc-t th, .fc-t td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+      .fc-t th { color: var(--muted); font-family: var(--body); }
+      .fc-t th.l { color: var(--accent); } .fc-t th.r { color: var(--ok); }
+      .fc-t tr.bad td { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+      .ck-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 6px 0 10px; font-size: .92rem; }
+      .ck-groups > div { background: var(--surface-sunk); border: 1px solid var(--line); border-radius: var(--radius-xs); padding: 8px 10px; }
+      .fc-c.core { border-color: var(--accent); } .fc-c.never { border-color: var(--line-strong); background: transparent; color: var(--muted); }
+      .ck-none { color: var(--muted); font-size: .9rem; }
+      .fc-t tr.ck-key td { background: color-mix(in srgb, var(--ok) 16%, transparent); }
+      .fc-t tr.ck-skip td { color: var(--muted); }
+      .fc-t tr.ck-now td { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .ck-more { color: var(--muted); }
+      .nf-l1 { fill: var(--surface-sunk); stroke: var(--line-strong); }
+      .nf-l2 { fill: color-mix(in srgb, var(--accent) 6%, var(--surface)); stroke: var(--line-strong); }
+      .nf-l3 { fill: color-mix(in srgb, var(--accent) 12%, var(--surface)); stroke: var(--accent); }
+      .nf-l4 { fill: color-mix(in srgb, var(--accent) 20%, var(--surface)); stroke: var(--accent); }
+      .nf-l5 { fill: color-mix(in srgb, var(--ok) 18%, var(--surface)); stroke: var(--ok); }
+      #nf-tab td:first-child { white-space: nowrap; }
+      .nf-ladder { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+      .nf-step { font: 700 .95rem var(--mono); padding: 6px 12px; border-radius: 8px; border: 1px dashed var(--line-strong); color: var(--muted); }
+      .nf-step.pass { border-style: solid; border-color: var(--ok); color: var(--ink); background: color-mix(in srgb, var(--ok) 18%, transparent); }
+      .nf-step.fail { border-color: var(--danger); text-decoration: line-through; }
+      .fc-t tr.nf-partial td, .fc-t tr.nf-transitive td { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+      .fc-t tr.nf-bcnf td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+      .fc-t tr.nf-ok td { background: color-mix(in srgb, var(--ok) 10%, transparent); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="normal-forms">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 19</div>
+        <h1>Normal Forms</h1>
+        <p class="page-lead">1NF, 2NF, 3NF, BCNF, 4NF — each one removes a specific kind of repetition. Learn the one-line test for each, then let the lab classify every functional dependency and name the highest normal form.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the coaching-centre register</h2>
+            <div class="cs-story">
+              <p>A coaching centre in Chandigarh keeps one big register: roll number, student name, course, course fee, teacher and the teacher's phone. Every time Asha joins another course, her name is written again. Every student of the DBMS course repeats "fee ₹8,000" and the teacher's phone.</p>
+              <p>When the DBMS teacher changes her phone, the clerk must correct fifty rows — and if he misses one, the register now says two different things. If the last student leaves the Compiler course, its fee disappears with him. And a new course cannot be written down until someone enrols.</p>
+              <p>Normal forms are the step-by-step rules for splitting such a register so that <b>each fact is written once</b>: students in one table, courses and fees in another, teachers and phones in a third.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 300" role="img" aria-labelledby="nf-t">
+                <title id="nf-t">Nested boxes: 1NF contains 2NF, which contains 3NF, which contains BCNF, which contains 4NF. Each level adds one rule: 1NF atomic values; 2NF no partial dependency of a non-prime attribute on part of a key; 3NF no transitive dependency, so for X → A either X is a superkey or A is prime; BCNF every determinant is a superkey; 4NF no non-trivial multivalued dependency unless its left side is a superkey.</title>
+                <g class="fc-a" style="animation-delay:.1s"><rect x="10" y="10" width="660" height="280" rx="16" class="nf-l1"/><text x="28" y="36" class="fc-b">1NF</text><text x="78" y="36" class="fc-s">every cell holds one atomic value</text></g>
+                <g class="fc-a" style="animation-delay:.8s"><rect x="40" y="50" width="600" height="230" rx="14" class="nf-l2"/><text x="58" y="76" class="fc-b">2NF</text><text x="108" y="76" class="fc-s">+ no non-prime attribute depends on PART of a key</text></g>
+                <g class="fc-a" style="animation-delay:1.5s"><rect x="70" y="90" width="540" height="180" rx="12" class="nf-l3"/><text x="88" y="116" class="fc-b">3NF</text><text x="138" y="116" class="fc-s">+ for every X → A: X is a superkey OR A is prime</text></g>
+                <g class="fc-a" style="animation-delay:2.2s"><rect x="100" y="130" width="480" height="130" rx="10" class="nf-l4"/><text x="118" y="156" class="fc-b">BCNF</text><text x="178" y="156" class="fc-s">+ for every X → A: X is a superkey</text></g>
+                <g class="fc-a" style="animation-delay:2.9s"><rect x="130" y="170" width="420" height="80" rx="10" class="nf-l5"/><text x="148" y="196" class="fc-b">4NF</text><text x="198" y="196" class="fc-s">+ no MVD X ↠ Y unless X is a superkey</text><text x="148" y="226" class="fc-s">(5NF: no join dependency beyond the keys)</text></g>
+              </svg>
+              <figcaption>Each level is inside the one before it: every BCNF relation is in 3NF, every 3NF relation is in 2NF, and so on. Going inwards removes one more kind of redundancy.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-nf">
+            <h2>Lab — Find the highest normal form</h2>
+            <p>Type the attributes and FDs (all cells assumed atomic, so 1NF holds). The lab finds the candidate keys, then each <b>Step ▸</b> classifies one FD X → A: <b>OK</b> (X is a superkey), <b>breaks BCNF only</b> (A is prime), <b>partial</b> (X is part of a key, A non-prime — breaks 2NF) or <b>transitive</b> (breaks 3NF). The last step scans every part of every key for hidden partial dependencies and names the highest normal form.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="fc-row">
+                <label>Example <select id="nf-pre">
+                  <option value="g18b">GATE 2018 Schema II — rollno, courseid → email; email → rollno</option>
+                  <option value="g18c">GATE 2018 Schema III — marks → grade</option>
+                  <option value="g18d">GATE 2018 Schema IV — courseid → credit</option>
+                  <option value="g13">GATE 2013 — eight attributes</option>
+                  <option value="g04">GATE 2004 — Student Performance</option>
+                  <option value="it08">GATE IT 2008 — AB → CD, DE → P, C → E, P → C, B → G</option>
+                  <option value="g08">GATE 2008 — Book (Title, Author, Catalog, Publisher, Year, Price)</option>
+                  <option value="g25a">GATE 2025 — R1: D → E, EA → B, EB → C</option>
+                  <option value="g25b">GATE 2025 — R2: A → D, A → B, C → A</option>
+                  <option value="stt">Student–subject–teacher (3NF, not BCNF)</option>
+                </select></label>
+              </div>
+              <div class="fc-row"><label>Attributes <input type="text" id="nf-attrs" spellcheck="false" style="width:10em"></label></div>
+              <label class="fc-block">FDs <input type="text" id="nf-fds" class="fc-wide" spellcheck="false" aria-label="Functional dependencies"></label>
+              <p class="fc-err" id="nf-err" aria-live="polite"></p>
+              <div class="nf-ladder" id="nf-ladder"></div>
+              <div id="nf-step"></div>
+              <div class="cs-scroll"><table class="fc-t" id="nf-tab"></table></div>
+              <div class="cs-log" id="nf-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Why normalise</h3><p>Repetition causes three anomalies: <b>update</b> (change one copy, forget another), <b>insert</b> (cannot add a course without a student) and <b>delete</b> (removing the last student loses the course). Splitting tables removes the repetition.</p></div>
+              <div class="cs-idea"><h3>2 · 1NF</h3><p>Every cell holds one atomic value — no lists ("courses = {DBMS, OS}") and no composite values. Any proper relational table is already in 1NF.</p></div>
+              <div class="cs-idea"><h3>3 · 2NF: no partial dependency</h3><p>A non-prime attribute must depend on the <b>whole</b> of every candidate key, not on a part of it. If every key has one attribute, 2NF is automatic.</p></div>
+              <div class="cs-idea"><h3>4 · 3NF: no transitive dependency</h3><p>For every non-trivial X → A, either X is a superkey or A is a prime attribute. So a non-prime attribute never depends on another non-prime attribute.</p></div>
+              <div class="cs-idea"><h3>5 · BCNF: every determinant is a key</h3><p>For every non-trivial X → A, X is a superkey — no exception for prime A. 3NF but not BCNF happens only when a prime attribute is determined by a non-key (teacher → subject).</p></div>
+              <div class="cs-idea"><h3>6 · 4NF and 5NF</h3><p>A multivalued dependency name ↠ phone says the set of phones is independent of everything else. 4NF splits such independent lists; 5NF removes join dependencies. Every FD is also an MVD, not the other way round.</p></div>
+              <div class="cs-idea"><h3>7 · What you can always get</h3><p>A lossless, dependency-preserving decomposition into 3NF always exists. BCNF is always reachable losslessly, but sometimes only by losing a dependency.</p></div>
+            </div>
+            <h3 style="margin-top:26px">The one-line tests</h3>
+            <div class="cs-scroll">
+              <table class="fc-t">
+                <tr><th>Form</th><th>Test for each non-trivial FD X → A</th><th>Typical violation</th></tr>
+                <tr><td>2NF</td><td>not (X ⊂ some key and A non-prime)</td><td>roll → name in (roll, course, name)</td></tr>
+                <tr><td>3NF</td><td>X is a superkey or A is prime</td><td>pin → city in (emp, pin, city)</td></tr>
+                <tr><td>BCNF</td><td>X is a superkey</td><td>teacher → subject in (student, subject, teacher)</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — GATE 2018 (notes p.43–44)</h3>
+            <div class="cs-story">
+              <p>R(A, B) with A → B: A is the key, so BCNF. R(A, B, C) with AB → C, C → A: keys AB and BC, C → A has prime A → <b>3NF</b>, not BCNF.</p>
+              <p>R(A, B, C, D) with AB → CD, C → D: C → D is non-prime → non-prime → transitive → <b>2NF</b>. R(A, B, C) with AB → C, B → C: B is part of key AB → partial → <b>1NF</b>.</p>
+              <p>The GATE 2018 paper used the registration schemas in the lab presets; Schema II (email → rollno, rollno prime) is the one in 3NF but not BCNF.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Every repeated fact is a chance for two copies to disagree. Normalising to 3NF/BCNF means each fact lives in exactly one row, so one UPDATE changes it everywhere and inserts or deletes never lose unrelated information.</div>
+              <div><b>Practical use</b>Bank systems keep customers, accounts and branches in separate tables; an e-commerce site keeps products, orders and order lines apart; a college ERP splits students, courses and enrolments. Reports join them back together.</div>
+              <div><b>In a real system</b>OLTP databases on MySQL, PostgreSQL and Oracle are usually designed in 3NF/BCNF with keys and foreign keys enforcing the split. Data warehouses deliberately <b>denormalise</b> into star schemas (a fact table plus wide dimension tables) because reports read far more than they write, and the ETL job keeps the copies consistent.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Calling a transitive split "2NF".</b> In R(A, B, C) with key A and B → C, removing B → C is the <b>3NF</b> step, not 2NF (notebook p.39).</li>
+              <li><b>Passing a transitive dependency as fine.</b> The notebook ticked H → J inside (A, D, G, H, J): it is fine for 2NF (H is not part of a key) but transitive, so that table is not in 3NF.</li>
+              <li><b>"An MVD means there is no FD."</b> Wrong: every FD is an MVD; A → B implies A ↠ B, but A ↠ B does not imply A → B (notebook p.57 vs p.59).</li>
+              <li><b>Forgetting other candidate keys.</b> Prime means "in <b>some</b> candidate key". In GATE 2004, name → rollNo looks bad, but rollNo is prime (key rollNo, courseNo), so the relation is 3NF.</li>
+              <li><b>Checking only the given FDs for 2NF.</b> A partial dependency can be hidden in F⁺; scan the closures of every proper part of every key (the lab's last step).</li>
+              <li><b>Thinking 3NF ⊂ BCNF.</b> It is the other way round: every BCNF relation is in 3NF (GATE 2012).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>1NF: atomic cells. 2NF: no non-prime on part of a key. 3NF: X superkey or A prime. BCNF: X superkey.</li>
+              <li>1NF ⊃ 2NF ⊃ 3NF ⊃ BCNF ⊃ 4NF ⊃ 5NF.</li>
+              <li>Two attributes ⇒ always BCNF. All keys single-attribute ⇒ 2NF automatically.</li>
+              <li>3NF but not BCNF ⇔ some non-superkey X determines a prime attribute.</li>
+              <li>3NF: lossless + dependency preserving always possible; BCNF may lose a dependency.</li>
+              <li>4NF removes independent multivalued facts; every FD is an MVD.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS July 2013 (notes)","year":2013,"q":"Relations produced from an E-R model will always be in:","options":["1NF","2NF","3NF","4NF"],"answer":0,"solution":["Mapping an ER model gives tables with atomic columns (multivalued attributes get their own table), so 1NF is guaranteed; higher forms depend on the FDs."]},
+ {"exam":"UGC NET CS","label":"UGC NET CS June 2013 (notes)","year":2013,"q":"Which normal form is considered adequate for usual database design?","options":["2NF","3NF","4NF","5NF"],"answer":1,"solution":["3NF removes partial and transitive dependencies and can always be reached losslessly while preserving dependencies, so it is the usual design target."]},
+ {"exam":"UGC NET CS","label":"UGC NET CS Dec 2015 (notes)","year":2015,"q":"Decomposition (normalisation) helps eliminate which of these?","options":["Redundancy","Inconsistencies","Anomalies","All of the above"],"answer":3,"solution":["Splitting tables so each fact is stored once removes redundancy, and with it the inconsistencies and insert/update/delete anomalies it causes."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"R(A, B, C) has AB → C and C → A. What is its highest normal form?","options":["1NF","2NF","3NF","BCNF"],"answer":2,"solution":["Keys: AB and BC (C → A, so BC⁺ = ABC). C → A: C is not a superkey, but A is prime → allowed in 3NF, not in BCNF."]},
+ {"exam":"Practice","label":"Practice","q":"Employee(emp_id, pin_code, city) with emp_id → pin_code and pin_code → city. Which normal form does it violate first?","options":["1NF","2NF","3NF","None — it is in BCNF"],"answer":2,"solution":["The key emp_id has one attribute, so there is no partial dependency: 2NF holds.","pin_code → city is non-prime → non-prime: a transitive dependency, so 3NF fails."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A table is in 2NF when it is in 1NF and:","options":["it has no multivalued attributes","every non-key attribute is fully dependent on the whole primary key","it has no transitive dependency","every determinant is a candidate key"],"answer":1,"solution":["2NF forbids partial dependencies on part of a composite key. (C) is 3NF and (D) is BCNF."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+          function letters(s) { var out = []; (s || "").replace(/[^A-Za-z]/g, "").split("").forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); }); return out; }
+          function parseFDs(s, attrs) {
+            var F = [], parts = s.split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+            for (var i = 0; i < parts.length; i++) {
+              var m = parts[i].replace(/→/g, "->").split("->");
+              if (m.length !== 2) throw new Error("'" + parts[i] + "' is not of the form AB->C.");
+              var L = letters(m[0]), R = letters(m[1]);
+              if (!L.length || !R.length) throw new Error("'" + parts[i] + "' needs attributes on both sides.");
+              L.concat(R).forEach(function (a) { if (attrs.indexOf(a) < 0) throw new Error("'" + a + "' in " + parts[i] + " is not in the attribute list."); });
+              F.push({ L: L, R: R });
+            }
+            return F;
+          }
+          function sub(a, b) { return a.every(function (x) { return b.indexOf(x) >= 0; }); }
+          function closure(X, F) {
+            var cur = X.slice(), changed = true;
+            while (changed) { changed = false; F.forEach(function (f) { if (sub(f.L, cur)) f.R.forEach(function (a) { if (cur.indexOf(a) < 0) { cur.push(a); changed = true; } }); }); }
+            return cur;
+          }
+          function order(set, attrs) { return attrs.filter(function (a) { return set.indexOf(a) >= 0; }); }
+          // classify, then test core ∪ S for S ⊆ (attributes on both sides) by increasing size
+          function findKeys(attrs, F) {
+            var onL = {}, onR = {};
+            F.forEach(function (f) { f.L.forEach(function (a) { onL[a] = 1; }); f.R.forEach(function (a) { if (f.L.indexOf(a) < 0) onR[a] = 1; }); });
+            var core = attrs.filter(function (a) { return !onR[a]; });
+            var rOnly = attrs.filter(function (a) { return onR[a] && !onL[a]; });
+            var both = attrs.filter(function (a) { return onR[a] && onL[a]; });
+            var keys = [], steps = [];
+            for (var size = 0; size <= both.length; size++) {
+              var combos = [];
+              (function rec(start, pick) { if (pick.length === size) { combos.push(pick.slice()); return; } for (var i = start; i < both.length; i++) { pick.push(both[i]); rec(i + 1, pick); pick.pop(); } })(0, []);
+              combos.forEach(function (S) {
+                var K = order(core.concat(S), attrs), hit = keys.filter(function (k) { return sub(k, K); })[0];
+                if (hit) { steps.push({ K: K, skip: hit }); return; }
+                var cl = order(closure(K, F), attrs), isKey = cl.length === attrs.length;
+                if (isKey) keys.push(K);
+                steps.push({ K: K, cl: cl, key: isKey });
+              });
+              if (size === 0 && keys.length) break;   // core alone is a key: it is the only one
+            }
+            // super keys and prime attributes by full enumeration (≤ 12 attributes)
+            var nSuper = 0, n = attrs.length;
+            for (var m = 0; m < (1 << n); m++) { var X = attrs.filter(function (_, i) { return m & (1 << i); }); if (closure(X, F).length === n) nSuper++; }
+            var prime = attrs.filter(function (a) { return keys.some(function (k) { return k.indexOf(a) >= 0; }); });
+            return { core: core, rOnly: rOnly, both: both, keys: keys, steps: steps, nSuper: nSuper, prime: prime };
+          }
+          // normal-form check: per-FD classification + exact 2NF scan over proper subsets of keys
+          function nfCheck(attrs, F) {
+            var K = findKeys(attrs, F), keys = K.keys, prime = K.prime, isSuper = function (X) { return closure(X, F).length === attrs.length; };
+            var fds = [];
+            F.forEach(function (f) { f.R.forEach(function (a) { if (f.L.indexOf(a) < 0) fds.push({ L: f.L, a: a }); }); });
+            var rows = fds.map(function (f) {
+              var sk = isSuper(f.L), pr = prime.indexOf(f.a) >= 0, partOf = keys.filter(function (k) { return f.L.length < k.length && sub(f.L, k); })[0];
+              var cls = sk ? "ok" : pr ? "bcnf" : partOf ? "partial" : "transitive";
+              return { L: f.L, a: f.a, sk: sk, pr: pr, partOf: partOf, cls: cls };
+            });
+            var nonprime = attrs.filter(function (a) { return prime.indexOf(a) < 0; }), partial = [];
+            keys.forEach(function (k) {
+              var n = k.length;
+              for (var m = 1; m < (1 << n) - 1; m++) {
+                var S = k.filter(function (_, i) { return m & (1 << i); }), np = closure(S, F).filter(function (a) { return S.indexOf(a) < 0 && nonprime.indexOf(a) >= 0; });
+                if (np.length && !partial.some(function (p) { return p.S.join("") === S.join(""); })) partial.push({ S: S, np: np, k: k });
+              }
+            });
+            var bcnf = rows.every(function (r) { return r.cls === "ok"; });
+            var third = rows.every(function (r) { return r.cls === "ok" || r.cls === "bcnf"; });
+            var second = !partial.length;
+            return { keys: keys, prime: prime, nonprime: nonprime, rows: rows, partial: partial, nf: bcnf ? "BCNF" : third ? "3NF" : second ? "2NF" : "1NF" };
+          }
+          var PRE = {
+            g18b: { a: "RCE", f: "RC->E, E->R", n: "R = rollno, C = courseid, E = email" },
+            g18c: { a: "RCMG", f: "RC->MG, M->G", n: "R = rollno, C = courseid, M = marks, G = grade" },
+            g18d: { a: "RCX", f: "RC->X, C->X", n: "R = rollno, C = courseid, X = credit" },
+            g13: { a: "ABCDEFGH", f: "CH->G, A->BC, B->CFH, E->A, F->EG", n: "" },
+            g04: { a: "NCRG", f: "NC->G, RC->G, N->R, R->N", n: "N = name, C = courseNo, R = rollNo, G = grade" },
+            it08: { a: "ABCDEPG", f: "AB->CD, DE->P, C->E, P->C, B->G", n: "" },
+            g08: { a: "TACPYZ", f: "TA->C, C->TAPY, PTY->Z", n: "T = Title, A = Author, C = Catalog_no, P = Publisher, Y = Year, Z = Price" },
+            g25a: { a: "ABCDE", f: "D->E, EA->B, EB->C", n: "" },
+            g25b: { a: "ABCD", f: "A->D, A->B, C->A", n: "" },
+            stt: { a: "STJ", f: "SJ->T, T->J", n: "S = student, J = subject, T = teacher" }
+          };
+          var S = null, st = null, LV = ["1NF", "2NF", "3NF", "BCNF"];
+          function rebuild() {
+            var err = "";
+            try {
+              var attrs = letters($("nf-attrs").value);
+              if (!attrs.length) throw new Error("List the attributes, e.g. ABCD.");
+              if (attrs.length > 12) throw new Error("This lab handles up to 12 attributes.");
+              var F = parseFDs($("nf-fds").value, attrs);
+              S = { attrs: attrs, F: F, R: nfCheck(attrs, F) };
+            } catch (e) { err = e.message; S = null; }
+            $("nf-err").textContent = err;
+            if (st) st.reset(); else st = new CS.Stepper($("nf-step"), { total: function () { return S ? S.R.rows.length + 1 : 0; }, render: render, speed: 1000 });
+          }
+          var LABEL = { ok: "OK — X is a superkey", bcnf: "breaks BCNF only (A is prime)", partial: "partial — breaks 2NF", transitive: "transitive — breaks 3NF" };
+          function render(k) {
+            if (!S) { $("nf-tab").innerHTML = ""; $("nf-ladder").innerHTML = ""; $("nf-log").innerHTML = "Fix the input above."; return; }
+            var R = S.R, n = R.rows.length, done = k === n + 1;
+            $("nf-ladder").innerHTML = LV.map(function (l) { var i = LV.indexOf(l), got = LV.indexOf(R.nf); return '<span class="nf-step' + (done ? (i <= got ? " pass" : " fail") : "") + '">' + l + "</span>"; }).join("");
+            var h = "<tr><th>FD</th><th>X superkey?</th><th>A prime?</th><th>Verdict</th></tr>";
+            for (var i = 0; i < Math.min(k, n); i++) {
+              var r = R.rows[i];
+              h += '<tr class="nf-' + r.cls + (i === k - 1 ? " ck-now" : "") + '"><td>' + esc(r.L.join("") + " → " + r.a) + "</td><td>" + (r.sk ? "yes" : "no") + "</td><td>" + (r.pr ? "yes" : "no") + "</td><td>" + LABEL[r.cls] + "</td></tr>";
+            }
+            $("nf-tab").innerHTML = k ? h : "";
+            var msg;
+            if (k === 0) msg = "Candidate keys: <b>" + esc(R.keys.map(function (x) { return x.join(""); }).join(", ")) + "</b>. Prime attributes: " + esc(R.prime.join(", ")) + "; non-prime: " + esc(R.nonprime.join(", ") || "none") + ". Press <b>Step ▸</b> to test each FD X → A.";
+            else if (k <= n) {
+              var r2 = R.rows[k - 1], fd = esc(r2.L.join("") + " → " + r2.a);
+              msg = "<b>" + fd + ":</b> " + (r2.sk ? esc(r2.L.join("")) + " is a superkey, so this FD is fine for every normal form." :
+                r2.pr ? esc(r2.L.join("")) + " is not a superkey, but " + esc(r2.a) + " is prime (in a candidate key). 3NF allows it; BCNF does not." :
+                r2.partOf ? esc(r2.L.join("")) + " is a proper part of the key " + esc(r2.partOf.join("")) + " and " + esc(r2.a) + " is non-prime: a <b>partial dependency</b>. Not even 2NF." :
+                esc(r2.L.join("")) + " is not a superkey and not part of a key, and " + esc(r2.a) + " is non-prime: a <b>transitive dependency</b> (key → " + esc(r2.L.join("")) + " → " + esc(r2.a) + "). Breaks 3NF.");
+            } else {
+              msg = "<b>Hidden partial dependencies</b> (closures of every proper part of every key): " + (R.partial.length ? R.partial.slice(0, 4).map(function (p) { return esc(p.S.join("")) + " → " + esc(p.np.join("")); }).join(", ") + (R.partial.length > 4 ? " …" : "") + "." : "none.") +
+                "<br><b>Highest normal form: " + R.nf + ".</b> " + ({ BCNF: "Every determinant is a superkey.", "3NF": "Only prime attributes are determined by non-keys — split those FDs off to reach BCNF (it may cost a dependency).", "2NF": "No partial dependency, but a transitive one remains — move it to its own table for 3NF.", "1NF": "A partial dependency exists — move it to its own table (e.g. a table on " + esc(R.partial.length ? R.partial[0].S.join("") + R.partial[0].np.join("") : "") + " with key " + esc(R.partial.length ? R.partial[0].S.join("") : "") + ") for 2NF." })[R.nf];
+            }
+            $("nf-log").innerHTML = msg + (S.note ? '<br><span class="ck-none">' + esc(S.note) + "</span>" : "");
+          }
+          function load(key) { var p = PRE[key]; $("nf-attrs").value = p.a; $("nf-fds").value = p.f; rebuild(); if (S) { S.note = p.n; render(0); } }
+          ["nf-attrs", "nf-fds"].forEach(function (id) { $(id).addEventListener("input", rebuild); });
+          $("nf-pre").addEventListener("change", function () { load(this.value); });
+          load("g18b");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

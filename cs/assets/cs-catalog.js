@@ -427,8 +427,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "normal-forms",
    "title": "Normal Forms",
-   "summary": "",
-   "built": false
+   "summary": "NF checker: keys, then each FD classified (OK / BCNF-only / partial / transitive), hidden partial-dependency scan, highest NF; 16 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",
