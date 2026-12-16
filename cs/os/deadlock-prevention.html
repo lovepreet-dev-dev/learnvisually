@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deadlock Prevention — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Prevent deadlock by breaking one of the four conditions: lock ordering, all-at-once allocation, pre-emption and spooling. Find the worst case of the resource-counting formula by brute force and watch lock ordering remove a deadlock." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/deadlock-prevention.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Deadlock Prevention — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Prevent deadlock by breaking one of the four conditions: lock ordering, all-at-once allocation, pre-emption and spooling. Find the worst case of the resource-counting formula by brute force and watch lock ordering remove a deadlock." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/deadlock-prevention.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Deadlock Prevention — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Prevent deadlock by breaking one of the four conditions: lock ordering, all-at-once allocation, pre-emption and spooling. Find the worst case of the resource-counting formula by brute force and watch lock ordering remove a deadlock." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216l"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .pv-a { opacity: 0; animation: pvIn .45s ease forwards; }
+      @keyframes pvIn { from { opacity: 0; } to { opacity: 1; } }
+      .pv-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .pv-x { stroke: var(--danger); stroke-width: 4; stroke-linecap: round; }
+      .pv-bad { fill: var(--danger) !important; font-weight: 700; }
+      .pv-ok { fill: var(--ok) !important; font-weight: 700; }
+      .pv-muted { fill: var(--muted) !important; font-size: 12px; }
+      .pv-unit { stroke: var(--surface); stroke-width: 1.5; }
+      .pv-free { fill: none; stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 3 2; }
+      .pv-need { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+      .pv-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .pv-needs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .pv-needs label { font-size: .88rem; }
+      .pv-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+      .pv-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .pv-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .pv-res .bad b { color: var(--danger); } .pv-res .ok b { color: var(--ok); }
+      .pv-k { border-collapse: collapse; font-size: .88rem; margin-top: 6px; }
+      .pv-k th, .pv-k td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+      .pv-k th { color: var(--muted); font-weight: 600; }
+      .lk-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+      .lk-chips span { background: var(--accent-soft); color: var(--accent-deep); border-radius: 8px; padding: 6px 12px; font-family: var(--mono); font-weight: 700; }
+      .lk-chips span.chg { outline: 2px solid var(--warm); }
+      .lk-procs { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+      .lk-proc { border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 8px 10px; background: var(--surface); min-width: 0; }
+      .lk-proc.act { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .lk-proc h4 { margin: 0 0 4px; font-size: .92rem; display: flex; justify-content: space-between; gap: 6px; }
+      .lk-proc h4 small { font-weight: 600; }
+      .lk-blk { color: var(--danger); } .lk-done { color: var(--ok); }
+      .pv-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .pv-tab th, .pv-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .pv-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="deadlock-prevention">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 22</div>
+        <h1>Deadlock Prevention</h1>
+        <p class="page-lead">A deadlock needs all four conditions at once. Make sure just one of them can never happen, and deadlock is impossible — for good, with no run-time checking.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine three friends and a pizza</h2>
+            <div class="cs-story">
+              <p>Three friends each need <b>3 slices</b> to feel full, and nobody leaves the table — or gives back a slice — until full. There are <b>6 slices</b>. They grab one at a time.</p>
+              <p>It can happen that each grabs 2 slices. All 6 are gone, everyone still needs one more, and nobody will give one up. Stuck — a deadlock. With <b>7 slices</b> that can't happen: if all three hold 2, one slice is still on the plate, someone takes it, eats, and leaves with the plate free for others.</p>
+              <p>Adding one slice broke the deadlock for good. Prevention is exactly that: change the rules or the resources so one deadlock condition can never hold.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="pv-hero" viewBox="0 0 680 260" role="img" aria-labelledby="pv-hero-t">
+                <title id="pv-hero-t">Four boxes for the four deadlock conditions. Prevention crosses out one of them: mutual exclusion by spooling, hold and wait by requesting everything at once, no pre-emption by taking resources back, circular wait by numbering resources.</title>
+              </svg>
+              <figcaption>Deadlock needs all four boxes. Each prevention technique crosses out one box. In practice, <b>circular wait</b> (a global lock order) is the one used most.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-count">
+            <h2>Lab 1 — How many resources make deadlock impossible?</h2>
+            <p>r identical units (tape drives, slices, connections) are shared by processes; process i may need up to S<sub>i</sub> units and takes them one at a time. The page tries <b>every</b> way the units could be spread out and shows the worst one.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="pv-row">
+                <label>Units r <input type="number" id="pv-r" min="1" max="30" value="4" style="width:4.5em"></label>
+                <label>Example <select id="pv-pre" style="width:auto">
+                  <option value="k3">3 processes, 4 units, each needs K = 3</option>
+                  <option value="k2">3 processes, 4 units, each needs K = 2</option>
+                  <option value="tape">3 programs × 3 tape units, 6 units</option>
+                  <option value="peak">Peak needs 2, 5, 7 with 11 units</option>
+                  <option value="n6">6 processes × 2, 6 units</option>
+                </select></label>
+                <button type="button" class="cs-btn" id="pv-add">+ Process</button>
+              </div>
+              <div class="pv-needs" id="pv-needs"></div>
+              <div class="pv-res" id="pv-res"></div>
+              <div class="cs-scroll"><svg id="pv-svg" role="img" aria-label="Worst-case allocation of units"></svg></div>
+              <p id="pv-verdict" style="margin:6px 0 0"></p>
+              <div id="pv-ktab"></div>
+            </div>
+          </section>
+
+          <section id="lab-lock">
+            <h2>Lab 2 — Break circular wait with a lock order</h2>
+            <p>Bank transfers lock the two accounts they touch. Run them step by step, then <b>Try every order</b>. Locking in opposite orders can deadlock; locking in increasing account number — or grabbing both inside one global lock — never does.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="ps-row"><label>Program <select id="lk-pre" style="width:auto"></select></label></div>
+              <div class="lk-chips" id="lk-chips"></div>
+              <div class="lk-procs" id="lk-procs"></div>
+              <div class="ps-drive" id="lk-drive"></div>
+              <div id="lk-step"></div>
+              <div class="cs-log" id="lk-log" aria-live="polite"></div>
+              <div class="ps-row" style="margin-top:16px"><button type="button" class="cs-btn" id="lk-explore">Try every order</button><button type="button" class="cs-btn" id="lk-dead" disabled>Show me the deadlock</button></div>
+              <div id="lk-res"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Mutual exclusion</h3><p>Usually can't be removed — a printer can't print two jobs on one sheet. The practical trick is <b>spooling</b>: processes write to a sharable spool file; only the spooler daemon owns the printer.</p></div>
+              <div class="cs-idea"><h3>2 · Hold and wait</h3><p>A process never holds while waiting: either it <b>requests everything at once</b> before starting, or it must <b>release everything</b> before asking for more. Cost: poor utilization and possible starvation.</p></div>
+              <div class="cs-idea"><h3>3 · No pre-emption</h3><p>If a process holding resources asks for one that isn't free, <b>take back</b> what it holds. Works for resources whose state can be saved (CPU, memory pages) — not for a half-printed page.</p></div>
+              <div class="cs-idea"><h3>4 · Circular wait</h3><p>Number every resource and request only in <b>increasing order</b>. A cycle would need numbers to keep growing and come back to the start — impossible. The most used method.</p></div>
+              <div class="cs-idea"><h3>5 · Counting formula</h3><p>Worst case: every process holds one less than it needs. Deadlock is impossible ⇔ <b>r ≥ Σ(S<sub>i</sub> − 1) + 1</b> ⇔ <b>Σ S<sub>i</sub> &lt; r + n</b>.</p></div>
+              <div class="cs-idea"><h3>6 · Same need k</h3><p>n processes each needing k: deadlock possible ⇔ <b>n(k − 1) ≥ r</b>. 3 processes, 4 units: k = 2 → 3 &lt; 4 safe; k = 3 → 6 ≥ 4 deadlock possible.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Prevention vs avoidance</h3>
+            <div class="cs-scroll">
+              <table class="pv-tab">
+                <tr><th></th><th>Prevention</th><th>Avoidance</th></tr>
+                <tr><td><b>Idea</b></td><td>design rules so one condition can never hold</td><td>check each request at run time; grant only if the state stays <b>safe</b></td></tr>
+                <tr><td><b>Needs advance info?</b></td><td>no</td><td>yes — each process's maximum need</td></tr>
+                <tr><td><b>Restrictive?</b></td><td>more (refuses things that would have been fine)</td><td>less</td></tr>
+                <tr><td><b>Example</b></td><td>lock ordering, all-at-once allocation</td><td>banker's algorithm</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Prevention costs a little discipline at design time and removes deadlock permanently — no run-time checks, no killed processes.</div>
+              <div><b>Practical use</b>"Always lock accounts in increasing account number" in banking code; "take the users-table lock before the orders-table lock" in an app. Time-outs: <code>pthread_mutex_timedlock()</code>, Java <code>tryLock(timeout)</code>, MySQL <code>innodb_lock_wait_timeout</code> (50 s by default). Sizing a connection pool so that handlers needing 2 connections each can never all get stuck.</div>
+              <div><b>In a real system</b>The Linux kernel relies on circular-wait prevention: documented lock hierarchies (e.g. the comment at the top of <code>mm/rmap.c</code>) plus <code>lockdep</code>, which warns the first time any code takes two locks in the opposite order. The OS pre-empts CPU (scheduler) and memory pages (swapping) all the time — that is why those two resources never take part in deadlocks. Printing goes through a spooler (CUPS: <code>lp</code>, <code>lpstat</code>).</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>K-question worst case.</b> For 3 processes, 4 units, K = 3 the notebook listed holdings "2, 1, 0"; the real worst case is <b>2, 1, 1</b> — all 4 units held and every process still one short (Lab 1 finds it).</li>
+              <li><b>Year of the K question.</b> The notebook headed it "GATE 2013"; the notes corrected it to GATE CS 2014. (We show it below without a year because sources disagree.)</li>
+              <li><b>"r = Σ(S<sub>i</sub> − 1) is enough."</b> That is exactly the deadlock case — you need one <b>more</b>.</li>
+              <li><b>"Release everything before requesting" prevents starvation.</b> It prevents deadlock (breaks hold-and-wait) but a process needing many popular resources can starve.</li>
+              <li><b>"Pre-empt the running process's resources."</b> Pre-emption takes resources from a process that is itself <b>waiting</b>, and only for resources whose state can be saved.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Prevention = make one of the four conditions impossible.</li>
+              <li>Mutual exclusion: spooling. Hold &amp; wait: all-at-once or release-all. No pre-emption: take back. Circular wait: global order.</li>
+              <li>No deadlock ⇔ r ≥ Σ(S<sub>i</sub> − 1) + 1 ⇔ Σ S<sub>i</sub> &lt; r + n.</li>
+              <li>Same need k: deadlock possible ⇔ n(k − 1) ≥ r.</li>
+              <li>Prevention is stricter than avoidance and needs no advance information.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Every number below is reproduced by Lab 1 (brute force over all allocations).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS","q":"A system has 3 processes sharing 4 instances of the same resource type. Each process can request at most K instances, one at a time. The largest K that always avoids deadlock is ____.","options":["1","2","3","4"],"answer":1,"solution":["K = 2: worst case each holds 1 (3 units) — one unit is still free, so someone finishes.","K = 3: holdings 2, 1, 1 use all 4 units and every process still needs one more ⇒ deadlock possible.","Rule: n(K − 1) &lt; r ⇒ 3(K − 1) &lt; 4 ⇒ K ≤ 2. (Load the K = 3 and K = 2 examples in Lab 1.)"]},
+ {"exam":"Practice","label":"PYQ from the notes (exam not recorded)","q":"A system has 3 programs, each needing 3 tape units. The minimum number of tape units so that deadlock never arises is","options":["6","7","8","9"],"answer":1,"solution":["Worst case: each holds 2 → 6 units held, all waiting. One more unit lets someone finish: 2 + 2 + 2 + 1 = <b>7</b>."]},
+ {"exam":"Practice","label":"PYQ from the notes (exam not recorded)","q":"Three processes have peak demands 2, 5 and 7 units. The minimum number of units m so that deadlock never occurs is","options":["11","12","13","14"],"answer":1,"solution":["Σ(S − 1) + 1 = 1 + 4 + 6 + 1 = <b>12</b>. With 11 the lab finds a deadlocking allocation (1, 4, 6)."]},
+ {"exam":"Practice","label":"PYQ from the notes (exam not recorded)","q":"6 identical resources; N processes each need at most 2. For which N can deadlock occur?","options":["1","2","3","6"],"answer":3,"solution":["Deadlock possible ⇔ N(2 − 1) ≥ 6 ⇔ N ≥ 6. With N = 6 every process can hold 1 and wait for a second."]},
+ {"exam":"Practice","label":"PYQ from the notes (exam not recorded)","q":"n processes share m identical units; process i needs at most S<sub>i</sub>. A sufficient condition for no deadlock is","options":["Σ S<sub>i</sub> &lt; m","Σ S<sub>i</sub> &lt; m + n","Σ S<sub>i</sub> &gt; m + n","max S<sub>i</sub> &lt; m"],"answer":1,"solution":["Σ(S<sub>i</sub> − 1) &lt; m ⇔ Σ S<sub>i</sub> &lt; m + n."]},
+ {"exam":"Practice","label":"PYQ from the notes (exam not recorded)","q":"An OS requires a process to release all its resources before requesting another. Then","options":["deadlock and starvation are both impossible","starvation can occur but deadlock cannot","deadlock can occur but starvation cannot","both can occur"],"answer":1,"solution":["The policy breaks hold-and-wait, so no deadlock. A process needing several popular resources may keep failing — starvation."]},
+ {"exam":"Practice","label":"Practice","q":"Numbering resources and requiring every process to request them in increasing order prevents deadlock by breaking","options":["mutual exclusion","hold and wait","no pre-emption","circular wait"],"answer":3,"solution":["A cycle would need a process to wait for a lower-numbered resource while holding a higher one — forbidden. Lab 2: \"lock in increasing order\" never deadlocks."]},
+ {"exam":"Practice","label":"Practice","q":"Which statement is NOT true?","options":["Prevention needs no knowledge of future requests","Avoidance requires each process's maximum need in advance","Avoidance is less restrictive than prevention","In prevention, a request is granted only if the resulting state is safe"],"answer":3,"solution":["Checking that the resulting state is <b>safe</b> is avoidance (banker's algorithm), not prevention."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Spooling a printer helps prevent deadlock by attacking which condition?","options":["Mutual exclusion","Hold and wait","Circular wait","No pre-emption"],"answer":0,"solution":["Processes never get the printer itself — they write to a sharable spool file, so the non-sharable resource is hidden."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var C = [["Mutual exclusion", "spooling"], ["Hold and wait", "ask for all at once"], ["No pre-emption", "take resources back"], ["Circular wait", "number resources, go up"]], g = "";
+            C.forEach(function (c, i) {
+              var x = 14 + i * 166;
+              g += '<rect x="' + x + '" y="30" width="150" height="70" rx="10" class="pv-box"/><text x="' + (x + 75) + '" y="70" text-anchor="middle" style="font-weight:700;font-size:14px">' + c[0] + "</text>";
+              g += '<g class="pv-a" style="animation-delay:' + (0.6 + i * 1.1).toFixed(1) + 's"><line x1="' + (x + 12) + '" y1="40" x2="' + (x + 138) + '" y2="90" class="pv-x"/><line x1="' + (x + 138) + '" y1="40" x2="' + (x + 12) + '" y2="90" class="pv-x"/>' +
+                '<text x="' + (x + 75) + '" y="126" text-anchor="middle" class="pv-ok" style="font-size:13px">' + c[1] + "</text></g>";
+            });
+            g += '<text x="340" y="180" text-anchor="middle" class="pv-muted" style="font-size:14px">Deadlock needs ALL FOUR. Cross out any ONE …</text>';
+            g += '<text x="340" y="215" text-anchor="middle" class="pv-ok pv-a" style="animation-delay:5.2s;font-size:17px">… and deadlock becomes impossible.</text>';
+            document.getElementById("pv-hero").innerHTML += g;
+          })();
+
+          /* ---------- Lab 1: counting ---------- */
+          var PRE = { k3: { r: 4, S: [3, 3, 3] }, k2: { r: 4, S: [2, 2, 2] }, tape: { r: 6, S: [3, 3, 3] }, peak: { r: 11, S: [2, 5, 7] }, n6: { r: 6, S: [2, 2, 2, 2, 2, 2] } };
+          var S = [3, 3, 3], rIn = document.getElementById("pv-r");
+          /* brute force: every holding vector h with 0 ≤ hᵢ ≤ Sᵢ − 1 and Σh = r is a stuck state (all units used, nobody satisfied) */
+          function worst(r, S) {
+            var best = null, bestSpread = 0, count = 0, h = S.map(function () { return 0; });
+            function rec(i, left) {
+              if (i === S.length) {
+                if (left === 0) { count++; var sp = Math.max.apply(null, h) - Math.min.apply(null, h); if (!best || sp < bestSpread) { best = h.slice(); bestSpread = sp; } }
+                return;
+              }
+              for (var v = Math.min(S[i] - 1, left); v >= 0; v--) { h[i] = v; rec(i + 1, left - v); }
+              h[i] = 0;
+            }
+            rec(0, r);
+            return { stuck: best, count: count };
+          }
+          function needsUI() {
+            document.getElementById("pv-needs").innerHTML = '<span class="ps-hint">Max need S<sub>i</sub>:</span>' + S.map(function (s, i) {
+              return '<label>P' + (i + 1) + ' <input type="number" min="1" max="12" value="' + s + '" data-i="' + i + '" style="width:4em"></label>';
+            }).join("") + (S.length > 1 ? '<button type="button" class="cs-btn" id="pv-del">− Process</button>' : "");
+          }
+          function count() {
+            var r = Math.max(1, Math.min(30, Math.round(Number(rIn.value) || 1)));
+            var W = worst(r, S), sumM1 = S.reduce(function (a, s) { return a + s - 1; }, 0), need = sumM1 + 1, tooBig = S.filter(function (s) { return s > r; }).length;
+            document.getElementById("pv-res").innerHTML =
+              '<div class="' + (W.stuck ? "bad" : "ok") + '">Deadlock possible with r = ' + r + "?<b>" + (W.stuck ? "YES — e.g. holdings " + W.stuck.join(", ") : "no — never") + "</b></div>" +
+              "<div>Σ(S<sub>i</sub> − 1)<b>" + S.map(function (s) { return s - 1; }).join(" + ") + " = " + sumM1 + "</b></div>" +
+              '<div class="ok">Minimum units for no deadlock<b>Σ(S<sub>i</sub> − 1) + 1 = ' + need + "</b></div>" +
+              "<div>Stuck allocations found<b>" + W.count + "</b></div>" +
+              (tooBig ? '<div class="bad">Warning<b>' + tooBig + " process(es) need more than r units — they can never finish</b></div>" : "");
+            drawUnits(r, W.stuck);
+            var n = S.length, rows = "";
+            for (var k = 1; k <= Math.min(8, r + 1); k++) rows += "<tr><td>" + k + "</td><td>" + n + " × " + (k - 1) + " = " + n * (k - 1) + "</td><td" + (n * (k - 1) >= r ? ' style="color:var(--danger);font-weight:700">possible' : ' style="color:var(--ok);font-weight:700">impossible') + "</td></tr>";
+            document.getElementById("pv-ktab").innerHTML = '<p style="margin:12px 0 4px;font-size:.9rem">If all ' + n + " processes had the same need k, with r = " + r + ':</p><div class="cs-scroll"><table class="pv-k"><tr><th>k</th><th>n(k − 1)</th><th>deadlock</th></tr>' + rows + "</table></div>";
+          }
+          function drawUnits(r, stuck) {
+            var n = S.length, maxS = Math.max.apply(null, S), cell = 26, left = 60, top = 14, rowH = 38, W = left + Math.max(maxS, 6) * cell + 220, H = top + n * rowH + 6, g = "";
+            var hold = stuck || S.map(function () { return 0; });
+            S.forEach(function (s, i) {
+              var y = top + i * rowH;
+              g += '<text x="0" y="' + (y + 18) + '" style="font-weight:700">P' + (i + 1) + "</text>";
+              for (var k = 0; k < s; k++) g += k < hold[i] ? '<rect x="' + (left + k * cell) + '" y="' + y + '" width="' + (cell - 4) + '" height="24" rx="5" class="pv-unit sch-c' + (i % 6) + '"/>' : '<rect x="' + (left + k * cell) + '" y="' + y + '" width="' + (cell - 4) + '" height="24" rx="5" class="pv-need"/>';
+              g += '<text x="' + (left + Math.max(maxS, 6) * cell + 10) + '" y="' + (y + 17) + '" class="pv-muted">holds ' + hold[i] + " of " + s + (stuck ? " — waits for 1 more" : "") + "</text>";
+            });
+            var used = hold.reduce(function (a, b) { return a + b; }, 0);
+            document.getElementById("pv-verdict").innerHTML = stuck ? '<span class="ps-bad">Worst case: all ' + used + " of " + r + " units are held and every process still waits for one more → DEADLOCK.</span>" : '<span class="ps-ok">No allocation can use up all ' + r + " units while everyone is still short — someone always finishes.</span>";
+            var svg = document.getElementById("pv-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          function loadPre(k) { var p = PRE[k]; S = p.S.slice(); rIn.value = p.r; needsUI(); count(); }
+          document.getElementById("pv-pre").addEventListener("change", function () { loadPre(this.value); });
+          rIn.addEventListener("input", count);
+          document.getElementById("pv-needs").addEventListener("input", function (e) {
+            var i = e.target.getAttribute("data-i"); if (i == null || e.target.value === "") return;
+            var v = Math.round(Number(e.target.value)); if (!isFinite(v)) return;
+            S[Number(i)] = Math.max(1, Math.min(12, v)); count();
+          });
+          document.getElementById("pv-needs").addEventListener("click", function (e) { if (e.target.id === "pv-del" && S.length > 1) { S.pop(); needsUI(); count(); } });
+          document.getElementById("pv-add").addEventListener("click", function () { if (S.length >= 6) return; S.push(2); needsUI(); count(); });
+          loadPre("k3");
+
+          /* ---------- Lab 2: lock ordering (semaphore explorer) ---------- */
+          /* processes: [{n, loop, code:[{op:"P"|"V", s} | {op:"print", c} | {op:"in"} | {op:"out"} | {op:"do", say}]}], sems: {S: init} */
+function semEngine(procs, sems, L) {
+  function init() { return { pc: procs.map(function () { return 0; }), done: procs.map(function () { return false; }), s: Object.assign({}, sems), out: "", inCS: 0 }; }
+  function enabled(st, i) { if (st.done[i] || st.out.length >= L) return false; var o = procs[i].code[st.pc[i]]; return !(o.op === "P" && st.s[o.s] <= 0); }
+  function blockedOn(st, i) { if (st.done[i]) return null; var o = procs[i].code[st.pc[i]]; return o.op === "P" && st.s[o.s] <= 0 ? o.s : null; }
+  function apply(st, i) {
+    var n = { pc: st.pc.slice(), done: st.done.slice(), s: Object.assign({}, st.s), out: st.out, inCS: st.inCS }, o = procs[i].code[n.pc[i]];
+    if (o.op === "P") n.s[o.s]--; else if (o.op === "V") n.s[o.s]++; else if (o.op === "print") n.out += o.c; else if (o.op === "in") n.inCS++; else if (o.op === "out") n.inCS--;
+    n.pc[i]++; if (n.pc[i] >= procs[i].code.length) { if (procs[i].loop) n.pc[i] = 0; else n.done[i] = true; }
+    return n;
+  }
+  function key(st) { return st.pc.join(",") + "|" + st.done.map(Number).join("") + "|" + Object.keys(st.s).map(function (k) { return st.s[k]; }).join(",") + "|" + st.out + "|" + st.inCS; }
+  function explore(budget) {
+    var seen = {}, par = {}, q = [init()], outs = {}, dead = null, maxCS = 0, n = 0;
+    seen[key(q[0])] = 1; par[key(q[0])] = null;
+    while (q.length) {
+      var st = q.shift(); if (++n > budget) return null;
+      maxCS = Math.max(maxCS, st.inCS);
+      var any = false;
+      for (var i = 0; i < procs.length; i++) {
+        if (!enabled(st, i)) continue; any = true;
+        var nx = apply(st, i), k = key(nx);
+        if (!seen[k]) { seen[k] = 1; par[k] = { from: key(st), who: i, st: st }; q.push(nx); }
+      }
+      if (!any) {
+        var finished = st.done.every(function (d, i) { return d || procs[i].loop; }) || st.out.length >= L;
+        var allDone = st.done.every(Boolean) || st.out.length >= L;
+        if (allDone) outs[st.out] = (outs[st.out] || 0) + 1;
+        else if (!dead) dead = st;
+        void finished;
+      }
+    }
+    function trace(st) { var k = key(st), out = []; while (par[k]) { out.unshift(par[k].who); k = par[k].from; } return out; }
+    return { states: n, outs: Object.keys(outs), dead: dead, deadTrace: dead ? trace(dead) : null, maxCS: maxCS };
+  }
+  return { init: init, enabled: enabled, apply: apply, blockedOn: blockedOn, explore: explore };
+}
+
+          function Pw(s) { return { op: "P", s: s }; } function Vs(s) { return { op: "V", s: s }; }
+          var IN = { op: "in" }, OUT = { op: "out" };
+          function tr(n, a, b, glob) { var c = [Pw(a), Pw(b)]; if (glob) c = [Pw("G")].concat(c).concat([Vs("G")]); return { n: n, code: c.concat([IN, OUT, Vs(b), Vs(a)]) }; }
+          var LOCKS = {
+            opp: { name: "Two transfers, opposite order: A→B and B→A", sems: { A: 1, B: 1 }, procs: [tr("T1 (A→B)", "A", "B"), tr("T2 (B→A)", "B", "A")] },
+            ord: { name: "Same, but both lock the smaller account first", sems: { A: 1, B: 1 }, procs: [tr("T1 (A→B)", "A", "B"), tr("T2 (B→A)", "A", "B")] },
+            ring: { name: "Three transfers in a ring: A→B, B→C, C→A", sems: { A: 1, B: 1, C: 1 }, procs: [tr("T1 (A→B)", "A", "B"), tr("T2 (B→C)", "B", "C"), tr("T3 (C→A)", "C", "A")] },
+            ringord: { name: "Ring, locking in increasing order (A < B < C)", sems: { A: 1, B: 1, C: 1 }, procs: [tr("T1 (A→B)", "A", "B"), tr("T2 (B→C)", "B", "C"), tr("T3 (C→A)", "A", "C")] },
+            glob: { name: "Opposite order, but both locks taken inside a global lock G", sems: { A: 1, B: 1, G: 1 }, procs: [tr("T1 (A→B)", "A", "B", true), tr("T2 (B→A)", "B", "A", true)] }
+          };
+          var lkSel = document.getElementById("lk-pre");
+          Object.keys(LOCKS).forEach(function (k) { lkSel.insertAdjacentHTML("beforeend", '<option value="' + k + '">' + esc(LOCKS[k].name) + "</option>"); });
+          var prog, eng, sched = [], states = [], lst = null, ex = null;
+          function opText(o) { return o.op === "P" ? "lock(" + o.s + ")" : o.op === "V" ? "unlock(" + o.s + ")" : o.op === "in" ? "── move the money ──" : "── done ──"; }
+          function lkLoad() { prog = LOCKS[lkSel.value]; eng = semEngine(prog.procs, prog.sems, 99); sched = []; states = [{ s: eng.init(), who: -1 }]; ex = null; document.getElementById("lk-res").innerHTML = ""; document.getElementById("lk-dead").disabled = true; if (lst) lst.go(0); }
+          function lkPush(i) { var prev = states[states.length - 1].s; sched.push(i); states.push({ s: eng.apply(prev, i), who: i, prev: prev }); }
+          function lkRender(k) {
+            var e = states[k], s = e.s, live = k === sched.length;
+            document.getElementById("lk-chips").innerHTML = Object.keys(s.s).map(function (n) {
+              var holder = ""; prog.procs.forEach(function (p, i) { var held = 0; for (var j = 0; j < s.pc[i] && !s.done[i]; j++) { if (p.code[j].op === "P" && p.code[j].s === n) held++; if (p.code[j].op === "V" && p.code[j].s === n) held--; } if (held > 0) holder = p.n.split(" ")[0]; });
+              return "<span" + (e.prev && e.prev.s[n] !== s.s[n] ? ' class="chg"' : "") + ">" + esc(n) + (s.s[n] > 0 ? " free" : " held by " + esc(holder)) + "</span>";
+            }).join("");
+            document.getElementById("lk-procs").innerHTML = prog.procs.map(function (p, i) {
+              var b = eng.blockedOn(s, i), stt = s.done[i] ? '<small class="lk-done">finished</small>' : b ? '<small class="lk-blk">waiting for ' + esc(b) + "</small>" : "";
+              return '<div class="lk-proc' + (e.who === i ? " act" : "") + '"><h4><span><span class="sch-dot sch-c' + (i % 6) + '"></span>' + esc(p.n) + "</span>" + stt + '</h4><div class="ps-code">' +
+                p.code.map(function (o, j) { var at = !s.done[i] && j === s.pc[i]; return '<div class="' + (at ? "at" : "") + (o.op === "in" || o.op === "out" ? " cs" : "") + '">' + (at ? "▶ " : "  ") + esc(opText(o)) + "</div>"; }).join("") + "</div></div>";
+            }).join("");
+            var d = '<span class="ps-hint">Give the CPU to:</span>';
+            prog.procs.forEach(function (p, i) { d += '<button type="button" class="cs-btn" data-run="' + i + '"' + (live && eng.enabled(s, i) ? "" : " disabled") + ">▶ " + esc(p.n.split(" ")[0]) + "</button>"; });
+            d += '<button type="button" class="cs-btn" data-undo="1"' + (live && sched.length ? "" : " disabled") + ">↶ Undo</button>";
+            document.getElementById("lk-drive").innerHTML = d;
+            var log = document.getElementById("lk-log");
+            if (k === 0) { log.innerHTML = "All accounts are unlocked. Run the transfers one line at a time, or press <b>Try every order</b>."; return; }
+            var p = prog.procs[e.who], o = p.code[e.prev.pc[e.who]];
+            var anyLive = prog.procs.some(function (q, i) { return eng.enabled(s, i); }), allDone = s.done.every(Boolean);
+            log.innerHTML = "<b>Step " + k + ":</b> " + esc(p.n) + " " + (o.op === "P" ? "locks <b>" + esc(o.s) + "</b>." : o.op === "V" ? "unlocks " + esc(o.s) + "." : o.op === "in" ? "has both locks and moves the money." : "is done.") +
+              (!anyLive && !allDone ? '<br><span class="ps-bad">Every unfinished transfer waits for a lock another one holds — circular wait ⇒ DEADLOCK.</span>' : "") + (allDone ? "<br><b>All transfers finished.</b>" : "");
+          }
+          lkLoad();
+          lst = new CS.Stepper(document.getElementById("lk-step"), { total: function () { return sched.length; }, render: lkRender, speed: 900 });
+          lkSel.addEventListener("change", lkLoad);
+          document.getElementById("lk-drive").addEventListener("click", function (ev) {
+            var b = ev.target.closest("button"); if (!b || b.disabled) return;
+            if (b.hasAttribute("data-undo")) { sched.pop(); states.pop(); } else lkPush(Number(b.getAttribute("data-run")));
+            lst.go(sched.length);
+          });
+          document.getElementById("lk-explore").addEventListener("click", function () {
+            ex = eng.explore(200000);
+            document.getElementById("lk-res").innerHTML = '<div class="pv-res"><div class="' + (ex.dead ? "bad" : "ok") + '">Deadlock possible?<b>' + (ex.dead ? "YES" : "no — in every order") + "</b></div><div>States explored<b>" + ex.states + "</b></div></div>";
+            document.getElementById("lk-dead").disabled = !ex.dead;
+          });
+          document.getElementById("lk-dead").addEventListener("click", function () {
+            if (!ex || !ex.dead) return; sched = []; states = [{ s: eng.init(), who: -1 }]; ex.deadTrace.forEach(lkPush); lst.reset();
+            document.getElementById("lk-log").innerHTML += "<br>Loaded a deadlocking order (" + ex.deadTrace.length + " steps) — press <b>Play</b>.";
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

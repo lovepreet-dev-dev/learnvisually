@@ -196,8 +196,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "deadlock-prevention",
    "title": "Deadlock Prevention",
-   "summary": "",
-   "built": false
+   "summary": "Break one of the four conditions; brute-force the resource-counting worst case and watch lock ordering remove a deadlock.",
+   "built": true
   },
   {
    "subject": "os",
