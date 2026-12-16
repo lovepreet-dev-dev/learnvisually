@@ -434,8 +434,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "lossless-dependency-preserving",
    "title": "Lossless & Dependency-Preserving",
-   "summary": "",
-   "built": false
+   "summary": "Chase tableau stepped FD by FD for lossless join, dependency-preservation closure test and BCNF check per table; 10 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",

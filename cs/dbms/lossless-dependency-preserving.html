@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lossless &amp; Dependency-Preserving Decomposition — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Lossless-join and dependency-preserving decomposition made visual: run the chase tableau step by step, test dependency preservation and BCNF per table — with every GATE question on decomposition." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/lossless-dependency-preserving.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Lossless &amp; Dependency-Preserving Decomposition — DBMS | Learn Visually" />
+    <meta property="og:description" content="Lossless-join and dependency-preserving decomposition made visual: run the chase tableau step by step, test dependency preservation and BCNF per table — with every GATE question on decomposition." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/lossless-dependency-preserving.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lossless &amp; Dependency-Preserving Decomposition — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Lossless-join and dependency-preserving decomposition made visual: run the chase tableau step by step, test dependency preservation and BCNF per table — with every GATE question on decomposition." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/dbms/lossless-dependency-preserving.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .fc-b { font: 600 15px var(--mono); } .fc-s { font: 14px var(--body); } .fc-big { font: 700 20px var(--mono); }
+      .fc-chip { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.5; }
+      .fc-chip.fc-new { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .fc-done { fill: color-mix(in srgb, var(--ok) 18%, transparent); stroke: var(--ok); stroke-width: 2; }
+      .fc-box { fill: var(--surface-sunk); stroke: var(--line); }
+      .fc-arrow { stroke: var(--muted); stroke-width: 2; fill: none; marker-end: none; }
+      .fc-a { opacity: 0; animation: fcIn .5s ease forwards; }
+      @keyframes fcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .fc-a { animation: none; opacity: 1; } }
+      .fc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .fc-row label, .fc-block { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .fc-row select { min-width: 0; width: 22em; max-width: 100%; }
+      .cs-lab input.fc-wide { width: 100%; max-width: 100%; font-family: var(--mono); }
+      .fc-block { margin-bottom: 8px; } .fc-block input { flex: 1 1 14em; }
+      .fc-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .fc-set { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+      .fc-c { min-width: 2.2em; text-align: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--line-strong); font: 700 1.05rem var(--mono); color: var(--muted); }
+      .fc-c.in { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+      .fc-c.start { box-shadow: inset 0 -3px 0 var(--accent); }
+      .fc-c.fresh { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, transparent); }
+      .fc-fds { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+      .fc-fd { font: .95rem var(--mono); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-sunk); }
+      .fc-fd.fire { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 20%, transparent); font-weight: 700; }
+      .fc-fd.noop { border-color: var(--accent); }
+      .fc-fd.skip { border-color: var(--danger); text-decoration: line-through; }
+      .cs-lab textarea.fc-ta { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 8em; font: .95rem var(--mono); padding: 8px; border-radius: var(--radius-xs); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); margin-bottom: 8px; }
+      .fc-t { border-collapse: collapse; font: .92rem var(--mono); width: 100%; }
+      .fc-t th, .fc-t td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+      .fc-t th { color: var(--muted); font-family: var(--body); }
+      .fc-t th.l { color: var(--accent); } .fc-t th.r { color: var(--ok); }
+      .fc-t tr.bad td { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+      .ck-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 6px 0 10px; font-size: .92rem; }
+      .ck-groups > div { background: var(--surface-sunk); border: 1px solid var(--line); border-radius: var(--radius-xs); padding: 8px 10px; }
+      .fc-c.core { border-color: var(--accent); } .fc-c.never { border-color: var(--line-strong); background: transparent; color: var(--muted); }
+      .ck-none { color: var(--muted); font-size: .9rem; }
+      .fc-t tr.ck-key td { background: color-mix(in srgb, var(--ok) 16%, transparent); }
+      .fc-t tr.ck-skip td { color: var(--muted); }
+      .fc-t tr.ck-now td { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .ck-more { color: var(--muted); }
+      .ll-ok { fill: color-mix(in srgb, var(--ok) 12%, var(--surface)); stroke: var(--ok); }
+      .ll-bad { fill: color-mix(in srgb, var(--danger) 10%, var(--surface)); stroke: var(--danger); }
+      .cs-figure svg text.ll-good { fill: var(--ok); } .cs-figure svg text.ll-badt { fill: var(--danger); }
+      .ll-tab td.ll-a { font-weight: 700; color: var(--ink); } .ll-tab td.ll-b { color: var(--muted); }
+      .ll-tab td.ll-hit { background: var(--accent-soft); } .ll-tab th.ll-col { color: var(--accent); }
+      .fc-t tr.ll-win td { background: color-mix(in srgb, var(--ok) 18%, transparent); }
+      .fc-t tr.ck-bad td { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+      #ll-dp { margin-top: 10px; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="lossless-dependency-preserving">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 20</div>
+        <h1>Lossless &amp; Dependency-Preserving Decomposition</h1>
+        <p class="page-lead">Splitting a table is only safe if you can join the pieces back without inventing rows, and if every rule can still be checked. Watch the chase test prove (or disprove) a lossless join, row by row.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine tearing the attendance sheet in half</h2>
+            <div class="cs-story">
+              <p>A tuition teacher in Ludhiana keeps one sheet: student, batch, batch timing. To save paper she cuts it into two lists — (student, batch timing) and (batch, batch timing) — and throws the original away.</p>
+              <p>A week later she wants to know Ravi's batch. Ravi's timing is 5 pm, but two batches meet at 5 pm. Matching the lists on "timing" gives Ravi <b>both</b> batches — rows that never existed. That split was <b>lossy</b>: information is lost, and fake combinations appear.</p>
+              <p>Had she cut it into (student, batch) and (batch, timing), the shared column <i>batch</i> decides the timing, so joining gives back exactly the original sheet: a <b>lossless</b> split. And because "batch → timing" still lives inside one list, she can still check that rule: the split is <b>dependency preserving</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 270" role="img" aria-labelledby="ll-t">
+                <title id="ll-t">R(A, B, C) with A → B split two ways. Splitting into (A, B) and (A, C) shares A, which is a key of (A, B), so the natural join gives back exactly R: lossless. Splitting into (A, B) and (B, C) shares only B, which determines nothing, so the join creates extra rows: lossy.</title>
+                <text x="30" y="26" class="fc-b">R(A, B, C) with A → B</text>
+                <g class="fc-a" style="animation-delay:.3s"><rect x="30" y="44" width="300" height="200" rx="12" class="ll-ok"/>
+                  <text x="46" y="72" class="fc-b">split into AB and AC</text>
+                  <text x="46" y="102" class="fc-s">common attribute: A</text>
+                  <text x="46" y="126" class="fc-s">A → B, so A is a key of AB</text>
+                  <text x="46" y="160" class="fc-b">join gives back exactly R</text>
+                  <text x="46" y="196" class="fc-big ll-good">✓ lossless</text></g>
+                <g class="fc-a" style="animation-delay:1.4s"><rect x="350" y="44" width="300" height="200" rx="12" class="ll-bad"/>
+                  <text x="366" y="72" class="fc-b">split into AB and BC</text>
+                  <text x="366" y="102" class="fc-s">common attribute: B</text>
+                  <text x="366" y="126" class="fc-s">B determines nothing here</text>
+                  <text x="366" y="160" class="fc-b">join adds rows that never existed</text>
+                  <text x="366" y="196" class="fc-big ll-badt">✗ lossy</text></g>
+              </svg>
+              <figcaption>Two pieces join back losslessly exactly when their common attributes are a key of at least one piece: (R₁ ∩ R₂) → R₁ or (R₁ ∩ R₂) → R₂.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-chase">
+            <h2>Lab — The chase test, step by step</h2>
+            <p>Type attributes, FDs and the decomposition (separate tables with spaces, e.g. <code>AB BC BD</code>). The tableau has one row per table: <b>a</b> where the table has that column, <b>b<sub>i</sub></b> where it doesn't. Each <b>Step ▸</b> applies one FD: two rows that agree on the left side must agree on the right side, so one symbol is replaced. If some row becomes all <b>a</b>, the join is lossless. The lab also checks dependency preservation and whether each table is in BCNF.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="fc-row">
+                <label>Example <select id="ll-pre">
+                  <option value="it08">GATE IT 2008 — AB, BC, BD</option>
+                  <option value="g19">GATE 2019 — PR, QRS</option>
+                  <option value="g21a">GATE 2021 — D1</option>
+                  <option value="g21b">GATE 2021 — D2</option>
+                  <option value="g01">GATE 2001 — AB, CD</option>
+                  <option value="g25">GATE 2025 — team(name, city, owner)</option>
+                  <option value="tut">Tuition sheet — lossy split</option>
+                </select></label>
+              </div>
+              <div class="fc-row"><label>Attributes <input type="text" id="ll-attrs" spellcheck="false" style="width:10em"></label></div>
+              <label class="fc-block">FDs <input type="text" id="ll-fds" class="fc-wide" spellcheck="false" aria-label="Functional dependencies"></label>
+              <label class="fc-block">Tables <input type="text" id="ll-parts" class="fc-wide" spellcheck="false" aria-label="Decomposition: tables separated by spaces"></label>
+              <p class="fc-err" id="ll-err" aria-live="polite"></p>
+              <div id="ll-step"></div>
+              <div class="cs-scroll"><table class="fc-t ll-tab" id="ll-tab"></table></div>
+              <div class="cs-log" id="ll-log" aria-live="polite"></div>
+              <div class="cs-scroll"><table class="fc-t" id="ll-dp"></table></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Decomposition</h3><p>Replace R by smaller tables R₁, …, Rₙ whose columns together cover R. We do it to remove redundancy — but the split must not lose information or rules.</p></div>
+              <div class="cs-idea"><h3>2 · Lossless join</h3><p>Joining the pieces gives back exactly R — never fewer rows and never extra ones. The natural join of projections always contains R; a lossy split adds fake rows (dangling combinations).</p></div>
+              <div class="cs-idea"><h3>3 · The two-table test</h3><p>R₁, R₂ is lossless iff R₁ ∩ R₂ → R₁ or R₁ ∩ R₂ → R₂: the shared columns form a key of one side. If they share nothing, the join is a cross product — lossy.</p></div>
+              <div class="cs-idea"><h3>4 · The chase for many tables</h3><p>Build the a/b tableau and keep applying FDs. A row of all a's proves lossless; if nothing changes and no such row appears, the split is lossy.</p></div>
+              <div class="cs-idea"><h3>5 · Dependency preserving</h3><p>Every FD of F can be checked inside the pieces: (F₁ ∪ … ∪ Fₙ)⁺ = F⁺, where Fᵢ are the FDs that hold on Rᵢ. Then inserts can be validated without joining tables.</p></div>
+              <div class="cs-idea"><h3>6 · 3NF vs BCNF</h3><p>A lossless and dependency-preserving decomposition into 3NF always exists. BCNF is always reachable losslessly, but sometimes only by giving up a dependency (AB → C, C → A).</p></div>
+            </div>
+            <h3 style="margin-top:26px">Worked example — GATE 2019 (notes p.67)</h3>
+            <div class="cs-story">
+              <p>X(P, Q, R, S), F = { QR → S, R → P, S → Q }, split into Y(P, R) and Z(Q, R, S).</p>
+              <p>Lossless: Y ∩ Z = {R} and R → P, so R is a key of Y. ✓ Dependency preserving: R → P lives in Y; QR → S and S → Q live in Z. ✓</p>
+              <p>BCNF: Y is fine (R → P, R is its key), but in Z the FD S → Q has S not a key of Z (keys QR and RS). So Z is <b>not</b> BCNF: statement II only. Load the GATE 2019 preset.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Normalisation splits tables; these two properties say the split is safe. Lossless means reports that join the tables give correct answers; dependency preserving means every business rule can still be enforced cheaply on a single table.</div>
+              <div><b>Practical use</b>Splitting customers from orders, or courses from enrolments: always share a key (customer_id, course_id) so joins are lossless. When a rule spans two tables after the split (a BCNF casualty), it needs a trigger or application check instead of a key.</div>
+              <div><b>In a real system</b>Foreign keys referencing a primary key are exactly the "shared columns are a key of one side" condition, so ordinary FK joins in MySQL, PostgreSQL or Oracle are lossless by design. An FD that is not preserved can only be enforced with a trigger, an assertion or a materialized view with a UNIQUE index — costly, which is why designers often stop at 3NF.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Thinking a lossy join loses rows.</b> It gives <b>more</b> rows (fake combinations); the join of projections always contains R. "Lossy" means information about which rows were real is lost.</li>
+              <li><b>Checking only that the pieces share an attribute.</b> The shared attributes must be a key of one piece. AB and BC with only A → B share B, but B determines nothing — lossy.</li>
+              <li><b>Calling a split lossless because each piece is in BCNF.</b> GATE 2001: AB and CD are both BCNF and every FD is preserved, yet they share nothing — lossy.</li>
+              <li><b>Testing dependency preservation only by "is the FD inside one table?"</b> An FD can be preserved through several tables together (GATE IT 2008: D → B lives in BD, and B → C, C → D chain through BC and BD). Use the closure test.</li>
+              <li><b>Assuming BCNF always preserves dependencies.</b> It does not (AB → C, C → A). 3NF synthesis always can.</li>
+              <li><b>Mixing up the direction in the notes' join rule.</b> The notebook's "join of projections ⊆ R" is backwards: it is ⊇ R, with equality exactly when the split is lossless.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Lossless: join of the pieces = R exactly (a lossy join adds fake rows).</li>
+              <li>Two pieces: lossless ⇔ R₁ ∩ R₂ is a key of R₁ or of R₂.</li>
+              <li>Many pieces: chase the a/b tableau; an all-a row means lossless.</li>
+              <li>Dependency preserving: (∪ Fᵢ)⁺ = F⁺ — check each FD with the closure-through-pieces test.</li>
+              <li>3NF: lossless + DP always possible. BCNF: lossless always, DP not always.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"R(A, B, C) with A → B is split into R1(A, B) and R2(B, C). The decomposition is:","options":["lossless and dependency preserving","lossy but dependency preserving","lossless but not dependency preserving","lossy and not dependency preserving"],"answer":1,"solution":["R1 ∩ R2 = {B}; B⁺ = B is not a key of either piece → lossy.","A → B lies inside R1, so it is preserved."]},
+ {"exam":"Practice","label":"Practice","q":"R(A, B, C, D) with AB → C and C → A. Which statement is true about decomposing R into BCNF?","options":["A lossless, dependency-preserving BCNF decomposition always exists here","Every BCNF decomposition here loses the FD AB → C","R is already in BCNF","R cannot be decomposed losslessly"],"answer":1,"solution":["C → A violates BCNF (C is not a superkey). Any BCNF split separates C → A into its own table (C, A), and then A, B, C are never together, so AB → C cannot be checked in one table: it is lost.","A lossless split still exists — just not a dependency-preserving one."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A decomposition of a relation is lossless if:","options":["each piece is in BCNF","the natural join of the pieces gives back exactly the original relation","the pieces have no attributes in common","every functional dependency is inside one piece"],"answer":1,"solution":["Lossless join means no information is lost or invented: rejoining reproduces the original rows exactly."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+          function letters(s) { var out = []; (s || "").replace(/[^A-Za-z]/g, "").split("").forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); }); return out; }
+          function parseFDs(s, attrs) {
+            var F = [], parts = s.split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+            for (var i = 0; i < parts.length; i++) {
+              var m = parts[i].replace(/→/g, "->").split("->");
+              if (m.length !== 2) throw new Error("'" + parts[i] + "' is not of the form AB->C.");
+              var L = letters(m[0]), R = letters(m[1]);
+              if (!L.length || !R.length) throw new Error("'" + parts[i] + "' needs attributes on both sides.");
+              L.concat(R).forEach(function (a) { if (attrs.indexOf(a) < 0) throw new Error("'" + a + "' in " + parts[i] + " is not in the attribute list."); });
+              F.push({ L: L, R: R });
+            }
+            return F;
+          }
+          function sub(a, b) { return a.every(function (x) { return b.indexOf(x) >= 0; }); }
+          function closure(X, F) {
+            var cur = X.slice(), changed = true;
+            while (changed) { changed = false; F.forEach(function (f) { if (sub(f.L, cur)) f.R.forEach(function (a) { if (cur.indexOf(a) < 0) { cur.push(a); changed = true; } }); }); }
+            return cur;
+          }
+          function order(set, attrs) { return attrs.filter(function (a) { return set.indexOf(a) >= 0; }); }
+          // chase: T[i][a] = "a" (distinguished) or "b<i>"; each step equates one column for a pair of rows
+          function chase(attrs, F, parts) {
+            var T = parts.map(function (P, i) { var r = {}; attrs.forEach(function (a) { r[a] = P.indexOf(a) >= 0 ? "a" : "b" + (i + 1); }); return r; });
+            var snap = function () { return T.map(function (r) { return Object.assign({}, r); }); };
+            var steps = [], changed = true, rounds = 0;
+            var done = function () { return T.some(function (r) { return attrs.every(function (a) { return r[a] === "a"; }); }); };
+            while (changed && !done() && rounds < 50) {
+              changed = false; rounds++;
+              F.forEach(function (f) {
+                if (done()) return;
+                for (var i = 0; i < T.length; i++) for (var j = i + 1; j < T.length; j++) {
+                  if (!f.L.every(function (a) { return T[i][a] === T[j][a]; })) continue;
+                  f.R.forEach(function (a) {
+                    var x = T[i][a], y = T[j][a]; if (x === y) return;
+                    var keep = x === "a" || y === "a" ? "a" : (x < y ? x : y), drop = keep === x ? y : x;
+                    T.forEach(function (r) { if (r[a] === drop) r[a] = keep; });
+                    changed = true;
+                    steps.push({ fd: f, i: i, j: j, a: a, from: drop, to: keep, T: snap() });
+                  });
+                }
+              });
+            }
+            var win = T.findIndex(function (r) { return attrs.every(function (a) { return r[a] === "a"; }); });
+            return { T0: parts.map(function (P, i) { var r = {}; attrs.forEach(function (a) { r[a] = P.indexOf(a) >= 0 ? "a" : "b" + (i + 1); }); return r; }), steps: steps, lossless: win >= 0, win: win };
+          }
+          function preserved(F, parts) {
+            return F.map(function (f) {
+              var res = f.L.slice(), ch = true;
+              while (ch) { ch = false; parts.forEach(function (P) { var t = closure(res.filter(function (a) { return P.indexOf(a) >= 0; }), F).filter(function (a) { return P.indexOf(a) >= 0; }); t.forEach(function (a) { if (res.indexOf(a) < 0) { res.push(a); ch = true; } }); }); }
+              return { f: f, ok: sub(f.R, res), inOne: parts.some(function (P) { return sub(f.L.concat(f.R), P); }) };
+            });
+          }
+          function bcnfPart(P, F) {
+            var n = P.length, bad = null;
+            for (var m = 1; m < (1 << n) - 1 && !bad; m++) {
+              var X = P.filter(function (_, i) { return m & (1 << i); }), cl = closure(X, F).filter(function (a) { return P.indexOf(a) >= 0; });
+              if (cl.length > X.length && cl.length < n) bad = { X: X, Y: cl.filter(function (a) { return X.indexOf(a) < 0; }) };
+            }
+            return bad;
+          }
+          var PRE = {
+            it08: { a: "ABCD", f: "A->B, B->C, C->D, D->B", p: "AB BC BD" },
+            g19: { a: "PQRS", f: "QR->S, R->P, S->Q", p: "PR QRS" },
+            g21a: { a: "PQSTXYZW", f: "PQ->X, P->YX, Q->Y, Y->ZW", p: "PQST PTX QY YZW" },
+            g21b: { a: "PQSTXYZW", f: "PQ->X, P->YX, Q->Y, Y->ZW", p: "PQS TX QY YZW" },
+            g01: { a: "ABCD", f: "A->B, C->D", p: "AB CD" },
+            g25: { a: "NCO", f: "N->C, N->O", p: "NC NO" },
+            tut: { a: "SBT", f: "S->B, B->T", p: "ST BT" }
+          };
+          var S = null, st = null;
+          function rebuild() {
+            var err = "";
+            try {
+              var attrs = letters($("ll-attrs").value);
+              if (!attrs.length) throw new Error("List the attributes, e.g. ABCD.");
+              var F = parseFDs($("ll-fds").value, attrs);
+              var parts = $("ll-parts").value.split(/[\s;|]+/).map(letters).filter(function (p) { return p.length; });
+              if (parts.length < 2) throw new Error("Give at least two tables, separated by spaces (e.g. AB BC).");
+              parts.forEach(function (P) { P.forEach(function (a) { if (attrs.indexOf(a) < 0) throw new Error("Table " + P.join("") + " uses '" + a + "', which is not an attribute."); }); });
+              var miss = attrs.filter(function (a) { return !parts.some(function (P) { return P.indexOf(a) >= 0; }); });
+              if (miss.length) throw new Error("No table contains " + miss.join(", ") + " — every attribute must appear somewhere.");
+              S = { attrs: attrs, F: F, parts: parts, C: chase(attrs, F, parts), D: preserved(F, parts), B: parts.map(function (P) { return bcnfPart(P, F); }) };
+            } catch (e) { err = e.message; S = null; }
+            $("ll-err").textContent = err;
+            if (st) st.reset(); else st = new CS.Stepper($("ll-step"), { total: function () { return S ? S.C.steps.length + 1 : 0; }, render: render, speed: 900 });
+          }
+          function render(k) {
+            if (!S) { $("ll-tab").innerHTML = ""; $("ll-dp").innerHTML = ""; $("ll-log").innerHTML = "Fix the input above."; return; }
+            var C = S.C, n = C.steps.length, s = k > 0 && k <= n ? C.steps[k - 1] : null, T = k === 0 ? C.T0 : C.steps[Math.min(k, n) - 1] ? C.steps[Math.min(k, n) - 1].T : C.T0;
+            $("ll-tab").innerHTML = "<tr><th>table</th>" + S.attrs.map(function (a) { return '<th class="' + (s && s.a === a ? "ll-col" : "") + '">' + esc(a) + "</th>"; }).join("") + "</tr>" +
+              T.map(function (r, i) {
+                var all = S.attrs.every(function (a) { return r[a] === "a"; });
+                return '<tr class="' + (all ? "ll-win" : "") + (s && (s.i === i || s.j === i) ? " ck-now" : "") + '"><td>' + esc(S.parts[i].join("")) + "</td>" + S.attrs.map(function (a) { var v = r[a]; return '<td class="' + (v === "a" ? "ll-a" : "ll-b") + (s && s.a === a && (s.i === i || s.j === i) ? " ll-hit" : "") + '">' + (v === "a" ? "a" : "b<sub>" + esc(v.slice(1)) + "</sub>") + "</td>"; }).join("") + "</tr>";
+              }).join("");
+            var msg;
+            if (k === 0) msg = "Start: each row is one table; <b>a</b> marks the columns that table has. Press <b>Step ▸</b>." + (n === 0 ? " (No FD can change anything here.)" : "");
+            else if (s) msg = "<b>Step " + k + ": " + esc(s.fd.L.join("") + " → " + s.fd.R.join("")) + "</b> — rows " + esc(S.parts[s.i].join("")) + " and " + esc(S.parts[s.j].join("")) + " agree on " + esc(s.fd.L.join("")) + ", so they must agree on " + esc(s.a) + ": replace " + (s.from === "a" ? "a" : "b" + s.from.slice(1)) + " by " + (s.to === "a" ? "<b>a</b>" : "b" + s.to.slice(1)) + ".";
+            else msg = "";
+            if (k === n + 1 || (k === n && n === 0)) {
+              var two = S.parts.length === 2 ? (function () { var I = S.parts[0].filter(function (a) { return S.parts[1].indexOf(a) >= 0; }), cl = closure(I, S.F); return " Two-table check: R₁ ∩ R₂ = {" + esc(I.join(", ") || "∅") + "}, closure {" + esc(order(cl, S.attrs).join(", ")) + "} " + (sub(S.parts[0], cl) || sub(S.parts[1], cl) ? "covers a whole piece ✓." : "covers neither piece ✗."); })() : "";
+              msg = (k ? msg + "<br>" : "") + (C.lossless ? "<b>Lossless ✓</b> — row " + esc(S.parts[C.win].join("")) + " became all a." : "<b>Lossy ✗</b> — no FD can change the tableau any more and no row is all a: the join would create rows that were never in R.") + two;
+              var dpOK = S.D.every(function (d) { return d.ok; });
+              msg += "<br><b>Dependency preserving: " + (dpOK ? "yes ✓" : "no ✗") + "</b>. BCNF pieces: " + S.parts.map(function (P, i) { return esc(P.join("")) + (S.B[i] ? " ✗ (" + esc(S.B[i].X.join("")) + " → " + esc(S.B[i].Y.join("")) + ", not a key)" : " ✓"); }).join(", ") + ".";
+              $("ll-dp").innerHTML = "<tr><th>FD of F</th><th>inside one table?</th><th>preserved?</th></tr>" + S.D.map(function (d) { return "<tr" + (d.ok ? "" : ' class="ck-bad"') + "><td>" + esc(d.f.L.join("") + " → " + d.f.R.join("")) + "</td><td>" + (d.inOne ? "yes" : "no") + "</td><td>" + (d.ok ? "✓" : "✗ lost") + "</td></tr>"; }).join("");
+            } else $("ll-dp").innerHTML = "";
+            $("ll-log").innerHTML = msg;
+          }
+          function load(key) { var p = PRE[key]; $("ll-attrs").value = p.a; $("ll-fds").value = p.f; $("ll-parts").value = p.p; rebuild(); }
+          ["ll-attrs", "ll-fds", "ll-parts"].forEach(function (id) { $(id).addEventListener("input", rebuild); });
+          $("ll-pre").addEventListener("change", function () { load(this.value); });
+          load("it08");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

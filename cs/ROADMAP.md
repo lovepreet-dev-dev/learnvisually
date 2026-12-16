@@ -60,7 +60,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] dbms/candidate-keys — Finding Candidate Keys (dbms2)
 - [x] dbms/minimal-cover-equivalence — Minimal Cover & Equivalence (dbms1)
 - [x] dbms/normal-forms — Normal Forms (dbms2)
-- [ ] dbms/lossless-dependency-preserving — Lossless & Dependency-Preserving (dbms2)
+- [x] dbms/lossless-dependency-preserving — Lossless & Dependency-Preserving (dbms2)
 - [ ] dbms/transactions-acid — Transactions & ACID (dbms4)
 - [ ] dbms/schedules-serializability — Schedules & Serializability (dbms4)
 - [ ] dbms/recoverability — Recoverability (dbms4)
