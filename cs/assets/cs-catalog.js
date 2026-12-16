@@ -336,8 +336,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "relational-model-keys",
    "title": "Relational Model & Keys",
-   "summary": "",
-   "built": false
+   "summary": "Relations, degree and cardinality; a lab that tests every column set of a table for super and candidate keys, and a super-key counter (GATE 2011–2022).",
+   "built": true
   },
   {
    "subject": "dbms",
