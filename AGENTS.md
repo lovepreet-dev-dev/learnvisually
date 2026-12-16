@@ -74,7 +74,15 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   GATE 2016 C-LOOK = 346, inode GATE 2012 = 35 KB, GATE 2019 ≈ 4.0 GB, best-fit GATE 2015 leaves 200 & 300 KB).
 - R5b: DBMS 5 weak-entity-er-to-tables (ER DSL → tables converter; presets match the notes' 3/3/3/6 table counts), checked in
   the Claude Browser (stepper, PYQs, dark, 375 px, console clean). 41 of 114 pages built.
-- Next: dbms/relational-model-keys, then the rest of DBMS (see cs/ROADMAP.md, first `[ ]` item).
+- R5c/R6: relational-model-keys, foreign-keys-integrity, relational-algebra, sql-basics, joins-division, sql-joins,
+  sql-group-by-having, toc/strings-languages, toc/dfa-basics, algo/asymptotic-notation, loop-analysis,
+  recurrences-master-theorem built (R6 used 4 parallel helper agents briefed by TASK FOLDER/AGENT-BRIEF.md; the
+  coordinator checked each page in the Claude Browser — lab steps, PYQ card count = bank + inline, console clean — then
+  updated catalog/sitemap/roadmap and committed). GATE PYQ banks (cs/data/pyq/) now on 33/36 OS pages. 53 of 129 pages built.
+- Next: toc/dfa-design page (its bank file already exists), dbms/tuple-relational-calculus, sql-subqueries, sql-nulls-views;
+  OS backfill for page-replacement, file-systems, disk-scheduling (see cs/ROADMAP.md).
+- Open: `<pre>` code inside PYQ cards can widen the page on phones; some pages fix it locally
+  (`.pyq-q pre { white-space: pre-wrap }`, `#pyq .pyq-card * { min-width: 0 }`) — move into cs.css with a version bump.
 - PYQ honesty notes: questions whose year I'm not sure of are labelled "GATE CS (year not verified)" or carry no year;
   pages without a certain past-paper question say so and use "Practice — exam style".
 - Gotcha: `CS.Stepper` renders once in its constructor — create it only after the data its render() reads exists.
