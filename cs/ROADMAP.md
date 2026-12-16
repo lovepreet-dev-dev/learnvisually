@@ -78,7 +78,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] algo/loop-analysis — Loop Analysis (algo1)
 - [x] algo/recurrences-master-theorem — Recurrences & Master Theorem (algo1)
 - [x] (6cc51a1) algo/simple-sorts — Bubble, Selection & Insertion Sort (algo2)
-- [ ] algo/merge-sort — Merge Sort (algo2)
+- [x] (d4e7147) algo/merge-sort — Merge Sort (algo2)
 - [ ] algo/quick-sort — Quick Sort (algo2)
 - [ ] algo/heap-sort — Heap Sort (algo2)
 - [ ] algo/growth-rate-ranking — Growth-Rate Ranking (algo2)
