@@ -41,10 +41,10 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (7b98978) os/io-dma — I/O & DMA (syllabus)
 
 ## DBMS
-- [ ] dbms/dbms-vs-file-system — DBMS vs File System (dbms2)
-- [ ] dbms/three-schema-architecture — Three-Schema Architecture (dbms2)
-- [ ] dbms/er-model — ER Model (dbms1)
-- [ ] dbms/relationships-cardinality — Relationships & Cardinality (dbms1)
+- [x] (e251a01) dbms/dbms-vs-file-system — DBMS vs File System (dbms2)
+- [x] (37de7fc) dbms/three-schema-architecture — Three-Schema Architecture (dbms2)
+- [x] (ef28e13) dbms/er-model — ER Model (dbms1)
+- [x] (de2c61a) dbms/relationships-cardinality — Relationships & Cardinality (dbms1)
 - [ ] dbms/weak-entity-er-to-tables — Weak Entities & ER to Tables (dbms1)
 - [ ] dbms/relational-model-keys — Relational Model & Keys (dbms2)
 - [ ] dbms/foreign-keys-integrity — Foreign Keys & Integrity (dbms2)
@@ -135,3 +135,4 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - 2026-12-16 00:35 · R1 · scaffold only (ROADMAP, catalog 114 topics, cs.css/cs.js with Stepper + PYQ widget, hub + 7 subject indexes, AGENTS.md, topbar links, sitemap) · stopped at usage limit before any topic page; next = os/kernel-shell-system-calls · checks: node --check OK, headless DOM render of hub/subject index only (no interactive browser check yet) · 5h usage 96% · pushed no (no push-ok.txt)
 - 2026-12-16 02:40 · R2 · 15 OS pages built (kernel-shell-system-calls … real-time-scheduling) + shared scheduling engine `cs/assets/sched.js` (port of notes sched.py, 21/21 notebook+GATE cases match) · stopped at ~90% of the 5h window; next = os/race-condition-critical-section (notes os2 §10; GATE 2013 semaphore check in notes-src/os2/check_numericals.py) · checks per page: node --check, Claude Browser (labs stepped, numbers vs notes, PYQ clicks, dark theme, 375 px no overflow, console clean) · 5h usage ~90% · pushed no (no push-ok.txt)
 - 2026-12-16 03:36 · R3 · 0 pages · gate passed at 94% of the 5h window but one page cannot fit in the last 1%, so nothing started (window resets ~06:40 IST); next = os/race-condition-critical-section · 5h usage 94% · pushed no (no push-ok.txt)
+- 2026-12-16 08:20 · R4 · 40 pages built: OS race-condition-critical-section … io-dma (all 36 OS topics now done) + DBMS dbms-vs-file-system, three-schema-architecture, er-model, relationships-cardinality; new shared `cs/assets/sync-lab.js` (two-process sync lab + state-space checker) · checks per page: node --check on extracted inline JS, every lab engine first run in node against the notes / GATE answers, then headless Chrome over CDP (Claude Browser was refused in this unattended run): controls clicked, steppers run to the end, results read back, PYQ option clicked, console errors collected (none), 375 px overflow 0, light/dark/mobile screenshots looked at and layout bugs fixed · decisions: PYQ years only where the notes or I were sure; uncertain years shown as "GATE CS (year not verified)" (DMA-interrupt gain, detection 5-units question) or no year (3-process K-instances question: notes say 2014, may be 2018); GATE 2015 SSTF-vs-SCAN skipped (answer key depends on track 99 vs 100); syllabus-only pages (threads … io-dma, DBMS 1–4) use practice questions where no paper is certain · stopped at 84 % of the 5h window to leave margin; next = dbms/weak-entity-er-to-tables · 5h usage 84% · pushed no (no push-ok.txt)

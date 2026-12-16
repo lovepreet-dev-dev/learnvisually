@@ -56,7 +56,15 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   memory). Every lab engine was first run in node against the notes' verified answers / GATE answers (e.g. GATE 2013 x = 2,
   GATE 2003 only option B prints 001100110011, banker GATE 2014 only REQ2, textbook 16 safe sequences, GATE 2015 best fit).
   Not pushed (no push-ok.txt).
-- Next: see cs/ROADMAP.md (first `[ ]` item).
+- R4 (cont.): all 36 OS topics are now built (threads … io-dma added: fork-tree, contiguous allocation, paging/TLB,
+  multilevel paging, segmentation, demand paging, page replacement + Belady chart, working set, disk scheduling, inode
+  calculator, DMA) and DBMS 1–4 (dbms-vs-file-system, three-schema-architecture, er-model, relationships-cardinality).
+  Each page keeps its small engine inline; engines were checked in node against notes/GATE answers before use
+  (e.g. textbook FIFO/LRU/OPT 15/12/9, GATE 2016 LIFO−OPT = 1, GATE 2014 MRU = OPT = 260, disk GATE 2009 = 119,
+  GATE 2016 C-LOOK = 346, inode GATE 2012 = 35 KB, GATE 2019 ≈ 4.0 GB, best-fit GATE 2015 leaves 200 & 300 KB).
+- Next: dbms/weak-entity-er-to-tables, then the rest of DBMS (see cs/ROADMAP.md, first `[ ]` item).
+- PYQ honesty notes: questions whose year I'm not sure of are labelled "GATE CS (year not verified)" or carry no year;
+  pages without a certain past-paper question say so and use "Practice — exam style".
 - Gotcha: `CS.Stepper` renders once in its constructor — create it only after the data its render() reads exists.
 
 ## Verified (and how)
