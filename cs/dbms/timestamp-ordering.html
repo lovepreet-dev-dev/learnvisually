@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timestamp Ordering &amp; Thomas Write Rule — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Timestamp-ordering concurrency control made visual: step through any schedule with a live R-TS / W-TS table, see which operations are rejected, and switch on the Thomas write rule — with every GATE question on timestamp protocols." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/timestamp-ordering.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Timestamp Ordering &amp; Thomas Write Rule — DBMS | Learn Visually" />
+    <meta property="og:description" content="Timestamp-ordering concurrency control made visual: step through any schedule with a live R-TS / W-TS table, see which operations are rejected, and switch on the Thomas write rule — with every GATE question on timestamp protocols." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/timestamp-ordering.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Timestamp Ordering &amp; Thomas Write Rule — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Timestamp-ordering concurrency control made visual: step through any schedule with a live R-TS / W-TS table, see which operations are rejected, and switch on the Thomas write rule — with every GATE question on timestamp protocols." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217n"></script>
+    <script defer src="../../cs/data/pyq/dbms/timestamp-ordering.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .ts-tok { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+      .ts-item { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.4; }
+      .ts-b { font: 700 14px var(--mono); } .ts-s { font-size: 13px; } .ts-m { fill: var(--muted) !important; font-size: 12px; }
+      .ts-ok { fill: var(--ok) !important; font-weight: 700; } .ts-no { fill: var(--danger) !important; font-weight: 700; }
+      .ts-a { opacity: 0; animation: tsIn .5s ease forwards; }
+      @keyframes tsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .ts-a { animation: none; opacity: 1; } }
+      .ts-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .ts-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .ts-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .ts-row input[type=text] { width: auto; min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .cs-lab .ts-row input.wide { flex: 1 1 300px; }
+      .ts-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .ts-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .ts-ops { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+      .ts-ops span { font: .82rem var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; background: var(--surface-sunk); }
+      .ts-ops span.now { outline: 2px solid var(--accent); }
+      .ts-ops span.ok { border-color: var(--ok); color: var(--ok); }
+      .ts-ops span.rollback { border-color: var(--danger); color: var(--danger); text-decoration: line-through; }
+      .ts-ops span.ignore { border-color: var(--warm); color: var(--warm); text-decoration: line-through; }
+      .ts-ops span.skip { opacity: .45; text-decoration: line-through; }
+      .ts-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ts-tab th, .ts-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .ts-tab th { color: var(--muted); font-weight: 600; }
+      .ts-tab td.chg { background: var(--warm-soft); font-weight: 700; }
+      .ts-view { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 12px 0; }
+      .ts-panel { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+      .ts-panel h4 { margin: 0 0 8px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+      .ts-good { color: var(--ok); font-weight: 700; } .ts-bad { color: var(--danger); font-weight: 700; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="timestamp-ordering">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 25</div>
+        <h1>Timestamp Ordering &amp; the Thomas Write Rule</h1>
+        <p class="page-lead">Instead of making transactions wait for locks, give each one a birth time and insist that the result matches "oldest first". Anything that arrives too late for that order is sent back to start again.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine token numbers at a bank</h2>
+            <div class="cs-story">
+              <p>Every customer takes a token when they walk in: 41, 42, 43… The bank promises that the account ends up exactly as if customers were served in token order.</p>
+              <p>Token 43 updates your account. Then token 41 — who came in earlier but was slow at the form desk — tries to update the same account based on the old balance. Serving 41 now would break the promise. So the clerk sends 41 back: "please take a fresh token".</p>
+              <p>Nobody ever stands waiting for someone else, so nobody can get stuck in a circle. That is <b>timestamp ordering</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ts-hero" viewBox="0 0 680 230" role="img" aria-labelledby="ts-hero-t">
+                <title id="ts-hero-t">Item Q remembers R-TS and W-TS. T3 with timestamp 6 writes Q, so W-TS becomes 6. Then the older T1 with timestamp 2 tries to read Q: 2 is less than W-TS 6, so the read is rejected and T1 is rolled back.</title>
+              </svg>
+              <figcaption>Every item remembers the youngest transaction that read it (<b>R-TS</b>) and wrote it (<b>W-TS</b>). An older transaction that shows up after a younger one has already touched the item in a conflicting way is too late → rejected.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-ts">
+            <h2>Lab — Run a schedule through timestamp ordering</h2>
+            <p>Type a schedule and the timestamps (default: T1 = 1, T2 = 2, …). Step through: the table shows R-TS and W-TS of every item after each operation. A rejected transaction is rolled back and its later operations are dropped. Tick <b>Thomas write rule</b> to ignore obsolete writes instead.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ts-row">
+                <label>Example <select id="ts-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">Notes: r2 after a younger write (TS 5/10/15/20)</option>
+                  <option value="1">Notes p.94: obsolete write (TS 2/4/6)</option>
+                  <option value="2">Write after a younger read</option>
+                  <option value="3">Accepted schedule: all in TS order</option>
+                  <option value="4">Older transaction that started later</option>
+                </select></label>
+                <label><input type="checkbox" id="ts-thomas" /> Thomas write rule</label>
+              </div>
+              <div class="ts-row">
+                <label style="flex:1 1 100%">Schedule <input id="ts-in" class="wide" type="text" spellcheck="false" /></label>
+              </div>
+              <div class="ts-row">
+                <label>Timestamps <input id="ts-ts" type="text" style="width:16em" spellcheck="false" /></label>
+                <button type="button" id="ts-go" class="primary">Run</button>
+              </div>
+              <p class="ts-err" id="ts-err" aria-live="polite"></p>
+              <div class="ts-ops" id="ts-ops"></div>
+              <div id="ts-step"></div>
+              <div class="ts-view">
+                <div class="ts-panel"><h4>Item timestamps</h4><div id="ts-table"></div></div>
+                <div class="ts-panel"><h4>Transactions</h4><div id="ts-tx"></div></div>
+              </div>
+              <div class="cs-log" id="ts-log" aria-live="polite"></div>
+              <div id="ts-verdict" style="margin-top:10px"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Timestamp</h3><p>Each transaction gets a unique number TS(T) when it starts (clock or counter). It never changes. Smaller = <b>older</b>.</p></div>
+              <div class="cs-idea"><h3>2 · The promise</h3><p>The schedule must be equivalent to running the transactions in timestamp order, oldest first. The order is decided in advance — no locks, no waiting.</p></div>
+              <div class="cs-idea"><h3>3 · Item timestamps</h3><p>For each item Q: <b>W-TS(Q)</b> = largest TS that wrote Q, <b>R-TS(Q)</b> = largest TS that read Q. They store the <i>transaction's</i> timestamp, not the time of the operation.</p></div>
+              <div class="cs-idea"><h3>4 · Read rule</h3><p>T reads Q: if TS(T) &lt; W-TS(Q), a younger transaction already overwrote what T should see → roll T back. Otherwise read and set R-TS(Q) = max(R-TS(Q), TS(T)).</p></div>
+              <div class="cs-idea"><h3>5 · Write rule</h3><p>T writes Q: if TS(T) &lt; R-TS(Q) (a younger one already read Q) or TS(T) &lt; W-TS(Q) (a younger value exists) → roll T back. Otherwise write and set W-TS(Q) = TS(T).</p></div>
+              <div class="cs-idea"><h3>6 · Properties</h3><p>Every precedence edge goes old → young, so schedules are conflict serializable. Nobody waits, so no deadlock. But a transaction can be rolled back again and again (starvation), and plain TO ignores commits, so schedules may be non-recoverable.</p></div>
+              <div class="cs-idea"><h3>7 · Thomas write rule</h3><p>One change: if TS(T) &lt; W-TS(Q) on a write, just <b>ignore the write</b> — a newer value is already there and nobody will ever read the older one. Allows some view-serializable schedules that are not conflict serializable.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">The rules on one card</h3>
+            <div class="cs-scroll">
+              <table class="ts-tab">
+                <tr><th>Request</th><th>Condition</th><th>Basic TO</th><th>With Thomas rule</th></tr>
+                <tr><td>read(Q)</td><td>TS(T) &lt; W-TS(Q)</td><td>roll back T</td><td>roll back T (reads unchanged)</td></tr>
+                <tr><td>read(Q)</td><td>otherwise</td><td colspan="2">read; R-TS(Q) = max(R-TS(Q), TS(T))</td></tr>
+                <tr><td>write(Q)</td><td>TS(T) &lt; R-TS(Q)</td><td>roll back T</td><td>roll back T</td></tr>
+                <tr><td>write(Q)</td><td>TS(T) &lt; W-TS(Q)</td><td>roll back T</td><td><b>ignore the write</b></td></tr>
+                <tr><td>write(Q)</td><td>otherwise</td><td colspan="2">write; W-TS(Q) = TS(T)</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — timestamps 5, 10, 15, 20</h3>
+            <div class="cs-story">
+              <p>w1(A) w2(A) w3(A) r2(A) r4(A). The three writes come in timestamp order, so W-TS(A) goes 5 → 10 → 15.</p>
+              <p>r2(A): TS(T2) = 10 &lt; W-TS(A) = 15 → T2 should have read its own value, but T3 already overwrote it → <b>T2 rolled back</b> — in basic TO <i>and</i> with the Thomas rule, which changes only writes. r4(A): 20 ≥ 15 → allowed.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Locks make transactions wait and can deadlock. Timestamps settle every conflict instantly with no waiting — attractive where waiting is expensive, such as databases spread across machines.</div>
+              <div><b>Practical use</b>Pure basic TO is rare in products, but timestamps are everywhere: multiversion concurrency tags every row version with a transaction ID, and distributed databases order transactions by time.</div>
+              <div><b>In a real system</b>PostgreSQL stores xmin/xmax (creating/deleting transaction IDs) on every row version and uses snapshots to decide visibility. Google Spanner gives each transaction a TrueTime commit timestamp; CockroachDB uses hybrid-logical-clock timestamps, and its "timestamp cache" plays the role of R-TS: a write below a recorded read timestamp is pushed to a later timestamp instead of being allowed. The Thomas idea appears as "last writer wins" in replicated stores like Cassandra.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Storing the clock time of the operation in R-TS/W-TS.</b> They store the <i>transaction's</i> timestamp (notes: T1 entered at 16:52 and read at 16:58 → R-TS = 16.52).</li>
+              <li><b>Applying the Thomas rule to reads.</b> It changes only the "obsolete write" case; a late read is still rejected.</li>
+              <li><b>"Thomas-rule schedules are never conflict serializable."</b> All of them are view serializable; only those with an ignored write fail conflict serializability.</li>
+              <li><b>"Timestamp ordering is recoverable."</b> The basic rules ignore commits: a younger transaction may read an uncommitted write and commit first. Strict TO delays such reads until the writer commits.</li>
+              <li><b>"No deadlock means no starvation."</b> A long transaction can be rolled back over and over with new timestamps.</li>
+              <li><b>Forgetting the max in R-TS.</b> An older reader doesn't lower R-TS: R-TS = max(17.04, 16.52) = 17.04.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Older = smaller timestamp; serial order = timestamp order.</li>
+              <li>Read late (TS &lt; W-TS) → roll back. Else R-TS = max(R-TS, TS).</li>
+              <li>Write late (TS &lt; R-TS or TS &lt; W-TS) → roll back. Else W-TS = TS.</li>
+              <li>Thomas: TS &lt; W-TS on a write → ignore it.</li>
+              <li>Conflict serializable, deadlock-free; starvation and non-recoverable schedules possible.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"TS(T1) = 5, TS(T2) = 10, TS(T3) = 15, TS(T4) = 20. Schedule: w1(A) w2(A) w3(A) r2(A) r4(A). Under basic timestamp ordering, which operation is rejected?","options":["w2(A)","w3(A)","r2(A)","r4(A)"],"answer":2,"solution":["After the writes W-TS(A) = 15.","r2(A): 10 &lt; 15 → T2 is rolled back. r4(A): 20 ≥ 15 → fine. The Thomas rule would not save r2(A): it only changes writes."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"TS(T1) = 2, TS(T2) = 4, TS(T3) = 6. Schedule r1(Q) w2(Q) w1(Q) w3(Q) under the Thomas write rule. What happens to w1(Q)?","options":["Executed","Ignored","T1 rolled back","T2 rolled back"],"answer":1,"solution":["At w1(Q): R-TS(Q) = 2 (not greater than 2), but W-TS(Q) = 4 &gt; 2 → an obsolete write → <b>ignored</b>. Basic TO would roll T1 back instead.","The accepted schedule is view serializable as T1, T2, T3 but not conflict serializable."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Why can a timestamp-ordering protocol never deadlock?","options":["It takes all locks in advance","No transaction ever waits; late operations are rolled back instead","It detects cycles every second","It runs only one transaction at a time"],"answer":1,"solution":["Deadlock needs transactions waiting for each other. Under timestamp ordering a conflicting late operation is rejected at once and its transaction restarts — nobody waits."]},
+ {"exam":"Practice","label":"Practice","q":"R-TS(Q) = 17 and W-TS(Q) = 12. Transaction T with TS(T) = 15 asks to read Q. What happens?","options":["Rejected, T rolled back","Allowed; R-TS(Q) becomes 15","Allowed; R-TS(Q) stays 17","Allowed; W-TS(Q) becomes 15"],"answer":2,"solution":["15 ≥ W-TS 12 → the read is allowed. R-TS(Q) = max(17, 15) = 17 — unchanged."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseSched(text) {
+          var ops = [], re = /([rw])\s*_?\s*(\d+)\s*\(?\s*([a-z]\w*)\s*\)?/gi, m, last = 0, rest, src = String(text).replace(/[;,]/g, " ");
+          while ((m = re.exec(src))) {
+            rest = src.slice(last, m.index).trim();
+            if (rest) throw new Error("can't read \"" + rest + "\" — write operations like r1(Q) w2(Q)");
+            last = re.lastIndex; ops.push({ k: m[1].toLowerCase(), t: +m[2], x: m[3].toUpperCase() });
+          }
+          rest = src.slice(last).trim();
+          if (rest) throw new Error("can't read \"" + rest + "\" — write operations like r1(Q) w2(Q)");
+          if (!ops.length) throw new Error("type a schedule, e.g. r1(Q) w2(Q) w1(Q)");
+          return ops;
+        }
+        function parseTS(text, T) {
+          var ts = {}; T.forEach(function (t) { ts[t] = t; });
+          String(text).split(/[,;]/).forEach(function (p) {
+            var s = p.trim(), m; if (!s) return;
+            if (!(m = s.match(/^T?(\d+)\s*[=:]\s*(\d+(?:\.\d+)?)$/i))) throw new Error("timestamps: write them like T1=5, T2=10");
+            ts[+m[1]] = +m[2];
+          });
+          var seen = {}; T.forEach(function (t) { if (seen[ts[t]]) throw new Error("timestamps must be unique (T" + seen[ts[t]] + " and T" + t + " both have " + ts[t] + ")"); seen[ts[t]] = t; });
+          return ts;
+        }
+        function runTO(ops, ts, thomas) {
+          var R = {}, W = {}, dead = {}, frames = [], out = [];
+          function rts(x) { return R[x] === undefined ? 0 : R[x]; } function wts(x) { return W[x] === undefined ? 0 : W[x]; }
+          function snap(i, verdict, msg) { frames.push({ i: i, verdict: verdict, msg: msg, R: JSON.parse(JSON.stringify(R)), W: JSON.parse(JSON.stringify(W)), dead: JSON.parse(JSON.stringify(dead)) }); out.push(verdict); }
+          ops.forEach(function (o, i) {
+            var me = ts[o.t], name = "T" + o.t + " (TS " + me + ")";
+            if (dead[o.t]) { snap(i, "skip", name + " was already rolled back, so " + o.k + o.t + "(" + o.x + ") does not run. (It restarts later with a new, larger timestamp.)"); return; }
+            if (o.k === "r") {
+              if (me < wts(o.x)) { dead[o.t] = true; snap(i, "rollback", name + " wants to read " + o.x + ", but W-TS(" + o.x + ") = " + wts(o.x) + " > " + me + ": a younger transaction already overwrote the value " + "T" + o.t + " should have seen → <b>reject, roll back T" + o.t + "</b>."); return; }
+              var old = rts(o.x); R[o.x] = Math.max(old, me);
+              snap(i, "ok", name + " reads " + o.x + ": W-TS(" + o.x + ") = " + wts(o.x) + " ≤ " + me + " → allowed. R-TS(" + o.x + ") = max(" + old + ", " + me + ") = " + R[o.x] + ".");
+            } else {
+              if (me < rts(o.x)) { dead[o.t] = true; snap(i, "rollback", name + " wants to write " + o.x + ", but R-TS(" + o.x + ") = " + rts(o.x) + " > " + me + ": a younger transaction already read " + o.x + " without this value → <b>reject, roll back T" + o.t + "</b>."); return; }
+              if (me < wts(o.x)) {
+                if (thomas) { snap(i, "ignore", name + " wants to write " + o.x + ", but W-TS(" + o.x + ") = " + wts(o.x) + " > " + me + ": a younger value is already there and nobody will read this older one → <b>Thomas write rule: ignore the write</b>, T" + o.t + " carries on."); return; }
+                dead[o.t] = true; snap(i, "rollback", name + " wants to write " + o.x + ", but W-TS(" + o.x + ") = " + wts(o.x) + " > " + me + ": its value is obsolete → <b>reject, roll back T" + o.t + "</b>. (The Thomas write rule would ignore it instead.)"); return;
+              }
+              W[o.x] = me;
+              snap(i, "ok", name + " writes " + o.x + ": R-TS(" + o.x + ") = " + rts(o.x) + " ≤ " + me + " and W-TS(" + o.x + ") ≤ " + me + " → allowed. W-TS(" + o.x + ") = " + me + ".");
+            }
+          });
+          return { frames: frames, out: out, dead: dead };
+        }
+        function txns(ops) { var s = []; ops.forEach(function (o) { if (s.indexOf(o.t) < 0) s.push(o.t); }); return s.sort(function (a, b) { return a - b; }); }
+        function csrOf(ops) {
+          var T = txns(ops), adj = {}; T.forEach(function (t) { adj[t] = {}; });
+          for (var j = 0; j < ops.length; j++) for (var i = 0; i < j; i++) { var a = ops[i], b = ops[j]; if (a.t !== b.t && a.x === b.x && (a.k === "w" || b.k === "w")) adj[a.t][b.t] = 1; }
+          var color = {}, cyc = false;
+          function dfs(u) { color[u] = 1; Object.keys(adj[u]).forEach(function (v) { v = +v; if (color[v] === 1) cyc = true; else if (!color[v]) dfs(v); }); color[u] = 2; }
+          T.forEach(function (t) { if (!color[t]) dfs(t); });
+          return !cyc;
+        }
+        // ENGINE END
+        var api = { parseSched: parseSched, parseTS: parseTS, runTO: runTO, csrOf: csrOf };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var g = "";
+            g += '<g class="ts-a" style="animation-delay:.1s"><rect x="270" y="70" width="140" height="90" rx="12" class="ts-item"/><text x="340" y="98" text-anchor="middle" class="ts-b">item Q</text><text x="340" y="124" text-anchor="middle" class="ts-s">R-TS = 0</text><text x="340" y="146" text-anchor="middle" class="ts-s" id="ts-hw">W-TS = 0</text></g>';
+            g += '<g class="ts-a" style="animation-delay:.6s"><rect x="500" y="40" width="150" height="46" rx="23" class="ts-tok"/><text x="575" y="68" text-anchor="middle" class="ts-b">T3 · TS 6</text><path d="M500 70 L414 100" style="stroke:var(--ok);stroke-width:2;fill:none"/><text x="470" y="112" class="ts-ok">write(Q) ✓</text></g>';
+            g += '<g class="ts-a" style="animation-delay:1.4s"><text x="340" y="190" text-anchor="middle" class="ts-m">W-TS(Q) becomes 6</text></g>';
+            g += '<g class="ts-a" style="animation-delay:2.1s"><rect x="30" y="120" width="150" height="46" rx="23" class="ts-tok"/><text x="105" y="148" text-anchor="middle" class="ts-b">T1 · TS 2</text><path d="M180 140 L266 125" style="stroke:var(--danger);stroke-width:2;fill:none;stroke-dasharray:6 4"/><text x="40" y="196" class="ts-no">read(Q): 2 &lt; 6 → roll back T1</text></g>';
+            $("ts-hero").innerHTML += g;
+            setTimeout(function () { var w = $("ts-hw"); if (w) w.textContent = "W-TS = 6"; }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1400);
+          })();
+
+          // ---- lab ----
+          var PRE = [
+            ["w1(A) w2(A) w3(A) r2(A) r4(A)", "T1=5, T2=10, T3=15, T4=20", false],
+            ["r1(Q) w2(Q) w1(Q) w3(Q)", "T1=2, T2=4, T3=6", true],
+            ["r2(Q) w1(Q) r1(P)", "T1=10, T2=20", false],
+            ["r1(A) w1(A) r2(A) w2(A) r1(B) r2(B) w2(B)", "T1=1, T2=2", false],
+            ["r2(X) w2(X) r1(X) w1(Y)", "T1=1, T2=2", false]
+          ];
+          var S = null, st;
+          function run() {
+            $("ts-err").textContent = "";
+            try {
+              var ops = parseSched($("ts-in").value), T = []; ops.forEach(function (o) { if (T.indexOf(o.t) < 0) T.push(o.t); }); T.sort(function (a, b) { return a - b; });
+              var ts = parseTS($("ts-ts").value, T), th = $("ts-thomas").checked;
+              S = { ops: ops, T: T, ts: ts, th: th, R: runTO(ops, ts, th) };
+            } catch (e) { S = null; $("ts-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("ts-ops").innerHTML = ""; $("ts-table").innerHTML = ""; $("ts-tx").innerHTML = ""; $("ts-log").innerHTML = "Fix the input above, then press <b>Run</b>."; $("ts-verdict").innerHTML = ""; return; }
+            var f = k ? S.R.frames[k - 1] : null, prev = k > 1 ? S.R.frames[k - 2] : null;
+            $("ts-ops").innerHTML = S.ops.map(function (o, i) { var c = i < k ? S.R.out[i] : ""; if (i === k - 1) c += " now"; return '<span class="' + c + '">' + esc(o.k + o.t + "(" + o.x + ")") + "</span>"; }).join("");
+            var items = []; S.ops.forEach(function (o) { if (items.indexOf(o.x) < 0) items.push(o.x); });
+            var Rn = f ? f.R : {}, Wn = f ? f.W : {}, Rp = prev ? prev.R : {}, Wp = prev ? prev.W : {};
+            $("ts-table").innerHTML = '<table class="ts-tab"><tr><th>Item</th><th>R-TS</th><th>W-TS</th></tr>' + items.map(function (x) {
+              var r = Rn[x] === undefined ? 0 : Rn[x], w = Wn[x] === undefined ? 0 : Wn[x], rp = Rp[x] === undefined ? 0 : Rp[x], wp = Wp[x] === undefined ? 0 : Wp[x];
+              return "<tr><td>" + esc(x) + '</td><td class="' + (k && r !== rp ? "chg" : "") + '">' + r + '</td><td class="' + (k && w !== wp ? "chg" : "") + '">' + w + "</td></tr>";
+            }).join("") + "</table>";
+            $("ts-tx").innerHTML = S.T.map(function (t) { var d = f && f.dead[t]; return "<div>T" + t + " · TS " + S.ts[t] + " · " + (d ? '<span class="ts-bad">rolled back</span>' : '<span class="ts-good">running</span>') + "</div>"; }).join("");
+            $("ts-log").innerHTML = k ? "<b>Step " + k + ":</b> " + f.msg : "Timestamps: " + S.T.map(function (t) { return "T" + t + " = " + S.ts[t]; }).join(", ") + ". Serial order to match: <b>" + S.T.slice().sort(function (a, b) { return S.ts[a] - S.ts[b]; }).map(function (t) { return "T" + t; }).join(" → ") + "</b>. Press <b>Step ▸</b>.";
+            if (k !== S.ops.length) { $("ts-verdict").innerHTML = ""; return; }
+            var acc = S.ops.filter(function (o, i) { return !S.R.dead[o.t] && (S.R.out[i] === "ok" || S.R.out[i] === "ignore"); });
+            var dead = Object.keys(S.R.dead), ign = S.R.out.filter(function (v) { return v === "ignore"; }).length;
+            var h = "<p>" + (dead.length ? '<span class="ts-bad">Rolled back: T' + dead.join(", T") + "</span> — they restart later with new, larger timestamps. " : '<span class="ts-good">Nobody was rolled back.</span> ') +
+              "The operations of the surviving transactions" + (ign ? " (counting the ignored write" + (ign > 1 ? "s" : "") + " in place)" : "") + " form a schedule that is " + (csrOf(acc) ? "<b>conflict serializable</b> in timestamp order." : "<b>not conflict serializable</b> — but because the only clash is an ignored obsolete write, it is <b>view serializable</b> in timestamp order (Thomas write rule).") + "</p>";
+            $("ts-verdict").innerHTML = h;
+          }
+          st = new CS.Stepper($("ts-step"), { total: function () { return S ? S.ops.length : 0; }, render: render, speed: 1100 });
+          function load(i) { var p = PRE[i]; $("ts-in").value = p[0]; $("ts-ts").value = p[1]; $("ts-thomas").checked = p[2]; run(); }
+          $("ts-pre").addEventListener("change", function () { load(+this.value); });
+          $("ts-thomas").addEventListener("change", run);
+          $("ts-go").addEventListener("click", run);
+          load(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

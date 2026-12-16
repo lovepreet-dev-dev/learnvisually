@@ -469,8 +469,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "timestamp-ordering",
    "title": "Timestamp Ordering",
-   "summary": "",
-   "built": false
+   "summary": "Step through any schedule with a live R-TS / W-TS table: see late reads and writes rejected, then switch on the Thomas write rule.",
+   "built": true
   },
   {
    "subject": "dbms",
