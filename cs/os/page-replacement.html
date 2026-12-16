@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Replacement — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="FIFO, LRU, Optimal, Clock, LIFO, MRU and LFU page replacement on your own reference string: a step-by-step frame table with the reason for every eviction, a side-by-side fault count, and a faults-vs-frames chart that exposes Belady's anomaly." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/page-replacement.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Page Replacement — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="FIFO, LRU, Optimal, Clock, LIFO, MRU and LFU page replacement on your own reference string: a step-by-step frame table with the reason for every eviction, a side-by-side fault count, and a faults-vs-frames chart that exposes Belady's anomaly." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/page-replacement.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Page Replacement — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="FIFO, LRU, Optimal, Clock, LIFO, MRU and LFU page replacement on your own reference string: a step-by-step frame table with the reason for every eviction, a side-by-side fault count, and a faults-vs-frames chart that exposes Belady's anomaly." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216v"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .rp-a { opacity: 0; animation: rpIn .45s ease forwards; }
+      @keyframes rpIn { from { opacity: 0; } to { opacity: 1; } }
+      .rp-muted { fill: var(--muted) !important; font-size: 12px; }
+      .rp-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .rp-row label, .rp-row select { max-width: 100%; }
+      .rp-row input[type=text] { width: 24em; max-width: 100%; font-family: var(--mono); }
+      .rp-grid { border-collapse: collapse; font-family: var(--mono); font-size: .88rem; }
+      .rp-grid th, .rp-grid td { width: 30px; min-width: 30px; height: 28px; text-align: center; border: 1px solid var(--line); }
+      .rp-grid th { background: var(--surface-sunk); font-weight: 700; }
+      .rp-grid th.cur { background: var(--warm); color: var(--c-on-fill); }
+      .rp-grid td.new { background: var(--warm-soft); color: var(--warm); font-weight: 700; }
+      .rp-grid td.hit { background: color-mix(in srgb, var(--ok) 16%, transparent); font-weight: 700; }
+      .rp-grid td.fut { color: transparent; }
+      .rp-grid tr.flt td { border: 0; height: 22px; font-size: .78rem; font-weight: 700; color: var(--danger); }
+      .rp-grid tr.flt td.h { color: var(--ok); }
+      .rp-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 12px 0; }
+      .rp-cmp div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 10px; font-size: .85rem; }
+      .rp-cmp div.cur { outline: 2px solid var(--accent); }
+      .rp-cmp b { display: block; font-family: var(--mono); font-size: 1.05rem; color: var(--accent-deep); }
+      .rp-key { font-size: .84rem; color: var(--muted); margin: 6px 0; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="page-replacement">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 32</div>
+        <h1>Page Replacement</h1>
+        <p class="page-lead">When RAM is full and a new page is needed, some page must go. Which one? Evict the wrong page and it is needed again a moment later. Compare the classic answers on your own reference strings.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a 3-slot phone home screen</h2>
+            <div class="cs-story">
+              <p>Your old phone's dock fits only <b>3</b> app icons. Every time you need an app that isn't in the dock, you dig it out of the app drawer (slow) and it must replace one icon.</p>
+              <p>Which one goes? The icon placed there <b>first</b> (FIFO)? The one you haven't used for the <b>longest time</b> (LRU)? If you could see the future, you'd remove the app you won't need for the longest time ahead (Optimal) — but nobody can see the future.</p>
+              <p>Count the trips to the drawer for each rule: those are <b>page faults</b>. Strangely, with FIFO, giving the dock a 4th slot can sometimes cause <i>more</i> trips — Belady's anomaly.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="rp-hero" viewBox="0 0 680 220" role="img" aria-labelledby="rp-hero-t">
+                <title id="rp-hero-t">Frames hold 7, 0, 1 and page 2 is needed. FIFO evicts 7 (loaded first), LRU evicts 7 (used longest ago), Optimal evicts the page whose next use is farthest away.</title>
+              </svg>
+              <figcaption>Same moment, three rules. FIFO looks at <b>arrival</b>, LRU at the <b>past</b> (last use), Optimal at the <b>future</b> (next use). Optimal gives the fewest faults but needs the future — it is the yardstick, not a real algorithm.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-rp">
+            <h2>Lab 1 — Run a policy on a reference string</h2>
+            <p>Each column is one reference; the rows show what the frames hold afterwards. Orange = a page just loaded (fault), green = a hit. The log explains why the victim was chosen.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="rp-row">
+                <label>Example <select id="rp-pre" style="width:auto">
+                  <option value="gal">Textbook string, 3 frames</option>
+                  <option value="bel">Belady string 1 2 3 4 1 2 5 1 2 3 4 5</option>
+                  <option value="g12">GATE 2012: 1 2 3 2 4 1 3 2 4 1, 3 frames</option>
+                  <option value="g14">GATE 2014: 1 2 3 4 2 1 5 3 2 4 6, 3 frames</option>
+                </select></label>
+                <label>Policy <select id="rp-alg" style="width:auto"><option value="fifo">FIFO</option><option value="lru">LRU</option><option value="opt">Optimal</option><option value="clock">Clock (second chance)</option><option value="lifo">LIFO</option><option value="mru">MRU</option><option value="lfu">LFU</option></select></label>
+                <label>Frames <input type="number" id="rp-nf" min="1" max="8" value="3" style="width:4em"></label>
+              </div>
+              <div class="rp-row"><label>Reference string <input type="text" id="rp-ref"></label></div>
+              <div class="rp-cmp" id="rp-cmp"></div>
+              <div class="cs-scroll"><table class="rp-grid" id="rp-grid"></table></div>
+              <div id="rp-step"></div>
+              <div class="cs-log" id="rp-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-bel">
+            <h2>Lab 2 — More frames, fewer faults? (Belady's anomaly)</h2>
+            <p>The chart runs FIFO, LRU and Optimal on the reference string above for 1 to 8 frames. For LRU and Optimal the line never goes up; FIFO's can — a red dot marks every anomaly.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="cs-scroll"><svg id="bl-svg" role="img" aria-label="Page faults against number of frames"></svg></div>
+              <div class="cs-log" id="bl-log"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · FIFO</h3><p>Evict the page that has been in memory longest. Simple (a queue) but it may throw out a heavily used page — and it suffers from <b>Belady's anomaly</b>.</p></div>
+              <div class="cs-idea"><h3>2 · Optimal (OPT / MIN)</h3><p>Evict the page whose next use is farthest in the future (or never). Fewest possible faults — but needs future knowledge, so it is used only as a benchmark.</p></div>
+              <div class="cs-idea"><h3>3 · LRU</h3><p>Evict the page unused for the longest time — the past as a guess for the future. Close to optimal in practice; exact LRU needs timestamps or a stack on every access (expensive).</p></div>
+              <div class="cs-idea"><h3>4 · Clock / second chance</h3><p>Real OSes approximate LRU with a <b>reference bit</b>: a hand sweeps round the frames; a page with bit 1 gets its bit cleared and a second chance; the first page with bit 0 is evicted.</p></div>
+              <div class="cs-idea"><h3>5 · Stack algorithms</h3><p>LRU and OPT are <b>stack algorithms</b>: the pages in memory with n frames are always a subset of those with n + 1 frames, so more frames can never cause more faults. FIFO isn't one.</p></div>
+              <div class="cs-idea"><h3>6 · Other policies</h3><p><b>LIFO</b> (evict the newest), <b>MRU</b> (evict the most recently used — good for looping scans larger than memory), <b>LFU</b> (least frequently used). Exams like to compare them with OPT.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A page fault costs milliseconds; a hit costs nanoseconds. A good victim choice keeps the pages a program is about to use in RAM, so the fault rate stays tiny.</div>
+              <div><b>Practical use</b>The same problem appears in every cache: browser caches, CDN edge servers, Redis (LRU / LFU eviction policies), database buffer pools (MySQL's InnoDB uses a midpoint-insertion LRU so one big table scan doesn't flush everything).</div>
+              <div><b>In a real system</b>Linux keeps "active" and "inactive" LRU lists per memory zone (a two-handed-clock-like approximation, now multi-generational LRU since 6.1) using the hardware accessed bit; <code>vmstat</code> and <code>/proc/meminfo</code> show Active/Inactive memory. Windows uses working sets with a clock-style trimming; macOS uses active/inactive/speculative queues plus memory compression.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Not counting the first loads.</b> With initially empty frames, the first reference to each page is a fault too.</li>
+              <li><b>"LRU suffers from Belady's anomaly."</b> It cannot — it's a stack algorithm. FIFO (and random replacement) can.</li>
+              <li><b>Breaking OPT ties carelessly.</b> If several pages are never used again, any of them may be evicted — the fault count is the same.</li>
+              <li><b>Confusing LRU with LFU.</b> LRU looks at <i>when</i> a page was last used; LFU at <i>how often</i>.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>FIFO: oldest arrival out; Belady's anomaly possible.</li>
+              <li>OPT: farthest next use out; minimum faults; needs the future.</li>
+              <li>LRU: least recently used out; stack algorithm; approximated by Clock.</li>
+              <li>Textbook string, 3 frames: FIFO 15, LRU 12, OPT 9.</li>
+              <li>Belady string 1 2 3 4 1 2 5 1 2 3 4 5: FIFO 9 faults with 3 frames, 10 with 4.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Every count below was produced by the lab's simulator.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2012","q":"Reference string 1, 2, 3, 2, 4, 1, 3, 2, 4, 1 with 3 initially empty frames. LRU, FIFO and OPTIMAL denote their numbers of page faults. Then","options":["OPTIMAL &lt; LRU &lt; FIFO","OPTIMAL &lt; FIFO &lt; LRU","OPTIMAL = LRU","OPTIMAL = FIFO"],"answer":1,"solution":["Simulated: OPTIMAL 5, FIFO 6, LRU 9 ⇒ <b>OPTIMAL &lt; FIFO &lt; LRU</b>. (Lab 1, GATE 2012 example — switch the policy.)"]},
+ {"exam":"GATE CS","label":"GATE CS 2014","q":"3 page frames, initially empty. Reference string 1, 2, 3, 4, 2, 1, 5, 3, 2, 4, 6. The number of page faults with the optimal replacement policy is ____.","options":["6","7","8","9"],"answer":1,"solution":["OPT gives <b>7</b> faults (on 1, 2, 3, 4, 5, 3, 6 — hits on 2, 1, 2, 4). Lab 1, GATE 2014 example."]},
+ {"exam":"GATE CS","label":"GATE CS 2009","q":"In which page replacement policy may Belady's anomaly occur?","options":["FIFO","Optimal","LRU","MRU"],"answer":0,"solution":["FIFO is not a stack algorithm. With 1 2 3 4 1 2 5 1 2 3 4 5 it gives 9 faults with 3 frames and 10 with 4 (Lab 2)."]},
+ {"exam":"GATE CS","label":"GATE CS 2017","q":"Belady's anomaly: the page-fault rate may increase as frames increase. S1: Random page replacement suffers from Belady's anomaly. S2: LRU suffers from Belady's anomaly. Which is correct?","options":["S1 true, S2 true","S1 true, S2 false","S1 false, S2 true","S1 false, S2 false"],"answer":1,"solution":["Random replacement can behave like FIFO on some runs, so the anomaly can happen; LRU is a stack algorithm and never shows it."]},
+ {"exam":"GATE CS","label":"GATE CS 2016","q":"Ten page frames. Access sequence a1, a2, …, a20, a1, a2, …, a20 (all distinct pages). The difference between the number of page faults of LIFO and of the optimal policy is ____.","options":["0","1","10","20"],"answer":1,"solution":["Simulated with 10 frames on 1…20, 1…20: LIFO 31 faults, OPT 30 faults ⇒ difference <b>1</b>."]},
+ {"exam":"GATE CS","label":"GATE CS 2014","q":"20 frames hold pages 101–120. A program accesses pages 1, 2, …, 100 in order and repeats the sequence three times in all. Which policy gives the same number of faults as the optimal policy?","options":["LRU","FIFO","LIFO","MRU"],"answer":3,"solution":["Pages 101–120 are never used again, so they are replaced first. After that, OPT evicts the page needed farthest ahead — the one just used — exactly what MRU does.","Simulated: OPT 260 = MRU 260; LRU and FIFO 300; LIFO 262."]},
+ {"exam":"Practice","label":"Practice (textbook)","q":"Reference string 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 with 3 frames. Faults with FIFO, LRU and Optimal?","options":["15, 12, 9","12, 15, 9","15, 9, 12","14, 12, 10"],"answer":0,"solution":["FIFO 15, LRU 12, OPT 9 (Lab 1 default)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which page replacement algorithm replaces the page that will not be used for the longest period of time?","options":["FIFO","LRU","Optimal","Clock"],"answer":2,"solution":["That is the <b>Optimal</b> (Belady's MIN) algorithm."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<text x="10" y="24" style="font-weight:700">Frames now: 7 · 0 · 1 — page 2 is needed. Past: 7 0 1 · future: 0 3 0 4 2 3 0 …</text>';
+            var rows = [["FIFO", "loaded first", "7"], ["LRU", "used longest ago", "7"], ["Optimal", "next used farthest ahead (7 isn't needed for a long time)", "7"]];
+            rows.forEach(function (r, i) {
+              var y = 60 + i * 52;
+              g += '<g class="rp-a" style="animation-delay:' + (0.4 + i * 0.9).toFixed(1) + 's"><text x="10" y="' + (y + 20) + '" style="font-weight:700">' + r[0] + "</text>";
+              [7, 0, 1].forEach(function (p, k) { g += '<rect x="' + (110 + k * 46) + '" y="' + y + '" width="40" height="30" rx="5" class="' + (String(p) === r[2] ? "sch-c5" : "sch-c0") + '"/><text x="' + (130 + k * 46) + '" y="' + (y + 20) + '" text-anchor="middle" style="fill:var(--c-on-fill);font-weight:700">' + p + "</text>"; });
+              g += '<text x="260" y="' + (y + 20) + '" class="rp-muted">evict ' + r[2] + " — " + r[1] + "</text></g>";
+            });
+            g += '<text x="10" y="214" class="rp-muted">Here all three pick 7; on longer strings they soon disagree — try them in Lab 1.</text>';
+            document.getElementById("rp-hero").innerHTML += g;
+          })();
+
+          /* page replacement: algo fifo|lru|opt|lifo|mru|lfu|clock ; returns per-ref frames snapshot */
+function prSim(refs, nf, algo) {
+  var frames = [], meta = {}, out = [], faults = 0, hand = 0, t = 0, loadOrder = [];
+  refs.forEach(function (r, i) {
+    t++;
+    var idx = frames.indexOf(r), e = { r: r };
+    if (idx >= 0) { e.hit = true; meta[r].last = t; meta[r].cnt++; if (algo === "clock") meta[r].ref = 1; }
+    else {
+      faults++; e.fault = true;
+      if (frames.length < nf) { frames.push(r); e.slot = frames.length - 1; }
+      else {
+        var v;
+        if (algo === "fifo") v = loadOrder[0];
+        else if (algo === "lifo") v = loadOrder[loadOrder.length - 1];
+        else if (algo === "lru") v = frames.reduce(function (a, b) { return meta[b].last < meta[a].last ? b : a; });
+        else if (algo === "mru") v = frames.reduce(function (a, b) { return meta[b].last > meta[a].last ? b : a; });
+        else if (algo === "lfu") v = frames.reduce(function (a, b) { return meta[b].cnt < meta[a].cnt || (meta[b].cnt === meta[a].cnt && meta[b].load < meta[a].load) ? b : a; });
+        else if (algo === "opt") {
+          var best = null, bestNext = -1;
+          frames.forEach(function (f) { var nx = refs.indexOf(f, i + 1); if (nx < 0) nx = Infinity; if (nx > bestNext) { bestNext = nx; best = f; } });
+          v = best; e.nextUse = bestNext === Infinity ? null : bestNext;
+        } else if (algo === "clock") {
+          for (;;) { var f = frames[hand]; if (meta[f].ref) { meta[f].ref = 0; hand = (hand + 1) % nf; } else { v = f; break; } }
+        }
+        var s = frames.indexOf(v); frames[s] = r; e.slot = s; e.victim = v; delete meta[v];
+        loadOrder.splice(loadOrder.indexOf(v), 1);
+        if (algo === "clock") hand = (s + 1) % nf;
+      }
+      meta[r] = { last: t, cnt: 1, load: t, ref: 1 }; loadOrder.push(r);
+    }
+    e.frames = frames.slice(); e.hand = hand; out.push(e);
+  });
+  return { out: out, faults: faults };
+}
+
+
+          var PRE = { gal: ["7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1", 3], bel: ["1 2 3 4 1 2 5 1 2 3 4 5", 3], g12: ["1 2 3 2 4 1 3 2 4 1", 3], g14: ["1 2 3 4 2 1 5 3 2 4 6", 3] };
+          var refIn = document.getElementById("rp-ref"), algSel = document.getElementById("rp-alg"), nfIn = document.getElementById("rp-nf");
+          var refs, nf, R, st = null;
+          var NAMES = { fifo: "FIFO", lru: "LRU", opt: "Optimal", clock: "Clock", lifo: "LIFO", mru: "MRU", lfu: "LFU" };
+          function recompute() {
+            refs = (refIn.value.match(/\d+/g) || []).map(Number).slice(0, 40); nf = Math.max(1, Math.min(8, Math.round(Number(nfIn.value) || 3)));
+            R = prSim(refs, nf, algSel.value);
+            document.getElementById("rp-cmp").innerHTML = Object.keys(NAMES).map(function (a) { return '<div class="' + (a === algSel.value ? "cur" : "") + '">' + NAMES[a] + "<b>" + prSim(refs, nf, a).faults + " faults</b></div>"; }).join("");
+            belady();
+            if (st) st.reset();
+          }
+          function grid(k) {
+            var h = "<tr><th></th>" + refs.map(function (r, i) { return '<th class="' + (i === k - 1 ? "cur" : "") + '">' + r + "</th>"; }).join("") + "</tr>";
+            for (var f = 0; f < nf; f++) {
+              h += "<tr><th>F" + (f + 1) + "</th>";
+              refs.forEach(function (r, i) {
+                var e = R.out[i], v = e.frames[f];
+                if (i >= k) { h += '<td class="fut"></td>'; return; }
+                h += '<td class="' + (e.fault && e.slot === f ? "new" : e.hit && v === e.r ? "hit" : "") + '">' + (v == null ? "" : v) + "</td>";
+              });
+              h += "</tr>";
+            }
+            h += '<tr class="flt"><td></td>' + refs.map(function (r, i) { return i < k ? (R.out[i].fault ? "<td>F</td>" : '<td class="h">✓</td>') : "<td></td>"; }).join("") + "</tr>";
+            document.getElementById("rp-grid").innerHTML = h;
+          }
+          function render(k) {
+            grid(k);
+            var log = document.getElementById("rp-log"), a = algSel.value;
+            if (k === 0) { log.innerHTML = NAMES[a] + " with " + nf + " empty frames. Press <b>Step ▸</b>."; return; }
+            var e = R.out[k - 1], faults = R.out.slice(0, k).filter(function (x) { return x.fault; }).length, m;
+            if (e.hit) m = "Page <b>" + e.r + "</b> is already in memory — <b style='color:var(--ok)'>hit</b>" + (a === "lru" || a === "mru" ? " (its last-use time is updated)" : a === "clock" ? " (its reference bit is set to 1)" : a === "lfu" ? " (its use count goes up)" : "") + ".";
+            else if (e.victim == null) m = "Page <b>" + e.r + "</b> is not in memory — <b style='color:var(--warm)'>fault</b>; a free frame (F" + (e.slot + 1) + ") is used.";
+            else {
+              var why = { fifo: "it was loaded earliest", lru: "it was used longest ago", opt: e.nextUse == null ? "it is never used again" : "its next use (position " + (e.nextUse + 1) + ") is the farthest ahead", clock: "the clock hand found its reference bit 0 (pages with bit 1 got a second chance)", lifo: "it was loaded most recently", mru: "it was used most recently", lfu: "it has been used the fewest times" }[a];
+              m = "Page <b>" + e.r + "</b> is not in memory — <b style='color:var(--warm)'>fault</b>. Frames are full, so evict <b>" + e.victim + "</b>: " + why + ".";
+            }
+            log.innerHTML = "<b>Reference " + k + ":</b> " + m + " Faults so far: <b>" + faults + "</b>" + (k === refs.length ? " — total <b>" + R.faults + "</b> faults, " + (refs.length - R.faults) + " hits." : ".");
+          }
+          function belady() {
+            var algs = [["fifo", "var(--c-a)"], ["lru", "var(--c-b)"], ["opt", "var(--c-c)"]], W = 620, H = 260, L = 44, B = 34, maxF = 1, data = {}, anom = [];
+            algs.forEach(function (a) { data[a[0]] = []; for (var n = 1; n <= 8; n++) { var f = prSim(refs, n, a[0]).faults; data[a[0]].push(f); maxF = Math.max(maxF, f); } });
+            for (var n = 1; n < 8; n++) if (data.fifo[n] > data.fifo[n - 1]) anom.push(n + 1);
+            function X(n) { return L + (n - 1) * (W - L - 20) / 7; } function Y(v) { return H - B - v / maxF * (H - B - 16); }
+            var g = '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - 10) + '" y2="' + (H - B) + '" style="stroke:var(--line-strong)"/><line x1="' + L + '" y1="10" x2="' + L + '" y2="' + (H - B) + '" style="stroke:var(--line-strong)"/>';
+            for (var k = 1; k <= 8; k++) g += '<text x="' + X(k) + '" y="' + (H - 14) + '" text-anchor="middle" class="rp-muted">' + k + "</text>";
+            g += '<text x="' + ((L + W) / 2) + '" y="' + (H - 1) + '" text-anchor="middle" class="rp-muted">frames</text><text x="4" y="14" class="rp-muted">faults</text>';
+            algs.forEach(function (a, i) {
+              var d = data[a[0]]; g += '<path d="' + d.map(function (v, j) { return (j ? "L" : "M") + X(j + 1).toFixed(1) + " " + Y(v).toFixed(1); }).join(" ") + '" style="fill:none;stroke:' + a[1] + ';stroke-width:2.5"/>';
+              d.forEach(function (v, j) { g += '<circle cx="' + X(j + 1).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="3.5" style="fill:' + a[1] + '"/>'; });
+              g += '<rect x="' + (W - 150) + '" y="' + (14 + i * 18) + '" width="12" height="12" style="fill:' + a[1] + '"/><text x="' + (W - 132) + '" y="' + (24 + i * 18) + '" class="rp-muted">' + NAMES[a[0]] + "</text>";
+            });
+            anom.forEach(function (n) { g += '<circle cx="' + X(n).toFixed(1) + '" cy="' + Y(data.fifo[n - 1]).toFixed(1) + '" r="8" style="fill:none;stroke:var(--danger);stroke-width:2.5"/>'; });
+            var svg = document.getElementById("bl-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+            document.getElementById("bl-log").innerHTML = "FIFO faults for 1…8 frames: " + data.fifo.join(", ") + ". " + (anom.length ? '<span class="ps-bad">Belady\'s anomaly: FIFO gets MORE faults when going to ' + anom.join(", ") + " frames.</span>" : "No anomaly on this string — try the Belady example.") + " LRU: " + data.lru.join(", ") + " · OPT: " + data.opt.join(", ") + " (never increase).";
+          }
+          function load(k) { refIn.value = PRE[k][0]; nfIn.value = PRE[k][1]; recompute(); }
+          load("gal");
+          st = new CS.Stepper(document.getElementById("rp-step"), { total: function () { return refs.length; }, render: render, speed: 800 });
+          document.getElementById("rp-pre").addEventListener("change", function () { load(this.value); });
+          [algSel, nfIn].forEach(function (e) { e.addEventListener("change", recompute); e.addEventListener("input", recompute); });
+          refIn.addEventListener("input", recompute);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

@@ -266,8 +266,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "page-replacement",
    "title": "Page Replacement",
-   "summary": "",
-   "built": false
+   "summary": "FIFO, LRU, Optimal, Clock, LIFO, MRU, LFU on your string with reasons for each eviction; Belady chart (GATE 2009–2017).",
+   "built": true
   },
   {
    "subject": "os",
