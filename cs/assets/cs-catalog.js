@@ -322,8 +322,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "relationships-cardinality",
    "title": "Relationships & Cardinality",
-   "summary": "",
-   "built": false
+   "summary": "Link entities in a grid and read off cardinality, participation and (min, max), plus the table design (GATE 2018).",
+   "built": true
   },
   {
    "subject": "dbms",

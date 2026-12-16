@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relationships &amp; Cardinality — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Relationship sets made visual: connect entities yourself and let the page work out the mapping cardinality (1:1, 1:N, M:N), total or partial participation and (min, max) for each side — plus how each kind becomes tables." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/relationships-cardinality.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Relationships &amp; Cardinality — DBMS | Learn Visually" />
+    <meta property="og:description" content="Relationship sets made visual: connect entities yourself and let the page work out the mapping cardinality (1:1, 1:N, M:N), total or partial participation and (min, max) for each side — plus how each kind becomes tables." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/relationships-cardinality.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Relationships &amp; Cardinality — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Relationship sets made visual: connect entities yourself and let the page work out the mapping cardinality (1:1, 1:N, M:N), total or partial participation and (min, max) for each side — plus how each kind becomes tables." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217d"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .rl-a { opacity: 0; animation: rlIn .45s ease forwards; }
+      @keyframes rlIn { from { opacity: 0; } to { opacity: 1; } }
+      .rl-ent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .rl-dot { fill: var(--c-a); } .rl-dot2 { fill: var(--c-b); } .rl-dot.lone, .rl-dot2.lone { fill: var(--surface); stroke: var(--danger); stroke-width: 2; }
+      .rl-line { stroke: var(--ink); stroke-width: 1.6; }
+      .rl-muted { fill: var(--muted) !important; font-size: 12px; }
+      .rl-b { font-weight: 700; font-size: 13px; }
+      .rl-dia { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2; }
+      .rl-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .rl-row label, .rl-row select { max-width: 100%; }
+      .rl-grid { border-collapse: collapse; font-size: .9rem; }
+      .rl-grid th, .rl-grid td { padding: 4px 8px; border: 1px solid var(--line); text-align: center; }
+      .rl-grid th { background: var(--surface-sunk); font-weight: 700; }
+      .rl-grid td button { width: 30px; height: 26px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--surface); cursor: pointer; font: inherit; color: var(--ink); }
+      .rl-grid td button.on { background: var(--accent); border-color: var(--accent); color: var(--c-on-fill); }
+      .rl-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 14px; align-items: start; }
+      .rl-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+      .rl-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .rl-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .rl-res .bad b { color: var(--danger); } .rl-res .ok b { color: var(--ok); }
+      .rl-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .rl-tab th, .rl-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .rl-tab th { color: var(--muted); font-weight: 600; }
+      @media (max-width: 700px) { .rl-cols { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="relationships-cardinality">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 4</div>
+        <h1>Relationships &amp; Cardinality</h1>
+        <p class="page-lead">Entities don't live alone: students enrol in courses, employees work in departments, citizens hold one Aadhaar. How many of one can link to how many of the other — and whether everyone must take part — decides the tables you build.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine three everyday links</h2>
+            <div class="cs-story">
+              <p>Every Indian citizen has at most one Aadhaar number, and every Aadhaar belongs to exactly one person — <b>one-to-one</b>. One mother can have many children, but each child has one mother — <b>one-to-many</b>. A student takes many courses and every course has many students — <b>many-to-many</b>.</p>
+              <p>Also ask: must every one take part? Every employee <i>must</i> work in some department (<b>total participation</b>), but not every employee manages one (<b>partial</b>).</p>
+              <p>Get these two answers right and the table design almost writes itself.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="rl-hero" viewBox="0 0 680 210" role="img" aria-labelledby="rl-hero-t">
+                <title id="rl-hero-t">Three small diagrams: one-to-one with each dot on both sides linked once, one-to-many with one left dot linked to several right dots, many-to-many with crossing links.</title>
+              </svg>
+              <figcaption>Mapping cardinality = the most partners an entity can have on the other side. 1:1 — each at most one; 1:N — a left entity many, a right entity at most one; M:N — many on both sides.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-rl">
+            <h2>Lab — Link entities and read off the constraints</h2>
+            <p>Click cells to link an entity on the left with one on the right. The page counts each entity's partners and derives the cardinality, participation and (min, max) for both sides — and how the relationship becomes tables.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="rl-row">
+                <label>Example <select id="rl-pre" style="width:auto">
+                  <option value="mn">Student – Enrols – Course</option>
+                  <option value="1n">Department – Has – Employee</option>
+                  <option value="11">Person – Holds – Aadhaar</option>
+                  <option value="g18">GATE 2018 situation: E1 many-to-one E2, every E1 takes part</option>
+                </select></label>
+              </div>
+              <div class="rl-cols">
+                <div class="cs-scroll"><table class="rl-grid" id="rl-grid"></table></div>
+                <div class="cs-scroll"><svg id="rl-svg" role="img" aria-label="Relationship instances"></svg></div>
+              </div>
+              <div class="rl-res" id="rl-res"></div>
+              <div id="rl-step"></div>
+              <div class="cs-log" id="rl-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Relationship set</h3><p>A set of links between entities (Simran ↔ DBMS course). Drawn as a diamond. It can have its own <b>descriptive attributes</b> (grade, since).</p></div>
+              <div class="cs-idea"><h3>2 · Degree</h3><p>How many entity sets take part: <b>unary</b> / recursive (employee manages employee), <b>binary</b> (most common), <b>ternary</b> (supplier supplies part to project).</p></div>
+              <div class="cs-idea"><h3>3 · Mapping cardinality</h3><p>The <b>maximum</b> number of partners: 1:1, 1:N, N:1, M:N. Read "1:N from A to B" as: an A has many Bs, a B has at most one A.</p></div>
+              <div class="cs-idea"><h3>4 · Participation</h3><p>The <b>minimum</b>: <b>total</b> (every entity must take part, double line) or <b>partial</b> (some may not, single line).</p></div>
+              <div class="cs-idea"><h3>5 · (min, max) notation</h3><p>Write next to each entity how many relationships it may be in: (0, N) partial-many, (1, 1) total-exactly-one, etc. It says both participation and cardinality at once.</p></div>
+              <div class="cs-idea"><h3>6 · To tables</h3><p><b>1:1</b> — FK on either side (on the total side avoids NULLs). <b>1:N</b> — FK on the N side. <b>M:N</b> — a separate table holding both keys (+ relationship attributes).</p></div>
+            </div>
+            <h3 style="margin-top:26px">Cardinality → tables</h3>
+            <div class="cs-scroll">
+              <table class="rl-tab">
+                <tr><th>Relationship</th><th>Minimum tables</th><th>Where the relationship goes</th></tr>
+                <tr><td>1 : 1</td><td>2</td><td>FK in either table (prefer the total-participation side); with total participation on both sides even 1 table works</td></tr>
+                <tr><td>1 : N</td><td>2</td><td>FK in the N-side table (each N-side row has one partner)</td></tr>
+                <tr><td>M : N</td><td>3</td><td>a new table (key of A, key of B, relationship attributes)</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Store an M:N link as an FK and you can't record a second course; store a 1:N link as a separate table and you waste joins. Cardinality and participation decide the correct, NULL-free design.</div>
+              <div><b>Practical use</b>Amazon orders ↔ products (M:N through order_items), a bank customer ↔ accounts (M:N for joint accounts), a train ↔ coaches (1:N), a SIM ↔ phone number (1:1).</div>
+              <div><b>In a real system</b>Constraints become SQL: <code>FOREIGN KEY</code> for the "one" side, <code>NOT NULL</code> on an FK for total participation, <code>UNIQUE</code> on an FK to turn 1:N into 1:1, and a junction table with a composite <code>PRIMARY KEY (a_id, b_id)</code> for M:N. ORMs like Django and Rails name these ForeignKey, OneToOneField and ManyToManyField.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Mixing up max and min.</b> Cardinality (1, N) is about the maximum; participation (total/partial) is about the minimum.</li>
+              <li><b>Putting the FK on the "1" side of a 1:N.</b> A department can't hold many employee ids in one cell; the FK goes on the employee (N) side.</li>
+              <li><b>Reading 1:N backwards.</b> "Department 1:N Employee" means one department, many employees.</li>
+              <li><b>"M:N means every entity has many partners."</b> It only means more than one is <i>allowed</i>.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Degree: unary, binary, ternary.</li>
+              <li>Cardinality (max): 1:1, 1:N, M:N. Participation (min): total / partial.</li>
+              <li>(min, max) next to each entity says both.</li>
+              <li>Tables: 1:1 → FK either side; 1:N → FK on N side; M:N → separate table.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2018","q":"E1 and E2 are entity sets with a many-to-one relationship R from E1 to E2, and |E1| &gt; |E2|. Every entity of E1 takes part in R. Which is TRUE?","options":["Each entity in E1 is related to at most one entity in E2, but some may be related to none","Each entity in E1 is related to exactly one entity in E2","Each entity in E2 is related to exactly one entity in E1","Each entity in E2 is related to at least one entity in E1"],"answer":1,"solution":["Many-to-one from E1 to E2 ⇒ each E1 has <b>at most</b> one E2. Total participation of E1 ⇒ <b>at least</b> one. Together: exactly one.","Nothing forces every E2 to take part. (Lab: GATE 2018 example — every E1 row has exactly one link, one E2 has none.)"]},
+ {"exam":"Practice","label":"Practice","q":"Department 1:N Employee. Where does the relationship go when converting to tables?","options":["A column dept_id in Employee","A column emp_id in Department","A separate table only","It can't be stored"],"answer":0,"solution":["Each employee has one department, so Employee gets the FK dept_id (the N side)."]},
+ {"exam":"Practice","label":"Practice","q":"Student M:N Course with attribute grade. Minimum number of tables?","options":["1","2","3","4"],"answer":2,"solution":["Student, Course and Enrols(roll, course_id, grade)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The relationship between a citizen and an Aadhaar number is","options":["one-to-one","one-to-many","many-to-one","many-to-many"],"answer":0,"solution":["Each person has at most one Aadhaar and each Aadhaar belongs to one person."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Total participation of an entity set in a relationship is shown in an ER diagram by","options":["a dashed line","a double line","an arrow","a double ellipse"],"answer":1,"solution":["A <b>double line</b> between the entity and the diamond."]},
+ {"exam":"Practice","label":"Practice","q":"A relationship set that involves three entity sets has degree","options":["unary","binary","ternary","quaternary"],"answer":2,"solution":["Degree = number of participating entity sets = 3 → <b>ternary</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          function drawLinks(svg, A, B, L, ttl, W0, x0) {
+            var W = W0 || 300, H = Math.max(A.length, B.length) * 34 + 40, g = "", lx = (x0 || 0) + 40, rx = (x0 || 0) + W - 40;
+            function ay(i) { return 34 + i * 34 + (Math.max(A.length, B.length) - A.length) * 17; } function by(j) { return 34 + j * 34 + (Math.max(A.length, B.length) - B.length) * 17; }
+            if (ttl) g += '<text x="' + ((x0 || 0) + W / 2) + '" y="16" text-anchor="middle" class="rl-b">' + ttl + "</text>";
+            L.forEach(function (p) { g += '<line x1="' + lx + '" y1="' + ay(p[0]) + '" x2="' + rx + '" y2="' + by(p[1]) + '" class="rl-line"/>'; });
+            A.forEach(function (a, i) { var lone = !L.some(function (p) { return p[0] === i; }); g += '<circle cx="' + lx + '" cy="' + ay(i) + '" r="7" class="rl-dot' + (lone ? " lone" : "") + '"/><text x="' + (lx - 12) + '" y="' + (ay(i) + 4) + '" text-anchor="end" class="rl-muted">' + esc(a) + "</text>"; });
+            B.forEach(function (b, j) { var lone = !L.some(function (p) { return p[1] === j; }); g += '<circle cx="' + rx + '" cy="' + by(j) + '" r="7" class="rl-dot2' + (lone ? " lone" : "") + '"/><text x="' + (rx + 12) + '" y="' + (by(j) + 4) + '" class="rl-muted">' + esc(b) + "</text>"; });
+            return { g: g, H: H };
+          }
+          (function () {
+            var a = drawLinks(null, ["P1", "P2", "P3"], ["A1", "A2", "A3"], [[0, 0], [1, 1], [2, 2]], "1 : 1", 200, 0),
+              b = drawLinks(null, ["D1", "D2"], ["E1", "E2", "E3", "E4"], [[0, 0], [0, 1], [1, 2], [1, 3]], "1 : N", 200, 230),
+              c = drawLinks(null, ["S1", "S2", "S3"], ["C1", "C2", "C3"], [[0, 0], [0, 1], [1, 0], [1, 2], [2, 1], [2, 2]], "M : N", 200, 460);
+            document.getElementById("rl-hero").innerHTML += '<g class="rl-a" style="animation-delay:.3s">' + a.g + '</g><g class="rl-a" style="animation-delay:1.1s">' + b.g + '</g><g class="rl-a" style="animation-delay:1.9s">' + c.g + "</g>";
+          })();
+
+          var PRE = {
+            mn: { A: "Student", B: "Course", a: ["S1", "S2", "S3", "S4"], b: ["DBMS", "OS", "TOC"], L: [[0, 0], [0, 1], [1, 0], [2, 1], [2, 2], [3, 0]] },
+            "1n": { A: "Department", B: "Employee", a: ["CSE", "ECE", "HR"], b: ["Amit", "Riya", "Kabir", "Neha", "Arjun"], L: [[0, 0], [0, 1], [1, 2], [1, 3], [0, 4]] },
+            "11": { A: "Person", B: "Aadhaar", a: ["Simran", "Rahul", "Baby"], b: ["4521…", "9087…"], L: [[0, 0], [1, 1]] },
+            g18: { A: "E1", B: "E2", a: ["x1", "x2", "x3", "x4", "x5"], b: ["y1", "y2", "y3"], L: [[0, 0], [1, 0], [2, 1], [3, 1], [4, 0]] }
+          };
+          var M, st = null, steps = [];
+          function grid() {
+            var h = "<tr><th>" + esc(M.A) + " \\ " + esc(M.B) + "</th>" + M.b.map(function (b) { return "<th>" + esc(b) + "</th>"; }).join("") + "</tr>";
+            M.a.forEach(function (a, i) { h += "<tr><th>" + esc(a) + "</th>" + M.b.map(function (b, j) { var on = M.L.some(function (p) { return p[0] === i && p[1] === j; }); return '<td><button type="button" class="' + (on ? "on" : "") + '" data-i="' + i + '" data-j="' + j + '" aria-label="link ' + esc(a) + " and " + esc(b) + '" aria-pressed="' + on + '">' + (on ? "✓" : "") + "</button></td>"; }).join("") + "</tr>"; });
+            document.getElementById("rl-grid").innerHTML = h;
+          }
+          function analyse() {
+            var degA = M.a.map(function (x, i) { return M.L.filter(function (p) { return p[0] === i; }).length; }), degB = M.b.map(function (x, j) { return M.L.filter(function (p) { return p[1] === j; }).length; });
+            var maxA = Math.max.apply(null, degA.concat([0])), maxB = Math.max.apply(null, degB.concat([0])), minA = Math.min.apply(null, degA), minB = Math.min.apply(null, degB);
+            var card = (maxB <= 1 ? "1" : "M") + " : " + (maxA <= 1 ? "1" : "N");
+            var kind = maxA <= 1 && maxB <= 1 ? "11" : maxA > 1 && maxB > 1 ? "mn" : maxA > 1 ? "1n" : "n1";
+            var tables = kind === "mn" ? M.A + ", " + M.B + ", " + M.A + "_" + M.B + "(" + M.A.toLowerCase() + "_key, " + M.B.toLowerCase() + "_key)" : kind === "1n" ? M.A + ", " + M.B + "(… , " + M.A.toLowerCase() + "_key FK)" : kind === "n1" ? M.A + "(… , " + M.B.toLowerCase() + "_key FK), " + M.B : M.A + ", " + M.B + " with a UNIQUE FK on one side";
+            return { degA: degA, degB: degB, maxA: maxA, maxB: maxB, minA: minA, minB: minB, card: card, kind: kind, tables: tables };
+          }
+          function recompute() {
+            grid(); var R = analyse(); steps = [];
+            M.a.forEach(function (a, i) { steps.push({ side: "A", i: i, msg: esc(M.A) + " <b>" + esc(a) + "</b> is linked to <b>" + R.degA[i] + "</b> " + esc(M.B) + (R.degA[i] === 1 ? "" : "s") + "." }); });
+            M.b.forEach(function (b, j) { steps.push({ side: "B", i: j, msg: esc(M.B) + " <b>" + esc(b) + "</b> is linked to <b>" + R.degB[j] + "</b> " + esc(M.A) + (R.degB[j] === 1 ? "" : "s") + "." }); });
+            steps.push({ final: true, msg: "Max per " + esc(M.A) + " = " + R.maxA + ", max per " + esc(M.B) + " = " + R.maxB + " ⇒ cardinality <b>" + R.card + "</b>. Min per " + esc(M.A) + " = " + R.minA + " (" + (R.minA >= 1 ? "total" : "partial") + "), min per " + esc(M.B) + " = " + R.minB + " (" + (R.minB >= 1 ? "total" : "partial") + ")." });
+            var svgR = drawLinks(null, M.a, M.b, M.L, M.A + " — " + M.B, 340, 0), svg = document.getElementById("rl-svg");
+            svg.setAttribute("viewBox", "0 0 340 " + svgR.H); svg.setAttribute("width", 340); svg.setAttribute("height", svgR.H); svg.innerHTML = '<polygon points="170,' + (svgR.H / 2 - 16) + " 196," + svgR.H / 2 + " 170," + (svgR.H / 2 + 16) + " 144," + svgR.H / 2 + '" class="rl-dia" opacity=".35"/>' + svgR.g;
+            document.getElementById("rl-res").innerHTML = "<div>Cardinality (" + esc(M.A) + " : " + esc(M.B) + ")<b>" + R.card + "</b></div>" +
+              '<div class="' + (R.minA >= 1 ? "ok" : "") + '">' + esc(M.A) + " participation<b>" + (R.minA >= 1 ? "total" : "partial") + " · (" + R.minA + ", " + (R.maxA > 1 ? "N" : R.maxA) + ")</b></div>" +
+              '<div class="' + (R.minB >= 1 ? "ok" : "") + '">' + esc(M.B) + " participation<b>" + (R.minB >= 1 ? "total" : "partial") + " · (" + R.minB + ", " + (R.maxB > 1 ? "N" : R.maxB) + ")</b></div>" +
+              "<div>As tables<b style='font-size:.85rem'>" + esc(R.tables) + "</b></div>";
+            if (st) st.reset();
+          }
+          function render(k) {
+            Array.prototype.forEach.call(document.querySelectorAll("#rl-grid tr"), function (tr, r) { tr.style.background = ""; });
+            var log = document.getElementById("rl-log");
+            if (k === 0) { log.innerHTML = "Hollow red dots take part in no link. Press <b>Step ▸</b> to count each entity's partners."; return; }
+            var s = steps[k - 1];
+            if (!s.final && s.side === "A") { var tr = document.querySelectorAll("#rl-grid tr")[s.i + 1]; if (tr) tr.style.background = "var(--warm-soft)"; }
+            log.innerHTML = "<b>Count " + k + ":</b> " + s.msg;
+          }
+          function load(k) { M = JSON.parse(JSON.stringify(PRE[k])); recompute(); }
+          load("mn");
+          st = new CS.Stepper(document.getElementById("rl-step"), { total: function () { return steps.length; }, render: render, speed: 900 });
+          document.getElementById("rl-pre").addEventListener("change", function () { load(this.value); });
+          document.getElementById("rl-grid").addEventListener("click", function (e) {
+            var b = e.target.closest("button[data-i]"); if (!b) return; var i = Number(b.getAttribute("data-i")), j = Number(b.getAttribute("data-j"));
+            var k = M.L.findIndex(function (p) { return p[0] === i && p[1] === j; }); if (k >= 0) M.L.splice(k, 1); else M.L.push([i, j]);
+            recompute();
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
