@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recoverable, Cascadeless &amp; Strict Schedules — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Recoverability made visual: step through any schedule with commits and aborts, watch dirty reads, cascading rollbacks and irrecoverable commits appear, and see where it lands in strict ⊂ cascadeless ⊂ recoverable — with every GATE question." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/recoverability.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Recoverable, Cascadeless &amp; Strict Schedules — DBMS | Learn Visually" />
+    <meta property="og:description" content="Recoverability made visual: step through any schedule with commits and aborts, watch dirty reads, cascading rollbacks and irrecoverable commits appear, and see where it lands in strict ⊂ cascadeless ⊂ recoverable — with every GATE question." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/recoverability.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Recoverable, Cascadeless &amp; Strict Schedules — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Recoverability made visual: step through any schedule with commits and aborts, watch dirty reads, cascading rollbacks and irrecoverable commits appear, and see where it lands in strict ⊂ cascadeless ⊂ recoverable — with every GATE question." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217l"></script>
+    <script defer src="../../cs/data/pyq/dbms/recoverability.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .rc-set { fill: none; stroke: var(--line-strong); stroke-width: 1.6; }
+      .rc-set.on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; }
+      .rc-st { font: 600 13px var(--body); } .rc-m { fill: var(--muted) !important; font-size: 12px; }
+      .rc-ev { fill: var(--surface-sunk); stroke: var(--line-strong); }
+      .rc-ev.bad { stroke: var(--danger); } .rc-bad { fill: var(--danger) !important; font-weight: 700; }
+      .rc-a { opacity: 0; animation: rcIn .5s ease forwards; }
+      @keyframes rcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .rc-a { animation: none; opacity: 1; } }
+      .rc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .rc-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .rc-row select, .rc-row input { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .rc-row input.wide { flex: 1 1 300px; font-family: var(--mono); }
+      .rc-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .rc-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .rc-grid { border-collapse: collapse; font: .88rem var(--mono); min-width: 100%; }
+      .rc-grid th, .rc-grid td { border: 1px solid var(--line); padding: 4px 10px; text-align: center; }
+      .rc-grid th { background: var(--surface-sunk); font-family: var(--body); }
+      .rc-grid td.tm { color: var(--muted); width: 2.5em; }
+      .rc-grid tr.future td:not(.tm) { color: transparent; }
+      .rc-grid tr.now td { background: var(--accent-soft); }
+      .rc-grid td.dirty { background: var(--warm-soft); font-weight: 700; }
+      .rc-grid td.bad { color: var(--danger); font-weight: 700; }
+      .rc-grid td.casc { color: var(--warm); font-weight: 700; }
+      .rc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+      .rc-chip { border-radius: 999px; padding: 2px 10px; font-size: .82rem; font-weight: 700; border: 1px solid var(--line-strong); background: var(--surface-sunk); }
+      .rc-chip.committed { border-color: var(--ok); color: var(--ok); }
+      .rc-chip.aborted { border-color: var(--danger); color: var(--danger); }
+      .rc-chip.active { border-color: var(--accent); color: var(--accent-deep); background: var(--accent-soft); }
+      .rc-out { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 12px; }
+      @media (max-width: 720px) { .rc-out { grid-template-columns: minmax(0, 1fr); } }
+      .rc-ladder { width: 100%; max-width: 300px; }
+      .rc-verdict { display: grid; gap: 6px; font-size: .94rem; }
+      .rc-ok { color: var(--ok); font-weight: 700; } .rc-no { color: var(--danger); font-weight: 700; }
+      .rc-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .rc-tab th, .rc-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .rc-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="recoverability">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 23</div>
+        <h1>Recoverable, Cascadeless &amp; Strict Schedules</h1>
+        <p class="page-lead">Serializability assumes everyone commits. Real transactions fail. Learn which schedules can still be cleaned up after an abort — and which leave a committed mess nobody can undo.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine results announced from a draft sheet</h2>
+            <div class="cs-story">
+              <p>A clerk is still typing the final marks sheet when a teacher peeks at it and announces "Riya scored 92". Riya's family books a coaching seat and pays the fee — that payment is done and final.</p>
+              <p>Then the clerk notices a mistake and throws the draft away; Riya actually scored 72. The announcement can be taken back, but the paid fee can't. The mistake was letting someone <b>finalise</b> work based on a sheet that wasn't final.</p>
+              <p>In a database, the draft is an <b>uncommitted write</b>, the peek is a <b>dirty read</b>, and the paid fee is a <b>commit</b>. Recoverability rules say when that is allowed.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="rc-hero" viewBox="0 0 680 250" role="img" aria-labelledby="rc-hero-t">
+                <title id="rc-hero-t">Timeline: T1 writes A, T2 reads A (dirty), T2 commits, T1 aborts — T2 cannot be undone. Next to it, nested sets: Strict inside Cascadeless inside Recoverable inside All schedules.</title>
+              </svg>
+              <figcaption>Left: the irrecoverable story in four steps. Right: the three safety classes nest — every strict schedule is cascadeless, every cascadeless one is recoverable.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-rc">
+            <h2>Lab — Step through commits and aborts</h2>
+            <p>Type a schedule with reads, writes, commits and aborts: <code>r1(X) w1(X) r2(X) c2 a1</code>. Each step shows who read from whom, flags dirty reads and overwrites, and — when someone aborts — who has to roll back with it. At the end you see which classes the schedule belongs to.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="rc-row">
+                <label>Example <select id="rc-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="r1(X) w1(X) r2(X) c2 a1">Non-recoverable: reader commits first</option>
+                  <option value="r1(A) w1(A) r2(A) w2(A) a1">Recoverable but cascading</option>
+                  <option value="r1(A) w1(A) w2(A) c1 c2">Cascadeless but not strict</option>
+                  <option value="r1(A) r2(A) w2(A) c2 w1(A) c1">Strict</option>
+                  <option value="R1(X) W1(Y) R2(X) R2(Y) R3(Y) a1">GATE 2025: T1 aborts at the end</option>
+                  <option value="r1(A) w1(A) r2(C) w2(C) r2(B) w2(B) r2(A) c2 r1(B) a1">GATE 2015: T1 fails after time 9</option>
+                  <option value="r2(X) r1(X) r2(Y) w1(X) r1(Y) w2(X) a1 a2">GATE 2016: two aborts</option>
+                  <option value="r2(X) w3(X) c3 w1(X) c1 w2(Y) r2(Z) c2 r4(X) r4(Y) c4">GATE 2014: four transactions</option>
+                  <option value="R2(Y) R1(X) R3(Z) R1(Y) W1(X) R2(Z) W2(Y) R3(X) W3(Z) c3 c1 c2">GATE 2021: T3 commits before T1</option>
+                </select></label>
+              </div>
+              <div class="rc-row">
+                <label style="flex:1 1 100%">Schedule <input id="rc-in" class="wide" type="text" spellcheck="false" /></label>
+                <button type="button" id="rc-go" class="primary">Analyse</button>
+              </div>
+              <p class="rc-err" id="rc-err" aria-live="polite"></p>
+              <div id="rc-step"></div>
+              <div class="cs-scroll"><table class="rc-grid" id="rc-grid"></table></div>
+              <div class="rc-chips" id="rc-chips"></div>
+              <div class="cs-log" id="rc-log" aria-live="polite"></div>
+              <div class="rc-out">
+                <svg class="rc-ladder" id="rc-ladder" viewBox="0 0 300 220" role="img" aria-label="Where the schedule falls among the classes"></svg>
+                <div class="rc-verdict" id="rc-verdict"></div>
+              </div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Reads from</h3><p>"T2 reads X from T1" means T2 reads the value of X that T1 wrote last. If T1 hasn't committed yet, that is a <b>dirty read</b>.</p></div>
+              <div class="cs-idea"><h3>2 · Recoverable</h3><p>If T2 reads from T1, then T1 must commit <b>before</b> T2 commits. Then, if T1 aborts, T2 hasn't committed yet and can still be rolled back. This is <b>mandatory</b>.</p></div>
+              <div class="cs-idea"><h3>3 · Non-recoverable</h3><p>T2 read T1's uncommitted value and committed first. If T1 aborts now, atomicity is broken: T2's committed work rests on a value that never existed.</p></div>
+              <div class="cs-idea"><h3>4 · Cascading rollback</h3><p>Recoverable schedules can still chain: T1 aborts → T2 (read from T1) aborts → T3 (read from T2) aborts… Lots of wasted work.</p></div>
+              <div class="cs-idea"><h3>5 · Cascadeless (ACA)</h3><p>Read only <b>committed</b> data — no dirty reads at all. Then one abort never drags others along. Desirable, not mandatory.</p></div>
+              <div class="cs-idea"><h3>6 · Strict</h3><p>No one may read <b>or write</b> X until X's last writer has committed or aborted. Undo can then simply restore the old value (the before-image).</p></div>
+              <div class="cs-idea"><h3>7 · They nest</h3><p>Strict ⊂ cascadeless ⊂ recoverable ⊂ all schedules. Serial schedules are strict. This ladder is independent of serializability: a schedule can be CSR and non-recoverable, or recoverable and not CSR.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">The three rules side by side</h3>
+            <div class="cs-scroll">
+              <table class="rc-tab">
+                <tr><th>Class</th><th>Rule</th><th>What goes wrong without it</th></tr>
+                <tr><td>Recoverable</td><td>If Tj reads from Ti, Ti commits before Tj commits.</td><td>Ti aborts after Tj committed → irrecoverable.</td></tr>
+                <tr><td>Cascadeless</td><td>Tj reads X only after X's last writer has committed.</td><td>One abort forces a chain of aborts.</td></tr>
+                <tr><td>Strict</td><td>Tj neither reads nor writes X until X's last writer has committed or aborted.</td><td>Undo by restoring before-images becomes unsafe.</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — GATE 2015</h3>
+            <div class="cs-story">
+              <p>T1 reads and writes A. T2 works on C and B, then reads A (written by uncommitted T1) and <b>commits</b> at time 8. T1 fails after time 9.</p>
+              <p>T1's write of A must be undone, so T2 should be undone too — but T2 already committed. The schedule is <b>non-recoverable</b>; atomicity can't be guaranteed. Load "GATE 2015" in the lab and watch step 8 turn red.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Atomicity promises that an aborted transaction leaves no trace. That promise is impossible if another transaction has already committed work based on its data.</div>
+              <div><b>Practical use</b>A shopping app must never confirm an order (commit) based on a stock count written by a payment that may still fail.</div>
+              <div><b>In a real system</b>PostgreSQL, Oracle, MySQL InnoDB, SQL Server and DB2 all produce strict schedules for writes: a written row stays exclusively locked until commit (strict two-phase locking). Readers either wait (SQL Server, DB2 under locking) or read the last committed version (MVCC in PostgreSQL, Oracle, InnoDB). That is why dirty reads and cascading rollbacks almost never happen in practice.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Any dirty read makes a schedule non-recoverable."</b> A dirty read only breaks cascadelessness. It becomes non-recoverable when the reader commits before the writer (the notebook first said otherwise, then showed a counter-example).</li>
+              <li><b>"Strict means no blind writes."</b> Strict forbids writing an item whose last writer hasn't finished — blind or not. A blind write after the writer commits is fine.</li>
+              <li><b>Reading recoverability backwards.</b> The <i>writer</i> commits first, then the <i>reader</i> — not the other way round.</li>
+              <li><b>Mixing it up with serializability.</b> GATE 2014 and 2021 ask both separately: check the precedence graph for CSR and the commit order of every reads-from pair for recoverability.</li>
+              <li><b>Counting reads of initial values as dirty.</b> If nobody wrote X before, reading X reads from nobody (GATE 2016: no cascading abort).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Dirty read = reading an uncommitted write.</li>
+              <li>Recoverable: writer commits before reader commits (mandatory).</li>
+              <li>Cascadeless: no dirty reads → no cascading rollback.</li>
+              <li>Strict: no read or write of X until X's writer has finished.</li>
+              <li>Strict ⊂ cascadeless ⊂ recoverable; serial schedules are strict.</li>
+              <li>Serializability and recoverability are separate questions.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"r1(A) w1(A) r2(A) w2(A) c1 c2. This schedule is","options":["non-recoverable","recoverable but not cascadeless","cascadeless but not strict","strict"],"answer":1,"solution":["T2 reads A written by uncommitted T1 → a dirty read → not cascadeless.","T1 commits before T2 commits → <b>recoverable</b>. If T1 had aborted instead, T2 would have to roll back too (cascading)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"r1(A) w1(A) w2(A) c1 c2. This schedule is","options":["non-recoverable","not cascadeless","cascadeless but not strict","strict"],"answer":2,"solution":["Nobody reads uncommitted data → cascadeless.","But w2(A) writes A while its last writer T1 has not finished → <b>not strict</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which property must every acceptable schedule have, even if the others are only desirable?","options":["Strict","Cascadeless","Recoverable","Serial"],"answer":2,"solution":["A non-recoverable schedule can break atomicity, so <b>recoverability</b> is mandatory; cascadelessness and strictness are desirable extras."]},
+ {"exam":"Practice","label":"Practice","q":"Which inclusion is correct?","options":["Recoverable ⊂ cascadeless ⊂ strict","Strict ⊂ cascadeless ⊂ recoverable","Cascadeless ⊂ strict ⊂ recoverable","Strict ⊂ recoverable ⊂ cascadeless"],"answer":1,"solution":["Each rule is stronger than the next: strict ⇒ cascadeless ⇒ recoverable."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseSched(text) {
+          var ops = [], re = /([rw])\s*_?\s*(\d+)\s*\(?\s*([a-z]\w*)\s*\)?|(c|a)(?:ommit|bort)?\s*_?\s*\(?\s*t?(\d+)\s*\)?/gi, m, last = 0, rest;
+          var src = String(text).replace(/[;,]/g, " ");
+          while ((m = re.exec(src))) {
+            rest = src.slice(last, m.index).trim();
+            if (rest) throw new Error("can't read \"" + rest + "\" — write operations like r1(X) w2(Y) c1 a2");
+            last = re.lastIndex;
+            if (m[4]) ops.push({ k: m[4].toLowerCase(), t: +m[5] });
+            else ops.push({ k: m[1].toLowerCase(), t: +m[2], x: m[3].toUpperCase() });
+          }
+          rest = src.slice(last).trim();
+          if (rest) throw new Error("can't read \"" + rest + "\" — write operations like r1(X) w2(Y) c1 a2");
+          if (!ops.length) throw new Error("type a schedule, e.g. r1(X) w1(X) r2(X) c2 c1");
+          var done = {};
+          ops.forEach(function (o, i) {
+            if (done[o.t]) throw new Error("T" + o.t + " has an operation after it " + (done[o.t] === "c" ? "committed" : "aborted") + " (" + opTxt(o) + ", position " + (i + 1) + ")");
+            if (o.k === "c" || o.k === "a") done[o.t] = o.k;
+          });
+          return ops;
+        }
+        function opTxt(o) { return o.k === "c" || o.k === "a" ? o.k + o.t : o.k + o.t + "(" + o.x + ")"; }
+        function txns(ops) { var s = []; ops.forEach(function (o) { if (s.indexOf(o.t) < 0) s.push(o.t); }); return s.sort(function (a, b) { return a - b; }); }
+        function isCSR(ops) {
+          var T = txns(ops), adj = {}; T.forEach(function (t) { adj[t] = {}; });
+          var rw = ops.filter(function (o) { return o.k === "r" || o.k === "w"; });
+          for (var j = 0; j < rw.length; j++) for (var i = 0; i < j; i++) { var a = rw[i], b = rw[j]; if (a.t !== b.t && a.x === b.x && (a.k === "w" || b.k === "w")) adj[a.t][b.t] = true; }
+          var color = {}, cyc = false;
+          function dfs(u) { color[u] = 1; Object.keys(adj[u]).forEach(function (v) { v = +v; if (color[v] === 1) cyc = true; else if (!color[v]) dfs(v); }); color[u] = 2; }
+          T.forEach(function (t) { if (!color[t]) dfs(t); });
+          return { csr: !cyc, edges: Object.keys(adj).reduce(function (a, u) { return a.concat(Object.keys(adj[u]).map(function (v) { return "T" + u + "→T" + v; })); }, []) };
+        }
+        // Walk the schedule; returns per-step frames plus the class verdicts.
+        function classify(ops) {
+          var T = txns(ops), status = {}, writers = {}, frames = [], rf = [], viol = { rec: [], aca: [], strict: [] };
+          T.forEach(function (t) { status[t] = "active"; });
+          var readsFrom = {}; T.forEach(function (t) { readsFrom[t] = {}; }); // reader -> {writer: [items]}
+          function lastWriter(x) { var w = writers[x] || []; return w.length ? w[w.length - 1] : null; }
+          ops.forEach(function (o, i) {
+            var msg = "", tag = "";
+            if (o.k === "r" || o.k === "w") {
+              var lw = lastWriter(o.x);
+              if (o.k === "r") {
+                if (lw === null || lw === o.t) msg = opTxt(o) + ": T" + o.t + " reads " + (lw === null ? "the initial value of " + o.x : "its own write of " + o.x) + ".";
+                else {
+                  (readsFrom[o.t][lw] = readsFrom[o.t][lw] || []).push(o.x);
+                  rf.push({ reader: o.t, writer: lw, x: o.x, i: i });
+                  msg = opTxt(o) + ": T" + o.t + " reads " + o.x + " written by T" + lw + ".";
+                  if (status[lw] === "active") { msg += " T" + lw + " has not committed → <b>dirty read</b> (not cascadeless, not strict)."; viol.aca.push(i); viol.strict.push(i); tag = "dirty"; }
+                  else msg += " T" + lw + " already committed — safe.";
+                }
+              } else {
+                if (lw !== null && lw !== o.t && status[lw] === "active") { msg = opTxt(o) + ": T" + o.t + " overwrites " + o.x + " while its last writer T" + lw + " has not committed → <b>not strict</b> (overwriting uncommitted data; on its own this is no dirty read)."; viol.strict.push(i); tag = "ow"; }
+                else msg = opTxt(o) + ": T" + o.t + " writes " + o.x + (lw !== null && lw !== o.t ? " (last writer T" + lw + " has already finished — fine)." : ".");
+                (writers[o.x] = writers[o.x] || []).push(o.t);
+              }
+            } else if (o.k === "c") {
+              var bad = Object.keys(readsFrom[o.t]).map(Number).filter(function (w) { return status[w] !== "committed"; });
+              status[o.t] = "committed";
+              msg = "c" + o.t + ": T" + o.t + " commits.";
+              if (bad.length) { msg += " But it read data from T" + bad.join(", T") + ", which " + (bad.length > 1 ? "have" : "has") + " <b>not committed yet</b> → <b>not recoverable</b>: if T" + bad[0] + " now aborts, committed T" + o.t + " can't be undone."; viol.rec.push(i); tag = "bad"; }
+              else if (Object.keys(readsFrom[o.t]).length) msg += " Every transaction it read from (T" + Object.keys(readsFrom[o.t]).join(", T") + ") committed earlier — the recoverable order.";
+            } else {
+              // abort: cascade
+              var victims = [], queue = [o.t], seen = {}; seen[o.t] = 1;
+              while (queue.length) {
+                var v = queue.shift();
+                T.forEach(function (r) { if (!seen[r] && readsFrom[r][v] && status[r] !== "aborted") { seen[r] = 1; victims.push(r); queue.push(r); } });
+              }
+              status[o.t] = "aborted";
+              Object.keys(writers).forEach(function (x) { writers[x] = writers[x].filter(function (w) { return w !== o.t; }); });
+              msg = "a" + o.t + ": T" + o.t + " aborts — its writes are undone.";
+              if (victims.length) {
+                var committed = victims.filter(function (v) { return status[v] === "committed"; }), live = victims.filter(function (v) { return status[v] !== "committed"; });
+                if (live.length) msg += " T" + live.join(", T") + " read data that no longer exists → must roll back too (<b>cascading rollback</b>).";
+                if (committed.length) msg += " T" + committed.join(", T") + " already <b>committed</b> using T" + o.t + "'s data → cannot be undone: the schedule is <b>not recoverable</b>.";
+                live.forEach(function (v) { status[v] = "aborted"; Object.keys(writers).forEach(function (x) { writers[x] = writers[x].filter(function (w) { return w !== v; }); }); });
+                tag = committed.length ? "bad" : "cascade";
+                frames.cascade = (frames.cascade || []).concat(live); frames.stuck = (frames.stuck || []).concat(committed);
+              } else msg += " Nobody read its data, so nothing else has to roll back.";
+            }
+            frames.push({ i: i, msg: msg, tag: tag, status: JSON.parse(JSON.stringify(status)) });
+          });
+          // pending: reader committed? handled; if reader commits and writer never commits/aborts later, rec violation already recorded at reader commit
+          var c = isCSR(ops);
+          return { T: T, frames: frames, rf: rf, rec: viol.rec.length === 0, aca: viol.aca.length === 0, strict: viol.strict.length === 0, viol: viol, csr: c.csr, edges: c.edges, cascade: frames.cascade || [], stuck: frames.stuck || [], status: status };
+        }
+        // ENGINE END
+        var api = { parseSched: parseSched, classify: classify };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          function ladder(svg, R) {
+            var lv = R ? (R.strict ? 3 : R.aca ? 2 : R.rec ? 1 : 0) : -1;
+            var sets = [["All schedules", 10, 10, 280, 200], ["Recoverable", 30, 46, 240, 156], ["Cascadeless", 50, 82, 200, 112], ["Strict", 70, 118, 160, 68]];
+            svg.innerHTML = sets.map(function (s, i) { return '<rect x="' + s[1] + '" y="' + s[2] + '" width="' + s[3] + '" height="' + s[4] + '" rx="14" class="rc-set' + (i === lv ? " on" : "") + '"/><text x="' + (s[1] + 12) + '" y="' + (s[2] + 22) + '" class="rc-st">' + s[0] + "</text>"; }).join("") +
+              (lv >= 0 ? '<circle cx="' + (sets[lv][1] + sets[lv][3] - 26) + '" cy="' + (sets[lv][2] + 18) + '" r="9" style="fill:var(--warm)"/><text x="' + (sets[lv][1] + sets[lv][3] - 26) + '" y="' + (sets[lv][2] + 22) + '" text-anchor="middle" class="rc-m" style="fill:var(--surface) !important;font-weight:700">S</text>' : "");
+          }
+
+          // ---- hero ----
+          (function () {
+            var ev = [["T1: write(A) = 20", ""], ["T2: read(A) → 20  (dirty)", ""], ["T2: commit", ""], ["T1: abort → A back to 10", "bad"]], g = "";
+            ev.forEach(function (e, i) {
+              var y = 18 + i * 52;
+              g += '<g class="rc-a" style="animation-delay:' + (0.2 + i * 0.6) + 's"><rect x="20" y="' + y + '" width="250" height="38" rx="9" class="rc-ev' + (e[1] ? " bad" : "") + '"/><text x="34" y="' + (y + 24) + '" class="rc-st">' + (i + 1) + " · " + e[0] + "</text></g>";
+            });
+            g += '<g class="rc-a" style="animation-delay:2.8s"><text x="20" y="240" class="rc-bad">T2 committed using a value that never existed ✗</text></g>';
+            g += '<g transform="translate(360 10)"><g class="rc-a" style="animation-delay:.4s" id="rc-hl"></g></g>';
+            $("rc-hero").innerHTML += g;
+            var tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg"); ladder(tmp, null); $("rc-hl").innerHTML = tmp.innerHTML;
+          })();
+
+          // ---- lab ----
+          var L = null, st;
+          function analyseUI() {
+            $("rc-err").textContent = "";
+            try { var ops = parseSched($("rc-in").value), R = classify(ops); if (R.T.length > 6) throw new Error("keep it to at most 6 transactions"); L = { ops: ops, R: R }; }
+            catch (e) { L = null; $("rc-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!L) { $("rc-grid").innerHTML = ""; $("rc-chips").innerHTML = ""; $("rc-log").innerHTML = "Fix the schedule above, then press <b>Analyse</b>."; $("rc-verdict").innerHTML = ""; ladder($("rc-ladder"), null); return; }
+            var T = L.R.T, h = "<tr><th>time</th>" + T.map(function (t) { return "<th>T" + t + "</th>"; }).join("") + "</tr>";
+            L.ops.forEach(function (o, i) {
+              var f = L.R.frames[i], cls = i >= k ? "future" : i === k - 1 ? "now" : "";
+              h += '<tr class="' + cls + '"><td class="tm">' + (i + 1) + "</td>" + T.map(function (t) {
+                if (t !== o.t) return "<td></td>";
+                var c = f.tag === "dirty" ? "dirty" : f.tag === "bad" ? "bad" : f.tag === "cascade" ? "casc" : "";
+                var txt = o.k === "c" ? "commit" : o.k === "a" ? "abort" : (o.k === "r" ? "read(" : "write(") + o.x + ")";
+                return '<td class="' + (i < k ? c : "") + '">' + esc(txt) + "</td>";
+              }).join("") + "</tr>";
+            });
+            $("rc-grid").innerHTML = h;
+            var stt = k ? L.R.frames[k - 1].status : null;
+            $("rc-chips").innerHTML = T.map(function (t) { var s = stt ? stt[t] : "active"; return '<span class="rc-chip ' + s + '">T' + t + " · " + s + "</span>"; }).join("");
+            $("rc-log").innerHTML = k ? "<b>Step " + k + ":</b> " + L.R.frames[k - 1].msg : "Press <b>Step ▸</b> to walk through the schedule.";
+            var done = k === L.ops.length;
+            ladder($("rc-ladder"), done ? L.R : null);
+            if (!done) { $("rc-verdict").innerHTML = "<div style=\"color:var(--muted)\">Step to the end for the verdict.</div>"; return; }
+            var R = L.R, yes = function (b) { return b ? "<span class=\"rc-ok\">✓ yes</span>" : "<span class=\"rc-no\">✗ no</span>"; };
+            var pos = function (list) { return list.map(function (i) { return "step " + (i + 1); }).join(", "); };
+            var out = ["<div><b>Recoverable:</b> " + yes(R.rec) + (R.rec ? "" : " — a reader committed before its writer (" + pos(R.viol.rec) + ").") + "</div>",
+              "<div><b>Cascadeless:</b> " + yes(R.aca) + (R.aca ? "" : " — dirty read at " + pos(R.viol.aca) + ".") + "</div>",
+              "<div><b>Strict:</b> " + yes(R.strict) + (R.strict ? "" : " — touched uncommitted data at " + pos(R.viol.strict) + ".") + "</div>",
+              "<div><b>Conflict serializable:</b> " + yes(R.csr) + " <span style=\"color:var(--muted)\">(a separate question" + (R.edges.length ? "; edges " + R.edges.join(", ") : "") + ")</span></div>"];
+            if (R.cascade.length) out.push("<div><b>Rolled back because of an abort:</b> T" + R.cascade.join(", T") + ".</div>");
+            if (R.stuck.length) out.push("<div><b>Committed on data that was undone (cannot be fixed):</b> <span class=\"rc-no\">T" + R.stuck.join(", T") + "</span>.</div>");
+            $("rc-verdict").innerHTML = out.join("");
+          }
+          st = new CS.Stepper($("rc-step"), { total: function () { return L ? L.ops.length : 0; }, render: render, speed: 1000 });
+          $("rc-pre").addEventListener("change", function () { $("rc-in").value = this.value; analyseUI(); });
+          $("rc-go").addEventListener("click", analyseUI);
+          $("rc-in").addEventListener("keydown", function (e) { if (e.key === "Enter") analyseUI(); });
+          $("rc-in").value = $("rc-pre").value; analyseUI();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

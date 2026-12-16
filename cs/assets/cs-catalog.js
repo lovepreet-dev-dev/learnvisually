@@ -455,8 +455,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "recoverability",
    "title": "Recoverability",
-   "summary": "",
-   "built": false
+   "summary": "Step through schedules with commits and aborts: dirty reads, cascading rollbacks and irrecoverable commits, placed on the strict ⊂ cascadeless ⊂ recoverable ladder.",
+   "built": true
   },
   {
    "subject": "dbms",
