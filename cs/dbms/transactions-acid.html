@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transactions &amp; ACID — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Transactions and ACID made visual: run two bank transfers step by step, crash the system at any moment, and watch atomicity, consistency, isolation and durability hold or break — with every GATE question on ACID." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/transactions-acid.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Transactions &amp; ACID — DBMS | Learn Visually" />
+    <meta property="og:description" content="Transactions and ACID made visual: run two bank transfers step by step, crash the system at any moment, and watch atomicity, consistency, isolation and durability hold or break — with every GATE question on ACID." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/transactions-acid.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Transactions &amp; ACID — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Transactions and ACID made visual: run two bank transfers step by step, crash the system at any moment, and watch atomicity, consistency, isolation and durability hold or break — with every GATE question on ACID." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217j"></script>
+    <script defer src="../../cs/data/pyq/dbms/transactions-acid.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .tx-b { font: 700 15px var(--mono); } .tx-s { font-size: 13px; } .tx-m { fill: var(--muted) !important; font-size: 12px; }
+      .tx-box { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .tx-acc { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+      .tx-coin { fill: var(--warm); }
+      .tx-coin-t { fill: var(--surface) !important; font: 700 12px var(--mono); }
+      .tx-move { animation: txMove 4.5s ease-in-out infinite; }
+      @keyframes txMove { 0%, 12% { transform: translateX(0); opacity: 1; } 55%, 80% { transform: translateX(168px); opacity: 1; } 92%, 100% { transform: translateX(168px); opacity: 0; } }
+      .tx-a { opacity: 0; animation: txIn .5s ease forwards; }
+      @keyframes txIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .tx-move { animation: none; transform: translateX(168px); } .tx-a { animation: none; opacity: 1; } }
+      .tx-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .tx-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .tx-row select, .tx-row input { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .tx-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .tx-progs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 10px; }
+      .tx-progs label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
+      .tx-progs textarea { width: 100%; box-sizing: border-box; min-height: 9.5em; font: .88rem/1.45 var(--mono); padding: 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); resize: vertical; }
+      .tx-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .tx-view { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 12px 0; }
+      .tx-panel { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+      .tx-panel h4 { margin: 0 0 8px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+      .tx-db { display: flex; flex-wrap: wrap; gap: 8px; }
+      .tx-item { border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 12px; font-family: var(--mono); text-align: center; min-width: 70px; }
+      .tx-item b { display: block; font-size: 1.15rem; }
+      .tx-item.dirty { border-color: var(--warm); background: var(--warm-soft); }
+      .tx-item small { color: var(--muted); font-size: .72rem; }
+      .tx-st { display: grid; gap: 6px; }
+      .tx-st div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .9rem; }
+      .tx-chip { border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 700; border: 1px solid var(--line-strong); background: var(--surface-sunk); }
+      .tx-chip.active { border-color: var(--accent); color: var(--accent-deep); background: var(--accent-soft); }
+      .tx-chip.committed { border-color: var(--ok); color: var(--ok); }
+      .tx-chip.aborted, .tx-chip.failed { border-color: var(--danger); color: var(--danger); }
+      .tx-sched { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+      .tx-op { font: .8rem var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; background: var(--surface-sunk); }
+      .tx-op.t2 { border-style: dashed; }
+      .tx-op.done { opacity: .55; }
+      .tx-op.now { outline: 2px solid var(--accent); opacity: 1; }
+      .tx-op.crash { border-color: var(--danger); color: var(--danger); font-weight: 700; }
+      .tx-verdict { display: grid; gap: 6px; margin-top: 10px; }
+      .tx-verdict div { font-size: .92rem; }
+      .tx-ok { color: var(--ok); font-weight: 700; } .tx-bad { color: var(--danger); font-weight: 700; }
+      .tx-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .tx-tab th, .tx-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .tx-tab th { color: var(--muted); font-weight: 600; }
+      .tx-flow { font-family: var(--mono); font-size: .9rem; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="transactions-acid">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 21</div>
+        <h1>Transactions &amp; ACID</h1>
+        <p class="page-lead">A money transfer is six small steps, but the bank must treat it as one: all of it or none of it, never half. See why, by running transfers yourself and pulling the plug at any step.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the power going off in the middle of a UPI transfer</h2>
+            <div class="cs-story">
+              <p>You send ₹500 to a friend. The bank's server takes ₹500 out of your account… and the power fails before it adds ₹500 to your friend's account. Your money has left, and nobody has received it.</p>
+              <p>Now imagine you and your sister share one account with ₹11,000 and both press "send ₹10,000" at the same second. Both phones read ₹11,000, both say "OK", and the bank pays out ₹20,000 from ₹11,000.</p>
+              <p>A database stops both disasters by running every such job as a <b>transaction</b> — a bundle of steps with four guarantees called <b>ACID</b>. The second story is a real GATE 2025 question.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="tx-hero" viewBox="0 0 680 250" role="img" aria-labelledby="tx-hero-t">
+                <title id="tx-hero-t">A ₹500 coin moves from account A (₹1000) to account B (₹2000) inside one transaction box that ends with COMMIT; below it four tiles: Atomicity, Consistency, Isolation, Durability.</title>
+              </svg>
+              <figcaption>A transaction wraps read → change → write of both accounts into <b>one unit</b> that ends with COMMIT (keep everything) or ROLLBACK (undo everything). ACID are the four promises the DBMS makes about that unit.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-tx">
+            <h2>Lab — Run two transactions, interleave them, crash the system</h2>
+            <p>Each line of a transaction is one operation: <code>read(A)</code>, <code>A = A - 500</code> (works on the transaction's own copy), <code>write(A)</code>, <code>commit</code> or <code>abort</code>. The <b>schedule</b> says whose next operation runs: <code>1 1 2 1 …</code>. Optionally crash the system after some step. Then step through and watch the database, each transaction's state and the ACID verdict.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="tx-row">
+                <label>Example <select id="tx-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="tr">Transfer ₹500 A → B (runs fine)</option>
+                  <option value="crash">Same transfer, crash after write(A)</option>
+                  <option value="dur">Commit, then crash (durability)</option>
+                  <option value="lost">Lost update: +200 and +300 on A</option>
+                  <option value="dirty">Dirty read: T1 aborts after T2 read</option>
+                  <option value="unrep">Unrepeatable read</option>
+                  <option value="g25">GATE 2025: joint holders, two ₹10,000 transfers</option>
+                </select></label>
+              </div>
+              <div class="tx-row">
+                <label>Start values <input id="tx-init" type="text" style="width:14em" /></label>
+              </div>
+              <div class="tx-progs">
+                <label>T1 <textarea id="tx-t1" spellcheck="false"></textarea></label>
+                <label>T2 (leave empty for one transaction) <textarea id="tx-t2" spellcheck="false"></textarea></label>
+              </div>
+              <div class="tx-row">
+                <label>Schedule <input id="tx-sch" type="text" style="width:16em" /></label>
+                <button type="button" id="tx-s12">Serial T1 → T2</button>
+                <button type="button" id="tx-s21">Serial T2 → T1</button>
+                <label>Crash after step <select id="tx-crash"><option value="0">no crash</option></select></label>
+                <button type="button" id="tx-run" class="primary">Load into player</button>
+              </div>
+              <p class="tx-err" id="tx-err" aria-live="polite"></p>
+              <div class="tx-sched" id="tx-ops"></div>
+              <div id="tx-step"></div>
+              <div class="tx-view">
+                <div class="tx-panel"><h4>Database (values every transaction sees)</h4><div class="tx-db" id="tx-db"></div></div>
+                <div class="tx-panel"><h4>Transaction states</h4><div class="tx-st" id="tx-st"></div></div>
+              </div>
+              <div class="cs-log" id="tx-log" aria-live="polite"></div>
+              <div class="tx-verdict" id="tx-verdict"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · read and write</h3><p>A program never changes the disk directly. <code>read(X)</code> copies X into the program's own variable; <code>write(X)</code> copies it back into the database (first into RAM buffers, later to disk).</p></div>
+              <div class="cs-idea"><h3>2 · Transaction</h3><p>A set of operations that together do <b>one logical piece of work</b> — "move ₹500 from A to B" is six operations but one transaction.</p></div>
+              <div class="cs-idea"><h3>3 · Commit and rollback</h3><p><b>Commit</b> = make all my changes permanent. <b>Rollback / abort</b> = undo all of them. After commit there is no undo; a mistake is fixed by a new <b>compensating</b> transaction (a refund).</p></div>
+              <div class="cs-idea"><h3>4 · Atomicity</h3><p>All operations happen or none do. A crash halfway must not leave A debited and B not credited. The <b>recovery manager</b> undoes the half using the log.</p></div>
+              <div class="cs-idea"><h3>5 · Consistency</h3><p>Run alone and completely, a transaction takes the database from one valid state to another: rules like "A + B stays the same" or "balance ≥ 0" hold before and after. The <b>programmer</b> writes it so; the DBMS checks declared constraints.</p></div>
+              <div class="cs-idea"><h3>6 · Isolation</h3><p>Transactions running at the same time must each behave as if alone — the result must equal some one-after-another order. The <b>concurrency-control manager</b> (locks, timestamps, MVCC) ensures it.</p></div>
+              <div class="cs-idea"><h3>7 · Durability</h3><p>Once "committed" is reported, the change survives any later crash or power cut. The <b>recovery manager</b> writes the log to disk <i>before</i> saying "committed".</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">The states a transaction passes through</h3>
+            <figure class="cs-figure">
+              <svg id="tx-states" viewBox="0 0 680 210" role="img" aria-labelledby="tx-states-t">
+                <title id="tx-states-t">State diagram: Active goes to Partially committed after the last operation, then to Committed once changes are safe on disk. Active or Partially committed go to Failed on an error, Failed goes to Aborted after rollback. Committed and Aborted go to Terminated.</title>
+              </svg>
+            </figure>
+            <div class="cs-scroll">
+              <table class="tx-tab">
+                <tr><th>State</th><th>What is happening</th></tr>
+                <tr><td>Active</td><td>Executing its reads and writes (changes are in RAM).</td></tr>
+                <tr><td>Partially committed</td><td>Its last operation has run, but the changes are not yet guaranteed on disk.</td></tr>
+                <tr><td>Committed</td><td>The changes (or the log records for them) are safely on disk. No undo any more.</td></tr>
+                <tr><td>Failed</td><td>It cannot continue: an error, an abort request, or a crash before it committed.</td></tr>
+                <tr><td>Aborted</td><td>Rolled back: the database is as if it never ran. The DBMS may restart or kill it.</td></tr>
+                <tr><td>Terminated</td><td>Left the system — reached only from committed or aborted.</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Why let transactions overlap at all — and what goes wrong</h3>
+            <p>Running one transaction at a time is safe but slow: while one waits for the disk, the CPU idles and everyone queues. So the DBMS interleaves them — and careless interleaving causes four classic problems, all of which you can replay in the lab.</p>
+            <div class="cs-scroll">
+              <table class="tx-tab">
+                <tr><th>Problem</th><th>Clash</th><th>One-line test</th></tr>
+                <tr><td>Lost update</td><td>write–write</td><td>Both read the old value, the second write wipes out the first (A = 100, +200 and +300 → 400, not 600).</td></tr>
+                <tr><td>Dirty read (temporary update)</td><td>write–read</td><td>Reading a value written by a transaction that has not committed — and later aborts.</td></tr>
+                <tr><td>Unrepeatable read</td><td>read–write</td><td>The same item read twice gives two different values.</td></tr>
+                <tr><td>Phantom read</td><td>read–insert/delete</td><td>The same query run twice returns a different <i>set of rows</i>.</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — consistency checked with numbers</h3>
+            <div class="cs-story">
+              <p>A = 2000, B = 3000. Transfer ₹1000 from A to B: read(A), A = A − 1000, write(A), read(B), B = B + 1000, write(B), commit.</p>
+              <p>Before: A + B = 5000. After: A = 1000, B = 4000, A + B = 5000. The rule "total money is unchanged" holds, so the transaction is <b>consistent</b>.</p>
+              <p>Crash it after write(A) in the lab: the database briefly shows A + B = 4000, but recovery rolls A back to 2000 — <b>atomicity</b> restores the total.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Real jobs change several rows at once — debit + credit, seat + ticket + payment, stock + order. Crashes, errors and thousands of simultaneous users must never leave half a change or a mixed-up change behind.</div>
+              <div><b>Practical use</b>Every UPI/NEFT transfer, IRCTC booking, ATM withdrawal (the debit is reversed if the notes get stuck) and online order runs as a transaction. A refund for a completed payment is a compensating transaction.</div>
+              <div><b>In a real system</b><code>BEGIN; UPDATE account SET bal = bal - 500 WHERE id='A'; UPDATE account SET bal = bal + 500 WHERE id='B'; COMMIT;</code> In MySQL, PostgreSQL and SQLite autocommit makes each single statement its own transaction. A and D come from a write-ahead log (PostgreSQL WAL, InnoDB redo/undo logs, Oracle redo logs) flushed at commit; C from CHECK / FOREIGN KEY / UNIQUE constraints; I from row locks and MVCC snapshots. Frameworks wrap code in transactions (Spring <code>@Transactional</code>, Django <code>transaction.atomic()</code>).</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Deadlock-freedom is the D in ACID."</b> D is Durability (GATE 2016).</li>
+              <li><b>Calling "A + B stays constant" atomicity.</b> A rule about the data's values is <b>consistency</b> (GATE 2015). Atomicity is "all steps or none".</li>
+              <li><b>"Durability except for a disk crash / power cut."</b> Durability has no exceptions — the DBMS keeps logs and backups so it can rebuild committed data (GATE IT 2005).</li>
+              <li><b>"A write can only happen after a read."</b> No — a <b>blind write</b> writes without reading first (e.g. set status = 'closed'). The notebook said otherwise; blind writes matter later for view serializability.</li>
+              <li><b>Lost update total.</b> A = 100, T1 adds 200, T2 adds 300, both read 100 first: the final value is <b>400</b>, not 600 — T2 writes 100 + 300. (The notebook wrote 600.)</li>
+              <li><b>"A phantom is a schema change."</b> A phantom is a different <i>set of rows</i> matching a condition, caused by another transaction's insert or delete.</li>
+              <li><b>The "temporary update" problem has a name.</b> One transaction updates an item and then fails — that is the dirty-read / temporary-update problem (UGC NET; the notebook marked "none").</li>
+              <li><b>"Partially committed = committed."</b> A failure in partially committed still leads to failed → aborted.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Transaction = one logical unit of work; ends in COMMIT or ROLLBACK.</li>
+              <li>Atomicity: all or nothing (recovery manager, undo via log).</li>
+              <li>Consistency: valid state → valid state (programmer + constraints).</li>
+              <li>Isolation: concurrent run = some serial run (concurrency control).</li>
+              <li>Durability: committed changes survive any failure (log on disk before commit).</li>
+              <li>States: active → partially committed → committed → terminated; failed → aborted → terminated.</li>
+              <li>Overlap problems: lost update (W–W), dirty read (W–R), unrepeatable read (R–W), phantom (insert/delete).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS (year not given in the notes)","q":"The problem that occurs when one transaction updates a database item and then the transaction fails for some reason is the","options":["lost update problem","temporary update (dirty read) problem","incorrect summary problem","none of these"],"answer":1,"solution":["The update stays in the database only <i>temporarily</i>: the transaction fails and its change is rolled back.","If another transaction read it in between, it used a value that never really existed — the <b>temporary update / dirty read</b> problem (Elmasri &amp; Navathe's name for it)."]},
+ {"exam":"Practice","label":"Practice","q":"A transaction has executed its final statement, but its changes are not yet safely on disk. It is in the","options":["active state","partially committed state","committed state","terminated state"],"answer":1,"solution":["After the last operation and before the log is safely on disk, the transaction is <b>partially committed</b>. It becomes committed once the changes are durable."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which component of a DBMS is responsible for ensuring isolation?","options":["Recovery manager","Query optimiser","Concurrency-control manager","Buffer manager"],"answer":2,"solution":["Isolation is about how concurrent transactions interleave — locks, timestamps or MVCC, all run by the <b>concurrency-control manager</b>.","Atomicity and durability belong to the recovery manager."]},
+ {"exam":"Practice","label":"Practice","q":"A = 100. T1: read(A); A = A + 50; write(A). T2: read(A); A = A − 30; write(A). Schedule: T1 read, T2 read, T2 write, T1 write (both commit). Final A?","options":["70","120","150","100"],"answer":2,"solution":["T1 reads 100, T2 reads 100. T2 writes 70. T1 writes 100 + 50 = <b>150</b>.","Any serial order gives 120, so T2's update was <b>lost</b> — an isolation failure."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which SQL command undoes all changes of the current transaction?","options":["COMMIT","ROLLBACK","SAVEPOINT","GRANT"],"answer":1,"solution":["<b>ROLLBACK</b> undoes the whole transaction (ROLLBACK TO a savepoint undoes only part). COMMIT makes changes permanent; GRANT is DCL."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        // Tiny arithmetic evaluator: numbers, variables of the transaction, + - * / and brackets.
+        function evalExpr(src, vars) {
+          var toks = src.match(/\d+(?:\.\d+)?|[A-Za-z_]\w*|[-+*\/()]|\S/g) || [], p = 0;
+          function peek() { return toks[p]; }
+          function atom() {
+            var t = toks[p++];
+            if (t === undefined) throw new Error("expression ends too early");
+            if (t === "(") { var v = sum(); if (toks[p++] !== ")") throw new Error("missing )"); return v; }
+            if (t === "-") return -atom();
+            if (/^\d/.test(t)) return +t;
+            if (/^[A-Za-z_]/.test(t)) { if (!(t in vars)) throw new Error(t + " has not been read yet"); return vars[t]; }
+            throw new Error("unexpected '" + t + "'");
+          }
+          function prod() { var v = atom(); while (peek() === "*" || peek() === "/") { var o = toks[p++], r = atom(); v = o === "*" ? v * r : v / r; } return v; }
+          function sum() { var v = prod(); while (peek() === "+" || peek() === "-") { var o = toks[p++], r = prod(); v = o === "+" ? v + r : v - r; } return v; }
+          var out = sum();
+          if (p < toks.length) throw new Error("unexpected '" + toks[p] + "'");
+          return Math.round(out * 100) / 100;
+        }
+        function parseProg(text, name) {
+          var ops = [];
+          text.split(/\n/).forEach(function (line, k) {
+            var s = line.trim(), m; if (!s) return;
+            if ((m = s.match(/^read\s*\(\s*([A-Za-z_]\w*)\s*\)\s*;?$/i))) ops.push({ k: "r", x: m[1], txt: "read(" + m[1] + ")" });
+            else if ((m = s.match(/^write\s*\(\s*([A-Za-z_]\w*)\s*\)\s*;?$/i))) ops.push({ k: "w", x: m[1], txt: "write(" + m[1] + ")" });
+            else if (/^commit\s*;?$/i.test(s)) ops.push({ k: "c", txt: "commit" });
+            else if (/^(abort|rollback)\s*;?$/i.test(s)) ops.push({ k: "a", txt: "abort" });
+            else if ((m = s.match(/^([A-Za-z_]\w*)\s*:?=\s*([^;]+);?$/))) ops.push({ k: "e", x: m[1], expr: m[2].trim(), txt: m[1] + " = " + m[2].trim() });
+            else throw new Error(name + " line " + (k + 1) + ": can't read \"" + s + "\" (use read(X), X = …, write(X), commit, abort)");
+          });
+          return ops;
+        }
+        function parseInit(text) {
+          var db = {}, order = [];
+          text.split(/[,;]/).forEach(function (part) {
+            var s = part.trim(), m; if (!s) return;
+            if (!(m = s.match(/^([A-Za-z_]\w*)\s*=\s*(-?\d+(?:\.\d+)?)$/))) throw new Error("start values: write them like A=1000, B=2000");
+            if (!(m[1] in db)) order.push(m[1]); db[m[1]] = +m[2];
+          });
+          if (!order.length) throw new Error("give at least one start value, e.g. A=1000");
+          return { db: db, order: order };
+        }
+        // Run a schedule. progs = [ops of T1, ops of T2]; sched = [0,1,...] (transaction index per step); crashAfter = step number or 0.
+        function run(init, progs, sched, crashAfter, opts) {
+          var quiet = opts && opts.quiet;
+          var db = JSON.parse(JSON.stringify(init.db)), names = init.order.slice();
+          var T = progs.map(function (ops, i) { return { name: "T" + (i + 1), ops: ops, pc: 0, vars: {}, state: "not started", reads: {}, readFrom: {}, undo: [], wrote: {}, flags: [] }; });
+          var lastWriter = {}, writeLog = {}, frames = [], flags = [];
+          names.forEach(function (x) { lastWriter[x] = null; writeLog[x] = []; });
+          function stateList() { return T.map(function (t) { return t.state; }); }
+          function snap(i, msg, extra) { frames.push({ step: i, msg: msg, db: JSON.parse(JSON.stringify(db)), dirty: Object.keys(lastWriter).filter(function (x) { var w = lastWriter[x]; return w !== null && T[w].state !== "committed"; }), states: stateList(), vars: T.map(function (t) { return JSON.parse(JSON.stringify(t.vars)); }), extra: extra || null }); }
+          function flag(kind, msg) { flags.push({ kind: kind, msg: msg }); return " <b>⚠ " + kind + ":</b> " + msg; }
+          function ensureItem(x) { if (!(x in db)) { db[x] = 0; names.push(x); lastWriter[x] = null; writeLog[x] = []; } }
+          function rollback(t, why) {
+            var me = T.indexOf(t), msg = "";
+            for (var u = t.undo.length - 1; u >= 0; u--) { var e = t.undo[u]; db[e.x] = e.old; msg += " " + e.x + " back to " + e.old + ";"; if (lastWriter[e.x] === me) lastWriter[e.x] = e.prevWriter; }
+            t.state = "aborted";
+            var readers = T.filter(function (o) { return o !== t && Object.keys(o.readFrom).some(function (x) { return o.readFrom[x].indexOf(me) >= 0; }); });
+            var out = t.name + " " + why + " → <b>failed</b> → rollback:" + (msg || " nothing to undo;") + " now <b>aborted</b>.";
+            readers.forEach(function (o) { out += flag("Dirty read", o.name + " used a value written by " + t.name + ", which has now been undone — " + o.name + " worked with money that never existed" + (o.state === "committed" ? " and has already committed (not recoverable)." : " (it must be rolled back too: cascading rollback).")); });
+            return out;
+          }
+          snap(0, "Start: " + names.map(function (x) { return x + " = " + db[x]; }).join(", ") + (quiet ? "" : ". Every transaction is waiting to start."));
+          for (var i = 0; i < sched.length; i++) {
+            var t = T[sched[i]], me = sched[i], op = t.ops[t.pc], msg;
+            if (!op) throw new Error("schedule step " + (i + 1) + " asks for " + t.name + ", but " + t.name + " has no operations left");
+            if (t.state === "aborted" || t.state === "committed") throw new Error("schedule step " + (i + 1) + ": " + t.name + " has already finished (" + t.state + ")");
+            t.pc++;
+            if (t.state === "not started") t.state = "active";
+            if (op.k === "r") {
+              ensureItem(op.x);
+              var v = db[op.x], w = lastWriter[op.x];
+              msg = t.name + " reads " + op.x + " = " + v + " into its own copy.";
+              if (w !== null && w !== me && T[w].state !== "committed") msg += flag("Dirty read", t.name + " read " + op.x + " = " + v + ", written by " + T[w].name + ", which has not committed yet.");
+              if (op.x in t.reads && t.reads[op.x] !== v && !t.wrote[op.x]) msg += flag("Unrepeatable read", t.name + " read " + op.x + " before as " + t.reads[op.x] + ", now as " + v + " — someone changed it in between.");
+              t.reads[op.x] = v; t.vars[op.x] = v;
+              (t.readFrom[op.x] = t.readFrom[op.x] || []).push(w === null || w === me ? -1 : w);
+              t.readAt = t.readAt || {}; t.readAt[op.x] = writeLog[op.x].length;
+            } else if (op.k === "e") {
+              var val = evalExpr(op.expr, t.vars);
+              t.vars[op.x] = val;
+              msg = t.name + " computes " + op.x + " = " + op.expr + " = " + val + " in its own memory. The database still has " + op.x + " = " + (op.x in db ? db[op.x] : "—") + ".";
+            } else if (op.k === "w") {
+              if (!(op.x in t.vars)) throw new Error(t.name + " writes " + op.x + " but never read or computed it");
+              ensureItem(op.x);
+              var old = db[op.x];
+              t.undo.push({ x: op.x, old: old, prevWriter: lastWriter[op.x] });
+              db[op.x] = t.vars[op.x]; lastWriter[op.x] = me; t.wrote[op.x] = true;
+              msg = t.name + " writes " + op.x + ": " + old + " → " + db[op.x] + ". (Old value " + old + " saved in the undo log.)";
+              var since = t.readAt && op.x in t.readAt ? writeLog[op.x].slice(t.readAt[op.x]) : [];
+              var others = since.filter(function (k) { return k !== me; });
+              if (others.length) msg += flag("Lost update", T[others[others.length - 1]].name + "'s write of " + op.x + " is overwritten by a value " + t.name + " computed from an old read — that update is lost.");
+              writeLog[op.x].push(me);
+            } else if (op.k === "c") {
+              t.state = "committed";
+              msg = t.name + " commits: active → <b>partially committed</b> → log forced to disk → <b>committed</b>. Its changes are now permanent.";
+              var dr = Object.keys(t.readFrom).filter(function (x) { return t.readFrom[x].some(function (k) { return k >= 0 && T[k].state !== "committed"; }); });
+              if (dr.length) msg += flag("Commit before the writer", t.name + " commits after reading " + dr.join(", ") + " from a transaction that has not committed yet.");
+            } else if (op.k === "a") {
+              msg = rollback(t, "asks to abort");
+            }
+            snap(i + 1, msg);
+            if (crashAfter && i + 1 === crashAfter) {
+              var cm = "💥 <b>System crash</b> after step " + (i + 1) + ". On restart the recovery manager reads the log:";
+              T.forEach(function (o) {
+                if (o.state === "committed") cm += " " + o.name + " had committed → its changes stay (<b>durability</b>).";
+                else if (o.state === "active") cm += " " + rollback(o, "had not committed");
+              });
+              snap(i + 1, cm, "crash");
+              break;
+            }
+          }
+          T.forEach(function (o) { if (o.state === "active" && o.pc >= o.ops.length) flags.push({ kind: "No commit", msg: o.name + " ran all its operations but never committed." }); });
+          return { frames: frames, db: db, names: names, T: T, flags: flags, crashed: !!crashAfter && crashAfter <= sched.length };
+        }
+        function serialOrders(progs, which) {
+          // which = list of transaction indexes to include; returns schedules for every order of them (1 or 2 transactions)
+          var out = [];
+          function sch(order) { var s = []; order.forEach(function (i) { progs[i].forEach(function () { s.push(i); }); }); return s; }
+          if (which.length <= 1) out.push({ order: which, s: sch(which) });
+          else { out.push({ order: [0, 1], s: sch([0, 1]) }); out.push({ order: [1, 0], s: sch([1, 0]) }); }
+          return out;
+        }
+        // ENGINE END
+        var api = { evalExpr: evalExpr, parseProg: parseProg, parseInit: parseInit, run: run, serialOrders: serialOrders };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var g = "";
+            g += '<g class="tx-a" style="animation-delay:.1s"><rect x="40" y="20" width="600" height="120" rx="14" class="tx-box" style="stroke-dasharray:6 5"/><text x="56" y="42" class="tx-m">BEGIN TRANSACTION … COMMIT</text></g>';
+            g += '<g class="tx-a" style="animation-delay:.3s"><rect x="80" y="58" width="150" height="66" rx="10" class="tx-acc"/><text x="155" y="84" text-anchor="middle" class="tx-b">Account A</text><text x="155" y="108" text-anchor="middle" class="tx-s">₹1000 → ₹500</text></g>';
+            g += '<g class="tx-a" style="animation-delay:.5s"><rect x="450" y="58" width="150" height="66" rx="10" class="tx-acc"/><text x="525" y="84" text-anchor="middle" class="tx-b">Account B</text><text x="525" y="108" text-anchor="middle" class="tx-s">₹2000 → ₹2500</text></g>';
+            g += '<g class="tx-move"><circle cx="255" cy="91" r="20" class="tx-coin"/><text x="255" y="95" text-anchor="middle" class="tx-coin-t">₹500</text></g>';
+            var L = [["A", "Atomicity", "all or nothing"], ["C", "Consistency", "A + B stays 3000"], ["I", "Isolation", "as if alone"], ["D", "Durability", "survives crashes"]];
+            L.forEach(function (l, i) {
+              var x = 40 + i * 152;
+              g += '<g class="tx-a" style="animation-delay:' + (1 + i * 0.3) + 's"><rect x="' + x + '" y="158" width="140" height="74" rx="10" class="tx-box"/><text x="' + (x + 70) + '" y="186" text-anchor="middle" class="tx-b">' + l[1] + '</text><text x="' + (x + 70) + '" y="212" text-anchor="middle" class="tx-m">' + l[2] + "</text></g>";
+            });
+            document.getElementById("tx-hero").innerHTML += g;
+          })();
+
+          // ---- state diagram ----
+          (function () {
+            var N = { act: [80, 105, "Active"], pc: [260, 45, "Partially committed"], com: [470, 45, "Committed"], fail: [260, 165, "Failed"], ab: [470, 165, "Aborted"], term: [620, 105, "Terminated"] };
+            var g = '<defs><marker id="tx-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>';
+            function arrow(a, b, label, dy) {
+              var A = N[a], B = N[b], x1 = A[0] + (B[0] > A[0] ? 62 : B[0] < A[0] ? -62 : 0), x2 = B[0] - (B[0] > A[0] ? 62 : B[0] < A[0] ? -62 : 0);
+              var y1 = A[1] + (B[0] === A[0] ? (B[1] > A[1] ? 20 : -20) : 0), y2 = B[1] - (B[0] === A[0] ? (B[1] > A[1] ? 20 : -20) : 0);
+              if (b === "term") x2 = B[0] - 56;
+              g += '<path d="M' + x1 + " " + y1 + " L" + x2 + " " + y2 + '" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#tx-ar)"/>';
+              g += '<text x="' + ((x1 + x2) / 2) + '" y="' + ((y1 + y2) / 2 + (dy || -6)) + '" text-anchor="middle" class="tx-m">' + label + "</text>";
+            }
+            arrow("act", "pc", "last operation", -10); arrow("pc", "com", "log on disk"); arrow("act", "fail", "error / abort", 18); arrow("pc", "fail", "failure", 4);
+            arrow("fail", "ab", "rollback", -8); arrow("com", "term", ""); arrow("ab", "term", "");
+            Object.keys(N).forEach(function (k) { var n = N[k], w = k === "pc" ? 150 : 110; g += '<rect x="' + (n[0] - w / 2) + '" y="' + (n[1] - 20) + '" width="' + w + '" height="40" rx="20" class="' + (k === "com" || k === "act" ? "tx-acc" : "tx-box") + '"/><text x="' + n[0] + '" y="' + (n[1] + 5) + '" text-anchor="middle" class="tx-s" style="font-weight:600">' + n[2] + "</text>"; });
+            document.getElementById("tx-states").innerHTML += g;
+          })();
+
+          // ---- lab ----
+          var PRE = {
+            tr: { init: "A=1000, B=2000", t1: "read(A)\nA = A - 500\nwrite(A)\nread(B)\nB = B + 500\nwrite(B)\ncommit", t2: "", sch: "1 1 1 1 1 1 1", crash: 0 },
+            crash: { init: "A=1000, B=2000", t1: "read(A)\nA = A - 500\nwrite(A)\nread(B)\nB = B + 500\nwrite(B)\ncommit", t2: "", sch: "1 1 1 1 1 1 1", crash: 3 },
+            dur: { init: "A=1000, B=2000", t1: "read(A)\nA = A - 500\nwrite(A)\nread(B)\nB = B + 500\nwrite(B)\ncommit", t2: "read(B)\nB = B + 100\nwrite(B)\ncommit", sch: "1 1 1 1 1 1 1 2 2 2", crash: 10 },
+            lost: { init: "A=100", t1: "read(A)\nA = A + 200\nwrite(A)\ncommit", t2: "read(A)\nA = A + 300\nwrite(A)\ncommit", sch: "1 2 1 1 1 2 2 2", crash: 0 },
+            dirty: { init: "A=50", t1: "read(A)\nA = A + 100\nwrite(A)\nabort", t2: "read(A)\ncommit", sch: "1 1 1 2 2 1", crash: 0 },
+            unrep: { init: "A=10", t1: "read(A)\nread(A)\ncommit", t2: "read(A)\nA = A + 10\nwrite(A)\ncommit", sch: "1 2 2 2 2 1 1", crash: 0 },
+            g25: { init: "A=11000, B=0", t1: "read(A)\nA = A - 10000\nwrite(A)\nread(B)\nB = B + 10000\nwrite(B)\ncommit", t2: "read(A)\nA = A - 10000\nwrite(A)\nread(B)\nB = B + 10000\nwrite(B)\ncommit", sch: "1 2 1 1 1 1 1 1 2 2 2 2 2 2", crash: 0 }
+          };
+          var $ = function (id) { return document.getElementById(id); };
+          var sim = null, st = null;
+
+          function progsFromUI() {
+            var p = [parseProg($("tx-t1").value, "T1")];
+            if ($("tx-t2").value.trim()) p.push(parseProg($("tx-t2").value, "T2"));
+            if (!p[0].length) throw new Error("T1 has no operations");
+            return p;
+          }
+          function fillCrash(n, keep) {
+            var sel = $("tx-crash"), h = '<option value="0">no crash</option>';
+            for (var i = 1; i <= n; i++) h += '<option value="' + i + '">' + i + "</option>";
+            sel.innerHTML = h; sel.value = keep && keep <= n ? String(keep) : "0";
+          }
+          function serialText(order, progs) { return order.map(function (i) { return progs[i].map(function () { return i + 1; }).join(" "); }).join(" "); }
+
+          function build() {
+            $("tx-err").textContent = "";
+            try {
+              var init = parseInit($("tx-init").value), progs = progsFromUI();
+              var sched = $("tx-sch").value.trim().split(/[\s,]+/).filter(Boolean).map(function (s) {
+                if (!/^[12]$/.test(s) || +s > progs.length) throw new Error("schedule: use only " + (progs.length > 1 ? "1 and 2" : "1") + ", one per operation");
+                return +s - 1;
+              });
+              var need = progs.reduce(function (a, p) { return a + p.length; }, 0);
+              var crash = +$("tx-crash").value || 0;
+              var R = run(init, progs, sched, crash);
+              if (!R.crashed && sched.length !== need) throw new Error("schedule has " + sched.length + " steps but the transactions have " + need + " operations in total");
+              // serial comparison over the transactions that committed in this run
+              var committed = R.T.map(function (t, i) { return t.state === "committed" ? i : -1; }).filter(function (i) { return i >= 0; });
+              var serial = [];
+              if (committed.length) {
+                var sub = committed.map(function (i) { return progs[i]; });
+                serialOrders(sub, committed.map(function (_, k) { return k; })).forEach(function (o) {
+                  var r = run(init, sub, o.s, 0, { quiet: true });
+                  serial.push({ order: o.order.map(function (k) { return "T" + (committed[k] + 1); }).join(" → "), db: r.db });
+                });
+              }
+              sim = { R: R, init: init, progs: progs, sched: sched, crash: crash, serial: serial };
+              fillCrash(sched.length, crash);
+              drawOps(0);
+              st.reset();
+            } catch (e) { sim = null; $("tx-err").textContent = "✗ " + e.message; drawOps(0); st.reset(); }
+          }
+          function drawOps(k) {
+            var box = $("tx-ops");
+            if (!sim) { box.innerHTML = ""; return; }
+            var pcs = [0, 0], h = "";
+            sim.sched.forEach(function (ti, i) {
+              var op = sim.progs[ti][pcs[ti]++];
+              var cls = "tx-op" + (ti === 1 ? " t2" : "") + (i < k - 1 ? " done" : "") + (i === k - 1 ? " now" : "") + (i >= sim.R.frames.length - 1 && sim.R.crashed ? " done" : "");
+              h += '<span class="' + cls + '">' + (i + 1) + "·T" + (ti + 1) + " " + esc(op ? op.txt : "?") + "</span>";
+              if (sim.crash && i + 1 === sim.crash) h += '<span class="tx-op crash">💥 crash</span>';
+            });
+            box.innerHTML = h;
+          }
+          function render(k) {
+            var log = $("tx-log"), ver = $("tx-verdict");
+            if (!sim) { $("tx-db").innerHTML = ""; $("tx-st").innerHTML = ""; log.innerHTML = "Fix the error above, then press <b>Load into player</b>."; ver.innerHTML = ""; return; }
+            var f = sim.R.frames[k];
+            drawOps(k);
+            $("tx-db").innerHTML = sim.R.names.map(function (x) {
+              var d = f.dirty.indexOf(x) >= 0;
+              return '<div class="tx-item' + (d ? " dirty" : "") + '">' + esc(x) + "<b>" + (x in f.db ? f.db[x] : "—") + "</b>" + (d ? "<small>uncommitted</small>" : "<small>&nbsp;</small>") + "</div>";
+            }).join("") + '<div class="tx-item">sum<b>' + sim.R.names.reduce(function (a, x) { return a + (f.db[x] || 0); }, 0) + "</b><small>&nbsp;</small></div>";
+            $("tx-st").innerHTML = f.states.map(function (s, i) {
+              var vars = Object.keys(f.vars[i]).map(function (x) { return x + "=" + f.vars[i][x]; }).join(", ");
+              return "<div><b>T" + (i + 1) + "</b><span class=\"tx-chip " + s.split(" ")[0] + "\">" + s + "</span><span class=\"tx-m\" style=\"font-size:.82rem;color:var(--muted)\">" + (vars ? "own copy: " + esc(vars) : "") + "</span></div>";
+            }).join("");
+            log.innerHTML = (k === 0 && !f.extra ? "" : "<b>Step " + f.step + ":</b> ") + f.msg;
+            var last = k === sim.R.frames.length - 1;
+            ver.innerHTML = last ? verdict() : "<div class=\"tx-m\" style=\"color:var(--muted)\">Step to the end for the ACID verdict.</div>";
+          }
+          function verdict() {
+            var R = sim.R, h = [], init = sim.init;
+            var sum0 = init.order.reduce(function (a, x) { return a + init.db[x]; }, 0), sum1 = R.names.reduce(function (a, x) { return a + R.db[x]; }, 0);
+            var anyCommit = R.T.some(function (t) { return t.state === "committed"; });
+            var aborted = R.T.filter(function (t) { return t.state === "aborted"; }).map(function (t) { return t.name; });
+            var kinds = R.flags.map(function (f) { return f.kind; });
+            h.push("<div><b>Atomicity:</b> " + (aborted.length ? "<span class=\"tx-ok\">✓</span> " + aborted.join(", ") + " left no trace — rolled back completely." : R.T.every(function (t) { return t.state === "committed"; }) ? "<span class=\"tx-ok\">✓</span> every transaction finished all its steps and committed." : "<span class=\"tx-bad\">?</span> a transaction is still active (no commit) — its changes are not final.") + "</div>");
+            h.push("<div><b>Sum of all items:</b> " + sum0 + " → " + sum1 + (sum0 === sum1 ? " <span class=\"tx-ok\">(unchanged)</span>" : " <span class=\"tx-m\" style=\"color:var(--muted)\">(changed — fine for a deposit, a broken rule for a transfer)</span>") + "</div>");
+            if (sim.serial.length) {
+              var match = sim.serial.filter(function (s) { return R.names.every(function (x) { return (s.db[x] || 0) === R.db[x]; }); });
+              var show = sim.serial.map(function (s) { return s.order + " gives " + R.names.map(function (x) { return x + "=" + (s.db[x] || 0); }).join(", "); }).join("; ");
+              var probs = kinds.filter(function (k, i) { return kinds.indexOf(k) === i && k !== "No commit"; });
+              var finalTxt = R.names.map(function (x) { return x + "=" + R.db[x]; }).join(", ");
+              h.push("<div><b>Isolation:</b> " + (!match.length ? "<span class=\"tx-bad\">✗</span> final " + finalTxt + " matches <b>no</b> serial order (" + show + ")." + (probs.length ? " Problems seen: " + probs.join(", ") + "." : "")
+                : probs.length ? "<span class=\"tx-bad\">✗</span> the final values happen to equal the serial order " + match[0].order + ", but during the run a transaction saw data no serial order would show it: " + probs.join(", ") + "."
+                : "<span class=\"tx-ok\">✓</span> final database equals the serial order " + match[0].order + ".") + "</div>");
+            } else if (kinds.length) h.push("<div><b>Isolation:</b> <span class=\"tx-bad\">✗</span> " + kinds.filter(function (k, i) { return kinds.indexOf(k) === i; }).join(", ") + ".</div>");
+            h.push("<div><b>Durability:</b> " + (R.crashed ? (anyCommit ? "<span class=\"tx-ok\">✓</span> the crash did not touch committed work." : "nothing had committed, so nothing had to survive.") : anyCommit ? "committed changes are permanent — crash after the commit step to see them survive." : "nothing committed.") + "</div>");
+            return h.join("");
+          }
+
+          function load(k) {
+            var p = PRE[k];
+            $("tx-init").value = p.init; $("tx-t1").value = p.t1; $("tx-t2").value = p.t2; $("tx-sch").value = p.sch;
+            fillCrash(p.sch.split(/\s+/).length, p.crash);
+            build();
+          }
+          st = new CS.Stepper($("tx-step"), { total: function () { return sim ? sim.R.frames.length - 1 : 0; }, render: render, speed: 1100 });
+          load("tr");
+          $("tx-pre").addEventListener("change", function () { load(this.value); });
+          $("tx-run").addEventListener("click", build);
+          $("tx-crash").addEventListener("change", build);
+          function serialBtn(order) {
+            try { var progs = progsFromUI(); if (progs.length < 2) order = [0]; $("tx-sch").value = serialText(order, progs); fillCrash($("tx-sch").value.split(/\s+/).length, 0); build(); }
+            catch (e) { $("tx-err").textContent = "✗ " + e.message; }
+          }
+          $("tx-s12").addEventListener("click", function () { serialBtn([0, 1]); });
+          $("tx-s21").addEventListener("click", function () { serialBtn([1, 0]); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

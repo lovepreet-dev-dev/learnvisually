@@ -441,8 +441,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "transactions-acid",
    "title": "Transactions & ACID",
-   "summary": "",
-   "built": false
+   "summary": "Run two transfers step by step, crash the system anywhere and watch atomicity, consistency, isolation and durability hold or break (lost update, dirty read).",
+   "built": true
   },
   {
    "subject": "dbms",
