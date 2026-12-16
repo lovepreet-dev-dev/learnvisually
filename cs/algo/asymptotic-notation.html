@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asymptotic Notation — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Big-O, Omega and Theta made visual: plot f and g, find c and n₀ yourself and test the bound step by step — with every GATE question on asymptotic notation (2000–2026)." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/asymptotic-notation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Asymptotic Notation — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Big-O, Omega and Theta made visual: plot f and g, find c and n₀ yourself and test the bound step by step — with every GATE question on asymptotic notation (2000–2026)." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/asymptotic-notation.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Asymptotic Notation — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Big-O, Omega and Theta made visual: plot f and g, find c and n₀ yourself and test the bound step by step — with every GATE question on asymptotic notation (2000–2026)." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217h"></script>
+    <script defer src="../../cs/data/pyq/algo/asymptotic-notation.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .an-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .an-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .an-row input[type=text] { width: 13em; max-width: 100%; font-family: var(--mono); }
+      .an-row input[type=number] { width: 5.5em; }
+      .an-row select { width: auto; min-width: 12em; max-width: 100%; }
+      .an-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .an-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .an-verdict { font-weight: 700; margin: 8px 0; }
+      .an-verdict .ok { color: var(--ok); } .an-verdict .bad { color: var(--danger); }
+      .an-plot { width: 100%; height: auto; display: block; background: var(--surface-sunk); border-radius: 10px; }
+      .an-plot text { fill: var(--muted); font-family: var(--mono); font-size: 11px; }
+      .an-f { stroke: var(--c-b); stroke-width: 2.4; fill: none; }
+      .an-g { stroke: var(--c-a); stroke-width: 2; fill: none; }
+      .an-g2 { stroke: var(--c-c); stroke-width: 2; fill: none; stroke-dasharray: 6 4; }
+      .an-ax { stroke: var(--c-axis); stroke-width: 1; }
+      .an-n0 { stroke: var(--warm); stroke-dasharray: 4 4; stroke-width: 1.5; }
+      .an-bad { fill: var(--danger); } .an-dot { fill: var(--ink); }
+      .an-key { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--muted); margin: 6px 0 10px; }
+      .an-key i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; border-radius: 2px; }
+      .an-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .an-tab th, .an-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .an-tab th { color: var(--muted); font-weight: 600; }
+      /* hero */
+      .hx-line { fill: none; stroke-width: 3; stroke-dasharray: 900; stroke-dashoffset: 900; animation: hxDraw 2.2s ease forwards; }
+      .hx-f { stroke: var(--c-b); animation-delay: .9s; } .hx-c2 { stroke: var(--c-c); } .hx-c1 { stroke: var(--c-a); animation-delay: .4s; }
+      .hx-band { fill: var(--accent-soft); opacity: 0; animation: hxIn .8s ease 2.6s forwards; }
+      .hx-lbl { opacity: 0; animation: hxIn .6s ease forwards; }
+      .hx-n0 { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 5 5; opacity: 0; animation: hxIn .6s ease 2.9s forwards; }
+      @keyframes hxDraw { to { stroke-dashoffset: 0; } }
+      @keyframes hxIn { to { opacity: 1; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="asymptotic-notation">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 1</div>
+        <h1>Asymptotic Notation</h1>
+        <p class="page-lead">Big-O, Ω and Θ describe how fast an algorithm's work grows as the input grows — without caring about the machine. Plot two functions, find the constants c and n₀ yourself, and see exactly when a bound holds.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine booking a cab</h2>
+            <div class="cs-story">
+              <p>You book a cab and the app shows one of three messages. "Arrives in <b>at most</b> 12 minutes." "At least 5 minutes away." "Arrives in 8–10 minutes."</p>
+              <p>The first is a promise from above, the second a promise from below, the third squeezes the time from both sides. The last one is the most useful — but the first one is the one apps show most, because it is a guarantee.</p>
+              <p>Algorithms get the same three kinds of promise about their running time f(n): <b>O</b> (at most, up to a constant), <b>Ω</b> (at least) and <b>Θ</b> (both). And just like the cab app ignores whether you have a fast or slow phone, these notations ignore the speed of the computer — they only care about how the work grows as n grows.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 290" role="img" aria-labelledby="an-hero-t">
+                <title id="an-hero-t">Three curves against input size n: c2 times g of n on top, f of n in the middle, c1 times g of n at the bottom. To the left of a dashed line at n0 the curve f wanders outside; to the right of n0 it always stays between the two others.</title>
+                <path class="hx-band" d="M250 162 C 380 140 520 96 640 52 L 640 168 C 520 196 380 222 250 236 Z" />
+                <line class="an-ax" x1="50" y1="260" x2="660" y2="260" /><line class="an-ax" x1="50" y1="20" x2="50" y2="260" />
+                <text x="652" y="280" text-anchor="end" style="fill:var(--muted);font-size:13px">n →</text>
+                <text x="24" y="30" style="fill:var(--muted);font-size:13px">time</text>
+                <path class="hx-line hx-c2" d="M60 214 C 200 186 380 140 520 96 S 620 62 640 52" />
+                <path class="hx-line hx-c1" d="M60 252 C 200 244 380 222 520 196 S 620 172 640 168" />
+                <path class="hx-line hx-f" d="M60 170 C 100 120 140 250 190 236 S 230 150 250 200 S 400 170 470 158 S 600 120 640 112" />
+                <line class="hx-n0" x1="250" y1="20" x2="250" y2="260" />
+                <text class="hx-lbl" x="256" y="40" style="animation-delay:3s;fill:var(--warm);font-weight:700">n₀</text>
+                <text class="hx-lbl" x="560" y="62" style="animation-delay:.6s;fill:var(--c-c);font-weight:700">c₂·g(n)</text>
+                <text class="hx-lbl" x="560" y="138" style="animation-delay:1.8s;fill:var(--c-b);font-weight:700">f(n)</text>
+                <text class="hx-lbl" x="560" y="206" style="animation-delay:1.2s;fill:var(--c-a);font-weight:700">c₁·g(n)</text>
+                <text class="hx-lbl" x="70" y="282" style="animation-delay:3.2s;font-size:13px">before n₀: anything goes</text>
+                <text class="hx-lbl" x="300" y="282" style="animation-delay:3.4s;font-size:13px">from n₀ on: f stays inside the band → f(n) = Θ(g(n))</text>
+              </svg>
+              <figcaption>Keep only the top curve and you have <b>O</b> (f ≤ c₂·g). Keep only the bottom one and you have <b>Ω</b> (f ≥ c₁·g). Both at once is <b>Θ</b>. Small n never matter — only "from n₀ onwards".</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-bounds">
+            <h2>Lab — Find c and n₀ yourself</h2>
+            <p>Type two functions of n (or load an example). Choose which bound to prove, set the constants, then step through the checkpoints: each one tests the inequality at a real n. The verdict below compares f and g as far as n = 2²⁰⁰ (as far as the numbers stay precise), far past anything a plot can show.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="an-row">
+                <label>Example <select id="an-pre" style="flex:1 1 220px;min-width:0"></select></label>
+              </div>
+              <div class="an-row">
+                <label>f(n) = <input type="text" id="an-f" spellcheck="false" autocomplete="off" aria-label="f of n"></label>
+                <label>g(n) = <input type="text" id="an-g" spellcheck="false" autocomplete="off" aria-label="g of n"></label>
+              </div>
+              <div class="an-row">
+                <label>Prove <select id="an-mode"><option value="O">f = O(g): f ≤ c·g</option><option value="W">f = Ω(g): f ≥ c·g</option><option value="T">f = Θ(g): c₁·g ≤ f ≤ c₂·g</option></select></label>
+                <label id="an-c1w">c₁ <input type="number" id="an-c1" step="any" min="0" value="3"></label>
+                <label><span id="an-cl">c₂</span> <input type="number" id="an-c" step="any" min="0" value="4"></label>
+                <label>n₀ <input type="number" id="an-n0" step="1" min="2" value="2"></label>
+                <label>plot up to n = <select id="an-N" style="min-width:5em"><option>16</option><option selected>64</option><option>256</option><option>1024</option></select></label>
+                <button type="button" id="an-find">Find c, n₀ for me</button>
+              </div>
+              <p style="font-size:.85rem;color:var(--muted);margin:0 0 8px">Allowed: numbers, n, e, + − * / ^, !, log (base 2), ln, sqrt, lglg (= log log n), brackets. "3n" and "n log n" work; <code>log n^2</code> means (log n)².</p>
+              <p class="an-err" id="an-err" aria-live="polite"></p>
+              <div class="an-key"><span><i style="background:var(--c-b)"></i>f(n)</span><span><i style="background:var(--c-a)"></i><span id="an-k1">c·g(n)</span></span><span id="an-k2w"><i style="background:var(--c-c)"></i>c₂·g(n)</span><span><i style="background:var(--warm)"></i>n₀</span><span>y-axis: log scale</span></div>
+              <div class="cs-scroll"><svg class="an-plot" id="an-plot" viewBox="0 0 640 300" role="img" aria-label="Plot of f and c times g against n"></svg></div>
+              <p class="an-verdict" id="an-verdict" aria-live="polite"></p>
+              <div id="an-step"></div>
+              <div class="cs-log" id="an-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Growth, not seconds</h3><p>We count how the work grows with the input size n. Seconds depend on the machine and compiler; growth does not. "Doubling n quadruples the work" is a fact about the algorithm.</p></div>
+              <div class="cs-idea"><h3>2 · Big-O = upper bound</h3><p>f(n) = O(g(n)) if some constants c &gt; 0 and n₀ exist with f(n) ≤ c·g(n) for every n ≥ n₀. Think "f ≤ g", ignoring constant factors and small n.</p></div>
+              <div class="cs-idea"><h3>3 · Ω = lower bound, Θ = both</h3><p>Ω flips the inequality: f(n) ≥ c·g(n). Θ needs both: c₁·g(n) ≤ f(n) ≤ c₂·g(n). So f = Θ(g) exactly when f = O(g) and f = Ω(g).</p></div>
+              <div class="cs-idea"><h3>4 · Constants must be constants</h3><p>c, c₁, c₂ and n₀ are fixed numbers. They may not depend on n — with "c = n" you could prove n² = O(n), which is false.</p></div>
+              <div class="cs-idea"><h3>5 · Little o and ω are strict</h3><p>f = o(g) means f grows strictly slower: f/g → 0. f = ω(g) means f/g → ∞. There is no "little Θ". n = o(n²), but n² is not o(n²).</p></div>
+              <div class="cs-idea"><h3>6 · Properties like ≤, = and ≥</h3><p>O, Ω, Θ are reflexive (f = O(f)); o and ω are not (5 &lt; 5 is false). Only Θ is symmetric. All five are transitive. f = O(g) ⇔ g = Ω(f).</p></div>
+              <div class="cs-idea"><h3>7 · Best, worst, average</h3><p>Cases pick an <b>input</b> (sorted, reversed, random). O/Ω/Θ bound a <b>function</b>. "Worst case of quick sort is Θ(n²)" uses both ideas at once.</p></div>
+            </div>
+            <h3 style="margin-top:26px">The limit test — the fastest way to decide</h3>
+            <div class="cs-scroll">
+              <table class="an-tab">
+                <tr><th>lim f(n)/g(n) as n → ∞</th><th>Conclusion</th><th>Example</th></tr>
+                <tr><td>0</td><td>f = o(g), so also f = O(g)</td><td>n / n² → 0</td></tr>
+                <tr><td>a constant 0 &lt; L &lt; ∞</td><td>f = Θ(g)</td><td>(3n + 2) / n → 3</td></tr>
+                <tr><td>∞</td><td>f = ω(g), so also f = Ω(g)</td><td>2ⁿ / n¹⁰⁰ → ∞</td></tr>
+                <tr><td>no limit (keeps swinging)</td><td>maybe neither — compare directly</td><td>n vs n^(1+sin n) (GATE 2015)</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — show 3n + 2 = Θ(n)</h3>
+            <div class="cs-story">
+              <p><b>Upper:</b> 3n + 2 ≤ 4n exactly when n ≥ 2. So c₂ = 4, n₀ = 2.</p>
+              <p><b>Lower:</b> 3n + 2 ≥ 3n for every n ≥ 1. So c₁ = 3.</p>
+              <p>Both hold for n ≥ 2, so 3n + 2 = Θ(n). Load "3n + 2 vs n" in the lab: with c₂ = 4 and n₀ = 2 every checkpoint passes; drop n₀ to 1 and the first checkpoint fails (3·1 + 2 = 5 &gt; 4).</p>
+            </div>
+            <h3 style="margin-top:26px">Average case in one line</h3>
+            <p>Average time = Σ Tᵢ·Pᵢ over all input classes: time of each kind of input × its probability. Linear search with the key equally likely in each of n places: (1 + 2 + … + n)/n = (n + 1)/2 comparisons — still Θ(n).</p>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A program that takes 1 second on 1,000 records might take 17 minutes or 0.01 seconds on a million — it depends on growth, not on today's timing. Asymptotic notation lets you predict that before you deploy.</div>
+              <div><b>Practical use</b>Choosing between two designs: an O(n²) duplicate check is fine for a class list of 60 students and hopeless for 10 crore Aadhaar records, where an O(n log n) sort or an O(n) hash set is needed.</div>
+              <div><b>In a real system</b>The C++ standard requires <code>std::sort</code> to make O(n log n) comparisons. Redis documents a time complexity for every command (GET is O(1), ZADD is O(log N)). Python's documentation lists list/dict operation costs so programmers can reason in Big-O.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Letting a constant depend on n.</b> The notes once wrote "c₁ = 1000 + n, c₂ = 2n" next to the Θ graph. Constants must be fixed numbers, or the definition proves nothing.</li>
+              <li><b>Thinking O means "worst case".</b> O is an upper bound on a function. You can write "the best case of insertion sort is O(n)".</li>
+              <li><b>Giving a loose bound when the tight one is asked.</b> n² + n = O(n³) is true but useless; the tightest is O(n²) (and in fact Θ(n²)).</li>
+              <li><b>Moving a constant into the exponent.</b> 2ⁿ⁺¹ = 2·2ⁿ = O(2ⁿ), but 2²ⁿ = 4ⁿ is not O(2ⁿ) (GATE 2003).</li>
+              <li><b>Assuming any two functions compare.</b> n and n^(1+sin n) are neither O nor Ω of each other (GATE 2015).</li>
+              <li><b>Saying f = o(f).</b> Little-o is strict, so it is never reflexive.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>O: f ≤ c·g · Ω: f ≥ c·g · Θ: c₁·g ≤ f ≤ c₂·g — all for n ≥ n₀, with fixed constants.</li>
+              <li>Limit f/g: 0 → o, constant → Θ, ∞ → ω.</li>
+              <li>Reflexive: O Ω Θ · Symmetric: Θ only · Transitive: all · f = O(g) ⇔ g = Ω(f).</li>
+              <li>Drop constants and lower-order terms; constants in exponents do matter.</li>
+              <li>Worst/best/average pick an input; O/Ω/Θ bound a function. Average = Σ Tᵢ·Pᵢ.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"For f(n) = 5n² − 3n + 7, which constants prove f(n) = Θ(n²)?","options":["c₁ = 4, c₂ = 5, n₀ = 3","c₁ = 5, c₂ = 5, n₀ = 1","c₁ = 4, c₂ = 5, n₀ = 1","c₁ = 6, c₂ = 7, n₀ = 3"],"answer":0,"solution":["Lower: 5n² − 3n + 7 ≥ 4n² ⇔ n² − 3n + 7 ≥ 0, true for every n (its discriminant is negative).","Upper: 5n² − 3n + 7 ≤ 5n² ⇔ 7 ≤ 3n ⇔ n ≥ 3. So n₀ = 3 (at n = 1 the upper bound fails: 9 &gt; 5)."]},
+ {"exam":"Practice","label":"Practice","q":"Which one is FALSE?","options":["2ⁿ⁺¹ = O(2ⁿ)","log(n!) = Θ(n log n)","2²ⁿ = O(2ⁿ)","n = o(n²)"],"answer":2,"solution":["2²ⁿ = 4ⁿ and 4ⁿ/2ⁿ = 2ⁿ → ∞, so it is not O(2ⁿ).","2ⁿ⁺¹ = 2·2ⁿ (constant 2); log(n!) lies between (n/2)log(n/2) and n log n; n/n² → 0."]},
+ {"exam":"Practice","label":"Practice","q":"Which of these is NOT O(n²)?","options":["15n² + 7","n^1.98","n³ / √n","2²⁰ · n"],"answer":2,"solution":["n³/√n = n^2.5, which grows faster than n².","2²⁰·n is a (huge) constant times n, still O(n)."]},
+ {"exam":"Practice","label":"Practice","q":"A key is present in a list of n items with probability ½, and if present it is equally likely to be at any position. Average number of comparisons of linear search?","options":["(n + 1)/2","n","(3n + 1)/4","n/4"],"answer":2,"solution":["Present (prob ½): average (n + 1)/2 comparisons. Absent (prob ½): all n.","½·(n + 1)/2 + ½·n = (n + 1 + 2n)/4 = (3n + 1)/4."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which notation gives a tight bound — both an upper and a lower bound — on a function?","options":["Big-O","Big-Omega","Theta","Little-o"],"answer":2,"solution":["Θ sandwiches f between c₁·g and c₂·g. O gives only the upper side, Ω only the lower side, o a strict upper bound."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          // ---- safe expression engine: parses a tiny maths language, never uses eval ----
+          // grammar: expr = term (+|- term)* ; term = pow (*|/ pow)* ; pow = post (^ pow)? ; post = prim !? ;
+          // prim = number | n | e | (expr) | log|ln|sqrt|lglg  prim ; values are kept as log2(value) so n can be 2^200.
+          function parse(src) {
+            var s = String(src).replace(/\s+/g, " ").trim(), i = 0;
+            if (!s) throw new Error("empty expression");
+            if (s.length > 80) throw new Error("keep it under 80 characters");
+            function sp() { while (s[i] === " ") i++; }
+            function peek(t) { sp(); return s.substr(i, t.length) === t; }
+            function eat(t) { if (peek(t)) { i += t.length; return true; } return false; }
+            function expr() { var a = term(); for (;;) { if (eat("+")) a = { k: "+", a: a, b: term() }; else if (eat("-")) a = { k: "-", a: a, b: term() }; else return a; } }
+            function term() { var a = pw(); for (;;) { if (eat("*")) a = { k: "*", a: a, b: pw() }; else if (eat("/")) a = { k: "/", a: a, b: pw() }; else if (startsPrim()) a = { k: "*", a: a, b: pw() }; else return a; } }
+            function startsPrim() { sp(); return /^([0-9.(]|n\b|e\b|log|ln|sqrt|lglg)/.test(s.slice(i)); }
+            function pw() { var a = post(); if (eat("^")) return { k: "^", a: a, b: pw() }; return a; }
+            function post() { var a = prim(); if (eat("!")) a = { k: "!", a: a }; return a; }
+            function prim() {
+              sp(); var m;
+              if (eat("(")) { var x = expr(); if (!eat(")")) throw new Error("missing )"); return x; }
+              if ((m = /^[0-9]*\.?[0-9]+/.exec(s.slice(i)))) { i += m[0].length; var v = parseFloat(m[0]); if (!(v > 0)) throw new Error("numbers must be > 0"); return { k: "c", v: v }; }
+              var fns = ["lglg", "log", "ln", "sqrt"];
+              for (var f = 0; f < fns.length; f++) if (eat(fns[f])) return { k: fns[f], a: prim() };
+              if (/^n\b/.test(s.slice(i))) { i++; return { k: "n" }; }
+              if (/^e\b/.test(s.slice(i))) { i++; return { k: "c", v: Math.E }; }
+              throw new Error("can't read '" + s.slice(i, i + 6) + "'");
+            }
+            var t = expr(); sp();
+            if (i < s.length) throw new Error("unexpected '" + s.slice(i, i + 6) + "'");
+            return t;
+          }
+          var LN2 = Math.LN2;
+          function lgFact(x) { // log2(x!) — exact for small x, Stirling for large
+            if (x < 0) return NaN;
+            if (x < 30 && Math.abs(x - Math.round(x)) < 1e-9) { var s = 0; for (var k = 2; k <= Math.round(x); k++) s += Math.log2(k); return s; }
+            var y = x + 1; return ((y - 0.5) * Math.log(y) - y + 0.5 * Math.log(2 * Math.PI) + 1 / (12 * y)) / LN2;
+          }
+          function addL(a, b) { var hi = Math.max(a, b), lo = Math.min(a, b); return hi === -Infinity ? -Infinity : hi + Math.log2(1 + Math.pow(2, lo - hi)); }
+          // L(t, ln) = log2 of the value of t at n = 2^ln
+          function L(t, ln) {
+            switch (t.k) {
+              case "c": return Math.log2(t.v);
+              case "n": return ln;
+              case "+": return addL(L(t.a, ln), L(t.b, ln));
+              case "-": { var a = L(t.a, ln), b = L(t.b, ln); return a > b ? a + Math.log2(1 - Math.pow(2, b - a)) : NaN; }
+              case "*": return L(t.a, ln) + L(t.b, ln);
+              case "/": return L(t.a, ln) - L(t.b, ln);
+              case "^": return L(t.a, ln) * Math.pow(2, L(t.b, ln));
+              case "!": return lgFact(Math.pow(2, L(t.a, ln)));
+              case "log": { var x = L(t.a, ln); return x > 0 ? Math.log2(x) : NaN; }
+              case "ln": { var y = L(t.a, ln); return y > 0 ? Math.log2(y * LN2) : NaN; }
+              case "lglg": { var z = L(t.a, ln); return z > 1 ? Math.log2(Math.log2(z)) : NaN; }
+              case "sqrt": return L(t.a, ln) / 2;
+            }
+            return NaN;
+          }
+          function fmtL(l) { // show a value given its log2
+            if (isNaN(l)) return "undefined";
+            if (l === -Infinity) return "0";
+            if (Math.abs(l) < 40) { var v = Math.pow(2, l); return v >= 1e6 || v < 1e-3 ? v.toExponential(2) : String(+v.toPrecision(4)); }
+            var d = l * Math.log10(2); return "≈ 10^" + (d >= 1e6 ? d.toExponential(2) : d.toFixed(1));
+          }
+
+          var PRE = [
+            { t: "3n + 2 vs n (worked example)", f: "3n+2", g: "n", m: "T", c1: 3, c: 4, n0: 2 },
+            { t: "5n² − 3n + 7 vs n² (practice)", f: "5n^2-3n+7", g: "n^2", m: "T", c1: 4, c: 5, n0: 3 },
+            { t: "n² vs n — is n² = O(n)?", f: "n^2", g: "n", m: "O", c: 100, n0: 2 },
+            { t: "2^(n+1) vs 2^n (GATE 2003)", f: "2^(n+1)", g: "2^n", m: "O", c: 2, n0: 2 },
+            { t: "2^(2n) vs 2^n (GATE 2003)", f: "2^(2n)", g: "2^n", m: "O", c: 1000, n0: 2 },
+            { t: "(log n)³ vs √n — the late crossover", f: "(log n)^3", g: "sqrt(n)", m: "O", c: 1, n0: 2 },
+            { t: "n² log n vs n (log n)^10 (GATE 2001)", f: "n (log n)^10", g: "n^2 log n", m: "O", c: 1, n0: 2 },
+            { t: "3n^√n vs 2^(√n·log n) (GATE 2000)", f: "3n^sqrt(n)", g: "2^(sqrt(n)*log n)", m: "T", c1: 3, c: 3, n0: 2 },
+            { t: "log(n!) vs n log n", f: "log(n!)", g: "n log n", m: "T", c1: 0.25, c: 1, n0: 4 }
+          ];
+          var $ = function (id) { return document.getElementById(id); };
+          $("an-pre").innerHTML = PRE.map(function (p, i) { return '<option value="' + i + '">' + esc(p.t) + "</option>"; }).join("");
+          var F = null, G = null, checks = [], st = null;
+
+          function modeTxt(m) { return m === "O" ? "f = O(g)" : m === "W" ? "f = Ω(g)" : "f = Θ(g)"; }
+          // compare growth far out: d(k) = log2 f − log2 g at n = 2^k
+          // doubles keep ~15 digits: only trust log-values below 1e13 so a constant factor is still visible
+          function safe(k) { return Math.max(Math.abs(L(F, k)), Math.abs(L(G, k))) < 1e13; }
+          function verdict() {
+            var ks = [8, 12, 16, 20, 30, 40, 60, 80, 100, 140, 200].filter(safe).slice(-4);
+            if (ks.length < 3) return { txt: "Values grow too fast to compare numerically — compare by hand.", rel: "?" };
+            var d = ks.map(function (k) { return L(F, k) - L(G, k); }), last = ks[ks.length - 1], fl = "2^" + last;
+            d = [d[0], d[1], d[d.length - 2], d[d.length - 1]];
+            if (d.some(isNaN)) return { txt: "Can't compare: a function is undefined for large n.", rel: "?" };
+            var slope = d[3] - d[2], tot = d[3] - d[0];
+            if (Math.abs(tot) < 0.05 && Math.abs(d[3]) < 60) return { rel: "T", d: d, txt: "f/g settles at about " + fmtL(d[3]) + " → <b>f = Θ(g)</b> (so both O and Ω hold)." };
+            if (tot < 0 && slope < 0) return { rel: "o", d: d, txt: "f/g keeps shrinking (at n = " + fl + " it is " + fmtL(d[3]) + ") → <b>f = o(g)</b>: f = O(g) holds, Ω and Θ do not." };
+            if (tot > 0 && slope > 0) return { rel: "w", d: d, txt: "f/g keeps growing (at n = " + fl + " it is " + fmtL(d[3]) + ") → <b>f = ω(g)</b>: f = Ω(g) holds, O and Θ do not." };
+            return { rel: "?", d: d, txt: "f/g does not settle in the range checked — compare by hand." };
+          }
+          function ok(m, lf, lg, lc, lc1) {
+            if (m === "O") return lf <= lc + lg + 1e-9;
+            if (m === "W") return lf >= lc + lg - 1e-9;
+            return lf <= lc + lg + 1e-9 && lf >= lc1 + lg - 1e-9;
+          }
+          function build() {
+            var err = $("an-err"); err.textContent = "";
+            try { F = parse($("an-f").value); } catch (e) { err.textContent = "f(n): " + e.message; F = null; }
+            try { if (F) G = parse($("an-g").value); } catch (e) { err.textContent = "g(n): " + e.message; G = null; }
+            var m = $("an-mode").value;
+            $("an-c1w").hidden = m !== "T"; $("an-k2w").hidden = m !== "T";
+            $("an-cl").textContent = m === "T" ? "c₂" : "c"; $("an-k1").textContent = m === "T" ? "c₁·g(n)" : "c·g(n)";
+            checks = [];
+            if (!F || !G) { draw(); $("an-verdict").innerHTML = ""; if (st) st.reset(); return; }
+            var c = +$("an-c").value, c1 = +$("an-c1").value, n0 = Math.max(2, Math.floor(+$("an-n0").value || 2)), N = +$("an-N").value;
+            if (!(c > 0) || (m === "T" && !(c1 > 0))) { err.textContent = "Constants must be positive numbers."; checks = []; $("an-plot").innerHTML = ""; $("an-verdict").innerHTML = ""; if (st) st.reset(); return; }
+            var lc = Math.log2(c), lc1 = Math.log2(c1);
+            // checkpoints: n0, then spread up to N, then powers of two far beyond the plot
+            var ns = [], k;
+            for (k = 0; k < 8; k++) { var v = Math.round(n0 + (N - n0) * Math.pow(k / 7, 2)); if (v >= n0 && ns.indexOf(v) < 0) ns.push(v); }
+            [11, 16, 32, 64, 128, 200].forEach(function (k) { if (Math.pow(2, k) > N && safe(k)) ns.push(Math.pow(2, k)); });
+            ns.forEach(function (n) { var ln = Math.log2(n), lf = L(F, ln), lg = L(G, ln); checks.push({ n: n, ln: ln, lf: lf, lg: lg, ok: !isNaN(lf) && !isNaN(lg) && ok(m, lf, lg, lc, lc1) }); });
+            // dense scan of every integer n0..N for the verdict on this n0
+            var firstBad = null;
+            for (var n = n0; n <= N; n++) { var a = L(F, Math.log2(n)), b = L(G, Math.log2(n)); if (isNaN(a) || isNaN(b) || !ok(m, a, b, lc, lc1)) { firstBad = n; break; } }
+            var V = verdict(), want = m, possible = m === "O" ? V.rel !== "w" : m === "W" ? V.rel !== "o" : V.rel === "T";
+            var bad = checks.filter(function (x) { return !x.ok; });
+            var html = "Far-out comparison: " + V.txt + "<br>";
+            if (V.rel === "?") html += "";
+            else if (!possible) html += '<span class="bad">✗ ' + modeTxt(want) + " is false — no constants can work.</span>";
+            else if (firstBad === null && !bad.length) html += '<span class="ok">✓ With these constants the inequality holds at every n from ' + n0 + " to " + N + " and at every far checkpoint — " + modeTxt(want) + " is proved for these c, n₀.</span>";
+            else html += '<span class="bad">✗ ' + modeTxt(want) + " is true, but these constants fail at n = " + (firstBad !== null ? firstBad : bad[0].n > 1e6 ? "2^" + Math.round(bad[0].ln) : bad[0].n) + ". Change c or n₀ (or press “Find c, n₀”).</span>";
+            $("an-verdict").innerHTML = html;
+            draw(m, lc, lc1, n0, N);
+            if (st) st.reset();
+          }
+          function draw(m, lc, lc1, n0, N) {
+            var svg = $("an-plot"), W = 640, H = 300, x0 = 52, x1 = 625, y0 = 270, y1 = 14;
+            if (!F || !G) { svg.innerHTML = '<text x="320" y="150" text-anchor="middle">fix the expression to see the plot</text>'; return; }
+            var pts = { f: [], g: [], g2: [] }, lo = Infinity, hi = -Infinity, n;
+            var step = Math.max(1, Math.floor(N / 160));
+            for (n = 2; n <= N; n += step) {
+              var ln = Math.log2(n), a = L(F, ln), b = L(G, ln);
+              var gb = m === "T" ? b + lc1 : b + lc, g2 = b + lc;
+              pts.f.push([n, a]); pts.g.push([n, gb]); if (m === "T") pts.g2.push([n, g2]);
+              [a, gb, m === "T" ? g2 : NaN].forEach(function (v) { if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+            }
+            if (!isFinite(lo)) { svg.innerHTML = '<text x="320" y="150" text-anchor="middle">nothing to plot in this range</text>'; return; }
+            if (hi - lo < 1) { hi += 0.5; lo -= 0.5; }
+            var X = function (v) { return x0 + (v - 2) / (N - 2) * (x1 - x0); }, Y = function (v) { return y0 - (v - lo) / (hi - lo) * (y0 - y1); };
+            function path(arr) { var d = "", pen = false; arr.forEach(function (p) { if (!isFinite(p[1])) { pen = false; return; } d += (pen ? " L" : " M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); pen = true; }); return d; }
+            var o = '<line class="an-ax" x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '"/><line class="an-ax" x1="' + x0 + '" y1="' + y1 + '" x2="' + x0 + '" y2="' + y0 + '"/>';
+            for (var t = 0; t <= 4; t++) { var lv = lo + (hi - lo) * t / 4; o += '<text x="' + (x0 - 4) + '" y="' + (Y(lv) + 4) + '" text-anchor="end">' + esc(fmtL(lv)) + "</text>"; }
+            [2, Math.round(N / 2), N].forEach(function (v) { o += '<text x="' + X(v) + '" y="' + (y0 + 16) + '" text-anchor="middle">n=' + v + "</text>"; });
+            if (n0 <= N) o += '<line class="an-n0" x1="' + X(n0) + '" y1="' + y1 + '" x2="' + X(n0) + '" y2="' + y0 + '"/>';
+            o += '<path class="an-g" d="' + path(pts.g) + '"/>' + (m === "T" ? '<path class="an-g2" d="' + path(pts.g2) + '"/>' : "") + '<path class="an-f" d="' + path(pts.f) + '"/>';
+            checks.forEach(function (c2, i) { if (c2.n <= N && isFinite(c2.lf)) o += '<circle r="4" cx="' + X(c2.n) + '" cy="' + Y(c2.lf) + '" class="' + (c2.ok ? "an-dot" : "an-bad") + '" data-i="' + i + '"/>'; });
+            o += '<circle r="7" id="an-cur" cx="-20" cy="-20" style="fill:none;stroke:var(--warm);stroke-width:2.5"/>';
+            svg.innerHTML = o;
+            svg._X = X; svg._Y = Y; svg._N = N;
+          }
+          function render(i) {
+            var log = $("an-log"), svg = $("an-plot"), cur = document.getElementById("an-cur"), m = $("an-mode").value;
+            if (!F || !G) { log.textContent = "Fix the expressions above."; return; }
+            if (i === 0) { if (cur) cur.setAttribute("cx", -20); log.innerHTML = "Press <b>Step ▸</b> to test the inequality at n = n₀ and at bigger and bigger n (" + checks.length + " checkpoints)."; return; }
+            var c = checks[i - 1], cc = +$("an-c").value, c1 = +$("an-c1").value;
+            var nTxt = c.n > 1e6 ? "2^" + Math.round(c.ln) : String(c.n);
+            if (cur && c.n <= svg._N && isFinite(c.lf)) { cur.setAttribute("cx", svg._X(c.n)); cur.setAttribute("cy", svg._Y(c.lf)); } else if (cur) cur.setAttribute("cx", -20);
+            var s = "<b>Checkpoint " + i + ": n = " + nTxt + "</b> — f(n) = " + esc(fmtL(c.lf)) + ", g(n) = " + esc(fmtL(c.lg)) + ". ";
+            if (m === "O") s += "Need f ≤ " + cc + "·g = " + esc(fmtL(c.lg + Math.log2(cc))) + " → ";
+            else if (m === "W") s += "Need f ≥ " + cc + "·g = " + esc(fmtL(c.lg + Math.log2(cc))) + " → ";
+            else s += "Need " + c1 + "·g = " + esc(fmtL(c.lg + Math.log2(c1))) + " ≤ f ≤ " + cc + "·g = " + esc(fmtL(c.lg + Math.log2(cc))) + " → ";
+            s += c.ok ? '<span style="color:var(--ok);font-weight:700">holds ✓</span>' : '<span style="color:var(--danger);font-weight:700">fails ✗</span>';
+            if (c.n > svg._N) s += " (beyond the plot — computed with logarithms)";
+            if (i === checks.length) { var nb = checks.filter(function (x) { return !x.ok; }).length; s += "<br><b>" + (nb ? nb + " of " + checks.length + " checkpoints failed." : "All " + checks.length + " checkpoints passed.") + "</b>"; }
+            log.innerHTML = s;
+          }
+          function nice(x, up) { var p = Math.pow(10, Math.floor(Math.log10(x)) - 1), v = (up ? Math.ceil(x / p) : Math.floor(x / p)) * p; return +v.toPrecision(3); }
+          $("an-find").addEventListener("click", function () {
+            if (!F || !G) return;
+            var m = $("an-mode").value, V = verdict(), n0 = Math.max(2, Math.floor(+$("an-n0").value || 2));
+            if ((m === "O" && V.rel === "w") || (m === "W" && V.rel === "o") || (m === "T" && V.rel !== "T")) { $("an-err").textContent = "No constants exist for " + modeTxt(m) + " — the ratio f/g is unbounded in the wrong direction."; return; }
+            // ratio log2(f/g) for every n0..1024 and the far checkpoints
+            var r = [], n;
+            for (n = n0; n <= 1024; n++) r.push(L(F, Math.log2(n)) - L(G, Math.log2(n)));
+            for (var k = 11; k <= 200; k++) if (safe(k)) r.push(L(F, k) - L(G, k));
+            r = r.filter(isFinite);
+            var mx = Math.max.apply(null, r), mn = Math.min.apply(null, r);
+            if (m !== "W") $("an-c").value = nice(Math.pow(2, mx), true);
+            if (m === "W") $("an-c").value = nice(Math.pow(2, mn), false);
+            if (m === "T") $("an-c1").value = nice(Math.pow(2, mn), false);
+            $("an-n0").value = n0; build();
+          });
+          function load(i) { var p = PRE[i]; $("an-f").value = p.f; $("an-g").value = p.g; $("an-mode").value = p.m; $("an-c").value = p.c; if (p.c1) $("an-c1").value = p.c1; $("an-n0").value = p.n0; build(); }
+          ["an-f", "an-g"].forEach(function (id) { $(id).addEventListener("input", build); });
+          ["an-mode", "an-c", "an-c1", "an-n0", "an-N"].forEach(function (id) { $(id).addEventListener("change", build); });
+          $("an-pre").addEventListener("change", function () { load(+this.value); });
+          load(0);
+          st = new CS.Stepper($("an-step"), { total: function () { return checks.length; }, render: render, speed: 1000 });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

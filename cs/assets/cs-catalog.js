@@ -511,8 +511,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "asymptotic-notation",
    "title": "Asymptotic Notation",
-   "summary": "",
-   "built": false
+   "summary": "Plot f and g, pick c and n₀ and step through checkpoints to prove O/Ω/Θ; limit test, properties, cases; 21 GATE PYQs 2000–2026.",
+   "built": true
   },
   {
    "subject": "algo",
