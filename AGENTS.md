@@ -62,7 +62,9 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   Each page keeps its small engine inline; engines were checked in node against notes/GATE answers before use
   (e.g. textbook FIFO/LRU/OPT 15/12/9, GATE 2016 LIFO−OPT = 1, GATE 2014 MRU = OPT = 260, disk GATE 2009 = 119,
   GATE 2016 C-LOOK = 346, inode GATE 2012 = 35 KB, GATE 2019 ≈ 4.0 GB, best-fit GATE 2015 leaves 200 & 300 KB).
-- Next: dbms/weak-entity-er-to-tables, then the rest of DBMS (see cs/ROADMAP.md, first `[ ]` item).
+- R5b: DBMS 5 weak-entity-er-to-tables (ER DSL → tables converter; presets match the notes' 3/3/3/6 table counts), checked in
+  the Claude Browser (stepper, PYQs, dark, 375 px, console clean). 41 of 114 pages built.
+- Next: dbms/relational-model-keys, then the rest of DBMS (see cs/ROADMAP.md, first `[ ]` item).
 - PYQ honesty notes: questions whose year I'm not sure of are labelled "GATE CS (year not verified)" or carry no year;
   pages without a certain past-paper question say so and use "Practice — exam style".
 - Gotcha: `CS.Stepper` renders once in its constructor — create it only after the data its render() reads exists.
