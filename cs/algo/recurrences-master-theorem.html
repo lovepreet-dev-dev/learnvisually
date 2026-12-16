@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recurrences &amp; Master Theorem — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Solve recurrences visually: enter a, b and f(n), watch the recursion tree grow level by level, see which master-theorem case applies and check it numerically — with every GATE recurrence question." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/recurrences-master-theorem.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Recurrences &amp; Master Theorem — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Solve recurrences visually: enter a, b and f(n), watch the recursion tree grow level by level, see which master-theorem case applies and check it numerically — with every GATE recurrence question." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/recurrences-master-theorem.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Recurrences &amp; Master Theorem — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Solve recurrences visually: enter a, b and f(n), watch the recursion tree grow level by level, see which master-theorem case applies and check it numerically — with every GATE recurrence question." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/algo/recurrences-master-theorem.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .mt-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .mt-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .cs-lab .mt-row select { width: auto; min-width: 0; max-width: 100%; }
+      .cs-lab .mt-row input[type=text] { width: 5em; font-family: var(--mono); }
+      .cs-lab .mt-row input[type=number] { width: 5em; }
+      .mt-eq { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; color: var(--accent-deep); margin: 4px 0 10px; }
+      .mt-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .mt-verdict { background: var(--accent-soft); border-radius: 10px; padding: 12px 16px; margin: 10px 0; line-height: 1.6; }
+      .mt-verdict b.big { font-size: 1.1rem; color: var(--accent-deep); }
+      .mt-tree { min-width: 560px; width: 100%; height: auto; display: block; background: var(--surface-sunk); border-radius: 10px; }
+      .mt-tree text { fill: var(--ink); font-family: var(--mono); font-size: 11px; }
+      .mt-tree .mu { fill: var(--muted); }
+      .mt-node { fill: var(--surface); stroke: var(--c-a); stroke-width: 1.6; }
+      .mt-leaf { fill: var(--surface); stroke: var(--warm); stroke-width: 1.6; }
+      .mt-edge { stroke: var(--line-strong); stroke-width: 1; }
+      .mt-band { fill: var(--accent-soft); stroke: var(--c-a); stroke-width: 1; }
+      .mt-bar { fill: var(--c-a); }
+      .mt-bar.leaf { fill: var(--warm); }
+      .mt-hid { opacity: 0; }
+      .mt-show { animation: mtIn .45s ease both; }
+      .mt-tab { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .mt-tab th, .mt-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .mt-tab th { color: var(--muted); font-weight: 600; }
+      .pyq-q pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; }
+      .cs-main code, .pyq-q pre, .cs-lab select { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+      /* hero */
+      .rx-lv { opacity: 0; animation: mtIn .6s ease forwards; }
+      .rx-n { fill: var(--surface-sunk); stroke: var(--c-a); stroke-width: 1.6; }
+      .rx-e { stroke: var(--line-strong); stroke-width: 1.2; }
+      .rx-sum { font-weight: 700; fill: var(--c-b) !important; }
+      @keyframes mtIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="recurrences-master-theorem">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 3</div>
+        <h1>Recurrences &amp; Master Theorem</h1>
+        <p class="page-lead">A recursive algorithm's time is written in terms of itself: T(n) = a·T(n/b) + f(n). Grow its recursion tree level by level, add up the levels, and see why the master theorem has exactly three cases.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a phone tree for a school holiday</h2>
+            <div class="cs-story">
+              <p>The principal must tell 1,024 parents that school is closed tomorrow. She calls 2 class teachers and says "you each handle half". Each teacher calls 2 helpers with half of their list, and so on, until every helper has just one parent to call.</p>
+              <p>How long does the whole thing take? Every person does a little work (say, reading out their half of the list) and passes the rest down. You can't count it in one go — the work is defined in terms of <b>smaller copies of the same job</b>. That is a recurrence: T(1024) = 2·T(512) + (work at this level).</p>
+              <p>Draw the calls as a tree, add up each level, then add up the levels. If every level costs the same, the answer is (cost of one level) × (number of levels). If the levels shrink, the principal's call dominates; if they grow, the thousands of last calls dominate. The master theorem is just those three possibilities written down.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 270" role="img" aria-labelledby="mt-hero-t">
+                <title id="mt-hero-t">Recursion tree of T(n) = 2T(n/2) + n: the root n, two children n/2, four grandchildren n/4, eight nodes n/8. Every level adds up to n, and there are log n levels, so the total is n log n.</title>
+                <g id="rx-tree"></g>
+              </svg>
+              <figcaption>Merge sort, T(n) = 2T(n/2) + n: each level does n work in total and halving gives log₂n levels → Θ(n log n). Change a, b or f(n) and the level sums start growing or shrinking — that is what decides the case.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-master">
+            <h2>Lab — Grow the recursion tree, find the case</h2>
+            <p>Choose T(n) = a·T(n/b) + f(n) with f(n) = n<sup>k</sup>·(log n)<sup>p</sup> (or load an example). The lab works out log<sub>b</sub>a, picks the case, and checks the answer numerically up to n = 2¹⁰²⁴. Then press <b>Step ▸</b> to grow the tree for n = b<sup>depth</sup> one level at a time and watch the level sums.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="mt-row"><label>Example <select id="mt-pre" style="flex:1 1 220px"></select></label></div>
+              <div class="mt-row">
+                <label>a = <input type="text" id="mt-a" value="2" aria-label="a, number of subproblems" spellcheck="false"></label>
+                <label>b = <input type="number" id="mt-b" value="2" min="1.1" step="any" aria-label="b, shrink factor"></label>
+                <label>k = <input type="number" id="mt-k" value="1" min="0" step="any" aria-label="power of n in f"></label>
+                <label>p = <select id="mt-p" aria-label="power of log n in f"><option>-2</option><option>-1</option><option selected>0</option><option>1</option><option>2</option><option>3</option></select></label>
+                <label>tree depth <select id="mt-d"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+              </div>
+              <p style="font-size:.85rem;color:var(--muted);margin:0 0 6px">a may be written as √2 or sqrt(2). f(n) = n<sup>k</sup>(log n)<sup>p</sup>: k = 0, p = 0 is a constant; k = 1, p = −1 is n/log n.</p>
+              <p class="mt-err" id="mt-err" aria-live="polite"></p>
+              <p class="mt-eq" id="mt-eq"></p>
+              <div class="mt-verdict" id="mt-verdict" aria-live="polite"></div>
+              <div class="cs-scroll"><svg class="mt-tree" id="mt-svg" viewBox="0 0 640 330" role="img" aria-label="Recursion tree, one row per level, with the level totals as bars on the right"></svg></div>
+              <div id="mt-step"></div>
+              <div class="cs-log" id="mt-log" aria-live="polite"></div>
+              <h3 style="margin:18px 0 6px;font-size:1rem">Numerical check (exact sum of the tree, divided by the predicted answer)</h3>
+              <div class="cs-scroll"><table class="mt-tab" id="mt-check"></table></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Read the recurrence from the code</h3><p>Recurrence = (calls on smaller inputs) + (work done in this call). One call on n−1 with O(1) work: T(n−1) + 1. Two calls on n/2 plus a loop of n: 2T(n/2) + n. The base case is a constant, never 0 — the if-test itself takes time.</p></div>
+              <div class="cs-idea"><h3>2 · Back substitution</h3><p>Expand again and again, spot the k-th form, then pick k so the argument hits the base case. T(n) = T(n−1) + n → T(n−k) + (n−k+1) + … + n → with k = n−1: 1 + 2 + … + n = n(n+1)/2 = Θ(n²).</p></div>
+              <div class="cs-idea"><h3>3 · Recursion tree</h3><p>Draw the calls, write the work at each node, add each level, add the levels. Equal levels → level cost × number of levels. Shrinking levels → the root wins. Growing levels → the leaves win.</p></div>
+              <div class="cs-idea"><h3>4 · Master theorem: compare f(n) with n<sup>log_b a</sup></h3><p>n<sup>log_b a</sup> is the number of leaves. f smaller by n<sup>ε</sup> → Θ(n<sup>log_b a</sup>). Equal (times logᵏn) → one more log. f bigger by n<sup>ε</sup> and a·f(n/b) ≤ c·f(n), c &lt; 1 → Θ(f(n)).</p></div>
+              <div class="cs-idea"><h3>5 · The notes' form</h3><p>T(n) = n<sup>log_b a</sup>·[T(1) + u(n)] with h(n) = f(n)/n<sup>log_b a</sup>: if h = n<sup>r</sup>, r &gt; 0 → u = O(n<sup>r</sup>); r &lt; 0 → u = O(1); h = (log n)<sup>i</sup>, i ≥ 0 → u = (log n)<sup>i+1</sup>/(i+1). Same answers as the three cases.</p></div>
+              <div class="cs-idea"><h3>6 · Change of variable for roots</h3><p>T(n) = 2T(√n) + 1: put n = 2<sup>m</sup>, S(m) = T(2<sup>m</sup>) → S(m) = 2S(m/2) + 1 = Θ(m) → T(n) = Θ(log n). One call on √n with O(1) work gives Θ(log log n).</p></div>
+              <div class="cs-idea"><h3>7 · When the master theorem does not apply</h3><p>Subtract-type calls (T(n−1)), a non-constant a (n·T(n/2)), a negative f, or a "gap" like 2T(n/2) + n/log n (only a log factor smaller). Use substitution or the tree instead.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Recurrences you can read straight from code</h3>
+            <div class="cs-scroll">
+              <table class="mt-tab">
+                <tr><th>Code shape</th><th>Recurrence</th><th>Solution</th></tr>
+                <tr><td>one call on n−1, O(1) work</td><td>T(n−1) + 1</td><td>Θ(n)</td></tr>
+                <tr><td>one call on n−1, loop of n</td><td>T(n−1) + n</td><td>Θ(n²)</td></tr>
+                <tr><td>two calls on n−1</td><td>2T(n−1) + 1</td><td>Θ(2ⁿ)</td></tr>
+                <tr><td>one call on n/2, O(1) work (binary search)</td><td>T(n/2) + 1</td><td>Θ(log n)</td></tr>
+                <tr><td>one call on n/2, loop of n</td><td>T(n/2) + n</td><td>Θ(n)</td></tr>
+                <tr><td>two calls on n/2, loop of n (merge sort)</td><td>2T(n/2) + n</td><td>Θ(n log n)</td></tr>
+                <tr><td>one call on √n, O(1) work</td><td>T(√n) + 1</td><td>Θ(log log n)</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example from the notes — T(n) = T(n/2) + n, T(1) = 1</h3>
+            <div class="cs-story">
+              <p><b>Back substitution:</b> T(n) = n + n/2 + n/4 + … + 2 + T(1). For n = 2ᵐ that is (2n − 2) + 1 = <b>2n − 1</b> exactly (n = 16: 16 + 8 + 4 + 2 + 1 = 31).</p>
+              <p><b>Notes' master form:</b> a = 1, b = 2 → n<sup>log₂1</sup> = 1, h(n) = n/1 = n¹ with r = 1 &gt; 0 → u(n) = O(n) → T(n) = 1·[T(1) + O(n)] = Θ(n).</p>
+              <p><b>Three cases:</b> f(n) = n is bigger than n⁰ = 1, and 1·f(n/2) = n/2 ≤ ½·f(n) → case 3 → Θ(n). Load "T(n/2) + n" in the lab: the level sums halve each time, so the root dominates.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Recursive code hides its loops inside calls, so you can't count passes directly. Writing the recurrence and solving it is how you get the running time of merge sort, binary search, quick sort, Karatsuba or Strassen.</div>
+              <div><b>Practical use</b>Before choosing an algorithm you compare recurrences: Strassen's 7T(n/2) + n² (n^2.81) beats the plain 8T(n/2) + n² (n³) for big matrices; Karatsuba's 3T(n/2) + n (n^1.58) beats school multiplication for big numbers.</div>
+              <div><b>In a real system</b>Python's integers switch to Karatsuba multiplication above a size threshold, and the GMP library picks Toom-Cook and FFT methods by the same kind of analysis. Linear-algebra libraries use recursive (cache-oblivious) blocking whose cost is a divide-and-conquer recurrence.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Writing T(n/2) for a call on n−1.</b> The notes boxed "T(n) = 1 + T(n/2)" for code that calls fun(n−1). The call decides the recurrence: fun(n−1) → T(n−1) + 1 = Θ(n), not Θ(log n).</li>
+              <li><b>Putting the recursive call where it is never reached.</b> In the notes the call fun(n−1) sat in an <code>else</code> after the loop: for n &gt; 0 it prints n times and never recurses. Check that the call really runs before writing T(n−1).</li>
+              <li><b>Using the log row only for i &gt; 0.</b> In the notes' master form the row h(n) = (log n)<sup>i</sup> holds for i ≥ 0; i = 0 (h = 1) is exactly the merge-sort case, u(n) = log n. The full form is n<sup>log_b a</sup>[T(1) + u(n)].</li>
+              <li><b>Calling 2T(n/2) + n log n "Θ(n log n)".</b> It is case 2 with one log already in f → Θ(n log² n).</li>
+              <li><b>Forcing the master theorem on 2T(n/2) + n/log n.</b> f is smaller than n only by a log factor — a gap. The tree gives Θ(n log log n).</li>
+              <li><b>Mixing value and time.</b> T(n) = n·T(n−1) describes the value n!; the recursive factorial function itself takes T(n−1) + c = Θ(n) time. In DoSomething(√n) + n the "+ n" is one addition (GATE 2007).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Recurrence = calls on smaller inputs + work in this call; base case is a constant.</li>
+              <li>Back substitution: expand → k-th form → hit the base → sum. n−1 steps give n levels, n/2 steps give log n levels.</li>
+              <li>Master: w = n<sup>log_b a</sup>. f smaller → Θ(w). f = w·logᵏn → Θ(w·logᵏ⁺¹n). f bigger + regular → Θ(f).</li>
+              <li>Roots: substitute n = 2ᵐ. T(√n) + 1 → log log n; 2T(√n) + 1 → log n.</li>
+              <li>Not for T(n−1), non-constant a, or log-factor gaps — use the tree.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"Solve by the master theorem: T(n) = 9T(n/3) + n.","options":["Θ(n)","Θ(n log n)","Θ(n²)","Θ(n² log n)"],"answer":2,"solution":["n^(log₃9) = n². f(n) = n is polynomially smaller → case 1.","T(n) = Θ(n²)."]},
+ {"exam":"Practice","label":"Practice","q":"Solve: T(n) = 16T(n/4) + n².","options":["Θ(n²)","Θ(n² log n)","Θ(n⁴)","Θ(n log n)"],"answer":1,"solution":["n^(log₄16) = n² = f(n) → case 2.","T(n) = Θ(n² log n)."]},
+ {"exam":"Practice","label":"Practice","q":"Solve: T(n) = 3T(n/2) + n².","options":["Θ(n^1.58)","Θ(n² log n)","Θ(n²)","Θ(n³)"],"answer":2,"solution":["n^(log₂3) ≈ n^1.585. f(n) = n² is polynomially bigger; regularity: 3·(n/2)² = ¾·n² ✓ → case 3.","T(n) = Θ(n²)."]},
+ {"exam":"Practice","label":"Practice","q":"Solve by back substitution: T(n) = T(n − 1) + log n, T(1) = 1.","options":["Θ(log n)","Θ(n)","Θ(n log n)","Θ(log² n)"],"answer":2,"solution":["T(n) = 1 + log 2 + log 3 + … + log n = 1 + log(n!).","log(n!) = Θ(n log n)."]},
+ {"exam":"Practice","label":"Practice","q":"Use a recursion tree: T(n) = T(n/3) + T(2n/3) + n.","options":["Θ(n)","Θ(n log n)","Θ(n²)","Θ(n^1.5)"],"answer":1,"solution":["Each full level costs n/3 + 2n/3 = n. The longest path shrinks by 2/3 each time, so there are log_(3/2) n levels (the shortest path has log₃ n).","Between n·log₃n and n·log_(3/2)n → Θ(n log n)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+          // ---- master-theorem engine: classifies the recurrence and sums the real tree ----
+          var EPS = 1e-7;
+          function parseA(s) {
+            s = String(s).trim().replace(/\s+/g, "");
+            var m = /^(?:√|sqrt)\(?([0-9]*\.?[0-9]+)\)?$/.exec(s);
+            if (m) return Math.sqrt(parseFloat(m[1]));
+            if (/^[0-9]*\.?[0-9]+$/.test(s)) return parseFloat(s);
+            return NaN;
+          }
+          function addL(x, y) { var hi = Math.max(x, y), lo = Math.min(x, y); return hi === -Infinity ? -Infinity : hi + Math.log2(1 + Math.pow(2, lo - hi)); }
+          function num(v) { return Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : String(+v.toFixed(3)); }
+          function fTxt(k, p) { // f(n) = n^k (log n)^p as text
+            var a = k === 0 ? "" : k === 1 ? "n" : k === 0.5 ? "√n" : "n^" + num(k);
+            var l = p === 0 ? "" : p === 1 ? "log n" : p === -1 ? "/log n" : p < 0 ? "/(log n)^" + (-p) : "(log n)^" + p;
+            if (!a && !l) return "1";
+            if (!a) return p < 0 ? "1" + l : l;
+            return p < 0 ? a + l : a + (l ? " " + l : "");
+          }
+          function powTxt(w) { return Math.abs(w) < EPS ? "1" : Math.abs(w - 1) < EPS ? "n" : Math.abs(w - 0.5) < EPS ? "√n" : "n^" + num(w); }
+          // classify T(n) = a T(n/b) + n^k (log n)^p
+          function classify(a, b, k, p) {
+            var w = Math.log(a) / Math.log(b), W = powTxt(w), r = {};
+            r.w = w; r.W = W;
+            if (k < w - EPS) { r.kase = "1"; r.ans = W; r.lg = function (L2) { return w * L2; };
+              r.why = "f(n) = " + fTxt(k, p) + " grows polynomially slower than n^log_b a = " + W + " (by a factor n^" + num(w - k) + "). The leaves win."; }
+            else if (k > w + EPS) { r.kase = "3"; r.ans = fTxt(k, p); r.lg = function (L2) { return k * L2 + p * Math.log2(L2); };
+              var c = a / Math.pow(b, k);
+              r.why = "f(n) = " + fTxt(k, p) + " grows polynomially faster than " + W + ". Regularity: a·f(n/b) ≈ (a/b^k)·f(n) = " + num(c) + "·f(n) with " + num(c) + " &lt; 1 ✓. The root wins."; }
+            else if (p > -1) { r.kase = "2"; r.ans = W === "1" ? (p === 0 ? "log n" : "(log n)^" + (p + 1)) : W + (p === 0 ? " log n" : " (log n)^" + (p + 1));
+              r.lg = function (L2) { return w * L2 + (p + 1) * Math.log2(L2); };
+              r.why = "f(n) = " + fTxt(k, p) + " = Θ(" + W + (p === 1 ? " · log n" : p ? " · (log n)^" + p : "") + "): a tie, every level costs about the same, and there are log n levels → one more log."; }
+            else if (p === -1) { r.kase = "gap"; r.ans = W === "1" ? "log log n" : W + " log log n"; r.lg = function (L2) { return w * L2 + Math.log2(Math.log2(L2)); };
+              r.why = "f(n) = " + fTxt(k, p) + " is smaller than " + W + " but only by a log factor, not by n^ε — the three standard cases do not apply. The tree still works: level i costs about n^w/(log n − i), and Σ 1/(log n − i) = H(log n) ≈ ln log n."; }
+            else { r.kase = "gap"; r.ans = W; r.lg = function (L2) { return w * L2; };
+              r.why = "f(n) = " + fTxt(k, p) + " is smaller than " + W + " only by a power of log — not covered by the standard cases. The tree: level costs n^w/(log n − i)^" + (-p) + " add up to a constant times n^w."; }
+            return r;
+          }
+          // exact T(b^L) in log2 form: Σ_{i<L} a^i f(b^(L-i)) + a^L (leaves cost T(1) = 1)
+          function exactLg(a, b, k, p, L) {
+            var la = Math.log2(a), lb = Math.log2(b), s = L * la;
+            for (var i = 0; i < L; i++) { var sz = (L - i) * lb; s = addL(s, i * la + k * sz + (p ? p * Math.log2(sz) : 0)); }
+            return s;
+          }
+          // level table for a small drawing: n = b^D
+          function levels(a, b, k, p, D) {
+            var out = [], n = Math.pow(b, D);
+            for (var i = 0; i <= D; i++) {
+              var size = n / Math.pow(b, i), cnt = Math.pow(a, i), each = i === D ? 1 : Math.pow(size, k) * (p ? Math.pow(Math.log2(size), p) : 1);
+              out.push({ i: i, size: size, cnt: cnt, each: each, total: cnt * each, leaf: i === D });
+            }
+            return out;
+          }
+          // ---- hero tree (merge sort) ----
+          (function () {
+            var g = $("rx-tree"), o = "", lab = ["n", "n/2", "n/4", "n/8"];
+            for (var l = 0; l < 4; l++) {
+              var cnt = Math.pow(2, l), y = 30 + l * 62, part = "";
+              for (var j = 0; j < cnt; j++) {
+                var x = 20 + (j + 0.5) * 460 / cnt;
+                if (l) { var px = 20 + (Math.floor(j / 2) + 0.5) * 460 / (cnt / 2); part += '<line class="rx-e" x1="' + px + '" y1="' + (y - 46) + '" x2="' + x + '" y2="' + (y - 16) + '"/>'; }
+                part += '<circle class="rx-n" cx="' + x + '" cy="' + y + '" r="' + (l < 3 ? 17 : 14) + '"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" style="font-size:' + (l < 3 ? 12 : 10) + 'px">' + lab[l] + "</text>";
+              }
+              part += '<text class="rx-sum" x="520" y="' + (y + 4) + '">' + cnt + " × " + lab[l] + " = n</text>";
+              o += '<g class="rx-lv" style="animation-delay:' + (l * 0.8) + 's">' + part + "</g>";
+            }
+            o += '<g class="rx-lv" style="animation-delay:3.4s"><text x="20" y="262" style="font-size:13px">⋮ log₂n levels, each adding up to n</text><text class="rx-sum" x="520" y="262">total n·log₂n</text></g>';
+            g.innerHTML = o;
+          })();
+
+          var PRE = [
+            { t: "Merge sort: 2T(n/2) + n", a: "2", b: 2, k: 1, p: 0 },
+            { t: "Binary search: T(n/2) + 1", a: "1", b: 2, k: 0, p: 0 },
+            { t: "Notes: T(n/2) + n", a: "1", b: 2, k: 1, p: 0 },
+            { t: "Naive matrix multiply: 8T(n/2) + n²", a: "8", b: 2, k: 2, p: 0 },
+            { t: "Strassen: 7T(n/2) + n²", a: "7", b: 2, k: 2, p: 0 },
+            { t: "4T(n/2) + n² (tie)", a: "4", b: 2, k: 2, p: 0 },
+            { t: "2T(n/2) + n² (root wins)", a: "2", b: 2, k: 2, p: 0 },
+            { t: "3T(n/4) + n log n", a: "3", b: 4, k: 1, p: 1 },
+            { t: "Trap: 2T(n/2) + n log n", a: "2", b: 2, k: 1, p: 1 },
+            { t: "Gap: 2T(n/2) + n/log n", a: "2", b: 2, k: 1, p: -1 },
+            { t: "GATE 2014: 2T(n/2) + log n", a: "2", b: 2, k: 0, p: 1 },
+            { t: "GATE 1997 / IT 2005: 2T(n/2) + √n", a: "2", b: 2, k: 0.5, p: 0 },
+            { t: "GATE 2009: T(n/3) + cn", a: "1", b: 3, k: 1, p: 0 },
+            { t: "GATE IT 2008: √2·T(n/2) + √n", a: "√2", b: 2, k: 0.5, p: 0 },
+            { t: "GATE 2016: 5T(n/2) + O(1) (flowchart)", a: "5", b: 2, k: 0, p: 0 },
+            { t: "GATE 2026: T₂ = 5T(n/4) + log n", a: "5", b: 4, k: 0, p: 1 },
+            { t: "GATE 2026: T₁ = 4T(n/2) + n^1.161", a: "4", b: 2, k: 1.161, p: 0 }
+          ];
+          $("mt-pre").innerHTML = PRE.map(function (p, i) { return '<option value="' + i + '">' + esc(p.t) + "</option>"; }).join("");
+          var A, B, K, P, D, R = null, LV = [], st = null;
+          function fmt(v) { if (v === 0) return "0"; if (v >= 1e6 || v < 1e-2) return v.toExponential(2); return String(+v.toPrecision(4)); }
+          function build() {
+            var err = $("mt-err"); err.textContent = "";
+            A = parseA($("mt-a").value); B = +$("mt-b").value; K = +$("mt-k").value; P = +$("mt-p").value; D = +$("mt-d").value;
+            R = null; LV = [];
+            if (!(A >= 1)) err.textContent = "a must be a number ≥ 1 (the number of subproblems).";
+            else if (!(B > 1)) err.textContent = "b must be bigger than 1 (each subproblem must be smaller).";
+            else if (!(K >= 0) || K > 6) err.textContent = "Choose k between 0 and 6.";
+            else if (Math.pow(A, D) > 1e6 || Math.pow(B, D) > 1e9) err.textContent = "That tree is too big to draw — lower the depth.";
+            if (err.textContent) { $("mt-eq").textContent = ""; $("mt-verdict").innerHTML = ""; $("mt-check").innerHTML = ""; if (st) st.reset(); return; }
+            R = classify(A, B, K, P); LV = levels(A, B, K, P, D);
+            $("mt-eq").textContent = "T(n) = " + ($("mt-a").value.trim() === "1" ? "" : $("mt-a").value.trim() + "·") + "T(n/" + num(B) + ") + " + fTxt(K, P);
+            var kl = R.kase === "gap" ? "Not covered by the three cases (gap)" : "Case " + R.kase;
+            $("mt-verdict").innerHTML = "log<sub>" + num(B) + "</sub>" + esc($("mt-a").value.trim()) + " = " + num(R.w) + " → compare f(n) with n<sup>" + num(R.w) + "</sup>.<br><b>" + kl + ":</b> " + R.why + '<br><b class="big">T(n) = Θ(' + esc(R.ans) + ")</b>";
+            var o = "<tr><th>n</th><th>exact T(n) (sum of all levels)</th><th>T(n) ÷ " + esc(R.ans) + "</th></tr>", prev = null, drift = 0;
+            [16, 64, 256, 1024].forEach(function (m) {
+              var L = Math.max(1, Math.round(m / Math.log2(B))), L2 = L * Math.log2(B), ex = exactLg(A, B, K, P, L), rat = Math.pow(2, ex - R.lg(L2));
+              o += "<tr><td>" + (Math.abs(B - 2) < 1e-9 ? "" : num(B) + "<sup>" + L + "</sup> ≈ ") + "2<sup>" + Math.round(L2) + "</sup></td><td>≈ 2<sup>" + ex.toFixed(1) + "</sup></td><td>" + rat.toPrecision(4) + "</td></tr>";
+              if (prev) drift = Math.abs(Math.log(rat / prev)); prev = rat;
+            });
+            o += '<tr><td colspan="3">' + (drift < 0.02 ? "The ratio has settled at a constant → Θ(" + esc(R.ans) + ") is confirmed." : drift < 0.1 ? "The ratio is still moving slowly (log-factor terms converge slowly) but stays bounded → consistent with Θ(" + esc(R.ans) + ")." : "The ratio is not settling — check the answer by hand.") + "</td></tr>";
+            $("mt-check").innerHTML = o;
+            if (st) st.reset();
+          }
+          function draw(upto) {
+            var svg = $("mt-svg"), W = 640, rowH = Math.min(52, 290 / (D + 1)), x0 = 10, x1 = 430, bx = 450, bw = 180, o = "";
+            var mx = Math.max.apply(null, LV.map(function (l) { return l.total; }));
+            LV.forEach(function (l, i) {
+              var y = 24 + i * rowH, vis = i < upto, cls = vis ? (i === upto - 1 ? "mt-show" : "") : "mt-hid", g = "";
+              var drawNodes = Math.abs(A - Math.round(A)) < 1e-9 && l.cnt <= 16;
+              if (drawNodes) {
+                var c = Math.round(l.cnt), r = Math.min(15, (x1 - x0) / c / 2 - 2);
+                for (var j = 0; j < c; j++) {
+                  var x = x0 + (j + 0.5) * (x1 - x0) / c;
+                  if (i > 0 && LV[i - 1].cnt <= 16) { var pc = Math.round(LV[i - 1].cnt), px = x0 + (Math.floor(j / Math.round(A)) + 0.5) * (x1 - x0) / pc; g += '<line class="mt-edge" x1="' + px.toFixed(1) + '" y1="' + (y - rowH + 12) + '" x2="' + x.toFixed(1) + '" y2="' + (y - 12) + '"/>'; }
+                  g += '<circle class="' + (l.leaf ? "mt-leaf" : "mt-node") + '" cx="' + x.toFixed(1) + '" cy="' + y + '" r="' + Math.max(r, 3).toFixed(1) + '"/>';
+                  if (r >= 11) g += '<text x="' + x.toFixed(1) + '" y="' + (y + 4) + '" text-anchor="middle">' + fmt(l.size) + "</text>";
+                }
+              } else {
+                g += '<rect class="mt-band" x="' + x0 + '" y="' + (y - 12) + '" width="' + (x1 - x0) + '" height="24" rx="8"/><text x="' + ((x0 + x1) / 2) + '" y="' + (y + 4) + '" text-anchor="middle">' + fmt(l.cnt) + " subproblems of size " + fmt(l.size) + "</text>";
+              }
+              var bl = mx > 0 ? bw * l.total / mx : 0;
+              g += '<rect class="mt-bar' + (l.leaf ? " leaf" : "") + '" x="' + bx + '" y="' + (y - 9) + '" width="' + Math.max(bl, 1).toFixed(1) + '" height="18" rx="4"/>';
+              g += '<text x="' + (bx + Math.max(bl, 1) + 4 > 600 ? bx + 4 : bx + Math.max(bl, 1) + 4) + '" y="' + (y + 4) + '"' + (bx + Math.max(bl, 1) + 4 > 600 ? ' style="fill:var(--c-on-fill)"' : "") + ">" + fmt(l.total) + "</text>";
+              o += '<g class="' + cls + '">' + g + "</g>";
+            });
+            o += '<text class="mu" x="630" text-anchor="end" y="' + (24 + (D + 1) * rowH) + '">bars = level totals</text>';
+            svg.setAttribute("viewBox", "0 0 " + W + " " + Math.ceil(34 + (D + 1) * rowH));
+            svg.innerHTML = o;
+          }
+          function render(i) {
+            var log = $("mt-log");
+            if (!R) { $("mt-svg").innerHTML = ""; log.textContent = "Fix the input above."; return; }
+            draw(Math.min(i, D + 1));
+            var n = LV[0].size;
+            if (i === 0) { log.innerHTML = "Tree for n = " + num(B) + "<sup>" + D + "</sup> = " + fmt(n) + " (depth " + D + "). Press <b>Step ▸</b> to add the root."; return; }
+            if (i <= D + 1) {
+              var l = LV[i - 1];
+              log.innerHTML = l.leaf
+                ? "<b>Level " + l.i + " (leaves):</b> " + fmt(l.cnt) + " base cases of size " + fmt(l.size) + ", each costs T(1) = 1 → level total <b>" + fmt(l.total) + "</b>."
+                : "<b>Level " + l.i + ":</b> " + fmt(l.cnt) + " subproblem" + (l.cnt === 1 ? "" : "s") + " of size " + fmt(n) + "/" + num(B) + "<sup>" + l.i + "</sup> = " + fmt(l.size) + ", each does f(" + fmt(l.size) + ") = " + fmt(l.each) + " → level total " + fmt(l.cnt) + " × " + fmt(l.each) + " = <b>" + fmt(l.total) + "</b>" + (l.i > 0 && LV[l.i - 1].total > 0 ? " (×" + fmt(l.total / LV[l.i - 1].total) + " of the level above)." : ".");
+              return;
+            }
+            var tot = LV.reduce(function (s, x) { return s + x.total; }, 0), big = LV.reduce(function (m, x) { return x.total > m.total ? x : m; }, LV[0]);
+            var q = A / Math.pow(B, K);
+            var trend = Math.abs(q - 1) < 1e-7 ? (P === 0 ? "every level costs the same, so total ≈ (one level) × (number of levels) → one extra log factor." : "the levels are equal up to log factors (a tie between f and the leaves).") : q > 1 ? "each level costs about " + fmt(q) + "× the one above — growing, so the leaves dominate." : "each level costs about " + fmt(q) + "× the one above — shrinking, so the root dominates.";
+            log.innerHTML = "<b>Sum of all " + (D + 1) + " levels: T(" + fmt(n) + ") = " + fmt(tot) + "</b>. The biggest level is level " + big.i + (big.leaf ? " (the leaves)" : "") + ". Here a/b<sup>k</sup> = " + fmt(q) + ": " + trend + " That is why the answer is Θ(" + esc(R.ans) + ").";
+          }
+          function load(i) { var p = PRE[i]; $("mt-a").value = p.a; $("mt-b").value = p.b; $("mt-k").value = p.k; $("mt-p").value = String(p.p); build(); }
+          ["mt-a", "mt-b", "mt-k"].forEach(function (id) { $(id).addEventListener("input", build); });
+          ["mt-p", "mt-d"].forEach(function (id) { $(id).addEventListener("change", build); });
+          $("mt-pre").addEventListener("change", function () { load(+this.value); });
+          load(0);
+          st = new CS.Stepper($("mt-step"), { total: function () { return R ? D + 2 : 0; }, render: render, speed: 1100 });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

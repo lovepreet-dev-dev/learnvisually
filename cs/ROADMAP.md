@@ -75,7 +75,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 ## Algorithms
 - [x] (403f9a5) algo/asymptotic-notation — Asymptotic Notation (algo1)
 - [x] algo/loop-analysis — Loop Analysis (algo1)
-- [ ] algo/recurrences-master-theorem — Recurrences & Master Theorem (algo1)
+- [x] algo/recurrences-master-theorem — Recurrences & Master Theorem (algo1)
 - [ ] algo/simple-sorts — Bubble, Selection & Insertion Sort (algo2)
 - [ ] algo/merge-sort — Merge Sort (algo2)
 - [ ] algo/quick-sort — Quick Sort (algo2)

@@ -525,8 +525,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "recurrences-master-theorem",
    "title": "Recurrences & Master Theorem",
-   "summary": "",
-   "built": false
+   "summary": "Enter a, b, f(n): see the master-theorem case, grow the recursion tree level by level, check numerically; 35 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "algo",
