@@ -182,8 +182,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "classic-sync-problems",
    "title": "Classic Sync Problems",
-   "summary": "",
-   "built": false
+   "summary": "Producer–consumer, readers–writers and dining philosophers: run, break and explore every interleaving (GATE 2014, 1996).",
+   "built": true
   },
   {
    "subject": "os",
