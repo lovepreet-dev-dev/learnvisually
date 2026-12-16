@@ -86,8 +86,21 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   (inline FD engines: closure, smallest-first key search, minimal cover, per-FD NF classification + partial-dependency
   scan, chase tableau + preservation test). Every engine was run in node against the notes / fdlib.py / GATE answers first.
   The FD-family PYQ split is recorded in TASK FOLDER/pyq/assign-dbms.md. 62 of 129 pages built.
-- Next: dbms/transactions-acid … isolation-levels-mvcc (dbms4 notes; GATE pool not yet sorted for these), then
-  indexing/hashing; OS backfill for page-replacement, file-systems, disk-scheduling (see cs/ROADMAP.md).
+- R8 (2026-12-17 night): 15 pages — all remaining DBMS (transactions-acid, schedules-serializability,
+  recoverability, locking-2pl, timestamp-ordering, deadlock-wait-die-wound-wait, log-based-recovery,
+  isolation-levels-mvcc, indexing-bplus-trees, hashing, NEW query-processing-join-cost) + algo simple-sorts,
+  merge-sort, quick-sort, heap-sort. Each has its own inline engine (2-txn executor with crash/undo log; precedence
+  graph + view-serializability brute force + schedule counter; reads-from/recoverability classifier; 2PL lock manager
+  with 4 variants + deadlock detection; R-TS/W-TS + Thomas rule; wait-die/wound-wait/detection simulator; crash
+  recovery with checkpoint and undo/redo lists; MVCC at 4 isolation levels; B+ tree insert/range query + order
+  calculator; static/extendible hashing; join-cost calculator + block-read player; bar/tree sort steppers).
+  All 77 GATE answers used were reproduced by these engines in node first. The DBMS subject is complete (31 pages).
+  PYQ split recorded in TASK FOLDER/pyq/assign-dbms.md and assign-algo.md. 77 of 130 pages built.
+- R8 skips (left out, key convention-dependent or ambiguous): GATE 2009 B+ tree max leaf splits (3 or 5 by split
+  convention, key 4), GATE IT 2007 strict-2PL lock schemes (option images unclear), GATE 2006 query-plan comparison,
+  GATE IT 2008 radix sort Θ(n log n) (base-dependent), GATE 1999 subjective B-tree derivation.
+- Next: algo/growth-rate-ranking, floyd-warshall, dynamic-programming-intro …; three-schema-architecture backfill
+  (GATE 2026 Q 215477); OS backfill for page-replacement, file-systems, disk-scheduling (see cs/ROADMAP.md).
 - Skipped PYQ: GATE 2002 "which test identifies the BCNF vs the 3NF decomposition" (pool key 'lossless-join' is disputed).
 - Open: `<pre>` code inside PYQ cards can widen the page on phones; some pages fix it locally
   (`.pyq-q pre { white-space: pre-wrap }`, `#pyq .pyq-card * { min-width: 0 }`) — move into cs.css with a version bump.
@@ -108,6 +121,10 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - R7 pages: node --check on extracted inline JS + bank files; Claude Browser at localhost:4173 — every preset stepped to
   the end and its result read back and compared, PYQ card count = bank + inline, PYQ option/NAT feedback clicked on some
   pages, dark theme + 375 px (scrollWidth 375) with screenshots, console clean (one NF-page crash found and fixed this way).
+- R8 pages: same as R7 (node engine runs vs notes/GATE first; Claude Browser: presets stepped, PYQ cards = bank +
+  inline, dark + 375 px scrollWidth 375, console clean). Bugs found this way and fixed: hashing SVG quote error,
+  wait-die livelock in the scheduler (fair round-robin), recoverability verdict wording, input widths (cs.css sets
+  `.cs-lab input[type=text]{width:64px}` — pages must override with `.cs-lab .x input[type=text]`).
 - Not checked: real phones/Safari; keyboard-only use beyond ←/→ in labs; AdSense rendering.
 - Page conventions: each topic page = hero + "Imagine" story + one SVG picture + 1–2 labs (CS.Stepper) +
   idea cards + why/practical/real-system box + common mistakes (incl. notebook corrections) + recap + PYQs last.
