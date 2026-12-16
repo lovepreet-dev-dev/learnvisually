@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ER Model: Entities &amp; Attributes — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Entities and attribute types — simple, composite, multivalued, derived and key — drawn as a Chen ER diagram from your own design, then converted to tables step by step with the SQL." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/er-model.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="ER Model: Entities &amp; Attributes — DBMS | Learn Visually" />
+    <meta property="og:description" content="Entities and attribute types — simple, composite, multivalued, derived and key — drawn as a Chen ER diagram from your own design, then converted to tables step by step with the SQL." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/er-model.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ER Model: Entities &amp; Attributes — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Entities and attribute types — simple, composite, multivalued, derived and key — drawn as a Chen ER diagram from your own design, then converted to tables step by step with the SQL." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217c"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .er-ent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .er-att { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
+      .er-att.der { stroke-dasharray: 5 3; }
+      .er-line { stroke: var(--ink); stroke-width: 1.2; }
+      .er-key { text-decoration: underline; font-weight: 700; }
+      .er-lbl { font-size: 12px; }
+      .er-hl { stroke: var(--warm) !important; stroke-width: 3 !important; }
+      .er-a { opacity: 0; animation: erIn .45s ease forwards; }
+      @keyframes erIn { from { opacity: 0; } to { opacity: 1; } }
+      .er-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .er-row label, .er-row select { max-width: 100%; }
+      .er-in { border-collapse: collapse; font-size: .9rem; }
+      .er-in td, .er-in th { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+      .er-in th { color: var(--muted); font-weight: 600; }
+      .er-in input[type=text] { width: 9em; }
+      .er-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 10px 0; }
+      .er-tbl { border: 1.5px solid var(--line-strong); border-radius: 10px; padding: 8px 10px; background: var(--surface); }
+      .er-tbl.new { border-color: var(--warm); box-shadow: 0 0 0 2px var(--warm-soft); }
+      .er-tbl h4 { margin: 0 0 4px; font-family: var(--mono); font-size: .92rem; }
+      .er-tbl .cols { font-family: var(--mono); font-size: .86rem; }
+      .er-tbl .pk { text-decoration: underline; font-weight: 700; }
+      .er-sql { font-family: var(--mono); font-size: .82rem; background: var(--surface-sunk); border-radius: 8px; padding: 8px 10px; white-space: pre-wrap; margin: 6px 0 0; }
+      .er-sym { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .er-sym th, .er-sym td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .er-sym th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="er-model">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 3</div>
+        <h1>ER Model: Entities &amp; Attributes</h1>
+        <p class="page-lead">Before writing a single table, designers draw the real world: the things it contains (entities) and the facts about them (attributes). The kind of each attribute decides exactly how it becomes columns and tables.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the contacts app on your phone</h2>
+            <div class="cs-story">
+              <p>Every contact is one <b>entity</b>. Its <b>name</b> is really two parts, first and last (<b>composite</b>). It can have several <b>phone numbers</b> — mobile, work, home (<b>multivalued</b>). The <b>birthday</b> is stored; "turns 25 this year" is worked out from it every time (<b>derived</b>). And something must tell two "Rahul Sharma"s apart — an internal contact ID (the <b>key</b>).</p>
+              <p>That's an ER design. Turning it into tables follows simple rules: split composites, don't store derived values, and give every multivalued attribute its own table.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="er-hero" viewBox="0 0 680 260" role="img" aria-labelledby="er-hero-t">
+                <title id="er-hero-t">Chen diagram of a Student entity: underlined key roll_no, composite name with first and last, double-ellipse multivalued phone, dashed derived age, simple dob.</title>
+              </svg>
+              <figcaption>Chen notation: rectangle = entity set; ellipse = attribute; <u>underlined</u> = key; double ellipse = multivalued; dashed ellipse = derived; ellipses hanging off an ellipse = composite parts.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-er">
+            <h2>Lab — Design an entity, get its tables</h2>
+            <p>Edit the attributes (for a composite, list its parts with commas). The diagram redraws as you type; step to convert it to relational tables one rule at a time.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="er-row">
+                <label>Example <select id="er-pre" style="width:auto"><option value="stu">Student</option><option value="per">Person (notes p.10)</option><option value="emp">Employee</option></select></label>
+                <label>Entity <input type="text" id="er-name" style="width:9em"></label>
+                <button type="button" class="cs-btn" id="er-add">+ Attribute</button>
+              </div>
+              <div class="cs-scroll"><table class="er-in" id="er-in"></table></div>
+              <div class="cs-scroll"><svg id="er-svg" role="img" aria-label="ER diagram"></svg></div>
+              <div id="er-step"></div>
+              <div class="cs-log" id="er-log" aria-live="polite"></div>
+              <div class="er-tables" id="er-tables"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Entity &amp; entity set</h3><p>An <b>entity</b> is one real-world thing (the student Simran); an <b>entity set</b> is all things of that type (all students). In tables: entity set → table, entity → row.</p></div>
+              <div class="cs-idea"><h3>2 · Simple vs composite</h3><p>Simple attributes can't be split (age). Composite ones have parts (name = first + last; address = street + city + PIN). Tables store the <b>parts</b>, not the whole.</p></div>
+              <div class="cs-idea"><h3>3 · Single vs multivalued</h3><p>One value per entity (date of birth) or several at once (phone numbers). A column must hold one value, so a multivalued attribute gets <b>its own table</b> (owner key + value).</p></div>
+              <div class="cs-idea"><h3>4 · Stored vs derived</h3><p>Derived values are computed from others (age from DOB, total from items). Usually not stored — compute them in a query or a view.</p></div>
+              <div class="cs-idea"><h3>5 · Key attribute</h3><p>Uniquely identifies each entity (roll number, Aadhaar). Becomes the primary key. A name is rarely a key — two people share names.</p></div>
+              <div class="cs-idea"><h3>6 · NULL</h3><p>An attribute is NULL when the value is unknown or doesn't apply (no middle name, no work phone). Keys can never be NULL.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Symbols and table rules</h3>
+            <div class="cs-scroll">
+              <table class="er-sym">
+                <tr><th>Attribute</th><th>Chen symbol</th><th>Becomes</th></tr>
+                <tr><td>Simple / single-valued</td><td>ellipse</td><td>one column</td></tr>
+                <tr><td>Key</td><td>ellipse with underlined name</td><td>primary key column</td></tr>
+                <tr><td>Composite</td><td>ellipse with child ellipses</td><td>one column per part (no column for the whole)</td></tr>
+                <tr><td>Multivalued</td><td>double ellipse</td><td>separate table (owner key, value) with composite PK</td></tr>
+                <tr><td>Derived</td><td>dashed ellipse</td><td>usually not stored</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Jumping straight to tables hides design mistakes — like storing three phone numbers in one text column. An ER diagram makes the real-world structure clear to designers and non-technical people alike.</div>
+              <div><b>Practical use</b>College ERP, hospital or e-commerce projects start with an ER diagram reviewed with the client; the same diagram drives the CREATE TABLE scripts and later the documentation.</div>
+              <div><b>In a real system</b>Tools such as MySQL Workbench, dbdiagram.io, Oracle SQL Developer Data Modeler and draw.io draw ER diagrams (usually in crow's-foot notation) and forward-engineer them into SQL. PostgreSQL can store a multivalued attribute in an array column — but a separate table is still the normalised, searchable design.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Keeping the multivalued attribute in the entity's table.</b> In the GATE 2004 example the notebook wrote E2 as (a21, a22, a23, a11); a23 must move to its own table E2_A23(a21, a23) — otherwise a cell holds several values (not 1NF).</li>
+              <li><b>Making a column for the composite itself.</b> Store first and last, not "name" as well.</li>
+              <li><b>Storing derived values without a reason.</b> Age stored today is wrong next year; store DOB.</li>
+              <li><b>"Domain = column".</b> The domain is the set of allowed values; the column (attribute) draws its values from that domain.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Entity set → table; entity → row; attribute → column.</li>
+              <li>Composite → its parts; derived → not stored; key → primary key.</li>
+              <li>Multivalued → new table (owner key, value), PK = both.</li>
+              <li>Double ellipse = multivalued; dashed = derived; underline = key.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2004","q":"E1(A11 key, A12, A13) has a 1:M relationship with E2(A21 key, A22, A23), where A23 is multivalued. The minimum number of tables needed in 3NF is","options":["2","3","4","5"],"answer":1,"solution":["E1(A11, A12, A13); E2(A21, A22, A11) — the FK goes on the many side; and a separate table for the multivalued A23: E2_A23(A21, A23).","Minimum = <b>3</b>. (The notebook left A23 inside E2 — that breaks 1NF.)"]},
+ {"exam":"Practice","label":"Practice","q":"Student(roll key, name composite of first and last, phones multivalued, dob, age derived). How many tables, and which columns does the Student table get?","options":["1 table: roll, name, phones, dob, age","2 tables: Student(roll, first, last, dob) and Student_phones(roll, phone)","2 tables: Student(roll, name, dob, age) and Phones(phone)","3 tables"],"answer":1,"solution":["Composite → parts; derived age not stored; multivalued phones → own table with roll. (Lab: Student example.)"]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"In an ER diagram, a double ellipse represents","options":["a key attribute","a multivalued attribute","a derived attribute","a weak entity"],"answer":1,"solution":["Double ellipse = <b>multivalued</b>. A double rectangle is a weak entity."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Age computed from date of birth is an example of a","options":["composite attribute","multivalued attribute","derived attribute","key attribute"],"answer":2,"solution":["It is <b>derived</b> — shown with a dashed ellipse and usually not stored."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Address = (street, city, PIN) is a","options":["simple attribute","composite attribute","multivalued attribute","derived attribute"],"answer":1,"solution":["It is made of simpler parts — <b>composite</b>."]},
+ {"exam":"Practice","label":"Practice","q":"The primary key of the table created for a multivalued attribute phone of Student(roll) is","options":["roll","phone","(roll, phone)","a new surrogate id only"],"answer":2,"solution":["A student has many phones and a phone could be shared, so both are needed: <b>(roll, phone)</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          var TYPES = { key: "key", simple: "simple", comp: "composite", multi: "multivalued", der: "derived" };
+
+          function drawER(svg, ent, atts, hl, anim) {
+            var n = atts.length, W = 680, H = 260, cx = 340, cy = 130, g = "";
+            atts.forEach(function (a, i) {
+              var ang = -Math.PI / 2 + (i + 0.5) * 2 * Math.PI / Math.max(1, n), r = 200;
+              var x = cx + r * Math.cos(ang), y = cy + 80 * Math.sin(ang), isHl = hl.indexOf(i) >= 0, d = anim ? ' class="er-a" style="animation-delay:' + (0.2 + i * 0.35).toFixed(2) + 's"' : "";
+              g += "<g" + d + '><line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" class="er-line"/>';
+              var rx = Math.max(38, a.n.length * 4.4 + 16);
+              if (a.t === "multi") g += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (rx + 5) + '" ry="21" class="er-att' + (isHl ? " er-hl" : "") + '"/>';
+              g += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + rx + '" ry="16" class="er-att' + (a.t === "der" ? " der" : "") + (isHl ? " er-hl" : "") + '"/>';
+              g += '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle" class="er-lbl' + (a.t === "key" ? " er-key" : "") + '">' + esc(a.n) + "</text>";
+              if (a.t === "comp") (a.parts || []).forEach(function (p, k, arr) {
+                var px = x + (k - (arr.length - 1) / 2) * 78, py = y + (y < cy ? -46 : 46);
+                g += '<line x1="' + x.toFixed(1) + '" y1="' + (y + (y < cy ? -16 : 16)).toFixed(1) + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" class="er-line"/><ellipse cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" rx="' + Math.max(30, p.length * 4 + 12) + '" ry="13" class="er-att' + (isHl ? " er-hl" : "") + '"/><text x="' + px.toFixed(1) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="middle" class="er-lbl" style="font-size:11px">' + esc(p) + "</text>";
+              });
+              g += "</g>";
+            });
+            g += '<rect x="' + (cx - 60) + '" y="' + (cy - 20) + '" width="120" height="40" class="er-ent"/><text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" style="font-weight:700">' + esc(ent) + "</text>";
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          var HERO = [{ n: "roll_no", t: "key" }, { n: "name", t: "comp", parts: ["first", "last"] }, { n: "phone", t: "multi" }, { n: "dob", t: "simple" }, { n: "age", t: "der" }];
+          var h = document.createElementNS("http://www.w3.org/2000/svg", "svg"); drawER(h, "Student", HERO, [], true);
+          document.getElementById("er-hero").innerHTML += h.innerHTML;
+
+          /* ---------- lab ---------- */
+          var PRE = {
+            stu: ["Student", [{ n: "roll_no", t: "key" }, { n: "name", t: "comp", parts: ["first", "last"] }, { n: "phone", t: "multi" }, { n: "dob", t: "simple" }, { n: "age", t: "der" }]],
+            per: ["Person", [{ n: "pid", t: "key" }, { n: "name", t: "comp", parts: ["first", "last"] }, { n: "address", t: "simple" }, { n: "age", t: "der" }]],
+            emp: ["Employee", [{ n: "emp_id", t: "key" }, { n: "ename", t: "simple" }, { n: "address", t: "comp", parts: ["street", "city", "pin"] }, { n: "skill", t: "multi" }, { n: "email", t: "multi" }, { n: "experience", t: "der" }]]
+          };
+          var ent = "Student", atts = [], steps = [], st = null, nameIn = document.getElementById("er-name");
+          function inputs() {
+            document.getElementById("er-in").innerHTML = "<tr><th>attribute</th><th>type</th><th>parts (composite)</th><th></th></tr>" + atts.map(function (a, i) {
+              return '<tr><td><input type="text" value="' + esc(a.n) + '" data-i="' + i + '" data-f="n" aria-label="attribute name"></td><td><select data-i="' + i + '" data-f="t" style="width:auto">' + Object.keys(TYPES).map(function (k) { return '<option value="' + k + '"' + (a.t === k ? " selected" : "") + ">" + TYPES[k] + "</option>"; }).join("") + "</select></td>" +
+                '<td><input type="text" value="' + esc((a.parts || []).join(", ")) + '" data-i="' + i + '" data-f="p" aria-label="parts"' + (a.t === "comp" ? "" : " disabled") + '></td><td><button type="button" class="sch-del" data-del="' + i + '" aria-label="Remove">×</button></td></tr>';
+            }).join("");
+          }
+          function clean(s) { return String(s).trim().replace(/[^A-Za-z0-9_]/g, "_") || "x"; }
+          function build() {
+            var E = clean(ent), keys = atts.filter(function (a) { return a.t === "key"; }).map(function (a) { return clean(a.n); }), main = { n: E, cols: [], pk: keys.slice() }, extra = [];
+            steps = [];
+            var simple = atts.filter(function (a) { return a.t === "key" || a.t === "simple"; });
+            simple.forEach(function (a) { main.cols.push(clean(a.n)); });
+            steps.push({ hl: atts.map(function (a, i) { return a.t === "key" || a.t === "simple" ? i : -1; }).filter(function (i) { return i >= 0; }), tables: [JSON.parse(JSON.stringify(main))], newT: E, msg: "Rule 1: the entity set <b>" + esc(ent) + "</b> becomes a table; key and simple attributes become columns" + (keys.length ? ", the key (" + keys.join(", ") + ") is the primary key." : '. <span class="ps-bad">No key attribute — every table needs a primary key; mark one as key.</span>') });
+            atts.forEach(function (a, i) { if (a.t === "comp") { (a.parts && a.parts.length ? a.parts : [a.n]).forEach(function (p) { main.cols.push(clean(p)); }); steps.push({ hl: [i], tables: [JSON.parse(JSON.stringify(main))].concat(JSON.parse(JSON.stringify(extra))), newT: E, msg: "Rule 2: composite <b>" + esc(a.n) + "</b> is replaced by its parts (" + (a.parts || []).map(esc).join(", ") + "); there is no column called " + esc(a.n) + "." }); } });
+            atts.forEach(function (a, i) { if (a.t === "der") steps.push({ hl: [i], tables: [JSON.parse(JSON.stringify(main))].concat(JSON.parse(JSON.stringify(extra))), newT: "", msg: "Rule 3: derived <b>" + esc(a.n) + "</b> is not stored — compute it in a query or view when needed." }); });
+            atts.forEach(function (a, i) {
+              if (a.t !== "multi") return;
+              var t = { n: E + "_" + clean(a.n), cols: keys.concat([clean(a.n)]), pk: keys.concat([clean(a.n)]), fk: keys };
+              extra.push(t);
+              steps.push({ hl: [i], tables: [JSON.parse(JSON.stringify(main))].concat(JSON.parse(JSON.stringify(extra))), newT: t.n, msg: "Rule 4: multivalued <b>" + esc(a.n) + "</b> gets its own table " + t.n + "(" + t.cols.join(", ") + "): one row per value, primary key = owner key + value, and the owner key is a foreign key." });
+            });
+            var all = [main].concat(extra);
+            steps.push({ hl: [], tables: all, newT: "", final: true, msg: "<b>Done:</b> " + all.length + " table" + (all.length > 1 ? "s" : "") + " for one entity set." });
+            drawER(document.getElementById("er-svg"), ent, atts, [], false);
+            if (st) st.reset();
+          }
+          function sql(t) { return "CREATE TABLE " + t.n + " (\n  " + t.cols.map(function (c) { return c + " " + (c.indexOf("dob") >= 0 ? "DATE" : "VARCHAR(50)"); }).join(",\n  ") + (t.pk.length ? ",\n  PRIMARY KEY (" + t.pk.join(", ") + ")" : "") + (t.fk ? ",\n  FOREIGN KEY (" + t.fk.join(", ") + ") REFERENCES " + clean(ent) + "(" + t.fk.join(", ") + ")" : "") + "\n);"; }
+          function render(k) {
+            var s = k === 0 ? null : steps[k - 1];
+            drawER(document.getElementById("er-svg"), ent, atts, s ? s.hl : [], false);
+            document.getElementById("er-tables").innerHTML = s ? s.tables.map(function (t) {
+              return '<div class="er-tbl' + (t.n === s.newT ? " new" : "") + '"><h4>' + esc(t.n) + '</h4><div class="cols">' + t.cols.map(function (c) { return t.pk.indexOf(c) >= 0 ? '<span class="pk">' + esc(c) + "</span>" : esc(c); }).join(", ") + "</div>" + (s.final ? '<div class="er-sql">' + esc(sql(t)) + "</div>" : "") + "</div>";
+            }).join("") : "";
+            document.getElementById("er-log").innerHTML = s ? "<b>Step " + k + ":</b> " + s.msg : "Edit the design above, then press <b>Step ▸</b> to convert it to tables.";
+          }
+          function load(k) { ent = PRE[k][0]; atts = JSON.parse(JSON.stringify(PRE[k][1])); nameIn.value = ent; inputs(); build(); }
+          load("stu");
+          st = new CS.Stepper(document.getElementById("er-step"), { total: function () { return steps.length; }, render: render, speed: 1500 });
+          document.getElementById("er-pre").addEventListener("change", function () { load(this.value); });
+          nameIn.addEventListener("input", function () { ent = this.value || "Entity"; build(); });
+          document.getElementById("er-in").addEventListener("input", function (e) {
+            var i = e.target.getAttribute("data-i"); if (i == null) return; var a = atts[Number(i)], f = e.target.getAttribute("data-f");
+            if (f === "n") a.n = e.target.value || "attr"; else if (f === "p") a.parts = e.target.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+            build();
+          });
+          document.getElementById("er-in").addEventListener("change", function (e) {
+            if (e.target.getAttribute("data-f") !== "t") return; var a = atts[Number(e.target.getAttribute("data-i"))]; a.t = e.target.value; if (a.t === "comp" && !a.parts) a.parts = ["part1", "part2"]; inputs(); build();
+          });
+          document.getElementById("er-in").addEventListener("click", function (e) { var b = e.target.closest("[data-del]"); if (!b || atts.length <= 1) return; atts.splice(Number(b.getAttribute("data-del")), 1); inputs(); build(); });
+          document.getElementById("er-add").addEventListener("click", function () { if (atts.length >= 8) return; atts.push({ n: "attr" + (atts.length + 1), t: "simple" }); inputs(); build(); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

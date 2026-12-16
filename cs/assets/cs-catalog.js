@@ -315,8 +315,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "er-model",
    "title": "ER Model",
-   "summary": "",
-   "built": false
+   "summary": "Design an entity, see its Chen diagram, and convert composite, multivalued and derived attributes to tables step by step.",
+   "built": true
   },
   {
    "subject": "dbms",
