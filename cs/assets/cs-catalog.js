@@ -483,8 +483,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "log-based-recovery",
    "title": "Log-based Recovery",
-   "summary": "",
-   "built": false
+   "summary": "Write a log, crash it after any record and watch recovery find the checkpoint, build undo and redo lists and repair the data (immediate vs deferred update).",
+   "built": true
   },
   {
    "subject": "dbms",

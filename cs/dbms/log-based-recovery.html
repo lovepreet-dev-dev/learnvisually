@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log-Based Recovery: Undo, Redo &amp; Checkpoints — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Crash recovery made visual: write a transaction log, crash it after any record, and watch the DBMS find the checkpoint, build undo and redo lists and repair the data — with every GATE question on log-based recovery." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/log-based-recovery.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Log-Based Recovery: Undo, Redo &amp; Checkpoints — DBMS | Learn Visually" />
+    <meta property="og:description" content="Crash recovery made visual: write a transaction log, crash it after any record, and watch the DBMS find the checkpoint, build undo and redo lists and repair the data — with every GATE question on log-based recovery." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/log-based-recovery.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Log-Based Recovery: Undo, Redo &amp; Checkpoints — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Crash recovery made visual: write a transaction log, crash it after any record, and watch the DBMS find the checkpoint, build undo and redo lists and repair the data — with every GATE question on log-based recovery." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217p"></script>
+    <script defer src="../../cs/data/pyq/dbms/log-based-recovery.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .lr-rec { fill: var(--surface-sunk); stroke: var(--line-strong); }
+      .lr-rec.ck { fill: var(--accent-soft); stroke: var(--accent); }
+      .lr-b { font: 600 12.5px var(--mono); } .lr-m { fill: var(--muted) !important; font-size: 12px; } .lr-t { font: 600 13px var(--body); }
+      .lr-redo { fill: var(--ok) !important; font-weight: 700; } .lr-undo { fill: var(--danger) !important; font-weight: 700; }
+      .lr-a { opacity: 0; animation: lrIn .4s ease forwards; }
+      @keyframes lrIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .lr-a { animation: none; opacity: 1; } }
+      .lr-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .lr-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .lr-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .lr-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .lr-in { width: 100%; box-sizing: border-box; min-height: 11em; font: .88rem/1.5 var(--mono); padding: 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); resize: vertical; }
+      .lr-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .lr-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin-top: 10px; align-items: start; }
+      @media (max-width: 720px) { .lr-split { grid-template-columns: minmax(0, 1fr); } }
+      .lr-panel { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+      .lr-panel h4 { margin: 0 0 8px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+      .lr-log { list-style: none; margin: 0; padding: 0; font: .84rem var(--mono); }
+      .lr-log li { padding: 3px 6px; border-radius: 6px; display: flex; gap: 8px; }
+      .lr-log li span.n { color: var(--muted); min-width: 2em; text-align: right; }
+      .lr-log li.lost { opacity: .35; text-decoration: line-through; }
+      .lr-log li.ck { background: var(--accent-soft); }
+      .lr-log li.hl { outline: 2px solid var(--warm); background: var(--warm-soft); }
+      .lr-log li.crash { color: var(--danger); font-weight: 700; justify-content: center; }
+      .lr-db { display: flex; flex-wrap: wrap; gap: 8px; }
+      .lr-item { border: 1px solid var(--line-strong); border-radius: 10px; padding: 6px 12px; font-family: var(--mono); text-align: center; min-width: 64px; }
+      .lr-item b { display: block; font-size: 1.1rem; }
+      .lr-lists { margin-top: 10px; font-size: .92rem; display: grid; gap: 4px; }
+      .lr-ok { color: var(--ok); font-weight: 700; } .lr-no { color: var(--danger); font-weight: 700; }
+      .lr-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .lr-tab th, .lr-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .lr-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="log-based-recovery">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 27</div>
+        <h1>Log-Based Recovery: Undo, Redo &amp; Checkpoints</h1>
+        <p class="page-lead">After a power cut, how does a database know what to keep and what to throw away? It reads its diary — the log. Write a log, crash it anywhere, and watch the repair step by step.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a shopkeeper's register</h2>
+            <div class="cs-story">
+              <p>A busy kirana shopkeeper writes every sale in a register <i>before</i> handing over the goods. He tidies the shelves only now and then; at closing time he counts stock and draws a line across the register.</p>
+              <p>One afternoon he faints mid-sale. When he recovers he doesn't panic: from the last line onwards he <b>re-does</b> the sales that were completed and <b>cancels</b> the one that was half-done. The register is enough to rebuild the truth.</p>
+              <p>A database does exactly this. The register is the <b>log</b>, the line is a <b>checkpoint</b>, re-doing is <b>redo</b> and cancelling is <b>undo</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="lr-hero" viewBox="0 0 680 230" role="img" aria-labelledby="lr-hero-t">
+                <title id="lr-hero-t">A log as a row of records with a checkpoint in the middle and a crash at the end. T4 committed before the checkpoint: ignore. T2 committed after it: redo. T1 and T3 never committed: undo.</title>
+              </svg>
+              <figcaption>From the last checkpoint: committed transactions are <b>redone</b>, unfinished ones are <b>undone</b>, and anything committed before the checkpoint is already safe on disk.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-log">
+            <h2>Lab — Crash the log anywhere and recover</h2>
+            <p>One record per line: <code>start T1</code>, <code>write T1 X old new</code>, <code>commit T1</code>, <code>abort T1</code>, <code>checkpoint</code>. Pick where the crash happens; records after it never reached the log. Step through the recovery and watch the data change.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="lr-row">
+                <label>Example <select id="lr-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">GATE 2015: checkpoint in the middle</option>
+                  <option value="1">GATE 2006: crash just before T2's commit</option>
+                  <option value="2">Notes: UPI transfer that never committed</option>
+                  <option value="3">An aborted transaction in the log</option>
+                </select></label>
+                <label>Update style <select id="lr-mode" style="min-width:15em">
+                  <option value="immediate">Immediate update (undo + redo)</option>
+                  <option value="deferred">Deferred update (redo only)</option>
+                </select></label>
+              </div>
+              <textarea class="lr-in" id="lr-in" spellcheck="false" aria-label="Log records"></textarea>
+              <div class="lr-row" style="margin-top:8px">
+                <label>Crash after record <select id="lr-crash"></select></label>
+                <button type="button" id="lr-go" class="primary">Recover</button>
+              </div>
+              <p class="lr-err" id="lr-err" aria-live="polite"></p>
+              <div id="lr-step"></div>
+              <div class="lr-split">
+                <div class="lr-panel"><h4>Log on disk</h4><ul class="lr-log" id="lr-log"></ul></div>
+                <div class="lr-panel"><h4>Data items on disk</h4><div class="lr-db" id="lr-db"></div><div class="lr-lists" id="lr-lists"></div></div>
+              </div>
+              <div class="cs-log" id="lr-msg" aria-live="polite" style="margin-top:10px"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Kinds of failure</h3><p><b>Transaction error</b> (bad input, deadlock victim), <b>system crash</b> (RAM lost, disk safe) and <b>disk failure</b> (needs backups). The log handles the first two.</p></div>
+              <div class="cs-idea"><h3>2 · The log</h3><p>A sequential file on stable storage: &lt;T1, start&gt;, &lt;T1, X, old, new&gt;, &lt;T1, commit&gt;, &lt;T1, abort&gt;, &lt;checkpoint&gt;. Appending is fast — much faster than writing scattered data pages.</p></div>
+              <div class="cs-idea"><h3>3 · Write-ahead logging</h3><p>A log record reaches disk <b>before</b> the data page it describes, and all of a transaction's records are on disk before "committed" is reported. Then the log can always undo or redo.</p></div>
+              <div class="cs-idea"><h3>4 · Undo</h3><p>For a transaction with no commit record: put back the <b>old</b> values, scanning the log <b>backwards</b>. This gives atomicity.</p></div>
+              <div class="cs-idea"><h3>5 · Redo</h3><p>For a committed transaction whose changes may not have reached disk: re-apply the <b>new</b> values, scanning <b>forwards</b>. This gives durability.</p></div>
+              <div class="cs-idea"><h3>6 · Checkpoint</h3><p>Now and then, flush all changed pages to disk and write &lt;checkpoint&gt;. Work committed before it is safe, so recovery only looks at the log from the last checkpoint on.</p></div>
+              <div class="cs-idea"><h3>7 · Idempotent</h3><p>Undo writes the old value, redo writes the new one — doing either twice gives the same result. So a crash <i>during</i> recovery is harmless: recover again with the same lists.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Immediate vs deferred update</h3>
+            <div class="cs-scroll">
+              <table class="lr-tab">
+                <tr><th>Scheme</th><th>When data reaches disk</th><th>Recovery needs</th></tr>
+                <tr><td>Immediate update</td><td>Any time, even before commit</td><td>UNDO (uncommitted) + REDO (committed)</td></tr>
+                <tr><td>Deferred update</td><td>Only after commit</td><td>REDO only (NO-UNDO/REDO)</td></tr>
+                <tr><td>Shadow paging</td><td>New copies of pages; switch a pointer at commit</td><td>No undo log; just keep the old page table</td></tr>
+                <tr><td>ARIES (DB2, SQL Server)</td><td>Any time; log sequence numbers on pages</td><td>Analysis → redo ("repeat history") → undo</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — GATE 2015</h3>
+            <div class="cs-story">
+              <p>(start T4) (write T4 y 2 3) (start T1) (commit T4) (write T1 z 5 7) <b>(checkpoint)</b> (start T2) (write T2 x 1 9) (commit T2) (start T3) (write T3 z 7 2) 💥</p>
+              <p>T4 committed before the checkpoint → nothing. T2 committed after it → <b>redo</b> (x = 9). T1 and T3 never committed → <b>undo</b> (z back to 7, then to 5). Undo list T3, T1; redo list T2. The lab's first example is exactly this.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>"Write all data to disk at commit" is slow (many scattered pages) and can itself be cut half-way by a crash. A sequential log is fast to write and enough to rebuild any state — atomicity and durability together.</div>
+              <div><b>Practical use</b>After a power cut a database replays its log in seconds to minutes ("crash recovery"). The same log is shipped to replicas and kept for point-in-time recovery from backups.</div>
+              <div><b>In a real system</b>PostgreSQL writes WAL in <code>pg_wal/</code> and checkpoints every <code>checkpoint_timeout</code> (5 min default); its recovery is redo-only because old row versions stay in the table (MVCC). MySQL InnoDB keeps a redo log plus undo logs and takes fuzzy checkpoints. SQL Server and DB2 use ARIES. SQLite offers a rollback journal or <code>PRAGMA journal_mode=WAL</code>.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Ignoring a transaction just because it started before the checkpoint.</b> Only transactions that <i>committed</i> before it are left alone; one that started before and committed after is redone (or undone if it never committed — like T1 in GATE 2015).</li>
+              <li><b>Skipping redo of committed transactions when there is no checkpoint.</b> Without a checkpoint we can't know their pages reached disk (GATE 2006: redo records 2 and 3).</li>
+              <li><b>Undoing forwards.</b> Undo goes backwards so the oldest old value is restored last (z: 2 → 7 → 5).</li>
+              <li><b>"Idempotent means any order."</b> It means repeating is safe; undo and redo still follow their order rules.</li>
+              <li><b>"A second crash during recovery ruins the database."</b> The log is unchanged, the lists are rebuilt the same way, and repeating undo/redo is harmless (GATE 2021).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Log first (WAL), data later; commit only after the log is on disk.</li>
+              <li>Uncommitted → UNDO (old values, backwards).</li>
+              <li>Committed after the last checkpoint → REDO (new values, forwards).</li>
+              <li>Committed before the checkpoint → nothing.</li>
+              <li>Deferred update = redo only; immediate update = undo + redo.</li>
+              <li>Undo and redo are idempotent: recovery can be repeated.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"Log: start T1; write T1 A 50 80; start T2; write T2 B 20 30; commit T1; checkpoint; write T2 A 80 90; crash. No commit for T2. Which lists are right?","options":["Undo T2, Redo none","Undo T2, Redo T1","Undo none, Redo T1, T2","Undo T1, Redo T2"],"answer":0,"solution":["T1 committed before the checkpoint → already safe → nothing.","T2 never committed → undo (A back to 80, B back to 20). Redo list is empty."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which rule says a log record must reach stable storage before the data page it describes?","options":["Two-phase locking","Write-ahead logging","Thomas write rule","Shadow paging"],"answer":1,"solution":["<b>Write-ahead logging (WAL)</b>: log first, data later — so every change on disk can be undone or redone from the log."]},
+ {"exam":"Practice","label":"Practice","q":"Under deferred update, what does recovery need for a transaction that had NOT committed at the crash?","options":["Undo","Redo","Both undo and redo","Nothing"],"answer":3,"solution":["With deferred update, nothing reaches the database before commit, so an uncommitted transaction left no trace — <b>nothing</b> to do."]},
+ {"exam":"Practice","label":"Practice","q":"What is the main benefit of a checkpoint?","options":["It makes transactions serializable","Recovery only needs the log after the last checkpoint","It removes the need for undo","It prevents deadlocks"],"answer":1,"solution":["At a checkpoint all changed pages are flushed, so work committed earlier is safe; recovery can start from the last checkpoint instead of the beginning of the log."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseLog(text) {
+          var recs = [];
+          String(text).split(/\n/).forEach(function (line, k) {
+            var s = line.replace(/^\s*\d+[.)]\s*/, "").replace(/[<>()]/g, " ").replace(/,/g, " ").trim(), m;
+            if (!s) return;
+            var w = s.split(/\s+/);
+            var low = w.map(function (x) { return x.toLowerCase(); });
+            if (low[0] === "checkpoint" && w.length === 1) { recs.push({ k: "ckpt", line: k + 1 }); return; }
+            if ((low[0] === "start" || low[0] === "commit" || low[0] === "abort") && w.length === 2 && /^t\d+$/i.test(w[1])) { recs.push({ k: low[0], t: w[1].toUpperCase(), line: k + 1 }); return; }
+            if ((low[1] === "start" || low[1] === "commit" || low[1] === "abort") && w.length === 2 && /^t\d+$/i.test(w[0])) { recs.push({ k: low[1], t: w[0].toUpperCase(), line: k + 1 }); return; }
+            if (low[0] === "write" && w.length === 5 && /^t\d+$/i.test(w[1])) { recs.push({ k: "write", t: w[1].toUpperCase(), x: w[2].toUpperCase(), old: w[3], nu: w[4], line: k + 1 }); return; }
+            if (/^t\d+$/i.test(w[0]) && w.length === 4 && !isNaN(+w[2]) && !isNaN(+w[3])) { recs.push({ k: "write", t: w[0].toUpperCase(), x: w[1].toUpperCase(), old: w[2], nu: w[3], line: k + 1 }); return; }
+            throw new Error("line " + (k + 1) + ": can't read \"" + line.trim() + "\" — use start T1 · write T1 X old new · commit T1 · abort T1 · checkpoint");
+          });
+          if (!recs.length) throw new Error("the log is empty");
+          return recs;
+        }
+        function recRx(r) { return r.k === "ckpt" ? "&lt;checkpoint&gt;" : r.k === "write" ? "&lt;" + r.t + ", " + r.x + ", " + r.old + ", " + r.nu + "&gt;" : "&lt;" + r.t + ", " + r.k + "&gt;"; }
+        function recover(all, crashAfter, mode) {
+          var log = all.slice(0, crashAfter), frames = [], db = {};
+          // worst case for immediate update: every logged write reached disk; deferred: only committed writes did, after commit
+          var committedAt = {};
+          log.forEach(function (r, i) { if (r.k === "commit") committedAt[r.t] = i; });
+          log.forEach(function (r, i) {
+            if (r.k === "write") db[r.x] = r.nu;
+            if (r.k === "abort") for (var u = i - 1; u >= 0; u--) if (log[u].k === "write" && log[u].t === r.t) db[log[u].x] = log[u].old; // abort already rolled it back
+          });
+          var ck = -1; log.forEach(function (r, i) { if (r.k === "ckpt") ck = i; });
+          if (mode === "deferred") { db = {}; log.forEach(function (r, i) { if (r.k === "write" && !(r.x in db)) db[r.x] = r.old; }); log.forEach(function (r, i) { if (r.k === "write" && committedAt[r.t] !== undefined && committedAt[r.t] < ck) db[r.x] = r.nu; }); }
+          function snap(msg, hl, kind) { frames.push({ msg: msg, db: JSON.parse(JSON.stringify(db)), hl: hl, kind: kind || "", lists: lists ? JSON.parse(JSON.stringify(lists)) : null }); }
+          var lists = null;
+          snap("💥 Crash after log record " + crashAfter + ". " + (mode === "deferred" ? "Deferred update: data on disk changes only after a commit, at the next checkpoint — so items show the value they had at the last checkpoint." : "Immediate update: a write may reach disk before commit, so assume the worst — every logged write is on disk.") + " Recovery reads the log.", -1, "crash");
+          var T = [], state = {};
+          log.forEach(function (r) { if (r.t && T.indexOf(r.t) < 0) T.push(r.t); if (r.k === "start" && !state[r.t]) state[r.t] = "active"; if (r.k === "commit") state[r.t] = "committed"; if (r.k === "abort") state[r.t] = "aborted"; if (r.k === "write" && !state[r.t]) state[r.t] = "active"; });
+          var commitIdx = {}; log.forEach(function (r, i) { if (r.k === "commit") commitIdx[r.t] = i; });
+          snap(ck >= 0 ? "Scan backwards: the last &lt;checkpoint&gt; is record " + (ck + 1) + ". Everything committed before it is already safely on disk." : "There is no checkpoint, so recovery must consider the whole log.", ck, "ck");
+          lists = { undo: [], redo: [], ignore: [] };
+          T.forEach(function (t) {
+            if (state[t] === "committed" && commitIdx[t] < ck) lists.ignore.push(t);
+            else if (state[t] === "committed") lists.redo.push(t);
+            else if (state[t] === "aborted") lists.ignore.push(t);
+            else lists.undo.push(t);
+          });
+          var why = T.map(function (t) {
+            if (lists.redo.indexOf(t) >= 0) return t + " committed" + (ck >= 0 ? " after the checkpoint" : "") + " → <b>redo</b>";
+            if (lists.undo.indexOf(t) >= 0) return t + " never committed → <b>undo</b>";
+            if (state[t] === "aborted") return t + " aborted (already rolled back) → nothing";
+            return t + " committed before the checkpoint → nothing";
+          }).join("; ");
+          snap("Classify transactions: " + why + "." + (mode === "deferred" && lists.undo.length ? " Deferred update: the uncommitted transactions never wrote to disk, so they need <b>no undo</b> — just ignore them." : ""), -1, "lists");
+          if (mode !== "deferred") {
+            for (var i = log.length - 1; i >= 0; i--) {
+              var r = log[i]; if (r.k !== "write" || lists.undo.indexOf(r.t) < 0) continue;
+              var before = db[r.x]; db[r.x] = r.old;
+              snap("<b>UNDO</b> record " + (i + 1) + " (going backwards): " + r.x + " = " + r.old + " (was " + before + ").", i, "undo");
+            }
+          }
+          var from = mode === "deferred" ? 0 : Math.max(ck, 0);
+          for (var j = 0; j < log.length; j++) {
+            var w = log[j]; if (w.k !== "write" || lists.redo.indexOf(w.t) < 0) continue;
+            if (j < from && mode !== "deferred") continue;
+            var b2 = db[w.x]; db[w.x] = w.nu;
+            snap("<b>REDO</b> record " + (j + 1) + " (going forwards): " + w.x + " = " + w.nu + (b2 === w.nu ? " (it already was — redo is idempotent, doing it again is harmless)." : " (was " + b2 + ")."), j, "redo");
+          }
+          function undoOrder() { var o = []; for (var u = log.length - 1; u >= 0; u--) { var t2 = log[u].t; if (t2 && lists.undo.indexOf(t2) >= 0 && o.indexOf(t2) < 0) o.push(t2); } return o; }
+          snap("Recovery done. Undo list: " + (lists.undo.length && mode !== "deferred" ? undoOrder().join(", ") : "none") + " · Redo list: " + (lists.redo.join(", ") || "none") + ". The database now holds exactly the effects of committed transactions.", -1, "done");
+          return { frames: frames, lists: lists, log: log, ck: ck };
+        }
+        // ENGINE END
+        var api = { parseLog: parseLog, recover: recover };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var recs = [["T4 start", ""], ["T4 y 2→3", ""], ["T1 start", ""], ["T4 commit", ""], ["T1 z 5→7", ""], ["checkpoint", "ck"], ["T2 start", ""], ["T2 x 1→9", ""], ["T2 commit", ""], ["T3 start", ""], ["T3 z 7→2", ""]];
+            var g = "", w = 54, gap = 4, x0 = 20;
+            recs.forEach(function (r, i) {
+              var x = x0 + i * (w + gap);
+              g += '<g class="lr-a" style="animation-delay:' + (i * 0.12) + 's"><rect x="' + x + '" y="40" width="' + w + '" height="56" rx="6" class="lr-rec ' + r[1] + '"/>' + r[0].split(" ").map(function (p, k) { return '<text x="' + (x + w / 2) + '" y="' + (60 + k * 16) + '" text-anchor="middle" class="lr-b" style="font-size:11px">' + p + "</text>"; }).join("") + "</g>";
+            });
+            var xc = x0 + 11 * (w + gap);
+            g += '<g class="lr-a" style="animation-delay:1.5s"><text x="' + (xc + 4) + '" y="76" class="lr-t" style="fill:var(--danger)">💥</text></g>';
+            var lines = [["T4 → committed before checkpoint → nothing", "lr-m"], ["T2 → committed after checkpoint → REDO (x = 9)", "lr-redo"], ["T1, T3 → never committed → UNDO (z → 7 → 5)", "lr-undo"]];
+            lines.forEach(function (l, i) { g += '<g class="lr-a" style="animation-delay:' + (1.9 + i * 0.5) + 's"><text x="40" y="' + (140 + i * 28) + '" class="lr-t ' + l[1] + '">' + l[0] + "</text></g>"; });
+            $("lr-hero").innerHTML += g;
+          })();
+
+          var PRE = [
+            "start T4\nwrite T4 y 2 3\nstart T1\ncommit T4\nwrite T1 z 5 7\ncheckpoint\nstart T2\nwrite T2 x 1 9\ncommit T2\nstart T3\nwrite T3 z 7 2",
+            "start T1\nwrite T1 B 12000 10000\nwrite T1 M 0 2000\ncommit T1\nstart T2\nwrite T2 B 10000 10500\ncommit T2",
+            "start T1\nwrite T1 A 1000 500\nwrite T1 B 2000 2500\ncommit T1",
+            "start T1\nwrite T1 A 100 150\nstart T2\nwrite T2 C 7 8\nabort T1\ncommit T2\nstart T3\nwrite T3 C 8 9"
+          ];
+          var CR = [11, 6, 2, 8];
+          var S = null, st, recs = null;
+          function fillCrash(n, keep) { var h = ""; for (var i = 1; i <= n; i++) h += '<option value="' + i + '">' + i + (i === n ? " (end of log)" : "") + "</option>"; $("lr-crash").innerHTML = h; $("lr-crash").value = String(keep && keep <= n ? keep : n); }
+          function run(keepCrash) {
+            $("lr-err").textContent = "";
+            try {
+              recs = parseLog($("lr-in").value);
+              fillCrash(recs.length, keepCrash || +$("lr-crash").value);
+              S = recover(recs, +$("lr-crash").value, $("lr-mode").value);
+            } catch (e) { S = null; $("lr-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("lr-log").innerHTML = ""; $("lr-db").innerHTML = ""; $("lr-lists").innerHTML = ""; $("lr-msg").innerHTML = "Fix the log above, then press <b>Recover</b>."; return; }
+            var f = S.frames[k], n = S.log.length;
+            $("lr-log").innerHTML = recs.map(function (r, i) {
+              var c = i >= n ? "lost" : (r.k === "ckpt" ? "ck " : "") + (f.hl === i ? "hl" : "");
+              return '<li class="' + c + '"><span class="n">' + (i + 1) + "</span><span>" + recRx(r) + "</span></li>" + (i === n - 1 ? '<li class="crash">💥 crash</li>' : "");
+            }).join("");
+            $("lr-db").innerHTML = Object.keys(f.db).map(function (x) { return '<div class="lr-item">' + esc(x) + "<b>" + esc(f.db[x]) + "</b></div>"; }).join("");
+            $("lr-lists").innerHTML = f.lists ? "<div><span class=\"lr-no\">Undo:</span> " + (f.lists.undo.join(", ") || "none") + "</div><div><span class=\"lr-ok\">Redo:</span> " + (f.lists.redo.join(", ") || "none") + "</div><div><span style=\"color:var(--muted)\">Leave alone:</span> " + (f.lists.ignore.join(", ") || "none") + "</div>" : "";
+            $("lr-msg").innerHTML = "<b>Step " + k + ":</b> " + f.msg;
+          }
+          st = new CS.Stepper($("lr-step"), { total: function () { return S ? S.frames.length - 1 : 0; }, render: render, speed: 1100 });
+          function load(i) { $("lr-in").value = PRE[i]; $("lr-mode").value = "immediate"; fillCrash(PRE[i].split("\n").length, CR[i]); run(CR[i]); }
+          $("lr-pre").addEventListener("change", function () { load(+this.value); });
+          $("lr-mode").addEventListener("change", function () { run(); });
+          $("lr-crash").addEventListener("change", function () { run(); });
+          $("lr-go").addEventListener("click", function () { run(); });
+          load(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
