@@ -224,8 +224,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "fork-ipc",
    "title": "fork() & IPC",
-   "summary": "",
-   "built": false
+   "summary": "Build fork() programs and watch the process tree grow; zombies, orphans and the IPC methods.",
+   "built": true
   },
   {
    "subject": "os",

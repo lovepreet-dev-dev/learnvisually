@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fork() &amp; IPC — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="How fork() creates processes: build a program of fork() calls (with loops, && and ||, exit) and watch the process tree grow, count children and prints; see zombies and orphans; compare pipes, shared memory and message passing." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/fork-ipc.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="fork() &amp; IPC — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="How fork() creates processes: build a program of fork() calls (with loops, && and ||, exit) and watch the process tree grow, count children and prints; see zombies and orphans; compare pipes, shared memory and message passing." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/fork-ipc.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="fork() &amp; IPC — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="How fork() creates processes: build a program of fork() calls (with loops, && and ||, exit) and watch the process tree grow, count children and prints; see zombies and orphans; compare pipes, shared memory and message passing." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216p"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .fk-a { opacity: 0; animation: fkIn .45s ease forwards; }
+      @keyframes fkIn { from { opacity: 0; } to { opacity: 1; } }
+      .fk-node { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .fk-node.new { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2.5; }
+      .fk-node.dead { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-dasharray: 4 3; }
+      .fk-edge { stroke: var(--line-strong); stroke-width: 1.6; }
+      .fk-lbl { font-size: 11px; font-weight: 700; }
+      .fk-muted { fill: var(--muted) !important; font-size: 12px; }
+      .fk-mono { font-family: var(--mono) !important; font-size: 12px; }
+      .fk-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .fk-row label, .fk-row select { max-width: 100%; }
+      .fk-prog { font-family: var(--mono); font-size: .92rem; background: var(--surface-sunk); border-radius: 10px; padding: 10px 14px; margin: 0 0 10px; line-height: 1.7; }
+      .fk-prog .ln { display: flex; gap: 10px; align-items: center; }
+      .fk-prog button { border: 0; background: none; color: var(--faint); cursor: pointer; font-size: 1rem; }
+      .fk-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+      .fk-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .fk-res b { display: block; font-family: var(--mono); font-size: 1.05rem; color: var(--accent-deep); }
+      .zo-tab { border-collapse: collapse; font-size: .9rem; min-width: 320px; }
+      .zo-tab th, .zo-tab td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+      .zo-tab th { color: var(--muted); font-weight: 600; }
+      .zo-z { color: var(--danger); font-weight: 700; } .zo-gone { color: var(--muted); text-decoration: line-through; } .zo-chg { background: var(--warm-soft); }
+      .ipc-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ipc-tab th, .ipc-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .ipc-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="fork-ipc">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 26</div>
+        <h1>fork() &amp; IPC</h1>
+        <p class="page-lead">On UNIX-like systems every new process is a copy of an existing one, made by fork(). Learn to count the copies at a glance, see what happens when a parent or child dies early, and how separate processes talk to each other.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a photocopier for workers</h2>
+            <div class="cs-story">
+              <p>A wedding caterer has one cook who knows the recipe and is half-way through it. Instead of hiring and training someone new, she presses a magic photocopier: out comes an <b>exact copy</b> of the cook — same memory of the recipe, standing at the same step. The only difference: the original is told "you are the parent, your copy's token is 102", and the copy is told "you are the copy (token 0)".</p>
+              <p>If both of them press the copier again, there are four cooks; a third time, eight. That doubling is why <code>fork(); fork(); fork();</code> ends with <b>8</b> processes (7 children).</p>
+              <p>The copies have separate kitchens now — if one adds salt, the other's pot doesn't change. To share work they must <b>pass notes</b> (pipes, messages) or agree on a <b>shared table</b> (shared memory): that's <b>IPC</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="fk-hero" viewBox="0 0 680 270" role="img" aria-labelledby="fk-hero-t">
+                <title id="fk-hero-t">One call to fork returns twice: in the parent it returns the child's PID, in the child it returns 0. Both continue from the next line with separate copies of memory.</title>
+              </svg>
+              <figcaption>fork() is called once but <b>returns twice</b>: the parent gets the child's PID (&gt; 0), the child gets 0 (and −1 means failure). Both then run the same next line with <b>separate</b> copies of memory.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-fork">
+            <h2>Lab 1 — Build a program, watch the process tree grow</h2>
+            <p>Add statements, optionally wrap them in a loop, then step: in each step every living process runs its next statement. The tree shows who created whom; orange = just created, dashed = exited.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="fk-row">
+                <label>Example <select id="fk-pre" style="width:auto">
+                  <option value="fff">fork(); fork(); fork();</option>
+                  <option value="fffp">fork(); fork(); fork(); printf</option>
+                  <option value="loop">for (i = 0; i &lt; 4; i++) fork();</option>
+                  <option value="loopp">for (i = 0; i &lt; 2; i++) { fork(); printf }</option>
+                  <option value="ao">fork() &amp;&amp; fork() || fork();</option>
+                  <option value="cx">if (fork() == 0) exit(0); ×3 then printf</option>
+                </select></label>
+                <label>Add <select id="fk-addsel" style="width:auto">
+                  <option value="F">fork();</option><option value="P">printf("hi");</option>
+                  <option value="C">if (fork() == 0) exit(0);</option><option value="X">if (fork() &gt; 0) exit(0);</option>
+                  <option value="AND">fork() &amp;&amp; fork();</option><option value="OR">fork() || fork();</option><option value="AO">fork() &amp;&amp; fork() || fork();</option>
+                </select></label>
+                <button type="button" class="cs-btn" id="fk-add">+ Add line</button>
+                <label>loop k = <input type="number" id="fk-loop" min="1" max="5" value="1" style="width:4em"></label>
+              </div>
+              <div class="fk-prog" id="fk-prog"></div>
+              <div class="fk-res" id="fk-res"></div>
+              <div class="cs-scroll"><svg id="fk-svg" role="img" aria-label="Process tree"></svg></div>
+              <div id="fk-step"></div>
+              <div class="cs-log" id="fk-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-zo">
+            <h2>Lab 2 — Zombies and orphans</h2>
+            <p>When a process exits, its entry stays in the process table until its parent collects the exit status with <code>wait()</code>. Pick who finishes first and step through the process table.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="fk-row"><label>Scenario <select id="zo-sc" style="width:auto">
+                <option value="wait">Child exits, parent calls wait()</option>
+                <option value="zombie">Child exits, parent is busy and never waits</option>
+                <option value="orphan">Parent exits first, child still running</option>
+              </select></label></div>
+              <div class="cs-scroll"><table class="zo-tab" id="zo-tab"></table></div>
+              <div id="zo-step"></div>
+              <div class="cs-log" id="zo-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · fork() returns twice</h3><p>Parent: child's PID (&gt; 0). Child: 0. Error: −1. Both continue from the line after fork with identical (but separate) memory, open files and program counter.</p></div>
+              <div class="cs-idea"><h3>2 · Counting</h3><p>n fork() calls in a row (or a loop of n) ⇒ <b>2<sup>n</sup></b> processes, <b>2<sup>n</sup> − 1</b> children. A printf after them runs 2<sup>n</sup> times.</p></div>
+              <div class="cs-idea"><h3>3 · Copy-on-write</h3><p>The child doesn't really copy all memory: parent and child share pages marked read-only; a page is copied only when one of them writes to it. Virtual addresses are the same in both.</p></div>
+              <div class="cs-idea"><h3>4 · exec and wait</h3><p><code>exec()</code> replaces the process's program with a new one (fork + exec = how a shell runs <code>ls</code>). <code>wait()</code> makes the parent sleep until a child exits and collects its status.</p></div>
+              <div class="cs-idea"><h3>5 · Zombie &amp; orphan</h3><p><b>Zombie</b>: exited child whose parent hasn't called wait() — only a process-table entry remains. <b>Orphan</b>: child whose parent exited — adopted by init/systemd (PID 1), which reaps it.</p></div>
+              <div class="cs-idea"><h3>6 · IPC</h3><p>Processes don't share memory, so they communicate by <b>pipes</b>, <b>message queues</b>, <b>shared memory</b> (+ semaphores), <b>signals</b> and <b>sockets</b>. Two models: shared memory (fast, needs sync) and message passing (simpler, kernel copies data).</p></div>
+            </div>
+            <h3 style="margin-top:26px">IPC methods at a glance</h3>
+            <div class="cs-scroll">
+              <table class="ipc-tab">
+                <tr><th>Method</th><th>How it works</th><th>Everyday example</th></tr>
+                <tr><td><b>Pipe</b></td><td>one-way byte stream through a kernel buffer, between related processes</td><td><code>ls | wc -l</code></td></tr>
+                <tr><td><b>Named pipe (FIFO)</b></td><td>a pipe with a name in the file system — unrelated processes</td><td><code>mkfifo</code></td></tr>
+                <tr><td><b>Message queue</b></td><td>kernel keeps a queue of typed messages</td><td>POSIX <code>mq_send</code>/<code>mq_receive</code></td></tr>
+                <tr><td><b>Shared memory</b></td><td>same physical pages mapped into both processes; fastest, needs semaphores</td><td><code>shm_open</code> + <code>mmap</code>, databases' buffer pools</td></tr>
+                <tr><td><b>Signal</b></td><td>tiny asynchronous notification (a number)</td><td>Ctrl+C sends SIGINT; <code>kill -9</code></td></tr>
+                <tr><td><b>Socket</b></td><td>bidirectional channel, also across machines</td><td>every web request, UPI app ↔ bank server</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>An OS must start new programs and let them cooperate safely without reading each other's memory. fork/exec creates them; IPC lets them exchange data in a controlled way.</div>
+              <div><b>Practical use</b>A shell forks and execs every command you type; a web server (Apache prefork, PostgreSQL) forks a worker per connection; Chrome runs each tab as a separate process and talks to them over IPC, so one crashing tab doesn't take the browser down.</div>
+              <div><b>In a real system</b>Linux implements fork with <code>clone()</code> and copy-on-write; see the tree with <code>pstree -p</code>, parents with <code>ps -o pid,ppid,stat,cmd</code> (STAT <code>Z</code> = zombie). Android starts every app by forking the pre-loaded <b>zygote</b> process. Windows has no fork: <code>CreateProcess()</code> builds a new process from an executable directly. macOS uses fork/exec and <code>posix_spawn()</code>, and Mach ports for IPC.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Counting processes instead of children.</b> n forks ⇒ 2<sup>n</sup> processes but 2<sup>n</sup> − 1 <b>child</b> processes — read which the question asks.</li>
+              <li><b>"The child starts from main()."</b> It continues from the instruction after fork, with the same variables.</li>
+              <li><b>"Parent and child print different addresses for the same variable."</b> Virtual addresses are identical; only the physical pages differ after a write (copy-on-write).</li>
+              <li><b>Ignoring short-circuit evaluation.</b> In <code>fork() &amp;&amp; fork()</code> the child (which got 0) does not run the second fork.</li>
+              <li><b>"A zombie uses CPU and memory."</b> It has released everything except its process-table entry (PID and exit status).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>fork(): parent gets child PID, child gets 0, error −1.</li>
+              <li>n forks ⇒ 2<sup>n</sup> processes, 2<sup>n</sup> − 1 children.</li>
+              <li>Copy-on-write: same virtual addresses, pages copied on first write.</li>
+              <li>exec replaces the program; wait reaps a child.</li>
+              <li>Zombie = exited, not yet reaped; orphan = parent died, adopted by PID 1.</li>
+              <li>IPC: pipes, FIFOs, message queues, shared memory, signals, sockets.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Counts are reproduced by Lab 1 (pick the matching example or build it).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2012","q":"A process executes the code fork(); fork(); fork(); The total number of child processes created is","options":["3","4","7","8"],"answer":2,"solution":["Each fork doubles the number of processes: 1 → 2 → 4 → 8. Children = 8 − 1 = <b>7</b>."]},
+ {"exam":"GATE CS","label":"GATE CS 2008","q":"A process executes: for (i = 0; i &lt; n; i++) fork(); The total number of child processes created is","options":["n","2<sup>n</sup> − 1","2<sup>n</sup>","2<sup>n+1</sup> − 1"],"answer":1,"solution":["After the loop there are 2<sup>n</sup> processes; all but the original are children: <b>2<sup>n</sup> − 1</b>. (Lab: loop example with k = 4 → 15.)"]},
+ {"exam":"GATE CS","label":"GATE CS 2005","q":"if (fork() == 0) { a = a + 5; printf(\"%d %p\", a, &a); } else { a = a − 5; printf(\"%d %p\", a, &a); }  Let u, v be the values printed by the parent and x, y those printed by the child. Which is TRUE?","options":["u = x + 10 and v = y","u = x + 10 and v ≠ y","u + 10 = x and v = y","u + 10 = x and v ≠ y"],"answer":2,"solution":["The child (fork returned 0) prints a + 5 = x; the parent prints a − 5 = u, so u + 10 = x.","Both print the same <b>virtual</b> address of a (the child's address space is a copy), so v = y."]},
+ {"exam":"GATE CS","label":"GATE CS 2019","q":"int main() { int i; for (i = 0; i &lt; 10; i++) if (i % 2 == 0) fork(); return 0; }  The total number of child processes created is ____.","options":["5","10","31","1023"],"answer":2,"solution":["fork runs for i = 0, 2, 4, 6, 8 — five times in every process: 2<sup>5</sup> = 32 processes, <b>31</b> children. (Lab: loop k = 5 with one fork.)"]},
+ {"exam":"Practice","label":"Practice","q":"How many processes exist after fork() &amp;&amp; fork() || fork(); (including the original)?","options":["3","4","5","8"],"answer":2,"solution":["Original: first fork &gt; 0 → second fork; that fork's parent gets &gt; 0 → (A && B) true → skip third. Its child gets 0 → runs third fork.","The first fork's child gets 0 → skips the second, runs the third. Total <b>5</b> (Lab: \"&&/||\" example)."]},
+ {"exam":"Practice","label":"Practice","q":"fork(); fork(); printf(\"hi\"); — how many times is hi printed?","options":["2","3","4","6"],"answer":2,"solution":["2 forks ⇒ 4 processes, each prints once: <b>4</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A child process that has finished but whose parent has not yet called wait() is called a","options":["daemon","orphan process","zombie process","thread"],"answer":2,"solution":["A <b>zombie</b> — only its process-table entry remains (Lab 2)."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Which IPC mechanism is usually the fastest for exchanging large data between processes on one machine?","options":["Pipes","Message queues","Shared memory","Signals"],"answer":2,"solution":["With shared memory the data isn't copied through the kernel; processes read/write the same pages (and must synchronize, e.g. with semaphores)."]},
+ {"exam":"Practice","label":"Practice","q":"In the fork() system call, the value returned to the child process is","options":["the parent's PID","the child's own PID","0","−1"],"answer":2,"solution":["Child gets <b>0</b>; the parent gets the child's PID; −1 means fork failed."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<rect x="250" y="14" width="180" height="44" rx="10" class="fk-node"/><text x="340" y="41" text-anchor="middle" style="font-weight:700">PID 100 · pid = fork();</text>' +
+              '<g class="fk-a" style="animation-delay:.6s"><line x1="300" y1="58" x2="170" y2="120" class="fk-edge"/><line x1="380" y1="58" x2="510" y2="120" class="fk-edge"/></g>' +
+              '<g class="fk-a" style="animation-delay:1.2s"><rect x="60" y="120" width="220" height="56" rx="10" class="fk-node"/><text x="170" y="143" text-anchor="middle" style="font-weight:700">parent (PID 100)</text><text x="170" y="164" text-anchor="middle" class="fk-mono">fork() returned 101</text></g>' +
+              '<g class="fk-a" style="animation-delay:1.8s"><rect x="400" y="120" width="220" height="56" rx="10" class="fk-node new"/><text x="510" y="143" text-anchor="middle" style="font-weight:700">child (PID 101)</text><text x="510" y="164" text-anchor="middle" class="fk-mono">fork() returned 0</text></g>' +
+              '<g class="fk-a" style="animation-delay:2.6s"><text x="340" y="215" text-anchor="middle" class="fk-muted">both continue from the next line — same code, same variable values,</text><text x="340" y="235" text-anchor="middle" class="fk-muted">but separate memory: a change in one is not seen by the other</text></g>';
+            document.getElementById("fk-hero").innerHTML += g;
+          })();
+
+          /* stmts: "F" fork(); "P" printf; "C" if(fork()==0) exit(0); "X" if(fork()>0) exit(0); "AND" fork()&&fork(); "OR" fork()||fork(); "AO" fork()&&fork()||fork(); loop k (1 = no loop) */
+function forkSim(stmts, loop) {
+  var procs = [{ id: 0, par: -1, pc: 0, it: 0, alive: true, born: 0, prints: 0, depth: 0 }], events = [], round = 0, prints = 0;
+  function child(p, alive) { var c = { id: procs.length, par: p.id, pc: p.pc + 1, it: p.it, alive: alive, born: round + 1, prints: 0, depth: p.depth + 1 }; procs.push(c); return c; }
+  while (round < 60) {
+    var act = procs.filter(function (p) { return p.alive && p.it < loop; });
+    if (!act.length) break;
+    var ev = { round: round + 1, made: [], printed: [], exited: [] };
+    act.forEach(function (p) {
+      if (p.pc >= stmts.length) { p.pc = 0; p.it++; if (p.it >= loop) { p.alive = false; return; } }
+      var s = stmts[p.pc], kids = [];
+      if (s === "F") kids.push(child(p, true));
+      else if (s === "P") { p.prints++; prints++; ev.printed.push(p.id); }
+      else if (s === "C") { var c = child(p, false); c.died = round + 1; kids.push(c); ev.exited.push(c.id); }
+      else if (s === "X") { kids.push(child(p, true)); p.alive = false; p.died = round + 1; ev.exited.push(p.id); }
+      else if (s === "AND") { kids.push(child(p, true)); kids.push(child(p, true)); }
+      else if (s === "OR") { var a = child(p, true); kids.push(a); var b = child(a, true); b.depth = a.depth + 1; kids.push(b); }
+      else if (s === "AO") { var c1 = child(p, true), c2 = child(p, true), c3 = child(c2, true), c4 = child(c1, true); kids.push(c1, c2, c3, c4); }
+      ev.made = ev.made.concat(kids.map(function (k) { return k.id; }));
+      p.pc++;
+      if (p.alive && p.pc >= stmts.length) { p.pc = 0; p.it++; if (p.it >= loop) p.alive = false; }
+      kids.forEach(function (k) { if (k.alive && k.pc >= stmts.length) { k.pc = 0; k.it++; if (k.it >= loop) k.alive = false; } });
+    });
+    events.push(ev); round++;
+  }
+  return { procs: procs, events: events, prints: prints };
+}
+
+
+          /* ---------- Lab 1 ---------- */
+          var TXT = { F: "fork();", P: 'printf("hi");', C: "if (fork() == 0) exit(0);", X: "if (fork() > 0) exit(0);", AND: "fork() && fork();", OR: "fork() || fork();", AO: "fork() && fork() || fork();" };
+          var PRE = { fff: [["F", "F", "F"], 1], fffp: [["F", "F", "F", "P"], 1], loop: [["F"], 4], loopp: [["F", "P"], 2], ao: [["AO"], 1], cx: [["C", "C", "C", "P"], 1] };
+          var prog = ["F", "F", "F"], loopIn = document.getElementById("fk-loop"), R, st = null;
+          function progUI() {
+            var k = Math.max(1, Math.min(5, Math.round(Number(loopIn.value) || 1)));
+            var h = k > 1 ? '<div class="ln">for (i = 0; i &lt; ' + k + "; i++) {</div>" : "";
+            h += prog.map(function (s, i) { return '<div class="ln">' + (k > 1 ? "&nbsp;&nbsp;" : "") + esc(TXT[s]) + ' <button type="button" data-del="' + i + '" aria-label="Remove line">×</button></div>'; }).join("");
+            if (k > 1) h += '<div class="ln">}</div>';
+            if (!prog.length) h = '<div class="ln" style="color:var(--muted)">(empty — add a line)</div>';
+            document.getElementById("fk-prog").innerHTML = h;
+          }
+          function recompute() {
+            var k = Math.max(1, Math.min(5, Math.round(Number(loopIn.value) || 1)));
+            R = forkSim(prog, k);
+            if (R.procs.length > 64) R.big = true;
+            var exited = R.procs.filter(function (p) { return p.died; }).length;
+            document.getElementById("fk-res").innerHTML = "<div>Processes in total<b>" + R.procs.length + "</b></div><div>Child processes created<b>" + (R.procs.length - 1) + "</b></div><div>Lines printed<b>" + R.prints + "</b></div><div>Exited early<b>" + exited + "</b></div>";
+            progUI();
+            if (st) st.reset();
+          }
+          function layout() {
+            var kids = R.procs.map(function () { return []; });
+            R.procs.forEach(function (p) { if (p.par >= 0) kids[p.par].push(p.id); });
+            var x = {}, next = 0;
+            (function place(id) { if (!kids[id].length) { x[id] = next++; return; } kids[id].forEach(place); x[id] = (x[kids[id][0]] + x[kids[id][kids[id].length - 1]]) / 2; })(0);
+            return { x: x, leaves: next };
+          }
+          function draw(r) {
+            var L = layout(), maxD = 0;
+            R.procs.forEach(function (p) { if (p.born <= r) maxD = Math.max(maxD, p.depth); });
+            var cw = Math.max(34, Math.min(60, 640 / Math.max(L.leaves, 1))), W = Math.max(L.leaves * cw + 20, 300), H = (maxD + 1) * 62 + 30, g = "";
+            function px(id) { return 10 + L.x[id] * cw + cw / 2; } function py(p) { return 26 + p.depth * 62; }
+            R.procs.forEach(function (p) { if (p.par >= 0 && p.born <= r) { var q = R.procs[p.par]; g += '<line x1="' + px(q.id) + '" y1="' + py(q) + '" x2="' + px(p.id) + '" y2="' + py(p) + '" class="fk-edge"/>'; } });
+            R.procs.forEach(function (p) {
+              if (p.born > r) return;
+              var cls = (p.died && p.died <= r) ? "dead" : p.born === r && r > 0 ? "new" : "";
+              g += '<circle cx="' + px(p.id) + '" cy="' + py(p) + '" r="' + Math.min(15, cw / 2 - 2) + '" class="fk-node ' + cls + '"/><text x="' + px(p.id) + '" y="' + (py(p) + 4) + '" text-anchor="middle" class="fk-lbl">' + (p.id === 0 ? "P" : "c" + p.id) + "</text>";
+            });
+            var svg = document.getElementById("fk-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          function render(r) {
+            draw(r);
+            var log = document.getElementById("fk-log");
+            if (r === 0) { log.innerHTML = "One process (P) starts running the program. Press <b>Step ▸</b>: every living process runs its next statement."; return; }
+            var e = R.events[r - 1], alive = R.procs.filter(function (p) { return p.born <= r && !(p.died && p.died <= r); }).length;
+            log.innerHTML = "<b>Step " + r + ":</b> " + (e.made.length ? e.made.length + " new process" + (e.made.length > 1 ? "es" : "") + " created" : "no fork in this step") +
+              (e.printed.length ? " · " + e.printed.length + " print" + (e.printed.length > 1 ? "s" : "") : "") + (e.exited.length ? " · " + e.exited.length + " exited" : "") +
+              ". Processes so far: <b>" + R.procs.filter(function (p) { return p.born <= r; }).length + "</b> (" + alive + " still alive)." + (r === R.events.length ? "<br><b>Done:</b> " + R.procs.length + " processes, " + (R.procs.length - 1) + " children, " + R.prints + " prints." : "");
+          }
+          recompute();
+          st = new CS.Stepper(document.getElementById("fk-step"), { total: function () { return R.events.length; }, render: render, speed: 1100 });
+          document.getElementById("fk-pre").addEventListener("change", function () { var p = PRE[this.value]; prog = p[0].slice(); loopIn.value = p[1]; recompute(); });
+          loopIn.addEventListener("input", recompute);
+          document.getElementById("fk-add").addEventListener("click", function () { if (prog.length >= 6) return; prog.push(document.getElementById("fk-addsel").value); recompute(); });
+          document.getElementById("fk-prog").addEventListener("click", function (e) { var b = e.target.closest("[data-del]"); if (!b) return; prog.splice(Number(b.getAttribute("data-del")), 1); recompute(); });
+
+          /* ---------- Lab 2: zombie / orphan ---------- */
+          var SC = {
+            wait: [
+              [[100, 1, "S", "parent (shell)"], [101, 100, "R", "child"]], "The parent (PID 100) forks child 101. Both are in the process table.",
+              [[100, 1, "S", "parent — in wait()"], [101, 100, "R", "child"]], "The parent calls <code>wait()</code> and sleeps until a child exits.",
+              [[100, 1, "S", "parent — in wait()"], [101, 100, "Z", "child — exited, status 0"]], "The child calls <code>exit(0)</code>. Its memory is freed, but its table entry stays (state <b>Z</b>) so the parent can read the exit status.",
+              [[100, 1, "R", "parent — got status 0"], [101, 100, "gone", "reaped"]], "<code>wait()</code> returns the status; the kernel removes PID 101 completely. No zombie remains."
+            ],
+            zombie: [
+              [[100, 1, "S", "parent"], [101, 100, "R", "child"]], "The parent forks child 101.",
+              [[100, 1, "R", "parent — busy loop, never calls wait()"], [101, 100, "Z", "child — exited"]], "The child exits, but the parent never calls <code>wait()</code>. PID 101 stays as a <b>zombie</b> (ps shows <code>&lt;defunct&gt;</code>).",
+              [[100, 1, "R", "parent — still busy"], [101, 100, "Z", "child — still a zombie"]], "Zombies use no CPU or memory, but each holds a PID. A server that forks thousands of children and never waits can run out of PIDs.",
+              [[100, 1, "gone", "parent exited"], [101, 1, "Z", "zombie, re-parented to PID 1"]], "When the parent finally exits, the zombie is handed to <b>init/systemd (PID 1)</b> …",
+              [[100, 1, "gone", "parent exited"], [101, 1, "gone", "reaped by PID 1"]], "… which calls wait() and removes it."
+            ],
+            orphan: [
+              [[100, 1, "S", "parent"], [101, 100, "R", "child"]], "The parent forks child 101.",
+              [[100, 1, "gone", "parent exited first"], [101, 100, "R", "child — still running"]], "The parent exits while the child is still running: the child is an <b>orphan</b>.",
+              [[100, 1, "gone", "parent exited"], [101, 1, "R", "adopted: PPID is now 1"]], "The kernel re-parents the orphan to <b>init/systemd (PID 1)</b>. It keeps running normally (this is how daemons are started).",
+              [[100, 1, "gone", "parent exited"], [101, 1, "gone", "exited, reaped by PID 1"]], "When the orphan exits, PID 1 reaps it — so orphans never stay as zombies for long."
+            ]
+          };
+          var zoSel = document.getElementById("zo-sc"), zst = null;
+          function zoRender(i) {
+            var s = SC[zoSel.value], rows = s[i * 2], prev = i > 0 ? s[(i - 1) * 2] : null;
+            document.getElementById("zo-tab").innerHTML = "<tr><th>PID</th><th>PPID</th><th>STAT</th><th>what</th></tr>" + rows.map(function (r, k) {
+              var ch = prev && (prev[k][1] !== r[1] || prev[k][2] !== r[2]);
+              var stat = r[2] === "gone" ? '<span class="zo-gone">(removed)</span>' : r[2] === "Z" ? '<span class="zo-z">Z</span>' : r[2];
+              return '<tr class="' + (ch ? "zo-chg" : "") + '"><td>' + r[0] + "</td><td>" + r[1] + "</td><td>" + stat + "</td><td>" + esc(r[3]) + "</td></tr>";
+            }).join("");
+            document.getElementById("zo-log").innerHTML = "<b>Step " + i + ":</b> " + s[i * 2 + 1];
+          }
+          zst = new CS.Stepper(document.getElementById("zo-step"), { total: function () { return SC[zoSel.value].length / 2 - 1; }, render: zoRender, speed: 1600 });
+          zoSel.addEventListener("change", function () { zst.reset(); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
