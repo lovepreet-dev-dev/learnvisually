@@ -161,8 +161,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "software-sync-peterson",
    "title": "Software Sync & Peterson",
-   "summary": "",
-   "built": false
+   "summary": "Lock, turn, flags and Peterson run line by line; a state-space checker proves which requirement each breaks.",
+   "built": true
   },
   {
    "subject": "os",

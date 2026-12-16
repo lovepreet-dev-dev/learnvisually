@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Software Sync &amp; Peterson's Solution — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Lock variable, strict alternation, flag array and Peterson's solution: run two processes line by line, then let a checker try every reachable state to prove which of mutual exclusion, progress and bounded waiting each one breaks." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/software-sync-peterson.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Software Sync &amp; Peterson's Solution — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Lock variable, strict alternation, flag array and Peterson's solution: run two processes line by line, then let a checker try every reachable state to prove which of mutual exclusion, progress and bounded waiting each one breaks." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/software-sync-peterson.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Software Sync &amp; Peterson's Solution — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Lock variable, strict alternation, flag array and Peterson's solution: run two processes line by line, then let a checker try every reachable state to prove which of mutual exclusion, progress and bounded waiting each one breaks." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216e" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216g"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .ps-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+      .ps-row label, .ps-row select { max-width: 100%; }
+      .ps-vars { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+      .ps-vars span { background: var(--accent-soft); color: var(--accent-deep); border-radius: 8px; padding: 6px 12px; font-family: var(--mono); font-weight: 700; }
+      .ps-vars span.chg { outline: 2px solid var(--warm); }
+      .ps-procs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .ps-proc { border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+      .ps-proc.act { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .ps-proc h4 { margin: 0 0 6px; font-size: .95rem; display: flex; justify-content: space-between; gap: 8px; }
+      .ps-proc h4 small { font-weight: 600; }
+      .ps-code { font-family: var(--mono); font-size: .84rem; line-height: 1.55; }
+      .ps-code div { padding: 1px 8px; border-radius: 5px; white-space: pre; overflow-x: auto; }
+      .ps-code div.at { background: var(--warm-soft); color: var(--warm); font-weight: 700; }
+      .ps-code div.cs { color: var(--accent-deep); }
+      .ps-code div.at.cs { background: var(--accent-soft); color: var(--accent-deep); }
+      .ps-st-in { color: var(--ok); } .ps-st-wait { color: var(--warm); } .ps-st-rem { color: var(--muted); }
+      .ps-both { color: var(--danger); font-weight: 700; margin: 8px 0 0; min-height: 1.2em; }
+      .ps-drive { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+      .ps-check { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 10px; }
+      .ps-check th, .ps-check td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .ps-check th { color: var(--muted); font-weight: 600; }
+      .ps-ok { color: var(--ok); font-weight: 700; } .ps-bad { color: var(--danger); font-weight: 700; }
+      .ps-sum { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ps-sum th, .ps-sum td { border-bottom: 1px solid var(--line); padding: 8px; text-align: center; }
+      .ps-sum td:first-child, .ps-sum th:first-child, .ps-sum td:last-child { text-align: left; }
+      .ps-sum th { color: var(--muted); font-weight: 600; }
+      .ps-a { opacity: 0; animation: psIn .5s ease forwards; }
+      @keyframes psIn { from { opacity: 0; } to { opacity: 1; } }
+      .ps-bub { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+      .ps-p0 { fill: var(--c-a); } .ps-p1 { fill: var(--c-b); }
+      .ps-door { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .ps-mono { font-family: var(--mono) !important; font-size: 12px; }
+      .ps-muted { fill: var(--muted) !important; font-size: 12px; }
+      .ps-onfill { fill: var(--c-on-fill) !important; font-weight: 700; }
+      @media (max-width: 600px) { .ps-procs { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="software-sync-peterson">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 17</div>
+        <h1>Software Sync &amp; Peterson's Solution</h1>
+        <p class="page-lead">Four attempts to keep two processes out of each other's critical section using only ordinary variables. Three of them fail in a different way — run them yourself and let the checker prove exactly where.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine one narrow bridge</h2>
+            <div class="cs-story">
+              <p>A footbridge over a canal in a village fits only one cyclist at a time. Two cyclists, one on each bank, need a rule — no phones, no traffic light, just signs they can put up.</p>
+              <p><b>Rule 1:</b> "Look; if the bridge is empty, put up a BUSY sign and go." Both look at the same moment, both see it empty, both ride on — crash. <b>Rule 2:</b> "Take turns, strictly." Then one cyclist waits at an empty bridge because it is "the other one's turn" and the other one has gone home for lunch.</p>
+              <p><b>Rule 3:</b> each raises a flag "I want to cross", and also says "<i>you go first</i>". If both are waiting, the one who said "you go first" <i>last</i> waits; the other crosses. Nobody crashes, nobody waits for nothing, nobody waits forever. That polite rule is <b>Peterson's solution</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ps-hero" viewBox="0 0 680 300" role="img" aria-labelledby="ps-hero-t">
+                <title id="ps-hero-t">Peterson's solution: P0 sets flag[0] = true and turn = 1; P1 sets flag[1] = true and turn = 0. Turn ends as 0 because P1 wrote it last, so P1 waits and P0 enters the critical section.</title>
+              </svg>
+              <figcaption>Both raise their flag, both say "you first". The variable <code>turn</code> can hold only one value — whoever wrote it <b>last</b> gave the way, so that one waits. The other enters at once.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-sync">
+            <h2>Lab — Run the algorithms, then let the checker judge them</h2>
+            <p>Each line is one atomic step. Give the CPU to P0 or P1 one line at a time. A process stays in its <b>remainder section</b> (not interested) for as long as you don't schedule it. Then press <b>Check all three requirements</b>: it visits every state the two processes can ever reach.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ps-row">
+                <label>Algorithm <select id="ps-algo" style="width:auto"></select></label>
+                <label>Start values <select id="ps-init" style="width:auto"></select></label>
+              </div>
+              <div class="ps-vars" id="ps-vars" aria-live="polite"></div>
+              <div class="ps-procs" id="ps-procs"></div>
+              <p class="ps-both" id="ps-both"></p>
+              <div class="ps-drive" id="ps-drive"></div>
+              <div id="ps-step"></div>
+              <div class="cs-log" id="ps-log" aria-live="polite"></div>
+              <div class="ps-row" style="margin-top:16px"><button type="button" class="cs-btn" id="ps-check">Check all three requirements</button></div>
+              <div id="ps-out"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Lock variable</h3><p><code>while (lock); lock = true;</code> Checking and setting are <b>two</b> steps. A preemption between them lets both processes see <code>lock = false</code> → both inside. Mutual exclusion ✗. Bounded waiting ✗ too (the same process can grab it again and again).</p></div>
+              <div class="cs-idea"><h3>2 · Turn variable</h3><p><code>while (turn != i);</code> … <code>turn = j;</code> Only one value of turn → mutual exclusion ✓. But it forces P0, P1, P0, P1… If it is P1's turn and P1 doesn't want to enter, P0 waits at an empty CS. Progress ✗.</p></div>
+              <div class="cs-idea"><h3>3 · Flag array</h3><p><code>flag[i] = true; while (flag[j]);</code> A process enters only when the other's flag is down → mutual exclusion ✓. If both raise their flags before checking, each waits for the other forever — <b>deadlock</b>. Progress ✗.</p></div>
+              <div class="cs-idea"><h3>4 · Peterson</h3><p><code>flag[i] = true; turn = j; while (flag[j] &amp;&amp; turn == j);</code> The flag says "I want in", the turn says "but you first". You wait only if the other <i>wants in</i> <b>and</b> it is their turn. All three requirements ✓.</p></div>
+              <div class="cs-idea"><h3>5 · Why Peterson works</h3><p>If both are waiting, <code>turn</code> is 0 or 1, not both — so exactly one passes (ME, no deadlock). If the other isn't interested, its flag is false and you go at once (progress). After leaving, re-entering sets <code>turn = j</code>, so the waiting one goes first (bounded waiting, bound = 1).</p></div>
+              <div class="cs-idea"><h3>6 · Its limits</h3><p>Only <b>two</b> processes. It <b>busy-waits</b> (burns CPU while spinning). And on modern CPUs the compiler or hardware may reorder the stores to <code>flag</code> and <code>turn</code> — real code needs memory barriers or atomic instructions (next topic).</p></div>
+            </div>
+            <h3 style="margin-top:26px">Summary (matches the checker)</h3>
+            <div class="cs-scroll">
+              <table class="ps-sum">
+                <tr><th>Solution</th><th>Mutual exclusion</th><th>Progress</th><th>Bounded waiting</th><th>Problem</th></tr>
+                <tr><td>Lock variable</td><td class="ps-bad">✗</td><td class="ps-ok">✓</td><td class="ps-bad">✗</td><td>preemption between check and set</td></tr>
+                <tr><td>Turn (strict alternation)</td><td class="ps-ok">✓</td><td class="ps-bad">✗</td><td class="ps-ok">✓</td><td>forces P0, P1, P0, P1 …</td></tr>
+                <tr><td>Flag array</td><td class="ps-ok">✓</td><td class="ps-bad">✗</td><td class="ps-ok">✓</td><td>deadlock if both flags are up</td></tr>
+                <tr><td>Peterson</td><td class="ps-ok">✓</td><td class="ps-ok">✓</td><td class="ps-ok">✓</td><td>busy waiting; only 2 processes</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>These attempts show what a correct lock must guarantee, and how easily a "looks fine" rule breaks under preemption. Every exam question on synchronization tests these three requirements.</div>
+              <div><b>Practical use</b>Peterson's idea — "announce interest, then yield the tie" — reappears in real algorithms: Lamport's bakery algorithm (n processes, take a token number like at a bank counter) and filter locks generalise it.</div>
+              <div><b>In a real system</b>Linux, Windows and macOS do not use Peterson's algorithm: CPUs reorder memory operations, so a plain-variable lock can fail. They use atomic hardware instructions (x86 <code>LOCK CMPXCHG</code>, ARM <code>LDXR/STXR</code>) to build spinlocks and mutexes, plus memory barriers. Peterson's algorithm is still taught because it is the simplest <i>provably correct</i> software solution.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Strict alternation fails mutual exclusion."</b> No — it guarantees ME; it fails <b>progress</b>.</li>
+              <li><b>"The flag array fails mutual exclusion."</b> The set-then-check version keeps ME but can deadlock (progress ✗). The <i>check-then-set</i> version is the one that breaks ME — try both in the lab.</li>
+              <li><b>Swapping Peterson's two entry lines.</b> Writing <code>turn = j</code> before <code>flag[i] = true</code> breaks mutual exclusion; the checker finds the order.</li>
+              <li><b>"Peterson works for n processes."</b> The classic version is for exactly two (n-process versions: filter lock, bakery algorithm).</li>
+              <li><b>"Peterson has no drawback."</b> It busy-waits, and on real multicore hardware it needs memory barriers.</li>
+              <li><b>Bounded waiting is required.</b> The notebook called it "desirable"; textbooks require all three.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Lock variable: ME ✗ (check and set are separate steps).</li>
+              <li>Turn variable: ME ✓, progress ✗ (strict alternation).</li>
+              <li>Flag array: ME ✓, progress ✗ (both flags up → deadlock).</li>
+              <li>Peterson: flag + turn → ME, progress, bounded waiting all ✓.</li>
+              <li>Peterson: only 2 processes, busy waiting, needs memory barriers on real CPUs.</li>
+              <li>Whoever writes <code>turn</code> last waits.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Every GATE answer below was re-checked with the lab's state-space checker (the algorithm is in the lab's list).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2007","q":"Two processes P1 and P2 use shared booleans wants1 and wants2, both initially false. P1: while (true) { wants1 = true; while (wants2 == true); /* critical section */ wants1 = false; /* remainder */ } P2 is the same with wants1 and wants2 exchanged. The scheme:","options":["does not ensure mutual exclusion","does not ensure bounded waiting","requires that processes enter the critical section in strict alternation","does not prevent deadlocks, but ensures mutual exclusion"],"answer":3,"solution":["This is the flag array (set, then check).","A process enters only when the other's flag is down, so mutual exclusion holds.","If both set their flag before either checks, both spin forever — <b>deadlock</b>. The checker (\"Flag array (set, then check)\") shows the order: P0 raises, P1 raises, both wait."]},
+ {"exam":"GATE CS","label":"GATE CS 2010","q":"Processes P1 and P2 share booleans S1 and S2, randomly assigned. P1: while (S1 == S2); critical section; S1 = S2; P2: while (S1 != S2); critical section; S2 = not(S1); Which statement describes the properties achieved?","options":["Mutual exclusion but not progress","Progress but not mutual exclusion","Neither mutual exclusion nor progress","Both mutual exclusion and progress"],"answer":0,"solution":["P1 may enter only when S1 ≠ S2, P2 only when S1 = S2 — never both, so mutual exclusion holds.","P1's exit makes S1 = S2 (P2's turn) and P2's exit makes them different (P1's turn): strict alternation. If S1 = S2 and P2 never wants in, P1 waits forever at an empty CS → <b>no progress</b>.","Pick \"GATE 2010: S1, S2\" in the lab and check — all four start values are tried."]},
+ {"exam":"GATE CS","label":"GATE CS 2016","q":"Process 0 — Entry: loop while (turn == 1); (critical section) Exit: turn = 1; Process 1 — Entry: loop while (turn == 0); (critical section) Exit: turn = 0; turn is initialized to 0. Which one is TRUE?","options":["This is a correct two-process synchronization solution","This solution violates the mutual exclusion requirement","This solution violates the progress requirement","This solution violates the bounded wait requirement"],"answer":2,"solution":["This is the turn variable (strict alternation). Only one value of turn → mutual exclusion holds; the processes alternate → bounded waiting holds.","After P0 leaves (turn = 1), P0 cannot enter again until P1 has had a turn — even if P1 never wants to. That violates <b>progress</b>."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"In the lock-variable solution (while (lock); lock = true;), which requirement fails?","options":["Mutual exclusion","Progress only","None","Only bounded waiting"],"answer":0,"solution":["P0 sees lock = false and is preempted before lock = true. P1 also sees false, sets it and enters; P0 resumes and enters too. The checker finds this order in 6 steps. (Bounded waiting also fails.)"]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"In the turn-variable solution, which requirement fails and why?","options":["Mutual exclusion — turn can be 0 and 1 together","Progress — a process cannot enter an empty CS when it is not its turn","Bounded waiting — one process can enter forever","Nothing fails"],"answer":1,"solution":["Strict alternation: if it is P1's turn and P1 stays in its remainder, P0 waits even though the CS is empty."]},
+ {"exam":"Practice","label":"Practice","q":"In Peterson's solution both processes are in their entry sections and the last assignment to turn was turn = 0 (done by P1). Who enters the critical section?","options":["P0","P1","Both","Neither (deadlock)"],"answer":0,"solution":["P1 waits while flag[0] && turn == 0 — both true. P0 waits while flag[1] && turn == 1 — turn is 0, so P0 passes. The one who wrote turn last (P1) waits."]},
+ {"exam":"Practice","label":"Practice","q":"If Peterson's entry code is changed to turn = j; flag[i] = true; (the two lines swapped), then","options":["it still satisfies all three requirements","mutual exclusion can be violated","only bounded waiting is lost","it deadlocks whenever both want to enter"],"answer":1,"solution":["P0: turn = 1. P1: turn = 0, flag[1] = true, flag[0] is still false → P1 enters. P0: flag[0] = true, checks flag[1] && turn == 1 — turn is 0 → P0 enters too.","Pick the \"swapped\" algorithm in the lab: the checker reports this violation."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Peterson's algorithm is a software solution to the critical-section problem for","options":["any number of processes","exactly two processes","processes on different computers","interrupt handlers only"],"answer":1,"solution":["The classic Peterson algorithm handles <b>two</b> processes (n-process versions: filter lock, bakery algorithm)."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Which is a drawback of Peterson's solution?","options":["It violates mutual exclusion","It causes deadlock","It uses busy waiting","It needs a semaphore"],"answer":2,"solution":["A waiting process keeps looping in its while statement, wasting CPU — <b>busy waiting</b> (a spinlock)."]},
+ {"exam":"Practice","label":"Practice","q":"Flag array with the order changed to: while (flag[j]); flag[i] = true; (check, then set). Which requirement fails?","options":["Mutual exclusion","Progress (deadlock)","None","Only bounded waiting"],"answer":0,"solution":["Both can check while the other's flag is still down, then both set and both enter — the same hole as the lock variable. Try \"Flag array (check, then set)\" in the lab."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<rect x="290" y="70" width="100" height="160" rx="10" class="ps-door"/><text x="340" y="150" text-anchor="middle" style="font-weight:700">critical</text><text x="340" y="168" text-anchor="middle" style="font-weight:700">section</text>' +
+              '<circle cx="110" cy="200" r="26" class="ps-p0"/><text x="110" y="205" text-anchor="middle" class="ps-onfill">P0</text>' +
+              '<circle cx="570" cy="200" r="26" class="ps-p1"/><text x="570" y="205" text-anchor="middle" class="ps-onfill">P1</text>';
+            var lines = [
+              [0, 40, "flag[0] = true", "I want in"], [1, 40, "flag[1] = true", "I want in"],
+              [0, 100, "turn = 1", "you go first"], [1, 100, "turn = 0", "no, you go first"]
+            ];
+            lines.forEach(function (l, i) {
+              var x = l[0] === 0 ? 20 : 470;
+              g += '<g class="ps-a" style="animation-delay:' + (0.3 + i * 1.1).toFixed(1) + 's"><rect x="' + x + '" y="' + l[1] + '" width="190" height="46" rx="10" class="ps-bub"/>' +
+                '<text x="' + (x + 12) + '" y="' + (l[1] + 19) + '" class="ps-mono">' + l[2] + '</text><text x="' + (x + 12) + '" y="' + (l[1] + 37) + '" class="ps-muted">"' + l[3] + '"</text></g>';
+            });
+            g += '<g class="ps-a" style="animation-delay:4.8s"><text x="340" y="40" text-anchor="middle" class="ps-mono" style="font-weight:700">turn = 0 (P1 wrote last)</text>' +
+              '<path d="M140 200 L280 170" stroke="var(--ok)" stroke-width="3" fill="none" marker-end="url(#ps-ar)"/><text x="150" y="250" style="fill:var(--ok);font-weight:700">P0 enters</text>' +
+              '<text x="520" y="250" style="fill:var(--warm);font-weight:700">P1 waits</text></g>' +
+              '<defs><marker id="ps-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--ok)"/></marker></defs>';
+            document.getElementById("ps-hero").innerHTML += g;
+          })();
+
+          var ALGOS = {
+  lock: { name: "Lock variable", vars: { lock: [false] }, wait: [1], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "spin", s: "while (lock);", c: function (v) { return v.lock; } },
+    { t: "set", s: "lock = true;", f: function (v) { v.lock = true; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "lock = false;", f: function (v) { v.lock = false; } }]; } },
+  turn: { name: "Turn variable (strict alternation)", vars: { turn: [0] }, wait: [1], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "spin", s: "while (turn != " + i + ");", c: function (v) { return v.turn !== i; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "turn = " + j + ";", f: function (v) { v.turn = j; } }]; } },
+  flag: { name: "Flag array (set, then check)", vars: { f0: [false], f1: [false] }, wait: [2], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "set", s: "flag[" + i + "] = true;", f: function (v) { v["f" + i] = true; } },
+    { t: "spin", s: "while (flag[" + j + "]);", c: function (v) { return v["f" + j]; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "flag[" + i + "] = false;", f: function (v) { v["f" + i] = false; } }]; } },
+  check: { name: "Flag array (check, then set)", vars: { f0: [false], f1: [false] }, wait: [1], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "spin", s: "while (flag[" + j + "]);", c: function (v) { return v["f" + j]; } },
+    { t: "set", s: "flag[" + i + "] = true;", f: function (v) { v["f" + i] = true; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "flag[" + i + "] = false;", f: function (v) { v["f" + i] = false; } }]; } },
+  peterson: { name: "Peterson's solution", vars: { f0: [false], f1: [false], turn: [0, 1] }, wait: [3], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "set", s: "flag[" + i + "] = true;", f: function (v) { v["f" + i] = true; } },
+    { t: "set", s: "turn = " + j + ";", f: function (v) { v.turn = j; } },
+    { t: "spin", s: "while (flag[" + j + "] && turn == " + j + ");", c: function (v) { return v["f" + j] && v.turn === j; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "flag[" + i + "] = false;", f: function (v) { v["f" + i] = false; } }]; } },
+  swap: { name: "Peterson with its two entry lines swapped (broken)", vars: { f0: [false], f1: [false], turn: [0, 1] }, wait: [3], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "set", s: "turn = " + j + ";", f: function (v) { v.turn = j; } },
+    { t: "set", s: "flag[" + i + "] = true;", f: function (v) { v["f" + i] = true; } },
+    { t: "spin", s: "while (flag[" + j + "] && turn == " + j + ");", c: function (v) { return v["f" + j] && v.turn === j; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "flag[" + i + "] = false;", f: function (v) { v["f" + i] = false; } }]; } },
+  g10: { name: "GATE 2010: S1, S2", vars: { S1: [false, true], S2: [false, true] }, wait: [1], prog: function (i) { return i === 0 ? [
+    { t: "rem", s: "remainder section" },
+    { t: "spin", s: "while (S1 == S2);", c: function (v) { return v.S1 === v.S2; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "S1 = S2;", f: function (v) { v.S1 = v.S2; } }] : [
+    { t: "rem", s: "remainder section" },
+    { t: "spin", s: "while (S1 != S2);", c: function (v) { return v.S1 !== v.S2; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "S2 = not(S1);", f: function (v) { v.S2 = !v.S1; } }]; } }
+};
+function makeSync(A) {
+  var P = [A.prog(0, 1), A.prog(1, 0)], CS = P.map(function (p) { return p.findIndex(function (x) { return x.t === "cs"; }); });
+  function inits() {
+    var names = Object.keys(A.vars), out = [{}];
+    names.forEach(function (n) { var nx = []; out.forEach(function (o) { A.vars[n].forEach(function (val) { var c = Object.assign({}, o); c[n] = val; nx.push(c); }); }); out = nx; });
+    return out.map(function (v) { return { pc: [0, 0], v: v }; });
+  }
+  function step(s, i) {
+    var ins = P[i][s.pc[i]], v = Object.assign({}, s.v), pc = s.pc.slice(), note = "";
+    if (ins.t === "spin") { if (ins.c(v)) note = "spin"; else pc[i]++; }
+    else { if (ins.t === "set") ins.f(v); pc[i] = (pc[i] + 1) % P[i].length; }
+    return { pc: pc, v: v, note: note };
+  }
+  function key(s) { return s.pc.join(",") + "|" + Object.keys(s.v).map(function (k) { return k + "=" + s.v[k]; }).join(","); }
+  function inEntry(s, i) { return s.pc[i] > 0 && s.pc[i] < CS[i]; }
+  function check() {
+    /* BFS over all reachable states, remembering how we got there */
+    var seen = {}, par = {}, Q = [], states = [];
+    inits().forEach(function (s) { var k = key(s); seen[k] = s; par[k] = null; Q.push(s); states.push(s); });
+    while (Q.length) { var s = Q.shift(); [0, 1].forEach(function (i) { var n = step(s, i), k = key(n); if (!(k in seen)) { seen[k] = n; par[k] = { from: key(s), who: i }; Q.push(n); states.push(n); } }); }
+    function trace(k) { var out = []; while (par[k]) { out.unshift(par[k].who); k = par[k].from; } return { init: seen[k], steps: out }; }
+    var res = { states: states.length };
+    var me = states.filter(function (s) { return s.pc[0] === CS[0] && s.pc[1] === CS[1]; })[0];
+    res.me = me ? { ok: false, why: "both processes are inside the critical section together", tr: trace(key(me)) } : { ok: true };
+    /* progress (a): both want, nobody can ever get in */
+    function canReach(s0, allowed, goal) { var sn = {}, q = [s0]; sn[key(s0)] = 1; while (q.length) { var s = q.shift(); if (goal(s)) return true; allowed.forEach(function (i) { var n = step(s, i), k = key(n); if (!sn[k]) { sn[k] = 1; q.push(n); } }); } return false; }
+    var dead = states.filter(function (s) { return inEntry(s, 0) && inEntry(s, 1) && !canReach(s, [0, 1], function (x) { return x.pc[0] === CS[0] || x.pc[1] === CS[1]; }); })[0];
+    /* progress (b): CS empty, the other process stays in its remainder, I can never get in alone */
+    var blocked = null;
+    [0, 1].forEach(function (i) { var j = 1 - i; if (blocked) return; blocked = states.filter(function (s) { return s.pc[j] === 0 && inEntry(s, i) && !canReach(s, [i], function (x) { return x.pc[i] === CS[i]; }); })[0] || null; if (blocked) blocked.i = i; });
+    if (dead) res.pr = { ok: false, why: "deadlock — both want to enter, both wait forever", tr: trace(key(dead)) };
+    else if (blocked) res.pr = { ok: false, why: "P" + blocked.i + " waits for an empty critical section although P" + (1 - blocked.i) + " is not interested (strict alternation)", tr: trace(key(blocked)), extra: blocked.i };
+    else res.pr = { ok: true };
+    /* bounded waiting: other process enters the CS twice while I wait */
+    res.bw = { ok: true };
+    [0, 1].forEach(function (i) {
+      if (!res.bw.ok) return; var j = 1 - i;
+      states.forEach(function (s0) {
+        if (!res.bw.ok || A.wait.indexOf(s0.pc[i]) < 0) return;
+        var sn = {}, q = [{ s: s0, c: 0, f: 0, path: [] }]; sn[key(s0) + "#0#0"] = 1;
+        while (q.length) {
+          var it = q.shift();
+          if (it.c >= 2 && it.f) { var t = trace(key(s0)); res.bw = { ok: false, why: "P" + j + " enters the critical section twice while P" + i + " is waiting", tr: { init: t.init, steps: t.steps.concat(it.path) } }; return; }
+          [i, j].forEach(function (w) {
+            var n = step(it.s, w);
+            if (w === i && A.wait.indexOf(n.pc[i]) < 0) return;
+            var c = Math.min(2, it.c + (w === j && n.pc[j] === CS[j] && it.s.pc[j] !== CS[j] ? 1 : 0)), f = it.f || (w === i && it.c >= 1 ? 1 : 0), k = key(n) + "#" + c + "#" + f;
+            if (!sn[k]) { sn[k] = 1; q.push({ s: n, c: c, f: f, path: it.path.concat([w]) }); }
+          });
+        }
+      });
+    });
+    return res;
+  }
+  return { P: P, CS: CS, inits: inits, step: step, check: check, inEntry: inEntry };
+}
+
+
+          var algoSel = document.getElementById("ps-algo"), initSel = document.getElementById("ps-init");
+          Object.keys(ALGOS).forEach(function (k) { algoSel.insertAdjacentHTML("beforeend", '<option value="' + k + '">' + esc(ALGOS[k].name) + "</option>"); });
+          algoSel.value = "peterson";
+          var M, inits, init, sched = [], states = [], st = null, traceNote = "";
+          function vtxt(v) { return Object.keys(v).map(function (k) { var n = k.replace(/^f(\d)$/, "flag[$1]"); return n + " = " + v[k]; }); }
+          function loadAlgo() {
+            M = makeSync(ALGOS[algoSel.value]); inits = M.inits();
+            initSel.innerHTML = inits.map(function (s, i) { return '<option value="' + i + '">' + esc(vtxt(s.v).join(", ")) + "</option>"; }).join("");
+            initSel.disabled = inits.length < 2;
+            document.getElementById("ps-out").innerHTML = ""; traceNote = "";
+            setRun(inits[0], []);
+          }
+          function setRun(s0, list) {
+            init = s0; initSel.value = String(inits.findIndex(function (s) { return JSON.stringify(s.v) === JSON.stringify(s0.v); }));
+            sched = []; states = [{ s: s0, who: -1 }];
+            list.forEach(push);
+            if (st) st.go(sched.length);
+          }
+          function push(i) { var prev = states[states.length - 1].s, n = M.step(prev, i); sched.push(i); states.push({ s: n, who: i, prev: prev }); }
+          function where(s, i) { var pc = s.pc[i]; if (pc === M.CS[i]) return ["in the critical section", "ps-st-in"]; if (pc === 0) return ["in remainder (not interested)", "ps-st-rem"]; if (pc < M.CS[i]) return ["entry section", "ps-st-wait"]; return ["exit section", "ps-st-wait"]; }
+          function render(k) {
+            var e = states[k], s = e.s, live = k === sched.length;
+            var prevV = e.prev ? e.prev.v : null;
+            document.getElementById("ps-vars").innerHTML = Object.keys(s.v).map(function (n) {
+              var nm = n.replace(/^f(\d)$/, "flag[$1]");
+              return "<span" + (prevV && prevV[n] !== s.v[n] ? ' class="chg"' : "") + ">" + nm + " = " + s.v[n] + "</span>";
+            }).join("");
+            document.getElementById("ps-procs").innerHTML = [0, 1].map(function (i) {
+              var w = where(s, i);
+              return '<div class="ps-proc' + (e.who === i ? " act" : "") + '"><h4><span><span class="sch-dot sch-c' + i + '"></span>P' + i + '</span><small class="' + w[1] + '">' + w[0] + '</small></h4><div class="ps-code">' +
+                M.P[i].map(function (ins, j) { return '<div class="' + (j === s.pc[i] ? "at" : "") + (ins.t === "cs" ? " cs" : "") + '">' + (j === s.pc[i] ? "▶ " : "  ") + esc(ins.s) + "</div>"; }).join("") + "</div></div>";
+            }).join("");
+            var both = s.pc[0] === M.CS[0] && s.pc[1] === M.CS[1];
+            document.getElementById("ps-both").textContent = both ? "⚠ Both processes are inside the critical section — mutual exclusion is broken!" : "";
+            var h = '<span style="font-size:.85rem;color:var(--muted)">Give the CPU to:</span>';
+            [0, 1].forEach(function (i) { h += '<button type="button" class="cs-btn" data-run="' + i + '"' + (live ? "" : " disabled") + ">▶ P" + i + "</button>"; });
+            h += '<button type="button" class="cs-btn" data-undo="1"' + (live && sched.length ? "" : " disabled") + ">↶ Undo</button>";
+            if (!live) h += '<span style="font-size:.85rem;color:var(--muted)">(replaying — step to the end to keep driving)</span>';
+            document.getElementById("ps-drive").innerHTML = h;
+            var log = document.getElementById("ps-log");
+            if (k === 0) { log.innerHTML = "Start: " + esc(vtxt(s.v).join(", ")) + ". Both processes are in their remainder section. Press <b>▶ P0</b> or <b>▶ P1</b> to run one line."; return; }
+            var i = e.who, ins = M.P[i][e.prev.pc[i]], msg;
+            if (ins.t === "rem") msg = "leaves its remainder section — it now <b>wants</b> the critical section.";
+            else if (ins.t === "cs") msg = "<b>leaves the critical section</b>.";
+            else if (ins.t === "set") msg = "runs <code>" + esc(ins.s) + "</code>.";
+            else msg = e.s.note === "spin" ? "checks <code>" + esc(ins.s) + "</code> — the condition is <b>true</b>, so it keeps waiting (busy waiting)." : "checks <code>" + esc(ins.s) + "</code> — the condition is <b>false</b>, so it <b>enters the critical section</b>.";
+            log.innerHTML = "<b>Step " + k + ":</b> P" + i + " " + msg + (both ? ' <span style="color:var(--danger);font-weight:700">Both are inside now.</span>' : "") +
+              (traceNote && k === sched.length ? '<br><span style="color:var(--danger);font-weight:700">Checker: ' + esc(traceNote) + ".</span> Keep pressing ▶ P0 / ▶ P1 to convince yourself." : "");
+          }
+          loadAlgo();
+          st = new CS.Stepper(document.getElementById("ps-step"), { total: function () { return sched.length; }, render: render, speed: 1000 });
+          algoSel.addEventListener("change", loadAlgo);
+          initSel.addEventListener("change", function () { setRun(inits[Number(this.value)], []); });
+          document.getElementById("ps-drive").addEventListener("click", function (ev) {
+            var b = ev.target.closest("button"); if (!b || b.disabled) return;
+            traceNote = "";
+            if (b.hasAttribute("data-undo")) { sched.pop(); states.pop(); } else push(Number(b.getAttribute("data-run")));
+            st.go(sched.length);
+          });
+          var lastRes = null;
+          document.getElementById("ps-check").addEventListener("click", function () {
+            var r = M.check(); lastRes = r;
+            var rows = [["Mutual exclusion", r.me, "me"], ["Progress", r.pr, "pr"], ["Bounded waiting", r.bw, "bw"]];
+            document.getElementById("ps-out").innerHTML = '<p style="margin:10px 0 0">Checked all <b>' + r.states + "</b> reachable states of <b>" + esc(ALGOS[algoSel.value].name) + '</b>.</p><div class="cs-scroll"><table class="ps-check"><tr><th>Requirement</th><th>Result</th><th>Evidence</th></tr>' +
+              rows.map(function (x) {
+                return "<tr><td>" + x[0] + "</td><td class=\"" + (x[1].ok ? "ps-ok\">✓ holds" : "ps-bad\">✗ fails") + "</td><td>" + (x[1].ok ? "no reachable state breaks it" : esc(x[1].why) + ' <button type="button" class="cs-btn" data-tr="' + x[2] + '">Show me (' + x[1].tr.steps.length + " step" + (x[1].tr.steps.length === 1 ? "" : "s") + ")</button>") + "</td></tr>";
+              }).join("") + "</table></div>";
+          });
+          document.getElementById("ps-out").addEventListener("click", function (ev) {
+            var b = ev.target.closest("[data-tr]"); if (!b || !lastRes) return;
+            var t = lastRes[b.getAttribute("data-tr")].tr; traceNote = lastRes[b.getAttribute("data-tr")].why;
+            setRun(t.init, t.steps); st.reset();
+            document.getElementById("ps-log").innerHTML += "<br>Loaded the order " + t.steps.map(function (i) { return "P" + i; }).join(" → ") + " — press <b>Play</b> or <b>Step ▸</b>.";
+            document.getElementById("lab-sync").scrollIntoView({ behavior: "smooth" });
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
