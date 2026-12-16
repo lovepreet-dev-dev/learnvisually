@@ -245,8 +245,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "multilevel-paging",
    "title": "Multilevel Paging",
-   "summary": "",
-   "built": false
+   "summary": "Split an address into per-level indexes, walk the tables, compare memory with a flat table; solve GATE page-size questions.",
+   "built": true
   },
   {
    "subject": "os",

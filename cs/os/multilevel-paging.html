@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multilevel Paging — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Why page tables are split into levels: split a virtual address into per-level indexes, walk the tables step by step, compare memory used by a one-level and a multilevel table, and solve GATE-style levels / page-size questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/multilevel-paging.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Multilevel Paging — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Why page tables are split into levels: split a virtual address into per-level indexes, walk the tables step by step, compare memory used by a one-level and a multilevel table, and solve GATE-style levels / page-size questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/multilevel-paging.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Multilevel Paging — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Why page tables are split into levels: split a virtual address into per-level indexes, walk the tables step by step, compare memory used by a one-level and a multilevel table, and solve GATE-style levels / page-size questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216s"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .ml-a { opacity: 0; animation: mlIn .45s ease forwards; }
+      @keyframes mlIn { from { opacity: 0; } to { opacity: 1; } }
+      .ml-tab { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .ml-tab.on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.2; }
+      .ml-ent { fill: var(--warm); }
+      .ml-arrow { stroke: var(--muted); stroke-width: 2; fill: none; }
+      .ml-arrow.on { stroke: var(--warm); stroke-width: 2.5; }
+      .ml-muted { fill: var(--muted) !important; font-size: 12px; }
+      .ml-b { font-weight: 700; font-size: 13px; }
+      .ml-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .ml-row label, .ml-row select { max-width: 100%; }
+      .ml-row input[type=text] { width: 12em; font-family: var(--mono); }
+      .ml-bits { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; font-family: var(--mono); }
+      .ml-bits span { padding: 5px 8px; border-radius: 6px; color: var(--c-on-fill); font-weight: 700; font-size: .9rem; }
+      .ml-bits span small { display: block; font-family: var(--body); font-weight: 600; font-size: .7rem; opacity: .9; }
+      .ml-bits .on { outline: 3px solid var(--ink); }
+      .ml-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+      .ml-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .ml-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .ml-res .ok b { color: var(--ok); } .ml-res .bad b { color: var(--danger); }
+      .ml-sol { border-collapse: collapse; font-size: .9rem; width: 100%; }
+      .ml-sol th, .ml-sol td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+      .ml-sol th { color: var(--muted); font-weight: 600; }
+      .ml-sol tr.hit td { background: color-mix(in srgb, var(--ok) 16%, transparent); font-weight: 700; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="multilevel-paging">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 29</div>
+        <h1>Multilevel Paging</h1>
+        <p class="page-lead">A single page table for a 64-bit address space would be larger than the RAM itself. Splitting it into levels — a table of tables — means you only build the parts a program actually uses.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine India's PIN codes</h2>
+            <div class="cs-story">
+              <p>India Post doesn't keep one giant list of every house in the country. A PIN code like <b>141 001</b> is read in parts: the first digit picks the region, the next two the sorting district, the last three the delivery post office — and only that post office knows the individual houses.</p>
+              <p>If a district has no post office yet, there is simply no list for it — no blank pages are printed for empty land. A one-level page table is the "one giant list" approach: an entry for every possible page, used or not.</p>
+              <p><b>Multilevel paging</b> reads the virtual address in parts the same way: the first bits choose an entry in the top table, which points to a second-level table, and so on. Empty regions of the address space need no lower tables at all.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ml-hero" viewBox="0 0 680 230" role="img" aria-labelledby="ml-hero-t">
+                <title id="ml-hero-t">A 32-bit address split 10 | 10 | 12. The first 10 bits index the outer page table, whose entry points to one inner page table; the next 10 bits index that, giving the frame; the last 12 bits are the offset.</title>
+              </svg>
+              <figcaption>Two-level paging on a 32-bit machine with 4 KB pages: 10 bits pick an entry in the outer table, 10 bits pick an entry in one inner table, 12 bits are the offset. Each table is 1024 entries × 4 B = exactly one page.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-walk">
+            <h2>Lab 1 — Split, walk and count</h2>
+            <p>Choose the address size, page size and entry size. The page works out how many levels are needed so that every table fits in one page, splits your address into per-level indexes and walks the tables one memory access at a time. It also counts how much page-table memory a program really needs.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ml-row">
+                <label>Virtual address bits <input type="number" id="ml-va" min="16" max="64" value="32" style="width:4.5em"></label>
+                <label>Page size <select id="ml-ps" style="width:auto"><option value="10">1 KB</option><option value="11">2 KB</option><option value="12" selected>4 KB</option><option value="13">8 KB</option><option value="14">16 KB</option><option value="16">64 KB</option></select></label>
+                <label>PTE size <select id="ml-pte" style="width:auto"><option value="2">4 B</option><option value="3">8 B</option><option value="1">2 B</option></select></label>
+              </div>
+              <div class="ml-row">
+                <label>Address (hex) <input type="text" id="ml-addr" value="0x00403A7C"></label>
+                <label>Program uses <input type="number" id="ml-mb" min="1" max="4096" value="16" style="width:5em"> MB of code/data + <input type="number" id="ml-stk" min="0" max="1024" value="1" style="width:4em"> MB stack</label>
+              </div>
+              <div class="ml-bits" id="ml-bits"></div>
+              <div class="ml-res" id="ml-res"></div>
+              <div class="cs-scroll"><svg id="ml-svg" role="img" aria-label="Page-table walk"></svg></div>
+              <div id="ml-step"></div>
+              <div class="cs-log" id="ml-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-solve">
+            <h2>Lab 2 — Solve for the page size</h2>
+            <p>GATE often runs the question backwards: "the address is V bits, the table has L levels and each table fills exactly one page — what is the page size?" Each page of a table holds 2<sup>p</sup> / PTE entries, so <b>V = L·(p − log₂PTE) + p</b>. The table tries every page size.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="ml-row">
+                <label>V (virtual bits) <input type="number" id="sv-v" min="16" max="64" value="46" style="width:4.5em"></label>
+                <label>Levels L <input type="number" id="sv-l" min="1" max="6" value="3" style="width:4em"></label>
+                <label>PTE size <select id="sv-pte" style="width:auto"><option value="2">4 B</option><option value="3">8 B</option></select></label>
+              </div>
+              <div class="cs-scroll"><table class="ml-sol" id="sv-tab"></table></div>
+              <div class="cs-log" id="sv-log"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · The problem</h3><p>32-bit addresses, 4 KB pages, 4 B entries ⇒ a 4 MB table per process, mostly describing pages the program never uses. With 48-bit addresses a flat table would be 512 GB.</p></div>
+              <div class="cs-idea"><h3>2 · Page the page table</h3><p>Cut the page table itself into page-sized pieces and keep an outer table pointing to them. Pieces that would be all-invalid are simply not allocated.</p></div>
+              <div class="cs-idea"><h3>3 · Bits per level</h3><p>One page holds 2<sup>p</sup>/PTE entries ⇒ each level uses log₂(2<sup>p</sup>/PTE) index bits. Levels needed = ⌈(V − p) / that⌉. 32-bit, 4 KB, 4 B: 10 + 10 + 12.</p></div>
+              <div class="cs-idea"><h3>4 · The cost</h3><p>A TLB miss now needs one memory access <b>per level</b> before the data: EAT = h(t + m) + (1 − h)(t + (L + 1)m). The TLB (and caches for page-table entries) is what keeps this fast.</p></div>
+              <div class="cs-idea"><h3>5 · Entry bits</h3><p>Every entry, at every level, holds a frame number (where the next table or the page lives): physical bits − offset bits. GATE 2008: 36 − 12 = 24 bits at all three levels.</p></div>
+              <div class="cs-idea"><h3>6 · Alternatives</h3><p><b>Inverted page table</b>: one entry per physical frame (size depends on RAM, not on address space), searched by hashing. <b>Hashed page tables</b> for sparse 64-bit spaces.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Address spaces are huge and sparse — code at the bottom, stack at the top, a few libraries in between. A flat table wastes memory on the empty space; a multilevel table pays only for what is used.</div>
+              <div><b>Practical use</b>Every running process on your laptop has its own multilevel page table; a "hello world" program needs only a handful of 4 KB table pages instead of megabytes. That's why thousands of processes fit in RAM.</div>
+              <div><b>In a real system</b>32-bit x86: 2 levels (10 | 10 | 12). x86-64: 4 levels of 9 bits each + 12-bit offset = 48-bit addresses (PML4 → PDPT → PD → PT); newer CPUs add a 5th level for 57 bits. ARM64 uses up to 4 levels with 4 KB, 16 KB or 64 KB granules (Apple silicon: 16 KB). Huge pages (2 MB / 1 GB) stop the walk one or two levels early. The CPU's hardware page walker does the walk; the OS only builds the tables.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Multilevel paging makes access faster."</b> It makes a TLB miss <i>slower</i> (more memory accesses). Its benefit is less memory for page tables.</li>
+              <li><b>Sizing entries by virtual bits.</b> A PTE stores a <b>frame</b> number: physical address bits − offset bits (plus flag bits).</li>
+              <li><b>Forgetting the top table must fit in one page.</b> If (V − p) isn't a multiple of the per-level bits, the top level gets fewer bits (a smaller outer table).</li>
+              <li><b>EAT with k levels.</b> A miss costs t + (k + 1)·m — k table reads plus the data — not t + 2m.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Bits per level = log₂(page size / PTE size).</li>
+              <li>Levels = ⌈(V − offset) / bits per level⌉.</li>
+              <li>Only tables for used regions are allocated ⇒ far less memory than a flat table.</li>
+              <li>TLB miss with L levels costs L + 1 memory accesses.</li>
+              <li>x86-64: 4 levels × 9 bits + 12 = 48 bits.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2013","q":"A computer uses a 46-bit virtual address, 32-bit physical address and a three-level paged page table. The first-level table occupies exactly one page; each entry of a level points to one page of the next level's table; a PTE is 32 bits. What is the page size?","options":["2 KB","4 KB","8 KB","16 KB"],"answer":2,"solution":["Page size 2<sup>p</sup>, PTE 4 B ⇒ each table page has 2<sup>p−2</sup> entries ⇒ p − 2 index bits per level.","3(p − 2) + p = 46 ⇒ 4p = 52 ⇒ p = 13 ⇒ <b>8 KB</b>. (Lab 2 with V = 46, L = 3.)"]},
+ {"exam":"GATE CS","label":"GATE CS 2008","q":"36-bit physical and 32-bit virtual addresses, 4 KB pages, 4-byte entries, three-level table: bits 30–31 index level 1, bits 21–29 level 2, bits 12–20 level 3, bits 0–11 offset. How many bits are needed in an entry of the first, second and third level tables to address the next level table or the page frame?","options":["20, 20 and 20","24, 24 and 24","24, 24 and 20","25, 25 and 24"],"answer":1,"solution":["Every table (and every page) starts at a frame boundary, so each entry holds a frame number: 36 − 12 = <b>24 bits at every level</b>."]},
+ {"exam":"GATE CS","label":"GATE CS 2009","q":"A multilevel page table is preferred to a single-level page table for translating virtual to physical addresses because","options":["it reduces the memory access time to read or write a memory location","it helps to reduce the size of the page table needed to implement the virtual address space of a process","it is required by the translation look-aside buffer","it helps to reduce the number of page faults in page replacement"],"answer":1,"solution":["Only the tables for used parts of the address space are allocated. Access time actually grows on a TLB miss."]},
+ {"exam":"GATE CS","label":"GATE CS 2003","q":"With 32-bit virtual addresses and 1 KB pages, one-level page tables are not practical because of","options":["the large amount of internal fragmentation","the large amount of external fragmentation","the large memory overhead in maintaining page tables","the large computation overhead in the translation process"],"answer":2,"solution":["2<sup>22</sup> entries per process (16 MB with 4-byte entries) — far too much memory per process."]},
+ {"exam":"Practice","label":"Practice","q":"32-bit virtual address, 4 KB pages, 4-byte entries. How are the bits split in a two-level scheme where each table fits one page?","options":["8 | 12 | 12","10 | 10 | 12","12 | 8 | 12","16 | 4 | 12"],"answer":1,"solution":["4096 / 4 = 1024 entries per table ⇒ 10 bits per level; 10 + 10 + 12 = 32 (Lab 1 default)."]},
+ {"exam":"Practice","label":"Practice","q":"48-bit virtual addresses, 4 KB pages, 8-byte entries. How many levels are needed if every table must fit in one page?","options":["2","3","4","5"],"answer":2,"solution":["4096 / 8 = 512 entries ⇒ 9 bits per level. (48 − 12) / 9 = <b>4</b> levels — exactly x86-64."]},
+ {"exam":"Practice","label":"Practice","q":"Three-level paging, TLB 10 ns, memory 100 ns, hit ratio 0.9. Effective access time?","options":["120 ns","140 ns","150 ns","400 ns"],"answer":1,"solution":["Hit: 10 + 100 = 110. Miss: 10 + 3 × 100 + 100 = 410. EAT = 0.9 × 110 + 0.1 × 410 = 99 + 41 = <b>140 ns</b>."]},
+ {"exam":"Practice","label":"UGC NET style","q":"In an inverted page table, the number of entries equals","options":["the number of virtual pages of a process","the number of physical frames","the number of processes","the TLB size"],"answer":1,"solution":["One entry per physical frame (which process and page is in it), shared by all processes."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+          var COL = ["var(--c-a)", "var(--c-b)", "var(--c-c)", "var(--c-d)", "var(--c-neutral)", "var(--c-danger)"];
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<rect x="10" y="10" width="90" height="30" style="fill:var(--c-a)"/><text x="55" y="30" text-anchor="middle" style="fill:var(--c-on-fill);font-weight:700">10 bits</text>' +
+              '<rect x="100" y="10" width="90" height="30" style="fill:var(--c-b)"/><text x="145" y="30" text-anchor="middle" style="fill:var(--c-on-fill);font-weight:700">10 bits</text>' +
+              '<rect x="190" y="10" width="100" height="30" style="fill:var(--c-c)"/><text x="240" y="30" text-anchor="middle" style="fill:var(--c-on-fill);font-weight:700">12-bit offset</text>';
+            g += '<g class="ml-a" style="animation-delay:.5s"><rect x="40" y="80" width="110" height="130" rx="6" class="ml-tab on"/><text x="95" y="74" text-anchor="middle" class="ml-b">outer table</text><rect x="44" y="130" width="102" height="12" class="ml-ent"/><path d="M55 42 L55 130" class="ml-arrow on"/></g>';
+            g += '<g class="ml-a" style="animation-delay:1.3s"><rect x="250" y="80" width="110" height="130" rx="6" class="ml-tab on"/><text x="305" y="74" text-anchor="middle" class="ml-b">one inner table</text><rect x="254" y="160" width="102" height="12" class="ml-ent"/><path d="M146 136 L250 120" class="ml-arrow on"/><path d="M145 42 C 200 60 260 100 270 160" class="ml-arrow on" stroke-dasharray="4 3"/></g>';
+            g += '<g class="ml-a" style="animation-delay:2.1s"><rect x="460" y="80" width="110" height="130" rx="6" class="ml-tab"/><text x="515" y="74" text-anchor="middle" class="ml-b">page (frame)</text><rect x="464" y="130" width="102" height="10" style="fill:var(--c-c)"/><path d="M356 166 L460 150" class="ml-arrow on"/><path d="M240 42 C 400 50 480 100 490 130" class="ml-arrow" stroke-dasharray="4 3"/></g>';
+            g += '<g class="ml-a" style="animation-delay:2.9s"><text x="600" y="110" class="ml-muted">unused regions:</text><text x="600" y="128" class="ml-muted">no inner table</text><text x="600" y="146" class="ml-muted">is allocated</text></g>';
+            document.getElementById("ml-hero").innerHTML += g;
+          })();
+
+          /* ---------- Lab 1 ---------- */
+          var vaIn = document.getElementById("ml-va"), psSel = document.getElementById("ml-ps"), pteSel = document.getElementById("ml-pte"), addrIn = document.getElementById("ml-addr"), mbIn = document.getElementById("ml-mb"), stkIn = document.getElementById("ml-stk");
+          var C, st = null;
+          function fmt(bytes) { var u = ["B", "KB", "MB", "GB", "TB", "PB"], i = 0; while (bytes >= 1024 && i < u.length - 1) { bytes /= 1024; i++; } return (Math.round(bytes * 10) / 10) + " " + u[i]; }
+          function compute() {
+            var V = Math.max(16, Math.min(64, Math.round(Number(vaIn.value) || 32))), p = Number(psSel.value), e = Number(pteSel.value), per = p - e;
+            var L = Math.max(1, Math.ceil((V - p) / per)), widths = [], rest = V - p;
+            for (var l = 0; l < L; l++) { var w = l === 0 ? rest - per * (L - 1) : per; widths.push(w); }
+            var a = BigInt(0); try { a = BigInt(addrIn.value.trim() || "0"); } catch (x) { a = BigInt(0); }
+            a = a & ((BigInt(1) << BigInt(V)) - BigInt(1));
+            var idx = [], shift = BigInt(V);
+            widths.forEach(function (w) { shift -= BigInt(w); idx.push(Number((a >> shift) & ((BigInt(1) << BigInt(w)) - BigInt(1)))); });
+            var off = Number(a & ((BigInt(1) << BigInt(p)) - BigInt(1)));
+            /* memory: program uses `mb` MB at the bottom and `stk` MB at the top of the address space */
+            var mb = Math.max(1, Number(mbIn.value) || 1), stk = Math.max(0, Number(stkIn.value) || 0), pageB = Math.pow(2, p), pte = Math.pow(2, e);
+            var usedPages = [Math.ceil(mb * 1048576 / pageB), Math.ceil(stk * 1048576 / pageB)];
+            var tables = [], tot = 0;
+            for (var lev = L - 1; lev >= 0; lev--) {
+              /* number of tables at level lev = distinct prefixes covering used pages */
+              /* a table at this level covers 2^(its own and all lower index bits) pages */
+              var n = lev === 0 ? 1 : usedPages.reduce(function (s, u) { return s + (u ? Math.ceil(u / Math.pow(2, widths.slice(lev).reduce(function (q, w) { return q + w; }, 0))) : 0); }, 0);
+              tables.unshift(n); tot += n * Math.pow(2, widths[lev]) * pte;
+            }
+            var flat = Math.pow(2, V - p) * pte;
+            C = { V: V, p: p, e: e, per: per, L: L, widths: widths, idx: idx, off: off, a: a, tables: tables, tot: tot, flat: flat };
+            var bits = widths.map(function (w, i) { return '<span data-l="' + i + '" style="background:' + COL[i % COL.length] + '"><small>level ' + (i + 1) + " · " + w + " bits</small>" + idx[i] + "</span>"; }).join("") +
+              '<span style="background:var(--c-c)"><small>offset · ' + p + " bits</small>" + off + "</span>";
+            document.getElementById("ml-bits").innerHTML = bits;
+            document.getElementById("ml-res").innerHTML = "<div>Entries per table page<b>2^" + per + " = " + Math.pow(2, per) + "</b></div><div>Levels needed<b>" + L + " (" + widths.join(" | ") + " | " + p + ")</b></div>" +
+              '<div class="bad">Flat one-level table<b>' + fmt(flat) + "</b></div>" + '<div class="ok">Multilevel, this program<b>' + fmt(tot) + "</b></div><div>Tables per level<b>" + tables.join(" · ") + "</b></div>";
+            if (st) st.reset();
+          }
+          function draw(k) {
+            var L = C.L, W = 150 + (L + 1) * 140, H = 210, g = "";
+            for (var l = 0; l <= L; l++) {
+              var x = 20 + l * 140, last = l === L, on = k > l;
+              g += '<rect x="' + x + '" y="40" width="110" height="140" rx="6" class="ml-tab' + (on ? " on" : "") + '"/><text x="' + (x + 55) + '" y="30" text-anchor="middle" class="ml-b">' + (last ? "page" : "level " + (l + 1)) + "</text>";
+              var pos = last ? C.off / Math.pow(2, C.p) : C.idx[l] / Math.pow(2, C.widths[l]);
+              if (on || (k === l && l === L)) g += '<rect x="' + (x + 4) + '" y="' + (46 + pos * 120).toFixed(1) + '" width="102" height="10" style="fill:' + (last ? "var(--c-c)" : COL[l % COL.length]) + '"/><text x="' + (x + 55) + '" y="198" text-anchor="middle" class="ml-muted">' + (last ? "offset " + C.off : "index " + C.idx[l]) + "</text>";
+              if (l < L && k > l) g += '<path d="M' + (x + 106) + " " + (51 + pos * 120).toFixed(1) + " L" + (x + 140) + ' 110" class="ml-arrow on"/>';
+            }
+            var svg = document.getElementById("ml-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+            Array.prototype.forEach.call(document.querySelectorAll("#ml-bits span[data-l]"), function (s) { s.classList.toggle("on", Number(s.getAttribute("data-l")) === k - 1); });
+          }
+          function render(k) {
+            draw(k);
+            var log = document.getElementById("ml-log");
+            if (k === 0) { log.innerHTML = "Address <b>0x" + C.a.toString(16).toUpperCase() + "</b>. A TLB miss starts the walk at the table pointed to by the page-table base register (CR3 on x86). Press <b>Step ▸</b>."; return; }
+            if (k <= C.L) { log.innerHTML = "<b>Memory access " + k + ":</b> read entry <b>" + C.idx[k - 1] + "</b> of the level-" + k + " table (" + C.widths[k - 1] + " index bits). " + (k < C.L ? "It holds the frame of the level-" + (k + 1) + " table." : "It holds the frame of the page itself."); return; }
+            log.innerHTML = "<b>Memory access " + k + ":</b> the data itself, at offset " + C.off + " in that frame. Total: <b>" + (C.L + 1) + " memory accesses</b> for one reference on a TLB miss (" + C.L + " table reads + 1).";
+          }
+          compute();
+          st = new CS.Stepper(document.getElementById("ml-step"), { total: function () { return C.L + 1; }, render: render, speed: 1300 });
+          [vaIn, psSel, pteSel, addrIn, mbIn, stkIn].forEach(function (e) { e.addEventListener("input", compute); e.addEventListener("change", compute); });
+
+          /* ---------- Lab 2 ---------- */
+          var vIn = document.getElementById("sv-v"), lIn = document.getElementById("sv-l"), spSel = document.getElementById("sv-pte");
+          function solve() {
+            var V = Math.round(Number(vIn.value) || 46), L = Math.round(Number(lIn.value) || 3), e = Number(spSel.value), rows = "", exact = [];
+            for (var p = 9; p <= 20; p++) {
+              var per = p - e, need = Math.ceil((V - p) / per), cover = L * per + p, ex = cover === V;
+              if (ex) exact.push(p);
+              rows += '<tr class="' + (ex ? "hit" : "") + '"><td>2^' + p + " = " + fmt(Math.pow(2, p)) + "</td><td>" + per + "</td><td>" + L + " × " + per + " + " + p + " = " + cover + "</td><td>" + need + "</td></tr>";
+            }
+            document.getElementById("sv-tab").innerHTML = "<tr><th>page size</th><th>index bits per level</th><th>bits covered by L levels</th><th>levels really needed</th></tr>" + rows;
+            document.getElementById("sv-log").innerHTML = exact.length ? "With " + L + " levels each filling exactly one page, V = " + V + " works only for page size <b>" + exact.map(function (p) { return fmt(Math.pow(2, p)); }).join(", ") + "</b>." : "No page size makes " + L + " full levels cover exactly " + V + " bits — the top level would be partly empty.";
+          }
+          [vIn, lIn, spSel].forEach(function (e) { e.addEventListener("input", solve); e.addEventListener("change", solve); });
+          solve();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
