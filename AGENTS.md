@@ -24,7 +24,11 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - `cs/assets/cs.css` — CS styles on top of `assets/styles.css` tokens (responsive, reduced motion).
 - `cs/assets/cs.js` — injects topbar + breadcrumbs + theme toggle, subject sidebar, on-page contents
   (from `section[id] > h2`), prev/next among built topics, `CS.Stepper` (Step/Play/Pause/Reset/speed, ←/→),
-  and the PYQ widget (renders `<script type="application/json" class="pyq-data">`).
+  and the PYQ widget: merges the page's inline `<script type="application/json" class="pyq-data">` with the shared bank
+  `window.CSPyqBank["<subject>/<slug>"]`; filter chips with counts; real papers sorted by exam then newest year;
+  MCQ, MSQ (answer array) and NAT (`"nat":[min,max]` → input box) questions.
+- `cs/data/pyq/<subject>/<slug>.js` — the PYQ bank for one topic (GATE questions from the internet, reworded, answers
+  checked). A page loads it with `<script defer src="../../cs/data/pyq/<subject>/<slug>.js?v=…">` before cs.js.
 - `cs/assets/sync-lab.js` — shared two-process synchronization lab `CSSync.lab(el, {algos, start})` + engine `CSSync.make(algo)`:
   algorithms are small line programs (rem / set / spin / go / cs); "Check all three requirements" explores every reachable
   state and reports mutual exclusion / progress / bounded waiting with a replayable counterexample. Used by
@@ -42,6 +46,12 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   using the same `mls-theme` localStorage key.
 - PYQ honesty: a question gets an exam + year label only if it comes from the verified notes or is certain;
   everything else is grouped as "Practice — exam style (not from a paper)".
+- PYQs from the internet (user, 2026-12-16): every page carries ALL PYQs of its topic. GATE CS 1996–2026 + GATE IT
+  2004–2008 papers were bulk-downloaded from GeeksforGeeks' year-wise GATE quizzes (year comes from the paper) into the
+  task folder `~/.claude/scheduled-tasks/learnvisually-cs-pages/pyq/` (private; not in this repo), indexed and sorted
+  into topics. Questions are REWORDED (no third-party text or solutions copied), keep the paper's numbers/options, and are
+  solved + checked here before going into the bank. GATE Overflow is behind a Cloudflare bot check — not used.
+  UGC NET/ISRO/bank papers: still from the notes only; a year-labelled online source is an open item.
 - Built by the scheduled task `learnvisually-cs-pages` (every 30 min, stops near usage limits); it pushes only when
   `~/.claude/scheduled-tasks/learnvisually-cs-pages/push-ok.txt` exists.
 

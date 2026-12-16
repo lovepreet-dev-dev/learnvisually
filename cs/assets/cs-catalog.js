@@ -842,6 +842,21 @@ window.CSCatalog = {
    "title": "Addressing Modes",
    "summary": "",
    "built": false
-  }
+  },
+  {"subject": "algo", "slug": "graph-traversals-bfs-dfs", "title": "Graph Traversals: BFS & DFS", "summary": "", "built": false},
+  {"subject": "algo", "slug": "shortest-paths-dijkstra", "title": "Shortest Paths: Dijkstra & Bellman–Ford", "summary": "", "built": false},
+  {"subject": "algo", "slug": "greedy-algorithms", "title": "Greedy: Huffman, Fractional Knapsack, Job Sequencing", "summary": "", "built": false},
+  {"subject": "ds", "slug": "arrays-address-calculation", "title": "Arrays & Address Calculation", "summary": "", "built": false},
+  {"subject": "ds", "slug": "stacks-queues", "title": "Stacks & Queues", "summary": "", "built": false},
+  {"subject": "ds", "slug": "linked-lists", "title": "Linked Lists", "summary": "", "built": false},
+  {"subject": "ds", "slug": "heaps-priority-queues", "title": "Heaps & Priority Queues", "summary": "", "built": false},
+  {"subject": "ds", "slug": "hashing", "title": "Hashing & Collision Resolution", "summary": "", "built": false},
+  {"subject": "ds", "slug": "avl-trees", "title": "AVL Trees", "summary": "", "built": false},
+  {"subject": "coa", "slug": "cache-memory", "title": "Cache Memory & Mapping", "summary": "", "built": false},
+  {"subject": "coa", "slug": "pipelining-hazards", "title": "Pipelining & Hazards", "summary": "", "built": false},
+  {"subject": "coa", "slug": "main-memory-organization", "title": "Main Memory, Interleaving & Chips", "summary": "", "built": false},
+  {"subject": "coa", "slug": "floating-point-ieee754", "title": "Number Representation & IEEE 754", "summary": "", "built": false},
+  {"subject": "coa", "slug": "io-interrupts-dma", "title": "I/O Organization, Interrupts & DMA", "summary": "", "built": false},
+  {"subject": "coa", "slug": "alu-datapath-control-unit", "title": "ALU, Data Path & Control Unit (hardwired vs microprogrammed)", "summary": "", "built": false}
  ]
 };

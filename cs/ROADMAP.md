@@ -46,7 +46,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (ef28e13) dbms/er-model — ER Model (dbms1)
 - [x] (de2c61a) dbms/relationships-cardinality — Relationships & Cardinality (dbms1)
 - [x] (d2169c4) dbms/weak-entity-er-to-tables — Weak Entities & ER to Tables (dbms1)
-- [ ] dbms/relational-model-keys — Relational Model & Keys (dbms2)
+- [x] (0da5cfc) dbms/relational-model-keys — Relational Model & Keys (dbms2)
 - [ ] dbms/foreign-keys-integrity — Foreign Keys & Integrity (dbms2)
 - [ ] dbms/relational-algebra — Relational Algebra (dbms3)
 - [ ] dbms/joins-division — Joins & Division (dbms3)
@@ -90,6 +90,9 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [ ] algo/sum-of-subsets-graph-colouring — Sum of Subsets & Graph Colouring (algo4)
 - [ ] algo/articulation-points-topological-sort — Articulation Points & Topological Sort (algo4)
 - [ ] algo/max-flow — Max Flow (Ford–Fulkerson) (algo4)
+- [ ] algo/graph-traversals-bfs-dfs — Graph Traversals: BFS & DFS (syllabus, many GATE PYQs)
+- [ ] algo/shortest-paths-dijkstra — Shortest Paths: Dijkstra & Bellman–Ford (syllabus, many GATE PYQs)
+- [ ] algo/greedy-algorithms — Greedy: Huffman, Fractional Knapsack, Job Sequencing (syllabus, many GATE PYQs)
 
 ## Data Structures
 - [ ] ds/tree-terminology — Tree Terminology (ds1)
@@ -99,6 +102,12 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [ ] ds/expression-trees — Expression Trees (ds1)
 - [ ] ds/bst-operations — BST Search, Insert & Delete (ds1)
 - [ ] ds/bst-counting — Counting BSTs & Search Paths (ds1)
+- [ ] ds/arrays-address-calculation — Arrays & Address Calculation (syllabus, GATE PYQs)
+- [ ] ds/stacks-queues — Stacks & Queues (syllabus, GATE PYQs)
+- [ ] ds/linked-lists — Linked Lists (syllabus, GATE PYQs)
+- [ ] ds/heaps-priority-queues — Heaps & Priority Queues (syllabus, GATE PYQs)
+- [ ] ds/hashing — Hashing & Collision Resolution (syllabus, GATE PYQs)
+- [ ] ds/avl-trees — AVL Trees (syllabus, GATE PYQs)
 
 ## Theory of Computation
 - [ ] toc/strings-languages — Strings & Languages (toc1)
@@ -129,6 +138,18 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [ ] coa/instruction-formats-expanding-opcodes — Instruction Formats & Expanding Opcodes (coa1)
 - [ ] coa/instruction-cycle — Instruction Cycle (coa1)
 - [ ] coa/addressing-modes — Addressing Modes (coa1)
+- [ ] coa/cache-memory — Cache Memory & Mapping (syllabus, ~70 GATE PYQs)
+- [ ] coa/pipelining-hazards — Pipelining & Hazards (syllabus, ~50 GATE PYQs)
+- [ ] coa/main-memory-organization — Main Memory, Interleaving & Chips (syllabus, GATE PYQs)
+- [ ] coa/floating-point-ieee754 — Number Representation & IEEE 754 (syllabus, GATE PYQs)
+- [ ] coa/io-interrupts-dma — I/O Organization, Interrupts & DMA (syllabus, GATE PYQs)
+- [ ] coa/alu-datapath-control-unit — ALU, Data Path & Control Unit (hardwired vs microprogrammed) (syllabus, GATE PYQs)
+
+## PYQ backfill (user 2026-12-16: every page carries ALL its topic's PYQs from the internet bank)
+Built pages that still have only notes/practice PYQs — add cs/data/pyq/<subject>/<slug>.js (see TASK FOLDER/pyq/README.md) and the script tag:
+- [ ] all 36 OS pages (≈265 GATE questions in the pool; also fix labels "GATE CS (year not verified)" in os/io-dma and os/deadlock-detection-recovery and check the three "GATE CS 2004" labels in os/io-dma, os/threads, os/file-systems against the pool)
+- [ ] dbms/dbms-vs-file-system, dbms/three-schema-architecture (few GATE Qs exist — check)
+- [x] dbms/er-model, dbms/relationships-cardinality, dbms/weak-entity-er-to-tables, dbms/relational-model-keys (209f239, 0da5cfc)
 
 ## Run log
 
