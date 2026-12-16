@@ -504,6 +504,13 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "hashing",
    "title": "Hashing",
+   "summary": "Insert keys into static hashing with overflow chains or extendible hashing with a doubling directory, step by step — and when hashing beats a B+ tree.",
+   "built": true
+  },
+  {
+   "subject": "dbms",
+   "slug": "query-processing-join-cost",
+   "title": "Query Processing & Join Cost",
    "summary": "",
    "built": false
   },

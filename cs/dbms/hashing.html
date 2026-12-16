@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hashing in DBMS: Static &amp; Extendible Hashing — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Hash-based file organization made visual: insert keys into static hashing with overflow chains and into extendible hashing with a growing directory, step by step — plus when hashing beats a B+ tree index, with the GATE question on it." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/hashing.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Hashing in DBMS: Static &amp; Extendible Hashing — DBMS | Learn Visually" />
+    <meta property="og:description" content="Hash-based file organization made visual: insert keys into static hashing with overflow chains and into extendible hashing with a growing directory, step by step — plus when hashing beats a B+ tree index, with the GATE question on it." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/hashing.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hashing in DBMS: Static &amp; Extendible Hashing — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Hash-based file organization made visual: insert keys into static hashing with overflow chains and into extendible hashing with a growing directory, step by step — plus when hashing beats a B+ tree index, with the GATE question on it." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217s"></script>
+    <script defer src="../../cs/data/pyq/dbms/hashing.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .hs-slot { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+      .hs-bkt { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.4; }
+      .hs-bkt.hot { stroke: var(--warm); stroke-width: 3; }
+      .hs-ov { fill: var(--surface-sunk); stroke: var(--danger); stroke-width: 1.4; stroke-dasharray: 5 3; }
+      .hs-k { font: 600 13px var(--mono); } .hs-m { fill: var(--muted) !important; font-size: 11.5px; } .hs-b { font: 700 13px var(--body); }
+      .hs-ptr { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+      .hs-a { opacity: 0; animation: hsIn .5s ease forwards; }
+      @keyframes hsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .hs-a { animation: none; opacity: 1; } }
+      .hs-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .hs-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .hs-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .hs-row input[type=number], .cs-lab .hs-row input[type=text] { width: 5em; min-width: 0; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .cs-lab .hs-row input.wide { width: auto; flex: 1 1 240px; }
+      .hs-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .hs-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .hs-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 10px 0; }
+      .hs-wrap svg { display: block; }
+      .hs-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .hs-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 96px; }
+      .hs-stats b { display: block; font: 700 1.3rem var(--mono); } .hs-stats small { color: var(--muted); }
+      .hs-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .hs-tab th, .hs-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .hs-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="hashing">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 30</div>
+        <h1>Hashing in a DBMS: Static &amp; Extendible</h1>
+        <p class="page-lead">A hash function turns a key straight into a bucket address — one block read for an exact lookup. See what happens when buckets fill up, and how extendible hashing grows without rebuilding everything.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the pigeon-holes in a hostel office</h2>
+            <div class="cs-story">
+              <p>A hostel keeps residents' letters in pigeon-holes labelled by the last digit of the room number. Room 417's letters go to hole 7 — no searching, just one look. That is <b>hashing</b>.</p>
+              <p>Then a new wing opens with rooms 507, 517, 527… and hole 7 overflows. The clerk can stuff extra letters into a box tied below hole 7 (an <b>overflow chain</b>, slower every week), or split hole 7 into "07–47" and "57–97" holes when it overflows (<b>extendible hashing</b>).</p>
+              <p>And if someone asks "all letters for rooms 400 to 450"? The pigeon-holes are no help — every hole must be checked. That is why databases also need ordered indexes.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="hs-hero" viewBox="0 0 680 220" role="img" aria-labelledby="hs-hero-t">
+                <title id="hs-hero-t">Key 417 goes through h(k) = k mod 10 and lands directly in bucket 7. Bucket 7 is full, so an overflow page hangs below it.</title>
+              </svg>
+              <figcaption>A <b>hash function</b> maps the search key to a bucket (a disk block). An exact-match lookup reads one bucket — plus any overflow pages chained to it.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-hash">
+            <h2>Lab — Insert keys, watch buckets fill and split</h2>
+            <p>Choose static hashing (fixed number of buckets, overflow chains) or extendible hashing (a directory indexed by the last <i>d</i> bits of the key; full buckets split and the directory doubles when needed). Step through the inserts.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="hs-row">
+                <label>Example <select id="hs-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">Extendible: textbook example, bucket size 4</option>
+                  <option value="1">Extendible: small buckets, many splits</option>
+                  <option value="2">Static: 4 buckets of 2, overflow chains</option>
+                  <option value="3">Static: badly chosen keys (all ≡ 0 mod 4)</option>
+                </select></label>
+                <label>Scheme <select id="hs-mode" style="min-width:9em"><option value="ext">Extendible</option><option value="static">Static</option></select></label>
+              </div>
+              <div class="hs-row">
+                <label>Keys per bucket <input type="number" id="hs-cap" min="1" max="8" /></label>
+                <label id="hs-nlab">Buckets (static) <input type="number" id="hs-n" min="1" max="16" /></label>
+              </div>
+              <div class="hs-row">
+                <label style="flex:1 1 100%">Keys to insert <input type="text" id="hs-keys" class="wide" spellcheck="false" /></label>
+                <button type="button" id="hs-go" class="primary">Build</button>
+              </div>
+              <p class="hs-err" id="hs-err" aria-live="polite"></p>
+              <div id="hs-step"></div>
+              <div class="hs-wrap"><svg id="hs-svg" role="img" aria-label="Hash file"></svg></div>
+              <div class="hs-stats" id="hs-stats"></div>
+              <div class="cs-log" id="hs-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Hash file</h3><p>Records are stored in <b>buckets</b> (disk blocks). A hash function h(key) picks the bucket — no index to walk through.</p></div>
+              <div class="cs-idea"><h3>2 · Good hash function</h3><p>Spreads keys evenly and looks random — e.g. key mod a prime number of buckets. A bad one (key mod 4 when all keys are multiples of 4) piles everything into one bucket.</p></div>
+              <div class="cs-idea"><h3>3 · Static hashing</h3><p>The number of buckets is fixed. When a bucket fills, extra records go to <b>overflow pages</b> chained to it, and lookups get slower as chains grow.</p></div>
+              <div class="cs-idea"><h3>4 · Extendible hashing</h3><p>A <b>directory</b> of 2<sup>d</sup> pointers uses the last d bits of h(key) (<b>global depth</b>). Each bucket has a <b>local depth</b>. A full bucket splits; if its local depth equals the global depth, the directory doubles first.</p></div>
+              <div class="cs-idea"><h3>5 · Why it's clever</h3><p>Only one bucket is split at a time — no full rebuild. Doubling the directory just copies pointers; the data stays put. Lookups: directory + one bucket.</p></div>
+              <div class="cs-idea"><h3>6 · Linear hashing</h3><p>Another dynamic scheme with no directory: buckets split one by one in a fixed round-robin order, whichever bucket overflowed. Used by some real systems.</p></div>
+              <div class="cs-idea"><h3>7 · Hashing vs ordered index</h3><p>Hashing wins on <b>equality</b> (key = value). It is useless for <b>ranges</b>, sorting or prefix searches, where a B<sup>+</sup> tree shines (GATE 2011).</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Hash index or B<sup>+</sup> tree?</h3>
+            <div class="cs-scroll">
+              <table class="hs-tab">
+                <tr><th>Query</th><th>Hash index</th><th>B<sup>+</sup> tree</th></tr>
+                <tr><td>WHERE pnr = 4521903872</td><td>≈ 1 bucket read ✓</td><td>3–4 node reads</td></tr>
+                <tr><td>WHERE amount BETWEEN 500 AND 900</td><td>✗ must scan everything</td><td>find 500, follow leaves ✓</td></tr>
+                <tr><td>ORDER BY name</td><td>✗ no order kept</td><td>leaves already sorted ✓</td></tr>
+                <tr><td>WHERE name LIKE 'Ram%'</td><td>✗</td><td>✓ (a prefix is a range)</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — the textbook extendible file</h3>
+            <div class="cs-story">
+              <p>Bucket size 4. Insert 32 16 4 12 1 5 21 13 10 15 7 19: the directory grows to global depth 2 with buckets by last two bits: 00 → [32 16 4 12], 01 → [1 5 21 13], 10 → [10], 11 → [15 7 19].</p>
+              <p>Now insert 20 (10100₂, last bits 00): bucket 00 is full and its local depth equals the global depth, so the directory <b>doubles</b> to 8 slots; the bucket splits on the third bit into [32 16] (000) and [4 12 20] (100). Lab example 1 shows every step.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>For pure "fetch by exact key" work — session lookups, joins on equal keys, caches — even a 3-level tree walk is more than needed; a hash reaches the record in about one read.</div>
+              <div><b>Practical use</b>Hash joins (the most common join algorithm for big equality joins), hash partitioning of tables across disks or machines, GROUP BY with hash aggregation, key-value stores.</div>
+              <div><b>In a real system</b>PostgreSQL offers <code>CREATE INDEX … USING hash</code> (equality only) and its hash index grows with linear-hashing-style splits; MySQL's MEMORY engine uses hash indexes and InnoDB builds an "adaptive hash index" over hot B-tree pages. Oracle has hash clusters and hash partitioning. Berkeley DB offers extendible/linear hashing access methods. Redis and memcached are hash tables in memory.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Using a hash index for a range query.</b> Neighbouring keys land in unrelated buckets (GATE 2011).</li>
+              <li><b>Doubling the directory on every split.</b> Only when the full bucket's local depth equals the global depth; otherwise just split the bucket and fix its pointers.</li>
+              <li><b>Thinking doubling moves data.</b> It only copies directory pointers; just the overflowing bucket's records are redistributed.</li>
+              <li><b>Ignoring overflow chains.</b> In static hashing a lookup reads the whole chain — performance decays as the file grows.</li>
+              <li><b>Mixing this up with in-memory hash tables.</b> Linear probing, chaining in arrays and double hashing are data-structure topics (see the Data Structures pages); DBMS hashing is about disk buckets.</li>
+              <li><b>"A hash index can be sparse."</b> It can't: lookups find a key only by hashing it, so every key value needs an entry (GATE 2026, on the B<sup>+</sup> tree page).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>h(key) → bucket; equality lookup ≈ one block read.</li>
+              <li>Static hashing: fixed buckets + overflow chains (degrades).</li>
+              <li>Extendible: directory of 2<sup>global depth</sup> pointers; split full bucket; double only if local = global depth.</li>
+              <li>Linear hashing: split buckets in round-robin order, no directory.</li>
+              <li>Hash for equality; B<sup>+</sup> tree for ranges, ORDER BY and prefixes.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"Extendible hashing, global depth 3. A bucket with local depth 2 overflows. What happens?","options":["The directory doubles to 16 slots","The bucket splits; the directory stays at 8 slots","All buckets are rehashed","An overflow page is chained"],"answer":1,"solution":["Local depth 2 &lt; global depth 3: two directory slots point to this bucket. Split it (local depth → 3) and repoint one of the two slots. No doubling."]},
+ {"exam":"Practice","label":"Practice","q":"In extendible hashing, how many directory slots point to a bucket of local depth l when the global depth is g?","options":["1","g − l","2^(g − l)","2^l"],"answer":2,"solution":["The bucket is identified by its last l bits; the directory uses g bits, so 2<sup>g − l</sup> slots share those last l bits."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which access method is best for the query WHERE account_no = 1234567?","options":["Heap scan","Hash index on account_no","Sorting the table first","Bitmap index on branch"],"answer":1,"solution":["An exact-match lookup on a key is what a hash index does best — about one bucket read."]},
+ {"exam":"Practice","label":"Practice","q":"Static hashing with 4 buckets, h(k) = k mod 4, 2 keys per bucket. Insert 8, 12, 16, 20. How many pages does bucket 0 use?","options":["1","2","3","4"],"answer":1,"solution":["All four keys give k mod 4 = 0. The bucket holds 2, so one overflow page holds the other 2: <b>2</b> pages — and a lookup must read both."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function bits(n, w) { var s = ""; for (var i = w - 1; i >= 0; i--) s += (n >> i) & 1; return w ? s : "—"; }
+        function Extendible(cap, maxG) { this.cap = cap; this.maxG = maxG || 6; this.G = 0; var b = { id: 0, ld: 0, keys: [] }; this.dir = [b]; this.nid = 1; this.doublings = 0; this.splits = 0; }
+        Extendible.prototype.snapshot = function () {
+          var ids = [], buckets = [];
+          this.dir.forEach(function (b) { if (ids.indexOf(b.id) < 0) { ids.push(b.id); buckets.push({ id: b.id, ld: b.ld, keys: b.keys.slice() }); } });
+          return { G: this.G, dir: this.dir.map(function (b) { return b.id; }), buckets: buckets };
+        };
+        Extendible.prototype.insert = function (k, log) {
+          for (var guard = 0; guard < 20; guard++) {
+            var idx = k & ((1 << this.G) - 1), b = this.dir[idx];
+            if (b.keys.indexOf(k) >= 0) { log.push(k + " is already stored — skipped."); return true; }
+            var where = "h(" + k + ") = " + k + " = " + (k >>> 0).toString(2) + "₂; last " + this.G + " bit" + (this.G === 1 ? "" : "s") + " → directory slot " + bits(idx, this.G) + " → bucket " + String.fromCharCode(65 + b.id);
+            if (b.keys.length < this.cap) { b.keys.push(k); log.push(where + ", which has room: stored."); return true; }
+            log.push(where + " is <b>full</b> (" + b.keys.join(", ") + ").");
+            if (b.ld === this.G) {
+              if (this.G >= this.maxG) { log.push("The directory would need more than " + this.maxG + " bits — too many keys share the same low bits. Stopped."); return false; }
+              this.dir = this.dir.concat(this.dir); this.G++; this.doublings++;
+              log.push("Its local depth equals the global depth (" + b.ld + "), so the <b>directory doubles</b> to " + this.dir.length + " slots (global depth " + this.G + "); each new slot points where its twin pointed.");
+            }
+            var nb = { id: this.nid++, ld: b.ld + 1, keys: [] }, bit = 1 << b.ld; b.ld++;
+            var all = b.keys.slice(); b.keys = [];
+            all.forEach(function (x) { (x & bit ? nb : b).keys.push(x); });
+            for (var i = 0; i < this.dir.length; i++) if (this.dir[i] === b && (i & bit)) this.dir[i] = nb;
+            this.splits++;
+            log.push("<b>Split</b> bucket " + String.fromCharCode(65 + b.id) + " on bit " + b.ld + " (local depth now " + b.ld + "): keys whose bit is 0 stay [" + b.keys.join(", ") + "], bit 1 go to new bucket " + String.fromCharCode(65 + nb.id) + " [" + nb.keys.join(", ") + "]. Try " + k + " again.");
+          }
+          return false;
+        };
+        function StaticHash(n, cap) { this.n = n; this.cap = cap; this.b = []; for (var i = 0; i < n; i++) this.b.push([]); }
+        StaticHash.prototype.insert = function (k, log) {
+          var i = ((k % this.n) + this.n) % this.n, chain = this.b[i], flat = [].concat.apply([], chain);
+          if (flat.indexOf(k) >= 0) { log.push(k + " is already stored — skipped."); return; }
+          var last = chain[chain.length - 1];
+          if (!last) { chain.push([k]); log.push("h(" + k + ") = " + k + " mod " + this.n + " = " + i + " → bucket " + i + " is empty: stored."); return; }
+          if (last.length < this.cap) { last.push(k); log.push("h(" + k + ") = " + i + " → stored in bucket " + i + (chain.length > 1 ? " (overflow page " + (chain.length - 1) + ")" : "") + "."); return; }
+          chain.push([k]);
+          log.push("h(" + k + ") = " + i + " → bucket " + i + " is full → a new <b>overflow page</b> is chained on (chain length " + chain.length + "). A lookup in this bucket now reads " + chain.length + " pages.");
+        };
+        StaticHash.prototype.snapshot = function () { return this.b.map(function (c) { return c.map(function (p) { return p.slice(); }); }); };
+        // ENGINE END
+        var api = { Extendible: Extendible, StaticHash: StaticHash, bits: bits };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+          var L = function (id) { return String.fromCharCode(65 + id); };
+
+          // ---- hero ----
+          (function () {
+            var g = '<g class="hs-a"><rect x="20" y="40" width="90" height="40" rx="20" class="hs-slot"/><text x="65" y="65" text-anchor="middle" class="hs-k">417</text></g>';
+            g += '<g class="hs-a" style="animation-delay:.5s"><path d="M110 60 L170 60" class="hs-ptr"/><rect x="170" y="38" width="130" height="44" rx="8" class="hs-bkt"/><text x="235" y="65" text-anchor="middle" class="hs-k">k mod 10 = 7</text></g>';
+            for (var i = 0; i < 10; i++) g += '<g class="hs-a" style="animation-delay:' + (0.8 + i * 0.05) + 's"><rect x="' + (330 + i * 33) + '" y="40" width="30" height="40" rx="4" class="hs-bkt' + (i === 7 ? " hot" : "") + '"/><text x="' + (345 + i * 33) + '" y="65" text-anchor="middle" class="hs-m">' + i + "</text></g>";
+            g += '<g class="hs-a" style="animation-delay:1.5s"><path d="M300 60 L560 60" class="hs-ptr" style="stroke:var(--warm);stroke-dasharray:5 4"/></g>';
+            g += '<g class="hs-a" style="animation-delay:1.9s"><text x="576" y="104" text-anchor="middle" class="hs-m">107 307 517</text><rect x="561" y="114" width="30" height="34" rx="4" class="hs-ov"/><path d="M576 80 L576 114" class="hs-ptr" style="stroke:var(--danger)"/><text x="600" y="136" class="hs-m">overflow page</text></g>';
+            g += '<g class="hs-a" style="animation-delay:2.3s"><text x="20" y="190" class="hs-b">One look at bucket 7 — but if it overflows, every lookup there also reads the chain.</text></g>';
+            $("hs-hero").innerHTML += g;
+          })();
+
+          function drawExt(svg, s, hot) {
+            var n = s.dir.length, slotH = 30, gap = 6, W = 560, top = 30;
+            var bH = 34, bGap = 14, bTop = top;
+            var H = Math.max(top + n * (slotH + gap), bTop + s.buckets.length * (bH + bGap)) + 20;
+            var bY = {}; s.buckets.forEach(function (b, i) { bY[b.id] = bTop + i * (bH + bGap); });
+            var g = '<text x="20" y="20" class="hs-b">directory · global depth ' + s.G + "</text>" + '<text x="300" y="20" class="hs-b">buckets (local depth)</text>';
+            s.dir.forEach(function (id, i) {
+              var y = top + i * (slotH + gap);
+              g += '<rect x="20" y="' + y + '" width="80" height="' + slotH + '" rx="5" class="hs-slot"/><text x="60" y="' + (y + 20) + '" text-anchor="middle" class="hs-k">' + bits(i, s.G) + "</text>";
+              g += '<path d="M100 ' + (y + slotH / 2) + " C 200 " + (y + slotH / 2) + " 200 " + (bY[id] + bH / 2) + " 300 " + (bY[id] + bH / 2) + '" class="hs-ptr"/>';
+            });
+            s.buckets.forEach(function (b) {
+              var y = bY[b.id];
+              g += '<rect x="300" y="' + y + '" width="240" height="' + bH + '" rx="6" class="hs-bkt' + (hot === b.id ? " hot" : "") + '"/><text x="312" y="' + (y + 22) + '" class="hs-b">' + L(b.id) + ' <tspan class="hs-m">(' + b.ld + ')</tspan></text><text x="355" y="' + (y + 22) + '" class="hs-k">' + esc(b.keys.join("  ")) + "</text>";
+            });
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          function drawStatic(svg, s, hot) {
+            var n = s.length, colW = 110, W = Math.max(20 + n * colW, 300), pageH = 34, maxC = 1;
+            s.forEach(function (c) { maxC = Math.max(maxC, c.length); });
+            var H = 50 + maxC * (pageH + 22) + 10, g = "";
+            s.forEach(function (chain, i) {
+              var x = 20 + i * colW;
+              g += '<text x="' + (x + 45) + '" y="20" text-anchor="middle" class="hs-b">bucket ' + i + "</text>";
+              if (!chain.length) g += '<rect x="' + x + '" y="30" width="90" height="' + pageH + '" rx="6" class="hs-bkt' + (hot === i ? " hot" : "") + '"/>';
+              chain.forEach(function (p, j) {
+                var y = 30 + j * (pageH + 22);
+                if (j) g += '<path d="M' + (x + 45) + " " + (y - 22) + " L" + (x + 45) + " " + y + '" class="hs-ptr" style="stroke:var(--danger)"/>';
+                g += '<rect x="' + x + '" y="' + y + '" width="90" height="' + pageH + '" rx="6" class="' + (j ? "hs-ov" : "hs-bkt") + (hot === i && j === chain.length - 1 ? " hot" : "") + '"/><text x="' + (x + 45) + '" y="' + (y + 22) + '" text-anchor="middle" class="hs-k">' + esc(p.join(" ")) + "</text>";
+              });
+            });
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+
+          var PRE = [
+            { mode: "ext", cap: 4, n: 4, keys: "32 16 4 12 1 5 21 13 10 15 7 19 20" },
+            { mode: "ext", cap: 2, n: 4, keys: "4 9 12 7 18 26 3 15 22 31" },
+            { mode: "static", cap: 2, n: 4, keys: "12 7 20 15 3 8 24 11 5" },
+            { mode: "static", cap: 2, n: 4, keys: "4 8 12 16 20 24 28" }
+          ];
+          var S = null, st;
+          function build() {
+            $("hs-err").textContent = "";
+            try {
+              var mode = $("hs-mode").value, cap = +$("hs-cap").value, n = +$("hs-n").value;
+              if (!(cap >= 1 && cap <= 8)) throw new Error("keys per bucket: 1–8");
+              if (mode === "static" && !(n >= 1 && n <= 16)) throw new Error("buckets: 1–16");
+              var keys = $("hs-keys").value.trim().split(/[\s,]+/).filter(Boolean).map(function (s) { if (!/^\d+$/.test(s)) throw new Error("keys must be non-negative whole numbers (got \"" + s + "\")"); return +s; });
+              if (keys.length > 40) throw new Error("at most 40 keys");
+              var H = mode === "ext" ? new Extendible(cap, 6) : new StaticHash(n, cap);
+              var frames = [{ snap: H.snapshot(), msgs: [mode === "ext" ? "Start: global depth 0 — the directory has one slot pointing to one empty bucket A." : "Start: " + n + " empty buckets, h(k) = k mod " + n + "."], key: null, hot: null }];
+              keys.forEach(function (k) {
+                var log = [], ok = H.insert(k, log);
+                var hot = mode === "ext" ? H.dir[k & ((1 << H.G) - 1)].id : k % n;
+                frames.push({ snap: H.snapshot(), msgs: log, key: k, hot: hot, stats: mode === "ext" ? { d: H.doublings, s: H.splits } : null });
+                if (ok === false) throw new Error(log[log.length - 1]);
+              });
+              S = { mode: mode, frames: frames, n: n };
+            } catch (e) { S = null; $("hs-err").textContent = "✗ " + e.message.replace(/<[^>]+>/g, ""); }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("hs-svg").innerHTML = ""; $("hs-stats").innerHTML = ""; $("hs-log").innerHTML = "Fix the input above, then press <b>Build</b>."; return; }
+            var f = S.frames[k];
+            if (S.mode === "ext") {
+              drawExt($("hs-svg"), f.snap, f.hot);
+              $("hs-stats").innerHTML = '<div><b>' + f.snap.G + '</b><small>global depth</small></div><div><b>' + f.snap.dir.length + '</b><small>directory slots</small></div><div><b>' + f.snap.buckets.length + '</b><small>buckets</small></div><div><b>' + (f.stats ? f.stats.d : 0) + '</b><small>doublings</small></div><div><b>' + (f.stats ? f.stats.s : 0) + '</b><small>splits</small></div>';
+            } else {
+              drawStatic($("hs-svg"), f.snap, f.hot);
+              var pages = f.snap.reduce(function (a, c) { return a + Math.max(1, c.length); }, 0), longest = f.snap.reduce(function (a, c) { return Math.max(a, c.length); }, 0);
+              $("hs-stats").innerHTML = '<div><b>' + S.n + '</b><small>buckets</small></div><div><b>' + pages + '</b><small>pages in all</small></div><div><b>' + Math.max(longest, 1) + '</b><small>longest chain (reads)</small></div>';
+            }
+            $("hs-log").innerHTML = (f.key !== null ? "<b>Insert " + f.key + ":</b> " : "") + f.msgs.join(" ");
+          }
+          st = new CS.Stepper($("hs-step"), { total: function () { return S ? S.frames.length - 1 : 0; }, render: render, speed: 1200 });
+          function syncN() { $("hs-nlab").style.display = $("hs-mode").value === "static" ? "" : "none"; }
+          function load(i) { var p = PRE[i]; $("hs-mode").value = p.mode; $("hs-cap").value = p.cap; $("hs-n").value = p.n; $("hs-keys").value = p.keys; syncN(); build(); }
+          $("hs-pre").addEventListener("change", function () { load(+this.value); });
+          $("hs-mode").addEventListener("change", function () { syncN(); build(); });
+          ["hs-cap", "hs-n"].forEach(function (id) { $(id).addEventListener("change", build); });
+          $("hs-go").addEventListener("click", build);
+          load(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
