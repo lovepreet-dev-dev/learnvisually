@@ -693,8 +693,8 @@ window.CSCatalog = {
    "subject": "toc",
    "slug": "dfa-design",
    "title": "DFA Design",
-   "summary": "",
-   "built": false
+   "summary": "Pattern → minimal DFA lab: build from what must be remembered, minimise, check every short string; state-count rules; 23 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "toc",

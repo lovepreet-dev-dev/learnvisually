@@ -112,7 +112,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 ## Theory of Computation
 - [x] (da80ff9) toc/strings-languages — Strings & Languages (toc1)
 - [x] toc/dfa-basics — DFA Basics (toc1)
-- [~] toc/dfa-design — DFA Design (toc1) — PYQ bank done (cs/data/pyq/toc/dfa-design.js, 23 Qs checked; 5886 → NAT 5), page not built yet
+- [x] toc/dfa-design — DFA Design (toc1)
 - [ ] toc/dfa-product-minimization — DFA Product & Minimization (toc1)
 - [ ] toc/grammars-chomsky — Grammars & Chomsky Hierarchy (toc2)
 - [ ] toc/cfg-simplification-cyk — CFG Simplification & CYK (toc2)

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DFA Design — Theory of Computation | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Pick a pattern — starts with, ends with, contains, length, counting, k-th symbol from the left or right — and watch the minimal DFA get built, minimised and tested. With every GATE question on minimal DFAs." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/toc/dfa-design.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="DFA Design — Theory of Computation | Learn Visually" />
+    <meta property="og:description" content="Pick a pattern — starts with, ends with, contains, length, counting, k-th symbol from the left or right — and watch the minimal DFA get built, minimised and tested. With every GATE question on minimal DFAs." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/toc/dfa-design.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DFA Design — Theory of Computation | Learn Visually" />
+    <meta name="twitter:description" content="Pick a pattern — starts with, ends with, contains, length, counting, k-th symbol from the left or right — and watch the minimal DFA get built, minimised and tested. With every GATE question on minimal DFAs." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/toc/dfa-design.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .dd-st { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 2; }
+      .dd-st.dead { stroke-dasharray: 4 3; }
+      .dd-fin { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+      .dd-edge { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+      .dd-arrow { fill: var(--muted); }
+      .dd-arrow-on { fill: var(--accent); }
+      .dd-lbl { font: 600 14px var(--mono); }
+      .dd-name { font: 700 15px var(--mono); }
+      .dd-m { fill: var(--muted) !important; font-size: 12.5px; }
+      .dd-st.on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+      .dd-st.ok { fill: color-mix(in srgb, var(--ok) 22%, transparent); stroke: var(--ok); stroke-width: 3; }
+      .dd-st.bad { fill: color-mix(in srgb, var(--danger) 18%, transparent); stroke: var(--danger); stroke-width: 3; }
+      .dd-edge.on { stroke: var(--accent); stroke-width: 3; }
+      /* hero: "ends with ab" reads abab; the a at q2 falls back to q1, not q0 */
+      .hx-st { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 2; }
+      .hx-glow { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; opacity: 0; animation: hxGlow 10s infinite; }
+      .hx-glow.fin { fill: color-mix(in srgb, var(--ok) 25%, transparent); stroke: var(--ok); }
+      @keyframes hxGlow { 0% { opacity: 0; } 2% { opacity: 1; } 18% { opacity: 1; } 20% { opacity: 0; } 100% { opacity: 0; } }
+      .hx-back { fill: none; stroke: var(--accent); stroke-width: 3.5; opacity: 0; animation: hxBack 10s infinite; }
+      @keyframes hxBack { 0%, 58% { opacity: 0; } 61%, 78% { opacity: 1; } 81%, 100% { opacity: 0; } }
+      .hx-note { fill: var(--accent) !important; font-weight: 700; opacity: 0; animation: hxBack 10s infinite; }
+      .hx-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .hx-cur { fill: none; stroke: var(--accent); stroke-width: 3; animation: hxCur 10s infinite steps(1); }
+      @keyframes hxCur { 0% { transform: translateX(0); opacity: 0; } 20% { transform: translateX(0); opacity: 1; } 40% { transform: translateX(48px); } 60% { transform: translateX(96px); } 80% { transform: translateX(144px); } 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .hx-glow, .hx-cur, .hx-back, .hx-note { animation: none; } .hx-glow.fin, .hx-back, .hx-note { opacity: 1; } .hx-cur { opacity: 0; } }
+      .dd-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .dd-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .dd-row input[type=text] { min-width: 0; width: 8em; max-width: 100%; }
+      .dd-row input.short { width: 4.2em; }
+      .dd-row select { min-width: 0; width: 21em; max-width: 100%; }
+      .dd-row [hidden] { display: none; }
+      .dd-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+      .dd-sum div { background: var(--surface-sunk); border: 1px solid var(--line); border-radius: var(--radius-xs); padding: 10px 12px; }
+      .dd-sum b { display: block; font: 700 1.5rem var(--mono); }
+      .dd-sum small { color: var(--muted); }
+      .dd-tbl td.cur { background: var(--accent-soft); }
+      .dd-tbl td.mean { color: var(--muted); font-size: .88rem; }
+      .dd-tape { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+      .dd-tape span { display: inline-flex; flex-direction: column; align-items: center; min-width: 2.2em; padding: 6px 4px; border: 1px solid var(--line-strong); border-radius: 8px; font: 700 1.1rem var(--mono); background: var(--surface-sunk); }
+      .dd-tape span small { font: 400 .7rem var(--body); color: var(--muted); }
+      .dd-tape span.done { opacity: .55; }
+      .dd-tape span.now { background: var(--accent-soft); border-color: var(--accent); }
+      .dd-res { font-weight: 600; margin: 8px 0; min-height: 1.3em; }
+      .dd-res.bad { color: var(--danger); } .dd-res.ok { color: var(--ok); }
+      .dd-figwrap { background: var(--surface-sunk); border-radius: var(--radius-xs); margin: 10px 0; }
+      .dd-figwrap svg { width: 100%; height: auto; display: block; }
+      @media (max-width: 600px) { .dd-figwrap { overflow-x: auto; } .dd-figwrap svg { min-width: 520px; } }
+      .dd-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .dd-tab th, .dd-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .dd-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="toc" data-cs-slug="dfa-design">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Theory of Computation · Topic 3</div>
+        <h1>DFA Design</h1>
+        <p class="page-lead">Designing a DFA is deciding what the machine must remember — nothing more. Pick a pattern, see the smallest DFA for it get built and minimised, and learn the state-count rules GATE asks every year.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>ISRO</span><span>NIELIT</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the OTP-reading watchman</h2>
+            <div class="cs-story">
+              <p>A society gate in Pune lets a delivery rider in only if the last three digits he says match the flat's code, say <b>3-1-3</b>. The watchman cannot write anything down. He listens to the digits one by one and keeps just one thing in his head: <i>"how much of 3-1-3 have I heard at the very end so far?"</i></p>
+              <p>Nothing, "3", "3-1" or the full "3-1-3" — four possibilities, so four "states of mind". When the rider says a wrong digit, the watchman does not always start from zero: after "3-1" a fresh "3" completes the code, and after "3-1-3" a "1" leaves him at "3-1" again, because that last 3 can begin a new match.</p>
+              <p>That is DFA design. You ask <b>"what is the least I must remember?"</b> Each answer becomes a state, each digit becomes an arrow, and the fewer the states, the simpler the hardware or the code.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="dd-hero" viewBox="0 0 680 290" role="img" aria-labelledby="dd-hero-t">
+                <title id="dd-hero-t">A minimal DFA for strings over a, b that end with ab: q0 (nothing useful), q1 (ends with a), q2 (ends with ab, final). Reading abab the highlight moves q0, q1, q2, q1, q2. The a read at q2 goes back to q1, not to q0, because that a can start a new ab.</title>
+                <defs><marker id="hx-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dd-arrow"/></marker></defs>
+              </svg>
+              <figcaption>"Ends with ab" needs only three memories: <b>q0</b> nothing useful, <b>q1</b> "ends with a", <b>q2</b> "ends with ab". Watch the third symbol of <b>abab</b>: an <b>a</b> in q2 falls back to <b>q1</b>, not q0 — that a may start the next ab.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-design">
+            <h2>Lab — Pattern to minimal DFA</h2>
+            <p>Choose a pattern and its numbers. The lab first builds a DFA from "what must be remembered", then <b>minimises</b> it (merges states that behave the same), compares the count with the rule of thumb, and checks the result against the plain-English rule on every short string. Then type a test string and press <b>Step ▸</b> to watch it run.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="dd-row">
+                <label>Example <select id="dd-pre">
+                  <option value="end011">GATE 2021 — ends with 011</option>
+                  <option value="end10">GATE 2015 — (0+1)*10, i.e. ends with 10</option>
+                  <option value="no111">GATE 2023 — no three 1s in a row</option>
+                  <option value="r2b">GATE 2017 — (a+b)*b(a+b): 2nd from the right is b</option>
+                  <option value="mod3">GATE 2002 — length divisible by 3</option>
+                  <option value="stabb">Notes — starts with abb</option>
+                  <option value="caabab">Notes — contains aabab</option>
+                  <option value="two_a">Notes — exactly two a's</option>
+                  <option value="l4b">Notes — 4th symbol from the left is b</option>
+                  <option value="r3a">Notes — 3rd symbol from the right is a</option>
+                </select></label>
+              </div>
+              <div class="dd-row">
+                <label>Alphabet <input type="text" id="dd-alpha" class="short" value="01" maxlength="3" spellcheck="false" aria-label="Alphabet, 2 or 3 symbols"></label>
+                <label>Pattern <select id="dd-type">
+                  <option value="start">starts with s</option>
+                  <option value="end">ends with s</option>
+                  <option value="contain">contains s</option>
+                  <option value="lenEq">length is exactly k</option>
+                  <option value="lenLe">length is at most k</option>
+                  <option value="lenGe">length is at least k</option>
+                  <option value="lenMod">length ≡ r (mod n)</option>
+                  <option value="cntMod">number of c's ≡ r (mod n)</option>
+                  <option value="cntEq">exactly k c's</option>
+                  <option value="cntGe">at least k c's</option>
+                  <option value="kLeft">k-th symbol from the left is c</option>
+                  <option value="kRight">k-th symbol from the right is c</option>
+                </select></label>
+                <label><input type="checkbox" id="dd-neg"> NOT (complement)</label>
+              </div>
+              <div class="dd-row">
+                <label data-p="s">s <input type="text" id="dd-s" value="011" maxlength="6" spellcheck="false" aria-label="Pattern string s"></label>
+                <label data-p="k">k <input type="number" id="dd-k" class="short" value="2" min="1" max="6"></label>
+                <label data-p="n">n <input type="number" id="dd-n" class="short" value="3" min="1" max="8"></label>
+                <label data-p="r">r <input type="number" id="dd-r" class="short" value="0" min="0" max="7"></label>
+                <label data-p="c">c <input type="text" id="dd-c" class="short" value="1" maxlength="1" spellcheck="false" aria-label="Symbol c"></label>
+              </div>
+              <p class="dd-res bad" id="dd-err" aria-live="polite"></p>
+              <div class="dd-sum" id="dd-sum"></div>
+              <div class="dd-figwrap"><svg id="dd-svg" viewBox="0 0 680 340" role="img" aria-label="Transition diagram of the minimal DFA"></svg></div>
+              <div class="cs-scroll"><table class="dd-tab dd-tbl" id="dd-tbl"></table></div>
+              <div class="dd-row" style="margin-top:14px">
+                <label>Test string <input type="text" id="dd-w" value="10011" maxlength="24" spellcheck="false" style="width:12em"></label>
+              </div>
+              <div class="dd-tape" id="dd-tape" aria-label="Input tape"></div>
+              <div id="dd-step"></div>
+              <p class="dd-res" id="dd-res" aria-live="polite"></p>
+              <div class="cs-log" id="dd-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · A state is a memory</h3><p>Before drawing anything, list what the machine must know about the input read so far. Each different answer that can change the final verdict is one state. Nothing else needs a state.</p></div>
+              <div class="cs-idea"><h3>2 · Minimal means "fewest states"</h3><p>Two states can be merged when, for every possible rest of the input, they give the same verdict. A DFA with no such pair is minimal, and the minimal DFA of a language is unique (up to names).</p></div>
+              <div class="cs-idea"><h3>3 · "Starts with s" needs a dead state</h3><p>Remember how much of s has been seen: 0 … m symbols. One wrong symbol at the start can never be repaired, so it goes to a dead state. Total <b>m + 2</b>.</p></div>
+              <div class="cs-idea"><h3>4 · "Ends with" and "contains": m + 1</h3><p>Remember the longest piece of s at the end of the input. On a wrong symbol fall back to the longest match still possible — not always q<sub>0</sub>. "Contains" makes the last state absorbing; "ends with" can leave it again.</p></div>
+              <div class="cs-idea"><h3>5 · Lengths and counts: chains and cycles</h3><p>|w| = k or ≤ k: a chain of k + 1 states plus a dead state (k + 2). |w| ≥ k: chain whose last state loops (k + 1). "mod n" never needs a dead state: a cycle of n states.</p></div>
+              <div class="cs-idea"><h3>6 · k-th from the left vs from the right</h3><p>From the left: count to k, then go to a final or a dead state — <b>k + 2</b>. From the right you do not know where the string ends, so you must remember the last k symbols — <b>2<sup>k</sup></b> states. An NFA needs only k + 1.</p></div>
+              <div class="cs-idea"><h3>7 · NOT = swap final and non-final</h3><p>For a <b>complete</b> DFA (dead state included), the complement just flips which states are final. Same number of states. "Does not contain 111" is "contains 111" flipped.</p></div>
+            </div>
+            <h3 style="margin-top:26px">State counts to remember (alphabet {a, b}, |s| = m)</h3>
+            <div class="cs-scroll">
+              <table class="dd-tab">
+                <tr><th>Language</th><th>Minimal states</th><th>Why</th></tr>
+                <tr><td>starts with s</td><td>m + 2</td><td>prefix chain + absorbing final + dead</td></tr>
+                <tr><td>ends with s · contains s</td><td>m + 1</td><td>longest matched piece of s; no dead state</td></tr>
+                <tr><td>|w| = k · |w| ≤ k</td><td>k + 2</td><td>length chain + dead ("too long")</td></tr>
+                <tr><td>|w| ≥ k</td><td>k + 1</td><td>chain, last state loops</td></tr>
+                <tr><td>|w| ≡ r (mod n) · #a ≡ r (mod n)</td><td>n</td><td>a cycle</td></tr>
+                <tr><td>exactly k a's</td><td>k + 2</td><td>counter 0…k + dead</td></tr>
+                <tr><td>k-th from the left is a</td><td>k + 2</td><td>count, then final or dead</td></tr>
+                <tr><td>k-th from the right is a</td><td>2<sup>k</sup></td><td>remember the last k symbols</td></tr>
+                <tr><td>starts and ends with a</td><td>4</td><td>dead for a leading b; ends-with-a pair</td></tr>
+                <tr><td>starts and ends with the same symbol</td><td>5</td><td>one "ends with" pair per first symbol</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — GATE 2017 (from the notes)</h3>
+            <div class="cs-story">
+              <p>L = { w<sub>1</sub> a w<sub>2</sub> : |w<sub>1</sub>| = 2, |w<sub>2</sub>| ≥ 3 } over {a, b}. What must be remembered?</p>
+              <p>First count two symbols of w<sub>1</sub> (q<sub>0</sub> → q<sub>1</sub> → q<sub>2</sub>, either symbol). The third symbol must be <b>a</b> (q<sub>3</sub>), otherwise a dead state. Then count at least three more symbols (q<sub>4</sub>, q<sub>5</sub>, q<sub>6</sub>), and q<sub>6</sub> is final and loops.</p>
+              <p>q<sub>0</sub> … q<sub>6</sub> plus the dead state: <b>8 states</b>. No two can merge — each is a different distance from acceptance — which the notes confirmed by minimisation.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Every state costs hardware (flip-flops) or code (cases in a switch). The minimal DFA does the same job with the least of both, and because it is unique, two designs can be compared by minimising both.</div>
+              <div><b>Practical use</b>Input validation (a PIN that must not contain 000, a mobile number of exactly 10 digits), protocol checks (a packet stream that must end with a checksum marker), keyword spotting in a stream ("contains OTP") and counters in digital circuits (mod-n counters are exactly the mod-n DFA).</div>
+              <div><b>In a real system</b><code>grep</code> and <code>flex</code> turn patterns into DFAs and minimise them (flex prints the state count with <code>-v</code>). Hardware designers write the machine in Verilog and synthesis tools minimise and encode the states. Snort / Suricata match thousands of "contains" patterns at once with the Aho–Corasick automaton — the same fall-back idea as "ends with s".</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Always falling back to q<sub>0</sub>.</b> In "ends with ab", an a read at q<sub>2</sub> must go to q<sub>1</sub>: that a may start a new ab. Falling to q<sub>0</sub> rejects "abab".</li>
+              <li><b>Forgetting the short strings.</b> The notebook's first try at "starts and ends with a" rejected the one-letter string "a" and had no dead state for a leading b. Test ε and the shortest strings first.</li>
+              <li><b>k-th from the right is not k + 2.</b> The machine does not know where the input ends, so it remembers the last k symbols: 2<sup>k</sup> states (GATE 2017's (a+b)*b(a+b) needs 4).</li>
+              <li><b>Leaving out the dead state when counting.</b> GATE asks for the minimal <i>complete</i> DFA; "starts with abb" is 5, not 4.</li>
+              <li><b>Complementing a partial DFA.</b> Flipping final states only works after the missing moves go to an explicit dead state — which then becomes final.</li>
+              <li><b>Guessing the language from the drawing.</b> GATE 2005's DFA accepts "every a is followed by at least two b's", not "contains abb" (aabb is rejected) or "no aa" (ab is rejected). Test small strings against every option.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>State = what must be remembered; minimal DFA is unique.</li>
+              <li>Starts with s: m + 2. Ends with / contains s: m + 1.</li>
+              <li>|w| = k or ≤ k: k + 2. |w| ≥ k: k + 1. mod n: n.</li>
+              <li>k-th from the left: k + 2. k-th from the right: 2<sup>k</sup> (NFA: k + 1).</li>
+              <li>Wrong symbol: fall back to the longest piece of s still matched.</li>
+              <li>Complement of a complete DFA: flip final states, same count.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"How many states does the minimal DFA over {a, b} for strings that <b>start with abb</b> have?","options":["3","4","5","6"],"answer":2,"solution":["Remember how much of abb has been read: 0, 1, 2 or 3 symbols (4 states).","A wrong symbol at the start can never be repaired → a dead state.","m + 2 = 3 + 2 = <b>5</b>."]},
+ {"exam":"Practice","label":"Practice","q":"How many states does the minimal DFA over {a, b} for strings that <b>contain aabab</b> as a substring have?","options":["5","6","7","32"],"answer":1,"solution":["Track the longest piece of aabab at the end of the input: 0 … 5 symbols.","Once aabab is seen, stay in the final state. No dead state is needed.","m + 1 = <b>6</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Minimal DFA over {a, b} for strings whose <b>3rd symbol from the right is a</b>: how many states?","options":["4","5","6","8"],"answer":3,"solution":["The machine never knows when the input will end, so it must remember the last 3 symbols.","2³ = <b>8</b> combinations, all distinguishable. (An NFA would need only 4.)"]},
+ {"exam":"Practice","label":"Practice","q":"Minimal DFA over {a, b} for strings with <b>exactly two a's</b>: how many states?","options":["2","3","4","5"],"answer":2,"solution":["Count a's: 0, 1, 2 (final), and \"more than 2\" — a dead state.","b's loop everywhere. Total <b>4</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Minimal complete DFA over {a, b} for strings that do <b>not</b> contain aa: how many states?","options":["2","3","4","5"],"answer":1,"solution":["\"Contains aa\" needs 3 states (nothing, ends with a, seen aa — absorbing).","The complement flips final states and keeps the count: <b>3</b> (the old absorbing final becomes the dead state)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which of these languages over {a, b} needs a dead (trap) state in its minimal DFA?","options":["Strings ending with ab","Strings containing ab","Strings starting with ab","Strings of even length"],"answer":2,"solution":["\"Starts with ab\": a string beginning with b can never be accepted, whatever comes next — that is exactly a dead state.","Ending with / containing ab and even length can always still be fixed by what comes next."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero: ends with ab, input abab ----
+          (function () {
+            var g = "", P = [[130, 110], [330, 110], [530, 110]];
+            g += '<path d="M60 110 L104 110" class="dd-edge" marker-end="url(#hx-ar)"/>';
+            g += '<path d="M154 104 L304 104" class="dd-edge" marker-end="url(#hx-ar)"/><text x="229" y="95" text-anchor="middle" class="dd-lbl">a</text>';
+            g += '<path d="M354 104 L504 104" class="dd-edge" marker-end="url(#hx-ar)"/><text x="429" y="95" text-anchor="middle" class="dd-lbl">b</text>';
+            g += '<path d="M115 89 C 95 35, 165 35, 145 89" class="dd-edge" marker-end="url(#hx-ar)"/><text x="130" y="40" text-anchor="middle" class="dd-lbl">b</text>';
+            g += '<path d="M315 89 C 295 35, 365 35, 345 89" class="dd-edge" marker-end="url(#hx-ar)"/><text x="330" y="40" text-anchor="middle" class="dd-lbl">a</text>';
+            var back = "M510 124 Q 430 168 352 124";
+            g += '<path d="' + back + '" class="dd-edge" marker-end="url(#hx-ar)"/><text x="430" y="166" text-anchor="middle" class="dd-lbl">a</text>';
+            g += '<path d="' + back + '" class="hx-back"/>';
+            g += '<path d="M520 132 Q 330 236 146 130" class="dd-edge" marker-end="url(#hx-ar)"/><text x="330" y="204" text-anchor="middle" class="dd-lbl">b</text>';
+            P.forEach(function (p) { g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="24" class="hx-st"/>'; });
+            [[0, 0, ""], [1, 2, ""], [2, 4, " fin"], [1, 6, ""], [2, 8, " fin"]].forEach(function (s) {
+              g += '<circle cx="' + P[s[0]][0] + '" cy="' + P[s[0]][1] + '" r="24" class="hx-glow' + s[2] + '" style="animation-delay:' + s[1] + 's"/>';
+            });
+            g += '<circle cx="530" cy="110" r="19" class="dd-fin"/>';
+            ["q0", "q1", "q2"].forEach(function (n, i) { g += '<text x="' + P[i][0] + '" y="' + (P[i][1] + 5) + '" text-anchor="middle" class="dd-name">' + n + "</text>"; });
+            g += '<text x="600" y="60" text-anchor="middle" class="hx-note">fall back</text><text x="600" y="76" text-anchor="middle" class="hx-note">to q1</text>';
+            var x0 = 236, y = 236;
+            "abab".split("").forEach(function (c, i) { g += '<rect x="' + (x0 + i * 48) + '" y="' + y + '" width="44" height="40" rx="6" class="hx-cell"/><text x="' + (x0 + i * 48 + 22) + '" y="' + (y + 27) + '" text-anchor="middle" class="dd-lbl">' + c + "</text>"; });
+            g += '<rect x="' + (x0 - 2) + '" y="' + (y - 2) + '" width="48" height="44" rx="7" class="hx-cur"/>';
+            g += '<text x="' + (x0 - 14) + '" y="' + (y + 26) + '" text-anchor="end" class="dd-m">input</text>';
+            document.getElementById("dd-hero").innerHTML += g;
+          })();
+
+          // ---- engine: pattern → DFA by "what to remember", Moore minimisation, brute-force check ----
+          // ---- engine (copied into the page) ----
+          function isPre(s, t) { return s.slice(0, t.length) === t; }
+          function spec(P) {
+            var s = P.s || "", m = s.length, k = P.k, n = P.n, r = P.r, c = P.c;
+            var T = {
+              start: { st: 0, tr: function (q, a) { return q === "D" ? "D" : q === m ? m : (s[q] === a ? q + 1 : "D"); }, acc: function (q) { return q === m; }, test: function (w) { return isPre(w, s); },
+                mean: function (q) { return q === "D" ? "dead — the start was wrong" : q === m ? "saw the whole prefix " + s : q === 0 ? "nothing read yet" : "the input so far is " + s.slice(0, q); } },
+              end: { st: 0, tr: function (q, a) { var t = s.slice(0, q) + a; while (!isPre(s, t)) t = t.slice(1); return t.length; }, acc: function (q) { return q === m; }, test: function (w) { return w.slice(w.length - m) === s; },
+                mean: function (q) { return q === 0 ? "no useful part of " + s + " at the end" : "the input ends with " + s.slice(0, q); } },
+              contain: { st: 0, tr: function (q, a) { if (q === m) return m; var t = s.slice(0, q) + a; while (!isPre(s, t)) t = t.slice(1); return t.length; }, acc: function (q) { return q === m; }, test: function (w) { return w.indexOf(s) >= 0; },
+                mean: function (q) { return q === m ? s + " already seen — stay here" : q === 0 ? "no useful part of " + s + " at the end" : "the input ends with " + s.slice(0, q); } },
+              lenEq: { st: 0, tr: function (q) { return Math.min(q + 1, k + 1); }, acc: function (q) { return q === k; }, test: function (w) { return w.length === k; }, mean: lenMean },
+              lenLe: { st: 0, tr: function (q) { return Math.min(q + 1, k + 1); }, acc: function (q) { return q <= k; }, test: function (w) { return w.length <= k; }, mean: lenMean },
+              lenGe: { st: 0, tr: function (q) { return Math.min(q + 1, k); }, acc: function (q) { return q >= k; }, test: function (w) { return w.length >= k; }, mean: function (q) { return q === k ? "length ≥ " + k + " already" : "length " + q + " so far"; } },
+              lenMod: { st: 0, tr: function (q) { return (q + 1) % n; }, acc: function (q) { return q === r; }, test: function (w) { return w.length % n === r; }, mean: function (q) { return "length ≡ " + q + " (mod " + n + ")"; } },
+              cntMod: { st: 0, tr: function (q, a) { return a === c ? (q + 1) % n : q; }, acc: function (q) { return q === r; }, test: function (w) { return cnt(w) % n === r; }, mean: function (q) { return "number of " + c + "'s ≡ " + q + " (mod " + n + ")"; } },
+              cntEq: { st: 0, tr: function (q, a) { return a === c ? Math.min(q + 1, k + 1) : q; }, acc: function (q) { return q === k; }, test: function (w) { return cnt(w) === k; }, mean: function (q) { return q > k ? "more than " + k + " " + c + "'s — dead" : q + " " + c + "'s so far"; } },
+              cntGe: { st: 0, tr: function (q, a) { return a === c ? Math.min(q + 1, k) : q; }, acc: function (q) { return q >= k; }, test: function (w) { return cnt(w) >= k; }, mean: function (q) { return q === k ? "at least " + k + " " + c + "'s — stay" : q + " " + c + "'s so far"; } },
+              kLeft: { st: 0, tr: function (q, a) { return q === "D" || q === "Y" ? q : q < k - 1 ? q + 1 : (a === c ? "Y" : "D"); }, acc: function (q) { return q === "Y"; }, test: function (w) { return w.length >= k && w[k - 1] === c; },
+                mean: function (q) { return q === "Y" ? "symbol " + k + " was " + c + " — stay" : q === "D" ? "dead — symbol " + k + " was not " + c : q + " symbol" + (q === 1 ? "" : "s") + " read"; } },
+              kRight: { st: "", tr: function (q, a) { return (q + a).slice(-k); }, acc: function (q) { return q.length === k && q[0] === c; }, test: function (w) { return w.length >= k && w[w.length - k] === c; },
+                mean: function (q) { var pat = q.split("").map(function (x) { return x === c ? c : "·"; }).join(""); while (pat.length < k) pat = "·" + pat; return "the last " + k + " symbols look like " + pat + " (· = not " + c + ")"; } }
+            };
+            function cnt(w) { var x = 0; for (var i = 0; i < w.length; i++) if (w[i] === c) x++; return x; }
+            function lenMean(q) { return q > k ? "longer than " + k + " — dead" : "length " + q + " so far"; }
+            var t = T[P.type];
+            if (!P.neg) return t;
+            return { st: t.st, tr: t.tr, mean: t.mean, acc: function (q) { return !t.acc(q); }, test: function (w) { return !t.test(w); } };
+          }
+          // rule-of-thumb count for the minimal DFA (|Σ| ≥ 2)
+          function rule(P) {
+            var m = (P.s || "").length, k = P.k, n = P.n;
+            return { start: [m + 2, "m + 2 (prefix chain + dead state)"], end: [m + 1, "m + 1 (no dead state)"], contain: [m + 1, "m + 1 (last state absorbs)"],
+              lenEq: [k + 2, "k + 2 (chain + dead)"], lenLe: [k + 2, "k + 2 (chain + dead)"], lenGe: [k + 1, "k + 1 (chain, last loops)"], lenMod: [n, "n (a cycle)"],
+              cntMod: [n, "n (a cycle on that symbol)"], cntEq: [k + 2, "k + 2 (counter + dead)"], cntGe: [k + 1, "k + 1 (counter, last loops)"],
+              kLeft: [k + 2, "k + 2 (chain, then final or dead)"], kRight: [Math.pow(2, k), "2ᵏ (remember which of the last k symbols are the one you want)"] }[P.type];
+          }
+          // build by BFS over keys, then Moore minimisation
+          function build(P, alpha) {
+            var S = spec(P), keys = [S.st], idx = {}, d = [];
+            idx[JSON.stringify(S.st)] = 0;
+            for (var i = 0; i < keys.length; i++) {
+              d.push(alpha.map(function (a) {
+                var t = S.tr(keys[i], a), h = JSON.stringify(t);
+                if (!(h in idx)) { idx[h] = keys.length; keys.push(t); }
+                return idx[h];
+              }));
+            }
+            var raw = { keys: keys, d: d, fin: keys.map(S.acc) };
+            // Moore: start with final / non-final, refine by (block, blocks of successors)
+            var blk = raw.fin.map(function (f) { return f ? 1 : 0; }), rounds = [blk.slice()];
+            while (true) {
+              var sig = {}, nb = [], cntB = 0;
+              keys.forEach(function (_, q) {
+                var h = blk[q] + "|" + d[q].map(function (t) { return blk[t]; }).join(",");
+                if (!(h in sig)) sig[h] = cntB++;
+                nb.push(sig[h]);
+              });
+              var same = cntB === new Set(blk).size;
+              blk = nb; if (same) break; rounds.push(blk.slice());
+            }
+            // renumber blocks in BFS order of the minimal machine
+            var order = {}, reps = [], q0 = blk[0];
+            var queue = [0]; order[blk[0]] = 0; reps.push(0);
+            for (var h2 = 0; h2 < queue.length; h2++) {
+              d[queue[h2]].forEach(function (t) { if (!(blk[t] in order)) { order[blk[t]] = reps.length; reps.push(t); queue.push(t); } });
+            }
+            var md = reps.map(function (q) { return d[q].map(function (t) { return order[blk[t]]; }); });
+            var mfin = reps.map(function (q) { return raw.fin[q]; });
+            var names = md.map(function (row, i) { return !mfin[i] && row.every(function (t) { return t === i; }) ? "D" : "q" + i; });
+            // keep q-numbers dense
+            var qi = 0; names = names.map(function (nm) { return nm === "D" ? nm : "q" + (qi++); });
+            return { alpha: alpha, raw: raw, rounds: rounds.length, names: names, d: md, fin: mfin, start: 0,
+              mean: reps.map(function (q) { return S.mean(keys[q]); }), members: reps.map(function (q) { return keys.filter(function (_, j) { return blk[j] === blk[q]; }).length; }), S: S };
+          }
+          function runDfa(M, w) { var q = 0, path = [0]; for (var i = 0; i < w.length; i++) { var k = M.alpha.indexOf(w[i]); if (k < 0) return { bad: w[i], path: path }; q = M.d[q][k]; path.push(q); } return { path: path, ok: M.fin[q] }; }
+          function verify(M, maxLen) {
+            var tot = 0, bad = null, fr = [""];
+            for (var L = 0; L <= maxLen && !bad; L++) {
+              for (var i = 0; i < fr.length; i++) { tot++; if (runDfa(M, fr[i]).ok !== M.S.test(fr[i])) { bad = fr[i]; break; } }
+              var nx = []; fr.forEach(function (w) { M.alpha.forEach(function (a) { nx.push(w + a); }); }); fr = nx;
+            }
+            return { total: tot, bad: bad };
+          }
+          // ---- UI ----
+          var PRE = {
+            end011: { alpha: "01", type: "end", s: "011", w: "10011" },
+            end10: { alpha: "01", type: "end", s: "10", w: "0110" },
+            no111: { alpha: "01", type: "contain", s: "111", neg: true, w: "110111" },
+            r2b: { alpha: "ab", type: "kRight", k: 2, c: "b", w: "abba" },
+            mod3: { alpha: "ab", type: "lenMod", n: 3, r: 0, w: "abbaba" },
+            stabb: { alpha: "ab", type: "start", s: "abb", w: "abbab" },
+            caabab: { alpha: "ab", type: "contain", s: "aabab", w: "baabaabab" },
+            two_a: { alpha: "ab", type: "cntEq", k: 2, c: "a", w: "babab" },
+            l4b: { alpha: "ab", type: "kLeft", k: 4, c: "b", w: "aabba" },
+            r3a: { alpha: "ab", type: "kRight", k: 3, c: "a", w: "babba" }
+          };
+          var NEED = { start: "s", end: "s", contain: "s", lenEq: "k", lenLe: "k", lenGe: "k", lenMod: "nr", cntMod: "nrc", cntEq: "kc", cntGe: "kc", kLeft: "kc", kRight: "kc" };
+          var $ = function (id) { return document.getElementById(id); };
+          var M = null, R = null, st = null, svg = $("dd-svg"), tbl = $("dd-tbl"), log = $("dd-log");
+
+          function showParams() {
+            var need = NEED[$("dd-type").value];
+            document.querySelectorAll("#lab1 [data-p]").forEach(function (l) { l.hidden = need.indexOf(l.getAttribute("data-p")) < 0; });
+          }
+          function readP() {
+            var chars = [];
+            $("dd-alpha").value.replace(/\s|,/g, "").split("").forEach(function (c) { if (chars.indexOf(c) < 0) chars.push(c); });
+            var P = { type: $("dd-type").value, neg: $("dd-neg").checked, s: $("dd-s").value.replace(/\s/g, ""), k: Math.floor(+$("dd-k").value), n: Math.floor(+$("dd-n").value), r: Math.floor(+$("dd-r").value), c: $("dd-c").value.trim() };
+            var need = NEED[P.type], err = "";
+            if (chars.length < 2 || chars.length > 3) err = "Use an alphabet of 2 or 3 symbols, e.g. ab or 01.";
+            else if (need.indexOf("s") >= 0 && (!P.s || P.s.split("").some(function (x) { return chars.indexOf(x) < 0; }))) err = "s must be 1–6 symbols from the alphabet " + chars.join(", ") + ".";
+            else if (need.indexOf("k") >= 0 && !(P.k >= 1 && P.k <= (P.type === "kRight" ? 4 : 6))) err = "k must be between 1 and " + (P.type === "kRight" ? 4 : 6) + ".";
+            else if (need.indexOf("n") >= 0 && !(P.n >= 1 && P.n <= 8)) err = "n must be between 1 and 8.";
+            else if (need.indexOf("r") >= 0 && !(P.r >= 0 && P.r < P.n)) err = "r must be between 0 and n − 1.";
+            else if (need.indexOf("c") >= 0 && chars.indexOf(P.c) < 0) err = "c must be one symbol of the alphabet " + chars.join(", ") + ".";
+            return { P: P, alpha: chars, err: err };
+          }
+          function describe(P) {
+            var t = { start: "start with " + P.s, end: "end with " + P.s, contain: "contain " + P.s, lenEq: "have length exactly " + P.k, lenLe: "have length at most " + P.k, lenGe: "have length at least " + P.k,
+              lenMod: "have length ≡ " + P.r + " (mod " + P.n + ")", cntMod: "have a number of " + P.c + "'s ≡ " + P.r + " (mod " + P.n + ")", cntEq: "have exactly " + P.k + " " + P.c + "'s", cntGe: "have at least " + P.k + " " + P.c + "'s",
+              kLeft: "have " + P.c + " as symbol " + P.k + " from the left", kRight: "have " + P.c + " as symbol " + P.k + " from the right" }[P.type];
+            return P.neg ? "do NOT " + t : t;
+          }
+          function rebuild() {
+            showParams();
+            var x = readP();
+            $("dd-err").textContent = x.err;
+            if (x.err) return;
+            M = build(x.P, x.alpha);
+            var ru = rule(x.P), v = verify(M, x.alpha.length === 2 ? 10 : 7), n = M.names.length;
+            var ruleTxt = ru[0] === n ? "rule " + esc(ru[1]) + " agrees" : "the rule " + esc(ru[1]) + " does not fit these numbers — trust the minimiser";
+            $("dd-sum").innerHTML =
+              "<div><small>States built</small><b>" + M.raw.keys.length + "</b><small>one per distinct memory</small></div>" +
+              "<div><small>Minimal DFA</small><b>" + n + "</b><small>after " + M.rounds + " refinement round" + (M.rounds === 1 ? "" : "s") + "</small></div>" +
+              "<div><small>Rule of thumb</small><b>" + ru[0] + "</b><small>" + ruleTxt + (x.P.neg ? " (NOT keeps the count)" : "") + "</small></div>" +
+              "<div><small>Brute-force check</small><b>" + (v.bad === null ? "✓" : "✗") + "</b><small>" + (v.bad === null ? "all " + v.total + " strings of length ≤ " + (x.alpha.length === 2 ? 10 : 7) + " agree" : "disagrees on " + esc(v.bad || "ε")) + "</small></div>";
+            drawTable(-1);
+            rerun();
+          }
+          function drawTable(hot) {
+            var h = "<tr><th>State</th><th>Final</th>" + M.alpha.map(function (a) { return "<th>on " + esc(a) + "</th>"; }).join("") + "<th>What it remembers</th></tr>";
+            M.names.forEach(function (nm, i) {
+              h += "<tr><td><b>" + (i === 0 ? "→ " : "") + esc(nm) + "</b></td><td>" + (M.fin[i] ? "✓" : "") + "</td>" +
+                M.d[i].map(function (t, k) { return '<td data-c="' + i + "-" + k + '"' + (hot === i + "-" + k ? ' class="cur"' : "") + ">" + esc(M.names[t]) + "</td>"; }).join("") +
+                '<td class="mean">' + esc(M.names[i] === "D" && !M.fin[i] ? "dead — can never be accepted" : M.mean[i]) + (M.members[i] > 1 ? " (+" + (M.members[i] - 1) + " merged)" : "") + "</td></tr>";
+            });
+            tbl.innerHTML = h;
+          }
+
+          // ---- diagram (states on an ellipse) ----
+          function pos(n) {
+            var P = [], cx = 340, cy = 170, rx = n <= 2 ? 170 : 240, ry = n > 6 ? 122 : 112;
+            for (var i = 0; i < n; i++) { var t = Math.PI + 2 * Math.PI * i / n; P.push([cx + rx * Math.cos(t), cy + ry * Math.sin(t)]); }
+            return P;
+          }
+          function drawDiagram(cur, edge, verdict) {
+            var n = M.names.length, P = pos(n), r = n > 6 ? 21 : 24, g = "", lab = {};
+            g += '<defs><marker id="dd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dd-arrow"/></marker>' +
+              '<marker id="dd-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dd-arrow-on"/></marker></defs>';
+            M.d.forEach(function (row, i) { row.forEach(function (j, k) { var key = i + ">" + j; (lab[key] = lab[key] || []).push(M.alpha[k]); }); });
+            var hot = edge ? edge.from + ">" + edge.to : null;
+            Object.keys(lab).forEach(function (key) {
+              var ij = key.split(">"), i = +ij[0], j = +ij[1], on = key === hot, cls = "dd-edge" + (on ? " on" : ""), mk = on ? "dd-ar2" : "dd-ar", text = lab[key].map(esc).join(","), d, lx, ly;
+              if (i === j) {
+                var vx = P[i][0] - 340, vy = P[i][1] - 170, L = Math.sqrt(vx * vx + vy * vy) || 1; vx /= L; vy /= L;
+                var rot = function (a) { return [vx * Math.cos(a) - vy * Math.sin(a), vx * Math.sin(a) + vy * Math.cos(a)]; };
+                var a1 = rot(-0.45), a2 = rot(0.45), c1 = rot(-0.6), c2 = rot(0.6), R2 = r + 48;
+                d = "M" + (P[i][0] + a1[0] * r) + " " + (P[i][1] + a1[1] * r) + " C " + (P[i][0] + c1[0] * R2) + " " + (P[i][1] + c1[1] * R2) + ", " + (P[i][0] + c2[0] * R2) + " " + (P[i][1] + c2[1] * R2) + ", " + (P[i][0] + a2[0] * r) + " " + (P[i][1] + a2[1] * r);
+                lx = P[i][0] + vx * (r + 46); ly = P[i][1] + vy * (r + 46) + 5;
+              } else {
+                var x1 = P[i][0], y1 = P[i][1], x2 = P[j][0], y2 = P[j][1], dx = x2 - x1, dy = y2 - y1, D = Math.sqrt(dx * dx + dy * dy);
+                var both = !!lab[j + ">" + i], bend = both ? 30 : (n > 3 && Math.abs(i - j) !== 1 && Math.abs(i - j) !== n - 1 ? 18 : 0);
+                var mx = (x1 + x2) / 2 - dy / D * bend, my = (y1 + y2) / 2 + dx / D * bend;
+                var toward = function (px, py, qx, qy) { var ex = qx - px, ey = qy - py, E = Math.sqrt(ex * ex + ey * ey); return [px + ex / E * r, py + ey / E * r]; };
+                var s = toward(x1, y1, mx, my), e = toward(x2, y2, mx, my);
+                d = "M" + s[0] + " " + s[1] + " Q " + mx + " " + my + " " + e[0] + " " + e[1];
+                lx = 0.25 * x1 + 0.5 * mx + 0.25 * x2 - dy / D * 11; ly = 0.25 * y1 + 0.5 * my + 0.25 * y2 + dx / D * 11 + 5;
+              }
+              g += '<path d="' + d + '" class="' + cls + '" marker-end="url(#' + mk + ')"/><text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="dd-lbl">' + text + "</text>";
+            });
+            var sp = P[0], sx = sp[0] - 340, sy = sp[1] - 170, SL = Math.sqrt(sx * sx + sy * sy) || 1, ux = -sy / SL, uy = sx / SL;
+            g += '<path d="M' + (sp[0] + ux * (r + 32)) + " " + (sp[1] + uy * (r + 32)) + " L" + (sp[0] + ux * (r + 2)) + " " + (sp[1] + uy * (r + 2)) + '" class="dd-edge" marker-end="url(#dd-ar)"/>';
+            g += '<text x="' + (sp[0] + ux * (r + 42)) + '" y="' + (sp[1] + uy * (r + 42) + 4) + '" text-anchor="middle" class="dd-m">start</text>';
+            M.names.forEach(function (nm, i) {
+              var c = "dd-st" + (nm === "D" ? " dead" : "") + (i === cur ? (verdict === "ok" ? " ok" : verdict === "bad" ? " bad" : " on") : "");
+              g += '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="' + r + '" class="' + c + '"/>';
+              if (M.fin[i]) g += '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="' + (r - 5) + '" class="dd-fin"/>';
+              g += '<text x="' + P[i][0] + '" y="' + (P[i][1] + 5) + '" text-anchor="middle" class="dd-name">' + esc(nm) + "</text>";
+            });
+            svg.innerHTML = g;
+          }
+
+          // ---- run a test string ----
+          function res(t, c) { var e = $("dd-res"); e.innerHTML = t; e.className = "dd-res " + (c || ""); }
+          function total() { return R && !R.bad ? R.w.length : 0; }
+          function render(k) {
+            if (!M || !R) return;
+            var w = R.w, nm = M.names;
+            if (R.bad) { drawDiagram(0, null, ""); log.innerHTML = "Symbol '" + esc(R.bad) + "' is not in the alphabet " + esc(M.alpha.join(", ")) + "."; res("✗ not a string over the alphabet", "bad"); $("dd-tape").innerHTML = ""; return; }
+            var cur = R.path[k], done = k === w.length, ok = M.fin[R.path[w.length]];
+            drawDiagram(cur, k > 0 ? { from: R.path[k - 1], to: cur } : null, done ? (ok ? "ok" : "bad") : "");
+            drawTable(k > 0 ? R.path[k - 1] + "-" + M.alpha.indexOf(w[k - 1]) : -1);
+            $("dd-tape").innerHTML = w.length ? w.split("").map(function (c, i) { return '<span class="' + (i < k ? "done" : i === k && !done ? "now" : "") + '">' + esc(c) + "<small>" + (i + 1) + "</small></span>"; }).join("") : "<span>ε<small>empty</small></span>";
+            var meaning = function (q) { return nm[q] === "D" && !M.fin[q] ? "dead — nothing can save this string" : M.mean[q]; };
+            var msg = k === 0 ? "Start in <b>" + esc(nm[0]) + "</b> — " + esc(meaning(0)) + "." + (w.length ? " Press <b>Step ▸</b> to read " + esc(w[0]) + "." : "")
+              : "<b>Step " + k + ":</b> in " + esc(nm[R.path[k - 1]]) + " read <b>" + esc(w[k - 1]) + "</b> → <b>" + esc(nm[cur]) + "</b>: " + esc(meaning(cur)) + (M.fin[cur] ? " (final)" : "") + ".";
+            if (done) msg += "<br><b>" + (ok ? "Accepted" : "Rejected") + ":</b> " + esc(w || "ε") + " ends in " + esc(nm[cur]) + ". Direct check: the language is the strings that " + esc(describe(readP().P)) + ", and " + esc(w || "ε") + (M.S.test(w) ? " is one" : " is not one") + " — " + (M.S.test(w) === ok ? "machine and rule agree ✓" : "they DISAGREE ✗") + ".";
+            log.innerHTML = msg;
+            if (done) res(ok ? "✓ " + esc(w || "ε") + " is accepted" : "✗ " + esc(w || "ε") + " is rejected", ok ? "ok" : "bad"); else res("");
+          }
+          function rerun() {
+            if (!M) return;
+            var w = $("dd-w").value.replace(/\s+/g, ""), p = { path: [0] }, q = 0;
+            for (var i = 0; i < w.length; i++) { var k = M.alpha.indexOf(w[i]); if (k < 0) { p.bad = w[i]; break; } q = M.d[q][k]; p.path.push(q); }
+            R = p; R.w = w;
+            if (st) st.reset(); else st = new CS.Stepper($("dd-step"), { total: total, render: render, speed: 900 });
+          }
+          function load(key) {
+            var p = PRE[key];
+            $("dd-alpha").value = p.alpha; $("dd-type").value = p.type; $("dd-neg").checked = !!p.neg;
+            if (p.s) $("dd-s").value = p.s; if (p.k) $("dd-k").value = p.k; if (p.n) $("dd-n").value = p.n;
+            if (p.r !== undefined) $("dd-r").value = p.r; if (p.c) $("dd-c").value = p.c;
+            $("dd-w").value = p.w;
+            rebuild();
+          }
+          ["dd-alpha", "dd-s", "dd-k", "dd-n", "dd-r", "dd-c"].forEach(function (id) { $(id).addEventListener("input", rebuild); });
+          ["dd-type", "dd-neg"].forEach(function (id) { $(id).addEventListener("change", rebuild); });
+          $("dd-w").addEventListener("input", rerun);
+          $("dd-pre").addEventListener("change", function () { load(this.value); });
+          load("end011");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
