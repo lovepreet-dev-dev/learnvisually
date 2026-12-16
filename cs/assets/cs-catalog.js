@@ -399,8 +399,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "sql-nulls-views",
    "title": "NULLs & Views",
-   "summary": "",
-   "built": false
+   "summary": "Three-valued logic, IS NULL, aggregates skipping NULLs, the NOT IN trap and views — SQL lab plus TRUE/FALSE/UNKNOWN calculator; GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",

@@ -55,7 +55,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] dbms/sql-joins — SQL Joins (dbms3)
 - [x] dbms/sql-group-by-having — GROUP BY & HAVING (dbms3)
 - [x] dbms/sql-subqueries — SQL Subqueries (dbms3)
-- [ ] dbms/sql-nulls-views — NULLs & Views (dbms3)
+- [x] dbms/sql-nulls-views — NULLs & Views (dbms3)
 - [ ] dbms/functional-dependencies-closure — Functional Dependencies & Closure (dbms1)
 - [ ] dbms/candidate-keys — Finding Candidate Keys (dbms2)
 - [ ] dbms/minimal-cover-equivalence — Minimal Cover & Equivalence (dbms1)
