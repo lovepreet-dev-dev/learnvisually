@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tuple Relational Calculus — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Write a tuple relational calculus query, then watch the tuple variable walk the table row by row while ∃ and ∀ search their relations. Safe vs unsafe queries, ∀ = ¬∃¬, TRC vs algebra vs SQL — with every GATE question on TRC." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/tuple-relational-calculus.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Tuple Relational Calculus — DBMS | Learn Visually" />
+    <meta property="og:description" content="Write a tuple relational calculus query, then watch the tuple variable walk the table row by row while ∃ and ∀ search their relations. Safe vs unsafe queries, ∀ = ¬∃¬, TRC vs algebra vs SQL — with every GATE question on TRC." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/tuple-relational-calculus.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tuple Relational Calculus — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Write a tuple relational calculus query, then watch the tuple variable walk the table row by row while ∃ and ∀ search their relations. Safe vs unsafe queries, ∀ = ¬∃¬, TRC vs algebra vs SQL — with every GATE question on TRC." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/dbms/tuple-relational-calculus.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .tr-row { stroke: var(--line); stroke-width: 1; fill: var(--surface-sunk); }
+      .tr-head { fill: var(--accent-soft); stroke: var(--line); }
+      .tr-cell { font: 500 14px var(--mono); }
+      .tr-cap { font: 600 15px var(--mono); }
+      .tr-m { fill: var(--muted) !important; font-size: 13px; }
+      .tr-mark.ok { fill: var(--ok) !important; } .tr-mark.no { fill: var(--danger) !important; }
+      .tq-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+      .tq-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .tq-row select { min-width: 0; width: 24em; max-width: 100%; }
+      .cs-lab input.tq-q { width: 100%; max-width: 100%; box-sizing: border-box; font: 500 1rem var(--mono); padding: 10px 12px; border-radius: var(--radius-xs); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+      .cs-lab textarea.tq-db { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 16em; font: .9rem var(--mono); padding: 10px; border-radius: var(--radius-xs); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); }
+      .tq-keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+      .tq-keys button { font: 600 1rem var(--mono); min-width: 2.4em; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-sunk); color: var(--ink); cursor: pointer; }
+      .tq-keys button:hover { border-color: var(--accent); }
+      .tq-err { color: var(--danger); font-weight: 600; min-height: 1.3em; margin: 6px 0; }
+      .tq-info { color: var(--muted); font-size: .92rem; margin: 6px 0; }
+      .tq-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 10px; }
+      @media (max-width: 760px) { .tq-grid { grid-template-columns: minmax(0, 1fr); } }
+      .tq-grid h4 { margin: 0 0 6px; font-size: .95rem; }
+      .tq-tab { width: 100%; border-collapse: collapse; font: .88rem var(--mono); }
+      .tq-tab th, .tq-tab td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; white-space: nowrap; }
+      .tq-tab th { color: var(--muted); font-family: var(--body); font-weight: 600; }
+      .tq-tab tr.now td { background: var(--accent-soft); }
+      .tq-tab td.ok { color: var(--ok); font-weight: 700; } .tq-tab td.no { color: var(--danger); font-weight: 700; }
+      .tq-tab tr.todo td { opacity: .5; }
+      .tq-trace { font: .86rem/1.5 var(--mono); margin: 0; white-space: pre-wrap; }
+      .tq-trace span { display: block; }
+      .tq-tab2 { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .tq-tab2 th, .tq-tab2 td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .tq-tab2 th { color: var(--muted); font-weight: 600; }
+      details.tq-dbwrap summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
+      @keyframes trPtr { 0% { transform: translateY(0); opacity: 1; } 25% { transform: translateY(34px); } 50% { transform: translateY(68px); } 75%, 100% { transform: translateY(68px); opacity: 0; } }
+      .tr-ptr { animation: trPtr 8s infinite steps(1); }
+      @keyframes trW1 { 0%, 4% { opacity: 0; } 6%, 24% { opacity: 1; } 26%, 100% { opacity: 0; } }
+      @keyframes trW2 { 0%, 29% { opacity: 0; } 31%, 49% { opacity: 1; } 51%, 100% { opacity: 0; } }
+      @keyframes trW3 { 0%, 54% { opacity: 0; } 56%, 74% { opacity: 1; } 76%, 100% { opacity: 0; } }
+      @keyframes trS1 { 0%, 11% { opacity: 0; } 13%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes trS2 { 0%, 36% { opacity: 0; } 38%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes trS3 { 0%, 61% { opacity: 0; } 63%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @keyframes trS4 { 0%, 78% { opacity: 0; } 80%, 96% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      .tr-w1, .tr-w2, .tr-w3, .tr-s1, .tr-s2, .tr-s3, .tr-s4 { opacity: 0; animation: 8s infinite; }
+      .tr-w1 { animation-name: trW1; } .tr-w2 { animation-name: trW2; } .tr-w3 { animation-name: trW3; }
+      .tr-s1 { animation-name: trS1; } .tr-s2 { animation-name: trS2; } .tr-s3 { animation-name: trS3; } .tr-s4 { animation-name: trS4; }
+      .tr-hit { fill: none; stroke: var(--ok); stroke-width: 3; } .tr-miss { fill: none; stroke: var(--danger); stroke-width: 2.5; stroke-dasharray: 6 4; }
+      @media (prefers-reduced-motion: reduce) { .tr-ptr, .tr-w1, .tr-w2, .tr-w3 { animation: none; opacity: 0; } .tr-s1, .tr-s2, .tr-s3, .tr-s4 { animation: none; opacity: 1; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="tuple-relational-calculus">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 10</div>
+        <h1>Tuple Relational Calculus</h1>
+        <p class="page-lead">Relational algebra says <i>how</i> to get an answer; tuple relational calculus only says <i>what</i> the answer looks like. Write a query, then watch a tuple variable walk the table while ∃ and ∀ do the searching.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine ordering at a dhaba</h2>
+            <div class="cs-story">
+              <p>You can tell the cook the recipe: "take the paneer, cut it, fry onions, add tomato, simmer ten minutes…". Or you can just say <b>"one paneer butter masala, not too spicy"</b> and let the kitchen decide how.</p>
+              <p>Relational algebra is the recipe: select these rows, join with that table, project these columns. Tuple relational calculus is the order: <i>"give me every customer for whom there exists an order"</i>. You describe the rows you want; the database chooses the steps.</p>
+              <p>That second style is how SQL was designed. When you write <code>WHERE EXISTS (…)</code> you are writing calculus — and the optimizer, like the cook, picks the recipe.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="tr-hero" viewBox="0 0 680 300" role="img" aria-labelledby="tr-hero-t">
+                <title id="tr-hero-t">The query { c.name | c ∈ Customer ∧ ∃o ∈ Orders (o.cid = c.cid) }. A pointer t walks the Customer rows Aman, Priya, Ravi one by one; for each, a search box scans Orders. Aman and Priya get a tick and go to the result; Ravi gets a cross.</title>
+              </svg>
+              <figcaption>The tuple variable <b>c</b> visits each Customer row. For each one, <b>∃o ∈ Orders</b> searches for a matching order. Rows where the formula is true (Aman, Priya) form the answer; Ravi has no order, so he is left out.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-trc">
+            <h2>Lab — Run a TRC query row by row</h2>
+            <p>Type a query (the symbol buttons help; you can also type <code>exists</code>, <code>forall</code>, <code>not</code>, <code>and</code>, <code>or</code>, <code>in</code>, <code>-&gt;</code>, <code>!=</code>, <code>&lt;=</code>). Each <b>Step ▸</b> tries one candidate tuple for the result variable and shows how every ∃ and ∀ searched its relation. You can edit the database too.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="tq-row">
+                <label>Example <select id="tq-pre">
+                  <option value="cheap">Products under ₹500 (selection)</option>
+                  <option value="ordered">Customers who ordered something (∃ = join)</option>
+                  <option value="built">Same, with t built from c (no "t ∈ R")</option>
+                  <option value="never">Customers who never ordered (¬∃)</option>
+                  <option value="all">Students enrolled in ALL courses (∀ = division)</option>
+                  <option value="all2">Same with ¬∃¬ instead of ∀</option>
+                  <option value="g07">GATE 2007 — no female subordinates</option>
+                  <option value="g26">GATE 2026 — R(P,Q), S(X,Y)</option>
+                  <option value="unsafe">Unsafe: everything not a customer</option>
+                </select></label>
+              </div>
+              <input type="text" class="tq-q" id="tq-q" spellcheck="false" autocomplete="off" aria-label="Tuple relational calculus query">
+              <div class="tq-keys" id="tq-keys" aria-label="Insert a symbol">
+                <button type="button">∃</button><button type="button">∀</button><button type="button">¬</button><button type="button">∧</button><button type="button">∨</button><button type="button">∈</button><button type="button">∉</button><button type="button">⇒</button><button type="button">≠</button><button type="button">≤</button><button type="button">≥</button>
+              </div>
+              <p class="tq-err" id="tq-err" aria-live="polite"></p>
+              <p class="tq-info" id="tq-info"></p>
+              <div id="tq-step"></div>
+              <div class="tq-grid">
+                <div>
+                  <h4 id="tq-ctitle">Candidates</h4>
+                  <div class="cs-scroll"><table class="tq-tab" id="tq-cand"></table></div>
+                </div>
+                <div>
+                  <h4>Result so far</h4>
+                  <div class="cs-scroll"><table class="tq-tab" id="tq-out"></table></div>
+                </div>
+              </div>
+              <h4 style="margin:14px 0 6px">What just happened</h4>
+              <div class="cs-log" id="tq-log" aria-live="polite"></div>
+              <details class="tq-dbwrap">
+                <summary>Database (editable: a header like Name(col, col), then one row per line; blank line between tables; - means NULL)</summary>
+                <textarea class="tq-db" id="tq-db" spellcheck="false" aria-label="Database tables"></textarea>
+              </details>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · The shape { t | P(t) }</h3><p>"The set of all tuples t for which the formula P(t) is true." t is a <b>tuple variable</b>: it stands for one whole row at a time.</p></div>
+              <div class="cs-idea"><h3>2 · Atoms</h3><p>The smallest true/false pieces: <code>t ∈ Customer</code> (t is a row of Customer) and comparisons like <code>t.price &lt; 500</code> or <code>c.cid = o.cid</code>.</p></div>
+              <div class="cs-idea"><h3>3 · Connectives</h3><p>∧ (and), ∨ (or), ¬ (not) and ⇒ (implies) join atoms into bigger formulas, exactly as in logic: P ⇒ Q means ¬P ∨ Q.</p></div>
+              <div class="cs-idea"><h3>4 · ∃ = "at least one" — a join</h3><p><code>∃o ∈ Orders (o.cid = c.cid)</code> is true if some order matches c. That is what a join or SQL <code>EXISTS</code> does.</p></div>
+              <div class="cs-idea"><h3>5 · ∀ = "every one" — division</h3><p><code>∀c ∈ Course (…)</code> must hold for every course. "Took all courses" is relational division, and in SQL it becomes NOT EXISTS (… NOT EXISTS …), because ∀x P ≡ ¬∃x ¬P.</p></div>
+              <div class="cs-idea"><h3>6 · Free and bound variables</h3><p>Variables introduced by ∃ or ∀ are <b>bound</b>. The result variable t is the only <b>free</b> one. Using a variable that was never introduced is an error.</p></div>
+              <div class="cs-idea"><h3>7 · Safe queries</h3><p>{ t | ¬(t ∈ Student) } means "every tuple in the universe that is not a student" — infinite. A query is <b>safe</b> when every value in the answer comes from the database or the constants in the query. Safe TRC = relational algebra = safe DRC in power.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Same question, three languages</h3>
+            <div class="cs-scroll">
+              <table class="tq-tab2">
+                <tr><th>Question</th><th>Relational algebra (how)</th><th>TRC (what)</th><th>SQL</th></tr>
+                <tr><td>Products under 500</td><td>σ<sub>price&lt;500</sub>(Product)</td><td>{ t | t ∈ Product ∧ t.price &lt; 500 }</td><td>WHERE price &lt; 500</td></tr>
+                <tr><td>Customers with an order</td><td>π<sub>name</sub>(Customer ⋈ Orders)</td><td>{ c.name | c ∈ Customer ∧ ∃o ∈ Orders (o.cid = c.cid) }</td><td>WHERE EXISTS (…)</td></tr>
+                <tr><td>Customers with no order</td><td>π<sub>name</sub>(Customer) − π<sub>name</sub>(Customer ⋈ Orders)</td><td>… ∧ ¬∃o ∈ Orders (o.cid = c.cid)</td><td>WHERE NOT EXISTS (…)</td></tr>
+                <tr><td>Took every course</td><td>Enrolled ÷ Course</td><td>… ∧ ∀c ∈ Course ∃e2 ∈ Enrolled (…)</td><td>NOT EXISTS (… NOT EXISTS …)</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — "took every course"</h3>
+            <div class="cs-story">
+              <p>Course = {DBMS, OS, CN}. Enrolled: Aman has all three; Priya has DBMS and OS; Ravi has all three and Maths.</p>
+              <p>For e = an Enrolled row of Priya, the ∀ tries c = DBMS (found), c = OS (found), c = CN — no Enrolled row (Priya, CN), so ∃ fails and the ∀ fails. Priya is out.</p>
+              <p>For Aman and Ravi every course is found, so the answer is <b>{Aman, Ravi}</b> — the same as Enrolled ÷ Course. Ravi's extra Maths does not hurt: division asks "at least all of these". Run the "ALL courses" preset and step through it.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Calculus gives a precise, math-based meaning to "what the user asked for", separate from any execution plan. That separation is what lets a database rewrite and optimise your query freely while keeping its answer the same.</div>
+              <div><b>Practical use</b>Every SQL <code>WHERE EXISTS</code>, <code>NOT EXISTS</code>, <code>IN</code> and correlated subquery is a calculus formula. "Customers who never ordered", "users who completed every module", "sellers with no complaint" are all written this way.</div>
+              <div><b>In a real system</b>SQL was designed (as SEQUEL at IBM) as a friendly syntax for calculus; QBE in MS Access follows domain calculus. PostgreSQL and MySQL turn EXISTS into semi-joins and NOT EXISTS into anti-joins — the algebra recipe chosen by the optimizer. Datalog engines (used in program analysis, e.g. CodeQL) are calculus with recursion.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"TRC is procedural."</b> No — it is declarative (non-procedural). Relational algebra is the procedural one.</li>
+              <li><b>Using ∧ inside ∀.</b> <code>∀c (c ∈ Course ∧ …)</code> claims every tuple in the world is a course — always false. Write <code>∀c (c ∈ Course ⇒ …)</code>, or the short form <code>∀c ∈ Course (…)</code>.</li>
+              <li><b>Calling { t | ¬(t ∈ R) } safe.</b> Its answer is infinite. Negation is fine only after t is tied to a finite relation.</li>
+              <li><b>"Calculus is more powerful than algebra."</b> Only unsafe calculus can say more, and that extra is useless. Safe TRC ≡ safe DRC ≡ relational algebra.</li>
+              <li><b>Mixing up ∀ and ∃ in "every / some".</b> "Enrolled in all courses" needs ∀ over Course; "enrolled in some course" needs ∃. Translating ∀ to SQL needs the double NOT EXISTS.</li>
+              <li><b>Forgetting the link between variables.</b> In GATE 2025's "players of team MI", dropping p.tid = t.tid returns every player as soon as a team called MI exists.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>TRC: { t | P(t) } — declarative, "what" not "how".</li>
+              <li>∃ = at least one (join, EXISTS); ∀ = every (division); ∀x P ≡ ¬∃x ¬P.</li>
+              <li>With ∀ use ⇒: ∀c (c ∈ Course ⇒ …).</li>
+              <li>Only the result variable is free; all others are bound by ∃ / ∀.</li>
+              <li>Safe = every answer value comes from the database or the query's constants; { t | ¬(t ∈ R) } is unsafe.</li>
+              <li>Relational algebra ≡ safe TRC ≡ safe DRC. SQL is based on TRC, QBE on DRC.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"Which tuple relational calculus expression is <b>unsafe</b>?","options":["{ t | t ∈ R ∧ t.A > 5 }","{ t | ¬(t ∈ R) }","{ t | t ∈ R ∧ ¬(t ∈ S) }","{ t | ∃s ∈ S (t ∈ R ∧ t.A = s.A) }"],"answer":1,"solution":["(B) is not tied to any relation: it asks for every tuple that is not in R — infinitely many.","(C) first restricts t to R, so the negation only removes rows: finite and safe."]},
+ {"exam":"Practice","label":"Practice","q":"What does { t | ∃c ∈ Customer ( t.name = c.name ∧ ¬∃o ∈ Orders (o.cid = c.cid) ) } return?","options":["Customers with at least one order","Customers with no orders","Orders without a customer","All customers"],"answer":1,"solution":["For each customer c, ¬∃o asks that <b>no</b> order carries c's id. So t gets the names of customers who never ordered (anti-join / NOT EXISTS)."]},
+ {"exam":"Practice","label":"Practice","q":"Course has 3 rows. In { e.name | e ∈ Enrolled ∧ ∀c ∈ Course ∃e2 ∈ Enrolled (e2.name = e.name ∧ e2.code = c.code) }, a student is enrolled in DBMS, OS and Maths but not CN (CN is a course). Is the student in the answer?","options":["Yes — 3 enrolments match 3 courses","Yes — DBMS is found","No — the ∀ fails at c = CN","No — Maths is not a course"],"answer":2,"solution":["∀ needs a matching enrolment for <b>every</b> course. For c = CN there is none, so ∃e2 fails and so does ∀.","Extra enrolments (Maths) never matter; missing ones always do."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Tuple relational calculus is a:","options":["Procedural language — it says how to get the data","Non-procedural language — it says what data is wanted","Programming language like C","Storage format for tables"],"answer":1,"solution":["TRC describes the wanted tuples with a formula and leaves the method to the system — non-procedural. Relational algebra is the procedural one."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"In relational calculus, the symbol ∃ means:","options":["For all","There exists (at least one)","Not","Belongs to"],"answer":1,"solution":["∃ = there exists; ∀ = for all; ¬ = not; ∈ = belongs to."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"{ t | t ∈ Student ∧ t.city = 'Delhi' } returns:","options":["The cities of all students","All Student tuples whose city is Delhi","The students not in Delhi","Only the city column"],"answer":1,"solution":["t ranges over whole Student rows and the condition keeps those with city Delhi — the same as σ<sub>city='Delhi'</sub>(Student)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var g = "", y0 = 84, h = 34;
+            g += '<text x="340" y="28" text-anchor="middle" class="tr-cap">{ c.name | c ∈ Customer ∧ ∃o ∈ Orders (o.cid = c.cid) }</text>';
+            g += '<text x="60" y="66" class="tr-m">Customer</text>';
+            g += '<rect x="60" y="' + (y0 - 4) + '" width="200" height="30" class="tr-head"/><text x="74" y="' + (y0 + 16) + '" class="tr-cell">cid</text><text x="134" y="' + (y0 + 16) + '" class="tr-cell">name</text>';
+            [["1", "Aman"], ["2", "Priya"], ["3", "Ravi"]].forEach(function (r, i) { var y = y0 + 30 + i * h; g += '<rect x="60" y="' + y + '" width="200" height="' + h + '" class="tr-row"/><text x="74" y="' + (y + 22) + '" class="tr-cell">' + r[0] + '</text><text x="134" y="' + (y + 22) + '" class="tr-cell">' + r[1] + "</text>"; });
+            g += '<g class="tr-ptr"><path d="M22 ' + (y0 + 38) + ' l22 9 l-22 9z" class="tr-ptr-shape" style="fill:var(--accent)"/><text x="18" y="' + (y0 + 36) + '" text-anchor="end" class="tr-cap" style="fill:var(--accent)">c</text></g>';
+            g += '<text x="380" y="66" class="tr-m">Orders</text>';
+            g += '<rect x="380" y="' + (y0 - 4) + '" width="220" height="30" class="tr-head"/><text x="394" y="' + (y0 + 16) + '" class="tr-cell">oid</text><text x="454" y="' + (y0 + 16) + '" class="tr-cell">cid</text><text x="504" y="' + (y0 + 16) + '" class="tr-cell">item</text>';
+            [["101", "1", "Phone"], ["102", "1", "Cover"], ["103", "2", "Book"], ["104", "4", "Lamp"]].forEach(function (r, i) { var y = y0 + 30 + i * h; g += '<rect x="380" y="' + y + '" width="220" height="' + h + '" class="tr-row"/><text x="394" y="' + (y + 22) + '" class="tr-cell">' + r[0] + '</text><text x="454" y="' + (y + 22) + '" class="tr-cell">' + r[1] + '</text><text x="504" y="' + (y + 22) + '" class="tr-cell">' + r[2] + "</text>"; });
+            g += '<rect x="378" y="' + (y0 + 28) + '" width="224" height="' + (h + 4) + '" rx="6" class="tr-hit tr-w1"/>';
+            g += '<rect x="378" y="' + (y0 + 28 + 2 * h) + '" width="224" height="' + (h + 4) + '" rx="6" class="tr-hit tr-w2"/>';
+            g += '<rect x="376" y="' + (y0 + 26) + '" width="228" height="' + (4 * h + 8) + '" rx="8" class="tr-miss tr-w3"/>';
+            g += '<text x="300" y="' + (y0 + 52) + '" text-anchor="middle" class="tr-cell tr-w1" style="fill:var(--ok)">∃o ✓</text>';
+            g += '<text x="300" y="' + (y0 + 86) + '" text-anchor="middle" class="tr-cell tr-w2" style="fill:var(--ok)">∃o ✓</text>';
+            g += '<text x="300" y="' + (y0 + 120) + '" text-anchor="middle" class="tr-cell tr-w3" style="fill:var(--danger)">no o ✗</text>';
+            g += '<text x="268" y="' + (y0 + 52) + '" class="tr-mark ok tr-s1" style="font:700 16px var(--body)">✓</text>';
+            g += '<text x="268" y="' + (y0 + 86) + '" class="tr-mark ok tr-s2" style="font:700 16px var(--body)">✓</text>';
+            g += '<text x="268" y="' + (y0 + 120) + '" class="tr-mark no tr-s3" style="font:700 16px var(--body)">✗</text>';
+            g += '<text x="60" y="' + (y0 + 196) + '" class="tr-cap tr-s4">Result = { Aman, Priya }</text>';
+            document.getElementById("tr-hero").innerHTML = g;
+          })();
+
+          // ---- engine ----
+          // ---- TRC engine: parse a tiny database, parse { head | formula }, evaluate with a trace ----
+          function parseDB(text) {
+            var db = {}, cur = null, err = null;
+            text.split("\n").forEach(function (line, n) {
+              if (err) return;
+              var l = line.trim();
+              if (!l) { cur = null; return; }
+              var h = l.match(/^([A-Za-z_]\w*)\s*\(([^)]*)\)\s*:?$/);
+              if (h && !cur) { cur = { name: h[1], cols: h[2].split(",").map(function (s) { return s.trim(); }).filter(Boolean), rows: [] }; db[h[1]] = cur; return; }
+              if (!cur) { err = "Line " + (n + 1) + ": start a table with a header like Customer(cid, name, city)."; return; }
+              var v = l.split(",").map(function (s) { s = s.trim(); return s === "-" || /^null$/i.test(s) ? null : /^-?\d+(\.\d+)?$/.test(s) ? +s : s.replace(/^'(.*)'$/, "$1"); });
+              if (v.length !== cur.cols.length) { err = "Line " + (n + 1) + ": " + cur.name + " has " + cur.cols.length + " columns but this row has " + v.length + " values."; return; }
+              var row = {}; cur.cols.forEach(function (c, i) { row[c] = v[i]; }); cur.rows.push(row);
+            });
+            return err ? { err: err } : { db: db };
+          }
+          function lex(s) {
+            var T = [], i = 0, W = { exists: "∃", forall: "∀", not: "¬", and: "∧", or: "∨", in: "∈", notin: "∉", implies: "⇒" };
+            while (i < s.length) {
+              var c = s[i], m;
+              if (/\s/.test(c)) { i++; continue; }
+              if ((m = s.slice(i).match(/^(<=|>=|!=|<>|->|=>|≤|≥|≠|⇒|→)/))) { var o = m[1]; T.push({ t: "op", v: { "<=": "≤", ">=": "≥", "!=": "≠", "<>": "≠", "->": "⇒", "=>": "⇒", "→": "⇒" }[o] || o }); i += o.length; continue; }
+              if ("{}|(),.".indexOf(c) >= 0) { T.push({ t: c }); i++; continue; }
+              if ("=<>".indexOf(c) >= 0) { T.push({ t: "op", v: c }); i++; continue; }
+              if ("∃∀¬∧∨∈∉".indexOf(c) >= 0) { T.push({ t: c }); i++; continue; }
+              if (c === "'" || c === "‘" || c === "’" || c === '"') { var j = i + 1; while (j < s.length && "'’‘\"".indexOf(s[j]) < 0) j++; T.push({ t: "str", v: s.slice(i + 1, j) }); i = j + 1; continue; }
+              if ((m = s.slice(i).match(/^-?\d+(\.\d+)?/))) { T.push({ t: "num", v: +m[0] }); i += m[0].length; continue; }
+              if ((m = s.slice(i).match(/^[A-Za-z_][\w-]*/))) { var w = m[0], lw = w.toLowerCase(); if (W[lw]) T.push({ t: W[lw] }); else T.push({ t: "id", v: w }); i += w.length; continue; }
+              throw new Error("I don't understand the symbol '" + c + "'.");
+            }
+            return T;
+          }
+          function parseQuery(src, db) {
+            var T = lex(src), p = 0;
+            function peek(t) { return T[p] && T[p].t === t; }
+            function eat(t, what) { if (!peek(t)) throw new Error("Expected " + (what || t) + (T[p] ? " but found '" + (T[p].v !== undefined ? T[p].v : T[p].t) + "'" : " but the query ended") + "."); return T[p++]; }
+            eat("{", "{ at the start");
+            var head = [], fv = eat("id", "the result variable").v;
+            if (peek(".")) { p++; head.push(eat("id", "an attribute name").v); while (peek(",")) { p++; var v2 = eat("id").v; if (v2 !== fv) throw new Error("Use one result variable in the head (" + fv + ")."); eat("."); head.push(eat("id").v); } }
+            eat("|", "| after the result");
+            var f = impl();
+            eat("}", "} at the end");
+            if (p < T.length) throw new Error("Extra text after the closing }.");
+            function impl() { var a = or(); if (peek("op") && T[p].v === "⇒") { p++; return { k: "imp", a: a, b: impl() }; } return a; }
+            function or() { var a = and(); while (peek("∨")) { p++; a = { k: "or", a: a, b: and() }; } return a; }
+            function and() { var a = un(); while (peek("∧")) { p++; a = { k: "and", a: a, b: un() }; } return a; }
+            function un() {
+              if (peek("¬")) { p++; return { k: "not", a: un() }; }
+              if (peek("∃") || peek("∀")) {
+                var q = T[p++].t, v = eat("id", "a variable after " + q).v, rel = null;
+                if (peek("∈")) { p++; rel = eat("id", "a relation name").v; if (!db[rel]) throw new Error("There is no relation called " + rel + "."); }
+                var body = peek("(") ? (p++, (function () { var b = impl(); eat(")", "a closing )"); return b; })()) : un();
+                return { k: q === "∃" ? "ex" : "all", v: v, rel: rel, b: body };
+              }
+              if (peek("(")) { p++; var x = impl(); eat(")", "a closing )"); return x; }
+              var a = term();
+              if (a.k === "var" && (peek("∈") || peek("∉"))) { var neg = T[p++].t === "∉", r = eat("id", "a relation name").v; if (!db[r]) throw new Error("There is no relation called " + r + "."); var m = { k: "in", v: a.v, rel: r }; return neg ? { k: "not", a: m } : m; }
+              var op = eat("op", "a comparison (=, ≠, <, >, ≤, ≥)").v;
+              return { k: "cmp", op: op, a: a, b: term() };
+            }
+            function term() {
+              if (peek("num") || peek("str")) return { k: "const", v: T[p++].v };
+              var v = eat("id", "a variable, number or 'text'").v;
+              if (peek(".")) { p++; return { k: "attr", v: v, a: eat("id", "an attribute name").v }; }
+              return { k: "var", v: v };
+            }
+            return { fv: fv, head: head, f: f };
+          }
+          function show(x) { return x === null || x === undefined ? "NULL" : typeof x === "string" ? "'" + x + "'" : String(x); }
+          function tupStr(t) { return "(" + Object.keys(t).map(function (k) { return show(t[k]); }).join(", ") + ")"; }
+          function fmla(f) {
+            switch (f.k) {
+              case "and": return fmla(f.a) + " ∧ " + fmla(f.b);
+              case "or": return "(" + fmla(f.a) + " ∨ " + fmla(f.b) + ")";
+              case "imp": return "(" + fmla(f.a) + " ⇒ " + fmla(f.b) + ")";
+              case "not": return "¬" + (f.a.k === "in" || f.a.k === "cmp" ? "(" + fmla(f.a) + ")" : fmla(f.a));
+              case "ex": case "all": return (f.k === "ex" ? "∃" : "∀") + f.v + (f.rel ? " ∈ " + f.rel : "") + " (" + fmla(f.b) + ")";
+              case "in": return f.v + " ∈ " + f.rel;
+              case "cmp": return trm(f.a) + " " + f.op + " " + trm(f.b);
+            }
+            function trm(t) { return t.k === "const" ? show(t.v) : t.k === "attr" ? t.v + "." + t.a : t.v; }
+          }
+          // candidates for the free variable: its relation if "fv ∈ R" is a top-level conjunct, else the active domain
+          function candidates(Q, db) {
+            function top(f) { return f.k === "and" ? top(f.a).concat(top(f.b)) : [f]; }
+            var mem = top(Q.f).filter(function (g) { return g.k === "in" && g.v === Q.fv; })[0];
+            if (mem) return { from: mem.rel, list: db[mem.rel].rows, safe: true };
+            var attrs = [];
+            (function walk(f) { if (!f) return; if (f.k === "attr" && f.v === Q.fv && attrs.indexOf(f.a) < 0) attrs.push(f.a); ["a", "b"].forEach(function (k) { if (f[k] && typeof f[k] === "object") walk(f[k]); }); })(Q.f);
+            Q.head.forEach(function (a) { if (attrs.indexOf(a) < 0) attrs.push(a); });
+            if (!attrs.length) return { err: "Unsafe query: " + Q.fv + " is never tied to a relation and no attribute of it is used, so the answer would be every possible tuple that satisfies the condition — an infinite set. Tie it down with " + Q.fv + " ∈ SomeRelation ∧ …" };
+            var dom = [];
+            Object.keys(db).forEach(function (r) { db[r].rows.forEach(function (row) { Object.keys(row).forEach(function (c) { if (row[c] !== null && dom.indexOf(row[c]) < 0) dom.push(row[c]); }); }); });
+            var list = [{}];
+            attrs.forEach(function (a) { var nx = []; list.forEach(function (t) { dom.forEach(function (v) { var u = Object.assign({}, t); u[a] = v; nx.push(u); }); }); list = nx; });
+            if (list.length > 600) return { err: Q.fv + " is not tied to a relation and uses " + attrs.length + " attributes: " + list.length + " combinations to try is too many for this lab. Add " + Q.fv + " ∈ SomeRelation." };
+            return { from: null, attrs: attrs, list: list, safe: false, domSize: dom.length };
+          }
+          function evaluate(Q, db, t, cap) {
+            var lines = [], env = {}; env[Q.fv] = t;
+            function L(d, s) { if (lines.length < cap) lines.push({ d: d, s: s }); else if (lines.length === cap) lines.push({ d: d, s: "…" }); }
+            function val(x) {
+              if (x.k === "const") return x.v;
+              if (!(x.v in env)) throw new Error("Variable " + x.v + " is not bound here — introduce it with ∃" + x.v + " ∈ R or ∀" + x.v + " ∈ R.");
+              if (x.k === "var") return env[x.v];
+              var row = env[x.v];
+              if (!(x.a in row)) throw new Error(x.v + " has no attribute " + x.a + ".");
+              return row[x.a];
+            }
+            function ev(f, d) {
+              switch (f.k) {
+                case "and": return ev(f.a, d) && ev(f.b, d);
+                case "or": return ev(f.a, d) || ev(f.b, d);
+                case "imp": return !ev(f.a, d) || ev(f.b, d);
+                case "not": return !ev(f.a, d);
+                case "in": {
+                  if (!(f.v in env)) throw new Error("Variable " + f.v + " is not bound here.");
+                  var row = env[f.v], ks = Object.keys(row);
+                  return db[f.rel].rows.some(function (r) { return ks.length === Object.keys(r).length && ks.every(function (k) { return r[k] === row[k]; }); });
+                }
+                case "cmp": {
+                  var a = val(f.a), b = val(f.b), res;
+                  if (a === null || b === null) res = false;
+                  else res = { "=": a === b, "≠": a !== b, "<": a < b, ">": a > b, "≤": a <= b, "≥": a >= b }[f.op];
+                  return res;
+                }
+                case "ex": case "all": {
+                  var rows = f.rel ? db[f.rel].rows : (function () { var out = []; Object.keys(db).forEach(function (r) { out = out.concat(db[r].rows); }); return out; })();
+                  var saved = env[f.v], ok = f.k === "all", hit = null, slot = lines.length, nested = hasQ(f.b);
+                  L(d, "");
+                  for (var i = 0; i < rows.length; i++) {
+                    env[f.v] = rows[i];
+                    if (nested) L(d + 1, "with " + f.v + " = " + tupStr(rows[i]) + ":");
+                    var r2 = ev(f.b, nested ? d + 2 : d + 1);
+                    if (f.k === "ex" && r2) { ok = true; hit = rows[i]; break; }
+                    if (f.k === "all" && !r2) { ok = false; hit = rows[i]; break; }
+                  }
+                  if (saved === undefined) delete env[f.v]; else env[f.v] = saved;
+                  var name = (f.k === "ex" ? "∃" : "∀") + f.v + (f.rel ? " ∈ " + f.rel : "");
+                  var msg = f.k === "ex" ? name + ": " + (ok ? "found " + f.v + " = " + tupStr(hit) + " ✓" : "no row of " + (f.rel || "the database") + " works ✗")
+                    : name + ": " + (ok ? "all " + rows.length + " rows pass ✓" : "fails for " + f.v + " = " + tupStr(hit) + " ✗");
+                  if (slot < lines.length) lines[slot].s = msg;
+                  return ok;
+                }
+              }
+            }
+            function hasQ(f) { return !!f && typeof f === "object" && (f.k === "ex" || f.k === "all" || hasQ(f.a) || hasQ(f.b)); }
+            var ok = ev(Q.f, 0);
+            return { ok: ok, lines: lines };
+          }
+          function project(Q, t) { var cols = Q.head.length ? Q.head : Object.keys(t); return cols.map(function (c) { return t[c]; }); }
+          function runQuery(src, dbText) {
+            var D = parseDB(dbText); if (D.err) return { err: D.err };
+            var Q; try { Q = parseQuery(src, D.db); } catch (e) { return { err: e.message }; }
+            var C = candidates(Q, D.db); if (C.err) return { err: C.err, Q: Q };
+            var steps = [], seen = {}, out = [];
+            try {
+              C.list.forEach(function (t) {
+                var r = evaluate(Q, D.db, t, 14), pr = project(Q, t), key = JSON.stringify(pr), dup = false;
+                if (r.ok) { if (seen[key]) dup = true; else { seen[key] = 1; out.push(pr); } }
+                steps.push({ t: t, ok: r.ok, lines: r.lines, dup: dup, n: out.length });
+              });
+            } catch (e) { return { err: e.message, Q: Q }; }
+            return { Q: Q, C: C, db: D.db, steps: steps, out: out, cols: Q.head.length ? Q.head : (C.from ? D.db[C.from].cols : C.attrs) };
+          }
+
+          // ---- UI ----
+          var DB = [
+            "Customer(cid, name, city)", "1, Aman, Ludhiana", "2, Priya, Delhi", "3, Ravi, Jaipur", "",
+            "Orders(oid, cid, item)", "101, 1, Phone", "102, 1, Cover", "103, 2, Book", "104, 4, Lamp", "",
+            "Product(name, price)", "Earphones, 450", "Phone cover, 199", "Smartwatch, 2499", "USB cable, 149", "",
+            "Course(code)", "DBMS", "OS", "CN", "",
+            "Enrolled(name, code)", "Aman, DBMS", "Aman, OS", "Aman, CN", "Priya, DBMS", "Priya, OS", "Ravi, DBMS", "Ravi, OS", "Ravi, CN", "Ravi, Maths", "",
+            "Employee(name, sex, sup)", "Asha, F, Board", "Bala, M, Asha", "Chen, F, Asha", "Dev, M, Bala", "Esha, F, Dev", "",
+            "R(P, Q)", "1, 2", "3, 4", "5, 6", "",
+            "S(X, Y)", "2, 9", "6, 7"].join("\n");
+          var PRE = {
+            cheap: "{ t | t ∈ Product ∧ t.price < 500 }",
+            ordered: "{ c.name | c ∈ Customer ∧ ∃o ∈ Orders (o.cid = c.cid) }",
+            built: "{ t.name | ∃c ∈ Customer ∃o ∈ Orders (c.cid = o.cid ∧ t.name = c.name) }",
+            never: "{ c.name | c ∈ Customer ∧ ¬∃o ∈ Orders (o.cid = c.cid) }",
+            all: "{ e.name | e ∈ Enrolled ∧ ∀c ∈ Course ∃e2 ∈ Enrolled (e2.name = e.name ∧ e2.code = c.code) }",
+            all2: "{ e.name | e ∈ Enrolled ∧ ¬∃c ∈ Course ¬∃e2 ∈ Enrolled (e2.name = e.name ∧ e2.code = c.code) }",
+            g07: "{ e.name | e ∈ Employee ∧ ∀x ∈ Employee (x.sup ≠ e.name ∨ x.sex = 'M') }",
+            g26: "{ r.P | r ∈ R ∧ ∃s ∈ S (r.Q = s.X) }",
+            unsafe: "{ t | ¬(t ∈ Customer) }"
+          };
+          var $ = function (id) { return document.getElementById(id); };
+          var X = null, st = null, qbox = $("tq-q");
+          $("tq-db").value = DB;
+
+          function rowCells(vals) { return vals.map(function (v) { return "<td>" + esc(show(v)) + "</td>"; }).join(""); }
+          function render(k) {
+            if (!X || X.err) return;
+            var S = X.steps, cols = X.C.from ? X.db[X.C.from].cols : X.C.attrs;
+            var h = "<tr><th>#</th>" + cols.map(function (c) { return "<th>" + esc(X.Q.fv + "." + c) + "</th>"; }).join("") + "<th>P(" + esc(X.Q.fv) + ")</th></tr>";
+            var lo = Math.max(0, k - 8), hi = Math.min(S.length, Math.max(k + 4, 12));
+            if (lo > 0) h += '<tr class="todo"><td colspan="' + (cols.length + 2) + '">… ' + lo + " earlier</td></tr>";
+            for (var i = lo; i < hi; i++) {
+              var s = S[i], done = i < k;
+              h += '<tr class="' + (i === k - 1 ? "now" : done ? "" : "todo") + '"><td>' + (i + 1) + "</td>" + rowCells(cols.map(function (c) { return s.t[c]; })) +
+                '<td class="' + (done ? (s.ok ? "ok" : "no") : "") + '">' + (done ? (s.ok ? "✓" : "✗") : "") + "</td></tr>";
+            }
+            if (hi < S.length) h += '<tr class="todo"><td colspan="' + (cols.length + 2) + '">… ' + (S.length - hi) + " more</td></tr>";
+            $("tq-cand").innerHTML = h;
+            var n = k ? S[k - 1].n : 0;
+            $("tq-out").innerHTML = "<tr>" + X.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
+              (n ? X.out.slice(0, n).map(function (r) { return "<tr>" + rowCells(r) + "</tr>"; }).join("") : '<tr class="todo"><td colspan="' + X.cols.length + '">empty</td></tr>');
+            var msg;
+            if (k === 0) msg = "Ready. " + (X.C.from ? X.Q.fv + " will take every row of <b>" + esc(X.C.from) + "</b> (" + S.length + " rows)." : X.Q.fv + " is not tied to a relation, so the lab tries every value that appears in the database for " + X.C.attrs.map(function (a) { return esc(X.Q.fv + "." + a); }).join(", ") + " (" + S.length + " candidates).") + " Press <b>Step ▸</b>.";
+            else {
+              var s2 = S[k - 1];
+              msg = "<b>Candidate " + k + ":</b> " + esc(X.Q.fv) + " = " + esc(tupStr(s2.t)) + "<pre class=\"tq-trace\">" +
+                (s2.lines.length ? s2.lines.map(function (l) { return "<span>" + "  ".repeat(l.d) + esc(l.s) + "</span>"; }).join("") : "<span>(no quantifier — only comparisons)</span>") + "</pre>" +
+                "Formula is <b>" + (s2.ok ? "true" : "false") + "</b> → " + (s2.ok ? (s2.dup ? "same projected value is already in the result (sets have no duplicates)." : "add " + esc("(" + project(X.Q, s2.t).map(show).join(", ") + ")") + " to the result.") : "skip.");
+              if (k === S.length) msg += "<br><b>Done:</b> " + X.out.length + " tuple" + (X.out.length === 1 ? "" : "s") + " in the answer.";
+            }
+            $("tq-log").innerHTML = msg;
+          }
+          function rerun() {
+            X = runQuery(qbox.value, $("tq-db").value);
+            $("tq-err").textContent = X.err || "";
+            if (X.err) {
+              $("tq-info").textContent = ""; $("tq-cand").innerHTML = ""; $("tq-out").innerHTML = "";
+              $("tq-log").innerHTML = X.err.indexOf("Unsafe") === 0 ? "A database can only list a finite answer. Load the 'Customers who never ordered' preset to see the safe way to use ¬." : "Fix the query and the lab re-runs at once.";
+              if (st) st.reset();
+              return;
+            }
+            $("tq-info").innerHTML = "Read as: " + esc(fmla(X.Q.f)) + (X.C.safe ? "" : " · " + esc(X.Q.fv) + " is built from values in the database (active domain).");
+            $("tq-ctitle").textContent = "Candidates for " + X.Q.fv + (X.C.from ? " (rows of " + X.C.from + ")" : " (values from the database)");
+            if (st) st.reset(); else st = new CS.Stepper($("tq-step"), { total: function () { return X && !X.err ? X.steps.length : 0; }, render: render, speed: 1000 });
+          }
+          qbox.addEventListener("input", rerun);
+          $("tq-db").addEventListener("input", rerun);
+          $("tq-pre").addEventListener("change", function () { qbox.value = PRE[this.value]; rerun(); });
+          $("tq-keys").addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b) return;
+            var s = qbox.selectionStart == null ? qbox.value.length : qbox.selectionStart, t = qbox.selectionEnd == null ? s : qbox.selectionEnd;
+            qbox.value = qbox.value.slice(0, s) + b.textContent + qbox.value.slice(t);
+            qbox.focus(); qbox.setSelectionRange(s + b.textContent.length, s + b.textContent.length);
+            rerun();
+          });
+          qbox.value = PRE.ordered; $("tq-pre").value = "ordered";
+          rerun();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

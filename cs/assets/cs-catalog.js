@@ -364,8 +364,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "tuple-relational-calculus",
    "title": "Tuple Relational Calculus",
-   "summary": "",
-   "built": false
+   "summary": "TRC lab: type a query, step the tuple variable row by row with a ∃/∀ search trace; safe vs unsafe; 12 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",
