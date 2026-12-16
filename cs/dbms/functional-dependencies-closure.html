@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Functional Dependencies &amp; Closure — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Functional dependencies made visual: read FDs from a table, apply Armstrong&#x27;s rules, and compute an attribute closure step by step to test implied FDs and superkeys — with every GATE question on FDs and closure." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/functional-dependencies-closure.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Functional Dependencies &amp; Closure — DBMS | Learn Visually" />
+    <meta property="og:description" content="Functional dependencies made visual: read FDs from a table, apply Armstrong&#x27;s rules, and compute an attribute closure step by step to test implied FDs and superkeys — with every GATE question on FDs and closure." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/functional-dependencies-closure.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Functional Dependencies &amp; Closure — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Functional dependencies made visual: read FDs from a table, apply Armstrong&#x27;s rules, and compute an attribute closure step by step to test implied FDs and superkeys — with every GATE question on FDs and closure." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/dbms/functional-dependencies-closure.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .fc-b { font: 600 15px var(--mono); } .fc-s { font: 14px var(--body); } .fc-big { font: 700 20px var(--mono); }
+      .fc-chip { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.5; }
+      .fc-chip.fc-new { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .fc-done { fill: color-mix(in srgb, var(--ok) 18%, transparent); stroke: var(--ok); stroke-width: 2; }
+      .fc-box { fill: var(--surface-sunk); stroke: var(--line); }
+      .fc-arrow { stroke: var(--muted); stroke-width: 2; fill: none; marker-end: none; }
+      .fc-a { opacity: 0; animation: fcIn .5s ease forwards; }
+      @keyframes fcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .fc-a { animation: none; opacity: 1; } }
+      .fc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .fc-row label, .fc-block { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .fc-row select { min-width: 0; width: 22em; max-width: 100%; }
+      .cs-lab input.fc-wide { width: 100%; max-width: 100%; font-family: var(--mono); }
+      .fc-block { margin-bottom: 8px; } .fc-block input { flex: 1 1 14em; }
+      .fc-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .fc-set { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+      .fc-c { min-width: 2.2em; text-align: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--line-strong); font: 700 1.05rem var(--mono); color: var(--muted); }
+      .fc-c.in { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+      .fc-c.start { box-shadow: inset 0 -3px 0 var(--accent); }
+      .fc-c.fresh { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, transparent); }
+      .fc-fds { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+      .fc-fd { font: .95rem var(--mono); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-sunk); }
+      .fc-fd.fire { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 20%, transparent); font-weight: 700; }
+      .fc-fd.noop { border-color: var(--accent); }
+      .fc-fd.skip { border-color: var(--danger); text-decoration: line-through; }
+      .cs-lab textarea.fc-ta { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 8em; font: .95rem var(--mono); padding: 8px; border-radius: var(--radius-xs); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); margin-bottom: 8px; }
+      .fc-t { border-collapse: collapse; font: .92rem var(--mono); width: 100%; }
+      .fc-t th, .fc-t td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+      .fc-t th { color: var(--muted); font-family: var(--body); }
+      .fc-t th.l { color: var(--accent); } .fc-t th.r { color: var(--ok); }
+      .fc-t tr.bad td { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="functional-dependencies-closure">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 16</div>
+        <h1>Functional Dependencies &amp; Closure</h1>
+        <p class="page-lead">"If I know your roll number, I know your name." That one-way rule is a functional dependency. Learn to read FDs from data, chain them with Armstrong's rules, and compute a closure — the tool behind keys and normal forms.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the railway enquiry counter</h2>
+            <div class="cs-story">
+              <p>At the enquiry counter in Ambala, you say only "12011". The clerk immediately knows the train is the <b>Kalka Shatabdi</b>, which stations it stops at, and its departure time. The train number <b>determines</b> those facts: there is only one possible answer for each.</p>
+              <p>It does not work the other way. Say "Shatabdi" and the clerk asks, "Which one?" — many trains share that name.</p>
+              <p>A database writes this one-way rule as <b>train_no → train_name</b>: a <b>functional dependency</b>. Chain such rules — PIN code → district, district → state — and you can find everything one piece of information gives you. That chain is the <b>closure</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 280" role="img" aria-labelledby="fc-t">
+                <title id="fc-t">R(A, B, C, D) with FDs A → B, B → C, AB → D. Starting from A, the FD A → B fires and B joins; then B → C fires and C joins; then AB → D fires and D joins. The closure of A is ABCD, all attributes, so A is a key.</title>
+                <text x="30" y="28" class="fc-b">F = { A → B,  B → C,  AB → D }        start with X = { A }</text>
+                <g class="fc-a" style="animation-delay:.2s"><rect x="30" y="54" width="48" height="40" rx="8" class="fc-chip"/><text x="54" y="80" text-anchor="middle" class="fc-big">A</text></g>
+                <g class="fc-a" style="animation-delay:1.2s"><path d="M84 74 L130 74" class="fc-arrow"/><text x="107" y="66" text-anchor="middle" class="fc-s">A → B</text><rect x="136" y="54" width="48" height="40" rx="8" class="fc-chip fc-new"/><text x="160" y="80" text-anchor="middle" class="fc-big">B</text></g>
+                <g class="fc-a" style="animation-delay:2.4s"><path d="M190 74 L236 74" class="fc-arrow"/><text x="213" y="66" text-anchor="middle" class="fc-s">B → C</text><rect x="242" y="54" width="48" height="40" rx="8" class="fc-chip fc-new"/><text x="266" y="80" text-anchor="middle" class="fc-big">C</text></g>
+                <g class="fc-a" style="animation-delay:3.6s"><path d="M296 74 L342 74" class="fc-arrow"/><text x="319" y="66" text-anchor="middle" class="fc-s">AB → D</text><rect x="348" y="54" width="48" height="40" rx="8" class="fc-chip fc-new"/><text x="372" y="80" text-anchor="middle" class="fc-big">D</text></g>
+                <g class="fc-a" style="animation-delay:4.8s"><rect x="420" y="50" width="230" height="48" rx="10" class="fc-done"/><text x="535" y="80" text-anchor="middle" class="fc-b">A⁺ = { A, B, C, D }</text></g>
+                <g class="fc-a" style="animation-delay:5.4s"><text x="30" y="140" class="fc-s">An FD "fires" when its whole left side is already inside the set; then its right side joins.</text>
+                <text x="30" y="164" class="fc-s">Stop when a full pass adds nothing. A⁺ contains every attribute of R, so A is a (super)key.</text></g>
+                <g class="fc-a" style="animation-delay:6s"><rect x="30" y="190" width="620" height="64" rx="10" class="fc-box"/>
+                <text x="46" y="216" class="fc-s">Uses:  α → β is implied ⇔ β ⊆ α⁺     ·     X is a superkey ⇔ X⁺ = R</text>
+                <text x="46" y="240" class="fc-s">F and G are equivalent ⇔ every FD of each is implied by the other</text></g>
+              </svg>
+              <figcaption>The closure X⁺ is everything X can determine. Start with X, keep firing every FD whose left side is fully inside the set, and stop when nothing new is added (notes p.52).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-closure">
+            <h2>Lab — Compute a closure step by step</h2>
+            <p>Type the attributes (single letters), the FDs (like <code>AB->C, C->DE</code>; → also works) and the set X. Each <b>Step ▸</b> checks one FD: does its left side fit inside the current set? If yes, its right side joins. The lab also says whether X is a superkey and whether an FD you type is implied.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="fc-row">
+                <label>Example <select id="fc-pre">
+                  <option value="nb52">Notes p.52 — A → B, B → C, AB → D</option>
+                  <option value="g21">GATE 2021 — P → QR, RS → T; X = PS</option>
+                  <option value="g06">GATE 2006 — six FDs, X = AF</option>
+                  <option value="it05">GATE IT 2005 — is BD → CD implied?</option>
+                  <option value="g14">GATE 2014 — R(E…N), X = EFH</option>
+                  <option value="nb53">Notes p.53 — AB → C, BC → AD, D → E, CF → B</option>
+                </select></label>
+              </div>
+              <div class="fc-row">
+                <label>Attributes <input type="text" id="fc-attrs" spellcheck="false" style="width:9em"></label>
+                <label>X <input type="text" id="fc-x" spellcheck="false" style="width:6em"></label>
+                <label>Is X → <input type="text" id="fc-y" spellcheck="false" style="width:5em"> implied?</label>
+              </div>
+              <label class="fc-block">FDs <input type="text" id="fc-fds" class="fc-wide" spellcheck="false" aria-label="Functional dependencies"></label>
+              <p class="fc-err" id="fc-err" aria-live="polite"></p>
+              <div class="fc-set" id="fc-set" aria-label="Current closure"></div>
+              <div id="fc-step"></div>
+              <div class="fc-fds" id="fc-list"></div>
+              <div class="cs-log" id="fc-log" aria-live="polite"></div>
+            </div>
+
+            <h3 style="margin-top:26px">Mini-lab — Does an FD hold in this data?</h3>
+            <p>Type a small table and an FD. The lab looks for two rows that agree on the left side but differ on the right side. One such pair proves the FD is <b>violated</b>. If none exists, the FD is only <b>satisfied by this instance</b> — the data may change tomorrow.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="fc-row">
+                <label>Example <select id="ic-pre">
+                  <option value="g00">GATE 2000 — x y z instance</option>
+                  <option value="g02">GATE 2002 — A B C instance</option>
+                  <option value="nb">Notes — X Y Z (section 8.1)</option>
+                </select></label>
+                <label>FD <input type="text" id="ic-fd" spellcheck="false" style="width:8em"></label>
+              </div>
+              <textarea id="ic-tab" class="fc-ta" spellcheck="false" aria-label="Table: first line column names, then one row per line"></textarea>
+              <div class="cs-scroll"><table class="fc-t" id="ic-out"></table></div>
+              <div class="cs-log" id="ic-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · What X → Y means</h3><p>Any two rows that agree on X must agree on Y. Knowing X, there is exactly one possible Y. Many X values may share one Y; one X value may never have two Y values.</p></div>
+              <div class="cs-idea"><h3>2 · Data can only disprove</h3><p>A table instance can show that an FD does <b>not</b> hold (one bad pair is enough). It can never prove that an FD holds for the schema — tomorrow's data might break it.</p></div>
+              <div class="cs-idea"><h3>3 · Trivial FDs</h3><p>X → Y is trivial when Y ⊆ X (AB → A). It holds in every relation. Non-trivial: Y ⊄ X. Completely non-trivial: X ∩ Y = ∅.</p></div>
+              <div class="cs-idea"><h3>4 · Armstrong's three axioms</h3><p><b>Reflexivity</b>: Y ⊆ X ⇒ X → Y. <b>Augmentation</b>: X → Y ⇒ XZ → YZ. <b>Transitivity</b>: X → Y, Y → Z ⇒ X → Z. They are sound (never wrong) and complete (find every implied FD).</p></div>
+              <div class="cs-idea"><h3>5 · Derived rules</h3><p><b>Union</b>: X → Y and X → Z ⇒ X → YZ. <b>Decomposition</b>: X → YZ ⇒ X → Y. <b>Pseudo-transitivity</b>: X → Y and WY → Z ⇒ WX → Z. Splitting a <b>left</b> side is never allowed.</p></div>
+              <div class="cs-idea"><h3>6 · Closure X⁺</h3><p>All attributes X determines. α → β is in F⁺ exactly when β ⊆ α⁺, so one closure answers "is this FD implied?" without listing F⁺ (which can be huge).</p></div>
+              <div class="cs-idea"><h3>7 · Closure finds keys</h3><p>X is a superkey when X⁺ is all of R; a candidate key is a superkey with no smaller superkey inside. An attribute on no right side is in every key.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Closures from the notes (checked by script)</h3>
+            <div class="cs-scroll">
+              <table class="fc-t">
+                <tr><th>FDs</th><th>Closure</th></tr>
+                <tr><td>A → B, B → C, AB → D</td><td>A⁺ = ABCD</td></tr>
+                <tr><td>A → B, BC → DE, AEG → G</td><td>(AC)⁺ = ABCDE</td></tr>
+                <tr><td>A → BC, CD → E, B → D, E → A</td><td>B⁺ = BD</td></tr>
+                <tr><td>AB → C, BC → AD, D → E, CF → B</td><td>(AB)⁺ = ABCDE</td></tr>
+                <tr><td>A → B, B → C, AC → D on R(ABCDE)</td><td>A⁺ = ABCD, E⁺ = E</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — GATE 2021 (notes p.53)</h3>
+            <div class="cs-story">
+              <p>F = { P → QR, RS → T } on U(P, Q, R, S, T). Which of PS → T, R → T, P → R, PS → Q are implied?</p>
+              <p>(PS)⁺: start PS; P → QR fires → PQRS; RS → T fires → <b>PQRST</b>. So PS → T and PS → Q are implied.</p>
+              <p>P⁺ = PQR, so P → R is implied. R⁺ = R (no FD has R alone on the left), so R → T is <b>not</b>. Answer: PS → T, P → R, PS → Q. Load the second preset and step through it.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>FDs are the business rules hidden in the data: IFSC → bank branch, PIN → district, roll number → name. Closure tells you everything that follows from those rules, which is how you find keys and spot redundancy before it turns into update anomalies.</div>
+              <div><b>Practical use</b>Choosing a primary key (does Aadhaar number determine everything? does email?), checking a schema design in a review, deciding which columns can move to a separate table, and validating imported data ("same IFSC, two different branch names" is a broken FD).</div>
+              <div><b>In a real system</b>Databases enforce the FDs you declare as keys: PRIMARY KEY and UNIQUE make the key determine the row. PostgreSQL uses functional dependency on the primary key to let you SELECT non-grouped columns after <code>GROUP BY id</code>, and its <code>CREATE STATISTICS … (dependencies)</code> records soft FDs between columns (city → state) so the optimizer estimates row counts better. Data-profiling tools (e.g. in Apache Spark-based cleaners) search data for FDs that are violated.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Concluding an FD holds from an instance.</b> GATE 2002: the data shows A → B is not broken, but you may only conclude what does <b>not</b> hold (B → C). Instances can disprove, never prove.</li>
+              <li><b>Mixing up union and transitivity.</b> The notebook first wrote union as "X → Y and Y → Z ⇒ X → YZ". Union has the <b>same left side</b>: X → Y and X → Z ⇒ X → YZ.</li>
+              <li><b>Splitting a left side.</b> AB → C does not give A → C or B → C (UGC NET 2013). Only the right side may be split.</li>
+              <li><b>Stopping a closure too early.</b> One pass is not enough: a later FD can make an earlier one fire. Repeat passes until nothing changes (GATE 2006's AF⁺ is ADEF, not ACDEFG).</li>
+              <li><b>Using the wrong FD set when testing equivalence.</b> To check F ⊆ G⁺ compute closures with G, not F. The notebook's p.58 "G ⊆ F" was wrong (A⁺ = A under F), though its final answer F ≠ G stood.</li>
+              <li><b>Forgetting attributes on no right side.</b> They determine only themselves (E⁺ = E) and must be in every key.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>X → Y: same X ⇒ same Y. Data can disprove an FD, never prove it.</li>
+              <li>Trivial: Y ⊆ X. Armstrong: reflexivity, augmentation, transitivity (sound + complete).</li>
+              <li>Derived: union, decomposition (right side only), pseudo-transitivity.</li>
+              <li>X⁺: fire FDs whose left side ⊆ set, repeat until no change.</li>
+              <li>α → β implied ⇔ β ⊆ α⁺; X superkey ⇔ X⁺ = R.</li>
+              <li>Useful FDs on n attributes (X, Y non-empty, disjoint): 3ⁿ − 2ⁿ⁺¹ + 1.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS 2013 (notes)","year":2013,"q":"For a relation R(A, B, C), which of these is <b>not</b> a valid inference rule?","options":["If A → B and B → C then A → C","If A → B and A → C then A → BC","If A → BC then A → B and A → C","If AB → C then A → C and B → C"],"answer":3,"solution":["(A) is transitivity, (B) union, (C) decomposition — all valid.","A left side can never be split: AB → C says nothing about A or B alone. So (D) is invalid."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"F = { A → BC, CD → E, B → D, E → A }. What is B⁺?","options":["B","BD","BCDE","ABCDE"],"answer":1,"solution":["Start with B. B → D fires: BD.","CD → E needs C, which we do not have; E → A needs E. Nothing else fires: B⁺ = <b>BD</b>."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"R(A, B, C, D, E) with F = { AB → C, BC → AD, D → E, CF → B }. What is (AB)⁺?","options":["ABC","ABCD","ABCDE","ABCDEF"],"answer":2,"solution":["AB → C: ABC. BC → AD: ABCD. D → E: ABCDE. CF → B needs F, which is not in R's closure path.","(AB)⁺ = <b>ABCDE</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Which FD is trivial?","options":["A → B","AB → BC","ABC → AC","A → ABC"],"answer":2,"solution":["Trivial means the right side is a subset of the left side. AC ⊆ ABC, so ABC → AC is trivial."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"If knowing the value of attribute X always gives exactly one value of attribute Y, then:","options":["Y functionally determines X","X functionally determines Y","X and Y are both candidate keys","X is a foreign key"],"answer":1,"solution":["That is the definition of the functional dependency X → Y (\"X determines Y\")."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- engine ----
+          function letters(s) { var out = []; (s || "").replace(/[^A-Za-z]/g, "").split("").forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); }); return out; }
+          function parseFDs(s, attrs) {
+            var F = [], parts = s.split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+            for (var i = 0; i < parts.length; i++) {
+              var m = parts[i].replace(/→/g, "->").split("->");
+              if (m.length !== 2) throw new Error("'" + parts[i] + "' is not of the form AB->C.");
+              var L = letters(m[0]), R = letters(m[1]);
+              if (!L.length || !R.length) throw new Error("'" + parts[i] + "' needs attributes on both sides.");
+              L.concat(R).forEach(function (a) { if (attrs.indexOf(a) < 0) throw new Error("'" + a + "' in " + parts[i] + " is not in the attribute list."); });
+              F.push({ L: L, R: R });
+            }
+            return F;
+          }
+          function sub(a, b) { return a.every(function (x) { return b.indexOf(x) >= 0; }); }
+          function fdStr(f) { return f.L.join("") + " → " + f.R.join(""); }
+          // closure with one trace entry per FD check
+          function closure(X, F) {
+            var cur = X.slice(), steps = [], pass = 0, changed = true;
+            while (changed) {
+              changed = false; pass++;
+              F.forEach(function (f, i) {
+                var fits = sub(f.L, cur), added = [];
+                if (fits) f.R.forEach(function (a) { if (cur.indexOf(a) < 0) { cur.push(a); added.push(a); } });
+                if (added.length) changed = true;
+                steps.push({ pass: pass, i: i, fits: fits, added: added, missing: f.L.filter(function (a) { return cur.indexOf(a) < 0; }), set: cur.slice() });
+              });
+            }
+            return { set: cur, steps: steps, passes: pass };
+          }
+          function sortLike(set, attrs) { return attrs.filter(function (a) { return set.indexOf(a) >= 0; }); }
+
+          // ---- lab 1 ----
+          var PRE = {
+            nb52: { a: "ABCD", f: "A->B, B->C, AB->D", x: "A", y: "D" },
+            g21: { a: "PQRST", f: "P->QR, RS->T", x: "PS", y: "TQ" },
+            g06: { a: "ABCDEFG", f: "AB->CD, AF->D, DE->F, C->G, F->E, G->A", x: "AF", y: "CG" },
+            it05: { a: "ABCDE", f: "A->B, A->C, CD->E, B->D, E->A", x: "BD", y: "CD" },
+            g14: { a: "EFGHIJKLMN", f: "EF->G, F->IJ, EH->KL, K->M, L->N", x: "EFH", y: "" },
+            nb53: { a: "ABCDEF", f: "AB->C, BC->AD, D->E, CF->B", x: "AB", y: "E" }
+          };
+          var S = null, st = null;
+          function rebuild() {
+            var attrs = letters($("fc-attrs").value), err = "";
+            try {
+              if (!attrs.length) throw new Error("List the attributes, e.g. ABCDE.");
+              var F = parseFDs($("fc-fds").value, attrs), X = letters($("fc-x").value);
+              if (!X.length) throw new Error("Type the starting set X.");
+              X.forEach(function (a) { if (attrs.indexOf(a) < 0) throw new Error("X contains '" + a + "', which is not an attribute."); });
+              var C = closure(X, F);
+              S = { attrs: attrs, F: F, X: X, C: C, Y: letters($("fc-y").value) };
+            } catch (e) { err = e.message; S = null; }
+            $("fc-err").textContent = err;
+            if (st) st.reset(); else st = new CS.Stepper($("fc-step"), { total: function () { return S ? S.C.steps.length : 0; }, render: render, speed: 700 });
+          }
+          function render(k) {
+            if (!S) { $("fc-set").innerHTML = ""; $("fc-list").innerHTML = ""; $("fc-log").innerHTML = "Fix the input above."; return; }
+            var s = k ? S.C.steps[k - 1] : null, cur = s ? s.set : S.X, done = k === S.C.steps.length;
+            $("fc-set").innerHTML = S.attrs.map(function (a) {
+              var inn = cur.indexOf(a) >= 0, fresh = s && s.added.indexOf(a) >= 0, start = S.X.indexOf(a) >= 0;
+              return '<span class="fc-c' + (inn ? " in" : "") + (fresh ? " fresh" : "") + (start ? " start" : "") + '">' + esc(a) + "</span>";
+            }).join("");
+            $("fc-list").innerHTML = S.F.map(function (f, i) {
+              var c = s && s.i === i ? (s.fits ? (s.added.length ? " fire" : " noop") : " skip") : "";
+              return '<span class="fc-fd' + c + '">' + esc(fdStr(f)) + "</span>";
+            }).join("");
+            var msg;
+            if (k === 0) msg = "Start with X = {" + esc(S.X.join(", ")) + "}. Each step checks one FD; a full pass over all " + S.F.length + " FDs is repeated until nothing new is added.";
+            else {
+              var f = S.F[s.i];
+              msg = "<b>Pass " + s.pass + ", FD " + esc(fdStr(f)) + ":</b> ";
+              if (!s.fits) msg += "left side " + esc(f.L.join("")) + " is not inside the set (missing " + esc(s.missing.join(", ")) + ") — skip.";
+              else if (s.added.length) msg += esc(f.L.join("")) + " ⊆ set, so it fires: add <b>" + esc(s.added.join(", ")) + "</b>.";
+              else msg += "it fires, but " + esc(f.R.join("")) + " is already in the set — nothing new.";
+              msg += " Set = {" + esc(sortLike(s.set, S.attrs).join(", ")) + "}.";
+            }
+            if (done) {
+              var X = S.X.join(""), cl = sortLike(S.C.set, S.attrs), sk = cl.length === S.attrs.length;
+              msg += "<br><b>Pass " + S.C.passes + " added nothing, so stop.</b> (" + esc(X) + ")⁺ = {" + esc(cl.join(", ")) + "} — " + (sk ? "every attribute, so " + esc(X) + " is a <b>superkey</b>." : "missing " + esc(S.attrs.filter(function (a) { return cl.indexOf(a) < 0; }).join(", ")) + ", so " + esc(X) + " is <b>not</b> a superkey.");
+              if (S.Y.length) { var ok = sub(S.Y, cl); msg += "<br>Is " + esc(X) + " → " + esc(S.Y.join("")) + " implied? " + (ok ? "<b>Yes</b>: " + esc(S.Y.join("")) + " ⊆ (" + esc(X) + ")⁺." : "<b>No</b>: " + (function (miss) { return esc(miss.join(", ")) + (miss.length > 1 ? " are" : " is"); })(S.Y.filter(function (a) { return cl.indexOf(a) < 0; })) + " not in (" + esc(X) + ")⁺."); }
+            }
+            $("fc-log").innerHTML = msg;
+          }
+          function load(key) { var p = PRE[key]; $("fc-attrs").value = p.a; $("fc-fds").value = p.f; $("fc-x").value = p.x; $("fc-y").value = p.y; rebuild(); }
+          ["fc-attrs", "fc-fds", "fc-x", "fc-y"].forEach(function (id) { $(id).addEventListener("input", rebuild); });
+          $("fc-pre").addEventListener("change", function () { load(this.value); });
+          load("nb52");
+
+          // ---- lab 2: instance checker ----
+          var IPRE = {
+            g00: { t: "x y z\n1 4 2\n1 5 3\n1 6 3\n3 2 2", fd: "yz->x" },
+            g02: { t: "A B C\n1 1 1\n1 1 0\n2 3 2\n2 3 2", fd: "B->C" },
+            nb: { t: "X Y Z\n1 4 2\n1 4 3\n2 6 3\n3 2 2", fd: "Y->Z" }
+          };
+          function check() {
+            var lines = $("ic-tab").value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean), log = $("ic-log"), out = $("ic-out");
+            if (lines.length < 2) { out.innerHTML = ""; log.innerHTML = "Type a header line and at least one row."; return; }
+            var cols = lines[0].split(/[\s,]+/), rows = lines.slice(1).map(function (l) { return l.split(/[\s,]+/); });
+            var bad = rows.findIndex(function (r) { return r.length !== cols.length; });
+            if (bad >= 0) { out.innerHTML = ""; log.innerHTML = "Row " + (bad + 1) + " has " + rows[bad].length + " values but there are " + cols.length + " columns."; return; }
+            var m = $("ic-fd").value.replace(/→/g, "->").split("->");
+            var side = function (s) { var t = s.trim(); var ids = t.indexOf(",") >= 0 || t.indexOf(" ") >= 0 ? t.split(/[\s,]+/) : (cols.some(function (c) { return c.length > 1; }) ? [t] : t.split("")); return ids.filter(Boolean).map(function (n) { var i = cols.findIndex(function (c) { return c.toLowerCase() === n.toLowerCase(); }); return { n: n, i: i }; }); };
+            if (m.length !== 2) { out.innerHTML = ""; log.innerHTML = "Write the FD like yz->x."; return; }
+            var L = side(m[0]), R = side(m[1]), unk = L.concat(R).filter(function (x) { return x.i < 0; });
+            if (!L.length || !R.length || unk.length) { out.innerHTML = ""; log.innerHTML = unk.length ? "Unknown column " + esc(unk[0].n) + "." : "Both sides need a column."; return; }
+            var key = function (r, S) { return S.map(function (x) { return r[x.i]; }).join("|"); }, pair = null;
+            for (var i = 0; i < rows.length && !pair; i++) for (var j = i + 1; j < rows.length; j++) if (key(rows[i], L) === key(rows[j], L) && key(rows[i], R) !== key(rows[j], R)) { pair = [i, j]; break; }
+            var lset = L.map(function (x) { return x.i; }), rset = R.map(function (x) { return x.i; });
+            out.innerHTML = "<tr><th>row</th>" + cols.map(function (c, ci) { return '<th class="' + (lset.indexOf(ci) >= 0 ? "l" : rset.indexOf(ci) >= 0 ? "r" : "") + '">' + esc(c) + "</th>"; }).join("") + "</tr>" +
+              rows.map(function (r, ri) { return '<tr class="' + (pair && pair.indexOf(ri) >= 0 ? "bad" : "") + '"><td>' + (ri + 1) + "</td>" + r.map(function (v) { return "<td>" + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("");
+            var fd = esc(L.map(function (x) { return cols[x.i]; }).join("")) + " → " + esc(R.map(function (x) { return cols[x.i]; }).join(""));
+            log.innerHTML = pair ? "<b>" + fd + " is violated.</b> Rows " + (pair[0] + 1) + " and " + (pair[1] + 1) + " have the same " + esc(L.map(function (x) { return cols[x.i]; }).join(", ")) + " (" + esc(key(rows[pair[0]], L).replace(/\|/g, ", ")) + ") but different " + esc(R.map(function (x) { return cols[x.i]; }).join(", ")) + " (" + esc(key(rows[pair[0]], R).replace(/\|/g, ", ")) + " vs " + esc(key(rows[pair[1]], R).replace(/\|/g, ", ")) + "). One such pair is proof enough."
+              : "<b>" + fd + " is satisfied by this instance</b>: every group of rows with the same " + esc(L.map(function (x) { return cols[x.i]; }).join(", ")) + " also has the same " + esc(R.map(function (x) { return cols[x.i]; }).join(", ")) + ". That does not prove the FD for the schema — new rows could break it.";
+          }
+          function iload(k) { $("ic-tab").value = IPRE[k].t; $("ic-fd").value = IPRE[k].fd; check(); }
+          $("ic-tab").addEventListener("input", check); $("ic-fd").addEventListener("input", check);
+          $("ic-pre").addEventListener("change", function () { iload(this.value); });
+          iload("g00");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

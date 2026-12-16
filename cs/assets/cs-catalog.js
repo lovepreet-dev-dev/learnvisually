@@ -406,8 +406,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "functional-dependencies-closure",
    "title": "Functional Dependencies & Closure",
-   "summary": "",
-   "built": false
+   "summary": "Closure stepper (each FD fires or skips, superkey and implied-FD check) plus an instance checker that finds violating row pairs; 9 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",
