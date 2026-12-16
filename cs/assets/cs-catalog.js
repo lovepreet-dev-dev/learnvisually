@@ -378,8 +378,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "sql-joins",
    "title": "SQL Joins",
-   "summary": "",
-   "built": false
+   "summary": "Step through INNER, LEFT, RIGHT, FULL, NATURAL and self joins row by row, watch NULL ghost rows appear; 7 GATE PYQs + UGC NET.",
+   "built": true
   },
   {
    "subject": "dbms",
