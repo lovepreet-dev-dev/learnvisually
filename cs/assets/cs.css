@@ -174,3 +174,30 @@ code, .mono { font-family: var(--mono); font-size: .92em; }
 .sch-avg b { font-family: var(--mono); color: var(--accent-deep); }
 .sch-stepper { margin-top: 6px; }
 @media (max-width: 480px) { .sch-lab { padding: 14px; } }
+
+/* two-process sync lab (sync-lab.js) */
+.ps-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.ps-row label, .ps-row select { max-width: 100%; }
+.ps-vars { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+.ps-vars span { background: var(--accent-soft); color: var(--accent-deep); border-radius: 8px; padding: 6px 12px; font-family: var(--mono); font-weight: 700; }
+.ps-vars span.chg { outline: 2px solid var(--warm); }
+.ps-procs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ps-proc { border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; background: var(--surface); min-width: 0; }
+.ps-proc.act { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.ps-proc h4 { margin: 0 0 6px; font-size: .95rem; display: flex; justify-content: space-between; gap: 8px; }
+.ps-proc h4 small { font-weight: 600; }
+.ps-code { font-family: var(--mono); font-size: .84rem; line-height: 1.55; }
+.ps-code div { padding: 1px 8px; border-radius: 5px; white-space: pre; overflow-x: auto; }
+.ps-code div.at { background: var(--warm-soft); color: var(--warm); font-weight: 700; }
+.ps-code div.cs { color: var(--accent-deep); }
+.ps-code div.at.cs { background: var(--accent-soft); color: var(--accent-deep); }
+.ps-st-in { color: var(--ok); } .ps-st-wait { color: var(--warm); } .ps-st-rem { color: var(--muted); }
+.ps-both { color: var(--danger); font-weight: 700; margin: 8px 0 0; min-height: 1.2em; }
+.ps-drive { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+.ps-drive .cs-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.ps-hint { font-size: .85rem; color: var(--muted); }
+.ps-check { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 10px; }
+.ps-check th, .ps-check td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+.ps-check th { color: var(--muted); font-weight: 600; }
+.ps-ok { color: var(--ok); font-weight: 700; } .ps-bad { color: var(--danger); font-weight: 700; }
+@media (max-width: 600px) { .ps-procs { grid-template-columns: 1fr; } }
