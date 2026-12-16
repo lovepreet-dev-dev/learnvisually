@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Three-Schema Architecture — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="External, conceptual and internal levels of a database made interactive: apply physical and logical changes and watch which mappings absorb them and which applications break — physical and logical data independence." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/three-schema-architecture.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Three-Schema Architecture — DBMS | Learn Visually" />
+    <meta property="og:description" content="External, conceptual and internal levels of a database made interactive: apply physical and logical changes and watch which mappings absorb them and which applications break — physical and logical data independence." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/three-schema-architecture.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Three-Schema Architecture — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="External, conceptual and internal levels of a database made interactive: apply physical and logical changes and watch which mappings absorb them and which applications break — physical and logical data independence." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217b"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .tsh-a { opacity: 0; animation: tshIn .45s ease forwards; }
+      @keyframes tshIn { from { opacity: 0; } to { opacity: 1; } }
+      .tsh-lv { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .tsh-on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .tsh-muted { fill: var(--muted) !important; font-size: 12px; }
+      .tsh-b { font-weight: 700; font-size: 13px; }
+      .tsh-map { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+      .ts-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+      .ts-btns .cs-btn[disabled] { opacity: .45; cursor: not-allowed; }
+      .ts-lv { border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; margin: 8px 0; background: var(--surface); }
+      .ts-lv h4 { margin: 0 0 6px; font-size: .92rem; display: flex; justify-content: space-between; gap: 8px; }
+      .ts-lv h4 small { font-weight: 600; color: var(--muted); }
+      .ts-lv.hit { border-color: var(--warm); box-shadow: 0 0 0 2px var(--warm-soft); }
+      .ts-views { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+      .ts-view { background: var(--surface-sunk); border-radius: 8px; padding: 6px 10px; font-size: .86rem; }
+      .ts-view.broken { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); }
+      .ts-view.remap { background: var(--warm-soft); }
+      .ts-view b { display: block; }
+      .ts-mono { font-family: var(--mono); font-size: .86rem; }
+      .ts-tag { display: inline-block; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: 2px 8px; margin-left: 4px; }
+      .ts-tag.ok { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+      .ts-tag.bad { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+      .ts-tag.map { background: var(--warm-soft); color: var(--warm); }
+      .ts-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .ts-tab th, .ts-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .ts-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="three-schema-architecture">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 2</div>
+        <h1>Three-Schema Architecture</h1>
+        <p class="page-lead">A database is described at three levels — what each user sees, what the whole organisation stores, and how it sits on disk. Keeping them separate lets you change one level without breaking the others: data independence.</p>
+        <div class="cs-chips"><span>UGC NET CS</span><span>Bank SO IT</span><span>GATE CS</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a restaurant</h2>
+            <div class="cs-story">
+              <p>A customer sees only the <b>menu</b> — dish names and prices. The kitchen manager sees the full <b>recipe book</b> — every dish, its ingredients and how dishes relate. The storeroom boy knows <b>where things are kept</b> — rice in the steel drum on the left, spices in the cold room.</p>
+              <p>Move the rice to a new drum and the recipe book doesn't change; neither does the menu. Add a new ingredient to the recipe book and customers don't need new menus. Each level is protected from changes below it.</p>
+              <p>Menu = <b>external</b> (view) level, recipe book = <b>conceptual</b> (logical) level, storeroom = <b>internal</b> (physical) level.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ts-hero" viewBox="0 0 680 270" role="img" aria-labelledby="ts-hero-t">
+                <title id="ts-hero-t">Three external views at the top, one conceptual schema in the middle, one internal schema at the bottom, joined by external/conceptual and conceptual/internal mappings.</title>
+              </svg>
+              <figcaption>Many external schemas (one per user group), one conceptual schema, one internal schema. The two <b>mappings</b> between them are what the DBMS updates when a level changes.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-ts">
+            <h2>Lab — Change a level, see what breaks</h2>
+            <p>A college database with three applications. Apply changes in any order. The page works out which level changed, which mapping the DBMS adjusts, and whether any application has to be rewritten.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ts-btns" id="ts-btns"></div>
+              <div id="ts-levels"></div>
+              <div id="ts-step"></div>
+              <div class="cs-log" id="ts-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · External (view) level</h3><p>Each user group sees only the part it needs, possibly renamed or computed (the library sees name and phone, not fees). Many external schemas.</p></div>
+              <div class="cs-idea"><h3>2 · Conceptual (logical) level</h3><p>The whole database for the whole organisation: tables, columns, types, relationships, constraints — <i>what</i> is stored, not how. One conceptual schema.</p></div>
+              <div class="cs-idea"><h3>3 · Internal (physical) level</h3><p><i>How</i> it is stored: files, record layout, indexes, compression, which disk. One internal schema.</p></div>
+              <div class="cs-idea"><h3>4 · Physical data independence</h3><p>Change the internal level (add an index, reorganise files, move to SSD) without changing the conceptual schema. Only the conceptual/internal mapping changes. Easy to achieve.</p></div>
+              <div class="cs-idea"><h3>5 · Logical data independence</h3><p>Change the conceptual schema (add a column, split a table) without changing views or programs — only the external/conceptual mapping changes. Harder: removing data a view needs breaks it.</p></div>
+              <div class="cs-idea"><h3>6 · Schema vs instance</h3><p><b>Schema</b> = the design (like <code>int a;</code>), changes rarely. <b>Instance</b> = the data at one moment (like a = 5 now), changes constantly.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Who works at which level</h3>
+            <div class="cs-scroll">
+              <table class="ts-tab">
+                <tr><th>Level</th><th>Defined with</th><th>Typical person</th></tr>
+                <tr><td>External</td><td><code>CREATE VIEW …</code>, app queries</td><td>end users, application programmers</td></tr>
+                <tr><td>Conceptual</td><td><code>CREATE TABLE / ALTER TABLE</code> (DDL)</td><td>database designer, DBA</td></tr>
+                <tr><td>Internal</td><td><code>CREATE INDEX</code>, tablespaces, storage parameters</td><td>DBA, the DBMS itself</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Hundreds of programs use the same database. If every storage tweak or new column forced all of them to change, nobody could ever improve the database.</div>
+              <div><b>Practical use</b>A bank adds an index to make UPI history load faster — the mobile app doesn't change. It adds a "nominee" column — old branch software keeps working because it reads through views that don't mention it.</div>
+              <div><b>In a real system</b>Views (<code>CREATE VIEW</code>) are the external level in MySQL, PostgreSQL and Oracle. <code>CREATE INDEX</code>, partitioning and tablespaces are internal-level changes that applications never see. The data dictionary (<code>information_schema</code>, Oracle's <code>USER_TABLES</code>) stores the schemas and mappings themselves.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Swapping the two independences.</b> Physical = internal changes don't affect the conceptual schema. Logical = conceptual changes don't affect external views.</li>
+              <li><b>"Logical independence is always possible."</b> Dropping a column a view uses breaks that view — try it in the lab.</li>
+              <li><b>"There is one external schema."</b> There can be many — one per user group.</li>
+              <li><b>Schema vs instance.</b> Adding a row changes the instance; adding a column changes the schema.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>External (many views) → conceptual (one logical schema) → internal (one physical schema).</li>
+              <li>Two mappings: external/conceptual and conceptual/internal.</li>
+              <li>Physical independence: storage changes don't touch the logical schema (easy).</li>
+              <li>Logical independence: schema changes don't touch views/apps (harder).</li>
+              <li>Schema = design; instance = current data.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>We haven't verified an exact past-paper question for this page yet, so these are <b>practice in exam style</b>.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"UGC NET style","q":"The ability to change the conceptual schema without changing the external schemas or application programs is called","options":["physical data independence","logical data independence","data abstraction","data integrity"],"answer":1,"solution":["<b>Logical</b> data independence — only the external/conceptual mapping changes."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Adding an index to a table without changing any table definition is an example of","options":["logical data independence","physical data independence","a view","normalisation"],"answer":1,"solution":["An index is part of the internal (physical) level. Lab: \"Add an index on city\"."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"How many internal schemas does a database have in the three-schema architecture?","options":["One","One per user","Two","As many as there are tables"],"answer":0,"solution":["One internal and one conceptual schema; many external schemas."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The overall design of a database is called its","options":["instance","schema","view","tuple"],"answer":1,"solution":["<b>Schema</b>; the data at a particular moment is the instance."]},
+ {"exam":"Practice","label":"Practice","q":"Which change breaks logical data independence for an application that reads a view of (roll, name, phone)?","options":["Adding an email column","Splitting the table into two and redefining the view as a join","Dropping the phone column","Adding an index on roll"],"answer":2,"solution":["The view needs phone; once it's gone, no mapping can supply it — the application must change. The other three are absorbed by mappings (Lab)."]},
+ {"exam":"Practice","label":"Practice","q":"Which level describes how records are stored, e.g. as a B+ tree file on SSD?","options":["External","Conceptual","Internal","View"],"answer":2,"solution":["Storage structures and access paths belong to the <b>internal</b> level."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = "";
+            ["Library view", "Accounts view", "Hostel view"].forEach(function (v, i) { g += '<g class="tsh-a" style="animation-delay:' + (0.2 + i * 0.3).toFixed(1) + 's"><rect x="' + (40 + i * 210) + '" y="14" width="180" height="40" rx="8" class="tsh-lv"/><text x="' + (130 + i * 210) + '" y="39" text-anchor="middle" class="tsh-b">' + v + '</text><path d="M' + (130 + i * 210) + ' 54 L340 108" class="tsh-map"/></g>'; });
+            g += '<text x="20" y="82" class="tsh-muted">external level</text><text x="420" y="88" class="tsh-muted">external / conceptual mapping</text>';
+            g += '<g class="tsh-a" style="animation-delay:1.2s"><rect x="160" y="108" width="360" height="50" rx="10" class="tsh-on"/><text x="340" y="130" text-anchor="middle" class="tsh-b">conceptual schema</text><text x="340" y="148" text-anchor="middle" class="tsh-muted">students(roll, name, phone, city, fees_due)</text></g>';
+            g += '<g class="tsh-a" style="animation-delay:1.8s"><path d="M340 158 L340 200" class="tsh-map"/><text x="350" y="186" class="tsh-muted">conceptual / internal mapping</text><rect x="160" y="200" width="360" height="50" rx="10" class="tsh-lv"/><text x="340" y="222" text-anchor="middle" class="tsh-b">internal schema</text><text x="340" y="240" text-anchor="middle" class="tsh-muted">heap file on HDD · B+ tree index on roll</text></g>';
+            document.getElementById("ts-hero").innerHTML += g;
+          })();
+
+          /* ---------- model ---------- */
+          function init() {
+            return {
+              tables: { students: ["roll", "name", "phone", "city", "fees_due"] },
+              internal: ["students: heap file on HDD", "B+ tree index on students.roll"],
+              views: [{ n: "Library app", cols: ["roll", "name", "phone"] }, { n: "Accounts app", cols: ["roll", "name", "fees_due"] }, { n: "Hostel app", cols: ["roll", "name", "city"] }]
+            };
+          }
+          var CH = [
+            { id: "idx", t: "Add an index on city", lv: "internal", f: function (m) { m.internal.push("B+ tree index on students.city"); } },
+            { id: "ssd", t: "Move the table to SSD, cluster by roll", lv: "internal", f: function (m) { m.internal[0] = "students: clustered B+ tree file on SSD"; } },
+            { id: "email", t: "Add column email", lv: "conceptual", f: function (m) { m.tables.students.push("email"); } },
+            { id: "split", t: "Split fees_due into a separate fees table", lv: "conceptual", f: function (m) { var s = m.tables.students; s.splice(s.indexOf("fees_due"), 1); m.tables.fees = ["roll", "fees_due"]; m.internal.push("fees: heap file on HDD"); } },
+            { id: "drop", t: "Drop column phone", lv: "conceptual", f: function (m) { var s = m.tables.students; var k = s.indexOf("phone"); if (k >= 0) s.splice(k, 1); } }
+          ];
+          var hist = [], st = null;
+          function colsAvailable(m) { var all = {}; Object.keys(m.tables).forEach(function (t) { m.tables[t].forEach(function (c) { all[c] = all[c] || []; all[c].push(t); }); }); return all; }
+          function states() {
+            var out = [], m = init(); out.push({ m: JSON.parse(JSON.stringify(m)) });
+            hist.forEach(function (id) { var c = CH.filter(function (x) { return x.id === id; })[0]; c.f(m); out.push({ m: JSON.parse(JSON.stringify(m)), c: c }); });
+            return out;
+          }
+          function render(i) {
+            var S = states(), s = S[i], m = s.m, avail = colsAvailable(m);
+            var viewHtml = m.views.map(function (v) {
+              var missing = v.cols.filter(function (c) { return !avail[c]; }), tables = {}; v.cols.forEach(function (c) { if (avail[c]) tables[avail[c][0]] = 1; });
+              var tl = Object.keys(tables), join = tl.length > 1, cls = missing.length ? "broken" : join ? "remap" : "";
+              return '<div class="ts-view ' + cls + '"><b>' + esc(v.n) + "</b><span class='ts-mono'>(" + v.cols.join(", ") + ")</span><br>" +
+                (missing.length ? '<span class="ts-tag bad">BROKEN — ' + missing.join(", ") + " no longer exists</span>" : '<span class="ts-mono">= ' + (join ? tl.join(" ⋈ ") : tl[0]) + "</span> " + (join ? '<span class="ts-tag map">mapping redefined</span>' : '<span class="ts-tag ok">unchanged</span>')) + "</div>";
+            }).join("");
+            var lvHit = s.c ? s.c.lv : "";
+            document.getElementById("ts-levels").innerHTML =
+              '<div class="ts-lv' + (lvHit === "external" ? " hit" : "") + '"><h4>External level <small>applications / views</small></h4><div class="ts-views">' + viewHtml + "</div></div>" +
+              '<div class="ts-lv' + (lvHit === "conceptual" ? " hit" : "") + '"><h4>Conceptual level <small>tables, columns, constraints</small></h4><div class="ts-mono">' + Object.keys(m.tables).map(function (t) { return t + "(" + m.tables[t].join(", ") + ")"; }).join("<br>") + "</div></div>" +
+              '<div class="ts-lv' + (lvHit === "internal" ? " hit" : "") + '"><h4>Internal level <small>files, indexes, devices</small></h4><div class="ts-mono">' + m.internal.join("<br>") + "</div></div>";
+            var log = document.getElementById("ts-log");
+            if (!s.c) { log.innerHTML = hist.length ? "Original database. Press <b>Step ▸</b> to replay your changes one by one." : "Click a change above. Each one is added to the history; use the stepper to replay it."; return; }
+            var prev = S[i - 1].m, prevAvail = colsAvailable(prev), broken = m.views.filter(function (v) { return v.cols.some(function (c) { return !avail[c]; }); }).map(function (v) { return v.n; });
+            var newlyBroken = m.views.filter(function (v) { return v.cols.some(function (c) { return !avail[c]; }) && !v.cols.some(function (c) { return !prevAvail[c]; }); }).map(function (v) { return v.n; });
+            var msg = "<b>" + esc(s.c.t) + "</b> — a change at the <b>" + s.c.lv + "</b> level. ";
+            if (s.c.lv === "internal") msg += "Only the conceptual/internal mapping is updated; tables and every view are untouched — <b style='color:var(--ok)'>physical data independence</b>.";
+            else if (newlyBroken.length) msg += '<span class="ps-bad">' + newlyBroken.join(", ") + " must be rewritten: the data it shows no longer exists. Logical data independence has a limit.</span>";
+            else msg += "The external/conceptual mapping (the view definitions) absorbs it and every application keeps working — <b style='color:var(--ok)'>logical data independence</b>.";
+            log.innerHTML = "<b>Change " + i + ":</b> " + msg + (broken.length && !newlyBroken.length ? " (Still broken from earlier: " + broken.join(", ") + ".)" : "");
+          }
+          function buttons() {
+            document.getElementById("ts-btns").innerHTML = CH.map(function (c) { return '<button type="button" class="cs-btn" data-c="' + c.id + '"' + (hist.indexOf(c.id) >= 0 ? " disabled" : "") + ">" + (c.lv === "internal" ? "⚙ " : "📐 ") + esc(c.t) + "</button>"; }).join("") + '<button type="button" class="cs-btn" data-c="reset">⟲ Undo all</button>';
+          }
+          buttons();
+          st = new CS.Stepper(document.getElementById("ts-step"), { total: function () { return hist.length; }, render: render, speed: 1500 });
+          document.getElementById("ts-btns").addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b || b.disabled) return;
+            var id = b.getAttribute("data-c");
+            if (id === "reset") hist = []; else hist.push(id);
+            buttons(); st.go(hist.length);
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

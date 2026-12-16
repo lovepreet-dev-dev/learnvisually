@@ -308,8 +308,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "three-schema-architecture",
    "title": "Three-Schema Architecture",
-   "summary": "",
-   "built": false
+   "summary": "Apply physical and logical changes to a college database and see which mappings absorb them and which apps break.",
+   "built": true
   },
   {
    "subject": "dbms",
