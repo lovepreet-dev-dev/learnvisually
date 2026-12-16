@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Query Processing &amp; Join Cost — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="How a DBMS runs a join, made visual: count block reads for nested-loop, block nested-loop, indexed, merge and hash joins, watch the reads happen block by block, and see why the outer table matters — with every GATE question on join cost." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/query-processing-join-cost.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Query Processing &amp; Join Cost — DBMS | Learn Visually" />
+    <meta property="og:description" content="How a DBMS runs a join, made visual: count block reads for nested-loop, block nested-loop, indexed, merge and hash joins, watch the reads happen block by block, and see why the outer table matters — with every GATE question on join cost." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/query-processing-join-cost.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Query Processing &amp; Join Cost — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="How a DBMS runs a join, made visual: count block reads for nested-loop, block nested-loop, indexed, merge and hash joins, watch the reads happen block by block, and see why the outer table matters — with every GATE question on join cost." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217t"></script>
+    <script defer src="../../cs/data/pyq/dbms/query-processing-join-cost.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .qp-box { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.4; }
+      .qp-op { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+      .qp-b { font: 600 13px var(--body); } .qp-m { fill: var(--muted) !important; font-size: 12px; }
+      .qp-edge { stroke: var(--line-strong); stroke-width: 1.6; fill: none; }
+      .qp-blk { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .qp-blk.on { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2.4; }
+      .qp-blk.buf { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .qp-a { opacity: 0; animation: qpIn .5s ease forwards; }
+      @keyframes qpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .qp-a { animation: none; opacity: 1; } }
+      .qp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .qp-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .qp-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .qp-row input[type=number] { width: 6.5em; min-width: 0; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .qp-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .qp-tab th, .qp-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .qp-tab th { color: var(--muted); font-weight: 600; }
+      .qp-tab td.best { color: var(--ok); font-weight: 700; }
+      .qp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 10px 0; }
+      .qp-wrap svg { display: block; }
+      .qp-count { font: 700 1.2rem var(--mono); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="query-processing-join-cost">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 31</div>
+        <h1>Query Processing &amp; Join Cost</h1>
+        <p class="page-lead">The same SQL join can take a second or an hour depending on how the DBMS runs it. Count the disk reads of each join method yourself and see why the optimizer cares which table goes outside.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine matching two registers by hand</h2>
+            <div class="cs-story">
+              <p>A college clerk must match the fee register (400 students, 20 pages) with the course register (2000 entries, 80 pages). Method one: for each <i>student</i>, flip through all 80 course pages — 32,000 page turns.</p>
+              <p>Method two: take one fee page, flip through the 80 course pages once and match every student on that page in one pass — 20 × 80 = 1,600 page turns. Same answer, twenty times faster.</p>
+              <p>A DBMS faces exactly this choice for every join. Disk blocks are the pages, and the <b>query optimizer</b> picks the method with the fewest block reads.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="qp-hero" viewBox="0 0 680 230" role="img" aria-labelledby="qp-hero-t">
+                <title id="qp-hero-t">SQL goes to the parser, then the optimizer, which chooses between plans such as nested-loop join costing 32020 block reads and block nested-loop costing 1620, then the executor runs the cheapest plan.</title>
+              </svg>
+              <figcaption>SQL is <b>parsed</b>, the <b>optimizer</b> estimates the cost (mostly disk block reads) of different plans and picks the cheapest, and the <b>executor</b> runs it.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-join">
+            <h2>Lab — Count the block reads of every join method</h2>
+            <p>Enter the sizes of two tables and how many buffer blocks fit in memory. The table shows each method's cost with either table outside; the player below animates the reads for small sizes.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="qp-row">
+                <label>Example <select id="qp-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">GATE IT 2005: T1 2000 rec / 80 blk, T2 400 rec / 20 blk</option>
+                  <option value="1">More memory: same tables, 12 buffer blocks</option>
+                  <option value="2">Tiny tables to watch every read</option>
+                </select></label>
+              </div>
+              <div class="qp-row">
+                <label>Table R: records <input type="number" id="qp-rn" min="1" /></label>
+                <label>blocks <input type="number" id="qp-rb" min="1" /></label>
+              </div>
+              <div class="qp-row">
+                <label>Table S: records <input type="number" id="qp-sn" min="1" /></label>
+                <label>blocks <input type="number" id="qp-sb" min="1" /></label>
+              </div>
+              <div class="qp-row">
+                <label>Buffer blocks M <input type="number" id="qp-M" min="3" /></label>
+                <label>Index lookup cost (0 = no index) <input type="number" id="qp-ix" min="0" /></label>
+              </div>
+              <div class="cs-scroll"><table class="qp-tab" id="qp-tab"></table></div>
+              <p class="cs-log" id="qp-best"></p>
+              <h4 style="margin:18px 0 6px">Watch the reads (tables up to 6 blocks each)</h4>
+              <div class="qp-row">
+                <label>Method <select id="qp-kind" style="min-width:12em"><option value="tuple">Tuple nested-loop</option><option value="block">Block nested-loop</option></select></label>
+                <label>Outer <select id="qp-outer"><option value="R">R</option><option value="S">S</option></select></label>
+              </div>
+              <div id="qp-step"></div>
+              <div class="qp-wrap"><svg id="qp-svg" role="img" aria-label="Blocks being read"></svg></div>
+              <div class="cs-log" id="qp-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Steps of query processing</h3><p><b>Parse</b> and check the SQL → translate to relational algebra → <b>optimize</b> (choose an equivalent, cheaper plan) → <b>execute</b>.</p></div>
+              <div class="cs-idea"><h3>2 · Cost = block reads</h3><p>Reading a block from disk is thousands of times slower than CPU work, so plans are compared mainly by the number of blocks transferred (and disk seeks).</p></div>
+              <div class="cs-idea"><h3>3 · Tuple nested-loop</h3><p>For every outer <b>record</b>, scan the whole inner table: n<sub>outer</sub> × b<sub>inner</sub> + b<sub>outer</sub>. Put the table with fewer records outside.</p></div>
+              <div class="cs-idea"><h3>4 · Block nested-loop</h3><p>For every outer <b>block</b> (or chunk of M − 2 blocks), scan the inner table once: ⌈b<sub>outer</sub>/(M − 2)⌉ × b<sub>inner</sub> + b<sub>outer</sub>. Put the smaller table (in blocks) outside.</p></div>
+              <div class="cs-idea"><h3>5 · Indexed nested-loop</h3><p>If the inner table has an index on the join column, each outer record does one index lookup instead of a full scan: b<sub>outer</sub> + n<sub>outer</sub> × c.</p></div>
+              <div class="cs-idea"><h3>6 · Merge and hash joins</h3><p>Sort-merge: if both are sorted on the key, one pass each, b<sub>r</sub> + b<sub>s</sub>. Hash join: partition both by a hash of the key and join partition by partition, about 3(b<sub>r</sub> + b<sub>s</sub>). Equality joins only.</p></div>
+              <div class="cs-idea"><h3>7 · Heuristic rules</h3><p>Do selections and projections early (shrink tables before joining), join smaller results first, and use indexes when the condition is selective.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — GATE IT 2005</h3>
+            <div class="cs-story">
+              <p>T1: 2000 records, 80 blocks. T2: 400 records, 20 blocks. One buffer block each.</p>
+              <p>Tuple nested-loop: T1 outer 80 + 2000 × 20 = 40080; T2 outer 20 + 400 × 80 = <b>32020</b>. Block nested-loop: T2 outer 20 + 20 × 80 = <b>1620</b> (T1 outer 1680). Switching method saves 32020 − 1620 = 30400 block reads.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>SQL says <i>what</i> you want, not <i>how</i>. For a 5-table join there are dozens of join orders and several methods for each join; a bad choice can be a million times slower.</div>
+              <div><b>Practical use</b>Run <code>EXPLAIN</code> (or <code>EXPLAIN ANALYZE</code>) to see the plan; add an index or run <code>ANALYZE</code> to refresh statistics when the optimizer picks a slow plan.</div>
+              <div><b>In a real system</b>PostgreSQL chooses between nested loop, merge join and hash join using cost estimates from table statistics; MySQL 8 has nested-loop and (since 8.0.18) hash joins; Oracle and SQL Server offer all three plus hints. Their cost-based optimizers descend from IBM System R's dynamic-programming join ordering.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Using blocks where records are needed.</b> Tuple nested-loop multiplies outer <i>records</i> by inner <i>blocks</i>.</li>
+              <li><b>Putting the bigger table outside.</b> The outer table's size (records for tuple NLJ, blocks for block NLJ) multiplies the inner scan.</li>
+              <li><b>Forgetting to read the outer table itself</b> — the "+ b<sub>outer</sub>" term.</li>
+              <li><b>Thinking selectivity changes input reads.</b> It changes how many result rows are written, not how many input blocks are read (GATE 2014).</li>
+              <li><b>Using hash or merge join for a non-equality condition</b> such as R.a &lt; S.b — only nested-loop methods handle those.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Parse → optimize → execute; cost ≈ block reads.</li>
+              <li>Tuple NLJ: n<sub>o</sub>·b<sub>i</sub> + b<sub>o</sub>. Block NLJ: ⌈b<sub>o</sub>/(M − 2)⌉·b<sub>i</sub> + b<sub>o</sub>.</li>
+              <li>Indexed NLJ: b<sub>o</sub> + n<sub>o</sub>·c. Merge (sorted): b<sub>r</sub> + b<sub>s</sub>. Hash: ≈ 3(b<sub>r</sub> + b<sub>s</sub>).</li>
+              <li>Smaller table outside; push selections down; use indexes for selective conditions.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"R: 1000 records in 50 blocks; S: 500 records in 100 blocks; 1 buffer block each. Which outer table gives fewer block reads with block nested-loop join?","options":["R outer: 5050","S outer: 5100","R outer: 50050","Both the same"],"answer":0,"solution":["R outer: 50 + 50 × 100 = 5050. S outer: 100 + 100 × 50 = 5100. The table with fewer <b>blocks</b> goes outside: R."]},
+ {"exam":"Practice","label":"Practice","q":"Same R and S but tuple (record-at-a-time) nested-loop join. Which is better?","options":["R outer: 100050","S outer: 25100","Both 5050","R outer: 5050"],"answer":1,"solution":["R outer: 50 + 1000 × 100 = 100050. S outer: 100 + 500 × 50 = 25100. Fewer <b>records</b> outside: S."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which SQL command shows the execution plan chosen by the optimizer?","options":["DESCRIBE","EXPLAIN","SHOW PLAN","TRACE"],"answer":1,"solution":["<b>EXPLAIN</b> (PostgreSQL, MySQL; EXPLAIN PLAN in Oracle) prints the chosen plan and its estimated cost."]},
+ {"exam":"Practice","label":"Practice","q":"Which join method can evaluate R ⋈<sub>R.a &lt; S.b</sub> S?","options":["Hash join","Merge join only","Nested-loop join","None"],"answer":2,"solution":["Hash and merge joins rely on equality of keys. A general condition like R.a &lt; S.b needs a nested-loop join (tuple or block)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        // r = outer candidate 1, s = outer candidate 2; n = records, b = blocks
+        function joinCosts(R, S, M, idxCost) {
+          var out = [];
+          function both(name, f, note) {
+            var a = f(R, S), b = f(S, R);
+            out.push({ name: name, rOuter: a, sOuter: b, best: Math.min(a, b), bestOuter: a <= b ? R.name : S.name, note: note });
+          }
+          both("Tuple nested-loop", function (o, i) { return o.n * i.b + o.b; }, "for every outer record, read the whole inner table");
+          both("Block nested-loop", function (o, i) { return Math.ceil(o.b / Math.max(1, M - 2)) * i.b + o.b; }, "for every chunk of " + Math.max(1, M - 2) + " outer block" + (M - 2 === 1 ? "" : "s") + ", read the inner table once");
+          if (idxCost > 0) both("Indexed nested-loop", function (o, i) { return o.b + o.n * idxCost; }, "for every outer record, one index lookup on the inner (" + idxCost + " block reads)");
+          out.push({ name: "Merge join (both already sorted)", rOuter: R.b + S.b, sOuter: R.b + S.b, best: R.b + S.b, bestOuter: "—", note: "read each table once, in step" });
+          var okHash = M * M > Math.min(R.b, S.b);
+          out.push({ name: "Hash join (no recursive partitioning)", rOuter: 3 * (R.b + S.b), sOuter: 3 * (R.b + S.b), best: 3 * (R.b + S.b), bestOuter: "—", infeasible: !okHash, note: okHash ? "partition both (read + write), then read the partitions back" : "needs more memory: roughly M² &gt; blocks of the smaller table (" + Math.min(R.b, S.b) + "), but M² = " + M * M });
+          return out;
+        }
+        // block-read trace for small tables: kind = "tuple" | "block"
+        function trace(O, I, kind, M) {
+          var ev = [], perBlk = Math.ceil(O.n / O.b), chunk = Math.max(1, M - 2), reads = 0;
+          if (kind === "tuple") {
+            for (var ob = 0; ob < O.b; ob++) {
+              ev.push({ outer: ob, inner: null, reads: ++reads, msg: "Read outer block " + (ob + 1) + " of " + O.name + "." });
+              var recs = Math.min(perBlk, O.n - ob * perBlk);
+              for (var t = 0; t < recs; t++) for (var ib = 0; ib < I.b; ib++) ev.push({ outer: ob, rec: t, inner: ib, reads: ++reads, msg: "Outer record " + (ob * perBlk + t + 1) + ": read inner block " + (ib + 1) + " of " + I.name + " and compare." });
+            }
+          } else {
+            for (var c = 0; c < O.b; c += chunk) {
+              var hi = Math.min(O.b, c + chunk);
+              for (var ob2 = c; ob2 < hi; ob2++) ev.push({ outer: ob2, inner: null, chunk: [c, hi - 1], reads: ++reads, msg: "Read outer block " + (ob2 + 1) + " into the buffer" + (hi - c > 1 ? " (chunk " + (c + 1) + "–" + hi + ")" : "") + "." });
+              for (var ib2 = 0; ib2 < I.b; ib2++) ev.push({ outer: null, chunk: [c, hi - 1], inner: ib2, reads: ++reads, msg: "Read inner block " + (ib2 + 1) + " once and compare it with every record of outer " + (hi - c > 1 ? "blocks " + (c + 1) + "–" + hi : "block " + hi) + "." });
+            }
+          }
+          return ev;
+        }
+        // ENGINE END
+        var api = { joinCosts: joinCosts, trace: trace };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var g = "", st = [["SQL", 20], ["Parser", 140], ["Optimizer", 270], ["Executor", 520]];
+            st.forEach(function (s, i) { g += '<g class="qp-a" style="animation-delay:' + (i * 0.3) + 's"><rect x="' + s[1] + '" y="40" width="' + (i === 2 ? 150 : 100) + '" height="44" rx="10" class="' + (i === 2 ? "qp-op" : "qp-box") + '"/><text x="' + (s[1] + (i === 2 ? 75 : 50)) + '" y="67" text-anchor="middle" class="qp-b">' + s[0] + "</text></g>"; if (i) g += '<path d="M' + (st[i - 1][1] + (i - 1 === 2 ? 150 : 100)) + ' 62 L' + s[1] + ' 62" class="qp-edge"/>'; });
+            g += '<g class="qp-a" style="animation-delay:1.2s"><rect x="230" y="120" width="230" height="36" rx="8" class="qp-box"/><text x="345" y="143" text-anchor="middle" class="qp-b">nested-loop: 32,020 reads</text></g>';
+            g += '<g class="qp-a" style="animation-delay:1.6s"><rect x="230" y="166" width="230" height="36" rx="8" class="qp-op"/><text x="345" y="189" text-anchor="middle" class="qp-b">block nested-loop: 1,620 reads ✓</text></g>';
+            g += '<path d="M345 84 L345 120" class="qp-edge" style="stroke-dasharray:4 3"/><path d="M460 184 C 520 184 540 120 570 84" class="qp-edge" style="stroke:var(--ok)"/>';
+            g += '<text x="20" y="215" class="qp-m">The optimizer estimates every candidate plan and hands the cheapest to the executor.</text>';
+            $("qp-hero").innerHTML += g;
+          })();
+
+          var PRE = [[2000, 80, 400, 20, 3, 0], [2000, 80, 400, 20, 12, 3], [4, 2, 6, 3, 3, 0]];
+          function vals() { return { R: { name: "R", n: +$("qp-rn").value, b: +$("qp-rb").value }, S: { name: "S", n: +$("qp-sn").value, b: +$("qp-sb").value }, M: +$("qp-M").value, ix: +$("qp-ix").value }; }
+          function table() {
+            var v = vals();
+            if (!(v.R.n > 0 && v.R.b > 0 && v.S.n > 0 && v.S.b > 0 && v.M >= 3 && v.ix >= 0) || v.R.b > v.R.n || v.S.b > v.S.n) { $("qp-tab").innerHTML = ""; $("qp-best").innerHTML = "Give positive sizes (blocks ≤ records, M ≥ 3)."; return; }
+            var c = joinCosts(v.R, v.S, v.M, v.ix), best = c.filter(function (x) { return x.name.indexOf("Merge") < 0 && !x.infeasible; }).reduce(function (a, x) { return x.best < a.best ? x : a; });
+            $("qp-tab").innerHTML = "<tr><th>Method</th><th>R outer</th><th>S outer</th><th>Idea</th></tr>" + c.map(function (x) {
+              return "<tr" + (x.infeasible ? ' style="opacity:.55"' : "") + "><td>" + x.name + '</td><td class="' + (x.bestOuter === "R" ? "best" : "") + '">' + x.rOuter.toLocaleString("en-IN") + '</td><td class="' + (x.bestOuter === "S" ? "best" : "") + '">' + x.sOuter.toLocaleString("en-IN") + "</td><td>" + x.note + "</td></tr>";
+            }).join("");
+            $("qp-best").innerHTML = "Cheapest method that works without sorted input: <b>" + best.name + "</b> with " + (best.bestOuter === "—" ? "" : best.bestOuter + " outside, ") + "<b>" + best.best.toLocaleString("en-IN") + "</b> block reads. (Merge join assumes both tables are already sorted on the join key.)";
+          }
+          var T = null, st;
+          function buildTrace() {
+            var v = vals(), O = $("qp-outer").value === "R" ? v.R : v.S, I = O === v.R ? v.S : v.R;
+            if (O.b > 6 || I.b > 6 || O.n > 30 || !(O.b > 0 && I.b > 0)) { T = null; st.reset(); return; }
+            T = { O: O, I: I, ev: trace(O, I, $("qp-kind").value, v.M), M: v.M };
+            st.reset();
+          }
+          function render(k) {
+            var svg = $("qp-svg");
+            if (!T) { svg.innerHTML = ""; svg.setAttribute("width", 0); $("qp-log").innerHTML = "The player shows tables of up to 6 blocks (and 30 records) each — try the \"Tiny tables\" example."; return; }
+            var e = k ? T.ev[k - 1] : null, W = 140 + Math.max(T.O.b, T.I.b) * 62, H = 160;
+            var g = '<text x="10" y="44" class="qp-b">outer ' + T.O.name + "</text>" + '<text x="10" y="118" class="qp-b">inner ' + T.I.name + "</text>";
+            for (var i = 0; i < T.O.b; i++) { var on = e && e.outer === i, buf = e && e.chunk && i >= e.chunk[0] && i <= e.chunk[1]; g += '<rect x="' + (110 + i * 62) + '" y="20" width="54" height="40" rx="6" class="qp-blk' + (on ? " on" : buf ? " buf" : "") + '"/><text x="' + (137 + i * 62) + '" y="45" text-anchor="middle" class="qp-m">blk ' + (i + 1) + "</text>"; }
+            for (var j = 0; j < T.I.b; j++) { var on2 = e && e.inner === j; g += '<rect x="' + (110 + j * 62) + '" y="94" width="54" height="40" rx="6" class="qp-blk' + (on2 ? " on" : "") + '"/><text x="' + (137 + j * 62) + '" y="119" text-anchor="middle" class="qp-m">blk ' + (j + 1) + "</text>"; }
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+            $("qp-log").innerHTML = (k ? "<b>Read #" + e.reads + ":</b> " + e.msg : "Press <b>Step ▸</b>: every step is one block read.") + ' <span class="qp-count">' + (k ? e.reads : 0) + " / " + T.ev.length + "</span>";
+          }
+          st = new CS.Stepper($("qp-step"), { total: function () { return T ? T.ev.length : 0; }, render: render, speed: 500 });
+          function load(i) { var p = PRE[i]; ["qp-rn", "qp-rb", "qp-sn", "qp-sb", "qp-M", "qp-ix"].forEach(function (id, j) { $(id).value = p[j]; }); table(); buildTrace(); }
+          ["qp-rn", "qp-rb", "qp-sn", "qp-sb", "qp-M", "qp-ix"].forEach(function (id) { $(id).addEventListener("input", function () { table(); buildTrace(); }); });
+          ["qp-kind", "qp-outer"].forEach(function (id) { $(id).addEventListener("change", buildTrace); });
+          $("qp-pre").addEventListener("change", function () { load(+this.value); });
+          load(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

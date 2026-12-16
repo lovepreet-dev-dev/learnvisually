@@ -511,8 +511,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "query-processing-join-cost",
    "title": "Query Processing & Join Cost",
-   "summary": "",
-   "built": false
+   "summary": "Count block reads for nested-loop, block nested-loop, indexed, merge and hash joins with either table outside, and watch the reads block by block.",
+   "built": true
   },
   {
    "subject": "algo",
