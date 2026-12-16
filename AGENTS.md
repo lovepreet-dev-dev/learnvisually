@@ -79,8 +79,16 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   recurrences-master-theorem built (R6 used 4 parallel helper agents briefed by TASK FOLDER/AGENT-BRIEF.md; the
   coordinator checked each page in the Claude Browser — lab steps, PYQ card count = bank + inline, console clean — then
   updated catalog/sitemap/roadmap and committed). GATE PYQ banks (cs/data/pyq/) now on 33/36 OS pages. 53 of 129 pages built.
-- Next: toc/dfa-design page (its bank file already exists), dbms/tuple-relational-calculus, sql-subqueries, sql-nulls-views;
-  OS backfill for page-replacement, file-systems, disk-scheduling (see cs/ROADMAP.md).
+- R7 (2026-12-16 evening): 9 pages — toc/dfa-design (pattern → built → Moore-minimised DFA, brute-force check),
+  dbms/tuple-relational-calculus (own TRC parser + row-by-row evaluator with ∃/∀ trace, unsafe-query detection),
+  sql-subqueries and sql-nulls-views (generated with TASK FOLDER/pyq/dbms-sql-kit/gen.py + MiniSQL; frags saved in the kit),
+  functional-dependencies-closure, candidate-keys, minimal-cover-equivalence, normal-forms, lossless-dependency-preserving
+  (inline FD engines: closure, smallest-first key search, minimal cover, per-FD NF classification + partial-dependency
+  scan, chase tableau + preservation test). Every engine was run in node against the notes / fdlib.py / GATE answers first.
+  The FD-family PYQ split is recorded in TASK FOLDER/pyq/assign-dbms.md. 62 of 129 pages built.
+- Next: dbms/transactions-acid … isolation-levels-mvcc (dbms4 notes; GATE pool not yet sorted for these), then
+  indexing/hashing; OS backfill for page-replacement, file-systems, disk-scheduling (see cs/ROADMAP.md).
+- Skipped PYQ: GATE 2002 "which test identifies the BCNF vs the 3NF decomposition" (pool key 'lossless-join' is disputed).
 - Open: `<pre>` code inside PYQ cards can widen the page on phones; some pages fix it locally
   (`.pyq-q pre { white-space: pre-wrap }`, `#pyq .pyq-card * { min-width: 0 }`) — move into cs.css with a version bump.
 - PYQ honesty notes: questions whose year I'm not sure of are labelled "GATE CS (year not verified)" or carry no year;
@@ -97,6 +105,9 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - R2 pages: `node --check` on extracted inline scripts; opened in the Claude Browser at localhost:4173 —
   labs stepped to the end with numbers compared to the notes' worked examples / GATE answers, PYQ options and
   solutions clicked, dark theme screenshot, 375 px width has no horizontal overflow, console clean.
+- R7 pages: node --check on extracted inline JS + bank files; Claude Browser at localhost:4173 — every preset stepped to
+  the end and its result read back and compared, PYQ card count = bank + inline, PYQ option/NAT feedback clicked on some
+  pages, dark theme + 375 px (scrollWidth 375) with screenshots, console clean (one NF-page crash found and fixed this way).
 - Not checked: real phones/Safari; keyboard-only use beyond ←/→ in labs; AdSense rendering.
 - Page conventions: each topic page = hero + "Imagine" story + one SVG picture + 1–2 labs (CS.Stepper) +
   idea cards + why/practical/real-system box + common mistakes (incl. notebook corrections) + recap + PYQs last.
