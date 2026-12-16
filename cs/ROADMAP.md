@@ -48,10 +48,10 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (d2169c4) dbms/weak-entity-er-to-tables — Weak Entities & ER to Tables (dbms1)
 - [x] (0da5cfc) dbms/relational-model-keys — Relational Model & Keys (dbms2)
 - [x] (6ca57b5) dbms/foreign-keys-integrity — Foreign Keys & Integrity (dbms2)
-- [ ] dbms/relational-algebra — Relational Algebra (dbms3)
+- [x] (3ce2806) dbms/relational-algebra — Relational Algebra (dbms3)
 - [ ] dbms/joins-division — Joins & Division (dbms3)
 - [ ] dbms/tuple-relational-calculus — Tuple Relational Calculus (syllabus)
-- [ ] dbms/sql-basics — SQL Basics (dbms3)
+- [x] (1055da3) dbms/sql-basics — SQL Basics (dbms3)
 - [ ] dbms/sql-joins — SQL Joins (dbms3)
 - [ ] dbms/sql-group-by-having — GROUP BY & HAVING (dbms3)
 - [ ] dbms/sql-subqueries — SQL Subqueries (dbms3)
@@ -73,7 +73,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [ ] dbms/hashing — Hashing (syllabus)
 
 ## Algorithms
-- [ ] algo/asymptotic-notation — Asymptotic Notation (algo1)
+- [x] (403f9a5) algo/asymptotic-notation — Asymptotic Notation (algo1)
 - [ ] algo/loop-analysis — Loop Analysis (algo1)
 - [ ] algo/recurrences-master-theorem — Recurrences & Master Theorem (algo1)
 - [ ] algo/simple-sorts — Bubble, Selection & Insertion Sort (algo2)
@@ -110,7 +110,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [ ] ds/avl-trees — AVL Trees (syllabus, GATE PYQs)
 
 ## Theory of Computation
-- [ ] toc/strings-languages — Strings & Languages (toc1)
+- [x] (da80ff9) toc/strings-languages — Strings & Languages (toc1)
 - [ ] toc/dfa-basics — DFA Basics (toc1)
 - [ ] toc/dfa-design — DFA Design (toc1)
 - [ ] toc/dfa-product-minimization — DFA Product & Minimization (toc1)
@@ -147,7 +147,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 
 ## PYQ backfill (user 2026-12-16: every page carries ALL its topic's PYQs from the internet bank)
 Built pages that still have only notes/practice PYQs — add cs/data/pyq/<subject>/<slug>.js (see TASK FOLDER/pyq/README.md) and the script tag:
-- [ ] all 36 OS pages (≈265 GATE questions in the pool; also fix labels "GATE CS (year not verified)" in os/io-dma and os/deadlock-detection-recovery and check the three "GATE CS 2004" labels in os/io-dma, os/threads, os/file-systems against the pool)
+- [~] OS pages: 19 done (kernel-shell … semaphores, in roadmap order); next = classic-sync-problems … io-dma (kit + id assignment in TASK FOLDER/pyq/os-backfill-kit/: assign.py, build.py, editpage.py). Label fixes still open: io-dma "year not verified" = GATE CS 2005 (id 4076), deadlock-detection-recovery = GATE CS 2007 (id 7370), threads "GATE CS 2004" = GATE IT 2004 (id 3764). Was: all 36 OS pages (≈265 GATE questions in the pool; also fix labels "GATE CS (year not verified)" in os/io-dma and os/deadlock-detection-recovery and check the three "GATE CS 2004" labels in os/io-dma, os/threads, os/file-systems against the pool)
 - [ ] dbms/dbms-vs-file-system, dbms/three-schema-architecture (few GATE Qs exist — check)
 - [x] dbms/er-model, dbms/relationships-cardinality, dbms/weak-entity-er-to-tables, dbms/relational-model-keys (209f239, 0da5cfc)
 
@@ -159,3 +159,4 @@ Built pages that still have only notes/practice PYQs — add cs/data/pyq/<subjec
 - 2026-12-16 08:20 · R4 · 25 pages built (21 OS + 4 DBMS): OS race-condition-critical-section … io-dma (all 36 OS topics now done) + DBMS dbms-vs-file-system, three-schema-architecture, er-model, relationships-cardinality; new shared `cs/assets/sync-lab.js` (two-process sync lab + state-space checker) · checks per page: node --check on extracted inline JS, every lab engine first run in node against the notes / GATE answers, then headless Chrome over CDP (Claude Browser was refused in this unattended run): controls clicked, steppers run to the end, results read back, PYQ option clicked, console errors collected (none), 375 px overflow 0, light/dark/mobile screenshots looked at and layout bugs fixed · decisions: PYQ years only where the notes or I were sure; uncertain years shown as "GATE CS (year not verified)" (DMA-interrupt gain, detection 5-units question) or no year (3-process K-instances question: notes say 2014, may be 2018); GATE 2015 SSTF-vs-SCAN skipped (answer key depends on track 99 vs 100); syllabus-only pages (threads … io-dma, DBMS 1–4) use practice questions where no paper is certain · stopped at 84 % of the 5h window to leave margin; next = dbms/weak-entity-er-to-tables · 5h usage 84% · pushed no (no push-ok.txt)
 - 2026-12-16 09:06 · R5 · 0 pages · gate passed at 92% of the 5h window, but one page cannot fit in the last 3% before the 95% stop, so nothing started (window resets ~12:00 IST); next = dbms/weak-entity-er-to-tables · 5h usage 92% · pushed no (no push-ok.txt)
 - 2026-12-16 09:55 · R5b (user said use the window up to 100%) · 1 page: dbms/weak-entity-er-to-tables (editable ER DSL → tables converter; presets give 3/3/3/6 tables, matching the notes for GATE linked Qs, GATE 2004, UGC NET Jan 2017, notebook p.33) · checks: node --check on inline JS + catalog, Claude Browser: stepper run to the end, error messages on a bad model, PYQ answer + solution, dark theme, 375 px (select overflow fixed → scrollWidth 375), console clean · GATE linked weak-entity Qs labelled 'year not verified' · stopped at 98% of the 5h window; next = dbms/relational-model-keys · pushed no (no push-ok.txt)
+- 2026-12-16 10:40 · R5c (user present: internet PYQs + 'run multiple agents') · built: relational-model-keys, foreign-keys-integrity (me); relational-algebra, sql-basics, toc/strings-languages, algo/asymptotic-notation (agents, checked by me in the Claude Browser: cards render, lab steps, console clean); OS PYQ bank backfill 19/36 pages; GATE CS 1996–2026 + IT 2004–08 bulk-downloaded from GfG year-wise quizzes into TASK FOLDER/pyq (GATE Overflow is Cloudflare-blocked); per-subject id assignments saved in pyq/assign-*.md · 5 parallel agents used the 5h window 22%→96% in ~15 min (≈ one page each) · next: OS backfill rest, dbms/joins-division, toc/dfa-basics, algo/loop-analysis, sql-joins · pushed no (no push-ok.txt)

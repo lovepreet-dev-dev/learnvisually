@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/race-condition-critical-section.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
@@ -211,7 +212,6 @@
             <p>Every numerical answer below was checked by trying all interleavings (the same explorer as in the lab).</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2013","q":"A shared variable x, initialized to zero, is operated on by four concurrent processes W, X, Y, Z. Each of W and X reads x from memory, increments it by one, stores it to memory and terminates. Each of Y and Z reads x, decrements it by two, stores it and terminates. Each process invokes P (wait) on a counting semaphore S before reading x and V (signal) on S after storing x. S is initialized to two. What is the maximum possible value of x after all processes complete?","options":["−2","−1","1","2"],"answer":3,"solution":["S = 2 lets two processes be inside at the same time, so updates can be lost.","W does P(S) and reads x = 0 (its register will hold 1). Y runs completely: x = −2. Z runs completely: x = −4. W now stores 1 — both decrements are lost.","X then reads 1 and stores <b>2</b>. No order gives more (checked over all interleavings). Load the GATE 2013 example in the lab and press <i>Replay an order giving the maximum</i>."]},
  {"exam":"Practice","label":"Practice (from the notes)","q":"Shared A = 7. P1: R1 = A; R1 = R1 + 1; A = R1. P2: R2 = A; R2 = R2 − 1; A = R2. P1 is preempted after its second step, P2 runs to completion, then P1 finishes. Final value of A?","options":["6","7","8","9"],"answer":2,"solution":["P1's register holds 8 when it is preempted. P2 reads 7, writes 6.","P1 resumes and writes its register: A = <b>8</b>. P2's update is lost. (The notebook's \"6\" was a slip.)"]},
  {"exam":"Practice","label":"Practice","q":"In the same A = 7 example, which set contains every final value that some interleaving can produce?","options":["{7}","{6, 8}","{6, 7, 8}","{5, 6, 7, 8, 9}"],"answer":2,"solution":["Serial orders give 7; P2's update lost gives 8; P1's update lost gives 6.","The lab's explorer lists exactly 6, 7 and 8 over all 20 step orders."]},
  {"exam":"Practice","label":"Practice","q":"Two threads each run count++ five times on a shared count = 0 with no synchronization (count++ = load, add, store). What is the smallest possible final value?","options":["0","1","2","5"],"answer":2,"solution":["Trick order: T1 loads 0 and stops. T2 does 4 full increments (count = 4). T1 stores 1. T2 loads 1 and stops. T1 does its last 4 increments (count = 5). T2 stores 2.","So the minimum is <b>2</b> (the explorer confirms 2 … 10 are all possible)."]},

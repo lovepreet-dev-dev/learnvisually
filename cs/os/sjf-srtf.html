@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/sjf-srtf.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <script defer src="../../cs/assets/sched.js?v=20261216e"></script>
     <style>
@@ -153,12 +154,6 @@
             <p>Tap an option to check it. Every numerical answer is recomputed by this page's engine (load the matching preset in Lab 1 to watch it).</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2014","q":"An operating system uses SRTF scheduling. P1 (AT 0, BT 12), P2 (AT 2, BT 4), P3 (AT 3, BT 6), P4 (AT 8, BT 5). The average waiting time (in ms) of the processes is ____.","options":["4.5","5.0","5.5","6.5"],"answer":2,"solution":["Gantt: P1 0–2, P2 2–6, P3 6–12, P4 12–17, P1 17–27.","WT = 15, 0, 3, 4 → 22 / 4 = <b>5.5</b>."]},
- {"exam":"GATE CS","label":"GATE CS 2016","q":"Preemptive shortest remaining time first scheduling: P1 (AT 0, BT 10), P2 (AT 3, BT 6), P3 (AT 7, BT 1), P4 (AT 8, BT 3). The average turnaround time (in ms) is ____.","options":["7.75","8.25","8.75","9.50"],"answer":1,"solution":["Gantt: P1 0–3, P2 3–7, P3 7–8, P2 8–10, P4 10–13, P1 13–20.","TAT = 20, 7, 1, 5 → 33 / 4 = <b>8.25</b>."]},
- {"exam":"GATE CS","label":"GATE CS 2017","q":"Preemptive SRTF: P1 (AT 0, BT 7), P2 (AT 3, BT 3), P3 (AT 5, BT 5), P4 (AT 6, BT 2). The average waiting time across all processes is ____.","options":["2.5","3","3.5","4"],"answer":1,"solution":["Gantt: P1 0–3, P2 3–6, P4 6–8, P1 8–12, P3 12–17.","WT = 5, 0, 7, 0 → 12 / 4 = <b>3</b>."]},
- {"exam":"GATE CS","label":"GATE CS 2015","q":"A (AT 0, BT 3), B (AT 1, BT 6), C (AT 4, BT 4), D (AT 6, BT 2). Which gives the lowest average turnaround time?","options":["FCFS","Non-preemptive SJF","Shortest Remaining Time","Round Robin, quantum 2"],"answer":2,"solution":["Avg TAT: FCFS 7.25, SJF 6.75, <b>SRT 6.25</b>, RR(2) 8.25."]},
- {"exam":"GATE CS","label":"GATE CS 2006","q":"Three processes with ids 0, 1, 2 have CPU bursts 2, 4 and 8, all arriving at time 0. Scheduling is Longest Remaining Time First (LRTF), ties broken in favour of the lowest process id. The average turnaround time is","options":["13","14","15","16"],"answer":0,"solution":["LRTF keeps switching to whichever has the most left; the three end up finishing at t = 12, 13 and 14 (P0, P1, P2).","Average TAT = (12 + 13 + 14) / 3 = <b>13</b>. Choose LRTF in Lab 1 with bursts 2, 4, 8 to watch it."]},
- {"exam":"GATE CS","label":"GATE CS 2010","q":"Which statements are true? I. SRTF scheduling may cause starvation. II. Preemptive scheduling may cause starvation. III. Round robin is better than FCFS in terms of response time.","options":["I only","I and III only","II and III only","I, II and III"],"answer":3,"solution":["A long job under SRTF can lose to new short jobs forever (I, II). RR gives quicker first response than FCFS (III)."]},
  {"exam":"Practice","label":"Practice","q":"Exponential averaging with α = 0.5 and τ₀ = 10. The first actual burst is 6. What is the predicted next burst τ₁?","options":["6","8","10","16"],"answer":1,"solution":["τ₁ = α·t₀ + (1 − α)·τ₀ = 0.5 × 6 + 0.5 × 10 = <b>8</b>. (Lab 2's first row shows the same.)"]},
  {"exam":"Practice","label":"Practice (from the notes)","q":"P1 (AT 0, BT 6), P2 (1, 4), P3 (2, 1), P4 (3, 2), P5 (4, 1), P6 (5, 3). Average waiting time under SRTF is","options":["3.33","4.83","6.50","5.00"],"answer":0,"solution":["SRTF Gantt: P1 0–1, P2 1–2, P3 2–3, P4 3–5, P5 5–6, P2 6–9, P6 9–12, P1 12–17.","WT = 11, 4, 0, 0, 1, 4 = 20 → 20 / 6 ≈ <b>3.33</b>. (SJF gives 4.83, FCFS 6.50.)"]},
  {"exam":"Practice","label":"Bank SO IT style","q":"Which scheduling algorithm gives the minimum average waiting time for a given set of processes (all known in advance)?","options":["FCFS","Round Robin","Shortest Job First","Priority"],"answer":2,"solution":["SJF (and its preemptive form SRTF) minimise average waiting time."]}

@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/user-mode-kernel-mode.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
@@ -216,7 +217,6 @@
             <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2011","q":"Let the time taken to switch between user mode and kernel mode be t1, and the time taken to switch between two processes be t2. Which of the following is TRUE?","options":["t1 &gt; t2","t1 = t2","t1 &lt; t2","Nothing can be said about the relation between t1 and t2"],"answer":2,"solution":["A process (context) switch is done by the kernel, so it already contains a user → kernel mode switch.","On top of that it saves the old process's PCB and loads the new one.","So t1 &lt; t2."]},
  {"exam":"GATE CS","label":"GATE CS 2001","q":"A CPU has two modes — privileged and non-privileged. In order to change the mode from privileged to non-privileged,","options":["a hardware interrupt is needed","a software interrupt is needed","a privileged instruction (which does not generate an interrupt) is needed","a non-privileged instruction (which does not generate an interrupt) is needed"],"answer":2,"solution":["Going <i>down</i> into privileged mode needs an interrupt or trap.","Going <i>back up</i> to user mode is done by the kernel itself with a special instruction (return-from-trap / iret / sysret).","That instruction must be privileged — otherwise any user program could fiddle with the mode — and it does not raise an interrupt."]},
  {"exam":"Practice","label":"Practice","q":"Which of these instructions may run in <b>user mode</b>?","options":["Set the value of the timer","Read the clock","Disable interrupts","Clear all of memory"],"answer":1,"solution":["Reading the clock cannot hurt anyone, so it is non-privileged.","Setting the timer (could stop the OS from ever getting the CPU back), disabling interrupts and clearing memory are privileged."]},
  {"exam":"Practice","label":"Practice","q":"A user-mode program executes a privileged instruction. What happens?","options":["The instruction runs normally","The CPU switches to kernel mode and runs it for the program","The hardware does not execute it and traps to the OS as an illegal instruction","The computer reboots"],"answer":2,"solution":["The CPU checks the mode bit before a privileged instruction.","In user mode it refuses and raises an exception; the kernel then usually terminates the program."]},

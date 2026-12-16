@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/hardware-sync-tsl.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <script defer src="../../cs/assets/sync-lab.js?v=20261216h"></script>
     <style>
@@ -176,8 +177,6 @@
             <p>Both GATE answers were re-checked with the lab's state-space checker.</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2009","q":"enter_CS(X) { while (test-and-set(X)); } and leave_CS(X) { X = 0; }, with X initialized to 0. Statements: I. The solution is deadlock-free. II. It is starvation-free. III. Processes enter the CS in FIFO order. IV. More than one process can enter the CS at the same time. Which are TRUE?","options":["I only","I and II","II and III","IV only"],"answer":0,"solution":["Test-and-set gives mutual exclusion (IV false) and someone always wins when the CS is free (I true).","A process can leave and re-grab the lock repeatedly while another keeps losing → not starvation-free (II false), and there is no queue, so no FIFO order (III false).","Answer: <b>I only</b>. In Lab 1 pick Test-and-Set: ME ✓, progress ✓, bounded waiting ✗."]},
- {"exam":"GATE CS","label":"GATE CS 2012","q":"Fetch_And_Add(X, i) atomically reads X, adds i to it and returns the old value. A busy-wait lock uses an unsigned shared L, initially 0 (0 = available): AcquireLock(L) { while (Fetch_And_Add(L, 1)) L = 1; } ReleaseLock(L) { L = 0; } This implementation","options":["fails as L can overflow","fails as L can take on a non-zero value when the lock is actually available","works correctly but may starve some processes","works correctly without starvation"],"answer":1,"solution":["P1: FAA returns 0 → P1 is inside (L = 1). P2: FAA returns 1 → P2 is about to run L = 1.","P1 releases: L = 0. Now P2 runs L = 1 — the lock is free but L ≠ 0, so P2's next FAA returns 1 and it keeps spinning; any newcomer is stuck too.","Answer <b>(B)</b>. In Lab 1 pick the GATE 2012 lock and check: progress ✗ with the exact order."]},
  {"exam":"Practice","label":"Practice","q":"Test-and-Set(&lock) atomically","options":["sets lock to true and returns true","returns the old value of lock and sets lock to true","returns the old value and sets lock to false","swaps lock with a local variable"],"answer":1,"solution":["It returns the <b>old</b> value and always leaves <b>true</b> behind. Old value false → you got the lock."]},
  {"exam":"Practice","label":"Practice","q":"Why is disabling interrupts not a good critical-section solution on a multiprocessor?","options":["It is too slow","It only stops context switches on the current CPU; other CPUs can still enter","It causes deadlock","It needs a semaphore"],"answer":1,"solution":["Interrupts are per CPU. Another core keeps running and can enter the same CS. (It is also privileged — user programs can't use it.)"]},
  {"exam":"Practice","label":"Practice","q":"Which requirement does a simple test-and-set spinlock NOT guarantee?","options":["Mutual exclusion","Progress","Bounded waiting","Freedom from deadlock"],"answer":2,"solution":["The lucky process can re-acquire the lock again and again; the checker finds such an order. A ticket lock (FIFO) fixes it."]},

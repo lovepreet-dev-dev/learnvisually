@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/process-states-schedulers.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
@@ -184,8 +185,6 @@
             <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2015 (Set 3)","q":"The maximum number of processes that can be in the <b>Ready</b> state for a computer system with n CPUs is","options":["n","n²","2ⁿ","Independent of n"],"answer":3,"solution":["Only the Running state is limited by the number of CPUs (at most n running).","The ready queue can hold any number of processes — it depends on memory and OS limits, not on n."]},
- {"exam":"GATE CS","label":"GATE CS 2020","q":"Consider the following statements about process state transitions for a system using <b>preemptive</b> scheduling.<br>I. A running process can move to ready state.<br>II. A ready process can move to running state.<br>III. A blocked process can move to running state.<br>IV. A blocked process can move to ready state.<br>Which of the above statements are TRUE?","options":["I, II and III only","II and III only","I, II and IV only","I, II, III and IV"],"answer":2,"solution":["I — yes, that is preemption. II — yes, dispatch. IV — yes, when its I/O or event completes.","III — no: a blocked process always goes to Ready first, never straight to Running."]},
  {"exam":"ISRO","label":"ISRO Scientist/Engineer CS 2023","q":"Match the schedulers (i) Long-term (ii) Medium-term (iii) Short-term with (P) must be very fast (Q) controls the degree of multiprogramming (R) swapping.","options":["i–Q, ii–R, iii–P","i–P, ii–R, iii–Q","i–R, ii–Q, iii–P","i–Q, ii–P, iii–R"],"answer":0,"solution":["Long-term admits processes → controls degree of multiprogramming (Q).","Medium-term swaps processes out and in (R).","Short-term runs every few ms → must be very fast (P).","(The matching is from the paper; the option lines here are re-created.)"]},
  {"exam":"Practice","label":"Practice","q":"Which of these state changes is/are initiated by the process itself?","options":["Ready → Running","Running → Ready","Running → Blocked","New → Ready"],"answer":2,"solution":["The process itself asks for I/O (Running → Blocked) or exits (Running → Terminated).","Ready → Running (dispatch), Running → Ready (preemption) and New → Ready (admission) are done by the OS."]},
  {"exam":"Practice","label":"Practice","q":"A system has 10 processes and 4 CPUs. What is the maximum number of processes that can be in the Running state and in the Blocked state at the same time?","options":["Running 4, Blocked 6","Running 4, Blocked 10","Running 10, Blocked 10","Running 4, Blocked 4"],"answer":0,"solution":["Each bound alone: Running ≤ 4, Blocked ≤ 10.","But <i>at the same time</i> they share the 10 processes: if 4 are running, at most 10 − 4 = 6 can be blocked. (Lab 2 gives the separate maximums.)"]},

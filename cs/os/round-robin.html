@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/round-robin.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <script defer src="../../cs/assets/sched.js?v=20261216e"></script>
     <style>
@@ -156,9 +157,6 @@
             <p>Tap an option to check it. Numerical answers are computed with the same engine as the labs.</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2013","q":"A scheduling algorithm assigns priority proportional to the waiting time of a process. Every process starts with priority zero (the lowest). The scheduler re-evaluates priorities every T time units and decides the next process to schedule. If processes have no I/O and all arrive at time zero, the algorithm is equivalent to","options":["First-come-first-serve","Round robin","Shortest job first","Shortest remaining time first"],"answer":1,"solution":["Whoever has waited longest gets the CPU for the next T units; meanwhile the one just served drops to the lowest priority (it waited 0).","So processes take turns of T units in a cycle — that is <b>round robin</b> with quantum T."]},
- {"exam":"GATE CS","label":"GATE CS 2015","q":"A (AT 0, BT 3), B (AT 1, BT 6), C (AT 4, BT 4), D (AT 6, BT 2). One option is Round Robin with quantum 2. What is its average turnaround time, and is it the lowest among FCFS, SJF, SRT and RR(2)?","options":["8.25 — and it is the lowest","8.25 — but SRT is lower (6.25)","6.25 — the lowest","7.25 — same as FCFS"],"answer":1,"solution":["RR(2): A 0–2, B 2–4, A 4–5, C 5–7, B 7–9, D 9–11, C 11–13, B 13–15 → TAT 5, 14, 9, 5 = 33 → 8.25.","SRT gives 6.25, the lowest. (Load the GATE 2015 preset in Lab 1.)"]},
- {"exam":"GATE CS","label":"GATE CS 2010","q":"Which statements are true? I. SRTF may cause starvation. II. Preemptive scheduling may cause starvation. III. Round robin is better than FCFS in terms of response time.","options":["I only","I and III only","II and III only","I, II and III"],"answer":3,"solution":["III: RR gives each process its first turn within one round, so response time beats FCFS. I and II are also true."]},
  {"exam":"Practice","label":"Practice (from the notes)","q":"RR with q = 2: P1 (AT 0, BT 5), P2 (1, 4), P3 (2, 2), P4 (4, 1). What is the average waiting time?","options":["4.75","3.25","5.50","7.75"],"answer":0,"solution":["Gantt: P1 0–2, P2 2–4, P3 4–6, P1 6–8, P4 8–9, P2 9–11, P1 11–12.","WT = 7, 6, 2, 4 = 19 → 19 / 4 = <b>4.75</b>. (Avg TAT = 7.75.)"]},
  {"exam":"Practice","label":"Practice","q":"P1 (BT 24), P2 (BT 3), P3 (BT 3), all arriving at 0, RR with q = 4. What is the average waiting time?","options":["17","5.67","4.33","3"],"answer":1,"solution":["Gantt: P1 0–4, P2 4–7, P3 7–10, then P1 alone 10–30.","WT = 6, 4, 7 = 17 → 17 / 3 ≈ <b>5.67</b>."]},
  {"exam":"Practice","label":"Practice","q":"If the time quantum in round robin is larger than the longest CPU burst of any process, the policy behaves like","options":["Shortest job first","Priority scheduling","First come first serve","SRTF"],"answer":2,"solution":["No process is ever preempted, so they simply run in arrival order — FCFS. (Lab 2: the curves go flat once q ≥ longest burst.)"]},

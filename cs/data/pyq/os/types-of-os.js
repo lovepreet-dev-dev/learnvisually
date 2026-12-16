@@ -1,0 +1,4 @@
+/* GATE PYQs for os/types-of-os — reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here. */
+(window.CSPyqBank = window.CSPyqBank || {})["os/types-of-os"] = [
+ {"exam": "GATE CS", "label": "GATE CS 2002", "year": 2002, "q": "Which features are enough to call an OS <b>multiprogrammed</b>?<br>(a) More than one program can be in main memory at the same time.<br>(b) When a program waits for an event such as I/O, another program is scheduled at once.<br>(c) When a program finishes, another program is scheduled at once.", "options": ["(a) only", "(a) and (b)", "(a) and (c)", "(a), (b) and (c)"], "answer": 1, "solution": ["Multiprogramming means several programs sit in memory (a) and the CPU switches to another one when the current one waits for I/O (b).", "(c) happens in a simple uniprogrammed batch system too, so it does not characterise multiprogramming."], "src": "gfg:gate-cs-2002-gq"}
+];

@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/context-switch.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
@@ -200,7 +201,6 @@
             <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2011","q":"Let the time taken to switch between user mode and kernel mode be t1, and the time taken to switch between two processes be t2. Which of the following is TRUE?","options":["t1 &gt; t2","t1 = t2","t1 &lt; t2","Nothing can be said about the relation between t1 and t2"],"answer":2,"solution":["Switching processes happens in kernel mode, so it includes a mode switch …","… plus saving the old PCB and loading the new one. Hence t1 &lt; t2."]},
  {"exam":"Practice","label":"Practice","q":"In round robin, the time quantum is 4 ms and each context switch takes 1 ms. What fraction of CPU time does useful work?","options":["75%","80%","20%","25%"],"answer":1,"solution":["Efficiency = q / (q + s) = 4 / (4 + 1) = <b>0.8 = 80%</b>. (Lab 2 with its default values shows the same.)"]},
  {"exam":"Practice","label":"Practice","q":"The context of a process is stored in its","options":["Stack segment","Heap","Process Control Block","Page table only"],"answer":2,"solution":["PC, registers, state and memory info are saved in the PCB during a context save."]},
  {"exam":"Practice","label":"Practice","q":"The component of the OS that actually gives the CPU to the process chosen by the short-term scheduler is the","options":["Long-term scheduler","Dispatcher","Swapper","Loader"],"answer":1,"solution":["Dispatcher: context switch → switch to user mode → jump to the saved PC. Its time is the dispatch latency."]},

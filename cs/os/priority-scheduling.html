@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/priority-scheduling.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <script defer src="../../cs/assets/sched.js?v=20261216e"></script>
     <style>
@@ -154,7 +155,6 @@
             <p>Tap an option to check it. Numerical answers are computed with the same engine as Lab 1 (the notes' examples are presets there).</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2010","q":"Which statements are true? I. Shortest remaining time first scheduling may cause starvation. II. Preemptive scheduling may cause starvation. III. Round robin is better than FCFS in terms of response time.","options":["I only","I and III only","II and III only","I, II and III"],"answer":3,"solution":["Preemptive priority (and SRTF) can postpone a low-priority process forever — statement II.","All three statements are true."]},
  {"exam":"Practice","label":"Practice (from the notes)","q":"Non-preemptive priority, larger number = higher. P1 (AT 0, BT 4, pr 2), P2 (1, 3, 3), P3 (2, 1, 4), P4 (3, 5, 5), P5 (4, 2, 5). In which order do they run?","options":["P1, P2, P3, P4, P5","P1, P4, P5, P3, P2","P1, P5, P4, P3, P2","P4, P5, P3, P2, P1"],"answer":1,"solution":["P1 is alone at t = 0 and, being non-preemptive, runs to t = 4.","At t = 4 all have arrived: P4 and P5 tie at 5 → FCFS → P4, then P5, then P3 (4), then P2 (3)."]},
  {"exam":"Practice","label":"Practice (from the notes)","q":"Preemptive priority, larger number = higher. P1 (AT 0, BT 5, pr 10), P2 (1, 4, 20), P3 (2, 2, 30), P4 (4, 1, 40). What is the average waiting time?","options":["2.5","3.0","5.5","0"],"answer":0,"solution":["Gantt: P1 0–1, P2 1–2, P3 2–4, P4 4–5, P2 5–8, P1 8–12.","WT = 7, 3, 0, 0 → 10 / 4 = <b>2.5</b>. (Average TAT = 22 / 4 = 5.5; every RT = 0.)"]},
  {"exam":"Practice","label":"Practice","q":"The technique of gradually increasing the priority of processes that wait in the system for a long time is called","options":["Swapping","Aging","Thrashing","Spooling"],"answer":1,"solution":["Aging raises the priority of long-waiting processes, preventing starvation."]},

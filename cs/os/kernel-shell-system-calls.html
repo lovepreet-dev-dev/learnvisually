@@ -32,7 +32,8 @@
     <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
-    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/kernel-shell-system-calls.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       /* page-only pieces (colours come from the shared tokens) */
@@ -284,10 +285,6 @@
             <p>Tap an option to check it. Real exam questions come first; the last group is practice written in the same style.</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2012","q":"A process executes the code<br><code>fork(); fork(); fork();</code><br>The total number of <b>child</b> processes created is","options":["3","4","7","8"],"answer":2,"solution":["After the 1st fork there are 2 processes; both run the 2nd fork → 4; all 4 run the 3rd fork → 8 processes.","8 processes include the original parent, so children = 8 − 1 = <b>7</b>."]},
- {"exam":"GATE CS","label":"GATE CS 2019","q":"The following C program is executed on a Unix/Linux system:<br><code>int main() { int i; for (i = 0; i &lt; 10; i++) if (i % 2 == 0) fork(); return 0; }</code><br>The total number of child processes created is ____.","options":["5","10","31","1023"],"answer":2,"solution":["fork() runs only for i = 0, 2, 4, 6, 8 → 5 forks in a row.","5 forks → 2⁵ = 32 processes, so 32 − 1 = <b>31</b> children. (Try it in Lab 2: 10 iterations, i % 2 == 0.)"]},
- {"exam":"GATE CS","label":"GATE CS 2021 (Set 1)","q":"Which of the following standard C library functions will <b>always</b> invoke a system call when executed from a single-threaded process in a UNIX/Linux operating system?","options":["exit","malloc","sleep","strlen"],"answer":[0,2],"solution":["<code>exit</code> must ask the kernel to end the process (exit_group) — always a system call.","<code>sleep</code> must ask the kernel to block the process for a time — always a system call.","<code>malloc</code> often reuses heap memory already obtained, so it does not <i>always</i> call brk/mmap.","<code>strlen</code> just counts bytes in user space — never a system call."]},
- {"exam":"GATE CS","label":"GATE CS 2011","q":"Let the time taken to switch between user mode and kernel mode be t1, and the time taken to switch between two processes be t2. Which of the following is TRUE?","options":["t1 &gt; t2","t1 = t2","t1 &lt; t2","Nothing can be said about the relation between t1 and t2"],"answer":2,"solution":["A mode switch (what a system call does) only flips the mode bit and jumps into the kernel.","A process switch happens inside the kernel, so it includes a mode switch <i>plus</i> saving one PCB and loading another.","So t1 &lt; t2."]},
  {"exam":"ISRO","label":"ISRO Scientist/Engineer CS 2008","q":"The <code>fork()</code> system call is used for","options":["Creation of a new job","Dispatching a task","Increasing the priority of a task","Creation of a new process"],"answer":3,"solution":["fork() duplicates the calling process: the copy is a new (child) process.","Answer: <b>creation of a new process</b>."]},
  {"exam":"Practice","label":"Bank SO IT style","q":"Which part of the operating system loads first at boot and stays in main memory until shutdown?","options":["Shell","Kernel","Compiler","File explorer"],"answer":1,"solution":["The kernel is <b>resident</b>: it is loaded at boot and is always in RAM, managing CPU, memory, files and devices."]},
  {"exam":"Practice","label":"Bank SO IT style","q":"Which of these is a system call?","options":["printf","strlen","fork","scanf"],"answer":2,"solution":["printf, strlen and scanf are C library functions (printf and scanf call write/read inside).","fork is a real system call — it asks the kernel to create a process."]},
