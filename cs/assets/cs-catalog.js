@@ -448,8 +448,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "schedules-serializability",
    "title": "Schedules & Serializability",
-   "summary": "",
-   "built": false
+   "summary": "Type any schedule and watch the precedence graph grow edge by edge: cycle test, every equivalent serial order, view-serializability check and a schedule counter.",
+   "built": true
   },
   {
    "subject": "dbms",
