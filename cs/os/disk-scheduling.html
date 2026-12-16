@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disk Scheduling — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK disk scheduling on your own request queue: watch the head move cylinder by cylinder, compare total head movement of all six, and check GATE answers." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/disk-scheduling.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Disk Scheduling — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK disk scheduling on your own request queue: watch the head move cylinder by cylinder, compare total head movement of all six, and check GATE answers." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/disk-scheduling.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Disk Scheduling — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="FCFS, SSTF, SCAN, C-SCAN, LOOK and C-LOOK disk scheduling on your own request queue: watch the head move cylinder by cylinder, compare total head movement of all six, and check GATE answers." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216x"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .dk-a { opacity: 0; animation: dkIn .45s ease forwards; }
+      @keyframes dkIn { from { opacity: 0; } to { opacity: 1; } }
+      .dk-muted { fill: var(--muted) !important; font-size: 11px; }
+      .dk-path { fill: none; stroke: var(--accent); stroke-width: 2.4; }
+      .dk-jump { fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-dasharray: 5 4; }
+      .dk-req { fill: var(--warm); }
+      .dk-done { fill: var(--ok); }
+      .dk-head { fill: var(--danger); }
+      .dk-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .dk-row label, .dk-row select { max-width: 100%; }
+      .dk-row input[type=text] { width: 22em; max-width: 100%; font-family: var(--mono); }
+      .dk-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin: 12px 0; }
+      .dk-cmp div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 10px; font-size: .85rem; }
+      .dk-cmp div.cur { outline: 2px solid var(--accent); }
+      .dk-cmp div.best b { color: var(--ok); }
+      .dk-cmp b { display: block; font-family: var(--mono); font-size: 1.05rem; color: var(--accent-deep); }
+      .dk-ord { font-family: var(--mono); font-size: .9rem; color: var(--muted); margin: 4px 0 8px; word-break: break-word; }
+      .dk-ord b { color: var(--ink); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="disk-scheduling">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 34</div>
+        <h1>Disk Scheduling</h1>
+        <p class="page-lead">A hard disk's arm moves slowly compared with everything else in a computer. When many read requests are waiting, the order in which the arm visits them decides how far it travels — and how long everyone waits.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a lift in a 200-floor tower</h2>
+            <div class="cs-story">
+              <p>One lift serves a very tall building. People on floors 98, 183, 37, 122, 14, 124, 65 and 67 have pressed the button; the lift is at floor 53.</p>
+              <p>Going to each floor in the order the buttons were pressed (FCFS) makes it fly up and down the building. Always going to the <b>nearest</b> waiting floor (SSTF) is quicker — but someone on floor 183 may wait a very long time. A real lift goes <b>one way</b> serving everyone on the way, then turns round (SCAN / LOOK, the "elevator algorithm").</p>
+              <p>The disk arm is that lift and the cylinders are the floors.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="dk-hero" viewBox="0 0 680 250" role="img" aria-labelledby="dk-hero-t">
+                <title id="dk-hero-t">Head movement for FCFS and SCAN on the same requests: FCFS zig-zags across the disk, SCAN sweeps one way then the other with far less movement.</title>
+              </svg>
+              <figcaption>Same eight requests, head at 53. FCFS zig-zags 640 cylinders; SCAN (moving towards 0 first) sweeps down to 0 and back up — 236 cylinders.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-dk">
+            <h2>Lab — Schedule your own request queue</h2>
+            <p>Enter the requests, where the head is and which way it is moving. Step to watch the arm; the cards compare all six algorithms on the same input.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="dk-row">
+                <label>Example <select id="dk-pre" style="width:auto">
+                  <option value="gal">Textbook: 98 183 37 122 14 124 65 67, head 53</option>
+                  <option value="g09">GATE 2009 (SSTF, head 50)</option>
+                  <option value="g14">GATE 2014 (SSTF, head 100)</option>
+                  <option value="g16">GATE 2016 (C-LOOK, head 63 ↑)</option>
+                </select></label>
+                <label>Algorithm <select id="dk-alg" style="width:auto"><option value="fcfs">FCFS</option><option value="sstf">SSTF</option><option value="scan">SCAN</option><option value="cscan">C-SCAN</option><option value="look">LOOK</option><option value="clook">C-LOOK</option></select></label>
+              </div>
+              <div class="dk-row">
+                <label>Requests <input type="text" id="dk-req"></label>
+                <label>Head <input type="number" id="dk-head" min="0" max="999" style="width:5em"></label>
+                <label>Last cylinder <input type="number" id="dk-max" min="10" max="999" style="width:5em"></label>
+                <label>Direction <select id="dk-dir" style="width:auto"><option value="up">towards larger</option><option value="down">towards 0</option></select></label>
+                <label><input type="checkbox" id="dk-jump" checked> count the return jump (C-SCAN / C-LOOK)</label>
+              </div>
+              <div class="dk-cmp" id="dk-cmp"></div>
+              <div class="dk-ord" id="dk-ord"></div>
+              <div class="cs-scroll"><svg id="dk-svg" role="img" aria-label="Head movement chart"></svg></div>
+              <div id="dk-step"></div>
+              <div class="cs-log" id="dk-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Where the time goes</h3><p>Access time = <b>seek</b> (move the arm to the cylinder) + <b>rotational latency</b> (wait for the sector) + transfer. Seek dominates, so schedulers minimise total head movement.</p></div>
+              <div class="cs-idea"><h3>2 · FCFS</h3><p>Serve in arrival order. Fair, no starvation, but lots of zig-zagging.</p></div>
+              <div class="cs-idea"><h3>3 · SSTF</h3><p>Always go to the nearest pending request. Much less movement, but requests far from the head can <b>starve</b> while new nearby ones keep arriving. Not optimal either.</p></div>
+              <div class="cs-idea"><h3>4 · SCAN (elevator)</h3><p>Move in one direction to the <b>end of the disk</b>, serving requests on the way, then reverse. No starvation; middle cylinders get served more often than the edges.</p></div>
+              <div class="cs-idea"><h3>5 · C-SCAN</h3><p>Sweep one way to the end, jump straight back to cylinder 0 without serving, sweep again. More uniform waiting time. Whether the jump counts as movement depends on the question — read it.</p></div>
+              <div class="cs-idea"><h3>6 · LOOK and C-LOOK</h3><p>Like SCAN / C-SCAN, but turn round at the <b>last request</b> instead of the disk's end. Less wasted movement; what real implementations of the elevator do.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A seek takes milliseconds — millions of CPU cycles. On a busy server with hundreds of queued requests, a good order can multiply throughput.</div>
+              <div><b>Practical use</b>Database servers and NAS boxes with spinning disks, CCTV recorders writing many camera streams, and tape libraries all depend on request ordering. The same elevator idea is used for real lifts and for robot pickers in warehouses.</div>
+              <div><b>In a real system</b>Linux's block layer has I/O schedulers you can choose per disk: <code>mq-deadline</code> (sorted by sector with deadlines to stop starvation), <code>bfq</code> (fair per-process), <code>kyber</code>, or <code>none</code> — see <code>cat /sys/block/sda/queue/scheduler</code>. SSDs have no moving arm, so Linux usually uses <code>none</code> for NVMe; the drive firmware also reorders requests itself (NCQ on SATA).</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>SCAN vs LOOK.</b> SCAN goes all the way to cylinder 0 or the last cylinder before reversing; LOOK reverses at the last pending request.</li>
+              <li><b>The C-SCAN / C-LOOK jump.</b> Some answer keys count the return movement, some don't. The lab has a checkbox; GATE 2016's C-LOOK answer (346) counts it.</li>
+              <li><b>Ignoring the initial direction.</b> SCAN / LOOK results depend completely on which way the head is moving.</li>
+              <li><b>"SSTF is optimal."</b> It's greedy; it can be beaten, and it can starve far requests.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Minimise seek = total cylinders moved.</li>
+              <li>FCFS fair but slow; SSTF fast but starvation-prone.</li>
+              <li>SCAN to the end and back; C-SCAN one way + jump.</li>
+              <li>LOOK / C-LOOK turn at the last request.</li>
+              <li>Textbook (head 53): FCFS 640, SSTF 236, SCAN (towards 0) 236.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Every number was produced by the lab (load the matching example).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2009","q":"A disk has 100 cylinders. Requests arrive for cylinders 4, 34, 10, 7, 19, 73, 2, 15, 6, 20. The head is at cylinder 50 and moving one cylinder takes 1 ms. With shortest seek time first, the time to satisfy all requests is","options":["95 ms","119 ms","233 ms","276 ms"],"answer":1,"solution":["SSTF order: 34, 20, 19, 15, 10, 7, 6, 4, 2, 73.","Movement 16 + 14 + 1 + 4 + 5 + 3 + 1 + 2 + 2 + 71 = <b>119</b> cylinders → 119 ms."]},
+ {"exam":"GATE CS","label":"GATE CS 2014","q":"A disk has cylinders 0–200; the arm is at cylinder 100. Queue: 30, 85, 90, 100, 105, 110, 135, 145. With SSTF, the request for cylinder 90 is serviced after servicing how many requests?","options":["1","2","3","4"],"answer":2,"solution":["SSTF order: 100, 105, 110, 90, … — 90 comes after <b>3</b> requests (from 110, 90 is 20 away and 135 is 25 away)."]},
+ {"exam":"GATE CS","label":"GATE CS 2016","q":"Requests for cylinders 47, 38, 121, 191, 87, 11, 92, 10. C-LOOK is used; the head is at 63 moving towards larger cylinder numbers; cylinders are 0–199. Total head movement?","options":["346","165","314","206"],"answer":0,"solution":["63 → 87 → 92 → 121 → 191 (128), jump back to 10 (181), then 11 → 38 → 47 (37).","128 + 181 + 37 = <b>346</b> (the return jump is counted)."]},
+ {"exam":"Practice","label":"Practice (textbook)","q":"Head at 53, queue 98, 183, 37, 122, 14, 124, 65, 67 on cylinders 0–199. Total head movement with FCFS and with SSTF?","options":["640 and 236","640 and 208","236 and 640","610 and 236"],"answer":0,"solution":["FCFS 640; SSTF 236 (65, 67, 37, 14, 98, 122, 124, 183)."]},
+ {"exam":"Practice","label":"Practice","q":"Which algorithm may starve a request for a cylinder far from the head?","options":["FCFS","SSTF","SCAN","C-SCAN"],"answer":1,"solution":["SSTF keeps picking nearby requests; a far one can wait indefinitely if new near requests keep arriving."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The disk scheduling algorithm also called the elevator algorithm is","options":["FCFS","SSTF","SCAN","Round robin"],"answer":2,"solution":["<b>SCAN</b> — it moves like a lift, one direction at a time."]},
+ {"exam":"Practice","label":"UGC NET style","q":"The time for the disk arm to move the head to the required track is called","options":["rotational latency","seek time","transfer time","access time"],"answer":1,"solution":["<b>Seek time</b>; rotational latency is waiting for the sector to come under the head."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* returns {path:[head positions incl. start], served:[cyl], moves:[{from,to,jump}], total} */
+function diskSim(reqs, head, max, algo, dirUp, countJump) {
+  var pend = reqs.slice(), path = [head], served = [], moves = [], pos = head, total = 0;
+  function go(to, jump, serve) { var d = Math.abs(to - pos); if (!jump || countJump) total += d; moves.push({ from: pos, to: to, jump: !!jump, d: d, serve: serve }); pos = to; path.push(to); if (serve) { served.push(to); } }
+  function take(c) { var i = pend.indexOf(c); pend.splice(i, 1); go(c, false, true); }
+  if (algo === "fcfs") { reqs.forEach(function (c) { pend.splice(pend.indexOf(c), 1); go(c, false, true); }); }
+  else if (algo === "sstf") { while (pend.length) { var best = pend.reduce(function (a, b) { var da = Math.abs(a - pos), db = Math.abs(b - pos); return db < da ? b : a; }); take(best); } }
+  else {
+    var up = dirUp;
+    var circ = algo === "cscan" || algo === "clook", toEnd = algo === "scan" || algo === "cscan";
+    function side(u) { return pend.filter(function (c) { return u ? c >= pos : c <= pos; }).sort(function (a, b) { return u ? a - b : b - a; }); }
+    side(up).forEach(take);
+    if (pend.length) {
+      if (toEnd) { var end = up ? max : 0; if (pos !== end) go(end, false, false); }
+      if (circ) {
+        var other = up ? 0 : max;
+        if (toEnd) { go(other, true, false); }
+        else { var far = up ? Math.min.apply(null, pend) : Math.max.apply(null, pend); go(far, true, false); pend.splice(pend.indexOf(far), 1); served.push(far); moves[moves.length - 1].serve = true; }
+        side(up).forEach(take);
+      } else { side(!up).forEach(take); }
+    }
+  }
+  return { path: path, served: served, moves: moves, total: total };
+}
+
+
+          function chart(svg, R, max, head, upto, reqs, animate) {
+            var W = 640, rowH = 22, n = R.path.length, H = 40 + (n - 1) * rowH + 16, L = 20, g = "";
+            function X(c) { return L + c / max * (W - 2 * L); }
+            g += '<line x1="' + L + '" y1="24" x2="' + (W - L) + '" y2="24" style="stroke:var(--line-strong)"/>';
+            [0, Math.round(max / 4), Math.round(max / 2), Math.round(3 * max / 4), max].forEach(function (c) { g += '<text x="' + X(c) + '" y="16" text-anchor="middle" class="dk-muted">' + c + "</text>"; });
+            reqs.forEach(function (c) { var served = R.served.slice(0, upto).indexOf(c) >= 0; g += '<circle cx="' + X(c) + '" cy="24" r="4.5" class="' + (served ? "dk-done" : "dk-req") + '"/>'; });
+            for (var i = 0; i < Math.min(upto, R.moves.length); i++) {
+              var m = R.moves[i], y1 = 40 + i * rowH, y2 = 40 + (i + 1) * rowH;
+              g += '<path d="M' + X(m.from).toFixed(1) + " " + y1 + " L" + X(m.to).toFixed(1) + " " + y2 + '" class="' + (m.jump ? "dk-jump" : "dk-path") + (animate ? " dk-a" : "") + '"' + (animate ? ' style="animation-delay:' + (0.2 + i * 0.25).toFixed(2) + 's"' : "") + "/>";
+              g += '<text x="' + (X(m.to) + (m.to > m.from ? 6 : -6)).toFixed(1) + '" y="' + (y2 + 4) + '" text-anchor="' + (m.to > m.from ? "start" : "end") + '" class="dk-muted">' + m.to + "</text>";
+            }
+            var hy = 40 + Math.min(upto, R.moves.length) * rowH, hp = upto === 0 ? head : R.moves[Math.min(upto, R.moves.length) - 1].to;
+            g += '<circle cx="' + X(hp).toFixed(1) + '" cy="' + hy + '" r="6" class="dk-head"/>';
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+
+          /* hero: FCFS vs SCAN */
+          (function () {
+            var q = [98, 183, 37, 122, 14, 124, 65, 67], a = diskSim(q, 53, 199, "fcfs", false, true), b = diskSim(q, 53, 199, "scan", false, true);
+            var s1 = document.createElementNS("http://www.w3.org/2000/svg", "svg"), s2 = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            chart(s1, a, 199, 53, 99, q, true); chart(s2, b, 199, 53, 99, q, true);
+            document.getElementById("dk-hero").innerHTML += '<text x="10" y="14" style="font-weight:700;font-size:13px">FCFS — 640</text><g transform="translate(0,14) scale(.5)">' + s1.innerHTML + '</g><text x="350" y="14" style="font-weight:700;font-size:13px">SCAN — 236</text><g transform="translate(340,14) scale(.5)">' + s2.innerHTML + "</g>";
+          })();
+
+          var PRE = {
+            gal: { r: "98 183 37 122 14 124 65 67", h: 53, m: 199, d: "down", a: "scan" },
+            g09: { r: "4 34 10 7 19 73 2 15 6 20", h: 50, m: 99, d: "up", a: "sstf" },
+            g14: { r: "30 85 90 100 105 110 135 145", h: 100, m: 200, d: "up", a: "sstf" },
+            g16: { r: "47 38 121 191 87 11 92 10", h: 63, m: 199, d: "up", a: "clook" }
+          };
+          var rq = document.getElementById("dk-req"), hd = document.getElementById("dk-head"), mx = document.getElementById("dk-max"), dir = document.getElementById("dk-dir"), jp = document.getElementById("dk-jump"), alg = document.getElementById("dk-alg");
+          var reqs, head, max, R, st = null, NAMES = { fcfs: "FCFS", sstf: "SSTF", scan: "SCAN", cscan: "C-SCAN", look: "LOOK", clook: "C-LOOK" };
+          function recompute() {
+            max = Math.max(10, Math.min(999, Math.round(Number(mx.value) || 199)));
+            head = Math.max(0, Math.min(max, Math.round(Number(hd.value) || 0)));
+            reqs = (rq.value.match(/\d+/g) || []).map(Number).filter(function (c) { return c <= max; }).slice(0, 20);
+            var all = {}; Object.keys(NAMES).forEach(function (a) { all[a] = diskSim(reqs, head, max, a, dir.value === "up", jp.checked).total; });
+            var best = Math.min.apply(null, Object.keys(all).map(function (k) { return all[k]; }));
+            document.getElementById("dk-cmp").innerHTML = Object.keys(NAMES).map(function (a) { return '<div class="' + (a === alg.value ? "cur " : "") + (all[a] === best ? "best" : "") + '">' + NAMES[a] + "<b>" + all[a] + "</b></div>"; }).join("");
+            R = diskSim(reqs, head, max, alg.value, dir.value === "up", jp.checked);
+            document.getElementById("dk-ord").innerHTML = "Service order: <b>" + R.served.join(" → ") + "</b> · total head movement <b>" + R.total + "</b> cylinders";
+            if (st) st.reset();
+          }
+          function render(k) {
+            chart(document.getElementById("dk-svg"), R, max, head, k, reqs, false);
+            var log = document.getElementById("dk-log");
+            if (k === 0) { log.innerHTML = "Head at <b>" + head + "</b>, moving " + (dir.value === "up" ? "towards larger cylinders" : "towards 0") + ". Orange dots = pending requests. Press <b>Step ▸</b>."; return; }
+            var m = R.moves[k - 1], so = R.moves.slice(0, k).reduce(function (a, x) { return a + (x.jump && !jp.checked ? 0 : x.d); }, 0);
+            log.innerHTML = "<b>Move " + k + ":</b> " + m.from + " → " + m.to + " (" + m.d + " cylinders" + (m.jump ? (jp.checked ? ", return jump — counted" : ", return jump — not counted") : "") + ")" + (m.serve ? " — serves request " + m.to + "." : m.jump ? "." : " — reaches the end of the disk and turns round.") + " Total so far: <b>" + so + "</b>.";
+          }
+          function load(k) { var p = PRE[k]; rq.value = p.r; hd.value = p.h; mx.value = p.m; dir.value = p.d; alg.value = p.a; recompute(); }
+          load("gal");
+          st = new CS.Stepper(document.getElementById("dk-step"), { total: function () { return R.moves.length; }, render: render, speed: 900 });
+          document.getElementById("dk-pre").addEventListener("change", function () { load(this.value); });
+          [rq, hd, mx].forEach(function (e) { e.addEventListener("input", recompute); });
+          [dir, jp, alg].forEach(function (e) { e.addEventListener("change", recompute); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

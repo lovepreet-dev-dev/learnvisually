@@ -287,8 +287,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "disk-scheduling",
    "title": "Disk Scheduling",
-   "summary": "",
-   "built": false
+   "summary": "FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK with a head-movement chart and all-six comparison (GATE 2009/2014/2016).",
+   "built": true
   },
   {
    "subject": "os",
