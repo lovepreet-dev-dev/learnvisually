@@ -294,8 +294,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "io-dma",
    "title": "I/O & DMA",
-   "summary": "",
-   "built": false
+   "summary": "Polling vs interrupts vs DMA: CPU time with your own numbers and a who-is-busy timeline (GATE 2004 DMA).",
+   "built": true
   },
   {
    "subject": "dbms",

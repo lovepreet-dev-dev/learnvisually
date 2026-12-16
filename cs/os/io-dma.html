@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I/O &amp; DMA — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Polling, interrupt-driven I/O and DMA compared with your own numbers: how much CPU time each spends moving data, a timeline of who is busy when, and the GATE DMA and interrupt questions worked out." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/io-dma.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="I/O &amp; DMA — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Polling, interrupt-driven I/O and DMA compared with your own numbers: how much CPU time each spends moving data, a timeline of who is busy when, and the GATE DMA and interrupt questions worked out." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/io-dma.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="I/O &amp; DMA — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Polling, interrupt-driven I/O and DMA compared with your own numbers: how much CPU time each spends moving data, a timeline of who is busy when, and the GATE DMA and interrupt questions worked out." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216z"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .io-a { opacity: 0; animation: ioIn .45s ease forwards; }
+      @keyframes ioIn { from { opacity: 0; } to { opacity: 1; } }
+      .io-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .io-bus { stroke: var(--line-strong); stroke-width: 6; }
+      .io-data { fill: var(--c-a); }
+      .io-muted { fill: var(--muted) !important; font-size: 12px; }
+      .io-b { font-weight: 700; font-size: 13px; }
+      .io-busy { fill: var(--danger); opacity: .75; } .io-free { fill: var(--ok); opacity: .35; } .io-dev { fill: var(--c-c); opacity: .6; }
+      .io-now { stroke: var(--ink); stroke-width: 1.5; }
+      .io-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .io-row label, .io-row select { max-width: 100%; }
+      .io-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+      .io-cmp div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .io-cmp div.cur { outline: 2px solid var(--accent); }
+      .io-cmp b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .io-cmp small { color: var(--muted); }
+      .io-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .io-tab th, .io-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .io-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="io-dma">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 36</div>
+        <h1>I/O &amp; DMA</h1>
+        <p class="page-lead">Devices are slow; the CPU is fast. Whether the CPU keeps asking the device "are you done?", waits to be interrupted, or hands the whole job to a DMA controller decides how much useful work it gets done meanwhile.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine ordering chai for 200 guests</h2>
+            <div class="cs-story">
+              <p>A wedding planner needs 200 cups of chai from the tea stall. Option one: stand at the stall and ask "ready yet?" every few seconds until each cup is done (<b>polling</b>) — she gets nothing else done.</p>
+              <p>Option two: go back to work and let the stall owner <b>ring her phone</b> each time a cup is ready; she walks over, carries it to the hall, returns to work (<b>interrupts</b>) — 200 interruptions.</p>
+              <p>Option three: tell a helper boy "carry all 200 cups to the hall and call me once when you're done" (<b>DMA</b>). She's interrupted once. The only cost: the boy sometimes blocks the corridor she also uses (cycle stealing).</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="io-hero" viewBox="0 0 680 230" role="img" aria-labelledby="io-hero-t">
+                <title id="io-hero-t">CPU, memory, DMA controller and a disk on the system bus. With DMA, data flows from the disk to memory through the DMA controller without passing through the CPU; the CPU is interrupted once at the end.</title>
+              </svg>
+              <figcaption>With DMA the CPU only programs the controller (address, count, direction) and gets one interrupt at the end; the data goes device → memory directly over the bus.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-io">
+            <h2>Lab — How much CPU does a transfer cost?</h2>
+            <p>Set the device speed, how much data moves and the costs of each technique. The cards compare all three; the timeline shows a short window of what the CPU is doing.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="io-row">
+                <label>Example <select id="io-pre" style="width:auto">
+                  <option value="g04">GATE 2004: 10 MB/s disk, 20 KB by DMA, 600 MHz</option>
+                  <option value="slow">Slow device: 10 KB/s, byte by byte, interrupt overhead 4 µs</option>
+                </select></label>
+                <label>Mode shown <select id="io-mode" style="width:auto"><option value="poll">Polling (programmed I/O)</option><option value="intr">Interrupt per transfer unit</option><option value="dma">DMA</option></select></label>
+              </div>
+              <div class="io-row">
+                <label>Device rate (KB/s) <input type="number" id="io-rate" min="1" style="width:7em"></label>
+                <label>Data (KB) <input type="number" id="io-kb" min="1" style="width:6em"></label>
+                <label>Unit per interrupt (bytes) <input type="number" id="io-unit" min="1" style="width:6em"></label>
+                <label>Interrupt overhead (µs) <input type="number" id="io-ov" min="0" step="0.1" style="width:5em"></label>
+              </div>
+              <div class="io-row">
+                <label>CPU clock (MHz) <input type="number" id="io-mhz" min="1" style="width:6em"></label>
+                <label>DMA set-up (cycles) <input type="number" id="io-c1" min="0" style="width:6em"></label>
+                <label>DMA completion (cycles) <input type="number" id="io-c2" min="0" style="width:6em"></label>
+              </div>
+              <div class="io-cmp" id="io-cmp"></div>
+              <div class="cs-scroll"><svg id="io-svg" role="img" aria-label="CPU and device timeline"></svg></div>
+              <p style="margin:4px 0 0;font-size:.84rem;color:var(--muted)">Red = CPU busy with I/O · green = CPU free for other programs. A window of 8 transfer units; slices are not to scale for DMA.</p>
+              <div id="io-step"></div>
+              <div class="cs-log" id="io-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Device controllers</h3><p>Each device has a controller with registers (status, command, data). The OS talks to it through a <b>device driver</b>, using port I/O or memory-mapped I/O.</p></div>
+              <div class="cs-idea"><h3>2 · Polling</h3><p>The CPU loops reading the status register until "ready", then moves one unit. Simple and fine for very fast devices, but the CPU is 100 % busy for the whole transfer.</p></div>
+              <div class="cs-idea"><h3>3 · Interrupt-driven</h3><p>The CPU starts the device and does other work; the device raises an interrupt when a unit is ready. Cost per unit = interrupt overhead (save state, run the handler, return).</p></div>
+              <div class="cs-idea"><h3>4 · DMA</h3><p>The CPU programs the DMA controller with memory address, byte count and direction; the controller moves the whole block and interrupts once. The CPU pays only set-up + completion.</p></div>
+              <div class="cs-idea"><h3>5 · Cycle stealing &amp; burst</h3><p>While DMA uses the memory bus the CPU may have to wait for it. <b>Cycle stealing</b>: one word per bus cycle, interleaved with the CPU. <b>Burst mode</b>: the controller holds the bus for the whole block.</p></div>
+              <div class="cs-idea"><h3>6 · Buffering, caching, spooling</h3><p><b>Buffer</b>: memory that smooths speed differences (double buffering). <b>Cache</b>: copy of data for speed. <b>Spool</b>: a queue on disk for a device that can serve one job at a time (printer).</p></div>
+            </div>
+            <h3 style="margin-top:26px">Three ways to move data</h3>
+            <div class="cs-scroll">
+              <table class="io-tab">
+                <tr><th></th><th>Polling</th><th>Interrupts</th><th>DMA</th></tr>
+                <tr><td><b>CPU busy</b></td><td>the whole transfer</td><td>overhead × number of units</td><td>set-up + completion only</td></tr>
+                <tr><td><b>Good for</b></td><td>very fast or very simple devices</td><td>slow devices, small amounts (keyboard)</td><td>large block transfers (disk, network, GPU)</td></tr>
+                <tr><td><b>Hardware needed</b></td><td>status register</td><td>interrupt line + controller</td><td>DMA controller with bus mastering</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>An SSD can deliver gigabytes per second; if the CPU copied every byte it would have no time left for your programs. DMA and interrupts let the CPU compute while devices work.</div>
+              <div><b>Practical use</b>When a phone downloads an app, the Wi-Fi chip DMA-writes packets into memory and raises a few interrupts per batch; playing a video, the GPU and audio chip pull frames from memory by DMA. A keyboard sends an interrupt per key press — tiny data, polling would waste power.</div>
+              <div><b>In a real system</b>Linux shows interrupt counts per device and CPU in <code>/proc/interrupts</code>; high-speed network drivers switch between interrupts and polling under load (NAPI) to avoid "interrupt storms". NVMe SSDs use DMA with submission/completion queues and MSI-X interrupts; <code>io_uring</code> can even poll completions. An IOMMU (Intel VT-d) restricts which memory a DMA-capable device may touch.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"With DMA the CPU is never involved."</b> It sets up the transfer and handles the completion interrupt — and may be slowed by cycle stealing.</li>
+              <li><b>Mixing time and cycles.</b> Convert CPU cycles to time with the clock rate (600 MHz ⇒ 1 cycle = 1/600 µs) before dividing by the transfer time.</li>
+              <li><b>Counting interrupts per byte when the unit is a block.</b> Read what one interrupt delivers.</li>
+              <li><b>"Interrupts are always better than polling."</b> For extremely fast devices, the interrupt overhead can exceed the polling cost.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Polling: CPU busy throughout. Interrupts: overhead per unit. DMA: set-up + one completion interrupt.</li>
+              <li>CPU % for DMA = (set-up + completion time) / transfer time.</li>
+              <li>Cycle stealing: DMA takes bus cycles between CPU cycles.</li>
+              <li>Buffering, caching and spooling smooth device speed differences.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>The numbers are reproduced by the lab (load the matching example).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2004","q":"A hard disk with a transfer rate of 10 MB/s constantly transfers data to memory using DMA. The processor runs at 600 MHz and takes 300 and 900 clock cycles to initiate and complete a DMA transfer. If the size of the transfer is 20 KB, what percentage of processor time is consumed by the transfer?","options":["5.0 %","1.0 %","0.5 %","0.1 %"],"answer":3,"solution":["Transfer time = 20 KB / 10 MB/s = 2 ms (taking 1 MB = 1000 KB as the answer key does; with 1024 it is 1.95 ms).","CPU time = 1200 cycles / 600 MHz = 2 µs. 2 µs / 2 ms = <b>0.1 %</b>."]},
+ {"exam":"GATE CS","label":"GATE CS (year not verified)","q":"A device with data transfer rate 10 KB/s is connected to a CPU; data moves byte by byte. Interrupt overhead is 4 µs; the byte transfer time itself is negligible. What is the minimum performance gain of interrupt mode over program-controlled mode?","options":["15","25","35","45"],"answer":1,"solution":["One byte every 1/10,000 s = 100 µs. Program-controlled: CPU busy all 100 µs. Interrupt mode: 4 µs per byte.","Gain = 100 / 4 = <b>25</b>. (Lab: \"Slow device\" example.)"]},
+ {"exam":"Practice","label":"Practice","q":"In DMA transfer, the CPU is involved","options":["for every byte","only at the start (set-up) and at the end (completion interrupt)","never","only when an error occurs"],"answer":1,"solution":["The DMA controller moves the data; the CPU programs it and handles the completion interrupt."]},
+ {"exam":"Practice","label":"Practice","q":"Cycle stealing refers to","options":["the CPU stealing cycles from DMA","the DMA controller using memory-bus cycles the CPU would otherwise use","an interrupt priority scheme","a scheduling algorithm"],"answer":1,"solution":["The DMA controller takes one bus cycle at a time, briefly delaying the CPU's memory accesses."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which technique allows a device to transfer data to memory without passing it through the CPU?","options":["Polling","Interrupts","DMA","Spooling"],"answer":2,"solution":["<b>Direct Memory Access</b>."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Spooling is most closely associated with","options":["the CPU cache","printers and other one-job-at-a-time devices","the TLB","page replacement"],"answer":1,"solution":["Jobs are queued on disk and sent to the printer one by one."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<line x1="20" y1="120" x2="660" y2="120" class="io-bus"/><text x="24" y="112" class="io-muted">system bus</text>';
+            [["CPU", 40], ["Memory", 200], ["DMA controller", 360], ["Disk", 520]].forEach(function (b) { g += '<rect x="' + b[1] + '" y="30" width="120" height="56" rx="8" class="io-box"/><text x="' + (b[1] + 60) + '" y="63" text-anchor="middle" class="io-b">' + b[0] + '</text><line x1="' + (b[1] + 60) + '" y1="86" x2="' + (b[1] + 60) + '" y2="120" style="stroke:var(--line-strong);stroke-width:3"/>'; });
+            g += '<g class="io-a" style="animation-delay:.4s"><text x="100" y="160" class="io-muted">1. CPU programs DMA: address, count, direction</text><path d="M100 140 C 200 150 300 150 420 92" style="stroke:var(--warm);stroke-width:2;fill:none"/></g>';
+            for (var k = 0; k < 4; k++) g += '<rect x="' + (560 - k * 80) + '" y="114" width="16" height="12" rx="2" class="io-data io-a" style="animation-delay:' + (1.2 + k * 0.4).toFixed(1) + 's"/>';
+            g += '<text x="300" y="185" class="io-muted io-a" style="animation-delay:1.6s">2. data flows disk → memory without the CPU</text>';
+            g += '<g class="io-a" style="animation-delay:3.2s"><path d="M420 92 C 300 210 120 210 100 92" style="stroke:var(--danger);stroke-width:2;fill:none;stroke-dasharray:5 4"/><text x="120" y="218" class="io-muted" style="fill:var(--danger)!important">3. one interrupt when the whole block is done</text></g>';
+            document.getElementById("io-hero").innerHTML += g;
+          })();
+
+          /* ---------- lab ---------- */
+          var PRE = { g04: { rate: 10000, kb: 20, unit: 512, ov: 2, mhz: 600, c1: 300, c2: 900, mode: "dma" }, slow: { rate: 10, kb: 1, unit: 1, ov: 4, mhz: 100, c1: 300, c2: 900, mode: "intr" } };
+          var F = ["rate", "kb", "unit", "ov", "mhz", "c1", "c2"], IN = {}; F.forEach(function (f) { IN[f] = document.getElementById("io-" + f); });
+          var mode = document.getElementById("io-mode"), C, st = null;
+          function fmt(us) { return us >= 1e6 ? (us / 1e6).toFixed(3) + " s" : us >= 1000 ? (us / 1000).toFixed(3) + " ms" : (Math.round(us * 1000) / 1000) + " µs"; }
+          function compute() {
+            var v = {}; F.forEach(function (f) { v[f] = Math.max(0, Number(IN[f].value) || 0); });
+            var bytes = v.kb * 1000, T = bytes / (v.rate * 1000) * 1e6, units = Math.ceil(bytes / Math.max(1, v.unit));
+            var poll = T, intr = units * v.ov, dma = (v.c1 + v.c2) / Math.max(1, v.mhz);
+            C = { v: v, T: T, units: units, poll: poll, intr: intr, dma: dma };
+            var rows = [["poll", "Polling", poll, "CPU loops for the whole transfer"], ["intr", "Interrupts", intr, units.toLocaleString("en-IN") + " interrupts × " + v.ov + " µs"], ["dma", "DMA", dma, "(" + v.c1 + " + " + v.c2 + ") cycles ÷ " + v.mhz + " MHz"]];
+            document.getElementById("io-cmp").innerHTML = "<div>Transfer time<b>" + fmt(T) + "</b><small>" + v.kb + " KB at " + v.rate + " KB/s</small></div>" + rows.map(function (r) {
+              return '<div class="' + (r[0] === mode.value ? "cur" : "") + '">' + r[1] + " — CPU busy<b>" + fmt(r[2]) + " (" + (r[2] / T * 100 < 0.01 ? (r[2] / T * 100).toExponential(2) : (Math.round(r[2] / T * 10000) / 100)) + " %)</b><small>" + r[3] + "</small></div>";
+            }).join("") + "<div>Gain of interrupts over polling<b>" + (intr > 0 ? (poll / intr).toFixed(1) + "×" : "—") + "</b></div>";
+            if (st) st.reset();
+          }
+          var WIN = 8;
+          function draw(k) {
+            var W = 640, H = 104, L = 70, w = (W - L - 10) / WIN, g = "", m = mode.value, ovFrac = Math.min(1, C.v.ov / Math.max(1e-9, C.T / C.units));
+            g += '<text x="0" y="34" class="io-b">CPU</text><text x="0" y="84" class="io-b">device</text>';
+            for (var i = 0; i < WIN; i++) {
+              var x = L + i * w;
+              g += '<rect x="' + x + '" y="62" width="' + (w - 2) + '" height="30" class="io-dev"/><text x="' + (x + w / 2) + '" y="82" text-anchor="middle" class="io-muted">unit ' + (i + 1) + "</text>";
+              if (m === "poll") g += '<rect x="' + x + '" y="14" width="' + (w - 2) + '" height="30" class="io-busy"/>';
+              else if (m === "intr") { var bw = Math.max(2, ovFrac * (w - 2)); g += '<rect x="' + x + '" y="14" width="' + (w - 2 - bw) + '" height="30" class="io-free"/><rect x="' + (x + w - 2 - bw) + '" y="14" width="' + bw + '" height="30" class="io-busy"/>'; }
+              else { var edge = i === 0 || i === WIN - 1, dw = edge ? Math.max(3, (w - 2) * 0.08) : 0; g += '<rect x="' + x + '" y="14" width="' + (w - 2) + '" height="30" class="io-free"/>' + (edge ? '<rect x="' + (i === 0 ? x : x + w - 2 - dw) + '" y="14" width="' + dw + '" height="30" class="io-busy"/>' : ""); }
+            }
+            if (k > 0) g += '<line class="io-now" x1="' + (L + k * w - 1) + '" y1="6" x2="' + (L + k * w - 1) + '" y2="100"/>';
+            var svg = document.getElementById("io-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          function render(k) {
+            draw(k);
+            var m = mode.value, log = document.getElementById("io-log");
+            if (k === 0) { log.innerHTML = { poll: "Polling: the CPU sets up the device and then keeps reading its status register.", intr: "Interrupt-driven: the CPU starts the device and goes back to other work.", dma: "DMA: the CPU writes address, byte count and direction into the DMA controller's registers (" + C.v.c1 + " cycles)." }[m] + " Press <b>Step ▸</b> — one step = one transfer unit."; return; }
+            var msg = { poll: "Unit " + k + " ready — the CPU was spinning the whole time, then copies it itself.", intr: "Unit " + k + " ready — the device interrupts; the CPU spends " + C.v.ov + " µs in the handler, then returns to other work.", dma: k < WIN ? "Unit " + k + " moved by the DMA controller directly into memory; the CPU keeps running other programs (it may lose an occasional bus cycle)." : "Last unit moved — the DMA controller raises <b>one</b> interrupt; the CPU spends " + C.v.c2 + " cycles completing the transfer." }[m];
+            log.innerHTML = "<b>Unit " + k + ":</b> " + msg;
+          }
+          function load(k) { var p = PRE[k]; F.forEach(function (f) { IN[f].value = p[f]; }); mode.value = p.mode; compute(); }
+          load("g04");
+          st = new CS.Stepper(document.getElementById("io-step"), { total: function () { return WIN; }, render: render, speed: 900 });
+          document.getElementById("io-pre").addEventListener("change", function () { load(this.value); });
+          F.forEach(function (f) { IN[f].addEventListener("input", compute); });
+          mode.addEventListener("change", compute);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
