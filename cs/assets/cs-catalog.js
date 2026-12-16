@@ -560,8 +560,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "heap-sort",
    "title": "Heap Sort",
-   "summary": "",
-   "built": false
+   "summary": "Watch your array become a max-heap tree, then see the root swapped to the end and sifted down again, with comparisons and swaps counted.",
+   "built": true
   },
   {
    "subject": "algo",

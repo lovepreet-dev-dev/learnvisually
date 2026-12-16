@@ -1,0 +1,4 @@
+/* GATE PYQs for algo/heap-sort — reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here. Heap data-structure questions (insert, delete, build-heap counts) live on the Data Structures heaps page; "fewest swaps" (GATE 2006) is on the simple-sorts page. */
+(window.CSPyqBank = window.CSPyqBank || {})["algo/heap-sort"] = [
+ {"exam":"GATE CS","label":"GATE CS 2013","year":2013,"q":"How many elements can heap sort sort in Θ(log n) time?","options":["Θ(1)","Θ(√(log n))","Θ(log n / log log n)","Θ(log n)"],"answer":2,"solution":["Heap sort on k elements takes Θ(k log k). We need k log k = Θ(log n).","Try k = log n / log log n: log k = log log n − log log log n ≈ log log n, so k log k ≈ (log n / log log n) · log log n = log n. ✓","k = Θ(log n) would give log n · log log n — too much; Θ(√log n) gives less than log n. Answer <b>Θ(log n / log log n)</b>."],"src":"gfg:gate-cs-2013-gq"}
+];

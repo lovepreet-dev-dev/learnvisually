@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heap Sort — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Heap sort made visual: watch an array become a max-heap tree, then see the root swapped to the end and sifted down again, step by step with comparisons and swaps — with the GATE questions on heap sort." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/heap-sort.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Heap Sort — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Heap sort made visual: watch an array become a max-heap tree, then see the root swapped to the end and sifted down again, step by step with comparisons and swaps — with the GATE questions on heap sort." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/heap-sort.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Heap Sort — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Heap sort made visual: watch an array become a max-heap tree, then see the root swapped to the end and sifted down again, step by step with comparisons and swaps — with the GATE questions on heap sort." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x"></script>
+    <script defer src="../../cs/data/pyq/algo/heap-sort.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .hp-node { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; }
+      .hp-node.hl { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2.8; }
+      .hp-node.done { fill: color-mix(in srgb, var(--ok) 18%, var(--surface)); stroke: var(--ok); }
+      .hp-edge { stroke: var(--line-strong); stroke-width: 1.4; }
+      .hp-edge.out { opacity: .25; }
+      .hp-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .hp-cell.hl { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2.4; }
+      .hp-cell.done { fill: color-mix(in srgb, var(--ok) 18%, var(--surface)); stroke: var(--ok); }
+      .hp-v { font: 600 13px var(--mono); } .hp-m { fill: var(--muted) !important; font-size: 11.5px; }
+      .hp-a { opacity: 0; animation: hpIn .5s ease forwards; }
+      @keyframes hpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .hp-a { animation: none; opacity: 1; } }
+      .hp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .hp-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .hp-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .hp-row input[type=text] { width: auto; flex: 1 1 240px; min-width: 0; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .hp-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .hp-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .hp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 10px 0; }
+      .hp-wrap svg { display: block; }
+      .hp-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .hp-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+      .hp-stats b { display: block; font: 700 1.3rem var(--mono); } .hp-stats small { color: var(--muted); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="heap-sort">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 7</div>
+        <h1>Heap Sort</h1>
+        <p class="page-lead">Arrange the array as a "tournament" where every parent beats its children, so the winner sits on top. Take the winner out, let the tournament re-settle, repeat. Guaranteed n log n with no extra memory.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a hospital emergency queue</h2>
+            <div class="cs-story">
+              <p>In an emergency ward the most serious patient is always seen first. The nurse doesn't keep the whole list perfectly sorted — she only keeps the rule "each senior nurse's patient is at least as serious as those of the nurses reporting to her", so the most serious case is always at the top.</p>
+              <p>When the top patient is taken in, the next-most-serious rises to the top in just a few comparisons. That arrangement is a <b>heap</b>, and repeatedly taking the top gives everyone in order of seriousness — <b>heap sort</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="hp-hero" viewBox="0 0 680 240" role="img" aria-labelledby="hp-hero-t">
+                <title id="hp-hero-t">A max-heap tree 8, 6, 7, 4, 5, 3, 2, 1 drawn as a tree and as an array. Index i has children 2i+1 and 2i+2. The root 8 is swapped to the last position.</title>
+              </svg>
+              <figcaption>A <b>max-heap</b> is a complete binary tree stored in an array: index i has children 2i + 1 and 2i + 2, and every parent ≥ its children. The maximum is always A[0].</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-heap">
+            <h2>Lab — Build the heap, then sort</h2>
+            <p>Type up to 15 numbers. Phase 1 calls heapify from the last parent back to the root. Phase 2 swaps the root to the end and heapifies the shrinking heap. Orange marks the nodes being compared or swapped; green ones are in their final place.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="hp-row">
+                <label>Example <select id="hp-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">Notes: 6 5 3 1 8 7 2 4</option>
+                  <option value="1">Already sorted 1 … 10</option>
+                  <option value="2">Duplicates (stability check): 2 2 1</option>
+                </select></label>
+              </div>
+              <div class="hp-row">
+                <label style="flex:1 1 100%">Array <input type="text" id="hp-in" spellcheck="false" /></label>
+                <button type="button" id="hp-go" class="primary">Load</button>
+              </div>
+              <p class="hp-err" id="hp-err" aria-live="polite"></p>
+              <div id="hp-step"></div>
+              <div class="hp-wrap"><svg id="hp-svg" role="img" aria-label="Heap as tree and array"></svg></div>
+              <div class="hp-stats" id="hp-stats"></div>
+              <div class="cs-log" id="hp-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Heap in an array</h3><p>A complete binary tree needs no pointers: parent of i is ⌊(i − 1)/2⌋, children are 2i + 1 and 2i + 2 (0-based). Max-heap: every parent ≥ its children.</p></div>
+              <div class="cs-idea"><h3>2 · Heapify (sift down)</h3><p>If a node is smaller than a child, swap it with the larger child and continue down. One root-to-leaf path: O(log n).</p></div>
+              <div class="cs-idea"><h3>3 · Build-heap</h3><p>Call heapify for i = ⌊n/2⌋ − 1 down to 0 (later nodes are leaves — already heaps). Most nodes are near the bottom and sink only a little: build-heap is <b>O(n)</b>, not O(n log n).</p></div>
+              <div class="cs-idea"><h3>4 · Sorting phase</h3><p>Swap A[0] (the max) with the last heap element — it is now in its final place. Heapify the root on a heap one smaller. Repeat n − 1 times: O(n log n).</p></div>
+              <div class="cs-idea"><h3>5 · Properties</h3><p>Θ(n log n) in best, average and worst case; <b>in place</b> (O(1) extra); <b>not stable</b> (2ₐ 2ᵦ 1 sorts to 1 2ᵦ 2ₐ).</p></div>
+              <div class="cs-idea"><h3>6 · Sorting only part</h3><p>Heap sort on k elements costs Θ(k log k). To fit in Θ(log n) time, k must be Θ(log n / log log n) (GATE 2013). Taking just the top k of n: build-heap + k extractions = O(n + k log n).</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes</h3>
+            <div class="cs-story">
+              <p>6 5 3 1 8 7 2 4 (n = 8): build-heap starts at index 3 and gives <b>8 6 7 4 5 3 2 1</b>.</p>
+              <p>Pass 1: swap 8 with the last element → 1 6 7 4 5 3 2 8; heapify the root on 7 elements → <b>7 6 3 4 5 1 2 8</b>. Repeat until 1 2 3 4 5 6 7 8. Load the first example to see every swap.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>It is the only common comparison sort that is both guaranteed O(n log n) and in place — no bad inputs and no extra memory.</div>
+              <div><b>Practical use</b>Safety net inside hybrid sorts, top-k queries ("10 highest marks out of a lakh"), priority queues for scheduling, Dijkstra's and Prim's algorithms.</div>
+              <div><b>In a real system</b>C++ <code>std::sort</code> (introsort) falls back to heap sort when quicksort recursion gets too deep; <code>std::partial_sort</code> and <code>std::make_heap</code>/<code>priority_queue</code> are heap based; the Linux kernel's <code>sort()</code> is heap sort (no recursion, no extra memory); Python's <code>heapq</code> gives priority queues and <code>nlargest</code>.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Build-heap is O(n log n)."</b> It is O(n) — the notebook over-counted; the total is still O(n log n) because of the sorting phase.</li>
+              <li><b>Starting build-heap at the root.</b> Go bottom-up from ⌊n/2⌋ − 1; top-down sift-down does not build a heap.</li>
+              <li><b>Running the second loop down to i = 0.</b> It should stop at i = 1 (the notebook's i ≥ 0 only adds a harmless self-swap).</li>
+              <li><b>Calling heap sort stable.</b> Long-distance swaps reorder equal keys (try the duplicates example).</li>
+              <li><b>Mixing 0-based and 1-based formulas.</b> 1-based: children 2i and 2i + 1, parent ⌊i/2⌋.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Max-heap in an array: children 2i + 1, 2i + 2; root = maximum.</li>
+              <li>Heapify O(log n); build-heap bottom-up O(n).</li>
+              <li>Sort: swap root to the end, shrink heap, heapify — n − 1 times.</li>
+              <li>Θ(n log n) always, in place, unstable.</li>
+              <li>k log k = log n → k = Θ(log n / log log n).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Build a max-heap from 6, 5, 3, 1, 8, 7, 2, 4 with the bottom-up method. What is the array?","options":["8 6 7 4 5 3 2 1","8 7 6 5 4 3 2 1","8 6 7 5 4 3 2 1","8 5 7 4 6 3 2 1"],"answer":0,"solution":["heapify(3): 1 &lt; 4 → swap → 6 5 3 4 8 7 2 1. heapify(2): 3 &lt; 7 → 6 5 7 4 8 3 2 1. heapify(1): 5 &lt; 8 → 6 8 7 4 5 3 2 1. heapify(0): 6 &lt; 8 → 8 6 7 4 5 3 2 1 (6 is ≥ its new children 4, 5)."]},
+ {"exam":"Practice","label":"Practice","q":"What is the time to build a heap of n elements with the bottom-up method?","options":["O(log n)","O(n)","O(n log n)","O(n²)"],"answer":1,"solution":["Half the nodes are leaves (no work), a quarter sink at most 1 level, an eighth at most 2… The sum n·Σ h/2^(h+1) is O(n)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which sort is guaranteed O(n log n) in the worst case and sorts in place?","options":["Quick sort","Merge sort","Heap sort","Insertion sort"],"answer":2,"solution":["Heap sort: Θ(n log n) always with O(1) extra memory. Merge sort needs O(n) extra; quick sort's worst case is O(n²)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function heapSort(input) {
+          var a = input.slice(), n = a.length, ev = [], cmp = 0, sw = 0, phase = "build", heapSize = n;
+          function snap(msg, hl, extra) { ev.push({ msg: msg, arr: a.slice(), hl: hl || [], size: heapSize, phase: phase, cmp: cmp, sw: sw, x: extra || {} }); }
+          function heapify(sz, i) {
+            var largest = i, l = 2 * i + 1, r = 2 * i + 2;
+            if (l < sz) { cmp++; if (a[l] > a[largest]) largest = l; }
+            if (r < sz) { cmp++; if (a[r] > a[largest]) largest = r; }
+            if (largest !== i) {
+              var t = a[i]; a[i] = a[largest]; a[largest] = t; sw++;
+              snap("heapify(" + i + "): child " + a[i] + " is larger than " + a[largest] + " → swap them and keep sinking " + a[largest] + ".", [i, largest]);
+              heapify(sz, largest);
+            } else snap("heapify(" + i + "): " + a[i] + " is ≥ its children" + (l < sz ? "" : " (it has none)") + " — this subtree is a heap.", [i]);
+          }
+          snap("Start: " + a.join(" ") + ". Step 1 builds a max-heap bottom-up, starting at the last node with a child (index ⌊n/2⌋ − 1 = " + (Math.floor(n / 2) - 1) + ").");
+          for (var i = Math.floor(n / 2) - 1; i >= 0; i--) heapify(n, i);
+          var built = a.slice();
+          snap("<b>Max-heap built</b>: " + a.join(" ") + " (the largest, " + a[0] + ", is at the root). Build-heap used " + cmp + " comparisons — O(n) overall.", [0], { built: true });
+          phase = "sort";
+          for (var j = n - 1; j > 0; j--) {
+            var t2 = a[0]; a[0] = a[j]; a[j] = t2; sw++; heapSize = j;
+            snap("Swap the root " + t2 + " with the last heap element → " + t2 + " is now in its final place (position " + (j + 1) + "); the heap shrinks to " + j + ".", [0, j]);
+            heapify(j, 0);
+          }
+          heapSize = 0;
+          snap("Sorted: " + a.join(" ") + ". " + cmp + " comparisons, " + sw + " swaps.");
+          return { ev: ev, built: built, cmp: cmp, sw: sw };
+        }
+        // ENGINE END
+        var api = { heapSort: heapSort };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          function drawHeap(arr, size, hl, W) {
+            var n = arr.length, levels = Math.floor(Math.log2(Math.max(1, n))) + 1, g = "", pos = [];
+            for (var i = 0; i < n; i++) { var d = Math.floor(Math.log2(i + 1)), k = i - (Math.pow(2, d) - 1), span = W / Math.pow(2, d); pos.push([span * k + span / 2, 26 + d * 58]); }
+            for (var c = 1; c < n; c++) { var p = Math.floor((c - 1) / 2); g += '<line x1="' + pos[p][0] + '" y1="' + pos[p][1] + '" x2="' + pos[c][0] + '" y2="' + pos[c][1] + '" class="hp-edge' + (c >= size ? " out" : "") + '"/>'; }
+            for (var j = 0; j < n; j++) { var cls = j >= size ? " done" : hl.indexOf(j) >= 0 ? " hl" : ""; g += '<circle cx="' + pos[j][0] + '" cy="' + pos[j][1] + '" r="18" class="hp-node' + cls + '"/><text x="' + pos[j][0] + '" y="' + (pos[j][1] + 5) + '" text-anchor="middle" class="hp-v">' + esc(String(arr[j])) + "</text>"; }
+            var top = 26 + levels * 58 + 4, cw = Math.min(46, (W - 20) / n);
+            for (var q = 0; q < n; q++) { var c2 = q >= size ? " done" : hl.indexOf(q) >= 0 ? " hl" : ""; g += '<rect x="' + (10 + q * cw) + '" y="' + top + '" width="' + (cw - 4) + '" height="32" rx="5" class="hp-cell' + c2 + '"/><text x="' + (10 + q * cw + (cw - 4) / 2) + '" y="' + (top + 21) + '" text-anchor="middle" class="hp-v">' + esc(String(arr[q])) + '</text><text x="' + (10 + q * cw + (cw - 4) / 2) + '" y="' + (top + 46) + '" text-anchor="middle" class="hp-m">' + q + "</text>"; }
+            return { g: g, H: top + 56 };
+          }
+
+          // ---- hero ----
+          (function () {
+            var d = drawHeap([8, 6, 7, 4, 5, 3, 2, 1], 8, [0, 7], 680);
+            $("hp-hero").innerHTML += '<g class="hp-a">' + d.g + "</g>";
+            $("hp-hero").setAttribute("viewBox", "0 0 680 " + d.H);
+          })();
+
+          var PRE = ["6 5 3 1 8 7 2 4", "1 2 3 4 5 6 7 8 9 10", "2 2 1"];
+          var S = null, st;
+          function load() {
+            $("hp-err").textContent = "";
+            try {
+              var arr = $("hp-in").value.trim().split(/[\s,]+/).filter(Boolean).map(function (s) { if (!/^-?\d+$/.test(s)) throw new Error("whole numbers only (got \"" + s + "\")"); return +s; });
+              if (arr.length < 2 || arr.length > 15) throw new Error("give 2 to 15 numbers");
+              S = { arr: arr, R: heapSort(arr) };
+            } catch (e) { S = null; $("hp-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            var svg = $("hp-svg");
+            if (!S) { svg.innerHTML = ""; $("hp-stats").innerHTML = ""; $("hp-log").innerHTML = "Fix the array above, then press <b>Load</b>."; return; }
+            var e = S.R.ev[k], W = Math.max(360, S.arr.length * 48), d = drawHeap(e.arr, e.size, e.hl, W);
+            svg.setAttribute("viewBox", "0 0 " + W + " " + d.H); svg.setAttribute("width", W); svg.setAttribute("height", d.H); svg.innerHTML = d.g;
+            $("hp-stats").innerHTML = '<div><b>' + (e.phase === "build" ? "build" : "sort") + '</b><small>phase</small></div><div><b>' + e.size + '</b><small>heap size</small></div><div><b>' + e.cmp + '</b><small>comparisons</small></div><div><b>' + e.sw + '</b><small>swaps</small></div>';
+            $("hp-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st = new CS.Stepper($("hp-step"), { total: function () { return S ? S.R.ev.length - 1 : 0; }, render: render, speed: 900 });
+          $("hp-pre").addEventListener("change", function () { $("hp-in").value = PRE[+this.value]; load(); });
+          $("hp-go").addEventListener("click", load);
+          $("hp-in").value = PRE[0]; load();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
