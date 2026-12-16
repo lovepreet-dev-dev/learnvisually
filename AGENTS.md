@@ -52,7 +52,7 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   priority-scheduling, round-robin, hrrn, multilevel-queues (own MLFQ simulator inline), real-time-scheduling
   (RM/EDF simulator inline, port of gate-notes youtube/_shared/rt_sched.py) — plus `cs/assets/sched.js`.
   All commits local; **not pushed** (no push-ok.txt).
-- 2026-12-16 R4: 22 more OS pages — race-condition-critical-section … multilevel-paging (sync, deadlock, threads, fork,
+- 2026-12-16 R4 (first half): OS race-condition-critical-section … multilevel-paging (sync, deadlock, threads, fork,
   memory). Every lab engine was first run in node against the notes' verified answers / GATE answers (e.g. GATE 2013 x = 2,
   GATE 2003 only option B prints 001100110011, banker GATE 2014 only REQ2, textbook 16 safe sequences, GATE 2015 best fit).
   Not pushed (no push-ok.txt).
