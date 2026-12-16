@@ -189,8 +189,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "deadlock-conditions-rag",
    "title": "Deadlock Conditions & RAG",
-   "summary": "",
-   "built": false
+   "summary": "The four conditions and an editable resource-allocation graph with cycle finding and step-by-step reduction.",
+   "built": true
   },
   {
    "subject": "os",

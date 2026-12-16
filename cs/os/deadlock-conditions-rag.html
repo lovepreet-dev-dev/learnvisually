@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deadlock Conditions &amp; Resource-Allocation Graph — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="What a deadlock is, the four necessary conditions, and the resource-allocation graph: build your own RAG, let the page find cycles and reduce the graph step by step to see whether a cycle really means deadlock." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/deadlock-conditions-rag.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Deadlock Conditions &amp; Resource-Allocation Graph — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="What a deadlock is, the four necessary conditions, and the resource-allocation graph: build your own RAG, let the page find cycles and reduce the graph step by step to see whether a cycle really means deadlock." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/deadlock-conditions-rag.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Deadlock Conditions &amp; Resource-Allocation Graph — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="What a deadlock is, the four necessary conditions, and the resource-allocation graph: build your own RAG, let the page find cycles and reduce the graph step by step to see whether a cycle really means deadlock." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216k"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .rg-p { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .rg-p.done { opacity: .3; }
+      .rg-p.dead { fill: color-mix(in srgb, var(--danger) 18%, var(--surface)); stroke: var(--danger); }
+      .rg-r { fill: var(--surface); stroke: var(--ink); stroke-width: 1.8; }
+      .rg-dot { fill: var(--ink); }
+      .rg-dot.free { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+      .rg-req { stroke: var(--warm); stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+      .rg-asg { stroke: var(--accent-deep); stroke-width: 2; fill: none; }
+      .rg-cyc { stroke: var(--danger) !important; stroke-width: 3.2 !important; }
+      .rg-faded { opacity: .15; }
+      .rg-lbl { font-size: 12px; font-weight: 700; }
+      .rg-cnt { font-size: 11px; font-weight: 700; fill: var(--muted) !important; }
+      .rg-mtx { border-collapse: collapse; font-size: .88rem; }
+      .rg-mtx th, .rg-mtx td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: center; }
+      .rg-mtx th { color: var(--muted); font-weight: 600; }
+      .rg-mtx input { width: 3.6em; }
+      .rg-tables { display: flex; flex-wrap: wrap; gap: 18px; margin: 8px 0 12px; }
+      .rg-tables h4 { margin: 0 0 4px; font-size: .9rem; }
+      .rg-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+      .rg-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .rg-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); word-break: break-word; }
+      .rg-res .bad b { color: var(--danger); } .rg-res .ok b { color: var(--ok); }
+      .rg-key { display: flex; flex-wrap: wrap; gap: 16px; font-size: .84rem; color: var(--muted); margin: 4px 0 8px; }
+      .rg-key i { display: inline-block; width: 26px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid var(--accent-deep); }
+      .rg-key i.req { border-top: 2px dashed var(--warm); }
+      .rg-key i.cyc { border-top: 3px solid var(--danger); }
+      .dl-a { opacity: 0; animation: dlIn .45s ease forwards; }
+      @keyframes dlIn { from { opacity: 0; } to { opacity: 1; } }
+      .dl-car { fill: var(--c-a); } .dl-road { fill: var(--surface-sunk); }
+      .dl-bad { fill: var(--danger) !important; font-weight: 700; }
+      .dl-onfill { fill: var(--c-on-fill) !important; font-size: 12px; font-weight: 700; }
+      .dl-arrow { stroke: var(--danger); stroke-width: 2.5; fill: none; }
+      .dl-cond { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .dl-cond th, .dl-cond td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .dl-cond th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="deadlock-conditions-rag">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 21</div>
+        <h1>Deadlock Conditions &amp; Resource-Allocation Graph</h1>
+        <p class="page-lead">A deadlock is a group of processes each waiting for something only another one in the group can give. Four conditions must hold together, and one picture — the resource-allocation graph — shows whether they do.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a crossing with no signal</h2>
+            <div class="cs-story">
+              <p>Four cars reach a small crossing in an old city lane at the same moment. Each one noses half-way in and waits for the car on its right to move first. Nobody can reverse (traffic behind), nobody can go forward.</p>
+              <p>Look closely and four things are true together: the road square fits <b>one car at a time</b>; each car <b>holds</b> its square <b>while waiting</b> for the next; no traffic policeman can <b>lift a car away</b>; and the waits go <b>round in a circle</b>. Take away any one of those — say, a policeman who backs one car out — and the jam clears.</p>
+              <p>That is a <b>deadlock</b>, and those are its four necessary conditions.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="dl-hero" viewBox="0 0 680 300" role="img" aria-labelledby="dl-hero-t">
+                <title id="dl-hero-t">Left: two processes and two single-instance resources. P1 holds A and requests B; P2 holds B and requests A. The edges form a cycle P1 → B → P2 → A → P1, so the processes are deadlocked.</title>
+              </svg>
+              <figcaption>The example from the notes (p.52): P1 holds A and wants B; P2 holds B and wants A. Following the arrows gives a closed loop — with one instance of each resource, a cycle <b>is</b> a deadlock.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-rag">
+            <h2>Lab — Build a resource-allocation graph</h2>
+            <p>Set how many instances each resource type has, who <b>holds</b> what and who <b>wants</b> what. The page draws the graph, looks for a cycle, and then runs <b>graph reduction</b>: any process whose requests can be met right now finishes and returns everything it holds. Whoever is left at the end is deadlocked.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ps-row">
+                <label>Example <select id="rg-pre" style="width:auto">
+                  <option value="p52">Notes p.52: P1, P2 and single A, B (cycle)</option>
+                  <option value="p55">Notes p.55: no cycle</option>
+                  <option value="g72">Same + P3 requests R2 (two cycles)</option>
+                  <option value="nodl">Cycle, but multi-instance — no deadlock</option>
+                </select></label>
+                <button type="button" class="cs-btn" id="rg-addp">+ Process</button>
+                <button type="button" class="cs-btn" id="rg-addr">+ Resource</button>
+              </div>
+              <div class="rg-tables" id="rg-tables"></div>
+              <div class="rg-key"><span><i></i>assignment R → P (holds)</span><span><i class="req"></i>request P → R (wants)</span><span><i class="cyc"></i>edge on a cycle</span><span>● held instance · ○ free instance</span></div>
+              <div class="cs-scroll"><svg id="rg-svg" role="img" aria-label="Resource-allocation graph"></svg></div>
+              <div class="rg-res" id="rg-res"></div>
+              <div id="rg-step"></div>
+              <div class="cs-log" id="rg-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Request → use → release</h3><p>A process uses any resource in three steps (in a real OS: <code>open/close</code>, <code>malloc/free</code>, <code>lock/unlock</code>). Request late, release early — others are waiting.</p></div>
+              <div class="cs-idea"><h3>2 · Deadlock</h3><p>A set of processes, each waiting for an event (usually a release) that only another process in the set can cause. Nothing crashes — they just freeze forever, still holding their resources.</p></div>
+              <div class="cs-idea"><h3>3 · Four conditions, all together</h3><p><b>Mutual exclusion</b>, <b>hold and wait</b>, <b>no pre-emption</b>, <b>circular wait</b>. They are <i>necessary</i>: remove any one and deadlock is impossible.</p></div>
+              <div class="cs-idea"><h3>4 · Reading a RAG</h3><p>Circles = processes, boxes = resource types with one dot per instance. <b>P → R</b>: P requests R. <b>R → P</b>: an instance of R is held by P.</p></div>
+              <div class="cs-idea"><h3>5 · Cycle rules</h3><p>No cycle ⇒ no deadlock. Cycle and every resource single-instance ⇒ deadlock. Cycle with multi-instance resources ⇒ <b>maybe</b> — a process outside the cycle may release an instance.</p></div>
+              <div class="cs-idea"><h3>6 · Wait-for graph</h3><p>With single instances, drop the resource boxes and draw <b>Pi → Pj</b> when Pi waits for something Pj holds. A cycle in it is a deadlock — this is what databases search.</p></div>
+            </div>
+            <h3 style="margin-top:26px">The four conditions</h3>
+            <div class="cs-scroll">
+              <table class="dl-cond">
+                <tr><th>Condition</th><th>Meaning</th><th>At the crossing</th></tr>
+                <tr><td><b>Mutual exclusion</b></td><td>At least one resource is non-sharable — one process at a time. (Not the same as "mutual exclusion" of a critical-section solution.)</td><td>one car per road square</td></tr>
+                <tr><td><b>Hold and wait</b></td><td>A process holds at least one resource while waiting for more.</td><td>each car keeps its square while waiting</td></tr>
+                <tr><td><b>No pre-emption</b></td><td>A resource is released only voluntarily by its holder.</td><td>no crane lifts a car away</td></tr>
+                <tr><td><b>Circular wait</b></td><td>P0 waits for P1, P1 for P2, …, Pn for P0.</td><td>each waits for the car on its right</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Four ways to handle deadlock</h3>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>Prevention</h3><p>Design rules so one condition can never hold (e.g. always take locks in one global order).</p></div>
+              <div class="cs-idea"><h3>Avoidance</h3><p>Grant a request only if the system stays in a <b>safe state</b> (banker's algorithm). Needs maximum needs in advance.</p></div>
+              <div class="cs-idea"><h3>Detection &amp; recovery</h3><p>Let it happen, find the cycle, break it (kill or roll back a victim). Databases do this.</p></div>
+              <div class="cs-idea"><h3>Ignore (ostrich)</h3><p>Deadlocks are rare; the user force-quits or reboots. Linux, Windows and macOS do this for applications.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A deadlock silently freezes processes forever while they keep memory, files and locks. Users just see "Not Responding". Knowing the four conditions tells you exactly which design rule will stop it.</div>
+              <div><b>Practical use</b>Two bank transfers locking two accounts in opposite order; two database transactions updating the same two rows in opposite order; a GUI thread waiting for a worker that is waiting for the GUI thread. Draw who-holds-what and who-waits-for-what, and look for the loop.</div>
+              <div><b>In a real system</b>MySQL InnoDB keeps a wait-for graph of transactions and searches it for a cycle on every lock wait (<code>ERROR 1213: Deadlock found</code>). Java's <code>jstack &lt;pid&gt;</code> prints "Found one Java-level deadlock" with the cycle. Linux's hung-task detector reports tasks "blocked for more than 120 seconds"; inside the kernel <code>lockdep</code> keeps a graph of lock classes and warns about a cycle before a real deadlock happens. Windows Task Manager's "Analyze wait chain" shows the wait-for graph of a hung app.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"A cycle in the RAG always means deadlock."</b> Only when every resource on it has a single instance. Load the multi-instance example in the lab: cycle, yet everyone finishes.</li>
+              <li><b>"The four conditions are sufficient."</b> They are necessary. All four can hold (with a cycle) and still no deadlock, if instances can be released by processes outside the cycle.</li>
+              <li><b>Confusing the two "mutual exclusions".</b> As a deadlock condition it means a non-sharable resource; as a CS requirement it means one process in the critical section.</li>
+              <li><b>"Deadlock and starvation are the same."</b> Starvation: one process waits indefinitely while others progress. Deadlock: a whole set waits on each other and nobody progresses.</li>
+              <li><b>Drawing request edges to a specific dot.</b> A request edge points to the resource <i>box</i> (any instance will do); an assignment edge starts from a particular dot.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Deadlock = set of processes each waiting for another in the set.</li>
+              <li>Necessary conditions: mutual exclusion, hold and wait, no pre-emption, circular wait — all four.</li>
+              <li>RAG: P → R request, R → P assignment, dots = instances.</li>
+              <li>No cycle ⇒ no deadlock; single instances + cycle ⇒ deadlock; multi-instance + cycle ⇒ check by reduction.</li>
+              <li>Handling: prevent, avoid (banker), detect &amp; recover, or ignore.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Answers about the graphs can be checked by loading the matching example in the lab.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS (options reworded)","q":"Resources being allocated to processes on a non-shareable basis is the deadlock condition called","options":["Hold and wait","Mutual exclusion","No pre-emption","Circular wait"],"answer":1,"solution":["A non-sharable resource (only one process at a time) is the <b>mutual exclusion</b> condition."]},
+ {"exam":"Practice","label":"Practice","q":"Which statement about the resource-allocation graph is TRUE?","options":["A cycle always means deadlock","A cycle is necessary but not sufficient for deadlock; with single-instance resources it is also sufficient","No cycle can still mean deadlock","Cycles are impossible when resources have several instances"],"answer":1,"solution":["No cycle ⇒ no deadlock. With one instance per resource a cycle ⇒ deadlock; with several instances it may or may not be one (lab example 4)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"P1 holds A and requests B; P2 holds B and requests A; A and B have one instance each. Then","options":["no deadlock — one of them will release","deadlock — the graph has the cycle P1 → B → P2 → A → P1","deadlock only if a third process exists","it depends on scheduling"],"answer":1,"solution":["Single instances and a cycle ⇒ deadlock. The lab's first example reduces nothing: both processes remain."]},
+ {"exam":"Practice","label":"Practice","q":"R1 (2 instances) is held by P2 and P3; R2 (2 instances) by P1 and P4. P1 requests R1 and P3 requests R2. Is there a deadlock?","options":["Yes — P1 → R1 → P3 → R2 → P1 is a cycle","No — P2 and P4 can finish and release instances, so everyone completes","Yes — all four processes","Cannot be decided"],"answer":1,"solution":["There is a cycle, but P2 (wants nothing) finishes and frees an R1 instance → P1 can proceed, and so on. Reduction order in the lab: P2, P1, P3, P4."]},
+ {"exam":"Practice","label":"Practice","q":"Which of these is NOT one of the four necessary conditions for deadlock?","options":["Mutual exclusion","Hold and wait","Pre-emption","Circular wait"],"answer":2,"solution":["The condition is <b>no</b> pre-emption. If resources can be pre-empted, deadlock cannot form."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A situation in which two or more processes wait indefinitely for each other's resources is called","options":["starvation","deadlock","thrashing","aging"],"answer":1,"solution":["That is <b>deadlock</b>. (Starvation: one process waits indefinitely while others keep going.)"]},
+ {"exam":"Practice","label":"Practice","q":"Which deadlock-handling approach do Linux, Windows and macOS take for ordinary applications?","options":["Prevention","Avoidance with the banker's algorithm","Ignore it (ostrich) — the user kills the process","Detection and automatic rollback"],"answer":2,"solution":["General-purpose OSes ignore application deadlocks; the user force-quits. Databases are the ones that detect and roll back."]},
+ {"exam":"Practice","label":"Practice","q":"In a wait-for graph, an edge Pi → Pj means","options":["Pi holds a resource Pj wants","Pi waits for a resource held by Pj","Pi created Pj","Pj will finish before Pi"],"answer":1,"solution":["Remove resource nodes from a single-instance RAG and connect Pi → Pj when Pi requests something Pj holds. A cycle ⇒ deadlock."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          function ragAnalyze(P, R, inst, alloc, req) {
+  /* nodes: P0..P(n-1) = 0..n-1, R0.. = n.. ; edges P→R if req>0, R→P if alloc>0 */
+  var n = P.length, m = R.length, adj = [];
+  for (var i = 0; i < n + m; i++) adj.push([]);
+  for (var p = 0; p < n; p++) for (var r = 0; r < m; r++) { if (req[p][r] > 0) adj[p].push(n + r); if (alloc[p][r] > 0) adj[n + r].push(p); }
+  var color = adj.map(function () { return 0; }), stack = [], cycle = null;
+  function dfs(u) { color[u] = 1; stack.push(u); for (var k = 0; k < adj[u].length && !cycle; k++) { var v = adj[u][k]; if (color[v] === 1) { cycle = stack.slice(stack.indexOf(v)); return; } if (color[v] === 0) dfs(v); } stack.pop(); color[u] = 2; }
+  for (var s = 0; s < n + m && !cycle; s++) if (color[s] === 0) dfs(s);
+  var avail = R.map(function (x, r) { var u = 0; for (var p2 = 0; p2 < n; p2++) u += alloc[p2][r]; return inst[r] - u; });
+  var work = avail.slice(), done = P.map(function () { return false; }), steps = [];
+  for (;;) {
+    var found = -1;
+    for (var q = 0; q < n; q++) if (!done[q] && req[q].every(function (x, r) { return x <= work[r]; })) { found = q; break; }
+    if (found < 0) break;
+    var before = work.slice(); done[found] = true; work = work.map(function (w, r) { return w + alloc[found][r]; });
+    steps.push({ p: found, before: before, after: work.slice() });
+  }
+  var single = inst.every(function (x) { return x === 1; }), wf = [];
+  if (single) for (var a = 0; a < n; a++) for (var r2 = 0; r2 < m; r2++) if (req[a][r2] > 0) for (var b = 0; b < n; b++) if (b !== a && alloc[b][r2] > 0) wf.push([a, b]);
+  return { cycle: cycle, avail: avail, steps: steps, dead: P.map(function (x, i) { return !done[i]; }).map(function (d, i) { return d ? i : -1; }).filter(function (i) { return i >= 0; }), single: single, wf: wf };
+}
+
+
+          /* ---------- drawing ---------- */
+          function arrowDefs(id) {
+            return '<defs><marker id="' + id + 'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--accent-deep)"/></marker>' +
+              '<marker id="' + id + 'r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--warm)"/></marker>' +
+              '<marker id="' + id + 'c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--danger)"/></marker></defs>';
+          }
+          function drawRag(svg, M, opt) {
+            opt = opt || {};
+            var n = M.P.length, m = M.R.length, colP = 130, W = Math.max(n, m) * colP + 40, H = 300, g = arrowDefs(svg.id);
+            var px = function (i) { return 20 + (W - 40) * (i + 0.5) / n; }, rx = function (j) { return 20 + (W - 40) * (j + 0.5) / m; };
+            var PY = 60, RY = 210, rw = function (j) { return Math.max(56, 22 * M.inst[j] + 18); };
+            var cyc = {}, cy = opt.cycle;
+            if (cy) for (var k = 0; k < cy.length; k++) cyc[cy[k] + ">" + cy[(k + 1) % cy.length]] = 1;
+            var done = opt.done || [], dead = opt.dead || [];
+            function edge(x1, y1, x2, y2, cls, mk, lbl, faded) {
+              g += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" class="' + cls + (faded ? " rg-faded" : "") + '" marker-end="url(#' + svg.id + mk + ')"/>';
+              if (lbl) g += '<text x="' + ((x1 + x2) / 2 + 6).toFixed(1) + '" y="' + ((y1 + y2) / 2).toFixed(1) + '" class="rg-cnt">' + lbl + "</text>";
+            }
+            for (var p = 0; p < n; p++) for (var r = 0; r < m; r++) {
+              var faded = !!done[p], x1 = px(p), x2 = rx(r);
+              if (M.req[p][r] > 0) { var c1 = !faded && cyc[p + ">" + (n + r)]; edge(x1 - 6, PY + 24, x2 - 8, RY - 20, "rg-req" + (c1 ? " rg-cyc" : ""), c1 ? "c" : "r", M.req[p][r] > 1 ? "×" + M.req[p][r] : "", faded); }
+              if (M.alloc[p][r] > 0) { var c2 = !faded && cyc[(n + r) + ">" + p]; edge(x2 + 8, RY - 20, x1 + 6, PY + 24, "rg-asg" + (c2 ? " rg-cyc" : ""), c2 ? "c" : "a", M.alloc[p][r] > 1 ? "×" + M.alloc[p][r] : "", faded); }
+            }
+            for (var i = 0; i < n; i++) g += '<circle cx="' + px(i).toFixed(1) + '" cy="' + PY + '" r="24" class="rg-p' + (done[i] ? " done" : "") + (dead.indexOf(i) >= 0 ? " dead" : "") + '"/><text x="' + px(i).toFixed(1) + '" y="' + (PY + 5) + '" text-anchor="middle" class="rg-lbl">' + esc(M.P[i]) + "</text>";
+            for (var j = 0; j < m; j++) {
+              var w = rw(j), x = rx(j) - w / 2, held = 0;
+              for (var q = 0; q < n; q++) if (!done[q]) held += M.alloc[q][j];
+              g += '<rect x="' + x.toFixed(1) + '" y="' + (RY - 20) + '" width="' + w + '" height="40" rx="6" class="rg-r"/>';
+              for (var d = 0; d < M.inst[j]; d++) g += '<circle cx="' + (x + 18 + d * 22).toFixed(1) + '" cy="' + RY + '" r="6" class="rg-dot' + (d < held ? "" : " free") + '"/>';
+              g += '<text x="' + rx(j).toFixed(1) + '" y="' + (RY + 40) + '" text-anchor="middle" class="rg-lbl">' + esc(M.R[j]) + " (" + M.inst[j] + ")</text>";
+            }
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+            svg.innerHTML = g;
+          }
+
+          /* ---------- hero ---------- */
+          (function () {
+            var M = { P: ["P1", "P2"], R: ["A", "B"], inst: [1, 1], alloc: [[1, 0], [0, 1]], req: [[0, 1], [1, 0]] };
+            var a = ragAnalyze(M.P, M.R, M.inst, M.alloc, M.req), tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            tmp.id = "dlh"; drawRag(tmp, M, { cycle: a.cycle });
+            var hero = document.getElementById("dl-hero");
+            hero.insertAdjacentHTML("beforeend", '<g transform="translate(0,10) scale(.92)">' + tmp.innerHTML + "</g>");
+            var lines = ["P1 holds A, wants B", "P2 holds B, wants A", "P1 → B → P2 → A → P1", "single instances + cycle", "= DEADLOCK"];
+            lines.forEach(function (t, i) { hero.insertAdjacentHTML("beforeend", '<text x="330" y="' + (70 + i * 34) + '" class="dl-a' + (i >= 2 ? " dl-bad" : "") + '" style="animation-delay:' + (0.3 + i * 0.8).toFixed(1) + 's;font-size:15px">' + t + "</text>"); });
+          })();
+
+          /* ---------- lab ---------- */
+          var PRE = {
+            p52: { P: ["P1", "P2"], R: ["A", "B"], inst: [1, 1], alloc: [[1, 0], [0, 1]], req: [[0, 1], [1, 0]] },
+            p55: { P: ["P1", "P2", "P3"], R: ["R1", "R2", "R3"], inst: [1, 2, 1], alloc: [[0, 1, 0], [1, 1, 0], [0, 0, 1]], req: [[1, 0, 0], [0, 0, 1], [0, 0, 0]] },
+            g72: { P: ["P1", "P2", "P3"], R: ["R1", "R2", "R3"], inst: [1, 2, 1], alloc: [[0, 1, 0], [1, 1, 0], [0, 0, 1]], req: [[1, 0, 0], [0, 0, 1], [0, 1, 0]] },
+            nodl: { P: ["P1", "P2", "P3", "P4"], R: ["R1", "R2"], inst: [2, 2], alloc: [[0, 1], [1, 0], [1, 0], [0, 1]], req: [[1, 0], [0, 0], [0, 1], [0, 0]] }
+          };
+          var M, A, st = null;
+          function clone(o) { return JSON.parse(JSON.stringify(o)); }
+          function nodeName(x) { return x < M.P.length ? M.P[x] : M.R[x - M.P.length]; }
+          function tables() {
+            function mtx(title, key) {
+              var h = "<div><h4>" + title + '</h4><table class="rg-mtx"><tr><th></th>' + M.R.map(function (r) { return "<th>" + esc(r) + "</th>"; }).join("") + "</tr>";
+              M.P.forEach(function (p, i) { h += "<tr><th>" + esc(p) + "</th>" + M.R.map(function (r, j) { return '<td><input type="number" min="0" max="3" value="' + M[key][i][j] + '" data-k="' + key + '" data-i="' + i + '" data-j="' + j + '" aria-label="' + esc(p) + " " + title + " " + esc(r) + '"></td>'; }).join("") + "</tr>"; });
+              return h + "</table></div>";
+            }
+            var inst = '<div><h4>Instances</h4><table class="rg-mtx"><tr>' + M.R.map(function (r) { return "<th>" + esc(r) + "</th>"; }).join("") + "</tr><tr>" + M.inst.map(function (v, j) { return '<td><input type="number" min="1" max="3" value="' + v + '" data-k="inst" data-j="' + j + '" aria-label="instances of ' + esc(M.R[j]) + '"></td>'; }).join("") + "</tr></table></div>";
+            document.getElementById("rg-tables").innerHTML = inst + mtx("Holds (allocation)", "alloc") + mtx("Wants (request)", "req");
+          }
+          function analyze() {
+            var over = M.R.map(function (r, j) { var u = 0; M.P.forEach(function (p, i) { u += M.alloc[i][j]; }); return u > M.inst[j] ? r : null; }).filter(Boolean);
+            if (over.length) { document.getElementById("rg-res").innerHTML = '<div class="bad">Not possible<b>more held than exist: ' + over.map(esc).join(", ") + "</b></div>"; A = null; if (st) st.reset(); return; }
+            A = ragAnalyze(M.P, M.R, M.inst, M.alloc, M.req);
+            var cyc = A.cycle ? A.cycle.map(nodeName).concat([nodeName(A.cycle[0])]).join(" → ") : "none";
+            var h = '<div class="' + (A.cycle ? "bad" : "ok") + '">Cycle in the graph<b>' + esc(cyc) + "</b></div>" +
+              '<div class="' + (A.dead.length ? "bad" : "ok") + '">Deadlocked after reduction<b>' + (A.dead.length ? A.dead.map(function (i) { return esc(M.P[i]); }).join(", ") : "nobody") + "</b></div>" +
+              "<div>Free instances now<b>" + M.R.map(function (r, j) { return esc(r) + " " + A.avail[j]; }).join(" · ") + "</b></div>";
+            if (A.single) h += "<div>Wait-for graph (single instances)<b>" + (A.wf.length ? A.wf.map(function (e) { return esc(M.P[e[0]]) + "→" + esc(M.P[e[1]]); }).join(", ") : "no edges") + "</b></div>";
+            else h += "<div>Single instances only?<b>no — so a cycle alone would not prove deadlock</b></div>";
+            document.getElementById("rg-res").innerHTML = h;
+            if (st) st.reset();
+          }
+          function total() { return A ? A.steps.length + 1 : 0; }
+          function render(i) {
+            var svg = document.getElementById("rg-svg"), log = document.getElementById("rg-log");
+            if (!A) { drawRag(svg, M, {}); log.innerHTML = "Fix the tables: a resource can't have more instances held than it has."; return; }
+            var done = M.P.map(function () { return false; });
+            for (var k = 0; k < Math.min(i, A.steps.length); k++) done[A.steps[k].p] = true;
+            var endPhase = i > A.steps.length;
+            drawRag(svg, M, { cycle: i === 0 ? A.cycle : null, done: done, dead: endPhase ? A.dead : [] });
+            if (i === 0) { log.innerHTML = (A.cycle ? "A cycle is highlighted in red. " : "The graph has no cycle. ") + "Press <b>Step ▸</b> to reduce the graph: find a process whose every request fits in the free instances, let it finish and return what it holds."; return; }
+            if (i <= A.steps.length) {
+              var s = A.steps[i - 1];
+              log.innerHTML = "<b>Reduction " + i + ":</b> " + esc(M.P[s.p]) + " wants " + (M.req[s.p].some(function (x) { return x > 0; }) ? M.R.map(function (r, j) { return M.req[s.p][j] ? M.req[s.p][j] + " " + esc(r) : ""; }).filter(Boolean).join(", ") : "nothing more") +
+                " — free is " + M.R.map(function (r, j) { return esc(r) + " " + s.before[j]; }).join(", ") + ", so it can finish. It releases its resources: free becomes " + M.R.map(function (r, j) { return esc(r) + " " + s.after[j]; }).join(", ") + ".";
+              return;
+            }
+            log.innerHTML = A.dead.length ? '<span class="ps-bad">No remaining process can have its requests met: ' + A.dead.map(function (x) { return esc(M.P[x]); }).join(", ") + " are deadlocked.</span>" + (A.cycle ? "" : "") : "<b>Everyone finished.</b> " + (A.cycle ? "There was a cycle, but no deadlock — a process outside it released what the cycle needed." : "No cycle, no deadlock.");
+          }
+          function load(k) { M = clone(PRE[k]); tables(); analyze(); }
+          load("p52");
+          st = new CS.Stepper(document.getElementById("rg-step"), { total: total, render: render, speed: 1400 });
+          document.getElementById("rg-pre").addEventListener("change", function () { load(this.value); });
+          document.getElementById("rg-tables").addEventListener("input", function (e) {
+            var k = e.target.getAttribute("data-k"); if (!k || e.target.value === "") return;
+            var v = Math.round(Number(e.target.value)); if (!isFinite(v)) return;
+            var j = Number(e.target.getAttribute("data-j"));
+            if (k === "inst") M.inst[j] = Math.max(1, Math.min(3, v)); else M[k][Number(e.target.getAttribute("data-i"))][j] = Math.max(0, Math.min(3, v));
+            analyze();
+          });
+          document.getElementById("rg-addp").addEventListener("click", function () {
+            if (M.P.length >= 5) return; M.P.push("P" + (M.P.length + 1)); M.alloc.push(M.R.map(function () { return 0; })); M.req.push(M.R.map(function () { return 0; })); tables(); analyze();
+          });
+          document.getElementById("rg-addr").addEventListener("click", function () {
+            if (M.R.length >= 4) return; M.R.push("R" + (M.R.length + 1)); M.inst.push(1); M.alloc.forEach(function (r) { r.push(0); }); M.req.forEach(function (r) { r.push(0); }); tables(); analyze();
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
