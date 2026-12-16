@@ -420,8 +420,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "minimal-cover-equivalence",
    "title": "Minimal Cover & Equivalence",
-   "summary": "",
-   "built": false
+   "summary": "Minimal cover stepper (split, extraneous left attributes, redundant FDs, proof of equivalence) and an F ≡ G checker; GATE 2017 + notes examples.",
+   "built": true
   },
   {
    "subject": "dbms",

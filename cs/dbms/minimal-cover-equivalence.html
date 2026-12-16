@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minimal Cover &amp; Equivalence — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Minimal cover and FD equivalence step by step: split right sides, remove extraneous attributes and redundant FDs, and test F ≡ G with closures — with every GATE question on canonical covers." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/minimal-cover-equivalence.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Minimal Cover &amp; Equivalence — DBMS | Learn Visually" />
+    <meta property="og:description" content="Minimal cover and FD equivalence step by step: split right sides, remove extraneous attributes and redundant FDs, and test F ≡ G with closures — with every GATE question on canonical covers." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/minimal-cover-equivalence.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Minimal Cover &amp; Equivalence — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Minimal cover and FD equivalence step by step: split right sides, remove extraneous attributes and redundant FDs, and test F ≡ G with closures — with every GATE question on canonical covers." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/dbms/minimal-cover-equivalence.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .fc-b { font: 600 15px var(--mono); } .fc-s { font: 14px var(--body); } .fc-big { font: 700 20px var(--mono); }
+      .fc-chip { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.5; }
+      .fc-chip.fc-new { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .fc-done { fill: color-mix(in srgb, var(--ok) 18%, transparent); stroke: var(--ok); stroke-width: 2; }
+      .fc-box { fill: var(--surface-sunk); stroke: var(--line); }
+      .fc-arrow { stroke: var(--muted); stroke-width: 2; fill: none; marker-end: none; }
+      .fc-a { opacity: 0; animation: fcIn .5s ease forwards; }
+      @keyframes fcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .fc-a { animation: none; opacity: 1; } }
+      .fc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .fc-row label, .fc-block { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .fc-row select { min-width: 0; width: 22em; max-width: 100%; }
+      .cs-lab input.fc-wide { width: 100%; max-width: 100%; font-family: var(--mono); }
+      .fc-block { margin-bottom: 8px; } .fc-block input { flex: 1 1 14em; }
+      .fc-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .fc-set { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+      .fc-c { min-width: 2.2em; text-align: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--line-strong); font: 700 1.05rem var(--mono); color: var(--muted); }
+      .fc-c.in { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+      .fc-c.start { box-shadow: inset 0 -3px 0 var(--accent); }
+      .fc-c.fresh { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, transparent); }
+      .fc-fds { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+      .fc-fd { font: .95rem var(--mono); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-sunk); }
+      .fc-fd.fire { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 20%, transparent); font-weight: 700; }
+      .fc-fd.noop { border-color: var(--accent); }
+      .fc-fd.skip { border-color: var(--danger); text-decoration: line-through; }
+      .cs-lab textarea.fc-ta { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 8em; font: .95rem var(--mono); padding: 8px; border-radius: var(--radius-xs); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); margin-bottom: 8px; }
+      .fc-t { border-collapse: collapse; font: .92rem var(--mono); width: 100%; }
+      .fc-t th, .fc-t td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+      .fc-t th { color: var(--muted); font-family: var(--body); }
+      .fc-t th.l { color: var(--accent); } .fc-t th.r { color: var(--ok); }
+      .fc-t tr.bad td { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+      .ck-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 6px 0 10px; font-size: .92rem; }
+      .ck-groups > div { background: var(--surface-sunk); border: 1px solid var(--line); border-radius: var(--radius-xs); padding: 8px 10px; }
+      .fc-c.core { border-color: var(--accent); } .fc-c.never { border-color: var(--line-strong); background: transparent; color: var(--muted); }
+      .ck-none { color: var(--muted); font-size: .9rem; }
+      .fc-t tr.ck-key td { background: color-mix(in srgb, var(--ok) 16%, transparent); }
+      .fc-t tr.ck-skip td { color: var(--muted); }
+      .fc-t tr.ck-now td { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .ck-more { color: var(--muted); }
+      .mc-strike { text-decoration: line-through; }
+      .cs-figure svg text.mc-strike { fill: var(--danger); }
+      .fc-t tr.ck-bad td { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="minimal-cover-equivalence">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 18</div>
+        <h1>Minimal Cover &amp; Equivalence</h1>
+        <p class="page-lead">Two rule books can say the same thing in different words. Learn to test whether two sets of functional dependencies are equivalent, and to shrink a set to its minimal cover without losing a single rule.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the school rule book</h2>
+            <div class="cs-story">
+              <p>A school's rule book says: "roll number decides the class", "the class decides the class teacher" — and, on another page, "roll number decides the class teacher".</p>
+              <p>The third rule adds nothing: it already follows from the first two. A new clerk who copies all three rules into a computer is doing extra checking for nothing, and if one rule is later changed and its copy is not, the book contradicts itself.</p>
+              <p>The <b>minimal cover</b> is the same rule book with every repeat and every unnecessary word removed — but it still says exactly the same thing. And two clerks with different-looking rule books can check whether their books are <b>equivalent</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 290" role="img" aria-labelledby="mc-t">
+                <title id="mc-t">GATE 2017: F = V → W, VW → X, Y → VX, Y → Z. Step 1 splits Y → VX into Y → V and Y → X. Step 2 drops W from VW → X because V already determines W, giving V → X. Step 3 deletes Y → X because Y → V and V → X already give X. The minimal cover is V → W, V → X, Y → V, Y → Z.</title>
+                <text x="30" y="26" class="fc-b">F = { V → W,  VW → X,  Y → VX,  Y → Z }</text>
+                <g class="fc-a" style="animation-delay:.3s"><rect x="30" y="44" width="620" height="44" rx="10" class="fc-box"/><text x="46" y="64" class="fc-s">1 · Split right sides:</text><text x="46" y="82" class="fc-b">V → W,  VW → X,  Y → V,  Y → X,  Y → Z</text></g>
+                <g class="fc-a" style="animation-delay:1.4s"><rect x="30" y="98" width="620" height="44" rx="10" class="fc-box"/><text x="46" y="118" class="fc-s">2 · Extra left attribute? V⁺ = VWX already has W → drop W:</text><text x="46" y="136" class="fc-b">VW → X  becomes  V → X</text></g>
+                <g class="fc-a" style="animation-delay:2.5s"><rect x="30" y="152" width="620" height="44" rx="10" class="fc-box"/><text x="46" y="172" class="fc-s">3 · Redundant FD? Without Y → X: Y⁺ = Y V W X Z still has X → delete:</text><text x="46" y="190" class="fc-b mc-strike">Y → X</text></g>
+                <g class="fc-a" style="animation-delay:3.6s"><rect x="30" y="210" width="620" height="54" rx="10" class="fc-done"/><text x="46" y="234" class="fc-s">Minimal cover (same closure, nothing removable):</text><text x="46" y="254" class="fc-b">V → W,  V → X,  Y → V,  Y → Z</text></g>
+              </svg>
+              <figcaption>Three clean-ups, always checked with closures: split right sides, remove extra left attributes, remove whole FDs that follow from the rest. The result has exactly the same closure as F (notes p.63, GATE 2017).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-cover">
+            <h2>Lab — Shrink an FD set to its minimal cover</h2>
+            <p>Type attributes and FDs. Each <b>Step ▸</b> performs one test: first the split, then "is this left attribute extraneous?" for every multi-attribute left side, then "is this whole FD redundant?" for every FD. The log shows the closure that decided it. At the end the lab proves the cover is equivalent to your original set.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="fc-row">
+                <label>Example <select id="mc-pre">
+                  <option value="g17">GATE 2017 — V → W, VW → X, Y → VX, Y → Z</option>
+                  <option value="nb60">Notes p.60 — A → B, C → B, D → ABC, AC → D</option>
+                  <option value="net">Notes p.65 (UGC NET) — A → BC, D → E, BC → D, A → D</option>
+                  <option value="rule">School rule book — R → C, C → T, R → T</option>
+                </select></label>
+              </div>
+              <div class="fc-row"><label>Attributes <input type="text" id="mc-attrs" spellcheck="false" style="width:10em"></label></div>
+              <label class="fc-block">FDs <input type="text" id="mc-fds" class="fc-wide" spellcheck="false" aria-label="Functional dependencies"></label>
+              <p class="fc-err" id="mc-err" aria-live="polite"></p>
+              <div id="mc-step"></div>
+              <div class="fc-fds" id="mc-list"></div>
+              <div class="cs-log" id="mc-log" aria-live="polite"></div>
+            </div>
+
+            <h3 style="margin-top:26px">Mini-lab — Are F and G equivalent?</h3>
+            <p>Every FD of F must follow from G (closure computed <b>with G</b>), and every FD of G must follow from F. The table shows each check.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="fc-row">
+                <label>Example <select id="eq-pre">
+                  <option value="nb1">Notes p.57 — equivalent pair</option>
+                  <option value="nb2">Notes p.58 — not equivalent</option>
+                  <option value="g17a">GATE 2017 — F vs option (A)</option>
+                  <option value="g17b">GATE 2017 — F vs option (B)</option>
+                </select></label>
+                <label>Attributes <input type="text" id="eq-attrs" spellcheck="false" style="width:8em"></label>
+              </div>
+              <label class="fc-block">F <input type="text" id="eq-f" class="fc-wide" spellcheck="false" aria-label="FD set F"></label>
+              <label class="fc-block">G <input type="text" id="eq-g" class="fc-wide" spellcheck="false" aria-label="FD set G"></label>
+              <div class="cs-scroll"><table class="fc-t" id="eq-tab"></table></div>
+              <div class="cs-log" id="eq-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Equivalent sets</h3><p>F and G are equivalent when F⁺ = G⁺: they force exactly the same rules on the data. Test it as F ⊆ G⁺ and G ⊆ F⁺ — no need to list F⁺.</p></div>
+              <div class="cs-idea"><h3>2 · F ⊆ G⁺ in practice</h3><p>For each FD α → β of F, compute α⁺ <b>using G</b>. If β ⊆ α⁺ every time, G implies all of F. Then swap the roles.</p></div>
+              <div class="cs-idea"><h3>3 · Three kinds of redundancy</h3><p>A whole FD can be redundant; an attribute on the right can be redundant; an attribute on the left can be extraneous. A minimal cover has none of these.</p></div>
+              <div class="cs-idea"><h3>4 · Step 1: split right sides</h3><p>D → ABC becomes D → A, D → B, D → C. This is the decomposition rule and loses nothing. Never split a left side.</p></div>
+              <div class="cs-idea"><h3>5 · Step 2: extraneous left attributes</h3><p>In XY → Z, if Z ∈ X⁺ (with the current full set), Y is not needed: replace by X → Z.</p></div>
+              <div class="cs-idea"><h3>6 · Step 3: redundant FDs</h3><p>Remove α → β, compute α⁺ with the others. If β still appears, the FD was redundant — delete it and use the smaller set for the next checks.</p></div>
+              <div class="cs-idea"><h3>7 · Not always unique</h3><p>Different orders of checking can give different minimal covers of the same set, but all of them are equivalent. GATE options often include an equivalent set that is <b>not</b> minimal.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Worked example — notes p.60 (checked by script)</h3>
+            <div class="cs-scroll">
+              <table class="fc-t">
+                <tr><th>FD after split</th><th>Closure with it</th><th>Closure without it</th><th>Decision</th></tr>
+                <tr><td>A → B</td><td>A⁺ = AB</td><td>A⁺ = A</td><td>keep</td></tr>
+                <tr><td>C → B</td><td>C⁺ = BC</td><td>C⁺ = C</td><td>keep</td></tr>
+                <tr><td>D → A</td><td>D⁺ = ABCD</td><td>D⁺ = BCD</td><td>keep</td></tr>
+                <tr><td>D → B</td><td>D⁺ = ABCD</td><td>D⁺ = ABCD (D → A → …, D → C → B)</td><td><b>redundant</b></td></tr>
+                <tr><td>D → C</td><td>D⁺ = ABCD</td><td>D⁺ = ABD</td><td>keep</td></tr>
+                <tr><td>AC → D</td><td>(AC)⁺ = ABCD</td><td>(AC)⁺ = ABC</td><td>keep</td></tr>
+              </table>
+            </div>
+            <p style="margin-top:10px">AC → D has no extraneous attribute (A⁺ = AB, C⁺ = BC, neither contains D). Minimal cover: A → B, C → B, D → A, D → C, AC → D.</p>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>3NF synthesis starts from a minimal cover: one table per FD of the cover. A cover with repeats produces extra tables; one with extraneous left attributes produces keys that are too big. Equivalence lets you prove a redesigned schema still enforces every old rule.</div>
+              <div><b>Practical use</b>Cleaning up business rules collected from many teams, checking that a refactored set of constraints says the same as before, and producing the smallest set of checks a validation script must run.</div>
+              <div><b>In a real system</b>Each surviving FD of the cover becomes a key or UNIQUE constraint in some table, which MySQL, PostgreSQL or Oracle enforce with an index — so every redundant FD removed is one index and one check per insert saved. Schema-design tools and normalisation libraries compute canonical covers before suggesting decompositions.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Checking F ⊆ G⁺ with F's own FDs.</b> The notebook's first attempt (p.56) computed each closure with its own set and was crossed out. Always use the <b>other</b> set.</li>
+              <li><b>Writing "G ⊆ F" too quickly.</b> On p.58 the notebook wrote G ⊆ F, but A → BC is not implied by F (A⁺ = A under F). The final verdict "not equivalent" was still right.</li>
+              <li><b>Picking an equivalent but not minimal option.</b> In GATE 2017, option C is equivalent to F but still contains Y → X, which is redundant. Only option A is irreducible.</li>
+              <li><b>Splitting a left side.</b> AB → C does not become A → C, B → C. Only right sides may be split.</li>
+              <li><b>Using the old set after deleting an FD.</b> Once D → B is deleted, later checks must use the reduced set; otherwise you might delete D → C too and lose B.</li>
+              <li><b>Checking redundancy before extraneous attributes without care.</b> Textbooks do left-side reduction first; the notebook does it last. For these questions both give the same answer, but stay with one order.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>F ≡ G ⇔ F ⊆ G⁺ and G ⊆ F⁺ — use the other set's closures.</li>
+              <li>Minimal cover: split right sides → drop extraneous left attributes → drop redundant FDs.</li>
+              <li>Extraneous: XY → Z with Z ∈ X⁺. Redundant: β still in α⁺ without α → β.</li>
+              <li>The cover has the same closure as F; it may not be unique.</li>
+              <li>3NF synthesis builds one table per FD of the minimal cover.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS (notes p.65, year not given)","q":"R(A, B, C, D, E) has F = { A → BC, D → E, BC → D, A → D }. Which FD of F is redundant?","options":["A → BC","D → E","BC → D","A → D"],"answer":3,"solution":["Without A → D: A⁺ = A → BC → D → E = ABCDE, which still contains D.","So A → D is redundant. Minimal cover: A → B, A → C, BC → D, D → E (lab preset 'Notes p.65')."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"F = { A → C, AC → D, E → AD, E → H } and G = { A → CD, E → AH }. Are F and G equivalent?","options":["Yes","No — G misses E → D","No — F misses A → D","No — G misses AC → D"],"answer":0,"solution":["With G: A⁺ = ACD, (AC)⁺ = ACD, E⁺ = ACDEH, so all four FDs of F hold.","With F: A⁺ = ACD, E⁺ = ACDEH, so both FDs of G hold. Equivalent (mini-lab preset)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"F = { B → CD, AD → E, B → A } and G = { B → CDE, A → BC, AD → E }. Which is true?","options":["F ≡ G","F ⊆ G⁺ but G ⊄ F⁺","G ⊆ F⁺ but F ⊄ G⁺","Neither set implies the other"],"answer":3,"solution":["With G: B⁺ = BCDE, so B → A is not implied: F ⊄ G⁺.","With F: A⁺ = A, so A → BC is not implied: G ⊄ F⁺. Neither direction holds."]},
+ {"exam":"Practice","label":"Practice","q":"In AB → C, attribute B is extraneous when:","options":["C ∈ B⁺","C ∈ A⁺ computed with the full FD set","B ∈ C⁺","A → B is in F"],"answer":1,"solution":["If A alone already determines C, then B adds nothing to the left side and AB → C can become A → C."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A minimal (canonical) cover of a set of functional dependencies is:","options":["A set with more FDs than the original","A set equivalent to the original with no redundant FDs or extraneous attributes","The closure F⁺","A set of only trivial dependencies"],"answer":1,"solution":["It keeps the same closure while removing every repeat and every unnecessary attribute."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+          function letters(s) { var out = []; (s || "").replace(/[^A-Za-z]/g, "").split("").forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); }); return out; }
+          function parseFDs(s, attrs) {
+            var F = [], parts = s.split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+            for (var i = 0; i < parts.length; i++) {
+              var m = parts[i].replace(/→/g, "->").split("->");
+              if (m.length !== 2) throw new Error("'" + parts[i] + "' is not of the form AB->C.");
+              var L = letters(m[0]), R = letters(m[1]);
+              if (!L.length || !R.length) throw new Error("'" + parts[i] + "' needs attributes on both sides.");
+              L.concat(R).forEach(function (a) { if (attrs.indexOf(a) < 0) throw new Error("'" + a + "' in " + parts[i] + " is not in the attribute list."); });
+              F.push({ L: L, R: R });
+            }
+            return F;
+          }
+          function sub(a, b) { return a.every(function (x) { return b.indexOf(x) >= 0; }); }
+          function closure(X, F, skip) {
+            var cur = X.slice(), changed = true;
+            while (changed) { changed = false; F.forEach(function (f, i) { if (i === skip || f.gone) return; if (sub(f.L, cur)) f.R.forEach(function (a) { if (cur.indexOf(a) < 0) { cur.push(a); changed = true; } }); }); }
+            return cur;
+          }
+          function fstr(f) { return f.L.join("") + " → " + f.R.join(""); }
+          // minimal cover with a trace; F items get .gone when removed
+          function minimalCover(F0, attrs) {
+            var steps = [], F = [];
+            F0.forEach(function (f) { f.R.forEach(function (a) { if (f.L.indexOf(a) < 0 && !F.some(function (g) { return g.L.join("") === f.L.join("") && g.R[0] === a; })) F.push({ L: f.L.slice(), R: [a] }); }); });
+            var snap = function () { return F.map(function (f) { return { L: f.L.slice(), R: f.R.slice(), gone: !!f.gone }; }); };
+            steps.push({ kind: "split", msg: "Split every right side into single attributes (and drop trivial parts): " + F.length + " FDs.", F: snap() });
+            F.forEach(function (f, i) {
+              if (f.L.length < 2) return;
+              f.L.slice().forEach(function (a) {
+                if (f.L.length < 2 || f.L.indexOf(a) < 0) return;
+                var rest = f.L.filter(function (x) { return x !== a; }), cl = closure(rest, F), ex = cl.indexOf(f.R[0]) >= 0;
+                var before = fstr(f);
+                if (ex) f.L = rest;
+                steps.push({ kind: "left", i: i, a: a, ex: ex, msg: "In " + before + ", is " + a + " extraneous? (" + rest.join("") + ")⁺ = " + order(cl, attrs).join("") + (ex ? " contains " + f.R[0] + ", so drop " + a + ": now " + fstr(f) + "." : " lacks " + f.R[0] + ", so " + a + " stays."), F: snap() });
+              });
+            });
+            F.forEach(function (f, i) {
+              var cl = closure(f.L, F, i), red = cl.indexOf(f.R[0]) >= 0;
+              if (red) f.gone = true;
+              steps.push({ kind: "red", i: i, red: red, msg: "Is " + fstr(f) + " redundant? Without it, (" + f.L.join("") + ")⁺ = " + order(cl, attrs).join("") + (red ? " still contains " + f.R[0] + " — delete it." : " lacks " + f.R[0] + " — keep it."), F: snap() });
+            });
+            var cover = F.filter(function (f) { return !f.gone; });
+            return { steps: steps, cover: cover };
+          }
+          function order(set, attrs) { return attrs.filter(function (a) { return set.indexOf(a) >= 0; }); }
+          function covers(F, G) { return G.map(function (g) { var cl = closure(g.L, F); return { g: g, cl: cl, ok: sub(g.R, cl) }; }); }
+          var PRE = {
+            g17: { a: "VWXYZ", f: "V->W, VW->X, Y->VX, Y->Z" },
+            nb60: { a: "ABCD", f: "A->B, C->B, D->ABC, AC->D" },
+            net: { a: "ABCDE", f: "A->BC, D->E, BC->D, A->D" },
+            rule: { a: "RCT", f: "R->C, C->T, R->T" }
+          };
+          var S = null, st = null;
+          function rebuild() {
+            var err = "";
+            try {
+              var attrs = letters($("mc-attrs").value);
+              if (!attrs.length) throw new Error("List the attributes, e.g. ABCD.");
+              var F = parseFDs($("mc-fds").value, attrs);
+              var orig = F.map(function (f) { return { L: f.L.slice(), R: f.R.slice() }; });
+              var M = minimalCover(F, attrs);
+              S = { attrs: attrs, orig: orig, M: M };
+            } catch (e) { err = e.message; S = null; }
+            $("mc-err").textContent = err;
+            if (st) st.reset(); else st = new CS.Stepper($("mc-step"), { total: function () { return S ? S.M.steps.length : 0; }, render: render, speed: 900 });
+          }
+          function render(k) {
+            if (!S) { $("mc-list").innerHTML = ""; $("mc-log").innerHTML = "Fix the input above."; return; }
+            var s = k ? S.M.steps[k - 1] : null, list = s ? s.F : S.orig;
+            $("mc-list").innerHTML = list.map(function (f, i) {
+              var c = f.gone ? " skip" : s && s.i === i ? (s.kind === "left" && s.ex ? " fire" : s.kind === "red" && !s.red ? " noop" : "") : "";
+              return '<span class="fc-fd' + c + '">' + esc(fstr(f)) + "</span>";
+            }).join("");
+            var msg = k === 0 ? "Original set: " + S.orig.length + " FDs. Press <b>Step ▸</b> to split right sides first." : "<b>Step " + k + ":</b> " + esc(s.msg);
+            if (k === S.M.steps.length) {
+              var c = S.M.cover, a = covers(c, S.orig).every(function (x) { return x.ok; }), b = covers(S.orig, c).every(function (x) { return x.ok; });
+              msg += "<br><b>Minimal cover:</b> " + esc(c.map(fstr).join(", ")) + ". Check: every original FD follows from the cover " + (a ? "✓" : "✗") + " and every cover FD follows from the original " + (b ? "✓" : "✗") + " — " + (a && b ? "equivalent." : "NOT equivalent (please report).");
+            }
+            $("mc-log").innerHTML = msg;
+          }
+          function load(key) { var p = PRE[key]; $("mc-attrs").value = p.a; $("mc-fds").value = p.f; rebuild(); }
+          ["mc-attrs", "mc-fds"].forEach(function (id) { $(id).addEventListener("input", rebuild); });
+          $("mc-pre").addEventListener("change", function () { load(this.value); });
+          load("g17");
+
+          // ---- equivalence mini-lab ----
+          var EQ = {
+            nb1: { a: "ACDEH", f: "A->C, AC->D, E->AD, E->H", g: "A->CD, E->AH" },
+            nb2: { a: "ABCDE", f: "B->CD, AD->E, B->A", g: "B->CDE, A->BC, AD->E" },
+            g17a: { a: "VWXYZ", f: "V->W, VW->X, Y->VX, Y->Z", g: "V->W, V->X, Y->V, Y->Z" },
+            g17b: { a: "VWXYZ", f: "V->W, VW->X, Y->VX, Y->Z", g: "V->W, W->X, Y->V, Y->Z" }
+          };
+          function eqCheck() {
+            var tab = $("eq-tab"), log = $("eq-log");
+            try {
+              var attrs = letters($("eq-attrs").value), F = parseFDs($("eq-f").value, attrs), G = parseFDs($("eq-g").value, attrs);
+              var a = covers(G, F), b = covers(F, G);
+              var row = function (x, using) { return "<tr" + (x.ok ? "" : ' class="ck-bad"') + "><td>" + esc(fstr(x.g)) + "</td><td>" + using + "</td><td>(" + esc(x.g.L.join("")) + ")⁺ = " + esc(order(x.cl, attrs).join("")) + "</td><td>" + (x.ok ? "✓ implied" : "✗ not implied") + "</td></tr>"; };
+              tab.innerHTML = "<tr><th>FD</th><th>closure with</th><th>closure</th><th>verdict</th></tr>" + a.map(function (x) { return row(x, "G"); }).join("") + b.map(function (x) { return row(x, "F"); }).join("");
+              var fa = a.every(function (x) { return x.ok; }), gb = b.every(function (x) { return x.ok; });
+              log.innerHTML = "F ⊆ G⁺: <b>" + (fa ? "yes" : "no") + "</b>. G ⊆ F⁺: <b>" + (gb ? "yes" : "no") + "</b>. " + (fa && gb ? "So F and G are <b>equivalent</b>." : "So F and G are <b>not</b> equivalent" + (fa ? ": G implies all of F, but F does not imply all of G — G says more." : gb ? ": F implies all of G, but G does not imply all of F — F says more." : ": neither set implies the other."));
+            } catch (e) { tab.innerHTML = ""; log.innerHTML = esc(e.message); }
+          }
+          function eqLoad(k) { var p = EQ[k]; $("eq-attrs").value = p.a; $("eq-f").value = p.f; $("eq-g").value = p.g; eqCheck(); }
+          ["eq-attrs", "eq-f", "eq-g"].forEach(function (id) { $(id).addEventListener("input", eqCheck); });
+          $("eq-pre").addEventListener("change", function () { eqLoad(this.value); });
+          eqLoad("nb1");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

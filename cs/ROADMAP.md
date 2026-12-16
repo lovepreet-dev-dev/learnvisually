@@ -58,7 +58,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] dbms/sql-nulls-views — NULLs & Views (dbms3)
 - [x] dbms/functional-dependencies-closure — Functional Dependencies & Closure (dbms1)
 - [x] dbms/candidate-keys — Finding Candidate Keys (dbms2)
-- [ ] dbms/minimal-cover-equivalence — Minimal Cover & Equivalence (dbms1)
+- [x] dbms/minimal-cover-equivalence — Minimal Cover & Equivalence (dbms1)
 - [ ] dbms/normal-forms — Normal Forms (dbms2)
 - [ ] dbms/lossless-dependency-preserving — Lossless & Dependency-Preserving (dbms2)
 - [ ] dbms/transactions-acid — Transactions & ACID (dbms4)
