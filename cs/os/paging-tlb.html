@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paging &amp; TLB — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Paging step by step: split a logical address into page number and offset, look it up in the TLB and the page table, build the physical address, measure the TLB hit ratio and compute the effective access time." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/paging-tlb.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Paging &amp; TLB — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Paging step by step: split a logical address into page number and offset, look it up in the TLB and the page table, build the physical address, measure the TLB hit ratio and compute the effective access time." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/paging-tlb.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Paging &amp; TLB — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Paging step by step: split a logical address into page number and offset, look it up in the TLB and the page table, build the physical address, measure the TLB hit ratio and compute the effective access time." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216r"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .pg-a { opacity: 0; animation: pgIn .45s ease forwards; }
+      @keyframes pgIn { from { opacity: 0; } to { opacity: 1; } }
+      .pg-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .pg-p { fill: var(--c-a); } .pg-d { fill: var(--c-b); } .pg-f { fill: var(--c-c); }
+      .pg-onfill { fill: var(--c-on-fill) !important; font-size: 12px; font-weight: 700; }
+      .pg-arrow { stroke: var(--muted); stroke-width: 2; fill: none; }
+      .pg-muted { fill: var(--muted) !important; font-size: 12px; }
+      .pg-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .pg-row label, .pg-row select { max-width: 100%; }
+      .pg-row input[type=text] { width: 20em; max-width: 100%; font-family: var(--mono); }
+      .pg-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+      .pg-tab { border-collapse: collapse; font-size: .86rem; }
+      .pg-tab th, .pg-tab td { padding: 3px 7px; border-bottom: 1px solid var(--line); text-align: center; }
+      .pg-tab th { color: var(--muted); font-weight: 600; }
+      .pg-tab input { width: 3.4em; padding: 3px; }
+      .pg-tab tr.hl td { background: var(--warm-soft); }
+      .pg-tab tr.hit td { background: color-mix(in srgb, var(--ok) 16%, transparent); }
+      .pg-bits { font-family: var(--mono); font-size: 1rem; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 8px 0; }
+      .pg-bits span { padding: 4px 8px; border-radius: 6px; color: var(--c-on-fill); font-weight: 700; }
+      .pg-bits .p { background: var(--c-a); } .pg-bits .d { background: var(--c-b); } .pg-bits .f { background: var(--c-c); }
+      .pg-bits small { color: var(--muted); font-family: var(--body); margin: 0 6px; }
+      .pg-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+      .pg-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .pg-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .pg-res .bad b { color: var(--danger); } .pg-res .ok b { color: var(--ok); }
+      @media (max-width: 700px) { .pg-cols { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="paging-tlb">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 28</div>
+        <h1>Paging &amp; TLB</h1>
+        <p class="page-lead">Cut every program into equal pages and memory into equal frames, and any page can go in any free frame — no more external fragmentation. A page table remembers where each page went, and a tiny fast cache, the TLB, makes the lookup almost free.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a library with numbered shelves</h2>
+            <div class="cs-story">
+              <p>A college library stores every book volume in fixed-size boxes, and the boxes go on <b>any</b> free shelf slot — volume 3 might be in slot 91, volume 4 in slot 12. A register at the desk lists "volume → slot".</p>
+              <p>To find "volume 3, page 47", the librarian looks up volume 3 in the register (slot 91) and goes to page 47 inside that box. Because every box is the same size, there are never awkward gaps that are "too small for this book".</p>
+              <p>Looking in the big register every time is slow, so the librarian keeps a <b>sticky note</b> of the last few volumes asked for. Most requests are for the same few volumes, so the sticky note answers almost every time. Register = <b>page table</b>, sticky note = <b>TLB</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="pg-hero" viewBox="0 0 680 250" role="img" aria-labelledby="pg-hero-t">
+                <title id="pg-hero-t">The CPU issues a logical address split into page number p and offset d. The TLB is checked for p; on a hit the frame f comes directly, on a miss the page table in memory gives f. The physical address is f followed by d.</title>
+              </svg>
+              <figcaption>Logical address = (page p, offset d). The frame number f comes from the TLB (hit) or the page table (miss); the offset is copied unchanged. Physical address = (f, d).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-pg">
+            <h2>Lab 1 — Translate addresses through a TLB</h2>
+            <p>Set the page size and the page table (which frame each page is in, "-" = not in memory), list the logical addresses the CPU issues, and step. Each step shows the bit split, the TLB check, the page-table lookup and the physical address.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="pg-row">
+                <label>Page size <select id="pg-ps" style="width:auto"><option value="64">64 B</option><option value="256">256 B</option><option value="1024" selected>1 KB</option><option value="4096">4 KB</option></select></label>
+                <label>Pages in the program <input type="number" id="pg-np" min="2" max="16" value="8" style="width:4em"></label>
+                <label>Frames in RAM <input type="number" id="pg-nf" min="2" max="32" value="16" style="width:4em"></label>
+                <label>TLB entries <input type="number" id="pg-tlb" min="1" max="6" value="2" style="width:4em"></label>
+              </div>
+              <div class="pg-row">
+                <label>Logical addresses <input type="text" id="pg-addr" value="1200 1300 5000 1400 300 5100 2100 1250"></label>
+                <label>TLB time (ns) <input type="number" id="pg-t" min="0" max="200" value="20" style="width:4.5em"></label>
+                <label>Memory time (ns) <input type="number" id="pg-m" min="1" max="500" value="100" style="width:4.5em"></label>
+              </div>
+              <div class="pg-cols">
+                <div><h4 style="margin:0 0 4px;font-size:.92rem">Page table</h4><div class="cs-scroll"><table class="pg-tab" id="pg-pt"></table></div></div>
+                <div><h4 style="margin:0 0 4px;font-size:.92rem">TLB (LRU)</h4><div class="cs-scroll"><table class="pg-tab" id="pg-tlbt"></table></div><div class="pg-bits" id="pg-bits"></div></div>
+              </div>
+              <div class="pg-res" id="pg-res"></div>
+              <div id="pg-step"></div>
+              <div class="cs-log" id="pg-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-eat">
+            <h2>Lab 2 — Effective access time</h2>
+            <p>Every memory reference needs a translation. With a TLB of hit ratio h, lookup time t and memory time m: <b>EAT = h·(t + m) + (1 − h)·(t + 2m)</b> — a miss costs one extra memory access to read the page table.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="pg-row">
+                <label>hit ratio h <input type="range" id="ea-h" min="0" max="100" value="80"> <b id="ea-hv">0.80</b></label>
+                <label>t (TLB) <input type="number" id="ea-t" min="0" max="500" value="20" style="width:4.5em"></label>
+                <label>m (memory) <input type="number" id="ea-m" min="1" max="1000" value="100" style="width:4.5em"></label>
+                <label><input type="checkbox" id="ea-par"> TLB searched in parallel with memory (miss costs no t)</label>
+              </div>
+              <div class="pg-res" id="ea-res"></div>
+              <div class="cs-scroll"><svg id="ea-svg" role="img" aria-label="EAT against hit ratio"></svg></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Pages and frames</h3><p>Logical memory is cut into <b>pages</b>, physical memory into <b>frames</b> of the same size (a power of 2: 4 KB on most PCs). Any page can sit in any frame — no external fragmentation; only the last page may be part-empty (internal).</p></div>
+              <div class="cs-idea"><h3>2 · Splitting an address</h3><p>Page size 2<sup>d</sup> ⇒ the low d bits are the <b>offset</b>, the rest is the <b>page number</b>. Logical 1200 with 1 KB pages: page 1, offset 176. Physical address = frame × page size + offset.</p></div>
+              <div class="cs-idea"><h3>3 · Page-table size</h3><p>Entries = 2<sup>(logical bits − offset bits)</sup>; size = entries × entry size. 32-bit addresses, 4 KB pages, 4-byte entries ⇒ 2<sup>20</sup> × 4 B = <b>4 MB per process</b> — which is why multilevel tables exist.</p></div>
+              <div class="cs-idea"><h3>4 · The cost: two accesses</h3><p>Reading one byte needs the page-table entry (one memory access) and then the byte (another). Paging alone would make memory twice as slow.</p></div>
+              <div class="cs-idea"><h3>5 · TLB</h3><p>A small, very fast associative cache of recent (page → frame) pairs, searched in parallel. Programs reuse the same pages (locality), so hit ratios of 99 % are normal and EAT ≈ t + m.</p></div>
+              <div class="cs-idea"><h3>6 · Protection and sharing</h3><p>Each entry has a valid bit and read/write/execute bits. Two processes can map the same frame — shared libraries like libc are in RAM once. ASIDs in TLB entries avoid flushing the TLB on every context switch.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Contiguous allocation wastes memory in holes and makes programs hard to grow. Paging lets a program be scattered across any free frames and lets the OS give each process its own private address space.</div>
+              <div><b>Practical use</b>Every app on your phone believes it starts at address 0; paging maps each one to different physical frames. Opening the same app twice shares its code pages. <code>getconf PAGESIZE</code> on Linux/macOS prints the page size (4096; 16384 on Apple-silicon Macs).</div>
+              <div><b>In a real system</b>x86-64 uses 4-level (now 5-level) page tables with 4 KB pages plus 2 MB / 1 GB "huge pages" to save TLB entries; the CR3 register points to the top table. Linux exposes huge pages via <code>hugetlbfs</code> and transparent huge pages; databases (Oracle, PostgreSQL) enable them to cut TLB misses. TLB entries are tagged with a PCID/ASID so a context switch need not flush everything.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Paging has no fragmentation."</b> It has no <i>external</i> fragmentation; the last page of a process is partly empty (internal, on average half a page).</li>
+              <li><b>Forgetting the TLB time on a miss.</b> In the usual (sequential) model a miss costs t + 2m, not 2m. Read whether the question says the TLB is searched in parallel.</li>
+              <li><b>Using frame count to size the page table.</b> The number of entries depends on the number of <b>pages</b> (logical address space), not frames; the frame count decides the bits per entry.</li>
+              <li><b>Mixing bits and bytes.</b> 2<sup>20</sup> entries × 4 bytes = 4 MB, not 4 Mb.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Page size = frame size = 2<sup>d</sup>; address = (p, d) → (f, d).</li>
+              <li>Entries = 2<sup>logical − d</sup>; table size = entries × PTE size.</li>
+              <li>EAT = h(t + m) + (1 − h)(t + 2m).</li>
+              <li>TLB = small associative cache of page → frame; locality gives high hit ratios.</li>
+              <li>Paging: no external fragmentation; internal ≤ one page per process.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Numbers can be checked with Lab 2 (EAT) and the Lab 1 statistics.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2014","q":"Paging hardware with a TLB; the whole page table and all pages are in physical memory. Searching the TLB takes 10 ms and accessing physical memory takes 80 ms. If the TLB hit ratio is 0.6, the effective memory access time (in ms) is ____.","options":["98","106","122","140"],"answer":2,"solution":["Hit: 10 + 80 = 90. Miss: 10 + 80 (page table) + 80 = 170.","EAT = 0.6 × 90 + 0.4 × 170 = 54 + 68 = <b>122</b>. (Lab 2: h = 0.60, t = 10, m = 80.)"]},
+ {"exam":"GATE CS","label":"GATE CS 2001","q":"A machine has 64 MB of physical memory and a 32-bit virtual address space. With 4 KB pages, the approximate size of the page table is","options":["16 MB","8 MB","2 MB","24 MB"],"answer":2,"solution":["Pages: 2<sup>32</sup> / 2<sup>12</sup> = 2<sup>20</sup> entries. Frames: 64 MB / 4 KB = 2<sup>14</sup> ⇒ 14 bits per entry ≈ 2 bytes.","2<sup>20</sup> × 2 B = <b>2 MB</b>."]},
+ {"exam":"GATE CS","label":"GATE CS 2015","q":"A computer has a 40-bit virtual address, 8 KB pages and a 128-entry TLB organized as 32 sets of 4 ways. The TLB tag stores no process id. The minimum length of the TLB tag in bits is ____.","options":["20","22","24","27"],"answer":1,"solution":["Virtual page number = 40 − 13 = 27 bits. 32 sets ⇒ 5 index bits. Tag = 27 − 5 = <b>22</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Page size 1 KB. Which page and offset does logical address 5000 refer to?","options":["page 4, offset 904","page 5, offset 0","page 4, offset 1000","page 5, offset 904"],"answer":0,"solution":["5000 = 4 × 1024 + 904 ⇒ page 4, offset 904 (Lab 1's third address)."]},
+ {"exam":"Practice","label":"Practice","q":"32-bit logical addresses, 4 KB pages, 4-byte page-table entries. Size of one process's single-level page table?","options":["1 MB","4 MB","4 KB","16 MB"],"answer":1,"solution":["2<sup>32−12</sup> = 2<sup>20</sup> entries × 4 B = <b>4 MB</b>."]},
+ {"exam":"Practice","label":"Practice","q":"TLB 20 ns, memory 100 ns, hit ratio 0.98. Effective access time (sequential TLB search)?","options":["120 ns","122 ns","140 ns","102 ns"],"answer":1,"solution":["0.98 × 120 + 0.02 × 220 = 117.6 + 4.4 = <b>122 ns</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Paging eliminates","options":["internal fragmentation","external fragmentation","both","neither"],"answer":1,"solution":["Any page fits any frame, so no holes form between allocations; only internal fragmentation in the last page remains."]},
+ {"exam":"Practice","label":"UGC NET style","q":"The TLB is a","options":["main-memory table of all pages","small associative cache of recent page-to-frame translations","disk area for swapped pages","register holding the page-table base"],"answer":1,"solution":["Translation Look-aside Buffer: a small, fast, associative cache in the MMU."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<rect x="10" y="20" width="80" height="44" rx="8" class="pg-box"/><text x="50" y="47" text-anchor="middle" style="font-weight:700">CPU</text>' +
+              '<rect x="110" y="26" width="46" height="32" class="pg-p"/><text x="133" y="47" text-anchor="middle" class="pg-onfill">p</text><rect x="156" y="26" width="46" height="32" class="pg-d"/><text x="179" y="47" text-anchor="middle" class="pg-onfill">d</text>' +
+              '<g class="pg-a" style="animation-delay:.5s"><rect x="250" y="12" width="140" height="70" rx="8" class="pg-box"/><text x="320" y="34" text-anchor="middle" style="font-weight:700">TLB</text><text x="320" y="54" text-anchor="middle" class="pg-muted">p → f (recent pages)</text><text x="320" y="72" text-anchor="middle" class="pg-muted">hit: no table access</text>' +
+              '<path d="M133 58 L133 47 M202 42 L246 42" class="pg-arrow"/></g>' +
+              '<g class="pg-a" style="animation-delay:1.3s"><rect x="250" y="130" width="140" height="80" rx="8" class="pg-box"/><text x="320" y="152" text-anchor="middle" style="font-weight:700">page table</text><text x="320" y="172" text-anchor="middle" class="pg-muted">in memory — on a miss</text><text x="320" y="190" text-anchor="middle" class="pg-muted">(1 extra memory access)</text>' +
+              '<path d="M320 84 L320 126" class="pg-arrow" stroke-dasharray="5 4"/><text x="328" y="110" class="pg-muted">miss</text></g>' +
+              '<g class="pg-a" style="animation-delay:2.1s"><path d="M392 42 L450 42 M392 170 L440 170 L440 50" class="pg-arrow"/><rect x="460" y="26" width="46" height="32" class="pg-f"/><text x="483" y="47" text-anchor="middle" class="pg-onfill">f</text><rect x="506" y="26" width="46" height="32" class="pg-d"/><text x="529" y="47" text-anchor="middle" class="pg-onfill">d</text>' +
+              '<text x="506" y="80" text-anchor="middle" class="pg-muted">physical address</text><path d="M179 60 C 179 110 529 110 529 62" class="pg-arrow" stroke-dasharray="3 3"/><text x="354" y="104" class="pg-muted">offset copied</text></g>' +
+              '<g class="pg-a" style="animation-delay:2.9s"><rect x="580" y="20" width="90" height="190" rx="8" class="pg-box"/><text x="625" y="40" text-anchor="middle" style="font-weight:700">RAM</text>' +
+              [0, 1, 2, 3, 4, 5].map(function (i) { return '<rect x="592" y="' + (52 + i * 25) + '" width="66" height="20" rx="3" class="' + (i === 2 ? "pg-f" : "pg-box") + '"/>'; }).join("") + '<path d="M552 42 L588 102" class="pg-arrow"/></g>';
+            document.getElementById("pg-hero").innerHTML += g;
+          })();
+
+          /* ---------- Lab 1 ---------- */
+          var psSel = document.getElementById("pg-ps"), npIn = document.getElementById("pg-np"), nfIn = document.getElementById("pg-nf"), tlbIn = document.getElementById("pg-tlb"), addrIn = document.getElementById("pg-addr"), tIn = document.getElementById("pg-t"), mIn = document.getElementById("pg-m");
+          var PT = [5, 9, 3, -1, 12, 7, -1, 2], cfg, trace, st = null;
+          function lg(x) { return Math.round(Math.log(x) / Math.LN2); }
+          function bin(v, n) { var s = v.toString(2); while (s.length < n) s = "0" + s; return s; }
+          function simulate() {
+            var ps = Number(psSel.value), np = Math.max(2, Math.min(16, Math.round(Number(npIn.value) || 8))), nf = Math.max(2, Math.min(32, Math.round(Number(nfIn.value) || 16))), tl = Math.max(1, Math.min(6, Math.round(Number(tlbIn.value) || 2)));
+            while (PT.length < np) PT.push(-1); PT = PT.slice(0, np); PT = PT.map(function (f) { return f >= nf ? -1 : f; });
+            var addrs = (addrIn.value.match(/\d+/g) || []).map(Number).slice(0, 24);
+            cfg = { ps: ps, np: np, nf: nf, tl: tl, d: lg(ps), pb: Math.max(1, Math.ceil(Math.log(np) / Math.LN2)), fb: Math.max(1, Math.ceil(Math.log(nf) / Math.LN2)) };
+            var tlb = [], out = [];
+            addrs.forEach(function (a) {
+              var p = Math.floor(a / ps), d = a % ps, r = { a: a, p: p, d: d };
+              if (p >= np) { r.bad = "outside the program (page " + p + " ≥ " + np + ")"; r.tlb = tlb.slice(); out.push(r); return; }
+              var k = tlb.findIndex(function (e) { return e.p === p; });
+              if (k >= 0) { r.hit = true; r.f = tlb[k].f; var e = tlb.splice(k, 1)[0]; tlb.push(e); }
+              else {
+                r.hit = false; r.f = PT[p];
+                if (r.f < 0) r.fault = true;
+                else { if (tlb.length >= tl) r.evict = tlb.shift().p; tlb.push({ p: p, f: r.f }); }
+              }
+              if (r.f >= 0) r.pa = r.f * ps + d;
+              r.tlb = tlb.slice(); out.push(r);
+            });
+            trace = out;
+            if (st) st.reset();
+          }
+          function ptUI(hl, hit) {
+            document.getElementById("pg-pt").innerHTML = "<tr><th>page</th><th>frame</th><th>valid</th></tr>" + PT.map(function (f, p) {
+              return '<tr class="' + (p === hl ? (hit ? "" : "hl") : "") + '"><td>' + p + '</td><td><input type="text" value="' + (f < 0 ? "-" : f) + '" data-p="' + p + '" aria-label="frame of page ' + p + '" style="width:3.4em"></td><td>' + (f < 0 ? "0" : "1") + "</td></tr>";
+            }).join("");
+          }
+          function render(i) {
+            var r = i > 0 ? trace[i - 1] : null, tlb = r ? r.tlb : [];
+            var active = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute("data-p");
+            if (!active) ptUI(r && !r.bad ? r.p : -1, r && r.hit);
+            document.getElementById("pg-tlbt").innerHTML = "<tr><th>slot</th><th>page</th><th>frame</th></tr>" + Array.apply(null, Array(cfg.tl)).map(function (x, k) {
+              var e = tlb[k]; return '<tr class="' + (e && r && r.hit && e.p === r.p ? "hit" : e && r && !r.hit && e.p === r.p ? "hl" : "") + '"><td>' + k + "</td><td>" + (e ? e.p : "—") + "</td><td>" + (e ? e.f : "—") + "</td></tr>";
+            }).join("");
+            var bits = document.getElementById("pg-bits");
+            if (r && !r.bad) bits.innerHTML = '<small>logical</small><span class="p">' + bin(r.p, cfg.pb) + '</span><span class="d">' + bin(r.d, cfg.d) + "</span>" + (r.f >= 0 ? '<small>→ physical</small><span class="f">' + bin(r.f, cfg.fb) + '</span><span class="d">' + bin(r.d, cfg.d) + "</span>" : "");
+            else bits.innerHTML = '<small>page number: ' + cfg.pb + " bits · offset: " + cfg.d + " bits · frame number: " + cfg.fb + " bits</small>";
+            var done = trace.slice(0, i), hits = done.filter(function (x) { return x.hit; }).length, refs = done.filter(function (x) { return !x.bad && !x.fault; }).length, faults = done.filter(function (x) { return x.fault; }).length;
+            var h = refs ? hits / refs : 0, t = Number(tIn.value) || 0, m = Number(mIn.value) || 1, eat = h * (t + m) + (1 - h) * (t + 2 * m);
+            document.getElementById("pg-res").innerHTML = "<div>Page-table size<b>" + cfg.np + " entries · " + cfg.fb + "-bit frame no.</b></div><div>TLB hits / lookups<b>" + hits + " / " + refs + "</b></div><div>Hit ratio so far<b>" + (refs ? h.toFixed(2) : "—") + "</b></div>" +
+              "<div>EAT with this hit ratio<b>" + (refs ? eat.toFixed(1) + " ns" : "—") + "</b></div>" + (faults ? '<div class="bad">Page faults<b>' + faults + "</b></div>" : "");
+            var log = document.getElementById("pg-log");
+            if (!r) { log.innerHTML = "Page size " + cfg.ps + " B ⇒ offset = log₂(" + cfg.ps + ") = <b>" + cfg.d + " bits</b>. Press <b>Step ▸</b> to translate the first address. You can edit the page table (type a frame number or -)."; return; }
+            if (r.bad) { log.innerHTML = "<b>" + r.a + "</b> is " + r.bad + " — the MMU raises a protection fault."; return; }
+            log.innerHTML = "<b>" + r.a + "</b> = " + r.p + " × " + cfg.ps + " + " + r.d + " ⇒ page <b>" + r.p + "</b>, offset <b>" + r.d + "</b>. " +
+              (r.hit ? '<b style="color:var(--ok)">TLB hit</b>: frame ' + r.f + " (no page-table access)." : '<b style="color:var(--warm)">TLB miss</b>: read the page table in memory' + (r.fault ? ' — entry invalid: <span class="ps-bad">page fault</span> (the OS must load the page; see Virtual Memory).' : " → frame " + r.f + "; put (" + r.p + "→" + r.f + ") in the TLB" + (r.evict != null ? ", evicting page " + r.evict + " (least recently used)." : "."))) +
+              (r.f >= 0 ? " Physical address = " + r.f + " × " + cfg.ps + " + " + r.d + " = <b>" + r.pa + "</b>." : "");
+          }
+          simulate(); ptUI(-1, false);
+          st = new CS.Stepper(document.getElementById("pg-step"), { total: function () { return trace.length; }, render: render, speed: 1300 });
+          [psSel, npIn, nfIn, tlbIn, addrIn, tIn, mIn].forEach(function (e) { e.addEventListener("input", function () { simulate(); ptUI(-1, false); st.reset(); }); e.addEventListener("change", function () { simulate(); ptUI(-1, false); st.reset(); }); });
+          document.getElementById("pg-pt").addEventListener("change", function (e) {
+            var p = e.target.getAttribute("data-p"); if (p == null) return;
+            var v = e.target.value.trim(), f = /^\d+$/.test(v) ? Number(v) : -1;
+            PT[Number(p)] = f; simulate(); ptUI(-1, false); st.reset();
+          });
+
+          /* ---------- Lab 2: EAT ---------- */
+          var hIn = document.getElementById("ea-h"), etIn = document.getElementById("ea-t"), emIn = document.getElementById("ea-m"), par = document.getElementById("ea-par");
+          function eat(h, t, m, p) { return h * (t + m) + (1 - h) * ((p ? 0 : t) + 2 * m); }
+          function eatDraw() {
+            var h = Number(hIn.value) / 100, t = Number(etIn.value) || 0, m = Number(emIn.value) || 1, p = par.checked, e = eat(h, t, m, p);
+            document.getElementById("ea-hv").textContent = h.toFixed(2);
+            document.getElementById("ea-res").innerHTML = "<div>TLB hit costs<b>t + m = " + (t + m) + "</b></div><div>TLB miss costs<b>" + (p ? "2m = " + 2 * m : "t + 2m = " + (t + 2 * m)) + "</b></div>" +
+              '<div class="ok">EAT<b>' + h.toFixed(2) + " × " + (t + m) + " + " + (1 - h).toFixed(2) + " × " + ((p ? 0 : t) + 2 * m) + " = " + (Math.round(e * 100) / 100) + "</b></div><div>Without any TLB<b>2m = " + 2 * m + "</b></div><div>Slow-down vs plain memory<b>" + (e / m * 100 - 100).toFixed(1) + " %</b></div>";
+            var W = 600, H = 200, L = 46, B = 30, maxY = Math.max((p ? 0 : t) + 2 * m, 2 * m) * 1.05, g = "";
+            function X(hh) { return L + hh * (W - L - 10); } function Y(v) { return H - B - v / maxY * (H - B - 10); }
+            g += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - 10) + '" y2="' + (H - B) + '" class="pg-arrow"/><line x1="' + L + '" y1="10" x2="' + L + '" y2="' + (H - B) + '" class="pg-arrow"/>';
+            var path = ""; for (var k = 0; k <= 20; k++) { var hh = k / 20; path += (k ? " L" : "M") + X(hh).toFixed(1) + " " + Y(eat(hh, t, m, p)).toFixed(1); }
+            g += '<path d="' + path + '" style="stroke:var(--accent);stroke-width:2.5;fill:none"/><line x1="' + L + '" y1="' + Y(m) + '" x2="' + (W - 10) + '" y2="' + Y(m) + '" style="stroke:var(--ok);stroke-dasharray:4 4"/><text x="' + (W - 12) + '" y="' + (Y(m) - 4) + '" text-anchor="end" class="pg-muted">plain memory m</text>';
+            g += '<circle cx="' + X(h) + '" cy="' + Y(e) + '" r="6" style="fill:var(--warm)"/><text x="' + (X(h) + 8) + '" y="' + (Y(e) - 8) + '" class="pg-muted">' + (Math.round(e * 10) / 10) + "</text>";
+            [0, 0.5, 1].forEach(function (v) { g += '<text x="' + X(v) + '" y="' + (H - 10) + '" text-anchor="middle" class="pg-muted">h = ' + v + "</text>"; });
+            g += '<text x="4" y="16" class="pg-muted">EAT</text>';
+            var svg = document.getElementById("ea-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          [hIn, etIn, emIn, par].forEach(function (e) { e.addEventListener("input", eatDraw); e.addEventListener("change", eatDraw); });
+          eatDraw();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

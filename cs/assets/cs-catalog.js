@@ -238,8 +238,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "paging-tlb",
    "title": "Paging & TLB",
-   "summary": "",
-   "built": false
+   "summary": "Translate addresses through a TLB and page table bit by bit; effective access time from the hit ratio (GATE 2014/2015/2001).",
+   "built": true
   },
   {
    "subject": "os",
