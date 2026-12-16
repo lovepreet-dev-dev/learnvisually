@@ -149,7 +149,8 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 ## PYQ backfill (user 2026-12-16: every page carries ALL its topic's PYQs from the internet bank)
 Built pages that still have only notes/practice PYQs — add cs/data/pyq/<subject>/<slug>.js (see TASK FOLDER/pyq/README.md) and the script tag:
 - [~] OS pages: 33 of 36 done (R6 added classic-sync-problems … io-dma except the three below; labels for io-dma 2005, deadlock-detection 2007, threads IT 2004 fixed). Left: page-replacement (23 ids), file-systems (17), disk-scheduling (25) — ids in TASK FOLDER/pyq/os-backfill-kit/assign.py; copy the kit to scratch and fix its hard-coded /private/tmp/os-backfill/ paths in build.py and view.py; use a full state-space explorer (kit sem.py misses states in looping programs). Disputed keys kept as checked answers: 7613 (2 semaphores), 7648 (request must wait), 8239 (0.0194). Skipped: 7599, 4090, 3747 (key disputed), 2984 (write code)
-- [ ] dbms/dbms-vs-file-system, dbms/three-schema-architecture (few GATE Qs exist — check)
+- [x] dbms/three-schema-architecture (R8: GATE 2026 Set 2 schema-levels match added)
+- [ ] dbms/dbms-vs-file-system (no GATE question found in the 1996–2026 pool so far — check once more, else mark done)
 - [x] dbms/er-model, dbms/relationships-cardinality, dbms/weak-entity-er-to-tables, dbms/relational-model-keys (209f239, 0da5cfc)
 
 ## Run log

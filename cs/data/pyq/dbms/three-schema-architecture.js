@@ -1,0 +1,4 @@
+/* GATE PYQs for dbms/three-schema-architecture — reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here. */
+(window.CSPyqBank = window.CSPyqBank || {})["dbms/three-schema-architecture"] = [
+ {"exam":"GATE CS","label":"GATE CS 2026 Set 2","year":2026,"q":"Match each schema level (T) with what it describes (S).<br>T: I. Logical schema · II. Physical schema · III. External schema<br>S: L. Views · M. File organization and indexes · N. Relations","options":["I – L, II – M, III – N","I – M, II – L, III – N","I – N, II – M, III – L","I – N, II – L, III – M"],"answer":2,"solution":["Logical (conceptual) schema = the relations (tables, columns, keys) of the whole database → N.","Physical (internal) schema = how they are stored: file organization, indexes → M.","External schema = what each user or application sees: views → L. Answer <b>I–N, II–M, III–L</b>."],"src":"gfg:gate-2026-pyqs-technical-question-set-2"}
+];
