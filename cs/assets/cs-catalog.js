@@ -273,8 +273,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "thrashing-working-set",
    "title": "Thrashing & Working Set",
-   "summary": "",
-   "built": false
+   "summary": "Slide a working-set window over a reference string; see utilisation collapse past the point where working sets fit.",
+   "built": true
   },
   {
    "subject": "os",

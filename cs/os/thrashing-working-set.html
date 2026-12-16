@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thrashing &amp; Working Set — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Why adding more programs can make a computer slower: slide a working-set window over a reference string, watch the working set grow and shrink, and see CPU utilisation collapse when total demand exceeds the frames — thrashing." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/thrashing-working-set.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Thrashing &amp; Working Set — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Why adding more programs can make a computer slower: slide a working-set window over a reference string, watch the working set grow and shrink, and see CPU utilisation collapse when total demand exceeds the frames — thrashing." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/thrashing-working-set.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Thrashing &amp; Working Set — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Why adding more programs can make a computer slower: slide a working-set window over a reference string, watch the working set grow and shrink, and see CPU utilisation collapse when total demand exceeds the frames — thrashing." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216w"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .ws-a { opacity: 0; animation: wsIn .45s ease forwards; }
+      @keyframes wsIn { from { opacity: 0; } to { opacity: 1; } }
+      .ws-muted { fill: var(--muted) !important; font-size: 12px; }
+      .ws-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .ws-row input[type=text] { width: 26em; max-width: 100%; font-family: var(--mono); }
+      .ws-strip { display: flex; flex-wrap: wrap; gap: 3px; margin: 10px 0; }
+      .ws-strip span { min-width: 28px; text-align: center; padding: 4px 4px; border-radius: 6px; font-family: var(--mono); background: var(--surface-sunk); border: 1px solid var(--line); font-size: .88rem; }
+      .ws-strip span.win { background: var(--accent-soft); border-color: var(--accent); }
+      .ws-strip span.cur { background: var(--warm); color: var(--c-on-fill); border-color: var(--warm); font-weight: 700; }
+      .ws-strip span small { display: block; font-size: .62rem; color: var(--muted); }
+      .ws-strip span.cur small { color: var(--c-on-fill); }
+      .ws-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+      .ws-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .ws-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .ws-res .bad b { color: var(--danger); } .ws-res .ok b { color: var(--ok); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="thrashing-working-set">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 33</div>
+        <h1>Thrashing &amp; Working Set</h1>
+        <p class="page-lead">Run too many programs in too little RAM and the computer spends its time moving pages to and from disk instead of working — CPU use drops, so the OS starts even more programs, and it gets worse. The working set tells the OS how much memory each program really needs.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine one desk for five students</h2>
+            <div class="cs-story">
+              <p>Five students share one small library desk. Each needs about 4 books open at a time for the chapter they're on. The desk holds 12 books.</p>
+              <p>With 3 students, everyone has their 4 books and works happily. Squeeze in a 4th and 5th: now every time one opens a book, someone else's book has to go back to the shelf — and that student needs it again a minute later. Soon everyone is walking to the shelf and nobody is studying.</p>
+              <p>The librarian sees the desk is "under-used" (nobody writing) and lets a 6th student in — the worst possible move. That collapse is <b>thrashing</b>; the 4 books each student needs right now is their <b>working set</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ws-hero" viewBox="0 0 680 250" role="img" aria-labelledby="ws-hero-t">
+                <title id="ws-hero-t">CPU utilisation rises as more programs are added, peaks, then falls steeply once the programs' working sets no longer fit in memory — thrashing.</title>
+              </svg>
+              <figcaption>CPU utilisation climbs as the degree of multiprogramming rises — until the sum of working sets exceeds the frames. Past that point every program keeps faulting and utilisation collapses.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-ws">
+            <h2>Lab 1 — Slide the working-set window</h2>
+            <p>The working set WS(t, Δ) is the set of distinct pages referenced in the last Δ references. Step through the string: the blue window is the last Δ references, the orange cell is now.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ws-row">
+                <label>Reference string <input type="text" id="ws-ref" value="2 6 1 5 7 7 7 7 5 1 6 2 3 4 1 2 3 4 4 4 3 4 3 4 4 4 1 3 2 3 4 4 4 3 4 4 4"></label>
+                <label>Window Δ <input type="number" id="ws-d" min="1" max="20" value="10" style="width:4em"></label>
+              </div>
+              <div class="ws-strip" id="ws-strip"></div>
+              <div class="ws-res" id="ws-res"></div>
+              <div class="cs-scroll"><svg id="ws-svg" role="img" aria-label="Working set size over time"></svg></div>
+              <div id="ws-step"></div>
+              <div class="cs-log" id="ws-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-thr">
+            <h2>Lab 2 — When does it start to thrash?</h2>
+            <p>An <b>illustrative model</b> (not a measurement): n programs each need a working set of w frames and wait for I/O a fraction q of the time. While n·w ≤ F, utilisation is 1 − q<sup>n</sup>. Beyond that, each program gets fewer frames than it needs and spends most of its time on page faults.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="ws-row">
+                <label>Frames F <input type="number" id="th-f" min="4" max="400" value="60" style="width:5em"></label>
+                <label>Working set w <input type="number" id="th-w" min="1" max="100" value="10" style="width:5em"></label>
+                <label>I/O wait q <input type="number" id="th-q" min="0" max="0.95" step="0.05" value="0.6" style="width:5em"></label>
+              </div>
+              <div class="cs-scroll"><svg id="th-svg" role="img" aria-label="CPU utilisation against number of programs"></svg></div>
+              <div class="ws-res" id="th-res"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Thrashing</h3><p>A process is thrashing when it spends more time paging than executing. It happens when it has fewer frames than the pages it is actively using.</p></div>
+              <div class="cs-idea"><h3>2 · The vicious circle</h3><p>Low CPU use → the long-term scheduler admits more processes → each gets even fewer frames → more faults → the paging disk queue grows → CPU use drops further.</p></div>
+              <div class="cs-idea"><h3>3 · Locality</h3><p>Programs use a small group of pages for a while (a loop, a function and its data), then move to another group. That group is the <b>locality</b>; give a process enough frames for it and faults stay rare.</p></div>
+              <div class="cs-idea"><h3>4 · Working set</h3><p>WS(t, Δ) = distinct pages in the last Δ references. Δ too small misses the locality; too large spans several. D = Σ |WS<sub>i</sub>| is the total demand.</p></div>
+              <div class="cs-idea"><h3>5 · The rule</h3><p>If D &gt; available frames, <b>suspend</b> (swap out) a process instead of adding one. Keep D ≤ m and the system stays out of thrashing.</p></div>
+              <div class="cs-idea"><h3>6 · Page-fault frequency</h3><p>Simpler control: set an upper and lower bound on each process's fault rate. Above the upper bound give it more frames; below the lower bound take some away.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>More programs normally means better CPU use — but only up to the point where their working sets fit. Beyond it, performance doesn't degrade gently; it falls off a cliff.</div>
+              <div><b>Practical use</b>A laptop with 8 GB and fifty browser tabs plus a video call suddenly freezes, the disk light stays on, the fan spins — that's thrashing. Closing a few apps restores speed instantly because the remaining working sets fit again.</div>
+              <div><b>In a real system</b>Windows trims each process's <b>working set</b> (Task Manager shows "Working set (memory)") and grows it when it faults a lot. Linux tracks active/inactive lists and, under heavy pressure, the OOM killer ends a process rather than let the system thrash; <code>vmstat</code>'s si/so columns show swap-in/out and <code>/proc/pressure/memory</code> (PSI) shows time lost to memory stalls. Android and iOS kill background apps instead of thrashing.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Low CPU use means admit more processes."</b> During thrashing that makes things worse; the fix is to reduce the degree of multiprogramming.</li>
+              <li><b>Counting repeated pages in |WS|.</b> The working set is a <i>set</i>: page 7 referenced four times in the window counts once.</li>
+              <li><b>"A faster CPU fixes thrashing."</b> The bottleneck is the paging disk; you need more RAM or fewer processes.</li>
+              <li><b>Global replacement and thrashing.</b> With global replacement one thrashing process can steal frames from others and spread the problem; local replacement contains it.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Thrashing = more time paging than executing.</li>
+              <li>Cause: Σ working sets &gt; available frames.</li>
+              <li>WS(t, Δ) = distinct pages in the last Δ references.</li>
+              <li>Fix: suspend processes; control with working sets or page-fault frequency.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2001","q":"Which of the following statements is FALSE?","options":["Virtual memory implements the translation of a program's address space into physical memory address space","Virtual memory allows each program to exceed the size of the primary memory","Virtual memory increases the degree of multiprogramming","Virtual memory reduces the context switching overhead"],"answer":3,"solution":["Virtual memory does translation, lets programs exceed RAM and lets more programs be resident — but it doesn't reduce context-switch cost (if anything, switching address spaces costs more)."]},
+ {"exam":"Practice","label":"Practice","q":"Thrashing occurs when","options":["the CPU is too fast for the disk","processes spend more time paging than executing","the page size is too large","there are too few processes"],"answer":1,"solution":["That is the definition of thrashing."]},
+ {"exam":"Practice","label":"Practice","q":"In Lab 1's default string with Δ = 10, what is |WS| at t = 10 (after the 10th reference: 2 6 1 5 7 7 7 7 5 1)?","options":["4","5","10","7"],"answer":1,"solution":["Distinct pages in the window: {1, 2, 5, 6, 7} → <b>5</b>."]},
+ {"exam":"Practice","label":"Practice","q":"When the total working-set demand D exceeds the available frames, the OS should","options":["admit another process","suspend a process","increase the page size","switch to FIFO replacement"],"answer":1,"solution":["Suspending (swapping out) a process frees its frames for the others."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Increasing the degree of multiprogramming beyond a certain point causes","options":["higher CPU utilisation always","thrashing","deadlock","starvation"],"answer":1,"solution":["Past the point where working sets fit, page faults dominate — thrashing."]},
+ {"exam":"Practice","label":"UGC NET style","q":"The working-set model is based on the principle of","options":["mutual exclusion","locality of reference","first come first served","priority"],"answer":1,"solution":["Programs reuse a small set of pages for a while — locality."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          function util(n, F, w, q) {
+            var base = 1 - Math.pow(q, n);
+            if (n * w <= F) return base;
+            var share = F / (n * w);                 /* fraction of its working set each program gets */
+            return base * Math.pow(share, 4);        /* illustrative: faults grow steeply as the share shrinks */
+          }
+          function curve(svg, F, w, q, animate) {
+            var W = 620, H = 230, L = 46, B = 34, N = Math.max(10, Math.ceil(F / w * 2.2)), g = "", pts = [];
+            for (var n = 1; n <= N; n++) pts.push([n, util(n, F, w, q)]);
+            function X(n) { return L + (n - 1) * (W - L - 20) / (N - 1); } function Y(v) { return H - B - v * (H - B - 16); }
+            g += '<line x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - 10) + '" y2="' + (H - B) + '" style="stroke:var(--line-strong)"/><line x1="' + L + '" y1="10" x2="' + L + '" y2="' + (H - B) + '" style="stroke:var(--line-strong)"/>';
+            g += '<text x="4" y="16" class="ws-muted">CPU 100 %</text><text x="' + ((L + W) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" class="ws-muted">degree of multiprogramming (programs)</text>';
+            [0, 0.5].forEach(function (v) { g += '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" class="ws-muted">' + v * 100 + "</text>"; });
+            var lim = F / w;
+            g += '<line x1="' + X(lim) + '" y1="10" x2="' + X(lim) + '" y2="' + (H - B) + '" style="stroke:var(--danger);stroke-dasharray:5 4"/><text x="' + (X(lim) + 6) + '" y="24" class="ws-muted" style="fill:var(--danger)!important">n·w = F (' + Math.floor(lim) + ")</text>";
+            g += '<path d="' + pts.map(function (p, i) { return (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join(" ") + '" style="fill:none;stroke:var(--accent);stroke-width:3"' + (animate ? ' class="ws-a" ' : "") + "/>";
+            g += '<text x="' + (X(N) - 4) + '" y="' + (Y(pts[N - 1][1]) - 8) + '" text-anchor="end" class="ws-muted" style="fill:var(--danger)!important;font-weight:700">thrashing</text>';
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+            return pts;
+          }
+          var tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg"); curve(tmp, 60, 10, 0.6, true);
+          document.getElementById("ws-hero").innerHTML += tmp.innerHTML;
+
+          /* ---------- Lab 1 ---------- */
+          var refIn = document.getElementById("ws-ref"), dIn = document.getElementById("ws-d"), refs, D, sizes, st = null;
+          function recompute() {
+            refs = (refIn.value.match(/\d+/g) || []).map(Number).slice(0, 60); D = Math.max(1, Math.min(20, Math.round(Number(dIn.value) || 10)));
+            sizes = refs.map(function (r, t) { var s = {}; for (var k = Math.max(0, t - D + 1); k <= t; k++) s[refs[k]] = 1; return Object.keys(s).map(Number).sort(function (a, b) { return a - b; }); });
+            if (st) st.reset();
+          }
+          function draw(t) {
+            var W = Math.max(300, refs.length * 16 + 60), H = 120, L = 30, maxS = Math.max.apply(null, sizes.map(function (s) { return s.length; }).concat([1])), g = "";
+            function X(i) { return L + i * 16; } function Y(v) { return H - 20 - v / maxS * (H - 34); }
+            g += '<line x1="' + L + '" y1="' + (H - 20) + '" x2="' + (W - 10) + '" y2="' + (H - 20) + '" style="stroke:var(--line-strong)"/>';
+            sizes.forEach(function (s, i) { if (i < t) g += '<rect x="' + (X(i) + 2) + '" y="' + Y(s.length).toFixed(1) + '" width="12" height="' + (H - 20 - Y(s.length)).toFixed(1) + '" rx="2" style="fill:' + (i === t - 1 ? "var(--warm)" : "var(--accent)") + '"/>'; });
+            g += '<text x="2" y="14" class="ws-muted">|WS|</text><text x="' + (L) + '" y="' + (H - 4) + '" class="ws-muted">t →</text>';
+            var svg = document.getElementById("ws-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          function render(t) {
+            document.getElementById("ws-strip").innerHTML = refs.map(function (r, i) { var cls = i === t - 1 ? "cur" : (i < t && i >= t - D) ? "win" : ""; return '<span class="' + cls + '">' + r + "<small>" + (i + 1) + "</small></span>"; }).join("");
+            draw(t);
+            var cur = t > 0 ? sizes[t - 1] : [], seen = sizes.slice(0, t).map(function (s) { return s.length; });
+            document.getElementById("ws-res").innerHTML = "<div>t<b>" + t + "</b></div><div>WS(t, " + D + ")<b>{" + cur.join(", ") + "}</b></div><div>|WS|<b>" + cur.length + "</b></div><div>Largest |WS| so far<b>" + (seen.length ? Math.max.apply(null, seen) : 0) + "</b></div>";
+            var log = document.getElementById("ws-log");
+            if (t === 0) { log.innerHTML = "Press <b>Step ▸</b> to advance one reference. The window covers the last Δ = " + D + " references."; return; }
+            var prev = t > 1 ? sizes[t - 2] : [], added = cur.filter(function (p) { return prev.indexOf(p) < 0; }), dropped = prev.filter(function (p) { return cur.indexOf(p) < 0; });
+            log.innerHTML = "<b>t = " + t + "</b>, page " + refs[t - 1] + " referenced. Window = references " + Math.max(1, t - D + 1) + "–" + t + ". " + (added.length ? "Enters the working set: " + added.join(", ") + ". " : "") + (dropped.length ? "Leaves it (not used in the last " + D + "): " + dropped.join(", ") + ". " : "") + "|WS| = <b>" + cur.length + "</b> frames would keep this process fault-free right now.";
+          }
+          recompute();
+          st = new CS.Stepper(document.getElementById("ws-step"), { total: function () { return refs.length; }, render: render, speed: 500 });
+          [refIn, dIn].forEach(function (e) { e.addEventListener("input", recompute); });
+
+          /* ---------- Lab 2 ---------- */
+          var fIn = document.getElementById("th-f"), wIn = document.getElementById("th-w"), qIn = document.getElementById("th-q");
+          function thr() {
+            var F = Math.max(4, Number(fIn.value) || 60), w = Math.max(1, Number(wIn.value) || 10), q = Math.max(0, Math.min(0.95, Number(qIn.value) || 0.6));
+            var pts = curve(document.getElementById("th-svg"), F, w, q, false), best = pts.reduce(function (a, p) { return p[1] > a[1] ? p : a; });
+            document.getElementById("th-res").innerHTML = "<div>Programs that fit (F / w)<b>" + Math.floor(F / w) + "</b></div>" + '<div class="ok">Best utilisation<b>' + Math.round(best[1] * 100) + " % at n = " + best[0] + "</b></div>" +
+              '<div class="bad">With n = ' + (Math.floor(F / w) + 3) + "<b>" + Math.round(util(Math.floor(F / w) + 3, F, w, q) * 100) + " %</b></div>";
+          }
+          [fIn, wIn, qIn].forEach(function (e) { e.addEventListener("input", thr); });
+          thr();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
