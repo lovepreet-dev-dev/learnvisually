@@ -25,6 +25,11 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - `cs/assets/cs.js` — injects topbar + breadcrumbs + theme toggle, subject sidebar, on-page contents
   (from `section[id] > h2`), prev/next among built topics, `CS.Stepper` (Step/Play/Pause/Reset/speed, ←/→),
   and the PYQ widget (renders `<script type="application/json" class="pyq-data">`).
+- `cs/assets/sync-lab.js` — shared two-process synchronization lab `CSSync.lab(el, {algos, start})` + engine `CSSync.make(algo)`:
+  algorithms are small line programs (rem / set / spin / go / cs); "Check all three requirements" explores every reachable
+  state and reports mutual exclusion / progress / bounded waiting with a replayable counterexample. Used by
+  software-sync-peterson (lock/turn/flag/Peterson/GATE 2010) and hardware-sync-tsl (TSL/Swap/GATE 2012 FAA/ticket lock).
+  Its styles (`.ps-*`) live in cs.css. Other sync/deadlock/memory pages keep their (small) engines inline.
 - `cs/assets/sched.js` — shared CPU-scheduling engine `CSSched.run(procs, algo, {q, high})` (fcfs, sjf, srtf, ljf,
   lrtf, prio, prio-p, rr, hrrn) + `CSSched.lab(el, cfg)` widget (editable table, presets, animated Gantt, per-step
   "why" log, CT/TAT/WT/RT table). Port of the notes' `notes-src/os2/sched.py`: same tie rules (key, then arrival, then
@@ -47,13 +52,21 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   priority-scheduling, round-robin, hrrn, multilevel-queues (own MLFQ simulator inline), real-time-scheduling
   (RM/EDF simulator inline, port of gate-notes youtube/_shared/rt_sched.py) — plus `cs/assets/sched.js`.
   All commits local; **not pushed** (no push-ok.txt).
-- Next: os/race-condition-critical-section, software-sync-peterson, … (see cs/ROADMAP.md).
+- 2026-12-16 R4: 22 more OS pages — race-condition-critical-section … multilevel-paging (sync, deadlock, threads, fork,
+  memory). Every lab engine was first run in node against the notes' verified answers / GATE answers (e.g. GATE 2013 x = 2,
+  GATE 2003 only option B prints 001100110011, banker GATE 2014 only REQ2, textbook 16 safe sequences, GATE 2015 best fit).
+  Not pushed (no push-ok.txt).
+- Next: see cs/ROADMAP.md (first `[ ]` item).
 - Gotcha: `CS.Stepper` renders once in its constructor — create it only after the data its render() reads exists.
 
 ## Verified (and how)
 - Engine: node script compared `CSSched.run` with the notes' Python simulator on 21 notebook + GATE cases
   (Gantt + CT + RT identical); LRTF re-checked on GATE 2006 (avg TAT 13).
-- Every built page: `node --check` on extracted inline scripts; opened in the Claude Browser at localhost:4173 —
+- R4 pages (Claude Browser was refused in the unattended run): verified with headless Chrome driven over CDP by a scratch
+  script (`pagecheck.mjs`, reusing gate-notes youtube/_shared/cdp.mjs): it clicks the lab controls, steps the steppers to
+  the end, reads the logs/results back as text, clicks a PYQ option, collects console errors (`window.__errs`), checks
+  375 px overflow and takes light/dark/mobile screenshots that were looked at. Same coverage as before, no human browser.
+- R2 pages: `node --check` on extracted inline scripts; opened in the Claude Browser at localhost:4173 —
   labs stepped to the end with numbers compared to the notes' worked examples / GATE answers, PYQ options and
   solutions clicked, dark theme screenshot, 375 px width has no horizontal overflow, console clean.
 - Not checked: real phones/Safari; keyboard-only use beyond ←/→ in labs; AdSense rendering.
