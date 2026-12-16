@@ -385,8 +385,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "sql-group-by-having",
    "title": "GROUP BY & HAVING",
-   "summary": "",
-   "built": false
+   "summary": "Watch rows drop into GROUP BY buckets, HAVING test whole groups, aggregates skip NULL; NULL calculator; 10 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",

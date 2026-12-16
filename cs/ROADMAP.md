@@ -53,7 +53,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [ ] dbms/tuple-relational-calculus — Tuple Relational Calculus (syllabus)
 - [x] (1055da3) dbms/sql-basics — SQL Basics (dbms3)
 - [x] dbms/sql-joins — SQL Joins (dbms3)
-- [ ] dbms/sql-group-by-having — GROUP BY & HAVING (dbms3)
+- [x] dbms/sql-group-by-having — GROUP BY & HAVING (dbms3)
 - [ ] dbms/sql-subqueries — SQL Subqueries (dbms3)
 - [ ] dbms/sql-nulls-views — NULLs & Views (dbms3)
 - [ ] dbms/functional-dependencies-closure — Functional Dependencies & Closure (dbms1)
