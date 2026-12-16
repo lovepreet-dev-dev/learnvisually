@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deadlock in DBMS: Wait-Die, Wound-Wait &amp; Detection — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Database deadlocks made visual: run lock requests under no scheme, wait-for-graph detection, wait-die and wound-wait, and watch who waits, who is rolled back and why nobody starves — with the GATE question on timestamp-based prevention." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/deadlock-wait-die-wound-wait.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Deadlock in DBMS: Wait-Die, Wound-Wait &amp; Detection — DBMS | Learn Visually" />
+    <meta property="og:description" content="Database deadlocks made visual: run lock requests under no scheme, wait-for-graph detection, wait-die and wound-wait, and watch who waits, who is rolled back and why nobody starves — with the GATE question on timestamp-based prevention." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/deadlock-wait-die-wound-wait.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Deadlock in DBMS: Wait-Die, Wound-Wait &amp; Detection — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Database deadlocks made visual: run lock requests under no scheme, wait-for-graph detection, wait-die and wound-wait, and watch who waits, who is rolled back and why nobody starves — with the GATE question on timestamp-based prevention." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217o"></script>
+    <script defer src="../../cs/data/pyq/dbms/deadlock-wait-die-wound-wait.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .dl-node { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .dl-node.wait { fill: color-mix(in srgb, var(--danger) 14%, var(--surface)); stroke: var(--danger); }
+      .dl-node.done { fill: var(--surface-sunk); stroke: var(--ok); }
+      .dl-nt { font: 700 14px var(--mono); } .dl-ns { font-size: 11px; fill: var(--muted) !important; }
+      .dl-edge { stroke: var(--danger); stroke-width: 2.2; fill: none; }
+      .dl-b { font: 600 13px var(--body); } .dl-m { fill: var(--muted) !important; font-size: 12px; }
+      .dl-car { fill: var(--accent); } .dl-car2 { fill: var(--warm); }
+      .dl-l { animation: dlL 5s ease-in-out infinite; } .dl-r { animation: dlR 5s ease-in-out infinite; }
+      @keyframes dlL { 0% { transform: translateX(0); } 35%, 100% { transform: translateX(150px); } }
+      @keyframes dlR { 0% { transform: translateX(0); } 35%, 100% { transform: translateX(-150px); } }
+      @media (prefers-reduced-motion: reduce) { .dl-l { animation: none; transform: translateX(150px); } .dl-r { animation: none; transform: translateX(-150px); } }
+      .dl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .dl-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .dl-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .dl-row input[type=text], .cs-lab .dl-tx input[type=text] { width: 100%; box-sizing: border-box; min-width: 0; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .cs-lab .dl-row input#dl-ord { width: 14em; }
+      .cs-lab .dl-tx input.ts { width: 5em; }
+      .dl-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .dl-txs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+      .dl-tx { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; align-items: center; border: 1px solid var(--line); border-radius: 10px; padding: 8px; font-size: .88rem; }
+      .dl-tx b { grid-column: 1 / -1; }
+      .dl-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .dl-split { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 10px; }
+      @media (max-width: 720px) { .dl-split { grid-template-columns: minmax(0, 1fr); } }
+      .dl-graph { width: 100%; max-width: 300px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+      .dl-tab { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .dl-tab th, .dl-tab td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+      .dl-tab th { color: var(--muted); font-weight: 600; }
+      .dl-ok { color: var(--ok); font-weight: 700; } .dl-bad { color: var(--danger); font-weight: 700; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="deadlock-wait-die-wound-wait">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 26</div>
+        <h1>Deadlocks in a DBMS: Wait-Die, Wound-Wait &amp; Detection</h1>
+        <p class="page-lead">Strict two-phase locking — the protocol every lock-based database uses — can deadlock. See the three ways a DBMS gets out: catch the cycle and kill a victim, or use age to decide who may wait.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a narrow one-lane bridge</h2>
+            <div class="cs-story">
+              <p>A car enters a one-lane bridge from each side. They meet in the middle; each needs the stretch the other one is standing on. Both drivers wait politely — forever. That is a <b>deadlock</b>.</p>
+              <p>Ways out: a traffic cop who notices the jam and makes one car reverse (<b>detection</b>); or a rule fixed in advance that uses seniority, so the jam can never form (<b>wait-die</b> and <b>wound-wait</b>).</p>
+              <p>In a database the cars are transactions, the bridge stretches are locked rows, and "reversing" means rolling a transaction back.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="dl-hero" viewBox="0 0 680 220" role="img" aria-labelledby="dl-hero-t">
+                <title id="dl-hero-t">T1 holds row A and drives towards row B; T2 holds row B and drives towards row A. They meet: T1 waits for T2 and T2 waits for T1 — a cycle in the wait-for graph.</title>
+              </svg>
+              <figcaption>T1 holds A and wants B; T2 holds B and wants A. The <b>wait-for graph</b> T1 → T2 → T1 has a cycle — nobody can ever move without help.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-dl">
+            <h2>Lab — Lock requests under four strategies</h2>
+            <p>Each transaction has a timestamp (smaller = older) and the rows it will lock, in order (exclusive locks, held until it commits). "Who tries next" decides whose request comes next. Switch the strategy and replay the same requests.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="dl-row">
+                <label>Example <select id="dl-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">Two transfers in opposite order</option>
+                  <option value="1">Three-way cycle</option>
+                  <option value="2">GATE 2017 rule (wound-wait), three transactions</option>
+                  <option value="3">Same order everywhere: no deadlock at all</option>
+                </select></label>
+                <label>Strategy <select id="dl-sch" style="min-width:12em">
+                  <option value="wait">Just wait (no scheme)</option>
+                  <option value="detect">Detection (wait-for graph)</option>
+                  <option value="waitdie">Wait-die</option>
+                  <option value="woundwait">Wound-wait</option>
+                </select></label>
+              </div>
+              <div class="dl-txs" id="dl-txs">
+                <div class="dl-tx"><b>T1</b><span>TS</span><input type="text" class="ts" id="dl-ts1" /><span>locks</span><input type="text" id="dl-it1" spellcheck="false" /></div>
+                <div class="dl-tx"><b>T2</b><span>TS</span><input type="text" class="ts" id="dl-ts2" /><span>locks</span><input type="text" id="dl-it2" spellcheck="false" /></div>
+                <div class="dl-tx"><b>T3 (optional)</b><span>TS</span><input type="text" class="ts" id="dl-ts3" /><span>locks</span><input type="text" id="dl-it3" spellcheck="false" /></div>
+              </div>
+              <div class="dl-row">
+                <label>Who tries next <input type="text" id="dl-ord" spellcheck="false" /></label>
+                <button type="button" id="dl-go" class="primary">Run</button>
+              </div>
+              <p class="dl-err" id="dl-err" aria-live="polite"></p>
+              <div id="dl-step"></div>
+              <div class="dl-split">
+                <svg class="dl-graph" id="dl-g" viewBox="0 0 300 230" role="img" aria-label="Wait-for graph"></svg>
+                <div class="cs-log" id="dl-log" aria-live="polite"></div>
+              </div>
+              <div class="cs-scroll" style="margin-top:10px"><div id="dl-locks"></div></div>
+              <div id="dl-verdict" style="margin-top:10px"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Deadlock</h3><p>A set of transactions, each waiting for a lock held by another in the set. Basic, strict and rigorous 2PL all allow it.</p></div>
+              <div class="cs-idea"><h3>2 · Wait-for graph</h3><p>Edge Ti → Tj when Ti waits for a lock Tj holds. A <b>cycle</b> in this graph is exactly a deadlock.</p></div>
+              <div class="cs-idea"><h3>3 · Detection</h3><p>Let waits happen; check the graph now and then. On a cycle, pick a <b>victim</b> (least work done, fewest locks, youngest…) and roll it back.</p></div>
+              <div class="cs-idea"><h3>4 · Wait-die (non-preemptive)</h3><p>Requester <b>older</b> than the holder → it waits. Requester <b>younger</b> → it dies (rolls back). Old waits for young; young never waits for old.</p></div>
+              <div class="cs-idea"><h3>5 · Wound-wait (preemptive)</h3><p>Requester <b>older</b> → it wounds the holder (the holder rolls back). Requester <b>younger</b> → it waits. Young waits for old; old never waits for young.</p></div>
+              <div class="cs-idea"><h3>6 · Why no deadlock</h3><p>In both schemes every wait points the same way in age, so a cycle can't close. Prevention, not detection.</p></div>
+              <div class="cs-idea"><h3>7 · Why no starvation</h3><p>A rolled-back transaction restarts with its <b>original</b> timestamp. As others finish it becomes the oldest, and the oldest is never rolled back.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Ti requests a lock that Tj holds</h3>
+            <div class="cs-scroll">
+              <table class="dl-tab">
+                <tr><th>Scheme</th><th>Ti older than Tj</th><th>Ti younger than Tj</th><th>Idea</th></tr>
+                <tr><td>Wait-die</td><td>Ti waits</td><td>Ti dies (rolled back, same TS)</td><td>old waits for young</td></tr>
+                <tr><td>Wound-wait</td><td>Ti wounds Tj (Tj rolled back)</td><td>Ti waits</td><td>young waits for old</td></tr>
+              </table>
+            </div>
+            <p>Memory trick: in both names, the first word is what happens to an <b>older</b> requester (it <i>waits</i> / it <i>wounds</i>), the second word is what happens to a <b>younger</b> one (it <i>dies</i> / it <i>waits</i>).</p>
+
+            <h3 style="margin-top:26px">Worked example — GATE 2017</h3>
+            <div class="cs-story">
+              <p>T1 holds R; T2 asks for R. Rule: if TS(T2) &lt; TS(T1) (requester older) then T1 is killed, else T2 waits.</p>
+              <p>Older requester kills the younger holder; younger requester waits → this is <b>wound-wait</b>. Waits only go young → old, so no cycle: <b>deadlock-free</b>. A killed transaction keeps its old timestamp and eventually becomes the oldest: <b>starvation-free</b>.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Without a strategy, deadlocked transactions — and the users behind them — would hang forever while holding locks that block everybody else.</div>
+              <div><b>Practical use</b>Applications retry a transaction that was chosen as a deadlock victim, and lock rows in a fixed order (lower account ID first in every transfer) so deadlocks rarely happen. Simple systems use a timeout: give up after waiting n seconds.</div>
+              <div><b>In a real system</b>Most databases use detection. PostgreSQL checks the wait-for graph after <code>deadlock_timeout</code> (1 s) and aborts one transaction with "ERROR: deadlock detected". MySQL InnoDB detects at once and rolls back the transaction that changed fewer rows (error 1213), with <code>innodb_lock_wait_timeout</code> as a backstop. SQL Server's lock monitor picks the cheapest victim (error 1205, tunable with <code>SET DEADLOCK_PRIORITY</code>). Google Spanner uses wound-wait for read-write transactions.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Swapping the two schemes.</b> Wait-die: the <i>younger requester</i> dies. Wound-wait: the <i>younger holder</i> is wounded. In both, an old transaction is never rolled back by a young one.</li>
+              <li><b>Restarting with a new timestamp.</b> Then the victim would stay young forever and could starve. It must keep its original timestamp.</li>
+              <li><b>Thinking wound-wait rolls back the requester.</b> The older requester wounds the <i>holder</i> and takes the lock.</li>
+              <li><b>Calling wait-die "timestamp ordering".</b> Locks are still used; timestamps only decide who may wait. Timestamp-ordering concurrency control (no locks at all) is a different protocol.</li>
+              <li><b>"Detection prevents deadlocks."</b> Detection lets them happen and then breaks them. Wait-die, wound-wait, conservative 2PL and ordered locking prevent them.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Deadlock = cycle in the wait-for graph.</li>
+              <li>Detection: find the cycle, roll back a victim.</li>
+              <li>Wait-die: older waits, younger dies.</li>
+              <li>Wound-wait: older wounds the holder, younger waits.</li>
+              <li>Both: deadlock-free (one-way waits) and starvation-free (keep the old timestamp).</li>
+              <li>Real DBMSs: detection + timeout; apps retry and lock in a fixed order.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"Wait-die scheme. TS(T1) = 5 holds row A. T2 with TS 10 requests A. What happens?","options":["T2 waits","T2 is rolled back","T1 is rolled back","Both wait"],"answer":1,"solution":["The requester T2 is younger (10 &gt; 5). In wait-die a younger requester <b>dies</b>: it is rolled back and restarts later with TS 10."]},
+ {"exam":"Practice","label":"Practice","q":"Wound-wait scheme. TS(T1) = 5 requests row A held by T2 with TS 10. What happens?","options":["T1 waits","T1 is rolled back","T2 is rolled back and T1 gets A","Both are rolled back"],"answer":2,"solution":["The requester T1 is older. In wound-wait an older requester <b>wounds</b> the younger holder: T2 is rolled back, T1 takes the lock."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A cycle in which graph indicates a deadlock among transactions?","options":["Precedence graph","Wait-for graph","Serialization graph of the log","ER diagram"],"answer":1,"solution":["An edge Ti → Tj in the <b>wait-for graph</b> means Ti waits for a lock held by Tj; a cycle means none of them can proceed. (A cycle in the precedence graph means not conflict serializable — a different question.)"]},
+ {"exam":"Practice","label":"Practice","q":"Why must a transaction rolled back by wait-die restart with its ORIGINAL timestamp?","options":["To make the log shorter","So that it eventually becomes the oldest and cannot starve","Because new timestamps are expensive","To allow cascading rollback"],"answer":1,"solution":["With its old timestamp it gets relatively older as others finish; the oldest transaction is never rolled back, so it eventually completes — no starvation."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        var SCHEMES = { wait: "Just wait (no scheme)", detect: "Detection (wait-for graph)", waitdie: "Wait-die", woundwait: "Wound-wait" };
+        function parseItems(text, n) {
+          var items = String(text).split(/[\s,;]+/).filter(Boolean).map(function (s) { if (!/^[A-Za-z]\w*$/.test(s)) throw new Error("T" + n + ": item names like A B C (got \"" + s + "\")"); return s.toUpperCase(); });
+          items.forEach(function (x, i) { if (items.indexOf(x) !== i) throw new Error("T" + n + " asks for " + x + " twice"); });
+          return items;
+        }
+        function simulateDL(tx, order, scheme) {
+          // tx: [{ts, items}]
+          var T = tx.map(function (d, i) { return { id: i + 1, ts: d.ts, items: d.items, pc: 0, held: [], wait: null, status: "active", restarts: 0 }; });
+          var owner = {}, queue = {}, frames = [], result = "done";
+          function name(t) { return "T" + t.id + " (TS " + t.ts + ")"; }
+          function snap(msg, kind) {
+            frames.push({ msg: msg, kind: kind || "", owner: JSON.parse(JSON.stringify(owner)), queue: JSON.parse(JSON.stringify(queue)), tx: T.map(function (t) { return { id: t.id, ts: t.ts, status: t.status, held: t.held.slice(), wait: t.wait, pc: t.pc, restarts: t.restarts }; }), edges: waitEdges() });
+          }
+          function waitEdges() { var e = []; T.forEach(function (t) { if (t.wait) e.push([t.id, owner[t.wait]]); }); return e; }
+          function byId(id) { return T[id - 1]; }
+          function releaseAll(t) {
+            var msgs = [];
+            t.held.slice().forEach(function (x) {
+              delete owner[x];
+              var q = queue[x] || [];
+              while (q.length) {
+                var w = byId(q.shift());
+                if (w.wait !== x) continue;
+                owner[x] = w.id; w.held.push(x); w.pc++; w.wait = null; w.status = "active";
+                msgs.push(x + " goes to waiting T" + w.id);
+                break;
+              }
+              if (!q.length) delete queue[x];
+            });
+            t.held = [];
+            return msgs;
+          }
+          function restart(t, why) {
+            if (t.wait) { var q = queue[t.wait] || []; queue[t.wait] = q.filter(function (id) { return id !== t.id; }); if (!queue[t.wait].length) delete queue[t.wait]; t.wait = null; }
+            var gave = releaseAll(t);
+            t.pc = 0; t.status = "restarting"; t.restarts++;
+            return name(t) + " is <b>rolled back</b> (" + why + ") and will restart with the <b>same</b> timestamp " + t.ts + "." + (gave.length ? " Released: " + gave.join("; ") + "." : "");
+          }
+          function cycle() {
+            var adj = {}; T.forEach(function (t) { if (t.wait && owner[t.wait]) adj[t.id] = owner[t.wait]; });
+            for (var s in adj) { var seen = [], u = +s; while (adj[u] && seen.indexOf(u) < 0) { seen.push(u); u = adj[u]; } if (seen.indexOf(u) >= 0) return seen.slice(seen.indexOf(u)); }
+            return null;
+          }
+          function attempt(t) {
+            if (t.status === "committed" || t.wait) return false;
+            if (t.status === "restarting") t.status = "active";
+            if (t.pc === t.items.length) {
+              var held = t.held.slice(), gave = releaseAll(t); t.status = "committed";
+              snap(name(t) + " has all its locks, finishes and <b>commits</b>, releasing " + held.join(", ") + "." + (gave.length ? " " + gave.join("; ") + "." : ""), "commit");
+              return true;
+            }
+            var x = t.items[t.pc], h = owner[x];
+            if (!h) { owner[x] = t.id; t.held.push(x); t.pc++; snap(name(t) + " locks " + x + " (free)." , "grant"); return true; }
+            var H = byId(h), older = t.ts < H.ts, msg = name(t) + " wants " + x + ", held by " + name(H) + ". ";
+            if (scheme === "waitdie") {
+              if (older) { t.wait = x; t.status = "waiting"; (queue[x] = queue[x] || []).push(t.id); snap(msg + "Requester is <b>older</b> → it <b>waits</b> (wait-die: old waits for young).", "wait"); }
+              else snap(msg + "Requester is <b>younger</b> → it <b>dies</b>: " + restart(t, "wait-die: young never waits for old"), "kill");
+              return true;
+            }
+            if (scheme === "woundwait") {
+              if (older) {
+                var m2 = msg + "Requester is <b>older</b> → it <b>wounds</b> the holder: " + restart(H, "wounded by older T" + t.id);
+                if (!owner[x]) { owner[x] = t.id; t.held.push(x); t.pc++; m2 += " T" + t.id + " now locks " + x + "."; }
+                else { t.wait = x; t.status = "waiting"; (queue[x] = queue[x] || []).push(t.id); m2 += " T" + t.id + " waits for " + x + "."; }
+                snap(m2, "kill");
+              } else { t.wait = x; t.status = "waiting"; (queue[x] = queue[x] || []).push(t.id); snap(msg + "Requester is <b>younger</b> → it <b>waits</b> (wound-wait: young waits for old).", "wait"); }
+              return true;
+            }
+            t.wait = x; t.status = "waiting"; (queue[x] = queue[x] || []).push(t.id);
+            var cyc = cycle();
+            if (!cyc) { snap(msg + "It <b>waits</b>. Wait-for edge T" + t.id + " → T" + h + ".", "wait"); return true; }
+            var cycTxt = cyc.map(function (id) { return "T" + id; }).join(" → ") + " → T" + cyc[0];
+            if (scheme === "wait") { snap(msg + "It waits. Wait-for graph: " + cycTxt + " — a cycle: <b>DEADLOCK</b>. With no scheme, these transactions wait forever.", "deadlock"); return "deadlock"; }
+            var victim = cyc.map(byId).sort(function (a, b) { return b.ts - a.ts; })[0];
+            snap(msg + "It waits. Wait-for graph: " + cycTxt + " — a <b>cycle, deadlock detected</b>. Victim = youngest in the cycle: " + restart(victim, "deadlock victim"), "kill");
+            return true;
+          }
+          snap("Start: nothing locked. Scheme: <b>" + SCHEMES[scheme] + "</b>. Older = smaller timestamp.");
+          var q = order.slice(), guard = 0, rr = 0;
+          while (T.some(function (t) { return t.status !== "committed"; }) && guard++ < 300) {
+            var want = q.length ? T[q.shift()] : null, r = false;
+            if (want) r = attempt(want);
+            if (r === "deadlock") { result = "deadlock"; break; }
+            if (!r) {
+              var moved = false;
+              for (var k = 0; k < T.length && !moved; k++) { var u = T[(rr + k) % T.length]; if (u.status === "committed" || u.wait) continue; r = attempt(u); if (r === "deadlock") break; moved = !!r; if (moved) rr = (u.id) % T.length; }
+              if (r === "deadlock") { result = "deadlock"; break; }
+              if (!moved && !want) { snap("Everyone left is waiting — stuck.", "deadlock"); result = "deadlock"; break; }
+            }
+          }
+          if (guard >= 300) result = "limit";
+          return { frames: frames, result: result, restarts: T.map(function (t) { return t.restarts; }) };
+        }
+        // ENGINE END
+        var api = { parseItems: parseItems, simulateDL: simulateDL };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero: two cars on a bridge ----
+          (function () {
+            var g = '<rect x="120" y="70" width="440" height="60" rx="8" style="fill:var(--surface-sunk);stroke:var(--line-strong)"/>' +
+              '<line x1="340" y1="70" x2="340" y2="130" style="stroke:var(--line-strong);stroke-dasharray:5 4"/>' +
+              '<text x="230" y="58" text-anchor="middle" class="dl-b">row A</text><text x="450" y="58" text-anchor="middle" class="dl-b">row B</text>' +
+              '<g class="dl-l"><rect x="60" y="84" width="120" height="32" rx="10" class="dl-car"/><text x="120" y="105" text-anchor="middle" class="dl-b" style="fill:var(--surface)">T1 holds A</text></g>' +
+              '<g class="dl-r"><rect x="500" y="84" width="120" height="32" rx="10" class="dl-car2"/><text x="560" y="105" text-anchor="middle" class="dl-b" style="fill:var(--surface)">T2 holds B</text></g>' +
+              '<text x="340" y="170" text-anchor="middle" class="dl-m">T1 wants B · T2 wants A</text>' +
+              '<text x="340" y="196" text-anchor="middle" class="dl-b" style="fill:var(--danger)">wait-for graph: T1 → T2 → T1 = deadlock</text>';
+            $("dl-hero").innerHTML += g;
+          })();
+
+          function graph(svg, f) {
+            var n = f.tx.length, cx = 150, cy = 112, R = n === 2 ? 80 : 78, pos = {};
+            f.tx.forEach(function (t, i) { var a = n === 2 ? Math.PI * i + Math.PI : -Math.PI / 2 + 2 * Math.PI * i / n; pos[t.id] = [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+            var g = '<defs><marker id="dl-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--danger)"/></marker></defs>';
+            f.edges.forEach(function (e) {
+              var a = pos[e[0]], b = pos[e[1]]; if (!a || !b) return;
+              var both = f.edges.some(function (x) { return x[0] === e[1] && x[1] === e[0]; });
+              var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L, off = both ? 18 : 0;
+              var x1 = a[0] + ux * 26, y1 = a[1] + uy * 26, x2 = b[0] - ux * 28, y2 = b[1] - uy * 28;
+              g += '<path d="M' + x1 + " " + y1 + " Q" + ((x1 + x2) / 2 - uy * off) + " " + ((y1 + y2) / 2 + ux * off) + " " + x2 + " " + y2 + '" class="dl-edge" marker-end="url(#dl-ar)"/>';
+            });
+            f.tx.forEach(function (t) { var p = pos[t.id], c = t.status === "waiting" ? "wait" : t.status === "committed" ? "done" : ""; g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="24" class="dl-node ' + c + '"/><text x="' + p[0] + '" y="' + (p[1] + 2) + '" text-anchor="middle" class="dl-nt">T' + t.id + '</text><text x="' + p[0] + '" y="' + (p[1] + 15) + '" text-anchor="middle" class="dl-ns">TS ' + t.ts + "</text>"; });
+            g += '<text x="150" y="222" text-anchor="middle" class="dl-ns">wait-for graph (arrow = waits for)</text>';
+            svg.innerHTML = g;
+          }
+
+          var PRE = [
+            { t: [["5", "A B"], ["10", "B A"], ["", ""]], ord: "1 2 1 2" },
+            { t: [["5", "A B"], ["10", "B C"], ["15", "C A"]], ord: "1 2 3 1 2 3" },
+            { t: [["10", "R S"], ["20", "S R"], ["5", "R"]], ord: "2 1 3 2 1" },
+            { t: [["5", "A B"], ["10", "A B"], ["", ""]], ord: "1 2 1 2" }
+          ];
+          var S = null, st;
+          function run() {
+            $("dl-err").textContent = "";
+            try {
+              var tx = [];
+              [1, 2, 3].forEach(function (i) {
+                var its = $("dl-it" + i).value.trim(), ts = $("dl-ts" + i).value.trim();
+                if (!its && !ts) return;
+                if (!/^\d+$/.test(ts)) throw new Error("T" + i + ": timestamp must be a whole number");
+                var items = parseItems(its, i); if (!items.length) throw new Error("T" + i + ": give the rows it locks, e.g. A B");
+                tx.push({ ts: +ts, items: items });
+              });
+              if (tx.length < 2) throw new Error("give at least T1 and T2");
+              var seen = {}; tx.forEach(function (d, i) { if (seen[d.ts]) throw new Error("timestamps must be different"); seen[d.ts] = 1; });
+              var ord = $("dl-ord").value.trim().split(/[\s,]+/).filter(Boolean).map(function (s) { if (!/^[1-3]$/.test(s) || +s > tx.length) throw new Error("\"who tries next\": use numbers 1–" + tx.length); return +s - 1; });
+              S = simulateDL(tx, ord, $("dl-sch").value);
+            } catch (e) { S = null; $("dl-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("dl-g").innerHTML = ""; $("dl-locks").innerHTML = ""; $("dl-log").innerHTML = "Fix the input above, then press <b>Run</b>."; $("dl-verdict").innerHTML = ""; return; }
+            var f = S.frames[k];
+            graph($("dl-g"), f);
+            $("dl-locks").innerHTML = '<table class="dl-tab"><tr><th>Tx</th><th>State</th><th>Holds</th><th>Waits for</th><th>Rolled back</th></tr>' + f.tx.map(function (t) {
+              return "<tr><td>T" + t.id + " (TS " + t.ts + ")</td><td>" + t.status + "</td><td>" + (t.held.join(", ") || "—") + "</td><td>" + (t.wait ? esc(t.wait) + " (held by T" + f.owner[t.wait] + ")" : "—") + "</td><td>" + t.restarts + "×</td></tr>";
+            }).join("") + "</table>";
+            $("dl-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + f.msg;
+            if (k !== S.frames.length - 1) { $("dl-verdict").innerHTML = ""; return; }
+            var rb = S.restarts.reduce(function (a, b) { return a + b; }, 0);
+            $("dl-verdict").innerHTML = S.result === "deadlock" ? '<p><span class="dl-bad">Deadlock — stuck for good.</span> Try Detection, Wait-die or Wound-wait on the same requests.</p>'
+              : '<p><span class="dl-ok">Everyone committed.</span> Rollbacks: ' + (rb ? S.restarts.map(function (r, i) { return r ? "T" + (i + 1) + " ×" + r : ""; }).filter(Boolean).join(", ") : "none") + ".</p>";
+          }
+          st = new CS.Stepper($("dl-step"), { total: function () { return S ? S.frames.length - 1 : 0; }, render: render, speed: 1100 });
+          function load(i) { var p = PRE[i]; [1, 2, 3].forEach(function (k) { $("dl-ts" + k).value = p.t[k - 1][0]; $("dl-it" + k).value = p.t[k - 1][1]; }); $("dl-ord").value = p.ord; if (i === 2) $("dl-sch").value = "woundwait"; run(); }
+          $("dl-pre").addEventListener("change", function () { load(+this.value); });
+          $("dl-sch").addEventListener("change", run);
+          $("dl-go").addEventListener("click", run);
+          load(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

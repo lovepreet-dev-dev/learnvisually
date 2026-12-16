@@ -476,8 +476,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "deadlock-wait-die-wound-wait",
    "title": "Wait-Die & Wound-Wait",
-   "summary": "",
-   "built": false
+   "summary": "Replay the same lock requests with no scheme, wait-for-graph detection, wait-die and wound-wait: who waits, who is rolled back, and why nobody starves.",
+   "built": true
   },
   {
    "subject": "dbms",
