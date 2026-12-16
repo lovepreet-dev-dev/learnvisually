@@ -259,8 +259,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "virtual-memory-page-faults",
    "title": "Virtual Memory & Page Faults",
-   "summary": "",
-   "built": false
+   "summary": "Demand paging reference by reference with valid bits and the six fault-handling steps; EAT with page faults (GATE 2011).",
+   "built": true
   },
   {
    "subject": "os",

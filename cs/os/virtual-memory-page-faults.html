@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Memory &amp; Page Faults — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Demand paging made visible: run a page reference string, watch valid bits flip and page faults load pages from disk step by step, and see how even a tiny page-fault rate changes the effective access time." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/virtual-memory-page-faults.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Virtual Memory &amp; Page Faults — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Demand paging made visible: run a page reference string, watch valid bits flip and page faults load pages from disk step by step, and see how even a tiny page-fault rate changes the effective access time." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/virtual-memory-page-faults.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Virtual Memory &amp; Page Faults — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Demand paging made visible: run a page reference string, watch valid bits flip and page faults load pages from disk step by step, and see how even a tiny page-fault rate changes the effective access time." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216u"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .vm-a { opacity: 0; animation: vmIn .45s ease forwards; }
+      @keyframes vmIn { from { opacity: 0; } to { opacity: 1; } }
+      .vm-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .vm-on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .vm-disk { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.4; }
+      .vm-arrow { stroke: var(--warm); stroke-width: 2.2; fill: none; }
+      .vm-muted { fill: var(--muted) !important; font-size: 12px; }
+      .vm-b { font-weight: 700; font-size: 13px; }
+      .vm-num { font-weight: 700; font-size: 12px; fill: var(--warm) !important; }
+      .vm-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .vm-row input[type=text] { width: 22em; max-width: 100%; font-family: var(--mono); }
+      .vm-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+      .vm-tab { border-collapse: collapse; font-size: .86rem; }
+      .vm-tab th, .vm-tab td { padding: 3px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+      .vm-tab th { color: var(--muted); font-weight: 600; }
+      .vm-tab tr.hl td { background: var(--warm-soft); }
+      .vm-tab tr.hit td { background: color-mix(in srgb, var(--ok) 16%, transparent); }
+      .vm-tab tr.out td { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+      .vm-ref { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+      .vm-ref span { min-width: 30px; text-align: center; padding: 4px 6px; border-radius: 6px; font-family: var(--mono); background: var(--surface-sunk); border: 1px solid var(--line); }
+      .vm-ref span.f { background: var(--warm-soft); border-color: var(--warm); color: var(--warm); font-weight: 700; }
+      .vm-ref span.h { background: color-mix(in srgb, var(--ok) 14%, transparent); border-color: var(--ok); }
+      .vm-ref span.cur { outline: 3px solid var(--ink); }
+      .vm-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+      .vm-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .vm-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .vm-res .bad b { color: var(--danger); } .vm-res .ok b { color: var(--ok); }
+      .vm-steps { list-style: none; padding: 0; margin: 8px 0; counter-reset: s; }
+      .vm-steps li { counter-increment: s; padding: 6px 10px 6px 38px; border-radius: 8px; position: relative; color: var(--muted); }
+      .vm-steps li::before { content: counter(s); position: absolute; left: 8px; top: 6px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface-sunk); text-align: center; font-weight: 700; font-size: .8rem; line-height: 22px; }
+      .vm-steps li.on { background: var(--warm-soft); color: var(--ink); }
+      .vm-steps li.on::before { background: var(--warm); color: var(--c-on-fill); }
+      .vm-steps li.done { color: var(--ink); }
+      @media (max-width: 700px) { .vm-cols { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="virtual-memory-page-faults">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 31</div>
+        <h1>Virtual Memory &amp; Page Faults</h1>
+        <p class="page-lead">A program doesn't need all its pages in RAM at once. With demand paging a page is brought in only when it is first touched — a page fault. That lets programs be larger than RAM, but each fault costs millions of nanoseconds.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a small study table</h2>
+            <div class="cs-story">
+              <p>A student preparing for GATE owns 40 books, but the study table holds only 4. She doesn't carry all 40 to the table; the rest stay on the shelf in the next room. When she needs the TOC book and it isn't on the table, she stops, walks to the shelf, brings it back (putting another book away if the table is full) and continues.</p>
+              <p>The table is <b>RAM</b>, the shelf is the <b>disk</b>, and the trip is a <b>page fault</b>. Because she mostly uses the same few books for hours (locality), trips are rare — but each trip is far slower than turning a page.</p>
+              <p>That is <b>virtual memory</b>: each program sees a big address space; only the pages actually in use sit in RAM.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="vm-hero" viewBox="0 0 680 250" role="img" aria-labelledby="vm-hero-t">
+                <title id="vm-hero-t">Page fault handling: 1 reference, 2 trap because the valid bit is 0, 3 page found on disk, 4 page read into a free frame, 5 page table updated, 6 instruction restarted.</title>
+              </svg>
+              <figcaption>The six steps of a page fault: the reference finds valid = 0, the hardware traps to the OS, the OS finds the page on disk, reads it into a free frame, sets the page-table entry valid, and restarts the instruction.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-dp">
+            <h2>Lab 1 — Demand paging, one reference at a time</h2>
+            <p>The program touches pages in the order of the reference string. RAM has a few frames; when a page is missing a fault loads it (if RAM is full, the oldest page is sent back — choosing <i>which</i> page is the next topic).</p>
+            <div class="cs-lab" id="lab1">
+              <div class="vm-row">
+                <label>Reference string <input type="text" id="vm-ref" value="7 0 1 2 0 3 0 4 2 3 0 3 2"></label>
+                <label>Frames <input type="number" id="vm-fr" min="1" max="6" value="3" style="width:4em"></label>
+                <label>Pages in the program <input type="number" id="vm-np" min="2" max="12" value="8" style="width:4em"></label>
+              </div>
+              <div class="vm-ref" id="vm-reflist"></div>
+              <div class="vm-cols">
+                <div><h4 style="margin:0 0 4px;font-size:.92rem">Page table</h4><div class="cs-scroll"><table class="vm-tab" id="vm-pt"></table></div></div>
+                <div><h4 style="margin:0 0 4px;font-size:.92rem">What the OS does on this reference</h4><ol class="vm-steps" id="vm-steps"><li>reference: is the valid bit 1?</li><li>valid = 0 → trap to the OS (page fault)</li><li>find the page on disk (swap / executable)</li><li>pick a free frame (or evict one) and read the page in</li><li>update the page table: frame, valid = 1</li><li>restart the instruction</li></ol></div>
+              </div>
+              <div class="vm-res" id="vm-res"></div>
+              <div id="vm-step"></div>
+              <div class="cs-log" id="vm-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-eat">
+            <h2>Lab 2 — How much does a fault cost?</h2>
+            <p>With page-fault rate p, memory access time m and fault service time s: <b>EAT = (1 − p)·m + p·s</b>. Because s is in milliseconds and m in nanoseconds, even one fault in a million accesses matters.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="vm-row">
+                <label>m (ns) <input type="number" id="ef-m" min="1" max="1000" value="200" style="width:5em"></label>
+                <label>fault service s (ms) <input type="number" id="ef-s" min="0.01" max="100" step="0.01" value="8" style="width:5em"></label>
+                <label>one fault every <input type="number" id="ef-n" min="1" max="100000000" value="1000" style="width:8em"> accesses</label>
+                <label>allowed slow-down (%) <input type="number" id="ef-x" min="1" max="1000" value="10" style="width:5em"></label>
+              </div>
+              <div class="vm-res" id="ef-res"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Virtual vs physical</h3><p>Each process gets a large <b>virtual</b> address space (e.g. 2<sup>48</sup> bytes). Only some of its pages are in <b>physical</b> frames; the rest are on disk or not created yet.</p></div>
+              <div class="cs-idea"><h3>2 · Demand paging</h3><p>Load a page only when it is first referenced ("lazy swapper" / pager). Start-up is fast and RAM holds only what's used. <b>Pure</b> demand paging starts with zero pages in memory.</p></div>
+              <div class="cs-idea"><h3>3 · Valid bit</h3><p>Each page-table entry has a valid (present) bit. 1 = in a frame; 0 = not in memory (or not part of the program). Touching a page with valid = 0 traps: a <b>page fault</b>.</p></div>
+              <div class="cs-idea"><h3>4 · Handling a fault</h3><p>Trap → check the reference is legal → find a free frame (or evict) → schedule a disk read (the process sleeps, others run) → update the table → <b>restart the instruction</b>.</p></div>
+              <div class="cs-idea"><h3>5 · Cost</h3><p>EAT = (1 − p)m + p·s. With m = 200 ns and s = 8 ms, one fault per 1000 accesses gives ≈ 8.2 µs — 40× slower. To stay within 10 % you need p &lt; 1 in ~400,000.</p></div>
+              <div class="cs-idea"><h3>6 · Helpers</h3><p><b>Copy-on-write</b> after fork, <b>memory-mapped files</b> (pages of a file faulted in on demand), <b>dirty bit</b> (write back only modified pages), <b>pre-paging</b>.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Programs are often bigger than the RAM free for them, many processes run at once, and most of any program is rarely used (error handlers, unused features). Keeping only the working pages in RAM fits far more work in the same memory.</div>
+              <div><b>Practical use</b>A phone with 6 GB RAM runs apps whose total size is much larger; switching back to an old app sometimes takes a moment — its pages are being faulted back in. Opening a 4 GB video file in an editor maps it into memory without reading all of it.</div>
+              <div><b>In a real system</b>Linux counts minor faults (page already in RAM, just not mapped — e.g. shared library, copy-on-write) and major faults (disk read): see them with <code>/usr/bin/time -v cmd</code> or <code>ps -o min_flt,maj_flt</code>; <code>vmstat 1</code> shows swap-in/out. Windows Task Manager shows "Page faults" per process; macOS Activity Monitor shows "Pageins" and memory compression. Android and iOS rarely swap to flash — they compress memory (zram) and kill background apps instead.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Mixing units in EAT.</b> Convert the fault service time to the same unit as m (8 ms = 8,000,000 ns) before multiplying.</li>
+              <li><b>"A page fault is an error."</b> It is a normal event in demand paging; only a reference to an address outside the program is an error (segmentation fault).</li>
+              <li><b>Counting the first loads as hits.</b> In pure demand paging every first touch of a page is a fault, even with free frames ("compulsory" faults).</li>
+              <li><b>Forgetting the instruction restart.</b> After the page arrives the faulting instruction runs again from the beginning.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Virtual memory: only the pages in use are in RAM.</li>
+              <li>Valid bit 0 ⇒ page fault ⇒ OS loads the page and restarts the instruction.</li>
+              <li>EAT = (1 − p)·m + p·s — keep p tiny.</li>
+              <li>Copy-on-write, memory-mapped files, dirty bit, pre-paging reduce the cost.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2011","q":"The page-fault service time is 10 ms and the average memory access time is 20 ns. If one page fault is generated for every 10<sup>6</sup> memory accesses, the effective access time is","options":["21 ns","30 ns","23 ns","35 ns"],"answer":1,"solution":["p = 10<sup>−6</sup>, s = 10 ms = 10<sup>7</sup> ns.","EAT = (1 − 10<sup>−6</sup>) × 20 + 10<sup>−6</sup> × 10<sup>7</sup> ≈ 20 + 10 = <b>30 ns</b>. (Lab 2: m = 20, s = 10, one fault every 1,000,000.)"]},
+ {"exam":"Practice","label":"Practice","q":"m = 200 ns, page-fault service time 8 ms. For the effective access time to stay within 10 % of m, the fault rate must be below about","options":["1 in 4,000","1 in 40,000","1 in 400,000","1 in 4,000,000"],"answer":2,"solution":["220 &gt; 200 + p × 7,999,800 ⇒ p &lt; 2.5 × 10<sup>−6</sup> ≈ 1 in 400,000. (Lab 2.)"]},
+ {"exam":"Practice","label":"Practice","q":"Reference string 7 0 1 2 0 3 0 4 2 3 0 3 2, 3 frames, pure demand paging, oldest page replaced. How many page faults?","options":["7","9","10","13"],"answer":2,"solution":["Lab 1 default: faults on 7, 0, 1, 2, 3, 0, 4, 2, 3, 0 → <b>10</b> (FIFO order)."]},
+ {"exam":"Practice","label":"Practice","q":"Which bit in a page-table entry tells whether the page must be written back to disk when it is evicted?","options":["Valid bit","Dirty (modified) bit","Reference bit","Protection bit"],"answer":1,"solution":["The hardware sets the <b>dirty</b> bit on a write; clean pages can simply be dropped."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A page fault occurs when","options":["the page is corrupted","a referenced page is not in main memory","the page table is full","a process divides by zero"],"answer":1,"solution":["The valid bit is 0, so the OS must bring the page in."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Virtual memory allows","options":["a program larger than physical memory to run","faster CPU execution","programs to run without an OS","more registers"],"answer":0,"solution":["Only the pages in use need to be in RAM."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<rect x="10" y="20" width="110" height="60" rx="8" class="vm-box"/><text x="65" y="45" text-anchor="middle" class="vm-b">CPU</text><text x="65" y="64" text-anchor="middle" class="vm-muted">load M</text>' +
+              '<rect x="190" y="20" width="130" height="90" rx="8" class="vm-box"/><text x="255" y="40" text-anchor="middle" class="vm-b">page table</text><rect x="200" y="60" width="110" height="18" class="vm-on"/><text x="255" y="73" text-anchor="middle" class="vm-muted">page 5 · valid 0</text>' +
+              '<rect x="400" y="20" width="110" height="60" rx="8" class="vm-box"/><text x="455" y="55" text-anchor="middle" class="vm-b">OS</text>' +
+              '<rect x="560" y="130" width="110" height="80" rx="8" class="vm-disk"/><text x="615" y="165" text-anchor="middle" class="vm-b">disk</text><text x="615" y="185" text-anchor="middle" class="vm-muted">page 5 here</text>' +
+              '<rect x="190" y="150" width="200" height="80" rx="8" class="vm-box"/><text x="290" y="170" text-anchor="middle" class="vm-b">RAM frames</text>';
+            for (var i = 0; i < 4; i++) g += '<rect x="' + (200 + i * 46) + '" y="182" width="40" height="36" rx="4" class="' + (i === 2 ? "vm-box" : "vm-on") + '"/>';
+            var arrows = [["M120 50 L188 60", 155, 44, "1"], ["M320 50 L398 50", 360, 42, "2"], ["M510 60 C 560 70 600 100 610 128", 575, 90, "3"], ["M560 180 C 480 190 450 200 286 200", 470, 182, "4"], ["M300 150 C 300 130 290 110 280 80", 308, 125, "5"], ["M400 70 C 300 120 150 120 80 82", 180, 120, "6"]];
+            arrows.forEach(function (a, i) { g += '<g class="vm-a" style="animation-delay:' + (0.4 + i * 0.7).toFixed(1) + 's"><path d="' + a[0] + '" class="vm-arrow"/><circle cx="' + a[1] + '" cy="' + a[2] + '" r="10" style="fill:var(--warm)"/><text x="' + a[1] + '" y="' + (a[2] + 4) + '" text-anchor="middle" style="fill:var(--c-on-fill);font-weight:700;font-size:12px">' + a[3] + "</text></g>"; });
+            document.getElementById("vm-hero").innerHTML += g;
+          })();
+
+          /* ---------- Lab 1 ---------- */
+          var refIn = document.getElementById("vm-ref"), frIn = document.getElementById("vm-fr"), npIn = document.getElementById("vm-np");
+          var T, st = null;
+          function simulate() {
+            var np = Math.max(2, Math.min(12, Math.round(Number(npIn.value) || 8))), nf = Math.max(1, Math.min(6, Math.round(Number(frIn.value) || 3)));
+            var refs = (refIn.value.match(/\d+/g) || []).map(Number).slice(0, 30);
+            var frames = [], pt = [], queue = [], out = [], fr;
+            for (var p = 0; p < np; p++) pt.push({ v: 0, f: -1 });
+            refs.forEach(function (r) {
+              var e = { r: r };
+              if (r >= np) { e.illegal = true; e.pt = JSON.parse(JSON.stringify(pt)); e.frames = frames.slice(); out.push(e); return; }
+              if (pt[r].v) { e.hit = true; }
+              else {
+                e.fault = true;
+                if (frames.length < nf) { fr = frames.length; frames.push(r); e.free = fr; }
+                else { var victim = queue.shift(); fr = pt[victim].f; pt[victim] = { v: 0, f: -1 }; frames[fr] = r; e.victim = victim; e.free = fr; }
+                pt[r] = { v: 1, f: fr }; queue.push(r);
+              }
+              e.pt = JSON.parse(JSON.stringify(pt)); e.frames = frames.slice(); out.push(e);
+            });
+            T = { np: np, nf: nf, refs: refs, out: out, pt0: pt.map(function () { return { v: 0, f: -1 }; }) };
+            if (st) st.reset();
+          }
+          function render(i) {
+            var e = i > 0 ? T.out[i - 1] : null, pt = e ? e.pt : T.pt0;
+            document.getElementById("vm-reflist").innerHTML = T.refs.map(function (r, k) { var x = T.out[k]; return '<span class="' + (k < i ? (x.fault ? "f" : x.hit ? "h" : "") : "") + (k === i - 1 ? " cur" : "") + '">' + r + "</span>"; }).join("");
+            document.getElementById("vm-pt").innerHTML = "<tr><th>page</th><th>frame</th><th>valid</th></tr>" + pt.map(function (x, p) {
+              var cls = e && e.r === p ? (e.hit ? "hit" : "hl") : e && e.victim === p ? "out" : "";
+              return '<tr class="' + cls + '"><td>' + p + "</td><td>" + (x.v ? x.f : "—") + "</td><td>" + x.v + "</td></tr>";
+            }).join("");
+            var steps = document.querySelectorAll("#vm-steps li");
+            Array.prototype.forEach.call(steps, function (li, k) { li.className = !e ? "" : e.hit ? (k === 0 ? "on" : "") : e.fault ? "done" : (k === 0 ? "on" : ""); });
+            var done = T.out.slice(0, i), faults = done.filter(function (x) { return x.fault; }).length, refsN = done.filter(function (x) { return !x.illegal; }).length;
+            document.getElementById("vm-res").innerHTML = "<div>References so far<b>" + refsN + "</b></div>" + '<div class="bad">Page faults<b>' + faults + "</b></div><div>Fault rate<b>" + (refsN ? (faults / refsN).toFixed(2) : "—") + "</b></div><div>Frames now<b>[" + (e ? e.frames : []).join(", ") + "]</b></div>";
+            var log = document.getElementById("vm-log");
+            if (!e) { log.innerHTML = "Pure demand paging: every valid bit starts at 0, all " + T.nf + " frames are free. Press <b>Step ▸</b>."; return; }
+            if (e.illegal) { log.innerHTML = 'Page <b>' + e.r + '</b> is not part of the program (only pages 0–' + (T.np - 1) + ') — <span class="ps-bad">illegal address: the process is killed (segmentation fault)</span>, not a page fault.'; return; }
+            if (e.hit) { log.innerHTML = "Page <b>" + e.r + "</b>: valid bit is 1 → it is in frame " + e.pt[e.r].f + ". <b style='color:var(--ok)'>No fault</b> — normal memory access."; return; }
+            log.innerHTML = "Page <b>" + e.r + "</b>: valid bit 0 → <b style='color:var(--warm)'>page fault</b>. The OS finds page " + e.r + " on disk, " + (e.victim != null ? "RAM is full so it evicts page <b>" + e.victim + "</b> (oldest) from frame " + e.free : "uses free frame " + e.free) + ", reads the page in (the process sleeps meanwhile), sets frame = " + e.free + ", valid = 1, and restarts the instruction.";
+          }
+          simulate();
+          st = new CS.Stepper(document.getElementById("vm-step"), { total: function () { return T.out.length; }, render: render, speed: 1000 });
+          [refIn, frIn, npIn].forEach(function (x) { x.addEventListener("input", simulate); });
+
+          /* ---------- Lab 2 ---------- */
+          var mIn = document.getElementById("ef-m"), sIn = document.getElementById("ef-s"), nIn = document.getElementById("ef-n"), xIn = document.getElementById("ef-x");
+          function fmtNs(v) { return v >= 1e6 ? (v / 1e6).toFixed(2) + " ms" : v >= 1e3 ? (v / 1e3).toFixed(2) + " µs" : v.toFixed(2) + " ns"; }
+          function eat() {
+            var m = Math.max(1, Number(mIn.value) || 1), s = Math.max(0, Number(sIn.value) || 0) * 1e6, n = Math.max(1, Number(nIn.value) || 1), x = Math.max(1, Number(xIn.value) || 10), p = 1 / n;
+            var e = (1 - p) * m + p * s, pmax = (m * x / 100) / (s - m);
+            document.getElementById("ef-res").innerHTML = "<div>p (fault rate)<b>1 / " + n.toLocaleString("en-IN") + "</b></div><div>s in ns<b>" + s.toLocaleString("en-IN") + "</b></div>" +
+              '<div class="' + (e > m * (1 + x / 100) ? "bad" : "ok") + '">EAT<b>' + fmtNs(e) + "</b></div><div>Slow-down vs m<b>" + (e / m).toFixed(2) + "×</b></div>" +
+              '<div>For ≤ ' + x + " % slow-down<b>p &lt; 1 in " + (pmax > 0 ? Math.ceil(1 / pmax).toLocaleString("en-IN") : "—") + "</b></div>";
+          }
+          [mIn, sIn, nIn, xIn].forEach(function (z) { z.addEventListener("input", eat); });
+          eat();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
