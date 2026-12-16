@@ -343,8 +343,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "foreign-keys-integrity",
    "title": "Foreign Keys & Integrity",
-   "summary": "",
-   "built": false
+   "summary": "Delete rows and watch CASCADE / SET NULL / RESTRICT ripple step by step; insert checks; 9 GATE PYQs 1997–2021.",
+   "built": true
   },
   {
    "subject": "dbms",

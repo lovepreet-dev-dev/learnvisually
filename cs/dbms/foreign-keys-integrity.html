@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foreign Keys &amp; Referential Integrity — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Foreign keys made visual: delete a row and watch ON DELETE CASCADE, SET NULL and RESTRICT ripple through the tables step by step — with every GATE question on referential integrity (1997–2024)." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/foreign-keys-integrity.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Foreign Keys &amp; Referential Integrity — DBMS | Learn Visually" />
+    <meta property="og:description" content="Foreign keys made visual: delete a row and watch ON DELETE CASCADE, SET NULL and RESTRICT ripple through the tables step by step — with every GATE question on referential integrity (1997–2024)." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/foreign-keys-integrity.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Foreign Keys &amp; Referential Integrity — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Foreign keys made visual: delete a row and watch ON DELETE CASCADE, SET NULL and RESTRICT ripple through the tables step by step — with every GATE question on referential integrity (1997–2024)." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217g"></script>
+    <script defer src="../../cs/data/pyq/dbms/foreign-keys-integrity.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .fk-a { opacity: 0; animation: fkIn .5s ease forwards; }
+      @keyframes fkIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      .fk-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1; }
+      .fk-head { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.2; }
+      .fk-b { font-weight: 700; font-size: 13px; } .fk-s { font-size: 12.5px; } .fk-m { fill: var(--muted) !important; font-size: 11.5px; }
+      .fk-arrow { stroke: var(--warm); stroke-width: 2; fill: none; }
+      .fk-ok { fill: var(--ok) !important; } .fk-bad { fill: var(--danger) !important; }
+      .fk-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .fk-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .fk-row select { min-width: 0; max-width: 100%; }
+      .fk-tables { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+      .fk-t { border-collapse: collapse; font-size: .9rem; }
+      .fk-t caption { font-weight: 700; text-align: left; padding: 4px 0; font-family: var(--mono); }
+      .fk-t th, .fk-t td { border: 1px solid var(--line); padding: 4px 10px; text-align: center; font-family: var(--mono); }
+      .fk-t th { background: var(--surface-sunk); }
+      .fk-t th.pk { text-decoration: underline; } .fk-t th.fk { font-style: italic; color: var(--accent-deep); }
+      .fk-t td.act { border: 0; padding: 2px 4px; }
+      .fk-t td.act button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 6px; cursor: pointer; font: inherit; font-size: .78rem; padding: 2px 6px; }
+      .fk-t tr.gone td:not(.act) { text-decoration: line-through; color: var(--muted); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+      .fk-t tr.hit td:not(.act) { background: var(--warm-soft); }
+      .fk-t td.nul { color: var(--warm); font-weight: 700; }
+      .fk-rules { display: grid; gap: 8px; margin: 12px 0; }
+      .fk-rules label { font-size: .9rem; }
+      .fk-ins { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; font-size: .9rem; }
+      .fk-ins input { width: 5.5em; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .fk-ins button, #fk-restore { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .fk-res { font-weight: 600; margin: 8px 0; min-height: 1.3em; }
+      .fk-res.bad { color: var(--danger); } .fk-res.ok { color: var(--ok); }
+      .fk-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .fk-tab th, .fk-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .fk-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="foreign-keys-integrity">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 7</div>
+        <h1>Foreign Keys &amp; Referential Integrity</h1>
+        <p class="page-lead">A foreign key is a promise: "the value I store points to a row that really exists over there". Learn which operations can break that promise and what CASCADE, SET NULL and RESTRICT do when they would.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a UPI payment to an account that was closed</h2>
+            <div class="cs-story">
+              <p>Your bank's Transactions table says "₹500 credited to account 3012…". The Accounts table no longer has 3012 — it was closed and its row deleted. Now a statement, a tax report and a fraud check all crash or lie, because the transaction points to nothing.</p>
+              <p>A <b>foreign key</b> stops this. The database refuses to store an account number in Transactions unless that account exists. And when someone tries to delete the account, the database must decide: refuse, delete its transactions too, or blank the link.</p>
+              <p>That rule — every reference must point to a real row — is <b>referential integrity</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="fk-hero" viewBox="0 0 680 230" role="img" aria-labelledby="fk-hero-t">
+                <title id="fk-hero-t">Student table with column br_code pointing by arrows to Branch table's primary key br_code. Values 101 and 102 find a match; a new student row with br_code 105 is rejected because Branch has no 105.</title>
+              </svg>
+              <figcaption>Student.br_code (foreign key, the <b>referencing</b> side) may only hold values present in Branch.br_code (the <b>referenced</b> primary key) — or NULL. FK values ⊆ PK values.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-fk">
+            <h2>Lab — Delete a row and watch the ripple</h2>
+            <p>Pick an example, choose what each foreign key does <b>on delete</b>, then press 🗑 on any row. Step through the chain: each step names the rule that fired. Try inserting a child row with a value that doesn't exist.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="fk-row">
+                <label>Example <select id="fk-pre" style="flex:1 1 220px;min-width:200px">
+                  <option value="col">College: Student → Branch</option>
+                  <option value="g05">GATE 2005: one table, C references A (CASCADE)</option>
+                  <option value="g17">GATE 2017: T1 ⇄ T2 (CASCADE one way, SET NULL back)</option>
+                  <option value="cr">Self-reference: class representative → Student</option>
+                </select></label>
+                <button type="button" id="fk-restore">↺ Restore data</button>
+              </div>
+              <div class="fk-rules" id="fk-rules"></div>
+              <div class="cs-scroll"><div class="fk-tables" id="fk-tables"></div></div>
+              <div class="fk-ins" id="fk-ins"></div>
+              <p class="fk-res" id="fk-res" aria-live="polite"></p>
+              <div id="fk-step"></div>
+              <div class="cs-log" id="fk-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Foreign key</h3><p>A column (or group) whose values must match the <b>primary key</b> (or another candidate key) of some table. It turns a relationship into a column.</p></div>
+              <div class="cs-idea"><h3>2 · Two sides</h3><p>The table holding the FK is the <b>referencing</b> (child) table. The table it points to is the <b>referenced</b> (parent) table.</p></div>
+              <div class="cs-idea"><h3>3 · Referential integrity</h3><p>Every non-NULL FK value must exist in the referenced key. In short: FK values ⊆ PK values. A foreign key may be NULL; a primary key never.</p></div>
+              <div class="cs-idea"><h3>4 · What can break it</h3><p><b>Insert</b> into the child (or update its FK) with a missing value. <b>Delete</b> from the parent (or update its key) while children still point to it.</p></div>
+              <div class="cs-idea"><h3>5 · What can't</h3><p>Insert into the parent and delete from the child are always safe — nobody's reference disappears.</p></div>
+              <div class="cs-idea"><h3>6 · Referential actions</h3><p>On deleting a parent row: <b>CASCADE</b> deletes the children too (and can chain), <b>SET NULL</b> blanks their FK, <b>RESTRICT / NO ACTION</b> refuses the delete.</p></div>
+              <div class="cs-idea"><h3>7 · Any number, even to itself</h3><p>A table can have many foreign keys, and one can point to the same table (an employee's manager is an employee). GATE 2021 tested exactly this.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Which operation can violate referential integrity?</h3>
+            <div class="cs-scroll">
+              <table class="fk-tab">
+                <tr><th>Operation</th><th>Referenced (parent) table</th><th>Referencing (child) table</th></tr>
+                <tr><td>Insert</td><td>always safe</td><td>may violate — the FK value must exist (or be NULL)</td></tr>
+                <tr><td>Delete</td><td>may violate — unless CASCADE / SET NULL handles the children</td><td>always safe</td></tr>
+                <tr><td>Update</td><td>changing a key value may violate (ON UPDATE CASCADE fixes it)</td><td>changing the FK to a missing value violates</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — GATE 2005 cascade chain</h3>
+            <div class="cs-story">
+              <p>One table R(A, C): A is the primary key, C references A with ON DELETE CASCADE. Rows (2,4) (3,4) (4,3) (5,2) (7,2) (9,5) (6,4). Delete (2,4).</p>
+              <p>Rows with C = 2 must go: (5,2) and (7,2). Removing A = 5 means rows with C = 5 go: (9,5). Removing A = 7 and A = 9 hits nobody.</p>
+              <p>Extra rows deleted: <b>(5,2), (7,2), (9,5)</b>. Load "GATE 2005" in the lab and delete (2,4).</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Without it, orphan rows pile up: orders for deleted customers, marks for students who left. Reports double-count or crash, and nobody knows which data to trust.</div>
+              <div><b>Practical use</b>Order lines → orders (CASCADE: delete the order, its lines go). Employee → manager (SET NULL when a manager leaves). Transaction → account (RESTRICT: a bank never deletes an account that has transactions).</div>
+              <div><b>In a real system</b><code>FOREIGN KEY (br_code) REFERENCES branch(br_code) ON DELETE SET NULL ON UPDATE CASCADE</code>. PostgreSQL, Oracle, SQL Server and MySQL InnoDB enforce it (MySQL's old MyISAM engine ignored FKs; SQLite needs <code>PRAGMA foreign_keys = ON</code>). Default action is NO ACTION / RESTRICT. Big web companies sometimes drop FKs for speed and check in application code — and then write clean-up jobs for orphans.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"A table can have only one foreign key."</b> It can have any number (GATE 2021).</li>
+              <li><b>"A foreign key can't refer to its own table."</b> Self-reference is allowed and common (manager, class representative, parent category).</li>
+              <li><b>Thinking deletes from the child can violate.</b> Only insert/update in the child and delete/update in the parent can.</li>
+              <li><b>Stopping a CASCADE chain after one level.</b> Deleted children may themselves be parents — follow the chain (GATE 2005).</li>
+              <li><b>Forgetting that SET NULL stops a chain.</b> In GATE 2017 the referencing row only gets NULL, so nothing more is deleted.</li>
+              <li><b>Referencing part of a composite key.</b> A foreign key must reference a whole key: if R's key is (a, b), "FOREIGN KEY (a) REFERENCES R" is invalid (GATE 2014).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>FK values ⊆ referenced key values (or NULL).</li>
+              <li>Violations: insert/update child, delete/update parent.</li>
+              <li>CASCADE deletes and chains · SET NULL blanks and stops · RESTRICT refuses.</li>
+              <li>Many FKs per table, self-reference allowed, FK may be NULL, PK may not.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS July 2018","year":2018,"q":"FK(R1) refers to PK(R2). Which operations may violate referential integrity?","options":["Insert into R2 and delete from R1","Insert into R1 and delete from R2","Insert into both","Delete from both"],"answer":1,"solution":["Inserting into the referencing table R1 can bring a value R2 doesn't have.","Deleting from the referenced table R2 can leave R1 rows pointing to nothing."]},
+ {"exam":"UGC NET CS","label":"UGC NET CS Dec 2012","year":2012,"q":"Referential integrity is directly related to","options":["Primary key","Foreign key","Candidate key","Super key"],"answer":1,"solution":["Referential integrity is the rule that every <b>foreign key</b> value must exist in the referenced key."]},
+ {"exam":"Practice","label":"Practice","q":"Order(order_id PK), OrderLine(line_id PK, order_id FK → Order ON DELETE CASCADE), Shipment(ship_id PK, line_id FK → OrderLine ON DELETE CASCADE). Deleting one order with 3 lines, each with 2 shipments, removes how many rows in total?","options":["1","4","7","10"],"answer":3,"solution":["1 order + 3 lines + 3 × 2 shipments = <b>10</b> — the cascade chains through OrderLine to Shipment."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Txn(acc_no) references Account(acc_no) with ON DELETE RESTRICT. Deleting an account that has transactions will","options":["delete its transactions","set their acc_no to NULL","be rejected","succeed and leave orphan rows"],"answer":2,"solution":["RESTRICT (or NO ACTION) refuses the delete while any child row still refers to the parent."]},
+ {"exam":"Practice","label":"Practice","q":"Which of these is ALWAYS safe for referential integrity?","options":["Insert into the referencing table","Delete from the referenced table","Delete from the referencing table","Update the referenced key"],"answer":2,"solution":["Deleting a child row removes a reference; it can never leave another row pointing at nothing."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var g = "", sx = 30, bx = 430, y0 = 40, h = 28;
+            function tbl(x, title, cols, rows, ws) {
+              var o = '<text x="' + x + '" y="' + (y0 - 10) + '" class="fk-b">' + title + "</text>", cx = x;
+              cols.forEach(function (c, i) { o += '<rect x="' + cx + '" y="' + y0 + '" width="' + ws[i] + '" height="' + h + '" class="fk-head"/><text x="' + (cx + ws[i] / 2) + '" y="' + (y0 + 19) + '" text-anchor="middle" class="fk-b">' + c + "</text>"; cx += ws[i]; });
+              rows.forEach(function (r, j) { var cx2 = x; r.forEach(function (v, i) { o += '<rect x="' + cx2 + '" y="' + (y0 + h * (j + 1)) + '" width="' + ws[i] + '" height="' + h + '" class="fk-cell"/><text x="' + (cx2 + ws[i] / 2) + '" y="' + (y0 + h * (j + 1) + 19) + '" text-anchor="middle" class="fk-s">' + v + "</text>"; cx2 += ws[i]; }); });
+              return o;
+            }
+            g += '<g class="fk-a" style="animation-delay:.1s">' + tbl(sx, "Student (referencing)", ["roll", "name", "br_code"], [["1", "Love", "101"], ["2", "Veer", "102"], ["3", "Eva", "101"]], [60, 80, 90]) + "</g>";
+            g += '<g class="fk-a" style="animation-delay:.5s">' + tbl(bx, "Branch (referenced)", ["br_code", "br_name"], [["101", "CSE"], ["102", "EE"]], [90, 90]) + "</g>";
+            var fx = sx + 140 + 90, ys = [1, 2, 3].map(function (j) { return y0 + h * j + 14; }), yb = { "101": y0 + h + 14, "102": y0 + 2 * h + 14 };
+            g += '<g class="fk-a" style="animation-delay:1.1s">' +
+              '<path d="M' + fx + " " + ys[0] + " C" + (fx + 90) + " " + ys[0] + " " + (bx - 90) + " " + yb["101"] + " " + bx + " " + yb["101"] + '" class="fk-arrow"/>' +
+              '<path d="M' + fx + " " + ys[1] + " C" + (fx + 90) + " " + ys[1] + " " + (bx - 90) + " " + yb["102"] + " " + bx + " " + yb["102"] + '" class="fk-arrow"/>' +
+              '<path d="M' + fx + " " + ys[2] + " C" + (fx + 90) + " " + ys[2] + " " + (bx - 90) + " " + yb["101"] + " " + bx + " " + yb["101"] + '" class="fk-arrow"/></g>';
+            g += '<g class="fk-a" style="animation-delay:1.9s"><rect x="' + sx + '" y="' + (y0 + 4 * h + 14) + '" width="230" height="' + h + '" rx="4" class="fk-cell" style="stroke:var(--danger)"/>' +
+              '<text x="' + (sx + 115) + '" y="' + (y0 + 4 * h + 33) + '" text-anchor="middle" class="fk-s">4 · Ravi · 105</text>' +
+              '<text x="' + (sx + 245) + '" y="' + (y0 + 4 * h + 33) + '" class="fk-s fk-bad">✗ INSERT rejected: Branch has no 105</text></g>';
+            document.getElementById("fk-hero").innerHTML += g;
+          })();
+
+          // ---- lab engine ----
+          var PRE = {
+            col: { tables: [
+                { name: "Branch", cols: ["br_code", "br_name"], pk: 0, rows: [[101, "CSE"], [102, "EE"], [103, "ME"]] },
+                { name: "Student", cols: ["roll", "name", "br_code"], pk: 0, rows: [[1, "Love", 101], [2, "Veer", 102], [3, "Eva", 101], [4, "Noor", 103]] }],
+              fks: [{ t: "Student", c: 2, rt: "Branch", rc: 0, act: "cascade" }] },
+            g05: { tables: [{ name: "R", cols: ["A", "C"], pk: 0, rows: [[2, 4], [3, 4], [4, 3], [5, 2], [7, 2], [9, 5], [6, 4]] }],
+              fks: [{ t: "R", c: 1, rt: "R", rc: 0, act: "cascade" }] },
+            g17: { tables: [
+                { name: "T1", cols: ["P", "Q"], pk: 0, rows: [[2, 2], [3, 8], [7, 3], [5, 8], [6, 9], [8, 5], [9, 8]] },
+                { name: "T2", cols: ["R", "S"], pk: 0, rows: [[2, 2], [8, 3], [3, 2], [9, 7], [5, 7], [7, 2]] }],
+              fks: [{ t: "T1", c: 1, rt: "T2", rc: 0, act: "cascade" }, { t: "T2", c: 1, rt: "T1", rc: 0, act: "setnull" }] },
+            cr: { tables: [{ name: "Student", cols: ["roll", "name", "cr_roll"], pk: 0, rows: [[1, "Asha", null], [2, "Bilal", 1], [3, "Chen", 1], [4, "Dev", 3]] }],
+              fks: [{ t: "Student", c: 2, rt: "Student", rc: 0, act: "setnull" }] }
+          };
+          var ACT = { cascade: "ON DELETE CASCADE", setnull: "ON DELETE SET NULL", restrict: "ON DELETE RESTRICT" };
+          var M, base, steps = [], st = null, lastOutcome = "";
+          function tab(n) { return M.tables.filter(function (t) { return t.name === n; })[0]; }
+          function clone(o) { return JSON.parse(JSON.stringify(o)); }
+          function fmt(r) { return "(" + r.map(function (v) { return v === null ? "NULL" : v; }).join(", ") + ")"; }
+
+          // delete simulation on a copy; every step keeps a snapshot of the tables for the stepper
+          function simulateDelete(tn, idx) {
+            var W = clone(M.tables), S = [], gone = {}, nulled = {};
+            var T = function (n) { return W.filter(function (t) { return t.name === n; })[0]; };
+            W.forEach(function (t) { gone[t.name] = []; });
+            function snap(msg, hit, fail) { S.push({ msg: msg, fail: !!fail, view: { tables: clone(W), gone: clone(gone), hit: hit } }); }
+            var queue = [{ t: tn, i: idx, why: "the delete you asked for" }];
+            while (queue.length) {
+              var it = queue.shift();
+              if (gone[it.t].indexOf(it.i) >= 0) continue;
+              gone[it.t].push(it.i);
+              var t = T(it.t), r = t.rows[it.i], key = r[t.pk];
+              snap("Delete " + esc(it.t) + " " + fmt(r) + " — " + it.why + ".", [it.t, it.i]);
+              for (var f = 0; f < M.fks.length; f++) {
+                var fk = M.fks[f]; if (fk.rt !== it.t) continue;
+                var child = T(fk.t), kids = [];
+                child.rows.forEach(function (cr, k) { if (cr[fk.c] === key && gone[fk.t].indexOf(k) < 0) kids.push(k); });
+                var where = esc(fk.t) + "." + esc(child.cols[fk.c]);
+                if (!kids.length) { snap("Check " + where + " = " + key + ": no row refers to it — nothing to do."); continue; }
+                var list = kids.map(function (k) { return fmt(child.rows[k]); }).join(" ");
+                if (fk.act === "restrict") { snap(where + ": rows " + list + " still refer to " + key + " and the FK is RESTRICT → the whole delete is <b>rejected</b>; nothing changes.", [fk.t, kids[0]], true); return { steps: S, fail: true }; }
+                if (fk.act === "setnull") {
+                  kids.forEach(function (k) { child.rows[k][fk.c] = null; });
+                  nulled[fk.t] = (nulled[fk.t] || 0) + kids.length;
+                  snap(where + ": rows " + list + " referred to " + key + " → FK set to <b>NULL</b> (SET NULL). Nothing is deleted, so the chain stops here.", [fk.t, kids[0]]);
+                  continue;
+                }
+                kids.forEach(function (k) { queue.push({ t: fk.t, i: k, why: "its " + esc(child.cols[fk.c]) + " = " + key + " referred to a deleted row (CASCADE)" }); });
+                snap(where + ": rows " + list + " refer to " + key + " → CASCADE queues them for deletion.", [fk.t, kids[0]]);
+              }
+            }
+            return { steps: S, fail: false, W: W, gone: gone, nulled: nulled };
+          }
+
+          function drawRules() {
+            document.getElementById("fk-rules").innerHTML = M.fks.map(function (fk, i) {
+              var t = tab(fk.t), rt = tab(fk.rt);
+              return "<label>" + esc(fk.t) + "." + esc(t.cols[fk.c]) + " → " + esc(fk.rt) + "." + esc(rt.cols[fk.rc]) + ' <select data-f="' + i + '">' +
+                Object.keys(ACT).map(function (a) { return '<option value="' + a + '"' + (fk.act === a ? " selected" : "") + ">" + ACT[a] + "</option>"; }).join("") + "</select></label>";
+            }).join("");
+          }
+          function drawTables(view) {
+            var tables = view ? view.tables : M.tables;
+            document.getElementById("fk-tables").innerHTML = tables.map(function (t) {
+              var fkCols = M.fks.filter(function (f) { return f.t === t.name; }).map(function (f) { return f.c; });
+              var h = "<table class=\"fk-t\"><caption>" + esc(t.name) + "</caption><tr>" + t.cols.map(function (c, i) { return '<th class="' + (i === t.pk ? "pk" : "") + (fkCols.indexOf(i) >= 0 ? " fk" : "") + '">' + esc(c) + "</th>"; }).join("") + "<th style='border:0;background:none'></th></tr>";
+              t.rows.forEach(function (r, j) {
+                var cls = view && view.gone && view.gone[t.name] && view.gone[t.name].indexOf(j) >= 0 ? "gone" : view && view.hit && view.hit[0] === t.name && view.hit[1] === j ? "hit" : "";
+                h += '<tr class="' + cls + '">' + r.map(function (v) { return '<td class="' + (v === null ? "nul" : "") + '">' + (v === null ? "NULL" : esc(String(v))) + "</td>"; }).join("") +
+                  '<td class="act">' + (view ? "" : '<button type="button" data-t="' + esc(t.name) + '" data-i="' + j + '" aria-label="Delete ' + esc(t.name) + " " + esc(fmt(r)) + '">🗑</button>') + "</td></tr>";
+              });
+              return h + "</table>";
+            }).join("");
+          }
+          function drawIns() {
+            var fk = M.fks[0], t = tab(fk.t);
+            document.getElementById("fk-ins").innerHTML = "Insert into <b>" + esc(fk.t) + "</b>: " + t.cols.map(function (c, i) { return '<label>' + esc(c) + ' <input type="text" data-c="' + i + '" value="' + (i === t.pk ? "99" : i === fk.c ? "999" : "x") + '"></label>'; }).join(" ") + ' <button type="button" id="fk-insb">Insert</button>';
+          }
+          function result(txt, cls) { var e = document.getElementById("fk-res"); e.textContent = txt; e.className = "fk-res " + (cls || ""); }
+
+          var sim = null;
+          function render(k) {
+            var log = document.getElementById("fk-log");
+            if (!sim || k === 0) { drawTables(null); log.innerHTML = sim ? "Result applied (tables above). Press <b>Step ▸</b> to replay how the delete of " + esc(sim.label) + " spread." : "Press 🗑 on a row to start."; return; }
+            var s = sim.R.steps[k - 1]; drawTables(s.view);
+            log.innerHTML = "<b>Step " + k + ":</b> " + s.msg + (k === sim.R.steps.length ? "<br><b>" + esc(sim.outcome) + "</b> Step back to 0 to see the current tables." : "");
+          }
+          function load(k) { M = clone(PRE[k]); base = clone(M); sim = null; drawRules(); drawTables(null); drawIns(); result(""); if (st) st.reset(); }
+          load("col");
+          st = new CS.Stepper(document.getElementById("fk-step"), { total: function () { return sim ? sim.R.steps.length : 0; }, render: render, speed: 1100 });
+
+          document.getElementById("fk-pre").addEventListener("change", function () { load(this.value); });
+          document.getElementById("fk-restore").addEventListener("click", function () { var acts = M.fks.map(function (f) { return f.act; }); M = clone(base); M.fks.forEach(function (f, i) { f.act = acts[i]; }); sim = null; drawTables(null); result(""); st.reset(); });
+          document.getElementById("fk-rules").addEventListener("change", function (e) { var f = e.target.getAttribute("data-f"); if (f !== null) { M.fks[+f].act = e.target.value; base.fks[+f].act = e.target.value; sim = null; drawTables(null); result(""); st.reset(); } });
+          document.getElementById("fk-tables").addEventListener("click", function (e) {
+            var b = e.target.closest("button[data-t]"); if (!b) return;
+            var tn = b.getAttribute("data-t"), idx = +b.getAttribute("data-i"), row = tab(tn).rows[idx];
+            var R = simulateDelete(tn, idx), outcome;
+            if (R.fail) { outcome = "Rejected by RESTRICT — the tables are unchanged."; result("✗ Delete of " + tn + " " + fmt(row) + " rejected (RESTRICT).", "bad"); }
+            else {
+              var parts = [];
+              R.W.forEach(function (t) { var g = R.gone[t.name].length - (t.name === tn ? 1 : 0); if (g) parts.push(g + " extra row" + (g > 1 ? "s" : "") + " deleted from " + t.name); });
+              Object.keys(R.nulled).forEach(function (t) { parts.push(R.nulled[t] + " FK value" + (R.nulled[t] > 1 ? "s" : "") + " set to NULL in " + t); });
+              outcome = "Done: " + (parts.length ? parts.join("; ") : "no extra rows affected") + ".";
+              R.W.forEach(function (t) { var g = R.gone[t.name]; t.rows = t.rows.filter(function (r, k) { return g.indexOf(k) < 0; }); });
+              M.tables = R.W;
+              result("✓ Deleted " + tn + " " + fmt(row) + ". " + outcome, "ok");
+            }
+            sim = { R: R, label: tn + " " + fmt(row), outcome: outcome };
+            st.reset(); st.go(1);
+          });
+          document.getElementById("fk-ins").addEventListener("click", function (e) {
+            if (e.target.id !== "fk-insb") return;
+            var fk = M.fks[0], t = tab(fk.t), rt = tab(fk.rt);
+            var vals = Array.prototype.map.call(document.querySelectorAll("#fk-ins input"), function (i) { var v = i.value.trim(); return v === "" || /^null$/i.test(v) ? null : (isNaN(+v) ? v : +v); });
+            if (vals[t.pk] === null) { result("✗ Rejected: the primary key " + t.cols[t.pk] + " can't be NULL (entity integrity).", "bad"); return; }
+            if (t.rows.some(function (r) { return r[t.pk] === vals[t.pk]; })) { result("✗ Rejected: " + t.cols[t.pk] + " = " + vals[t.pk] + " already exists (key must be unique).", "bad"); return; }
+            var fv = vals[fk.c];
+            var target = fk.rt === fk.t ? t.rows.concat([vals]) : rt.rows;
+            if (fv !== null && !target.some(function (r) { return r[fk.rc] === fv; })) { result("✗ Rejected: " + fk.t + "." + t.cols[fk.c] + " = " + fv + " but " + fk.rt + " has no " + rt.cols[fk.rc] + " = " + fv + " (referential integrity).", "bad"); return; }
+            t.rows.push(vals); base = clone(M); sim = null; drawTables(null); st.reset();
+            result("✓ Inserted " + fmt(vals) + (fv === null ? " — a NULL foreign key is allowed." : " — " + fk.rt + " has " + fv + "."), "ok");
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

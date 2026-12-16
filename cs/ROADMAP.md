@@ -47,7 +47,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (de2c61a) dbms/relationships-cardinality — Relationships & Cardinality (dbms1)
 - [x] (d2169c4) dbms/weak-entity-er-to-tables — Weak Entities & ER to Tables (dbms1)
 - [x] (0da5cfc) dbms/relational-model-keys — Relational Model & Keys (dbms2)
-- [ ] dbms/foreign-keys-integrity — Foreign Keys & Integrity (dbms2)
+- [x] (FKCOMMIT) dbms/foreign-keys-integrity — Foreign Keys & Integrity (dbms2)
 - [ ] dbms/relational-algebra — Relational Algebra (dbms3)
 - [ ] dbms/joins-division — Joins & Division (dbms3)
 - [ ] dbms/tuple-relational-calculus — Tuple Relational Calculus (syllabus)
