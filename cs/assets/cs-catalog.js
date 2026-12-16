@@ -546,8 +546,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "merge-sort",
    "title": "Merge Sort",
-   "summary": "",
-   "built": false
+   "summary": "Watch every split and merge (top-down or bottom-up) on your own array, count comparisons and void merges, and find the optimal order to merge sorted files.",
+   "built": true
   },
   {
    "subject": "algo",
