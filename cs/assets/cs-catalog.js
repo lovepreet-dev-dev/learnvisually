@@ -392,8 +392,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "sql-subqueries",
    "title": "SQL Subqueries",
-   "summary": "",
-   "built": false
+   "summary": "Run IN, EXISTS, ANY/ALL, scalar and correlated subqueries on real GATE tables and watch them evaluate row by row; 17 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",
