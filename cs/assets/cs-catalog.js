@@ -175,8 +175,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "semaphores",
    "title": "Semaphores",
-   "summary": "",
-   "built": false
+   "summary": "Semaphore playground (GATE 2003/2013/2000 programs, every interleaving explored) and a blocking counting semaphore.",
+   "built": true
   },
   {
    "subject": "os",

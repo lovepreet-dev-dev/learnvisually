@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semaphores — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Semaphores made visible: wait and signal on binary and counting semaphores, ordering with S = 0, deadlock from the wrong order of waits — run GATE 2003, 2013 and 2000 programs step by step and let the explorer try every interleaving." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/semaphores.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Semaphores — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Semaphores made visible: wait and signal on binary and counting semaphores, ordering with S = 0, deadlock from the wrong order of waits — run GATE 2003, 2013 and 2000 programs step by step and let the explorer try every interleaving." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/semaphores.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Semaphores — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Semaphores made visible: wait and signal on binary and counting semaphores, ordering with S = 0, deadlock from the wrong order of waits — run GATE 2003, 2013 and 2000 programs step by step and let the explorer try every interleaving." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216i"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .sm-a { opacity: 0; animation: smIn .45s ease forwards; }
+      @keyframes smIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes smOut { from { opacity: 1; } to { opacity: 0; } }
+      .sm-slot { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .sm-car0 { fill: var(--c-a); } .sm-car1 { fill: var(--c-b); } .sm-car2 { fill: var(--c-c); } .sm-car3 { fill: var(--c-d); }
+      .sm-board { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .sm-big { font-family: var(--mono) !important; font-size: 22px; font-weight: 700; fill: var(--accent-deep) !important; }
+      .sm-muted { fill: var(--muted) !important; font-size: 12px; }
+      .sm-onfill { fill: var(--c-on-fill) !important; font-size: 11px; font-weight: 700; }
+      .sm-sems { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+      .sm-sems span { background: var(--accent-soft); color: var(--accent-deep); border-radius: 8px; padding: 6px 12px; font-family: var(--mono); font-weight: 700; }
+      .sm-sems span.chg { outline: 2px solid var(--warm); }
+      .sm-sems small { font-weight: 500; color: var(--muted); font-family: var(--body); }
+      .sm-out { font-family: var(--mono); font-size: 1.05rem; background: var(--surface-sunk); border-radius: 8px; padding: 8px 12px; margin: 0 0 10px; letter-spacing: .08em; word-break: break-all; }
+      .sm-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+      .sm-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .sm-res b { display: block; font-family: var(--mono); font-size: 1.02rem; color: var(--accent-deep); word-break: break-all; }
+      .sm-res .bad b { color: var(--danger); } .sm-res .ok b { color: var(--ok); }
+      .sm-list { font-family: var(--mono); font-size: .85rem; color: var(--muted); word-break: break-all; }
+      .sm-procs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+      .sm-proc { border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 8px 10px; background: var(--surface); min-width: 0; }
+      .sm-proc.act { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .sm-proc h4 { margin: 0 0 4px; font-size: .92rem; display: flex; justify-content: space-between; gap: 6px; }
+      .sm-proc h4 small { font-weight: 600; }
+      .sm-blk { color: var(--danger); } .sm-done { color: var(--ok); } .sm-incs { color: var(--accent-deep); }
+      .sm-pk { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; align-items: center; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="semaphores">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 19</div>
+        <h1>Semaphores</h1>
+        <p class="page-lead">One integer and two operations — wait and signal — are enough to build locks, put processes in order and share a pool of resources. Used wrongly, the same two operations cause deadlock.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a mall parking lot</h2>
+            <div class="cs-story">
+              <p>A mall in Gurugram has <b>50</b> parking slots and a display board at the gate. Every car that enters makes the board go down by one; every car that leaves makes it go up by one.</p>
+              <p>When the board shows <b>0</b>, the next car is stopped at the boom barrier and <i>waits</i> — the driver doesn't drive round and round (that would waste petrol). As soon as a car leaves, the guard lets the first waiting car in.</p>
+              <p>That board is a <b>counting semaphore</b>. "Enter" is <b>wait</b> (also called P or down), "leave" is <b>signal</b> (V or up). A single-key washroom is the same idea with one slot — a <b>binary semaphore</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="sm-hero" viewBox="0 0 680 280" role="img" aria-labelledby="sm-hero-t">
+                <title id="sm-hero-t">A counting semaphore S = 3 guards three slots. Cars A, B and C each do wait and park; S drops 3, 2, 1, 0. Car D does wait with S = 0 and is blocked in a queue. Car A leaves with signal, and D is woken and parks.</title>
+              </svg>
+              <figcaption>S starts at 3 (three free slots). Each wait takes one; at 0 the next process <b>blocks</b> in the semaphore's queue. A signal gives one back and wakes the first waiter.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-sem">
+            <h2>Lab 1 — Semaphore playground</h2>
+            <p>Pick a program, set the semaphores' starting values, and give the CPU to a process one line at a time. A process whose next line is <code>P(S)</code> while S = 0 is <b>blocked</b> (its button is disabled). Then press <b>Try every order</b>: the explorer runs all interleavings and reports every possible output, the largest number of processes inside the critical section at once, and whether a deadlock can happen.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ps-row">
+                <label>Program <select id="sm-pre" style="width:auto"></select></label>
+              </div>
+              <div class="ps-row" id="sm-init"></div>
+              <div class="sm-sems" id="sm-sems" aria-live="polite"></div>
+              <div class="sm-out" id="sm-out"></div>
+              <div class="sm-procs" id="sm-procs"></div>
+              <div class="ps-drive" id="sm-drive"></div>
+              <div id="sm-step"></div>
+              <div class="cs-log" id="sm-log" aria-live="polite"></div>
+              <div class="ps-row" style="margin-top:16px"><button type="button" class="cs-btn" id="sm-explore">Try every order</button><button type="button" class="cs-btn" id="sm-dead" disabled>Show me the deadlock</button></div>
+              <div id="sm-res"></div>
+            </div>
+          </section>
+
+          <section id="lab-park">
+            <h2>Lab 2 — Counting semaphore with a waiting queue</h2>
+            <p>This is the <b>blocking</b> semaphore real kernels use: <code>wait</code> does <code>S−−</code> and sleeps if S &lt; 0; <code>signal</code> does <code>S++</code> and wakes the first sleeper if S ≤ 0. So a negative value tells you how many are sleeping.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="sm-pk">
+                <label>Slots (initial S) <input type="number" id="pk-n" min="1" max="6" value="3" style="width:4.5em"></label>
+                <button type="button" class="cs-btn" id="pk-in">🚗 A car arrives — wait(S)</button>
+                <button type="button" class="cs-btn" id="pk-out">A car leaves — signal(S)</button>
+                <button type="button" class="cs-btn" id="pk-reset">⟲ Reset</button>
+              </div>
+              <div class="cs-scroll"><svg id="pk-svg" role="img" aria-label="Parking slots and waiting queue"></svg></div>
+              <div class="cs-log" id="pk-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · What it is</h3><p>A semaphore S is an integer that only two <b>atomic</b> operations may touch: <code>wait(S)</code> (P, down) and <code>signal(S)</code> (V, up). Atomic: once started, nothing interleaves inside them.</p></div>
+              <div class="cs-idea"><h3>2 · Busy-wait version</h3><p><code>wait: while (S &lt;= 0); S−−;</code> <code>signal: S++;</code> Here S never goes below 0, and a waiter spins and wastes CPU.</p></div>
+              <div class="cs-idea"><h3>3 · Blocking version</h3><p><code>wait: S−−; if (S &lt; 0) sleep in queue;</code> <code>signal: S++; if (S &lt;= 0) wake one;</code> No CPU wasted. If S = −3, three processes are asleep on it.</p></div>
+              <div class="cs-idea"><h3>4 · Three uses, three start values</h3><p><b>Mutual exclusion</b>: S = 1 around the CS. <b>Ordering</b> ("B after A"): S = 0, A; signal(S) in one process, wait(S); B in the other. <b>Pool of n resources</b>: S = n.</p></div>
+              <div class="cs-idea"><h3>5 · Final value shortcut</h3><p>Final S = initial − (number of P) + (number of V), as long as nobody is still blocked. S = 10, then 6 P and 4 V → 10 − 6 + 4 = <b>8</b>.</p></div>
+              <div class="cs-idea"><h3>6 · How it goes wrong</h3><p><b>Deadlock</b>: P takes S1 then waits for S2 while Q takes S2 then waits for S1. Fix: everyone takes semaphores in one global order. <b>Starvation</b>: with no FIFO queue, a waiter can lose every time.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Binary vs counting</h3>
+            <div class="cs-scroll">
+              <table class="ps-check">
+                <tr><th></th><th>Binary semaphore</th><th>Counting semaphore</th></tr>
+                <tr><td><b>Values</b></td><td>0 or 1</td><td>any integer; start = number of free resources</td></tr>
+                <tr><td><b>Used for</b></td><td>mutual exclusion (like a lock), simple signalling</td><td>n identical resources: connection pools, buffer slots, parking</td></tr>
+                <tr><td><b>Mutex difference</b></td><td colspan="2">A mutex has an <b>owner</b>: only the thread that locked it may unlock it. A semaphore may be signalled by any process — which is exactly what makes ordering possible.</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Peterson's solution works for two processes and burns CPU. Real systems have hundreds of threads on many cores; they need one simple tool that works for n processes and lets waiters sleep.</div>
+              <div><b>Practical use</b>Limit a database connection pool to 10 connections (S = 10); allow only 3 parallel downloads in an app (S = 3); tell a display thread "the next video frame is ready" (S = 0, signal per frame).</div>
+              <div><b>In a real system</b>Linux kernel: <code>struct semaphore</code> with <code>down()</code>/<code>up()</code> and a wait queue; plain locking prefers <code>struct mutex</code>. User programs: POSIX <code>sem_wait()</code>/<code>sem_post()</code>, Java <code>Semaphore.acquire()/release()</code>, Python <code>threading.Semaphore</code>. Linux <code>pthread_mutex_lock</code> is built on the <code>futex</code> system call — one atomic instruction when free, sleep in the kernel only under contention. Windows: <code>CreateSemaphore</code> + <code>WaitForSingleObject</code>. macOS: <code>dispatch_semaphore_wait/signal</code>.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"S is always initialized to 1."</b> Only for mutual exclusion. Ordering starts at 0; a pool of n resources starts at n.</li>
+              <li><b>"A counting semaphore ranges from −∞ to +∞."</b> In the busy-wait definition S never goes below 0. Negative values exist only in the blocking version, where −S = number of sleepers. Read the code the question gives.</li>
+              <li><b>"Semaphores guarantee bounded waiting."</b> The busy-wait version doesn't (any spinner may win). A blocking semaphore with a FIFO queue does.</li>
+              <li><b>"wait and signal are ordinary functions."</b> They must be atomic — the kernel protects them with a short spinlock or by disabling interrupts.</li>
+              <li><b>"S = 2 protects a critical section."</b> It lets two processes in together — races are back (GATE 2013, maximum x = 2).</li>
+              <li><b>Taking two semaphores in opposite orders.</b> Classic deadlock; load "Wrong order of waits" in Lab 1.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>wait/P/down: take one (block at 0). signal/V/up: give one back (wake a waiter).</li>
+              <li>Start values: 1 = mutex, 0 = ordering, n = pool of n.</li>
+              <li>Blocking version: S &lt; 0 ⇒ |S| processes sleeping.</li>
+              <li>Final S = initial − #P + #V.</li>
+              <li>Two semaphores in different orders ⇒ deadlock; one global order prevents it.</li>
+              <li>Hand-off pattern P(S)…V(T) / P(T)…V(S) with S = 1, T = 0 forces strict alternation.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>The GATE answers come from the verified notes and were re-checked with Lab 1's explorer (each program is in the Program list).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2003","q":"P: while (1) { W; print '0'; print '0'; X; }   Q: while (1) { Y; print '1'; print '1'; Z; }   S and T are semaphores with P (wait) and V (signal). Which placement at W, X, Y, Z ensures that the output always starts with 001100110011?","options":["P(S) at W, V(S) at X, P(T) at Y, V(T) at Z; S and T initially 1","P(S) at W, V(T) at X, P(T) at Y, V(S) at Z; S initially 1, T initially 0","P(S) at W, V(T) at X, P(T) at Y, V(S) at Z; S and T initially 1","P(S) at W, V(S) at X, P(T) at Y, V(T) at Z; S initially 1, T initially 0"],"answer":1,"solution":["P must print first (S = 1, T = 0), and after printing 00 it hands the turn to Q (V(T)); Q prints 11 and hands it back (V(S)).","Explorer: option B has exactly one 12-character output, 001100110011. Option A allows all 4,096 strings, option C 216, option D prints only zeros (Q is stuck)."]},
+ {"exam":"GATE CS","label":"GATE CS 2003","q":"Same P and Q. Which placement ensures the output never contains a substring of the form 01ⁿ0 or 10ⁿ1 where n is odd?","options":["P(S) at W, V(S) at X, P(T) at Y, V(T) at Z; S and T initially 1","P(S) at W, V(T) at X, P(T) at Y, V(S) at Z; S and T initially 1","P(S) at W, V(S) at X, P(S) at Y, V(S) at Z; S initially 1","V(S) at W, V(T) at X, P(S) at Y, P(T) at Z; S and T initially 1"],"answer":2,"solution":["One semaphore S = 1 around both pairs: each \"00\" or \"11\" is printed without interruption, so every run of equal digits has even length.","The explorer finds odd runs (like 010) for options A, B and D, none for C."]},
+ {"exam":"GATE CS","label":"GATE CS 2013","q":"Processes X, Y, Z each execute P on three of the binary semaphores a, b, c, d (all initially 1), then their critical section, then V on the same three. Which ordering is deadlock-free?","options":["X: P(a)P(b)P(c)  Y: P(b)P(c)P(d)  Z: P(c)P(d)P(a)","X: P(b)P(a)P(c)  Y: P(b)P(c)P(d)  Z: P(a)P(c)P(d)","X: P(b)P(a)P(c)  Y: P(c)P(b)P(d)  Z: P(a)P(c)P(d)","X: P(a)P(b)P(c)  Y: P(c)P(b)P(d)  Z: P(c)P(d)P(a)"],"answer":1,"solution":["Look for a cycle of \"holds one, wants another\". In (B) every process takes a before c and b before c before d, so no cycle can form.","The explorer finds a deadlock for A, C and D and none for B."]},
+ {"exam":"GATE CS","label":"GATE CS 2000","q":"m[0] … m[4] are binary semaphores (initially 1) and P[0] … P[4] are processes. P[i]: wait(m[i]); wait(m[(i+1) mod 4]); … release m[i]; release m[(i+1) mod 4]; This could cause","options":["Thrashing","Deadlock","Starvation, but not deadlock","None of the above"],"answer":1,"solution":["P[0] holds m[0] and waits for m[1]; P[1] holds m[1], waits for m[2]; P[2] holds m[2], waits for m[3]; P[3] holds m[3] and waits for m[(3+1) mod 4] = m[0] — a ring ⇒ <b>deadlock</b>. The explorer finds this order."]},
+ {"exam":"GATE CS","label":"GATE CS 2013","q":"x = 0 is shared. W and X each do x = x + 1; Y and Z each do x = x − 2 (read, change, store). Each calls P(S) before reading and V(S) after storing; S is a counting semaphore initialized to 2. Maximum possible final x?","options":["−2","−1","1","2"],"answer":3,"solution":["S = 2 lets two processes be inside together. W reads 0; Y and Z run fully (x = −4); W stores 1; X makes it 2. See the interleaving explorer on the Race Condition page."]},
+ {"exam":"Practice","label":"UGC NET / ISRO style","q":"A counting semaphore is initialized to 10. Then 6 P (wait) and 4 V (signal) operations are performed. The final value is","options":["0","8","10","12"],"answer":1,"solution":["10 − 6 + 4 = <b>8</b>. Try it in Lab 2 with more cars."]},
+ {"exam":"Practice","label":"Practice","q":"Statement B in process Q must run only after statement A in process P. With one semaphore S, the correct code is","options":["S = 1; P: A; signal(S);  Q: wait(S); B;","S = 0; P: A; signal(S);  Q: wait(S); B;","S = 0; P: wait(S); A;  Q: B; signal(S);","S = 1; P: wait(S); A;  Q: signal(S); B;"],"answer":1,"solution":["S = 0 makes Q block at wait(S) until P has done A and signalled. Load \"Ordering with S = 0\" in Lab 1: the only output is AB."]},
+ {"exam":"Practice","label":"Practice","q":"In the blocking implementation, a semaphore's value is −3. This means","options":["the semaphore is broken","3 resources are free","3 processes are blocked on it","3 signals are pending"],"answer":2,"solution":["wait does S−− and sleeps if S &lt; 0, so −S counts the sleepers: <b>3</b>. Lab 2 shows the queue."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A semaphore whose value can be only 0 or 1 is called","options":["counting semaphore","binary semaphore","monitor","spinlock"],"answer":1,"solution":["A <b>binary semaphore</b>, used for mutual exclusion."]},
+ {"exam":"Practice","label":"Practice","q":"P: wait(S1); wait(S2); CS; signal(S2); signal(S1);  Q: wait(S2); wait(S1); CS; signal(S1); signal(S2);  S1 = S2 = 1. What can happen?","options":["Nothing bad — mutual exclusion and no deadlock","Deadlock","Both in the CS together","Q always starves"],"answer":1,"solution":["P takes S1, Q takes S2, then each waits for the other's ⇒ deadlock. If both took S1 before S2 it could never happen."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<rect x="20" y="20" width="130" height="64" rx="10" class="sm-board"/><text x="34" y="44" class="sm-muted">semaphore</text>';
+            var seq = [["3", 0], ["2", 0.4], ["1", 1.2], ["0", 2.0], ["−1", 2.8], ["0", 4.0]];
+            /* each new value is drawn on a board-coloured patch that covers the previous one */
+            seq.forEach(function (s, i) {
+              var anim = "smIn .3s ease " + s[1] + "s forwards" + (i < seq.length - 1 ? ", smOut .2s ease " + seq[i + 1][1] + "s forwards" : "");
+              g += '<text x="34" y="74" class="sm-big" style="opacity:0;animation:' + anim + '">S = ' + s[0] + "</text>";
+            });
+            for (var k = 0; k < 3; k++) g += '<rect x="' + (220 + k * 120) + '" y="30" width="100" height="56" rx="8" class="sm-slot"/><text x="' + (270 + k * 120) + '" y="104" text-anchor="middle" class="sm-muted">slot ' + (k + 1) + "</text>";
+            var cars = [["A", 0, 0.4], ["B", 1, 1.2], ["C", 2, 2.0]];
+            cars.forEach(function (c) { g += '<g class="sm-a" style="animation-delay:' + c[2] + 's"><rect x="' + (235 + c[1] * 120) + '" y="42" width="70" height="32" rx="8" class="sm-car' + c[1] + '"/><text x="' + (270 + c[1] * 120) + '" y="63" text-anchor="middle" class="sm-onfill">car ' + c[0] + "</text></g>"; });
+            g += '<text x="20" y="160" style="font-weight:700">waiting queue</text><rect x="20" y="172" width="300" height="50" rx="8" class="sm-slot" style="stroke-dasharray:5 4"/>';
+            g += '<g class="sm-a" style="animation-delay:2.8s"><rect x="34" y="181" width="70" height="32" rx="8" class="sm-car3"/><text x="69" y="202" text-anchor="middle" class="sm-onfill">car D</text><text x="116" y="202" class="sm-muted">wait(S) with S = 0 → blocked</text></g>';
+            g += '<g class="sm-a" style="animation-delay:4.0s"><rect x="235" y="30" width="70" height="56" rx="8" class="sm-slot" style="stroke:none"/><rect x="235" y="42" width="70" height="32" rx="8" class="sm-car3"/><text x="270" y="63" text-anchor="middle" class="sm-onfill">car D</text>' +
+              '<rect x="30" y="178" width="280" height="40" class="sm-slot" style="stroke:none"/><text x="34" y="202" class="sm-muted">A left: signal(S) woke D, D parked</text>' +
+              '<text x="360" y="190" class="sm-muted">wait = take a slot (block at 0)</text><text x="360" y="210" class="sm-muted">signal = free a slot, wake a waiter</text></g>';
+            document.getElementById("sm-hero").innerHTML += g;
+          })();
+
+          /* processes: [{n, loop, code:[{op:"P"|"V", s} | {op:"print", c} | {op:"in"} | {op:"out"} | {op:"do", say}]}], sems: {S: init} */
+function semEngine(procs, sems, L) {
+  function init() { return { pc: procs.map(function () { return 0; }), done: procs.map(function () { return false; }), s: Object.assign({}, sems), out: "", inCS: 0 }; }
+  function enabled(st, i) { if (st.done[i] || st.out.length >= L) return false; var o = procs[i].code[st.pc[i]]; return !(o.op === "P" && st.s[o.s] <= 0); }
+  function blockedOn(st, i) { if (st.done[i]) return null; var o = procs[i].code[st.pc[i]]; return o.op === "P" && st.s[o.s] <= 0 ? o.s : null; }
+  function apply(st, i) {
+    var n = { pc: st.pc.slice(), done: st.done.slice(), s: Object.assign({}, st.s), out: st.out, inCS: st.inCS }, o = procs[i].code[n.pc[i]];
+    if (o.op === "P") n.s[o.s]--; else if (o.op === "V") n.s[o.s]++; else if (o.op === "print") n.out += o.c; else if (o.op === "in") n.inCS++; else if (o.op === "out") n.inCS--;
+    n.pc[i]++; if (n.pc[i] >= procs[i].code.length) { if (procs[i].loop) n.pc[i] = 0; else n.done[i] = true; }
+    return n;
+  }
+  function key(st) { return st.pc.join(",") + "|" + st.done.map(Number).join("") + "|" + Object.keys(st.s).map(function (k) { return st.s[k]; }).join(",") + "|" + st.out + "|" + st.inCS; }
+  function explore(budget) {
+    var seen = {}, par = {}, q = [init()], outs = {}, dead = null, maxCS = 0, n = 0;
+    seen[key(q[0])] = 1; par[key(q[0])] = null;
+    while (q.length) {
+      var st = q.shift(); if (++n > budget) return null;
+      maxCS = Math.max(maxCS, st.inCS);
+      var any = false;
+      for (var i = 0; i < procs.length; i++) {
+        if (!enabled(st, i)) continue; any = true;
+        var nx = apply(st, i), k = key(nx);
+        if (!seen[k]) { seen[k] = 1; par[k] = { from: key(st), who: i, st: st }; q.push(nx); }
+      }
+      if (!any) {
+        var finished = st.done.every(function (d, i) { return d || procs[i].loop; }) || st.out.length >= L;
+        var allDone = st.done.every(Boolean) || st.out.length >= L;
+        if (allDone) outs[st.out] = (outs[st.out] || 0) + 1;
+        else if (!dead) dead = st;
+        void finished;
+      }
+    }
+    function trace(st) { var k = key(st), out = []; while (par[k]) { out.unshift(par[k].who); k = par[k].from; } return out; }
+    return { states: n, outs: Object.keys(outs), dead: dead, deadTrace: dead ? trace(dead) : null, maxCS: maxCS };
+  }
+  return { init: init, enabled: enabled, apply: apply, blockedOn: blockedOn, explore: explore };
+}
+
+
+          /* ---------- programs ---------- */
+          function Pw(s) { return { op: "P", s: s }; } function Vs(s) { return { op: "V", s: s }; } function pr(c) { return { op: "print", c: c }; }
+          var IN = { op: "in" }, OUT = { op: "out" };
+          function three(o) { return o.map(function (x, i) { return { n: "XYZ"[i], code: x.split("").map(Pw).concat([IN, OUT]).concat(x.split("").map(Vs)) }; }); }
+          function g03(W, X, Y, Z) { return [{ n: "P", loop: true, code: [W, pr("0"), pr("0"), X] }, { n: "Q", loop: true, code: [Y, pr("1"), pr("1"), Z] }]; }
+          var PROGS = {
+            order: { name: "Ordering with S = 0 (B after A)", sems: { S: 0 }, L: 99, procs: [{ n: "P", code: [pr("A"), Vs("S")] }, { n: "Q", code: [Pw("S"), pr("B")] }] },
+            mutex: { name: "Mutual exclusion: 3 processes, S = 1", sems: { S: 1 }, L: 99, procs: ["A", "B", "C"].map(function (n) { return { n: n, code: [Pw("S"), IN, OUT, Vs("S")] }; }) },
+            pool: { name: "Pool of 2 resources: 3 processes, S = 2", sems: { S: 2 }, L: 99, procs: ["A", "B", "C"].map(function (n) { return { n: n, code: [Pw("S"), IN, OUT, Vs("S")] }; }) },
+            wrong: { name: "Wrong order of waits (S1, S2)", sems: { S1: 1, S2: 1 }, L: 99, procs: [{ n: "P", code: [Pw("S1"), Pw("S2"), IN, OUT, Vs("S2"), Vs("S1")] }, { n: "Q", code: [Pw("S2"), Pw("S1"), IN, OUT, Vs("S1"), Vs("S2")] }] },
+            g03a: { name: "GATE 2003 (A): P(S) V(S) / P(T) V(T), S = T = 1", sems: { S: 1, T: 1 }, L: 12, procs: g03(Pw("S"), Vs("S"), Pw("T"), Vs("T")) },
+            g03b: { name: "GATE 2003 (B): P(S) V(T) / P(T) V(S), S = 1, T = 0", sems: { S: 1, T: 0 }, L: 12, procs: g03(Pw("S"), Vs("T"), Pw("T"), Vs("S")) },
+            g03c: { name: "GATE 2003 (C): P(S) V(T) / P(T) V(S), S = T = 1", sems: { S: 1, T: 1 }, L: 12, procs: g03(Pw("S"), Vs("T"), Pw("T"), Vs("S")) },
+            g03d: { name: "GATE 2003 (D): P(S) V(S) / P(T) V(T), S = 1, T = 0", sems: { S: 1, T: 0 }, L: 12, procs: g03(Pw("S"), Vs("S"), Pw("T"), Vs("T")) },
+            g03e: { name: "GATE 2003 part 2 (C): one S around both pairs", sems: { S: 1 }, L: 12, procs: g03(Pw("S"), Vs("S"), Pw("S"), Vs("S")) },
+            g13a: { name: "GATE 2013 (A): abc / bcd / cda", sems: { a: 1, b: 1, c: 1, d: 1 }, L: 99, procs: three(["abc", "bcd", "cda"]) },
+            g13b: { name: "GATE 2013 (B): bac / bcd / acd", sems: { a: 1, b: 1, c: 1, d: 1 }, L: 99, procs: three(["bac", "bcd", "acd"]) },
+            g13c: { name: "GATE 2013 (C): bac / cbd / acd", sems: { a: 1, b: 1, c: 1, d: 1 }, L: 99, procs: three(["bac", "cbd", "acd"]) },
+            g13d: { name: "GATE 2013 (D): abc / cbd / cda", sems: { a: 1, b: 1, c: 1, d: 1 }, L: 99, procs: three(["abc", "cbd", "cda"]) },
+            g00: { name: "GATE 2000: five processes, m[i] and m[(i+1) mod 4]", sems: { m0: 1, m1: 1, m2: 1, m3: 1, m4: 1 }, L: 99, procs: [0, 1, 2, 3, 4].map(function (i) { var j = (i + 1) % 4; return { n: "P" + i, code: [Pw("m" + i), Pw("m" + j), IN, OUT, Vs("m" + i), Vs("m" + j)] }; }) }
+          };
+          var preSel = document.getElementById("sm-pre");
+          Object.keys(PROGS).forEach(function (k) { preSel.insertAdjacentHTML("beforeend", '<option value="' + k + '">' + esc(PROGS[k].name) + "</option>"); });
+          var prog, sems, eng, sched = [], states = [], st = null, ex = null;
+          function opText(o) { return o.op === "P" ? "P(" + o.s + ")" : o.op === "V" ? "V(" + o.s + ")" : o.op === "print" ? "print '" + o.c + "'" : o.op === "in" ? "── critical section ──" : "── leave CS ──"; }
+          function loadProg() {
+            prog = PROGS[preSel.value]; sems = Object.assign({}, prog.sems);
+            document.getElementById("sm-init").innerHTML = '<span class="ps-hint">Start values:</span>' + Object.keys(sems).map(function (k) {
+              return '<label>' + esc(k) + ' = <input type="number" min="0" max="5" value="' + sems[k] + '" data-s="' + esc(k) + '" style="width:4em"></label>';
+            }).join("");
+            rebuild();
+          }
+          function rebuild() {
+            eng = semEngine(prog.procs, sems, prog.L); sched = []; states = [{ s: eng.init(), who: -1 }]; ex = null;
+            document.getElementById("sm-res").innerHTML = ""; document.getElementById("sm-dead").disabled = true;
+            if (st) st.go(0);
+          }
+          function push(i) { var prev = states[states.length - 1].s; sched.push(i); states.push({ s: eng.apply(prev, i), who: i, prev: prev }); }
+          function render(k) {
+            var e = states[k], s = e.s, live = k === sched.length;
+            var sleepers = {};
+            prog.procs.forEach(function (p, i) { var b = eng.blockedOn(s, i); if (b) sleepers[b] = (sleepers[b] || 0) + 1; });
+            document.getElementById("sm-sems").innerHTML = Object.keys(s.s).map(function (n) {
+              return "<span" + (e.prev && e.prev.s[n] !== s.s[n] ? ' class="chg"' : "") + ">" + esc(n) + " = " + s.s[n] + (sleepers[n] ? " <small>(" + sleepers[n] + " blocked · blocking-version value " + (s.s[n] - sleepers[n]) + ")</small>" : "") + "</span>";
+            }).join("") + (s.inCS ? '<span style="background:var(--warm-soft);color:var(--warm)">inside the CS: ' + s.inCS + "</span>" : "");
+            document.getElementById("sm-out").textContent = "output: " + (s.out || "—");
+            document.getElementById("sm-out").hidden = !prog.procs.some(function (p) { return p.code.some(function (o) { return o.op === "print"; }); });
+            document.getElementById("sm-procs").innerHTML = prog.procs.map(function (p, i) {
+              var b = eng.blockedOn(s, i), stt = s.done[i] ? '<small class="sm-done">finished</small>' : b ? '<small class="sm-blk">blocked on ' + esc(b) + "</small>" : "";
+              var inside = false; for (var j = 0; j < s.pc[i]; j++) { if (p.code[j].op === "in") inside = true; if (p.code[j].op === "out") inside = false; }
+              if (!s.done[i] && inside && !b) stt = '<small class="sm-incs">in the CS</small>';
+              return '<div class="sm-proc' + (e.who === i ? " act" : "") + '"><h4><span><span class="sch-dot sch-c' + (i % 6) + '"></span>' + esc(p.n) + (p.loop ? " <small>(loops)</small>" : "") + "</span>" + stt + '</h4><div class="ps-code">' +
+                p.code.map(function (o, j) { var at = !s.done[i] && j === s.pc[i]; return '<div class="' + (at ? "at" : "") + (o.op === "in" || o.op === "out" ? " cs" : "") + '">' + (at ? "▶ " : "  ") + esc(opText(o)) + "</div>"; }).join("") + "</div></div>";
+            }).join("");
+            var h = '<span class="ps-hint">Give the CPU to:</span>';
+            prog.procs.forEach(function (p, i) { h += '<button type="button" class="cs-btn" data-run="' + i + '"' + (live && eng.enabled(s, i) ? "" : " disabled") + ">▶ " + esc(p.n) + "</button>"; });
+            h += '<button type="button" class="cs-btn" data-undo="1"' + (live && sched.length ? "" : " disabled") + ">↶ Undo</button>";
+            if (!live) h += '<span class="ps-hint">(replaying — step to the end to keep driving)</span>';
+            document.getElementById("sm-drive").innerHTML = h;
+            var log = document.getElementById("sm-log");
+            if (k === 0) { log.innerHTML = "Start values: " + Object.keys(s.s).map(function (n) { return esc(n) + " = " + s.s[n]; }).join(", ") + ". Press a process button to run its next line."; return; }
+            var p = prog.procs[e.who], o = p.code[e.prev.pc[e.who]], m;
+            if (o.op === "P") m = "does <b>P(" + esc(o.s) + ")</b>: " + o.s + " was " + e.prev.s[o.s] + " &gt; 0, so it takes one → " + s.s[o.s] + ".";
+            else if (o.op === "V") m = "does <b>V(" + esc(o.s) + ")</b>: " + o.s + " " + e.prev.s[o.s] + " → " + s.s[o.s] + (prog.procs.some(function (q, i) { return eng.blockedOn(e.prev, i) === o.s; }) ? " — a process that was blocked on " + esc(o.s) + " can now continue." : ".");
+            else if (o.op === "print") m = "prints <b>" + esc(o.c) + "</b>.";
+            else if (o.op === "in") m = "<b>enters</b> the critical section" + (s.inCS > 1 ? ' — <span class="ps-bad">' + s.inCS + " processes are inside together</span>" : "") + ".";
+            else m = "leaves the critical section.";
+            var anyLive = prog.procs.some(function (q, i) { return eng.enabled(s, i); }), allDone = s.done.every(Boolean) || s.out.length >= prog.L;
+            log.innerHTML = "<b>Step " + k + ":</b> " + esc(p.n) + " " + m + (!anyLive && !allDone ? '<br><span class="ps-bad">Nobody can move: every unfinished process is blocked — DEADLOCK.</span>' : "") +
+              (s.out.length >= prog.L ? "<br>Output has reached " + prog.L + " characters — that's enough to judge it." : "");
+          }
+          loadProg();
+          st = new CS.Stepper(document.getElementById("sm-step"), { total: function () { return sched.length; }, render: render, speed: 900 });
+          preSel.addEventListener("change", loadProg);
+          document.getElementById("sm-init").addEventListener("input", function (ev) {
+            var k = ev.target.getAttribute("data-s"); if (!k || ev.target.value === "") return;
+            var v = Math.round(Number(ev.target.value)); if (!isFinite(v)) return;
+            sems[k] = Math.max(0, Math.min(5, v)); rebuild();
+          });
+          document.getElementById("sm-drive").addEventListener("click", function (ev) {
+            var b = ev.target.closest("button"); if (!b || b.disabled) return;
+            if (b.hasAttribute("data-undo")) { sched.pop(); states.pop(); } else push(Number(b.getAttribute("data-run")));
+            st.go(sched.length);
+          });
+          document.getElementById("sm-explore").addEventListener("click", function () {
+            ex = eng.explore(400000);
+            var out = document.getElementById("sm-res");
+            if (!ex) { out.innerHTML = '<p class="ps-bad">Too many states — lower the semaphore values.</p>'; return; }
+            var hasPrint = prog.procs.some(function (p) { return p.code.some(function (o) { return o.op === "print"; }); });
+            var outs = ex.outs.slice().sort();
+            var h = '<div class="sm-res">' +
+              '<div class="' + (ex.dead ? "bad" : "ok") + '">Deadlock possible?<b>' + (ex.dead ? "YES" : "no") + "</b></div>" +
+              '<div class="' + (ex.maxCS > 1 ? "bad" : "ok") + '">Most processes in the CS at once<b>' + ex.maxCS + "</b></div>" +
+              (hasPrint ? "<div>Different outputs (first " + prog.L + " characters)<b>" + outs.length.toLocaleString("en-IN") + "</b></div>" : "") +
+              "<div>States explored<b>" + ex.states.toLocaleString("en-IN") + "</b></div></div>";
+            if (hasPrint) h += '<p class="sm-list">' + (outs.length <= 12 ? "Outputs: " + outs.map(esc).join(" · ") : "Some outputs: " + outs.slice(0, 8).map(esc).join(" · ") + " …") + "</p>";
+            out.innerHTML = h;
+            document.getElementById("sm-dead").disabled = !ex.dead;
+          });
+          document.getElementById("sm-dead").addEventListener("click", function () {
+            if (!ex || !ex.dead) return;
+            sched = []; states = [{ s: eng.init(), who: -1 }]; ex.deadTrace.forEach(push); st.reset();
+            document.getElementById("sm-log").innerHTML += "<br>Loaded a deadlocking order: " + ex.deadTrace.map(function (i) { return esc(prog.procs[i].n); }).join(" → ") + " — press <b>Play</b>.";
+          });
+
+          /* ---------- Lab 2: parking ---------- */
+          var pk = { n: 3, S: 3, parked: [], queue: [], next: 0, P: 0, V: 0 };
+          var NAMES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+          function pkDraw(msg) {
+            var slotW = 86, W = Math.max(pk.n * (slotW + 10) + 20, 420), H = 196, g = "";
+            g += '<rect x="10" y="10" width="150" height="56" rx="10" class="sm-board"/><text x="22" y="30" class="sm-muted">semaphore S</text><text x="22" y="56" class="sm-big">' + pk.S + "</text>";
+            g += '<text x="180" y="30" class="sm-muted">initial ' + pk.n + " − P " + pk.P + " + V " + pk.V + " = " + (pk.n - pk.P + pk.V) + "</text>";
+            g += '<text x="180" y="52" class="sm-muted">' + (pk.S < 0 ? (-pk.S) + " car(s) asleep in the queue" : pk.S + " free slot(s)") + "</text>";
+            for (var k = 0; k < pk.n; k++) {
+              var x = 10 + k * (slotW + 10);
+              g += '<rect x="' + x + '" y="78" width="' + slotW + '" height="44" rx="8" class="sm-slot"/>';
+              if (pk.parked[k] != null) g += '<rect x="' + (x + 8) + '" y="86" width="' + (slotW - 16) + '" height="28" rx="7" class="sm-car' + (pk.parked[k] % 4) + '"/><text x="' + (x + slotW / 2) + '" y="105" text-anchor="middle" class="sm-onfill">car ' + NAMES[pk.parked[k] % 26] + "</text>";
+            }
+            g += '<text x="10" y="146" class="sm-muted">waiting queue (FIFO)</text>';
+            pk.queue.forEach(function (c, i) { var x = 10 + i * 78; if (x > W - 70) return; g += '<rect x="' + x + '" y="154" width="70" height="28" rx="7" class="sm-car' + (c % 4) + '" opacity=".75"/><text x="' + (x + 35) + '" y="173" text-anchor="middle" class="sm-onfill">car ' + NAMES[c % 26] + "</text>"; });
+            if (!pk.queue.length) g += '<text x="10" y="173" class="sm-muted">(empty)</text>';
+            var svg = document.getElementById("pk-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+            document.getElementById("pk-log").innerHTML = msg;
+          }
+          function pkReset() { pk.n = Math.max(1, Math.min(6, Math.round(Number(document.getElementById("pk-n").value) || 3))); pk.S = pk.n; pk.parked = []; pk.queue = []; pk.next = 0; pk.P = 0; pk.V = 0; pkDraw("S = " + pk.n + ": " + pk.n + " free slots. Send cars in and out."); }
+          document.getElementById("pk-in").addEventListener("click", function () {
+            var c = pk.next++; pk.P++; pk.S--;
+            if (pk.S >= 0) { var k = pk.parked.indexOf(null); if (k < 0) k = pk.parked.length; pk.parked[k] = c; pkDraw("<b>wait(S)</b>: S → " + pk.S + " (still ≥ 0) — car " + NAMES[c % 26] + " parks."); }
+            else { pk.queue.push(c); pkDraw("<b>wait(S)</b>: S → " + pk.S + " (negative) — car " + NAMES[c % 26] + ' <span class="ps-bad">sleeps in the queue</span>. |S| = ' + (-pk.S) + " car(s) waiting."); }
+          });
+          document.getElementById("pk-out").addEventListener("click", function () {
+            var idx = -1; for (var k = 0; k < pk.parked.length; k++) if (pk.parked[k] != null) { idx = k; break; }
+            if (idx < 0) { pkDraw("No car is parked — a signal now would make S larger than the number of slots. (A real semaphore allows it, which is a classic bug.)"); return; }
+            var leaving = pk.parked[idx]; pk.parked[idx] = null; pk.V++; pk.S++;
+            var m = "<b>signal(S)</b>: car " + NAMES[leaving % 26] + " leaves, S → " + pk.S + ".";
+            if (pk.S <= 0 && pk.queue.length) { var w = pk.queue.shift(); pk.parked[idx] = w; m += " S ≤ 0, so someone was asleep: the first in the queue, car " + NAMES[w % 26] + ", is woken and parks."; }
+            pkDraw(m);
+          });
+          document.getElementById("pk-reset").addEventListener("click", pkReset);
+          document.getElementById("pk-n").addEventListener("input", pkReset);
+          pkReset();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
