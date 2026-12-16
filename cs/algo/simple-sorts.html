@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bubble, Selection &amp; Insertion Sort — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Bubble, selection and insertion sort made visual: type any array and step through every comparison, swap and shift with live counters and inversion count — with every GATE question on the simple sorts." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/simple-sorts.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Bubble, Selection &amp; Insertion Sort — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Bubble, selection and insertion sort made visual: type any array and step through every comparison, swap and shift with live counters and inversion count — with every GATE question on the simple sorts." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/simple-sorts.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bubble, Selection &amp; Insertion Sort — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Bubble, selection and insertion sort made visual: type any array and step through every comparison, swap and shift with live counters and inversion count — with every GATE question on the simple sorts." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217u"></script>
+    <script defer src="../../cs/data/pyq/algo/simple-sorts.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .so-bar { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .so-bar.done { fill: var(--accent-soft); stroke: var(--accent); }
+      .so-bar.hl { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2.6; }
+      .so-bar.min { stroke: var(--danger); stroke-width: 2.6; }
+      .so-v { font: 600 13px var(--mono); } .so-m { fill: var(--muted) !important; font-size: 12px; }
+      .so-a { animation: soSwap 2.4s ease-in-out infinite; }
+      .so-b { animation: soSwap2 2.4s ease-in-out infinite; }
+      @keyframes soSwap { 0%, 30% { transform: translateX(0); } 60%, 100% { transform: translateX(70px); } }
+      @keyframes soSwap2 { 0%, 30% { transform: translateX(0); } 60%, 100% { transform: translateX(-70px); } }
+      @media (prefers-reduced-motion: reduce) { .so-a, .so-b { animation: none; } }
+      .so-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .so-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .so-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .so-row input[type=text] { width: auto; flex: 1 1 240px; min-width: 0; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .so-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .so-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .so-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 10px 0; }
+      .so-wrap svg { display: block; }
+      .so-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .so-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+      .so-stats b { display: block; font: 700 1.3rem var(--mono); } .so-stats small { color: var(--muted); }
+      .so-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .so-tab th, .so-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .so-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="simple-sorts">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 4</div>
+        <h1>Bubble, Selection &amp; Insertion Sort</h1>
+        <p class="page-lead">Three ways to sort that you could do by hand with playing cards. They are slow on big inputs, but each teaches one idea that every exam asks about — swaps, passes and inversions.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine arranging students by height for the school photo</h2>
+            <div class="cs-story">
+              <p>The PT teacher can do it three ways. <b>Bubble</b>: walk along the line again and again, swapping any two neighbours who are in the wrong order. <b>Selection</b>: find the shortest student, send them to the first spot; find the next shortest… <b>Insertion</b>: let students walk in one by one, each sliding left until they stand behind someone shorter.</p>
+              <p>All three get the right line. But they differ in how many times students have to move — and when the class is already almost in order, one of them finishes almost instantly.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="so-hero" viewBox="0 0 680 220" role="img" aria-labelledby="so-hero-t">
+                <title id="so-hero-t">Bars of different heights; two neighbouring bars that are out of order swap places. An inversion is any pair where the bigger value comes first; each neighbour swap removes exactly one.</title>
+              </svg>
+              <figcaption>An <b>inversion</b> is a pair in the wrong order. Swapping two wrong neighbours removes exactly one inversion — so bubble sort's swaps and insertion sort's shifts both equal the number of inversions.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-sort">
+            <h2>Lab — Step through every comparison and swap</h2>
+            <p>Type numbers (up to 30), pick an algorithm and step. Bars in teal are in their final place; orange bars are being compared; red marks selection sort's current minimum.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="so-row">
+                <label>Example <select id="so-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">Notes (Accenture): 8 22 7 9 31 19 5 13</option>
+                  <option value="1">Notes (LTI): 10 4 7 23 67 12 5</option>
+                  <option value="2">Already sorted: 1 2 3 4 5</option>
+                  <option value="3">GATE 2025: 30 numbers in descending order</option>
+                </select></label>
+                <label>Algorithm <select id="so-alg" style="min-width:10em"><option value="bubble">Bubble sort</option><option value="selection">Selection sort</option><option value="insertion">Insertion sort</option></select></label>
+                <label id="so-flaglab"><input type="checkbox" id="so-flag" checked /> stop when a pass makes no swap</label>
+              </div>
+              <div class="so-row">
+                <label style="flex:1 1 100%">Array <input type="text" id="so-in" spellcheck="false" /></label>
+                <button type="button" id="so-go" class="primary">Load</button>
+              </div>
+              <p class="so-err" id="so-err" aria-live="polite"></p>
+              <div id="so-step"></div>
+              <div class="so-wrap"><svg id="so-svg" role="img" aria-label="Array as bars"></svg></div>
+              <div class="so-stats" id="so-stats"></div>
+              <div class="cs-log" id="so-log" aria-live="polite"></div>
+              <h4 style="margin:18px 0 6px">The same array, all three algorithms</h4>
+              <div class="cs-scroll"><table class="so-tab" id="so-cmp"></table></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Bubble sort</h3><p>Compare neighbours left to right, swap if wrong. After pass 1 the largest value has sunk to the end; each next pass stops one place earlier. With a "no swap → stop" flag, sorted input takes one pass.</p></div>
+              <div class="cs-idea"><h3>2 · Selection sort</h3><p>Pass i finds the minimum of the unsorted part and swaps it into place i. Always n − 1 passes and n(n − 1)/2 comparisons — but at most n − 1 <b>swaps</b>. Fewest swaps of all.</p></div>
+              <div class="cs-idea"><h3>3 · Insertion sort</h3><p>Grow a sorted prefix: take the next element and shift bigger ones right until its place appears. Best case (sorted input): n − 1 comparisons, Θ(n).</p></div>
+              <div class="cs-idea"><h3>4 · Inversions</h3><p>A pair i &lt; j with a<sub>i</sub> &gt; a<sub>j</sub>. Bubble swaps = insertion shifts = inversions. A random permutation has n(n − 1)/4 on average; a reversed one has n(n − 1)/2.</p></div>
+              <div class="cs-idea"><h3>5 · Stable and in place</h3><p>Bubble and insertion keep equal keys in their original order (stable); selection's long-distance swap can break that. All three sort in place with O(1) extra memory.</p></div>
+              <div class="cs-idea"><h3>6 · The n log n wall</h3><p>Any sort that only compares elements needs Ω(n log n) comparisons in the worst case — log₂(n!) decisions to pick one of n! orders. These three are Θ(n²): fine for small n only.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Side by side</h3>
+            <div class="cs-scroll">
+              <table class="so-tab">
+                <tr><th></th><th>Best</th><th>Average</th><th>Worst</th><th>Swaps / moves (worst)</th><th>Stable</th></tr>
+                <tr><td>Bubble (with flag)</td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>n(n − 1)/2</td><td>yes</td></tr>
+                <tr><td>Selection</td><td>Θ(n²)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>n − 1</td><td>no (swap form)</td></tr>
+                <tr><td>Insertion</td><td>Θ(n)</td><td>Θ(n²)</td><td>Θ(n²)</td><td>n(n − 1)/2 shifts</td><td>yes</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes</h3>
+            <div class="cs-story">
+              <p>8 22 7 9 31 19 5 13 has <b>14</b> inversions, so bubble sort makes exactly 14 swaps; with the flag it needs 7 passes (the 7th finds no swap and stops). The notebook stopped after three passes — the lab finishes it.</p>
+              <p>Insertion sort on 10 4 7 23 67 12 5: after the 3rd iteration the array is 4 7 10 23 67 12 5 — the first four are sorted.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>They are the simplest correct sorts and the building blocks for understanding cost: comparisons, data movement, best vs worst case.</div>
+              <div><b>Practical use</b>Insertion sort is the fastest method for tiny or nearly sorted arrays, so real libraries switch to it for small pieces. Selection sort's few writes suit memory where writing is expensive (flash). Bubble sort survives as odd–even transposition sort in hardware sorting networks.</div>
+              <div><b>In a real system</b>Python's <code>sorted()</code> and Java's object sort (Timsort) use binary insertion sort for runs shorter than about 32–64 elements; C++ <code>std::sort</code> (introsort) and Java's dual-pivot quicksort switch to insertion sort for sub-arrays below roughly 16–47 elements.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Binary search makes insertion sort Θ(n log n)."</b> It reduces comparisons, but the shifts remain Θ(n²) (GATE 2003).</li>
+              <li><b>Saying selection sort does Θ(n²) swaps.</b> It does at most n − 1; its comparisons are Θ(n²) (GATE 2009, 2013).</li>
+              <li><b>Forgetting the flag question.</b> Plain bubble sort always does n − 1 passes; only the flag version stops early on sorted input.</li>
+              <li><b>Counting passes wrongly.</b> With the flag, the last pass is the one that finds nothing to swap — it still counts (Accenture example: 7 passes).</li>
+              <li><b>The notebook's selection-sort loop slip</b> — the inner loop must start at i + 1 and scan to the end of the array.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Bubble: neighbours swap; largest sinks each pass; flag → Θ(n) on sorted input.</li>
+              <li>Selection: pick the minimum; Θ(n²) comparisons, ≤ n − 1 swaps; not stable.</li>
+              <li>Insertion: slide into a sorted prefix; Θ(n + inversions); best for nearly sorted data.</li>
+              <li>Swaps of bubble = shifts of insertion = inversions; average n(n − 1)/4.</li>
+              <li>Comparison sorting needs Ω(n log n) in the worst case.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"How many swaps does bubble sort make on 8, 22, 7, 9, 31, 19, 5, 13?","options":["10","12","14","16"],"answer":2,"solution":["Swaps = inversions. Count pairs in the wrong order: 8 (2), 22 (5), 7 (1), 9 (1), 31 (3), 19 (2), 5 (0) → <b>14</b>."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Array 1, 2, 3, 4, 5. How many passes do bubble sort (with flag) and selection sort make?","options":["1 and 4","4 and 4","1 and 1","5 and 5"],"answer":0,"solution":["Bubble sort's first pass makes no swap and stops: 1 pass. Selection sort always makes n − 1 = 4 passes."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Insertion sort on 7, 6, 12, 30, 18. How many shifts?","options":["1","2","3","4"],"answer":1,"solution":["Inversions: (7, 6) and (30, 18) → <b>2</b> shifts."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which sorting method is best for data that is already almost sorted?","options":["Selection sort","Insertion sort","Heap sort","Quick sort with first-element pivot"],"answer":1,"solution":["Insertion sort costs Θ(n + inversions); few inversions → nearly linear time."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function inversions(a) { var c = 0; for (var i = 0; i < a.length; i++) for (var j = i + 1; j < a.length; j++) if (a[i] > a[j]) c++; return c; }
+        function runSort(input, algo, opts) {
+          opts = opts || {};
+          var a = input.slice(), n = a.length, ev = [], cmp = 0, sw = 0, sh = 0, passes = 0, done = [];
+          function push(type, msg, hl, extra) { ev.push({ type: type, msg: msg, arr: a.slice(), hl: hl || [], done: done.slice(), cmp: cmp, sw: sw, sh: sh, passes: passes, extra: extra || null }); }
+          if (algo === "bubble") {
+            for (var i = 0; i < n - 1; i++) {
+              passes++; var swapped = false;
+              for (var j = 0; j < n - 1 - i; j++) {
+                cmp++;
+                if (a[j] > a[j + 1]) { var t = a[j]; a[j] = a[j + 1]; a[j + 1] = t; sw++; swapped = true; push("swap", "Pass " + passes + ": " + a[j + 1] + " > " + a[j] + " → swap them.", [j, j + 1]); }
+                else push("cmp", "Pass " + passes + ": " + a[j] + " ≤ " + a[j + 1] + " → leave them.", [j, j + 1]);
+              }
+              done.push(n - 1 - i);
+              if (!swapped && opts.flag) { for (var k = 0; k < n - 1 - i; k++) done.push(k); push("stop", "Pass " + passes + " made <b>no swap</b> → the array is sorted; stop early (flag version).", []); break; }
+              push("pass", "End of pass " + passes + ": " + a[n - 1 - i] + " has bubbled to its final place.", [n - 1 - i]);
+            }
+            if (done.length < n) { done = []; for (var q = 0; q < n; q++) done.push(q); }
+          } else if (algo === "selection") {
+            for (var i2 = 0; i2 < n - 1; i2++) {
+              passes++; var m = i2;
+              for (var j2 = i2 + 1; j2 < n; j2++) { cmp++; if (a[j2] < a[m]) { m = j2; push("cmp", "Pass " + passes + ": " + a[j2] + " is the smallest so far.", [j2, m], { min: m }); } else push("cmp", "Pass " + passes + ": " + a[j2] + " is not smaller than " + a[m] + ".", [j2, m], { min: m }); }
+              if (m !== i2) { var t2 = a[i2]; a[i2] = a[m]; a[m] = t2; sw++; done.push(i2); push("swap", "Swap the minimum " + a[i2] + " into position " + (i2 + 1) + " (one swap per pass at most).", [i2, m]); }
+              else { done.push(i2); push("pass", a[i2] + " is already the minimum of the rest — no swap needed.", [i2]); }
+            }
+            done.push(n - 1);
+          } else {
+            done.push(0);
+            for (var i3 = 1; i3 < n; i3++) {
+              passes++; var key = a[i3], j3 = i3 - 1;
+              push("pick", "Iteration " + passes + ": take " + key + " and slide it left into the sorted part.", [i3]);
+              while (j3 >= 0) {
+                cmp++;
+                if (a[j3] > key) { a[j3 + 1] = a[j3]; sh++; a[j3] = key; push("shift", a[j3 + 1] + " > " + key + " → shift " + a[j3 + 1] + " right.", [j3, j3 + 1]); j3--; }
+                else { push("cmp", a[j3] + " ≤ " + key + " → " + key + " stays here.", [j3, j3 + 1]); break; }
+              }
+              done.push(i3);
+              push("pass", "After iteration " + passes + ", the first " + (i3 + 1) + " elements are sorted.", [j3 + 1]);
+            }
+          }
+          push("end", "Sorted. Comparisons " + cmp + (algo === "insertion" ? ", shifts " + sh : ", swaps " + sw) + ", " + (algo === "insertion" ? "iterations " : "passes ") + passes + ".", []);
+          return { ev: ev, cmp: cmp, sw: sw, sh: sh, passes: passes, inv: inversions(input) };
+        }
+        // ENGINE END
+        var api = { runSort: runSort, inversions: inversions };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var vals = [3, 7, 5, 2, 6], g = "", base = 170;
+            vals.forEach(function (v, i) {
+              var x = 120 + i * 70, h = v * 18, cls = i === 1 ? "so-a" : i === 2 ? "so-b" : "";
+              g += '<g class="' + cls + '"><rect x="' + x + '" y="' + (base - h) + '" width="52" height="' + h + '" rx="6" class="so-bar' + (i === 1 || i === 2 ? " hl" : "") + '"/><text x="' + (x + 26) + '" y="' + (base + 20) + '" text-anchor="middle" class="so-v">' + v + "</text></g>";
+            });
+            g += '<text x="120" y="30" class="so-m">7 and 5 are neighbours in the wrong order → swap → one inversion fewer</text>';
+            $("so-hero").innerHTML += g;
+          })();
+
+          function draw(svg, e, n) {
+            var max = Math.max.apply(null, e.arr.map(Math.abs).concat([1])), bw = n > 15 ? 18 : 40, gap = n > 15 ? 4 : 10, W = 20 + n * (bw + gap), base = 180, H = 210;
+            var g = "";
+            e.arr.forEach(function (v, i) {
+              var h = Math.max(4, Math.round(150 * Math.abs(v) / max)), x = 10 + i * (bw + gap);
+              var cls = "so-bar" + (e.done.indexOf(i) >= 0 ? " done" : "") + (e.hl.indexOf(i) >= 0 ? " hl" : "") + (e.extra && e.extra.min === i ? " min" : "");
+              g += '<rect x="' + x + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="4" class="' + cls + '"/>';
+              if (n <= 15) g += '<text x="' + (x + bw / 2) + '" y="' + (base + 18) + '" text-anchor="middle" class="so-v">' + v + "</text>";
+            });
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+
+          var PRE = ["8 22 7 9 31 19 5 13", "10 4 7 23 67 12 5", "1 2 3 4 5", "30 29 28 27 26 25 24 23 22 21 20 19 18 17 16 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1"];
+          var S = null, st;
+          function load() {
+            $("so-err").textContent = "";
+            try {
+              var arr = $("so-in").value.trim().split(/[\s,]+/).filter(Boolean).map(function (s) { if (!/^-?\d+$/.test(s)) throw new Error("whole numbers only (got \"" + s + "\")"); return +s; });
+              if (arr.length < 2) throw new Error("give at least 2 numbers");
+              if (arr.length > 30) throw new Error("at most 30 numbers");
+              var alg = $("so-alg").value, R = runSort(arr, alg, { flag: $("so-flag").checked });
+              S = { arr: arr, R: R, alg: alg };
+              var rows = ["bubble", "selection", "insertion"].map(function (a) { var r = runSort(arr, a, { flag: $("so-flag").checked }); return "<tr><td>" + { bubble: "Bubble", selection: "Selection", insertion: "Insertion" }[a] + "</td><td>" + r.cmp + "</td><td>" + (a === "insertion" ? r.sh + " shifts" : r.sw + " swaps") + "</td><td>" + r.passes + "</td></tr>"; });
+              $("so-cmp").innerHTML = "<tr><th>Algorithm</th><th>Comparisons</th><th>Swaps / shifts</th><th>Passes</th></tr>" + rows.join("") + '<tr><td colspan="4" style="color:var(--muted)">Inversions in this array: <b>' + R.inv + "</b> (n(n − 1)/2 = " + (arr.length * (arr.length - 1) / 2) + " is the maximum).</td></tr>";
+            } catch (e) { S = null; $("so-err").textContent = "✗ " + e.message; $("so-cmp").innerHTML = ""; }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("so-svg").innerHTML = ""; $("so-stats").innerHTML = ""; $("so-log").innerHTML = "Fix the array above, then press <b>Load</b>."; return; }
+            var e = k ? S.R.ev[k - 1] : { arr: S.arr, hl: [], done: [], cmp: 0, sw: 0, sh: 0, passes: 0, msg: "Press <b>Step ▸</b> or <b>▶ Play</b>." };
+            draw($("so-svg"), e, S.arr.length);
+            $("so-stats").innerHTML = '<div><b>' + e.cmp + '</b><small>comparisons</small></div><div><b>' + (S.alg === "insertion" ? e.sh : e.sw) + "</b><small>" + (S.alg === "insertion" ? "shifts" : "swaps") + '</small></div><div><b>' + e.passes + "</b><small>" + (S.alg === "insertion" ? "iterations" : "passes") + '</small></div><div><b>' + S.R.inv + '</b><small>inversions at start</small></div>';
+            $("so-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st = new CS.Stepper($("so-step"), { total: function () { return S ? S.R.ev.length : 0; }, render: render, speed: 700 });
+          function syncFlag() { $("so-flaglab").style.display = $("so-alg").value === "bubble" ? "" : "none"; }
+          $("so-pre").addEventListener("change", function () { $("so-in").value = PRE[+this.value]; if (+this.value === 3) { $("so-alg").value = "bubble"; $("so-flag").checked = false; } syncFlag(); load(); });
+          $("so-alg").addEventListener("change", function () { syncFlag(); load(); });
+          $("so-flag").addEventListener("change", load);
+          $("so-go").addEventListener("click", load);
+          $("so-in").value = PRE[0]; syncFlag(); load();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

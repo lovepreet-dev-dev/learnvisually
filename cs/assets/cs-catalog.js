@@ -539,8 +539,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "simple-sorts",
    "title": "Bubble, Selection & Insertion Sort",
-   "summary": "",
-   "built": false
+   "summary": "Step through every comparison, swap and shift of bubble, selection and insertion sort on your own array, with live counters and the inversion count.",
+   "built": true
   },
   {
    "subject": "algo",
