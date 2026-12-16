@@ -679,8 +679,8 @@ window.CSCatalog = {
    "subject": "toc",
    "slug": "strings-languages",
    "title": "Strings & Languages",
-   "summary": "",
-   "built": false
+   "summary": "Count prefixes, suffixes and substrings and build union, concatenation, powers and Kleene star step by step; 8 GATE + 2 UGC NET PYQs.",
+   "built": true
   },
   {
    "subject": "toc",

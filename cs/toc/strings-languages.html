@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Strings &amp; Languages — Theory of Computation | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Strings and languages made visual: count prefixes, suffixes and substrings, then build unions, concatenations, powers and Kleene star step by step — with every GATE question on strings and languages." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/toc/strings-languages.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Strings &amp; Languages — Theory of Computation | Learn Visually" />
+    <meta property="og:description" content="Strings and languages made visual: count prefixes, suffixes and substrings, then build unions, concatenations, powers and Kleene star step by step — with every GATE question on strings and languages." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/toc/strings-languages.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Strings &amp; Languages — Theory of Computation | Learn Visually" />
+    <meta name="twitter:description" content="Strings and languages made visual: count prefixes, suffixes and substrings, then build unions, concatenations, powers and Kleene star step by step — with every GATE question on strings and languages." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217h"></script>
+    <script defer src="../../cs/data/pyq/toc/strings-languages.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .sl-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .sl-ch { font: 700 22px var(--mono); }
+      .sl-m { fill: var(--muted) !important; font-size: 12.5px; }
+      .sl-b { font-weight: 700; font-size: 13.5px; }
+      .sl-br { fill: none; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+      .sl-pre { stroke: var(--accent); animation: slShow 9s infinite; }
+      .sl-suf { stroke: var(--warm); animation: slShow 9s infinite; }
+      .sl-sub { stroke: var(--ok); animation: slShow 9s infinite; }
+      @keyframes slShow { 0% { opacity: 0; } 6% { opacity: 1; } 28% { opacity: 1; } 34% { opacity: 0; } 100% { opacity: 0; } }
+      .sl-set { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+      .sl-set2 { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 1.5; }
+      @media (prefers-reduced-motion: reduce) { .sl-br { animation: none; opacity: .9; } }
+      .sl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .sl-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .sl-row input[type=text] { min-width: 0; width: 13em; max-width: 100%; }
+      .sl-row input.short { width: 4.5em; }
+      .sl-row select { min-width: 12em; max-width: 100%; flex: 1 1 12em; }
+      .sl-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .sl-tabs button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; }
+      .sl-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--c-on-fill); border-color: var(--accent); }
+      .sl-word { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+      .sl-word span { display: inline-flex; flex-direction: column; align-items: center; min-width: 2.2em; padding: 6px 4px; border: 1px solid var(--line-strong); border-radius: 8px; font: 700 1.1rem var(--mono); background: var(--surface-sunk); }
+      .sl-word span small { font: 400 .7rem var(--body); color: var(--muted); }
+      .sl-word span.on { background: var(--accent-soft); border-color: var(--accent); }
+      .sl-word span.dup { background: var(--warm-soft); border-color: var(--warm); }
+      .sl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+      .sl-chips span { font-family: var(--mono); font-size: .88rem; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; background: var(--surface-sunk); }
+      .sl-chips span.new { border-color: var(--ok); }
+      .sl-chips span.last { background: var(--accent-soft); border-color: var(--accent); }
+      .sl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 10px 0; }
+      .sl-stats div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--surface); font-size: .9rem; }
+      .sl-stats b { display: block; font-size: 1.3rem; font-family: var(--mono); }
+      .sl-res { font-weight: 600; margin: 8px 0; min-height: 1.3em; }
+      .sl-res.bad { color: var(--danger); } .sl-res.ok { color: var(--ok); }
+      .sl-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .sl-tab th, .sl-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .sl-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="toc" data-cs-slug="strings-languages">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Theory of Computation · Topic 1</div>
+        <h1>Strings &amp; Languages</h1>
+        <p class="page-lead">Every question in this subject starts with the same two words: a <b>string</b> is a finite row of symbols, a <b>language</b> is a set of strings. Learn to count their pieces and to combine languages without losing or double-counting a string.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>ISRO</span><span>NIELIT</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the ATM checking your PIN</h2>
+            <div class="cs-story">
+              <p>An ATM keypad has ten keys, 0 to 9. That is the machine's <b>alphabet</b>. Your PIN, say 4071, is a <b>string</b> of length 4 over that alphabet.</p>
+              <p>The bank doesn't store "all PINs" in a list. It just says: the valid PINs are all strings of length exactly 4. That rule describes a <b>language</b> — a set of 10,000 strings — in one short line.</p>
+              <p>Theory of computation is about such rules. Some languages are finite (all PINs), some are infinite (all mobile numbers of any length, all valid UPI IDs). The question is always the same: given a string, is it in the language or not?</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="sl-hero" viewBox="0 0 680 250" role="img" aria-labelledby="sl-hero-t">
+                <title id="sl-hero-t">The string GATE drawn as four boxes. Brackets light up in turn: a prefix GA at the start, a suffix TE at the end, and a substring AT in the middle. On the right, a large circle Sigma star contains a smaller circle L, showing that a language is a subset of all strings.</title>
+              </svg>
+              <figcaption>A <b>prefix</b> sits at the start, a <b>suffix</b> at the end, a <b>substring</b> anywhere — but always as one unbroken block. A language L is any subset of Σ*, the set of all strings.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-strings">
+            <h2>Lab — Count the pieces, build the languages</h2>
+            <p>Two tools. <b>Substrings</b>: type a string and step through every block of it; repeats are skipped so you see why the formula only works when all symbols are different. <b>Languages</b>: type small languages (comma-separated, write ε for the empty string), pick an operation and watch the result set grow one string at a time.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="sl-tabs" role="group" aria-label="Lab mode">
+                <button type="button" data-m="sub" aria-pressed="true">Substrings of a string</button>
+                <button type="button" data-m="lang" aria-pressed="false">Operations on languages</button>
+              </div>
+              <div id="sl-subUI">
+                <div class="sl-row">
+                  <label>String w <input type="text" id="sl-w" value="GATE" maxlength="14" spellcheck="false"></label>
+                  <label>Example <select id="sl-wpre">
+                    <option value="GATE">GATE — all symbols different</option>
+                    <option value="GGGE">GGGE — repeats (notes, p.9)</option>
+                    <option value="adefbghnmp">adefbghnmp — UGC NET Dec 2018</option>
+                    <option value="abab">abab — repeats</option>
+                  </select></label>
+                </div>
+              </div>
+              <div id="sl-langUI" hidden>
+                <div class="sl-row">
+                  <label>L1 = { <input type="text" id="sl-l1" value="10, 1" spellcheck="false"> }</label>
+                  <label>L2 = { <input type="text" id="sl-l2" value="011, 11" spellcheck="false"> }</label>
+                </div>
+                <div class="sl-row">
+                  <label>Operation <select id="sl-op">
+                    <option value="concat">L1 · L2 (concatenation)</option>
+                    <option value="union">L1 ∪ L2 (union)</option>
+                    <option value="star">L1* (Kleene star)</option>
+                    <option value="power">L1<sup>k</sup> (power)</option>
+                    <option value="reverse">L1<sup>R</sup> (reverse)</option>
+                  </select></label>
+                  <label>k <input type="number" id="sl-k" class="short" value="2" min="0" max="6"></label>
+                  <label>max length <input type="number" id="sl-max" class="short" value="6" min="1" max="10"></label>
+                  <label>Example <select id="sl-lpre">
+                    <option value="p17">Notes p.17: {10, 1}·{011, 11}</option>
+                    <option value="ab">Notes: {a, ab}·{aba, bba}</option>
+                    <option value="g12">GATE 2012: {ab, aa, baa}*</option>
+                    <option value="sig2">Σ² for Σ = {a, b}</option>
+                    <option value="rev">Reverse of {aab, bab}</option>
+                  </select></label>
+                </div>
+                <div class="sl-row" id="sl-memRow">
+                  <label>Is <input type="text" id="sl-mem" value="abaabaaabaa" spellcheck="false"> in L1*?</label>
+                  <button type="button" class="cs-btn" id="sl-memB">Check</button>
+                </div>
+              </div>
+              <p class="sl-res" id="sl-res" aria-live="polite"></p>
+              <div id="sl-view"></div>
+              <div id="sl-step"></div>
+              <div class="cs-log" id="sl-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Symbol and alphabet</h3><p>A symbol is one character (a, b, 0, 1). An alphabet Σ is a <b>finite, non-empty</b> set of symbols, like {0, 1} or the ten ATM keys.</p></div>
+              <div class="cs-idea"><h3>2 · String</h3><p>A finite row of symbols from Σ. Its length |w| counts symbols: |00110| = 5. The empty string <b>ε</b> has length 0.</p></div>
+              <div class="cs-idea"><h3>3 · Joining strings</h3><p>Concatenation wx glues x after w; |wx| = |w| + |x|. Order matters: ab·ba = abba but ba·ab = baab. ε changes nothing: w·ε = w. w⁰ = ε, and w<sup>R</sup> is w backwards.</p></div>
+              <div class="cs-idea"><h3>4 · Prefix, suffix, substring</h3><p>A substring is one unbroken block. A prefix is a block at the start, a suffix at the end. ε and w itself count as both. A string of length n has <b>n + 1</b> prefixes and n + 1 suffixes.</p></div>
+              <div class="cs-idea"><h3>5 · Σⁿ, Σ*, Σ⁺</h3><p>Σⁿ = all strings of length n, and |Σⁿ| = |Σ|ⁿ. Σ* = all strings of every length, ε included. Σ⁺ = Σ* − {ε}.</p></div>
+              <div class="cs-idea"><h3>6 · Language</h3><p>Any subset of Σ*: empty, finite or infinite. Careful: ∅ has no strings, {ε} has one string (the empty one). They are different.</p></div>
+              <div class="cs-idea"><h3>7 · Operations</h3><p>Union, intersection, complement work as for sets. L1·L2 joins every x from L1 with every y from L2. L* = ε plus any number of pieces from L. Duplicates count once.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Counting rules for a string of length n</h3>
+            <div class="cs-scroll">
+              <table class="sl-tab">
+                <tr><th>What</th><th>How many</th><th>For GATE (n = 4)</th></tr>
+                <tr><td>Prefixes (or suffixes), ε and w included</td><td>n + 1 — always</td><td>5: ε, G, GA, GAT, GATE</td></tr>
+                <tr><td>Substrings, ε included, all symbols different</td><td>n(n+1)/2 + 1</td><td>11</td></tr>
+                <tr><td>Non-trivial substrings (not ε, not w)</td><td>n(n+1)/2 − 1</td><td>9</td></tr>
+                <tr><td>Substrings when symbols repeat</td><td>list them and remove repeats</td><td>GGGE: 8, not 11</td></tr>
+                <tr><td>Strings of length n over Σ</td><td>|Σ|ⁿ</td><td>{a, b}: 16</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — a set keeps one copy (notes p.17)</h3>
+            <div class="cs-story">
+              <p>L1 = {10, 1} and L2 = {011, 11}. How many strings are in L1·L2?</p>
+              <p>The four joins are 10·011 = 10011, 10·11 = 1011, 1·011 = 1011, 1·11 = 111.</p>
+              <p>1011 appears twice, and a language is a set, so it is kept once. Answer: <b>3</b>, not 4. Load the first example in the lab and step through it.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Every input a computer checks — a PIN, an email address, a line of code — is a string. To say precisely which inputs are valid, we describe a language: a set of strings, usually infinite, given by a short rule.</div>
+              <div><b>Practical use</b>Prefix search (typing "Del" shows "Delhi"), suffix rules (files ending in .pdf), substring search (Ctrl+F), and building valid inputs by concatenation (IFSC code = 4 letters · 0 · 6 characters).</div>
+              <div><b>In a real system</b>Search engines and phone keyboards keep prefix trees (tries) for autocomplete. <code>grep</code> and every editor's find are substring searches. Python's <code>str.startswith</code> / <code>endswith</code> are prefix and suffix tests. Spam filters and antivirus tools scan for substrings (signatures) inside files.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Confusing ε, ∅ and {ε}.</b> ε is a string of length 0; ∅ is a language with no strings; {ε} is a language with one string.</li>
+              <li><b>Using n(n+1)/2 + 1 when symbols repeat.</b> The formula assumes every symbol is different. With repeats, list and remove duplicates (GGGE has 8 substrings, not 11).</li>
+              <li><b>Counting all pairs in L1·L2.</b> Two different joins can give the same string; a set keeps it once (notes p.17: 3, not 4).</li>
+              <li><b>Thinking concatenation is commutative.</b> ab·ba ≠ ba·ab.</li>
+              <li><b>Thinking ∅* = ∅.</b> Star always contains ε (zero pieces), so ∅* = {ε}. But ∅·L = ∅ (GATE 2013).</li>
+              <li><b>"Infinite strings".</b> Every string is finite; a language can be infinite (GATE IT 2005).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Alphabet = finite set of symbols; string = finite row; language = set of strings.</li>
+              <li>Prefixes = suffixes = n + 1; distinct-symbol substrings = n(n+1)/2 + 1.</li>
+              <li>|Σⁿ| = |Σ|ⁿ; Σ* includes ε, Σ⁺ doesn't.</li>
+              <li>ε·w = w; ∅·L = ∅; ∅* = {ε}; duplicates count once.</li>
+              <li>Σ* is countable; the set of all languages over Σ is uncountable.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS Dec 2018","year":2018,"q":"How many substrings (including the empty string) does the string <code>adefbghnmp</code> have? All its 10 symbols are different.","options":["10","55","56","1024"],"answer":2,"solution":["All symbols differ, so every block is a different substring: 10 + 9 + … + 1 = 10·11/2 = 55 non-empty ones.","Add ε: <b>56</b>. (Load the NET example in the lab.)"]},
+ {"exam":"UGC NET CS","label":"UGC NET CS June 2019","year":2019,"q":"How many bit strings of length 10 start with 1 or end with 00?","options":["640","768","512","896"],"answer":0,"solution":["Start with 1: 2⁹ = 512. End with 00: 2⁸ = 256. Both: 2⁷ = 128.","Inclusion–exclusion: 512 + 256 − 128 = <b>640</b>."]},
+ {"exam":"Practice","label":"Practice","q":"L1 = {10, 1}, L2 = {011, 11}. How many strings are in L1·L2?","options":["2","3","4","6"],"answer":1,"solution":["Joins: 10011, 1011, 1011, 111.","1011 is formed twice but a set keeps one copy: <b>3</b> strings."]},
+ {"exam":"Practice","label":"Practice","q":"How many distinct substrings, including ε, does GGGE have?","options":["8","10","11","16"],"answer":0,"solution":["ε; G, E; GG, GE; GGG, GGE; GGGE.","1 + 2 + 2 + 2 + 1 = <b>8</b>. The distinct-symbol formula (11) does not apply because G repeats."]},
+ {"exam":"Practice","label":"Practice","q":"Σ = {0, 1, 2}. How many strings are in Σ³, and how many in Σ⁰?","options":["9 and 0","27 and 1","27 and 0","6 and 1"],"answer":1,"solution":["|Σⁿ| = |Σ|ⁿ: 3³ = 27.","Σ⁰ = {ε} has exactly one string."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"An ATM PIN is any string of exactly 4 digits. Viewed as a language over {0,…,9}, it is","options":["infinite","finite with 10,000 strings","finite with 40 strings","the same as Σ*"],"answer":1,"solution":["Strings of length 4 over a 10-symbol alphabet: 10⁴ = 10,000 — a finite language."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var g = "", x0 = 40, y = 70, w = 60, word = "GATE";
+            for (var i = 0; i < 4; i++) g += '<rect x="' + (x0 + i * w) + '" y="' + y + '" width="' + w + '" height="' + w + '" rx="6" class="sl-cell"/><text x="' + (x0 + i * w + w / 2) + '" y="' + (y + 39) + '" text-anchor="middle" class="sl-ch">' + word[i] + '</text><text x="' + (x0 + i * w + w / 2) + '" y="' + (y + w + 18) + '" text-anchor="middle" class="sl-m">' + (i + 1) + "</text>";
+            function br(a, b, cls, label, dy, delay) {
+              var xa = x0 + a * w + 4, xb = x0 + b * w - 4, yy = dy < 0 ? y - 12 : y + w + 30;
+              return '<g class="sl-br ' + cls + '" style="animation-delay:' + delay + 's"><path d="M' + xa + " " + (yy - (dy < 0 ? -8 : 8)) + " L" + xa + " " + yy + " L" + xb + " " + yy + " L" + xb + " " + (yy - (dy < 0 ? -8 : 8)) + '"/></g>' +
+                '<text x="' + ((xa + xb) / 2) + '" y="' + (dy < 0 ? yy - 8 : yy + 20) + '" text-anchor="middle" class="sl-b sl-br ' + cls + '" style="animation-delay:' + delay + 's;stroke-width:0">' + label + "</text>";
+            }
+            g += br(0, 2, "sl-pre", "prefix GA", -1, 0) + br(2, 4, "sl-suf", "suffix TE", -1, 3) + br(1, 3, "sl-sub", "substring AT", 1, 6);
+            g += '<text x="' + x0 + '" y="30" class="sl-b">w = GATE, |w| = 4</text>';
+            g += '<ellipse cx="520" cy="125" rx="140" ry="100" class="sl-set"/><text x="520" y="52" text-anchor="middle" class="sl-b">Σ* — every string over {a, b}</text>' +
+              '<text x="430" y="92" class="sl-m">ε  a  b  aa  ab  ba …</text>' +
+              '<ellipse cx="545" cy="150" rx="78" ry="48" class="sl-set2"/><text x="545" y="140" text-anchor="middle" class="sl-b">L ⊆ Σ*</text><text x="545" y="162" text-anchor="middle" class="sl-m">e.g. starts with a</text>';
+            document.getElementById("sl-hero").innerHTML += g;
+          })();
+
+          // ---- engine ----
+          function parseLang(txt) { return txt.split(",").map(function (s) { s = s.trim(); return s === "ε" || s === "e" || s === "eps" ? "" : s; }); }
+          function show(s) { return s === "" ? "ε" : s; }
+          function byLen(a, b) { return a.length - b.length || (a < b ? -1 : a > b ? 1 : 0); }
+          function substringSteps(w) {
+            var seen = { "": 1 }, steps = [], n = w.length;
+            steps.push({ s: "", i: 0, j: 0, isNew: true, msg: "ε (length 0) is a substring of every string — count 1." });
+            for (var len = 1; len <= n; len++) for (var i = 0; i + len <= n; i++) {
+              var sub = w.substr(i, len), nw = !seen[sub]; seen[sub] = 1;
+              steps.push({ s: sub, i: i, j: i + len, isNew: nw, msg: "Positions " + (i + 1) + "–" + (i + len) + ": <b>" + esc(sub) + "</b>" + (nw ? " — new" : " — already counted, skip") + (i === 0 ? " (also a prefix)" : "") + (i + len === n ? " (also a suffix)" : "") });
+            }
+            var distinctSyms = {}; w.split("").forEach(function (c) { distinctSyms[c] = 1; });
+            return { steps: steps, distinct: Object.keys(seen).length, n: n, allDistinct: Object.keys(distinctSyms).length === n, formula: n * (n + 1) / 2 + 1 };
+          }
+          function langOp(L1, L2, op, k, maxLen) {
+            var steps = [], out = {}, order = [];
+            function add(x, why) {
+              if (x.length > maxLen) { steps.push({ msg: why + " = <b>" + esc(show(x)) + "</b> — longer than " + maxLen + ", not listed" }); return; }
+              var nw = !out[x]; if (nw) { out[x] = 1; order.push(x); }
+              steps.push({ msg: why + " = <b>" + esc(show(x)) + "</b>" + (nw ? " — added" : " — already in the set (a set keeps one copy)"), x: x });
+            }
+            if (op === "union") { L1.forEach(function (x) { add(x, "from L1: " + esc(show(x))); }); L2.forEach(function (x) { add(x, "from L2: " + esc(show(x))); }); }
+            if (op === "concat") L1.forEach(function (x) { L2.forEach(function (y) { add(x + y, esc(show(x)) + " · " + esc(show(y))); }); });
+            if (op === "reverse") L1.forEach(function (x) { add(x.split("").reverse().join(""), "reverse of " + esc(show(x))); });
+            if (op === "power" || op === "star") {
+              var cur = { "": 1 };
+              if (op === "star" || k === 0) add("", "L⁰ = {ε}");
+              var top = op === "power" ? k : maxLen + 1;
+              for (var i = 1; i <= top; i++) {
+                var next = {}, grew = false;
+                Object.keys(cur).forEach(function (x) { L1.forEach(function (y) { var z = x + y; if (z.length <= maxLen) next[z] = 1; }); });
+                var names = Object.keys(next).sort(byLen);
+                if (op === "power" && i < k) { steps.push({ msg: "L<sup>" + i + "</sup> (up to length " + maxLen + ") = {" + names.map(function (s) { return esc(show(s)); }).join(", ") + "} — keep joining" }); cur = next; continue; }
+                names.forEach(function (z) { if (!out[z]) grew = true; add(z, "from L<sup>" + i + "</sup>: " + esc(show(z))); });
+                cur = next;
+                if (op === "star" && !grew) { steps.push({ msg: "L<sup>" + i + "</sup> added nothing new up to length " + maxLen + " — stop (longer strings exist but are not listed)." }); break; }
+              }
+            }
+            return { steps: steps, result: order.sort(byLen) };
+          }
+          function inStar(w, L) {
+            var from = []; for (var q = 0; q <= w.length; q++) from.push(null); from[0] = -1;
+            for (var i = 0; i < w.length; i++) if (from[i] !== null) L.forEach(function (x) { if (x && w.substr(i, x.length) === x && from[i + x.length] === null) from[i + x.length] = i; });
+            if (from[w.length] === null) return null;
+            var cuts = [], p = w.length; while (p > 0) { cuts.unshift(w.slice(from[p], p)); p = from[p]; } return cuts;
+          }
+
+          // ---- UI ----
+          var mode = "sub", R = null, st = null;
+          var view = document.getElementById("sl-view"), log = document.getElementById("sl-log");
+          function res(t, c) { var e = document.getElementById("sl-res"); e.innerHTML = t; e.className = "sl-res " + (c || ""); }
+          function compute() {
+            if (mode === "sub") {
+              var w = document.getElementById("sl-w").value.replace(/\s+/g, "");
+              if (!w) { R = null; res("Type a string (1–14 symbols).", "bad"); return; }
+              R = substringSteps(w); R.w = w; R.kind = "sub";
+              res("");
+            } else {
+              var L1 = parseLang(document.getElementById("sl-l1").value), L2 = parseLang(document.getElementById("sl-l2").value);
+              var op = document.getElementById("sl-op").value, k = Math.max(0, Math.min(6, +document.getElementById("sl-k").value || 0)), mx = Math.max(1, Math.min(10, +document.getElementById("sl-max").value || 6));
+              R = langOp(L1, L2, op, k, mx); R.kind = "lang"; R.op = op; R.mx = mx;
+              document.getElementById("sl-memRow").hidden = op !== "star";
+              res("");
+            }
+          }
+          function render(k) {
+            if (!R) { view.innerHTML = ""; log.innerHTML = ""; return; }
+            if (R.kind === "sub") {
+              var s = k > 0 ? R.steps[k - 1] : null, n = R.n;
+              var cells = R.w.split("").map(function (c, i) { var on = s && i >= s.i && i < s.j; return '<span class="' + (on ? (s.isNew ? "on" : "dup") : "") + '">' + esc(c) + "<small>" + (i + 1) + "</small></span>"; }).join("");
+              var found = R.steps.slice(0, k).filter(function (t) { return t.isNew; }).map(function (t) { return '<span class="' + (t === s ? "last" : "") + '">' + esc(show(t.s)) + "</span>"; }).join("");
+              view.innerHTML = '<div class="sl-word" aria-label="String w">' + cells + "</div>" +
+                '<div class="sl-stats"><div>Length |w|<b>' + n + '</b></div><div>Prefixes = suffixes<b>' + (n + 1) + '</b></div><div>Distinct substrings (with ε)<b>' + R.distinct + '</b></div><div>Non-trivial (no ε, no w)<b>' + (R.distinct - 2) + '</b></div><div>Formula n(n+1)/2 + 1<b>' + R.formula + "</b></div></div>" +
+                '<div class="sl-chips" aria-label="Substrings found so far">' + found + "</div>";
+              log.innerHTML = k === 0 ? "Press <b>Step ▸</b> to walk through every block of " + esc(R.w) + ", shortest first." :
+                "<b>Step " + k + ":</b> " + s.msg + (k === R.steps.length ? "<br><b>Done:</b> " + R.distinct + " distinct substrings including ε. " + (R.allDistinct ? "All symbols differ, so the formula n(n+1)/2 + 1 = " + R.formula + " agrees." : "Symbols repeat, so the formula's " + R.formula + " over-counts by " + (R.formula - R.distinct) + ".") : "");
+            } else {
+              var shown = R.steps.slice(0, k).filter(function (t) { return t.x !== undefined; }).map(function (t) { return t.x; });
+              var uniq = []; shown.forEach(function (x) { if (uniq.indexOf(x) < 0) uniq.push(x); });
+              var last = k > 0 ? R.steps[k - 1].x : undefined;
+              view.innerHTML = '<div class="sl-chips" aria-label="Result set so far">{ ' + uniq.sort(byLen).map(function (x) { return '<span class="' + (x === last ? "last" : "") + '">' + esc(show(x)) + "</span>"; }).join("") + " }</div>" +
+                '<div class="sl-stats"><div>Strings so far<b>' + uniq.length + '</b></div><div>Final count (up to length ' + R.mx + ")<b>" + R.result.length + "</b></div></div>";
+              log.innerHTML = k === 0 ? "Press <b>Step ▸</b> to build the result one string at a time." :
+                "<b>Step " + k + ":</b> " + R.steps[k - 1].msg + (k === R.steps.length ? "<br><b>Done:</b> " + R.result.length + " string" + (R.result.length === 1 ? "" : "s") + (R.op === "star" || R.op === "power" ? " of length ≤ " + R.mx : "") + "." : "");
+            }
+          }
+          function rerun() { compute(); if (st) st.reset(); else st = new CS.Stepper(document.getElementById("sl-step"), { total: function () { return R ? R.steps.length : 0; }, render: render, speed: 900 }); }
+          var LPRE = {
+            p17: ["10, 1", "011, 11", "concat", 2, 6],
+            ab: ["a, ab", "aba, bba", "concat", 2, 6],
+            g12: ["ab, aa, baa", "", "star", 2, 6],
+            sig2: ["a, b", "", "power", 2, 6],
+            rev: ["aab, bab", "", "reverse", 2, 6]
+          };
+          document.querySelectorAll(".sl-tabs button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              mode = b.getAttribute("data-m");
+              document.querySelectorAll(".sl-tabs button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+              document.getElementById("sl-subUI").hidden = mode !== "sub";
+              document.getElementById("sl-langUI").hidden = mode !== "lang";
+              rerun();
+            });
+          });
+          document.getElementById("sl-wpre").addEventListener("change", function () { document.getElementById("sl-w").value = this.value; rerun(); });
+          document.getElementById("sl-lpre").addEventListener("change", function () {
+            var p = LPRE[this.value];
+            document.getElementById("sl-l1").value = p[0]; document.getElementById("sl-l2").value = p[1];
+            document.getElementById("sl-op").value = p[2]; document.getElementById("sl-k").value = p[3]; document.getElementById("sl-max").value = p[4];
+            rerun();
+          });
+          ["sl-w", "sl-l1", "sl-l2", "sl-k", "sl-max"].forEach(function (id) { document.getElementById(id).addEventListener("input", rerun); });
+          document.getElementById("sl-op").addEventListener("change", rerun);
+          document.getElementById("sl-memB").addEventListener("click", function () {
+            var w = document.getElementById("sl-mem").value.trim(), L = parseLang(document.getElementById("sl-l1").value);
+            var cuts = inStar(w, L);
+            if (cuts) res("✓ " + esc(show(w)) + " ∈ L1* — cut it as " + (cuts.length ? cuts.map(esc).join(" · ") : "ε (zero pieces)") + ".", "ok");
+            else res("✗ " + esc(w) + " ∉ L1* — no way to cut it into pieces from L1 (every cut was tried).", "bad");
+          });
+          rerun();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
