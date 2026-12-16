@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DBMS vs File System — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Why databases exist: run the same college and banking tasks with plain files and with a DBMS, step by step, and watch redundancy turn into inconsistency, a crash lose money and two clerks overwrite each other — and how a DBMS prevents each." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/dbms-vs-file-system.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="DBMS vs File System — DBMS | Learn Visually" />
+    <meta property="og:description" content="Why databases exist: run the same college and banking tasks with plain files and with a DBMS, step by step, and watch redundancy turn into inconsistency, a crash lose money and two clerks overwrite each other — and how a DBMS prevents each." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/dbms-vs-file-system.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DBMS vs File System — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Why databases exist: run the same college and banking tasks with plain files and with a DBMS, step by step, and watch redundancy turn into inconsistency, a crash lose money and two clerks overwrite each other — and how a DBMS prevents each." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .fd-a { opacity: 0; animation: fdIn .45s ease forwards; }
+      @keyframes fdIn { from { opacity: 0; } to { opacity: 1; } }
+      .fd-file { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.4; }
+      .fd-db { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .fd-app { fill: var(--c-b); }
+      .fd-onfill { fill: var(--c-on-fill) !important; font-size: 12px; font-weight: 700; }
+      .fd-muted { fill: var(--muted) !important; font-size: 12px; }
+      .fd-bad { fill: var(--danger) !important; font-weight: 700; }
+      .fd-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .fd-row label, .fd-row select { max-width: 100%; }
+      .fd-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .fd-side { border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; background: var(--surface); min-width: 0; }
+      .fd-side h4 { margin: 0 0 8px; font-size: .95rem; }
+      .fd-store { font-family: var(--mono); font-size: .86rem; background: var(--surface-sunk); border-radius: 8px; padding: 8px 10px; margin: 6px 0; white-space: pre-wrap; word-break: break-word; }
+      .fd-store b { color: var(--accent-deep); }
+      .fd-store .chg { color: var(--warm); font-weight: 700; }
+      .fd-store .bad { color: var(--danger); font-weight: 700; }
+      .fd-verdict { font-weight: 700; margin-top: 6px; min-height: 1.3em; }
+      .fd-verdict.bad { color: var(--danger); } .fd-verdict.ok { color: var(--ok); }
+      .fd-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .fd-tab th, .fd-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .fd-tab th { color: var(--muted); font-weight: 600; }
+      @media (max-width: 700px) { .fd-sides { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="dbms-vs-file-system">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 1</div>
+        <h1>DBMS vs File System</h1>
+        <p class="page-lead">Before databases, every department kept its own files. That works — until the same fact lives in two places, a crash interrupts a transfer, or two clerks edit at once. Run each failure yourself, then see how a DBMS stops it.</p>
+        <div class="cs-chips"><span>UGC NET CS</span><span>Bank SO IT</span><span>GATE CS</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a college that runs on registers and Excel</h2>
+            <div class="cs-story">
+              <p>The library keeps an Excel sheet of students with phone numbers. The accounts office keeps its own sheet — with the same students and the same phone numbers. A student changes her number and tells the library. Next month the accounts office SMSes her fee reminder to the old number, and she pays a late fine.</p>
+              <p>Same fact, stored twice (<b>redundancy</b>), now disagreeing (<b>inconsistency</b>). Add a power cut in the middle of moving fee money from one account to another, or two clerks updating the hostel seat count at the same moment, and the problems multiply.</p>
+              <p>A <b>DBMS</b> keeps one shared, controlled copy of the data and promises that every change is all-or-nothing, safe from crashes and from other users.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="fd-hero" viewBox="0 0 680 230" role="img" aria-labelledby="fd-hero-t">
+                <title id="fd-hero-t">Left: three programs each with their own files containing duplicate student data. Right: the same programs all going through one DBMS to one shared database.</title>
+              </svg>
+              <figcaption>File system: each program owns its files and its copy of the data. DBMS: every program asks one system that owns a single copy and enforces rules, security, recovery and concurrency.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-fd">
+            <h2>Lab — Break the files, then try the DBMS</h2>
+            <p>Pick a situation and set the numbers. Both sides run the same steps; the left uses separate files, the right a DBMS. Step through and compare the end states.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="fd-row">
+                <label>Situation <select id="fd-sc" style="width:auto">
+                  <option value="inc">Redundancy → inconsistency (phone number)</option>
+                  <option value="atom">Atomicity (crash during a fee transfer)</option>
+                  <option value="conc">Concurrency (two clerks book hostel seats)</option>
+                </select></label>
+              </div>
+              <div class="fd-row" id="fd-in"></div>
+              <div class="fd-sides" id="fd-sides"></div>
+              <div id="fd-step"></div>
+              <div class="cs-log" id="fd-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Data, database, DBMS</h3><p><b>Data</b>: raw facts. <b>Database</b>: an organised collection of related data. <b>DBMS</b>: the software (MySQL, PostgreSQL, Oracle) that stores, retrieves, protects and shares it.</p></div>
+              <div class="cs-idea"><h3>2 · Redundancy &amp; inconsistency</h3><p>Separate files duplicate facts; copies drift apart. A DBMS stores each fact once (controlled redundancy) and enforces constraints.</p></div>
+              <div class="cs-idea"><h3>3 · Difficult access</h3><p>With files, every new question ("students from Batala with fees due") needs a new program. A DBMS answers ad-hoc questions with a query language (SQL).</p></div>
+              <div class="cs-idea"><h3>4 · Atomicity</h3><p>A crash half-way through a multi-step update leaves files half-changed. A DBMS runs it as a <b>transaction</b>: all of it or none of it, using a log to undo/redo.</p></div>
+              <div class="cs-idea"><h3>5 · Concurrency &amp; security</h3><p>Two users editing a file at once overwrite each other. A DBMS uses locks / MVCC, and gives each user only the rights they need (GRANT / REVOKE).</p></div>
+              <div class="cs-idea"><h3>6 · Data independence</h3><p>Programs see a logical view, not file layouts — you can add an index or a column without rewriting every program (next topic: three-schema architecture).</p></div>
+            </div>
+            <h3 style="margin-top:26px">File system vs DBMS</h3>
+            <div class="cs-scroll">
+              <table class="fd-tab">
+                <tr><th>Problem with files</th><th>How a DBMS handles it</th></tr>
+                <tr><td>Redundancy and inconsistency</td><td>one integrated copy, normalisation, constraints</td></tr>
+                <tr><td>A new program for every new question</td><td>declarative queries (SQL), query optimiser</td></tr>
+                <tr><td>Integrity rules buried in program code</td><td>CHECK, UNIQUE, NOT NULL, FOREIGN KEY in the schema</td></tr>
+                <tr><td>Half-done updates after a crash</td><td>transactions, logging, recovery (ACID)</td></tr>
+                <tr><td>Lost updates with many users</td><td>concurrency control: locking, MVCC</td></tr>
+                <tr><td>All-or-nothing file permissions</td><td>fine-grained privileges, views</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Organisations share the same facts across many programs and people. Without central control the copies drift, crashes corrupt data and simultaneous users clash.</div>
+              <div><b>Practical use</b>Railway reservations (IRCTC), UPI and core banking, Aadhaar, hospital records, college ERPs — all are many programs sharing one database. A small shop may still run on Excel files until two people need to edit at once.</div>
+              <div><b>In a real system</b>MySQL, PostgreSQL, Oracle and SQL Server are client–server DBMSs; SQLite is a DBMS inside a single file used by every Android and iOS app (your WhatsApp chats live in SQLite). Files are still right for big unstructured data — photos, videos, logs — often with a database storing their metadata.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"A DBMS has no redundancy at all."</b> It has <i>controlled</i> redundancy (indexes, replicas, some denormalisation) that it keeps consistent itself.</li>
+              <li><b>"Atomicity means one instruction runs fully."</b> In an OS the unit is one instruction; in a DBMS it is the whole transaction — the user's logical unit of work.</li>
+              <li><b>"A DBMS is always better."</b> It costs software, hardware, administration and some speed; a single program writing a log file doesn't need one.</li>
+              <li><b>Calling Excel a database.</b> A spreadsheet stores data but has no transactions, concurrency control or enforced integrity.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>File-system problems: redundancy, inconsistency, hard access, integrity, atomicity, concurrency, security.</li>
+              <li>DBMS: one shared copy + query language + constraints + transactions + concurrency control + security.</li>
+              <li>Transaction = all or nothing.</li>
+              <li>Price of a DBMS: cost, complexity, some overhead.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>We haven't verified an exact past-paper question for this topic yet, so these are <b>practice in exam style</b>.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Bank SO IT style","q":"Storing the same data in more than one file is called","options":["data inconsistency","data redundancy","data independence","data integrity"],"answer":1,"solution":["Duplication = <b>redundancy</b>; when the copies then disagree, that's inconsistency."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Data inconsistency is usually the result of","options":["data redundancy","data independence","indexing","normal forms"],"answer":0,"solution":["When the same fact is stored twice, updating only one copy makes them disagree (Lab: phone-number situation)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"₹500 is debited from A and the system crashes before crediting B. With plain files, what is the result?","options":["Both accounts unchanged","A debited, B not credited — ₹500 lost","A and B both changed","B credited twice"],"answer":1,"solution":["Files have no transactions: the half-done update stays. A DBMS would roll the debit back on restart (Lab: atomicity situation)."]},
+ {"exam":"Practice","label":"Practice","q":"Hostel seats = 10. Two clerks each read 10 and each write 9 at the same time with no locking. Final value?","options":["8","9","10","11"],"answer":1,"solution":["The second write overwrites the first: <b>9</b> — a lost update. With locking the DBMS gives 8."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Which is NOT an advantage of a DBMS over a file system?","options":["Reduced redundancy","Concurrent access control","Lower cost and complexity","Crash recovery"],"answer":2,"solution":["A DBMS is more expensive and complex — that's its main disadvantage."]},
+ {"exam":"Practice","label":"Practice","q":"In a DBMS, the unit of atomicity is","options":["one machine instruction","one disk block","one transaction","one table"],"answer":2,"solution":["The whole transaction (a logical unit of work) happens completely or not at all."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which of these is a DBMS?","options":["MS Word","MySQL","Windows Explorer","Notepad"],"answer":1,"solution":["<b>MySQL</b> (others: Oracle, PostgreSQL, SQL Server, SQLite)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<text x="10" y="20" style="font-weight:700">File system</text><text x="370" y="20" style="font-weight:700">DBMS</text>';
+            ["Library", "Accounts", "Hostel"].forEach(function (n, i) {
+              var y = 34 + i * 62;
+              g += '<rect x="10" y="' + y + '" width="100" height="40" rx="8" class="fd-app"/><text x="60" y="' + (y + 25) + '" text-anchor="middle" class="fd-onfill">' + n + " app</text>";
+              g += '<g class="fd-a" style="animation-delay:' + (0.3 + i * 0.4).toFixed(1) + 's"><rect x="150" y="' + y + '" width="150" height="40" rx="6" class="fd-file"/><text x="225" y="' + (y + 17) + '" text-anchor="middle" class="fd-muted">' + n.toLowerCase() + '.csv</text><text x="225" y="' + (y + 33) + '" text-anchor="middle" class="fd-muted">roll · name · phone …</text><path d="M110 ' + (y + 20) + ' L150 ' + (y + 20) + '" style="stroke:var(--line-strong);stroke-width:2"/></g>';
+              g += '<rect x="370" y="' + y + '" width="100" height="40" rx="8" class="fd-app"/><text x="420" y="' + (y + 25) + '" text-anchor="middle" class="fd-onfill">' + n + ' app</text><path d="M470 ' + (y + 20) + ' L540 110" style="stroke:var(--line-strong);stroke-width:2"/>';
+            });
+            g += '<text x="225" y="226" text-anchor="middle" class="fd-bad fd-a" style="animation-delay:1.6s;font-size:12px">phone stored 3 times → copies drift apart</text>';
+            g += '<g class="fd-a" style="animation-delay:2.2s"><rect x="540" y="70" width="130" height="90" rx="12" class="fd-db"/><text x="605" y="100" text-anchor="middle" style="font-weight:700">DBMS</text><text x="605" y="120" text-anchor="middle" class="fd-muted">one copy · rules</text><text x="605" y="138" text-anchor="middle" class="fd-muted">transactions · locks</text></g>';
+            document.getElementById("fd-hero").innerHTML += g;
+          })();
+
+          /* ---------- lab ---------- */
+          var sc = document.getElementById("fd-sc"), V = {}, steps = [], st = null;
+          var INPUTS = {
+            inc: [["old", "Old phone", "98140 12345"], ["new", "New phone", "70870 55555"]],
+            atom: [["a", "Student wallet ₹", 5000], ["b", "College account ₹", 100000], ["x", "Fee ₹", 1500], ["crash", "Crash after the debit (1 = yes)", 1]],
+            conc: [["s", "Seats left", 10]]
+          };
+          function inputs() {
+            document.getElementById("fd-in").innerHTML = INPUTS[sc.value].map(function (f) { return '<label>' + f[1] + ' <input ' + (typeof f[2] === "number" ? 'type="number" min="0"' : 'type="text"') + ' data-f="' + f[0] + '" value="' + f[2] + '" style="width:' + (typeof f[2] === "number" ? "7em" : "11em") + '"></label>'; }).join("");
+          }
+          function read() { V = {}; Array.prototype.forEach.call(document.querySelectorAll("#fd-in [data-f]"), function (e) { V[e.getAttribute("data-f")] = e.type === "number" ? Math.max(0, Math.round(Number(e.value) || 0)) : e.value; }); }
+          function build() {
+            read(); var s = sc.value; steps = [];
+            if (s === "inc") {
+              var o = esc(V.old), n = esc(V["new"]);
+              steps.push({ f: "library.csv:  101, Simran, <b>" + o + "</b>\naccounts.csv: 101, Simran, <b>" + o + "</b>", d: "students table: 101, Simran, <b>" + o + "</b>\n(library and accounts both read this row)", msg: "Start: the same student appears in both offices' files. In the DBMS there is one row." });
+              steps.push({ f: "library.csv:  101, Simran, <span class='chg'>" + n + "</span>\naccounts.csv: 101, Simran, <b>" + o + "</b>", d: "students table: 101, Simran, <span class='chg'>" + n + "</span>", msg: "Simran tells the library her new number. The library program updates <b>its</b> file; the DBMS updates the one row." });
+              steps.push({ f: "library.csv:  101, Simran, " + n + "\naccounts.csv: 101, Simran, <span class='bad'>" + o + "</span>", d: "students table: 101, Simran, " + n, msg: "Accounts sends the fee reminder.", fv: ["bad", "SMS goes to the OLD number " + o + " — inconsistent copies."], dv: ["ok", "SMS goes to " + n + " — there is only one copy."] });
+            } else if (s === "atom") {
+              var a = V.a, b = V.b, x = V.x, crash = V.crash ? true : false, enough = a >= x;
+              steps.push({ f: "wallet.dat:  " + a + "\ncollege.dat: " + b, d: "wallet: " + a + "\ncollege: " + b + "\nlog: (empty)", msg: "Transfer ₹" + x + " fee: debit the wallet, then credit the college." + (enough ? "" : " (The wallet has less than the fee — a DBMS CHECK constraint would reject it; we continue to show the crash.)") });
+              steps.push({ f: "wallet.dat:  <span class='chg'>" + (a - x) + "</span>\ncollege.dat: " + b, d: "wallet: <span class='chg'>" + (a - x) + "</span>\ncollege: " + b + "\nlog: T1 start; wallet " + a + "→" + (a - x), msg: "Step 1: debit the wallet. The DBMS first writes the old and new value to its <b>log</b>." });
+              if (crash) {
+                steps.push({ f: "wallet.dat:  " + (a - x) + "\ncollege.dat: " + b, d: "wallet: " + (a - x) + "\ncollege: " + b + "\nlog: T1 start; wallet " + a + "→" + (a - x) + " (no commit)", msg: "⚡ Power cut before the credit." });
+                steps.push({ f: "wallet.dat:  <span class='bad'>" + (a - x) + "</span>\ncollege.dat: <span class='bad'>" + b + "</span>", d: "wallet: <span class='chg'>" + a + "</span>\ncollege: " + b + "\nlog: T1 rolled back", msg: "Restart.", fv: ["bad", "₹" + x + " has vanished: debited but never credited."], dv: ["ok", "Recovery sees T1 never committed and UNDOes it: wallet back to " + a + ". The student retries."] });
+              } else {
+                steps.push({ f: "wallet.dat:  " + (a - x) + "\ncollege.dat: <span class='chg'>" + (b + x) + "</span>", d: "wallet: " + (a - x) + "\ncollege: <span class='chg'>" + (b + x) + "</span>\nlog: …; college " + b + "→" + (b + x) + "; COMMIT", msg: "Step 2: credit the college; the DBMS commits.", fv: ["ok", "Worked this time — but only because nothing failed."], dv: ["ok", "Committed: both changes are permanent together."] });
+              }
+            } else {
+              var se = V.s;
+              steps.push({ f: "hostel.dat: seats = " + se, d: "hostel table: seats = " + se, msg: "Two clerks, A and B, each book one seat for a different student at the same moment." });
+              steps.push({ f: "A reads " + se + "\nB reads " + se, d: "A: SELECT … FOR UPDATE → gets the row lock, reads " + se + "\nB: asks for the same lock → <b>waits</b>", msg: "Both read the seat count." });
+              steps.push({ f: "A writes " + (se - 1) + "\nB writes " + (se - 1) + "\nhostel.dat: seats = <span class='chg'>" + (se - 1) + "</span>", d: "A writes " + (se - 1) + ", commits, releases the lock\nB now reads " + (se - 1) + ", writes " + (se - 2) + "\nhostel table: seats = <span class='chg'>" + (se - 2) + "</span>", msg: "Both write.", fv: ["bad", "Two seats were sold but the count fell by one — B's write overwrote A's (lost update)."], dv: ["ok", "Locking made B wait and read the new value: two seats sold, count down by two."] });
+            }
+            if (st) st.reset();
+          }
+          function render(i) {
+            var s = steps[i];
+            document.getElementById("fd-sides").innerHTML =
+              '<div class="fd-side"><h4>📁 Separate files</h4><div class="fd-store">' + s.f + '</div><div class="fd-verdict ' + (s.fv ? s.fv[0] : "") + '">' + (s.fv ? s.fv[1] : "") + "</div></div>" +
+              '<div class="fd-side"><h4>🗄️ DBMS</h4><div class="fd-store">' + s.d + '</div><div class="fd-verdict ' + (s.dv ? s.dv[0] : "") + '">' + (s.dv ? s.dv[1] : "") + "</div></div>";
+            document.getElementById("fd-log").innerHTML = "<b>Step " + i + ":</b> " + s.msg;
+          }
+          inputs(); build();
+          st = new CS.Stepper(document.getElementById("fd-step"), { total: function () { return steps.length - 1; }, render: render, speed: 1600 });
+          sc.addEventListener("change", function () { inputs(); build(); });
+          document.getElementById("fd-in").addEventListener("input", build);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

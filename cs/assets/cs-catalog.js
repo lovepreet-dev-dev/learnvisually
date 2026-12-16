@@ -301,8 +301,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "dbms-vs-file-system",
    "title": "DBMS vs File System",
-   "summary": "",
-   "built": false
+   "summary": "Run inconsistency, a mid-transfer crash and a lost update with files and with a DBMS, side by side.",
+   "built": true
   },
   {
    "subject": "dbms",
