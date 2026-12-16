@@ -231,8 +231,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "contiguous-memory-allocation",
    "title": "Contiguous Memory Allocation",
-   "summary": "",
-   "built": false
+   "summary": "First/next/best/worst fit on fixed and variable partitions, fragmentation and compaction (GATE 2015).",
+   "built": true
   },
   {
    "subject": "os",

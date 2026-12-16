@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contiguous Memory Allocation — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="First fit, next fit, best fit and worst fit animated on fixed and variable partitions: allocate and free processes, see internal and external fragmentation, compact memory, and check the GATE 2015 best-fit question." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/contiguous-memory-allocation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Contiguous Memory Allocation — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="First fit, next fit, best fit and worst fit animated on fixed and variable partitions: allocate and free processes, see internal and external fragmentation, compact memory, and check the GATE 2015 best-fit question." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/contiguous-memory-allocation.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contiguous Memory Allocation — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="First fit, next fit, best fit and worst fit animated on fixed and variable partitions: allocate and free processes, see internal and external fragmentation, compact memory, and check the GATE 2015 best-fit question." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216q"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .mm-a { opacity: 0; animation: mmIn .45s ease forwards; }
+      @keyframes mmIn { from { opacity: 0; } to { opacity: 1; } }
+      .mm-free { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 4 3; }
+      .mm-sys { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1; }
+      .mm-int { opacity: .35; }
+      .mm-part { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+      .mm-pick { fill: none; stroke: var(--warm); stroke-width: 3; }
+      .mm-lbl { font-size: 11px; font-weight: 700; }
+      .mm-onfill { fill: var(--c-on-fill) !important; font-size: 11px; font-weight: 700; }
+      .mm-muted { fill: var(--muted) !important; font-size: 11px; }
+      .mm-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .mm-row label, .mm-row select { max-width: 100%; }
+      .mm-row input[type=text] { width: 22em; max-width: 100%; font-family: var(--mono); }
+      .mm-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 10px 0; }
+      .mm-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .mm-res b { display: block; font-family: var(--mono); font-size: 1rem; color: var(--accent-deep); }
+      .mm-res .bad b { color: var(--danger); }
+      .mm-cmp { border-collapse: collapse; font-size: .9rem; width: 100%; }
+      .mm-cmp th, .mm-cmp td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+      .mm-cmp th { color: var(--muted); font-weight: 600; }
+      .mm-cmp tr.cur td { background: var(--accent-soft); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="contiguous-memory-allocation">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 27</div>
+        <h1>Contiguous Memory Allocation</h1>
+        <p class="page-lead">The simplest way to share RAM: give every process one unbroken block. Which free block to choose — first, best, worst or next fit — decides how much memory ends up wasted in small useless gaps.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a long bench at a wedding feast</h2>
+            <div class="cs-story">
+              <p>At a langar-style wedding lunch, guests sit on one long bench in families, and each family wants to sit <b>together</b>. As families finish and leave, empty gaps open up along the bench.</p>
+              <p>A family of 6 arrives. There are 8 free seats in total — but spread as gaps of 3, 2 and 3. Nobody fits them, even though the seats exist. That wasted space is <b>external fragmentation</b>. If instead the bench were cut into fixed sections of 8 seats and a family of 5 got a section, 3 seats in it would sit unused: <b>internal fragmentation</b>.</p>
+              <p>The usher's rule — take the <b>first</b> gap that fits, the <b>smallest</b> gap that fits, or the <b>biggest</b> one — changes how quickly the bench breaks up into useless gaps.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="mm-hero" viewBox="0 0 680 240" role="img" aria-labelledby="mm-hero-t">
+                <title id="mm-hero-t">Memory with three holes of 100, 300 and 200 KB. A 150 KB request: first fit takes the 300 hole, best fit takes the 200 hole, worst fit takes the 300 hole.</title>
+              </svg>
+              <figcaption>A 150 KB process arrives and there are holes of 100, 300 and 200 KB. <b>First fit</b> takes the first hole that is big enough; <b>best fit</b> the smallest that fits (leaves a tiny 50 KB scrap); <b>worst fit</b> the largest (leaves a big, still-useful 150 KB).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-mem">
+            <h2>Lab — Allocate, free, compact</h2>
+            <p>Write a sequence of operations: <code>A=212</code> allocates 212 KB to A, <code>-A</code> frees it, <code>compact</code> slides everything together (variable partitions only). Pick a placement algorithm and step through.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="mm-row">
+                <label>Example <select id="mm-pre" style="width:auto">
+                  <option value="g15">GATE 2015: fixed partitions, best fit</option>
+                  <option value="gal">Textbook: holes 100, 500, 200, 300, 600</option>
+                  <option value="frag">External fragmentation → compaction</option>
+                </select></label>
+                <label>Algorithm <select id="mm-alg" style="width:auto"><option value="first">First fit</option><option value="next">Next fit</option><option value="best">Best fit</option><option value="worst">Worst fit</option></select></label>
+                <label>Partitions <select id="mm-mode" style="width:auto"><option value="fixed">Fixed (one process per partition)</option><option value="var">Variable (holes split and merge)</option></select></label>
+              </div>
+              <div class="mm-row">
+                <label>Memory / holes (KB) <input type="text" id="mm-init"></label>
+                <label>Operations <input type="text" id="mm-ops"></label>
+              </div>
+              <div class="cs-scroll"><svg id="mm-svg" role="img" aria-label="Memory map"></svg></div>
+              <div class="mm-res" id="mm-res"></div>
+              <div id="mm-step"></div>
+              <div class="cs-log" id="mm-log" aria-live="polite"></div>
+              <h3 style="margin-top:18px;font-size:1rem">All four algorithms on the same input</h3>
+              <div class="cs-scroll"><table class="mm-cmp" id="mm-cmp"></table></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Contiguous</h3><p>Each process occupies one continuous range of physical addresses. Protection needs only a <b>base</b> (relocation) and a <b>limit</b> register: every address must be &lt; limit, then base is added.</p></div>
+              <div class="cs-idea"><h3>2 · Fixed partitions</h3><p>Memory is cut into partitions in advance; one process per partition. Simple, but the unused part of a partition is wasted — <b>internal fragmentation</b>. The number of partitions limits multiprogramming.</p></div>
+              <div class="cs-idea"><h3>3 · Variable partitions</h3><p>Give each process exactly what it asks for; the leftover becomes a <b>hole</b>. Freed blocks merge with neighbouring holes. Over time memory becomes many small holes — <b>external fragmentation</b>.</p></div>
+              <div class="cs-idea"><h3>4 · The four placement rules</h3><p><b>First fit</b>: first hole big enough (fast). <b>Next fit</b>: first fit starting after the last allocation. <b>Best fit</b>: smallest hole that fits (tiny leftovers). <b>Worst fit</b>: largest hole (big leftovers).</p></div>
+              <div class="cs-idea"><h3>5 · Which is best?</h3><p>Simulations show first fit and best fit beat worst fit in memory use; first fit is usually fastest. The <b>50-percent rule</b>: with first fit, for N allocated blocks about 0.5 N blocks are lost to fragmentation — one third of memory may be unusable.</p></div>
+              <div class="cs-idea"><h3>6 · Fixes</h3><p><b>Compaction</b>: move processes together to make one big hole (needs run-time relocation; costly). The real fix: <b>non-contiguous</b> allocation — paging and segmentation.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Several programs must sit in RAM at once without overlapping. Contiguous allocation is the first, simplest answer — and its fragmentation problems are why paging was invented.</div>
+              <div><b>Practical use</b>The same placement rules are used wherever variable-size pieces share a space: <code>malloc()</code> inside one process (free lists, best-fit-like bins), allocating space for files on disk, parking trucks of different lengths along a depot wall.</div>
+              <div><b>In a real system</b>Modern desktop OSes don't place whole processes contiguously in RAM — they use paging. But contiguous allocation lives on: the Linux kernel's <b>buddy allocator</b> hands out physically contiguous blocks of 2<sup>k</sup> pages and merges free buddies (see <code>/proc/buddyinfo</code>); the <b>CMA</b> area reserves contiguous memory for cameras and GPUs; glibc's <code>malloc</code> uses size-class bins and best-fit for large blocks; small embedded systems without an MMU still allocate contiguously.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Mixing up the two fragmentations.</b> Internal = wasted <i>inside</i> an allocated partition (fixed partitions, paging's last page). External = free memory <i>between</i> allocations, too scattered to use (variable partitions, segmentation).</li>
+              <li><b>"Best fit leaves the least waste overall."</b> It leaves the smallest leftover <i>per allocation</i> — many tiny useless holes. It is also slow (must scan all holes unless sorted).</li>
+              <li><b>In fixed-partition questions, splitting a partition.</b> With fixed partitions a process takes a whole partition; the leftover is internal fragmentation, not a new hole.</li>
+              <li><b>"Compaction removes internal fragmentation."</b> It only merges external holes; and it needs dynamic relocation.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Contiguous: one block per process; protection by base + limit registers.</li>
+              <li>Fixed partitions → internal fragmentation; variable partitions → external fragmentation.</li>
+              <li>First fit (fast), next fit, best fit (smallest hole), worst fit (largest hole).</li>
+              <li>Compaction merges holes; paging/segmentation avoid the problem.</li>
+              <li>50-percent rule: first fit loses ~0.5 N blocks per N allocated.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Each answer can be reproduced in the lab.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2015","q":"Six memory partitions of 200 KB, 400 KB, 600 KB, 500 KB, 300 KB and 250 KB are to be allotted to four processes of 357 KB, 210 KB, 468 KB and 491 KB, in that order. With best fit, which partitions are NOT allotted to any process?","options":["200 KB and 300 KB","200 KB and 250 KB","250 KB and 300 KB","300 KB and 400 KB"],"answer":0,"solution":["Best fit = smallest partition that fits: 357 → 400, 210 → 250, 468 → 500, 491 → 600.","Unused: <b>200 KB and 300 KB</b>. (Lab: first example; the comparison table shows first fit would fail on 491.)"]},
+ {"exam":"Practice","label":"Practice (textbook)","q":"Holes of 100, 500, 200, 300 and 600 KB (in order). Processes of 212, 417, 112 and 426 KB arrive in order. Which algorithm places all four?","options":["First fit","Best fit","Worst fit","None of them"],"answer":1,"solution":["Best fit: 212 → 300, 417 → 500, 112 → 200, 426 → 600 — all placed.","First fit puts 212 in 500 and 417 in 600 and then 426 has no hole; worst fit also fails on 426. (Lab: second example.)"]},
+ {"exam":"Practice","label":"Practice","q":"1000 KB free; A = 300, B = 200, C = 300 are loaded, then B is freed. A request for 250 KB fails although 400 KB is free. This is","options":["internal fragmentation","external fragmentation","thrashing","Belady's anomaly"],"answer":1,"solution":["Free memory exists but in pieces of 200 and 200 — none big enough: <b>external</b> fragmentation. Compaction joins them into one 400 KB hole (Lab: third example)."]},
+ {"exam":"Practice","label":"Practice","q":"Fixed partitions of 100 KB each; a 70 KB process is loaded into one. The 30 KB left over is","options":["external fragmentation","internal fragmentation","a hole that another process can use","swap space"],"answer":1,"solution":["The space is inside the allocated partition and can't be given to anyone else: <b>internal</b> fragmentation."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which placement strategy allocates the smallest free block that is large enough?","options":["First fit","Best fit","Worst fit","Next fit"],"answer":1,"solution":["<b>Best fit</b>."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Compaction is used to reduce","options":["internal fragmentation","external fragmentation","page faults","context switches"],"answer":1,"solution":["It slides allocated blocks together so the scattered holes merge into one."]},
+ {"exam":"Practice","label":"Practice","q":"According to the 50-percent rule (first fit), if N blocks are allocated, about how many blocks are lost to fragmentation?","options":["N/4","N/2","N","2N"],"answer":1,"solution":["About 0.5 N — so roughly one third of memory may be unusable."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var H = [["OS", 60, "sys"], ["100", 100, "free"], ["P1", 90, "used"], ["300", 300, "free"], ["P2", 70, "used"], ["200", 200, "free"]], x = 10, sc = 0.78, pos = {}, g = "";
+            H.forEach(function (h, i) {
+              var w = h[1] * sc;
+              g += '<rect x="' + x + '" y="30" width="' + w + '" height="46" rx="4" class="' + (h[2] === "free" ? "mm-free" : h[2] === "sys" ? "mm-sys" : "sch-c" + (i % 3)) + '"/>' +
+                '<text x="' + (x + w / 2) + '" y="58" text-anchor="middle" class="' + (h[2] === "used" ? "mm-onfill" : "mm-lbl") + '">' + (h[2] === "free" ? h[0] + " KB hole" : h[0]) + "</text>";
+              pos[h[0]] = [x, w]; x += w;
+            });
+            [["first fit", "300", "#c"], ["best fit", "200", "#b"], ["worst fit", "300", "#w"]].forEach(function (f, i) {
+              var p = pos[f[1]], y = 110 + i * 40, tx = p[0] + p[1] / 2;
+              g += '<g class="mm-a" style="animation-delay:' + (0.5 + i * 1.0).toFixed(1) + 's"><text x="10" y="' + (y + 4) + '" style="font-weight:700">' + f[0] + '</text><line x1="90" y1="' + y + '" x2="' + tx + '" y2="' + y + '" stroke="var(--warm)" stroke-width="2"/><line x1="' + tx + '" y1="' + y + '" x2="' + tx + '" y2="80" stroke="var(--warm)" stroke-width="2" stroke-dasharray="3 3"/>' +
+                '<text x="' + (tx + 8) + '" y="' + (y + 4) + '" class="mm-muted">150 KB goes into the ' + f[1] + " KB hole → leaves " + (Number(f[1]) - 150) + " KB</text></g>";
+            });
+            document.getElementById("mm-hero").innerHTML += g;
+          })();
+
+          /* segs: [{start,size,own:null|name, fixed:bool, sys:bool}]; ops: [{t:"a",n,s}|{t:"f",n}|{t:"c"}]; algo: first|next|best|worst; mode: fixed|var */
+function memSim(init, ops, algo, mode) {
+  var segs = init.map(function (x) { return Object.assign({}, x); }), steps = [], ptr = 0;
+  function snap() { return segs.map(function (x) { return Object.assign({}, x); }); }
+  function merge() { for (var i = 0; i + 1 < segs.length;) { if (!segs[i].own && !segs[i].sys && !segs[i + 1].own && !segs[i + 1].sys && mode === "var") { segs[i].size += segs[i + 1].size; segs.splice(i + 1, 1); } else i++; } }
+  ops.forEach(function (op) {
+    var info = { op: op };
+    if (op.t === "a") {
+      var cand = []; segs.forEach(function (x, i) { if (!x.own && !x.sys && x.size >= op.s) cand.push(i); });
+      info.cand = cand.map(function (i) { return { start: segs[i].start, size: segs[i].size }; });
+      var pick = -1;
+      if (cand.length) {
+        if (algo === "first") pick = cand[0];
+        else if (algo === "best") pick = cand.reduce(function (a, b) { return segs[b].size < segs[a].size ? b : a; });
+        else if (algo === "worst") pick = cand.reduce(function (a, b) { return segs[b].size > segs[a].size ? b : a; });
+        else { var after = cand.filter(function (i) { return segs[i].start >= ptr; }); pick = after.length ? after[0] : cand[0]; }
+      }
+      if (pick < 0) { info.fail = true; var free = segs.filter(function (x) { return !x.own && !x.sys; }); info.totalFree = free.reduce(function (a, x) { return a + x.size; }, 0); info.largest = free.reduce(function (a, x) { return Math.max(a, x.size); }, 0); }
+      else {
+        var h = segs[pick]; info.hole = { start: h.start, size: h.size };
+        if (mode === "fixed" || h.size === op.s) { h.own = op.n; h.req = op.s; }
+        else { segs.splice(pick + 1, 0, { start: h.start + op.s, size: h.size - op.s, own: null }); h.size = op.s; h.own = op.n; h.req = op.s; }
+        ptr = h.start + h.size;
+      }
+    } else if (op.t === "f") {
+      var k = segs.findIndex(function (x) { return x.own === op.n; });
+      if (k < 0) info.miss = true; else { segs[k].own = null; segs[k].req = 0; merge(); }
+    } else if (op.t === "c" && mode === "var") {
+      var used = segs.filter(function (x) { return x.own || x.sys; }), total = segs.reduce(function (a, x) { return a + x.size; }, 0), base = segs[0].start, pos = base, out = [];
+      used.forEach(function (x) { out.push(Object.assign({}, x, { start: pos })); pos += x.size; });
+      if (pos < base + total) out.push({ start: pos, size: base + total - pos, own: null });
+      segs = out; ptr = 0;
+    }
+    info.segs = snap(); steps.push(info);
+  });
+  return steps;
+}
+
+
+          var PRE = {
+            g15: { mode: "fixed", alg: "best", init: "200 400 600 500 300 250", ops: "P1=357 P2=210 P3=468 P4=491" },
+            gal: { mode: "var", alg: "first", init: "holes: 100 500 200 300 600", ops: "P1=212 P2=417 P3=112 P4=426" },
+            frag: { mode: "var", alg: "first", init: "1000", ops: "A=300 B=200 C=300 -B D=250 compact D=250" }
+          };
+          var initIn = document.getElementById("mm-init"), opsIn = document.getElementById("mm-ops"), algSel = document.getElementById("mm-alg"), modeSel = document.getElementById("mm-mode");
+          var init, ops, steps, st = null, colors = {};
+          function parseInit() {
+            var t = initIn.value.trim(), holes = /^holes\s*:/i.test(t), nums = (t.replace(/^holes\s*:/i, "").match(/\d+/g) || []).map(Number).filter(function (x) { return x > 0; }).slice(0, 10), s = 0, out = [];
+            if (!nums.length) nums = [1000];
+            if (holes) nums.forEach(function (x) { out.push({ start: s, size: 30, sys: true, own: null }); s += 30; out.push({ start: s, size: x, own: null }); s += x; });
+            else if (modeSel.value === "fixed") nums.forEach(function (x) { out.push({ start: s, size: x, own: null }); s += x; });
+            else { var tot = nums.reduce(function (a, b) { return a + b; }, 0); out.push({ start: 0, size: tot, own: null }); }
+            return out;
+          }
+          function parseOps() {
+            return opsIn.value.trim().split(/[\s,]+/).map(function (t) {
+              var m;
+              if ((m = /^([A-Za-z]\w{0,3})=(\d+)$/.exec(t))) return { t: "a", n: m[1], s: Number(m[2]) };
+              if ((m = /^-([A-Za-z]\w{0,3})$/.exec(t))) return { t: "f", n: m[1] };
+              if (/^compact$/i.test(t)) return { t: "c" };
+              return null;
+            }).filter(Boolean).slice(0, 16);
+          }
+          function recompute() {
+            init = parseInit(); ops = parseOps(); colors = {}; var ci = 0;
+            ops.forEach(function (o) { if (o.t === "a" && colors[o.n] == null) colors[o.n] = ci++ % 6; });
+            steps = memSim(init, ops, algSel.value, modeSel.value);
+            var names = { first: "First fit", next: "Next fit", best: "Best fit", worst: "Worst fit" };
+            document.getElementById("mm-cmp").innerHTML = "<tr><th>Algorithm</th><th>Placement (process → hole/partition size)</th><th>Failed</th>" + (modeSel.value === "fixed" ? "<th>Internal fragmentation</th>" : "<th>Holes at the end</th>") + "</tr>" +
+              ["first", "next", "best", "worst"].map(function (a) {
+                var r = memSim(init, ops, a, modeSel.value), last = r.length ? r[r.length - 1].segs : init;
+                var place = r.filter(function (x) { return x.op.t === "a"; }).map(function (x) { return esc(x.op.n) + "→" + (x.fail ? "✕" : x.hole.size); }).join(", ");
+                var fails = r.filter(function (x) { return x.fail; }).map(function (x) { return esc(x.op.n); }).join(", ") || "none";
+                var extra = modeSel.value === "fixed" ? last.filter(function (x) { return x.own; }).reduce(function (a, x) { return a + x.size - x.req; }, 0) + " KB" : last.filter(function (x) { return !x.own && !x.sys; }).map(function (x) { return x.size; }).join(", ");
+                return '<tr class="' + (a === algSel.value ? "cur" : "") + '"><td>' + names[a] + "</td><td>" + place + "</td><td>" + fails + "</td><td>" + extra + "</td></tr>";
+              }).join("");
+            if (st) st.reset();
+          }
+          function draw(segs, pick) {
+            var total = segs.reduce(function (a, x) { return a + x.size; }, 0), W = 660, sc = (W - 20) / total, H = 92, g = "", x0 = 10;
+            segs.forEach(function (s) {
+              var x = x0 + s.start * sc - segs[0].start * sc, w = Math.max(1, s.size * sc);
+              if (s.sys) g += '<rect x="' + x + '" y="10" width="' + w + '" height="46" class="mm-sys"/>';
+              else if (!s.own) { g += '<rect x="' + x + '" y="10" width="' + w + '" height="46" rx="3" class="mm-free"/>'; if (w > 34) g += '<text x="' + (x + w / 2) + '" y="38" text-anchor="middle" class="mm-muted">' + s.size + "</text>"; }
+              else {
+                var used = modeSel.value === "fixed" ? Math.max(1, s.req * sc) : w;
+                g += '<rect x="' + x + '" y="10" width="' + used + '" height="46" rx="3" class="sch-c' + colors[s.own] + '"/>';
+                if (used < w) g += '<rect x="' + (x + used) + '" y="10" width="' + (w - used) + '" height="46" class="sch-c' + colors[s.own] + ' mm-int"/>';
+                if (w > 30) g += '<text x="' + (x + used / 2) + '" y="30" text-anchor="middle" class="mm-onfill">' + esc(s.own) + '</text><text x="' + (x + used / 2) + '" y="46" text-anchor="middle" class="mm-onfill">' + s.req + "</text>";
+              }
+              if (modeSel.value === "fixed" && !s.sys) g += '<rect x="' + x + '" y="10" width="' + w + '" height="46" class="mm-part"/><text x="' + (x + w / 2) + '" y="72" text-anchor="middle" class="mm-muted">' + s.size + "</text>";
+              if (pick && pick.start === s.start) g += '<rect x="' + (x - 1) + '" y="8" width="' + (w + 2) + '" height="50" class="mm-pick"/>';
+            });
+            g += '<text x="10" y="' + (H - 2) + '" class="mm-muted">0</text><text x="' + (W - 10) + '" y="' + (H - 2) + '" text-anchor="end" class="mm-muted">' + total + " KB</text>";
+            var svg = document.getElementById("mm-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          function render(i) {
+            var segs = i === 0 ? init : steps[i - 1].segs, info = i > 0 ? steps[i - 1] : null;
+            draw(segs, info && info.hole ? segs.filter(function (s) { return s.own === info.op.n; })[0] : null);
+            var free = segs.filter(function (x) { return !x.own && !x.sys; }), totalFree = free.reduce(function (a, x) { return a + x.size; }, 0), largest = free.reduce(function (a, x) { return Math.max(a, x.size); }, 0);
+            var intern = modeSel.value === "fixed" ? segs.filter(function (x) { return x.own; }).reduce(function (a, x) { return a + x.size - x.req; }, 0) : 0;
+            document.getElementById("mm-res").innerHTML = "<div>Free memory<b>" + totalFree + " KB</b></div><div>Largest hole<b>" + largest + " KB</b></div><div>Number of holes<b>" + free.length + "</b></div>" + (modeSel.value === "fixed" ? '<div class="' + (intern ? "bad" : "") + '">Internal fragmentation<b>' + intern + " KB</b></div>" : "");
+            var log = document.getElementById("mm-log");
+            if (!info) { log.innerHTML = "Memory before any operation. " + (modeSel.value === "fixed" ? "Fixed partitions: a process takes a whole partition." : "Variable partitions: a process takes exactly its size; the rest of the hole stays free.") + " Press <b>Step ▸</b>."; return; }
+            var o = info.op, m;
+            if (o.t === "a") {
+              var cands = info.cand.map(function (c) { return c.size; }).join(", ");
+              m = "<b>" + esc(o.n) + " needs " + o.s + " KB.</b> " + (cands ? "Free " + (modeSel.value === "fixed" ? "partitions" : "holes") + " big enough: " + cands + ". " : "") +
+                (info.fail ? '<span class="ps-bad">Nothing fits — ' + esc(o.n) + " must wait.</span>" + (modeSel.value === "var" && info.totalFree >= o.s ? " Yet " + info.totalFree + " KB is free in total (largest hole " + info.largest + " KB): <b>external fragmentation</b>." : "")
+                  : { first: "First fit takes the first one", next: "Next fit continues from the last allocation", best: "Best fit takes the smallest", worst: "Worst fit takes the largest" }[algSel.value] + ": the " + info.hole.size + " KB " + (modeSel.value === "fixed" ? "partition (wasting " + (info.hole.size - o.s) + " KB inside it)." : "hole (" + (info.hole.size - o.s) + " KB stays free)."));
+            } else if (o.t === "f") m = info.miss ? esc(o.n) + " is not in memory." : "<b>" + esc(o.n) + " finishes</b> — its block becomes free" + (modeSel.value === "var" ? " and merges with neighbouring holes." : ".");
+            else m = modeSel.value === "var" ? "<b>Compaction:</b> all processes slide to the bottom of memory; the holes merge into one." : "Compaction applies to variable partitions only.";
+            log.innerHTML = "<b>Step " + i + ":</b> " + m;
+          }
+          function load(k) { var p = PRE[k]; modeSel.value = p.mode; algSel.value = p.alg; initIn.value = p.init; opsIn.value = p.ops; recompute(); }
+          load("g15");
+          st = new CS.Stepper(document.getElementById("mm-step"), { total: function () { return steps.length; }, render: render, speed: 1300 });
+          document.getElementById("mm-pre").addEventListener("change", function () { load(this.value); });
+          [algSel, modeSel].forEach(function (e) { e.addEventListener("change", recompute); });
+          [initIn, opsIn].forEach(function (e) { e.addEventListener("input", recompute); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
