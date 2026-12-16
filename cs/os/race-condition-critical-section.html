@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Race Condition &amp; Critical Section — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Why x++ is not safe: drive two processes step by step on a shared variable, then let the explorer try every interleaving to find all possible final values — including the GATE 2013 semaphore question." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/race-condition-critical-section.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Race Condition &amp; Critical Section — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Why x++ is not safe: drive two processes step by step on a shared variable, then let the explorer try every interleaving to find all possible final values — including the GATE 2013 semaphore question." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/race-condition-critical-section.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Race Condition &amp; Critical Section — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Why x++ is not safe: drive two processes step by step on a shared variable, then let the explorer try every interleaving to find all possible final values — including the GATE 2013 semaphore question." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216e" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216f"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .rc-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .rc-row label { max-width: 100%; }
+      .rc-row select { max-width: 100%; }
+      .rc-in { border-collapse: collapse; font-size: .9rem; }
+      .rc-in td, .rc-in th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: center; }
+      .rc-in th { color: var(--muted); font-weight: 600; }
+      .rc-drive { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+      .rc-drive .cs-btn[disabled] { opacity: .45; cursor: not-allowed; }
+      .rc-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+      .rc-mem { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+      .rc-line { fill: var(--muted) !important; font-family: var(--mono) !important; font-size: 12px; }
+      .rc-next { fill: var(--accent-deep) !important; font-weight: 700; }
+      .rc-hl { fill: var(--warm-soft); }
+      .rc-big { font-family: var(--mono) !important; font-size: 22px; font-weight: 700; fill: var(--accent-deep) !important; }
+      .rc-small { fill: var(--muted) !important; font-size: 11px; }
+      .rc-title { font-weight: 700; font-size: 13px; }
+      .rc-blocked { fill: var(--danger) !important; font-size: 11px; font-weight: 700; }
+      .rc-donec { fill: var(--ok) !important; font-size: 11px; font-weight: 700; }
+      .rc-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+      .rc-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .rc-res b { display: block; font-family: var(--mono); font-size: 1.05rem; color: var(--accent-deep); }
+      .rc-res .bad b { color: var(--danger); } .rc-res .ok b { color: var(--ok); }
+      .rc-bars { display: grid; gap: 4px; margin: 8px 0 12px; font-size: .85rem; }
+      .rc-bar { display: grid; grid-template-columns: 70px 1fr 90px; gap: 8px; align-items: center; }
+      .rc-bar span:nth-child(2) { height: 12px; border-radius: 6px; background: var(--accent); min-width: 3px; }
+      .rc-bar.serial span:nth-child(2) { background: var(--ok); }
+      .rc-bar span:first-child { font-family: var(--mono); text-align: right; }
+      .rc-bar span:last-child { color: var(--muted); }
+      .rc-seq { font-family: var(--mono); font-size: .85rem; word-break: break-all; color: var(--muted); }
+      /* hero animation: rows appear one after another */
+      .rc-a { opacity: 0; animation: rcIn .5s ease forwards; }
+      @keyframes rcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      .rc-lost { fill: var(--danger) !important; font-weight: 700; }
+      .rc-p1 { fill: var(--c-a); } .rc-p2 { fill: var(--c-b); }
+      .rc-onfill { fill: var(--c-on-fill) !important; font-size: 12px; font-weight: 700; }
+      .rc-struct { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .rc-struct td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: top; }
+      .rc-struct td:first-child { font-family: var(--mono); white-space: nowrap; color: var(--accent-deep); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="race-condition-critical-section">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 16</div>
+        <h1>Race Condition &amp; Critical Section</h1>
+        <p class="page-lead">Two processes each change one shared number, and the answer comes out wrong — not every time, only sometimes. Here you will see exactly why, and try every possible order yourself.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a joint bank account</h2>
+            <div class="cs-story">
+              <p>Riya and her father share one account with <b>₹10,000</b>. At the same moment, Riya withdraws ₹1,000 at an ATM in Pune and her father deposits ₹2,000 at the branch in Ludhiana.</p>
+              <p>Each machine does three small things: <b>read</b> the balance, <b>work out</b> the new balance, <b>write</b> it back. The ATM reads ₹10,000 and works out ₹9,000. Before it writes, the branch also reads ₹10,000, works out ₹12,000 and writes it. Then the ATM writes its ₹9,000.</p>
+              <p>The balance should be <b>₹11,000</b>. It is ₹9,000 — the deposit has vanished. Had the writes happened the other way round, it would be ₹12,000. The result depends on <i>who was a little faster</i>. That is a <b>race condition</b>, and the read-work-write code is the <b>critical section</b> that must not be shared.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="rc-hero" viewBox="0 0 680 330" role="img" aria-labelledby="rc-hero-t">
+                <title id="rc-hero-t">Shared A = 7. P1 reads 7 and computes 8 but is preempted. P2 reads 7, computes 6 and writes 6. P1 resumes and writes 8. Final A = 8 instead of 7: P2's update is lost.</title>
+              </svg>
+              <figcaption>The example from the notes: A = 7, P1 does A = A + 1, P2 does A = A − 1. The right answer is 7. Because P1 was preempted between "compute" and "write", P2's work is overwritten and A ends as 8.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-race">
+            <h2>Lab — Be the scheduler</h2>
+            <p>Each process runs <code>x = x + k</code> as three machine steps: <b>R = x</b> (load into its own register), <b>R = R + k</b>, <b>x = R</b> (store). You decide which process gets the CPU for each step. Then press <b>Try every order</b> to let the computer explore all possible interleavings.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="rc-row">
+                <label>Example <select id="rc-pre" style="width:auto">
+                  <option value="nb">Notes: A = 7, P1 +1, P2 −1</option>
+                  <option value="pc">Producer–consumer: count = 4, +1 / −1</option>
+                  <option value="g13">GATE 2013: W, X +1; Y, Z −2; semaphore S = 2</option>
+                  <option value="loop">Two threads, count++ five times each</option>
+                </select></label>
+                <label>Start value x <input type="number" id="rc-x0" value="7" min="-99" max="99" style="width:5em"></label>
+                <label>Protection <select id="rc-prot" style="width:auto">
+                  <option value="none">None (race possible)</option>
+                  <option value="1">Mutex (binary semaphore, S = 1)</option>
+                  <option value="2">Counting semaphore, S = 2</option>
+                  <option value="3">Counting semaphore, S = 3</option>
+                </select></label>
+                <button type="button" class="cs-btn" id="rc-add">+ Process</button>
+              </div>
+              <div class="cs-scroll"><table class="rc-in" id="rc-in"></table></div>
+              <div class="cs-scroll"><svg id="rc-svg" role="img" aria-label="Processes, registers and shared memory"></svg></div>
+              <div class="rc-drive" id="rc-drive"></div>
+              <div id="rc-step"></div>
+              <div class="cs-log" id="rc-log" aria-live="polite"></div>
+              <h3 style="margin-top:20px">Every possible order</h3>
+              <div class="rc-row">
+                <button type="button" class="cs-btn" id="rc-explore">Try every order</button>
+                <button type="button" class="cs-btn" id="rc-lmax" disabled>Replay an order giving the maximum</button>
+                <button type="button" class="cs-btn" id="rc-lmin" disabled>Replay an order giving the minimum</button>
+              </div>
+              <div id="rc-out"><p class="rc-small" style="margin:0">Not explored yet.</p></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Shared data</h3><p>Processes (or threads) that cooperate often share a variable, a file, a buffer or a table. Sharing is useful — it is how they talk to each other.</p></div>
+              <div class="cs-idea"><h3>2 · Critical section</h3><p>The <b>critical section (CS)</b> is the part of a program that reads or writes that shared data. The shared thing itself is the "resource"; the code that touches it is the CS.</p></div>
+              <div class="cs-idea"><h3>3 · One line ≠ one step</h3><p><code>count++</code> looks like one action but the CPU does three: <b>load</b>, <b>add</b>, <b>store</b>. A timer interrupt can arrive between any two of them.</p></div>
+              <div class="cs-idea"><h3>4 · Race condition</h3><p>When the final result <b>depends on the order</b> in which steps of different processes happen, we have a race condition. It is a bug even if it shows up once in a million runs.</p></div>
+              <div class="cs-idea"><h3>5 · Lost update</h3><p>The usual symptom: two processes read the same old value, and the second write wipes out the first. In the lab, the "maximum" and "minimum" orders are exactly such lost updates.</p></div>
+              <div class="cs-idea"><h3>6 · The cure</h3><p>Let only one process be inside the CS at a time — <b>mutual exclusion</b>. With protection = mutex in the lab, every order gives the same correct answer.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">The shape of every process (notes p.40)</h3>
+            <div class="cs-scroll">
+              <table class="rc-struct">
+                <tr><td>initial section</td><td>uses only private data</td></tr>
+                <tr><td>entry section</td><td>asks permission to enter the CS (lock, semaphore wait, Peterson's loop…)</td></tr>
+                <tr><td>critical section</td><td>reads / writes the shared data</td></tr>
+                <tr><td>exit section</td><td>announces "I have left" so another process may enter</td></tr>
+                <tr><td>remainder section</td><td>everything else</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">What a correct solution must guarantee</h3>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>Mutual exclusion</h3><p>If one process is in its CS, no other process may be in the same CS. <i>Bathroom: only one person inside.</i></p></div>
+              <div class="cs-idea"><h3>Progress</h3><p>If the CS is empty and someone wants in, the decision cannot be postponed forever, and a process that is not interested must not block the others. <i>An empty bathroom is never kept locked.</i></p></div>
+              <div class="cs-idea"><h3>Bounded waiting</h3><p>After a process asks to enter, others can go ahead of it only a limited number of times. <i>Nobody is overtaken in the queue forever.</i></p></div>
+            </div>
+            <p style="margin-top:14px">The next topics test real solutions against these three: lock variable, strict alternation, flags, Peterson, test-and-set and semaphores.</p>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Every modern program runs many threads on many cores. Without protecting critical sections, bank balances, seat counts and stock levels silently go wrong — and the bug is hard to reproduce.</div>
+              <div><b>Practical use</b>When 10 lakh people try to book Tatkal tickets, the "seats left" counter is a critical section; if two bookings read "1 seat left" together, the same berth is sold twice. Databases prevent this with locks and transactions (see DBMS concurrency).</div>
+              <div><b>In a real system</b>The Linux kernel protects shared data with spinlocks, mutexes and <code>atomic_t</code> (a single locked CPU instruction for <code>count++</code>). Java has <code>synchronized</code> and <code>AtomicInteger</code>; C++ <code>std::mutex</code> and <code>std::atomic</code>. Tools such as ThreadSanitizer find races. Real races have done real harm: a race in the Therac-25 radiation machine's software contributed to fatal overdoses (1985–87), and one in an alarm system helped the 2003 North American blackout spread.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Final value 6 in the A = 7 example.</b> The notebook wrote "P1 write(A) = 6". P1 writes what is already in its register (8), so A = 8 and P2's update is lost. (If P2 is the one preempted after reading, the answer is 6.) The lab's explorer shows all three possible results: 6, 7, 8.</li>
+              <li><b>"count++ is one instruction, so it is safe."</b> It compiles to load–add–store. Only special atomic instructions (or a lock) make it indivisible.</li>
+              <li><b>"Races need two CPUs."</b> One CPU is enough: a timer interrupt and a context switch between load and store produce the same lost update.</li>
+              <li><b>"Bounded waiting is optional."</b> The notebook called it "desirable, not mandatory". Standard textbooks (Galvin) require all three: mutual exclusion, progress and bounded waiting.</li>
+              <li><b>Bounded waiting = "the first process may not re-enter".</b> It may re-enter — just not unboundedly many times while someone else waits.</li>
+              <li><b>"Reading shared data together is a race."</b> Only when at least one of them writes. Many readers with no writer are safe.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Critical section = code that touches shared data.</li>
+              <li>Race condition = final result depends on the order of execution.</li>
+              <li><code>x++</code> = load, add, store — a preemption in between loses an update.</li>
+              <li>Two processes +1 / −1 on A = 7 can give 6, 7 or 8.</li>
+              <li>Structure: entry → CS → exit → remainder.</li>
+              <li>A solution needs mutual exclusion, progress and bounded waiting.</li>
+              <li>A semaphore with S &gt; 1 lets several processes in together — races are possible again (GATE 2013).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Every numerical answer below was checked by trying all interleavings (the same explorer as in the lab).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2013","q":"A shared variable x, initialized to zero, is operated on by four concurrent processes W, X, Y, Z. Each of W and X reads x from memory, increments it by one, stores it to memory and terminates. Each of Y and Z reads x, decrements it by two, stores it and terminates. Each process invokes P (wait) on a counting semaphore S before reading x and V (signal) on S after storing x. S is initialized to two. What is the maximum possible value of x after all processes complete?","options":["−2","−1","1","2"],"answer":3,"solution":["S = 2 lets two processes be inside at the same time, so updates can be lost.","W does P(S) and reads x = 0 (its register will hold 1). Y runs completely: x = −2. Z runs completely: x = −4. W now stores 1 — both decrements are lost.","X then reads 1 and stores <b>2</b>. No order gives more (checked over all interleavings). Load the GATE 2013 example in the lab and press <i>Replay an order giving the maximum</i>."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Shared A = 7. P1: R1 = A; R1 = R1 + 1; A = R1. P2: R2 = A; R2 = R2 − 1; A = R2. P1 is preempted after its second step, P2 runs to completion, then P1 finishes. Final value of A?","options":["6","7","8","9"],"answer":2,"solution":["P1's register holds 8 when it is preempted. P2 reads 7, writes 6.","P1 resumes and writes its register: A = <b>8</b>. P2's update is lost. (The notebook's \"6\" was a slip.)"]},
+ {"exam":"Practice","label":"Practice","q":"In the same A = 7 example, which set contains every final value that some interleaving can produce?","options":["{7}","{6, 8}","{6, 7, 8}","{5, 6, 7, 8, 9}"],"answer":2,"solution":["Serial orders give 7; P2's update lost gives 8; P1's update lost gives 6.","The lab's explorer lists exactly 6, 7 and 8 over all 20 step orders."]},
+ {"exam":"Practice","label":"Practice","q":"Two threads each run count++ five times on a shared count = 0 with no synchronization (count++ = load, add, store). What is the smallest possible final value?","options":["0","1","2","5"],"answer":2,"solution":["Trick order: T1 loads 0 and stops. T2 does 4 full increments (count = 4). T1 stores 1. T2 loads 1 and stops. T1 does its last 4 increments (count = 5). T2 stores 2.","So the minimum is <b>2</b> (the explorer confirms 2 … 10 are all possible)."]},
+ {"exam":"Practice","label":"Practice","q":"In the GATE 2013 setup, if S is initialized to 1 instead of 2, the possible final values of x are","options":["only −2","−2 and 2","from −4 to 2","only 0"],"answer":0,"solution":["S = 1 is a mutex: read–change–store of one process can never overlap another's, so the result is always 0 + 1 + 1 − 2 − 2 = <b>−2</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A situation where several processes access and manipulate shared data concurrently and the outcome depends on the order of access is called","options":["deadlock","race condition","starvation","thrashing"],"answer":1,"solution":["That is the definition of a <b>race condition</b>."]},
+ {"exam":"Practice","label":"UGC NET style","q":"The segment of code in which a process may change common variables, update a table or write a file is called its","options":["entry section","critical section","remainder section","exit section"],"answer":1,"solution":["The <b>critical section</b>. The entry section asks permission to enter it; the exit section announces leaving."]},
+ {"exam":"Practice","label":"Practice","q":"Which of these is NOT a requirement of a critical-section solution?","options":["Mutual exclusion","Progress","Bounded waiting","Processes must enter in strict alternation"],"answer":3,"solution":["Strict alternation is actually a flaw (it breaks progress — see the next topic). The three requirements are mutual exclusion, progress and bounded waiting."]},
+ {"exam":"Practice","label":"Practice","q":"The CS is empty, P1 wants to enter, but P1 must wait because P2 (which is busy in its remainder section) has not taken its turn. Which requirement is violated?","options":["Mutual exclusion","Progress","Bounded waiting","None"],"answer":1,"solution":["A process that is not interested (P2) is blocking entry to an empty CS — that violates <b>progress</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Producer and consumer share count = 4. The producer's count = count + 1 and the consumer's count = count − 1 run concurrently, each as load–change–store. Which final values are possible?","options":["only 4","3 or 5 only","3, 4 or 5","4 or 5 only"],"answer":2,"solution":["Serial orders give 4; a lost consumer update gives 5; a lost producer update gives 3. Load the producer–consumer example and press <i>Try every order</i>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero: the notes' A = 7 example as an animated sequence ---------- */
+          (function () {
+            var rows = [
+              [0, "R1 = A", "R1 = 7", 7], [0, "R1 = R1 + 1", "R1 = 8", 7], [-1, "⏸ timer interrupt — P1 preempted", "", 7],
+              [1, "R2 = A", "R2 = 7", 7], [1, "R2 = R2 − 1", "R2 = 6", 7], [1, "A = R2", "", 6], [0, "A = R1", "", 8]
+            ];
+            var g = '<text x="20" y="22" class="rc-title">P1  (A = A + 1)</text><text x="250" y="22" class="rc-title">P2  (A = A − 1)</text><text x="560" y="22" class="rc-title">shared A</text>';
+            rows.forEach(function (r, i) {
+              var y = 40 + i * 36, d = (0.3 + i * 0.9).toFixed(1);
+              g += '<g class="rc-a" style="animation-delay:' + d + 's">';
+              if (r[0] < 0) g += '<text x="120" y="' + (y + 18) + '" class="rc-small" style="font-size:12px">' + r[1] + "</text>";
+              else {
+                var x = r[0] === 0 ? 20 : 250;
+                g += '<rect x="' + x + '" y="' + y + '" width="200" height="28" rx="6" class="' + (r[0] === 0 ? "rc-p1" : "rc-p2") + '"/>' +
+                  '<text x="' + (x + 10) + '" y="' + (y + 19) + '" class="rc-onfill">' + (i + 1 - (i > 2 ? 1 : 0)) + ". " + r[1] + (r[2] ? "   → " + r[2] : "") + "</text>";
+              }
+              g += '<rect x="560" y="' + y + '" width="90" height="28" rx="6" class="rc-mem"/><text x="605" y="' + (y + 20) + '" text-anchor="middle" class="' + (i === 6 ? "rc-lost" : "") + '" style="font-family:var(--mono);font-weight:700">' + r[3] + "</text></g>";
+            });
+            g += '<g class="rc-a" style="animation-delay:6.8s"><text x="20" y="312" class="rc-lost" style="font-size:14px">Final A = 8, but it should be 7 — P2\'s write was overwritten (lost update).</text></g>';
+            document.getElementById("rc-hero").innerHTML += g;
+          })();
+
+          /* ---------- engine: interleaving of load / change / store (optionally inside P(S) … V(S)) ---------- */
+          function makeEngine(procs, x0, S) {
+            var sem = S != null, STEPS = sem ? ["P", "read", "calc", "write", "V"] : ["read", "calc", "write"];
+            function init() { return { x: x0, s: sem ? S : null, p: procs.map(function () { return { it: 0, st: 0, reg: null }; }) }; }
+            function done(st, i) { return st.p[i].it >= procs[i].r; }
+            function enabled(st, i) { if (done(st, i)) return false; return !(STEPS[st.p[i].st] === "P" && st.s <= 0); }
+            function apply(st, i) {
+              var n = { x: st.x, s: st.s, p: st.p.map(function (q) { return { it: q.it, st: q.st, reg: q.reg }; }) }, q = n.p[i], kind = STEPS[q.st];
+              if (kind === "P") n.s--; else if (kind === "V") n.s++;
+              else if (kind === "read") q.reg = n.x; else if (kind === "calc") q.reg = q.reg + procs[i].k; else if (kind === "write") n.x = q.reg;
+              q.st++; if (q.st >= STEPS.length) { q.st = 0; q.it++; q.reg = null; }
+              return { st: n, kind: kind };
+            }
+            function key(st) { return st.x + "|" + st.s + "|" + st.p.map(function (q) { return q.it + "," + q.st + "," + q.reg; }).join(";"); }
+            function explore(budget) {
+              var memo = {}, nodes = 0, over = false;
+              function go(st) {
+                var k = key(st); if (memo[k]) return memo[k];
+                if (++nodes > budget) { over = true; throw new Error("budget"); }
+                var res = null;
+                for (var i = 0; i < procs.length; i++) {
+                  if (!enabled(st, i)) continue;
+                  var r = go(apply(st, i).st);
+                  if (!res) res = { vals: {}, min: r.min, max: r.max, minP: i, maxP: i, ways: 0 };
+                  Object.keys(r.vals).forEach(function (v) { res.vals[v] = (res.vals[v] || 0) + r.vals[v]; });
+                  res.ways += r.ways;
+                  if (r.min < res.min) { res.min = r.min; res.minP = i; }
+                  if (r.max > res.max) { res.max = r.max; res.maxP = i; }
+                }
+                if (!res) { var v = {}; v[st.x] = 1; res = { vals: v, min: st.x, max: st.x, minP: -1, maxP: -1, ways: 1 }; }
+                memo[k] = res; return res;
+              }
+              var root;
+              try { root = go(init()); } catch (e) { if (over) return null; throw e; }
+              function path(which) { var st = init(), out = []; for (;;) { var r = memo[key(st)], p = which === "max" ? r.maxP : r.minP; if (p < 0) return out; out.push(p); st = apply(st, p).st; } }
+              return { root: root, nodes: nodes, maxPath: path("max"), minPath: path("min") };
+            }
+            return { STEPS: STEPS, sem: sem, init: init, enabled: enabled, apply: apply, done: done, explore: explore };
+          }
+
+          /* ---------- lab state ---------- */
+          var PRESETS = {
+            nb: { x0: 7, prot: "none", procs: [{ n: "P1", k: 1, r: 1 }, { n: "P2", k: -1, r: 1 }] },
+            pc: { x0: 4, prot: "none", procs: [{ n: "Producer", k: 1, r: 1 }, { n: "Consumer", k: -1, r: 1 }] },
+            g13: { x0: 0, prot: "2", procs: [{ n: "W", k: 1, r: 1 }, { n: "X", k: 1, r: 1 }, { n: "Y", k: -2, r: 1 }, { n: "Z", k: -2, r: 1 }] },
+            loop: { x0: 0, prot: "none", procs: [{ n: "T1", k: 1, r: 5 }, { n: "T2", k: 1, r: 5 }] }
+          };
+          var procs, x0, eng, sched = [], states = [], ex = null;
+          var prot = document.getElementById("rc-prot"), x0In = document.getElementById("rc-x0");
+          function load(p) {
+            procs = p.procs.map(function (q) { return { n: q.n, k: q.k, r: q.r }; });
+            x0 = p.x0; x0In.value = x0; prot.value = p.prot;
+            inputs(); rebuild();
+          }
+          function serial() { return x0 + procs.reduce(function (a, q) { return a + q.k * q.r; }, 0); }
+          function inputs() {
+            document.getElementById("rc-in").innerHTML = "<tr><th>Process</th><th>does x = x + k, with k =</th><th>repeat</th><th></th></tr>" + procs.map(function (q, i) {
+              return '<tr><td><span class="sch-dot sch-c' + (i % 6) + '"></span>' + esc(q.n) + '</td><td><input type="number" min="-9" max="9" data-i="' + i + '" data-f="k" value="' + q.k + '" aria-label="' + esc(q.n) + ' k"></td>' +
+                '<td><input type="number" min="1" max="5" data-i="' + i + '" data-f="r" value="' + q.r + '" aria-label="' + esc(q.n) + ' repeat"></td>' +
+                '<td><button type="button" class="sch-del" data-i="' + i + '"' + (procs.length <= 2 ? " disabled" : "") + ' aria-label="Remove ' + esc(q.n) + '">×</button></td></tr>';
+            }).join("");
+          }
+          function rebuild() {
+            eng = makeEngine(procs, x0, prot.value === "none" ? null : Number(prot.value));
+            sched = []; states = [{ st: eng.init(), kind: null, who: -1 }]; ex = null;
+            document.getElementById("rc-out").innerHTML = '<p class="rc-small" style="margin:0">Not explored yet.</p>';
+            document.getElementById("rc-lmax").disabled = true; document.getElementById("rc-lmin").disabled = true;
+            if (st) st.go(0);
+          }
+          function setSchedule(list) {
+            sched = []; states = [{ st: eng.init(), kind: null, who: -1 }];
+            list.forEach(function (p) { push(p); });
+          }
+          function push(p) {
+            var last = states[states.length - 1].st, r = eng.apply(last, p);
+            sched.push(p); states.push({ st: r.st, kind: r.kind, who: p, before: last });
+          }
+          function allDone(s) { return procs.every(function (q, i) { return eng.done(s, i); }); }
+
+          /* ---------- drawing ---------- */
+          var LINE = { P: "P(S)", read: "R = x", calc: "R = R ", write: "x = R", V: "V(S)" };
+          function lineText(kind, k) { return kind === "calc" ? "R = R " + (k < 0 ? "− " + (-k) : "+ " + k) : LINE[kind]; }
+          function draw(i) {
+            var s = states[i].st, n = procs.length, colW = 160, W = Math.max(n, 2) * colW + 20, steps = eng.STEPS, top = 74, boxH = 34 + steps.length * 20 + 40, H = top + boxH + 10;
+            var g = '<rect x="10" y="8" width="' + (W - 20) + '" height="54" rx="10" class="rc-mem"/>' +
+              '<text x="24" y="30" class="rc-small">shared memory</text><text x="24" y="52" class="rc-big">x = ' + s.x + "</text>";
+            if (eng.sem) g += '<text x="' + (W / 2) + '" y="30" class="rc-small">semaphore</text><text x="' + (W / 2) + '" y="52" class="rc-big">S = ' + s.s + "</text>";
+            g += '<text x="' + (W - 24) + '" y="30" text-anchor="end" class="rc-small">correct (serial) result</text><text x="' + (W - 24) + '" y="52" text-anchor="end" class="rc-big" style="fill:var(--ok)!important">' + serial() + "</text>";
+            var who = states[i].who;
+            procs.forEach(function (q, k) {
+              var x = 10 + k * colW, p = s.p[k], d = eng.done(s, k);
+              g += '<rect x="' + x + '" y="' + top + '" width="' + (colW - 10) + '" height="' + boxH + '" rx="10" class="rc-box"' + (who === k ? ' style="stroke:var(--accent);stroke-width:2.5"' : "") + "/>";
+              g += '<circle cx="' + (x + 14) + '" cy="' + (top + 16) + '" r="5" class="sch-c' + (k % 6) + '"/><text x="' + (x + 24) + '" y="' + (top + 20) + '" class="rc-title">' + esc(q.n) + "</text>";
+              if (q.r > 1) g += '<text x="' + (x + colW - 18) + '" y="' + (top + 20) + '" text-anchor="end" class="rc-small">round ' + Math.min(p.it + 1, q.r) + "/" + q.r + "</text>";
+              steps.forEach(function (kind, j) {
+                var y = top + 34 + j * 20, nxt = !d && p.st === j;
+                if (nxt) g += '<rect x="' + (x + 6) + '" y="' + (y - 13) + '" width="' + (colW - 22) + '" height="18" rx="4" class="rc-hl"/>';
+                g += '<text x="' + (x + 14) + '" y="' + y + '" class="rc-line' + (nxt ? " rc-next" : "") + '">' + (nxt ? "▶ " : "  ") + lineText(kind, q.k) + "</text>";
+              });
+              var yb = top + 34 + steps.length * 20 + 8;
+              g += '<text x="' + (x + 14) + '" y="' + yb + '" class="rc-small">register R = ' + (p.reg == null ? "—" : p.reg) + "</text>";
+              if (d) g += '<text x="' + (x + 14) + '" y="' + (yb + 18) + '" class="rc-donec">✓ finished</text>';
+              else if (!eng.enabled(s, k)) g += '<text x="' + (x + 14) + '" y="' + (yb + 18) + '" class="rc-blocked">blocked on P(S)</text>';
+            });
+            var svg = document.getElementById("rc-svg");
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+            svg.innerHTML = g;
+          }
+          function drive(i) {
+            var s = states[i].st, live = i === sched.length;
+            var h = '<span class="rc-small" style="font-size:.85rem">Give the CPU to:</span>';
+            procs.forEach(function (q, k) {
+              h += '<button type="button" class="cs-btn" data-run="' + k + '"' + (live && eng.enabled(s, k) ? "" : " disabled") + ">▶ " + esc(q.n) + "</button>";
+            });
+            h += '<button type="button" class="cs-btn" data-undo="1"' + (live && sched.length ? "" : " disabled") + ">↶ Undo</button>";
+            if (!live) h += '<span class="rc-small" style="font-size:.85rem">(replaying — step to the end to keep driving)</span>';
+            document.getElementById("rc-drive").innerHTML = h;
+          }
+          function explain(i) {
+            var log = document.getElementById("rc-log");
+            if (i === 0) { log.innerHTML = "Everything starts with x = <b>" + x0 + "</b>" + (eng.sem ? " and S = <b>" + states[0].st.s + "</b>" : "") + ". Pick a process above to run its next step, or load an order from the explorer below and press <b>Play</b>."; return; }
+            var e = states[i], q = procs[e.who], b = e.before, a = e.st, k = e.who, msg = "";
+            if (e.kind === "P") msg = "does <b>P(S)</b>: S was " + b.s + ", now " + a.s + ". It may enter." + (a.s === 0 ? " S = 0, so anyone else who tries P(S) now must wait." : "");
+            else if (e.kind === "V") msg = "does <b>V(S)</b>: S goes " + b.s + " → " + a.s + ". It has left the critical section.";
+            else if (e.kind === "read") msg = "<b>loads</b> x = " + b.x + " into its register.";
+            else if (e.kind === "calc") msg = "changes only its own register: " + b.p[k].reg + (q.k < 0 ? " − " + (-q.k) : " + " + q.k) + " = <b>" + a.p[k].reg + "</b>. Memory still says x = " + a.x + ".";
+            else if (e.kind === "write") {
+              msg = "<b>stores</b> its register: x = " + b.x + " → <b>" + a.x + "</b>.";
+              /* did this write overwrite an update made after this process read? find this process's last read */
+              var j = i - 1, readVal = null;
+              while (j > 0) { if (states[j].who === k && states[j].kind === "read") { readVal = states[j].before.x; break; } j--; }
+              var writers = [];
+              for (var t = j + 1; t < i; t++) if (states[t].kind === "write" && states[t].who !== k) writers.push(procs[states[t].who].n);
+              if (writers.length) msg += ' <span style="color:var(--danger);font-weight:700">Lost update!</span> It read x = ' + readVal + " before " + writers.join(", ") + " wrote, so that work is wiped out.";
+            }
+            var end = allDone(a) ? "<br><b>All finished:</b> x = " + a.x + (a.x === serial() ? " — correct (same as running one after another)." : ' — <span style="color:var(--danger);font-weight:700">wrong</span>, the serial answer is ' + serial() + ".") : "";
+            log.innerHTML = "<b>Step " + i + ":</b> " + esc(q.n) + " " + msg + end;
+          }
+          function render(i) { draw(i); drive(i); explain(i); }
+          var st = null;
+          load(PRESETS.nb);
+          st = new CS.Stepper(document.getElementById("rc-step"), { total: function () { return sched.length; }, render: render, speed: 1100 });
+
+          document.getElementById("rc-drive").addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b || b.disabled) return;
+            if (b.hasAttribute("data-undo")) { sched.pop(); states.pop(); st.go(sched.length); return; }
+            push(Number(b.getAttribute("data-run"))); st.go(sched.length);
+          });
+
+          /* ---------- explorer ---------- */
+          document.getElementById("rc-explore").addEventListener("click", function () {
+            var out = document.getElementById("rc-out");
+            ex = eng.explore(400000);
+            if (!ex) { out.innerHTML = '<p class="rc-small" style="margin:0;color:var(--danger)">Too many states for this browser tab — use fewer processes or fewer repeats.</p>'; return; }
+            var R = ex.root, vals = Object.keys(R.vals).map(Number).sort(function (a, b) { return a - b; }), sv = serial(), maxW = 0;
+            vals.forEach(function (v) { maxW = Math.max(maxW, R.vals[v]); });
+            var h = '<div class="rc-res">' +
+              '<div class="' + (vals.length === 1 ? "ok" : "bad") + '">Different final values<b>' + vals.length + (vals.length === 1 ? " — always the same" : " — race!") + "</b></div>" +
+              "<div>Smallest possible x<b>" + R.min + "</b></div><div>Largest possible x<b>" + R.max + "</b></div>" +
+              '<div class="ok">Correct (serial) result<b>' + sv + "</b></div>" +
+              "<div>Step orders checked<b>" + R.ways.toLocaleString("en-IN") + "</b></div></div>";
+            h += '<div class="rc-bars" aria-label="How many step orders give each final value">';
+            vals.forEach(function (v) {
+              var pct = (100 * R.vals[v] / R.ways);
+              h += '<div class="rc-bar' + (v === sv ? " serial" : "") + '"><span>x = ' + v + '</span><span style="width:' + Math.max(1, 100 * Math.log(1 + R.vals[v]) / Math.log(1 + maxW)).toFixed(1) + '%"></span><span>' + (pct < 0.01 ? "&lt;0.01" : pct.toFixed(pct < 1 ? 2 : 1)) + "%" + (v === sv ? " ✓" : "") + "</span></div>";
+            });
+            h += '</div><p class="rc-small" style="margin:0">Bar length is on a log scale; the percentage is the share of all step orders ending with that value. The green bar is the correct answer.</p>';
+            out.innerHTML = h;
+            document.getElementById("rc-lmax").disabled = false; document.getElementById("rc-lmin").disabled = false;
+          });
+          function replay(which) {
+            if (!ex) return;
+            setSchedule(which === "max" ? ex.maxPath : ex.minPath); st.reset();
+            document.getElementById("rc-log").innerHTML += '<br><span class="rc-seq">Loaded order (' + which + "): " + (which === "max" ? ex.maxPath : ex.minPath).map(function (p) { return esc(procs[p].n); }).join(" → ") + "</span> — press <b>Play</b> or <b>Step ▸</b>.";
+          }
+          document.getElementById("rc-lmax").addEventListener("click", function () { replay("max"); });
+          document.getElementById("rc-lmin").addEventListener("click", function () { replay("min"); });
+
+          /* ---------- inputs ---------- */
+          document.getElementById("rc-pre").addEventListener("change", function () { load(PRESETS[this.value]); });
+          prot.addEventListener("change", rebuild);
+          x0In.addEventListener("input", function () { var v = Number(this.value); if (!isFinite(v) || this.value === "") return; x0 = Math.max(-99, Math.min(99, Math.round(v))); rebuild(); });
+          document.getElementById("rc-in").addEventListener("input", function (e) {
+            var f = e.target.getAttribute("data-f"); if (!f || e.target.value === "") return;
+            var v = Math.round(Number(e.target.value)); if (!isFinite(v)) return;
+            v = f === "r" ? Math.max(1, Math.min(5, v)) : Math.max(-9, Math.min(9, v));
+            procs[Number(e.target.getAttribute("data-i"))][f] = v; rebuild();
+          });
+          document.getElementById("rc-in").addEventListener("click", function (e) {
+            var b = e.target.closest(".sch-del"); if (!b || procs.length <= 2) return;
+            procs.splice(Number(b.getAttribute("data-i")), 1); inputs(); rebuild();
+          });
+          document.getElementById("rc-add").addEventListener("click", function () {
+            if (procs.length >= 4) return;
+            procs.push({ n: "P" + (procs.length + 1), k: 1, r: 1 }); inputs(); rebuild();
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

@@ -154,8 +154,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "race-condition-critical-section",
    "title": "Race Condition & Critical Section",
-   "summary": "",
-   "built": false
+   "summary": "Be the scheduler for load–change–store steps, then explore every interleaving (incl. GATE 2013).",
+   "built": true
   },
   {
    "subject": "os",
