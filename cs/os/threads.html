@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Threads — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Threads made visual: what threads share and what each keeps private, fork() vs pthread_create() on a shared variable, and a simulator of many-to-one, one-to-one and many-to-many models with blocking system calls." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/threads.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Threads — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Threads made visual: what threads share and what each keeps private, fork() vs pthread_create() on a shared variable, and a simulator of many-to-one, one-to-one and many-to-many models with blocking system calls." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/threads.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Threads — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Threads made visual: what threads share and what each keeps private, fork() vs pthread_create() on a shared variable, and a simulator of many-to-one, one-to-one and many-to-many models with blocking system calls." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216o"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .th-a { opacity: 0; animation: thIn .45s ease forwards; }
+      @keyframes thIn { from { opacity: 0; } to { opacity: 1; } }
+      .th-proc { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.5; }
+      .th-shared { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+      .th-own { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+      .th-muted { fill: var(--muted) !important; font-size: 12px; }
+      .th-b { font-weight: 700; font-size: 13px; }
+      .th-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .th-row label, .th-row select { max-width: 100%; }
+      .th-in { border-collapse: collapse; font-size: .9rem; }
+      .th-in td, .th-in th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+      .th-in th { color: var(--muted); font-weight: 600; }
+      .th-in input[type=text] { width: 11em; font-family: var(--mono); }
+      .th-run { fill: var(--c-a); } .th-io { fill: var(--c-c); opacity: .6; } .th-ready { fill: var(--surface-sunk); } .th-stuck { fill: var(--danger); opacity: .35; }
+      .th-now { stroke: var(--ink); stroke-width: 1.5; }
+      .th-res { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+      .th-res div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .th-res div.cur { outline: 2px solid var(--accent); }
+      .th-res b { display: block; font-family: var(--mono); font-size: 1.02rem; color: var(--accent-deep); }
+      .th-key { display: flex; flex-wrap: wrap; gap: 14px; font-size: .84rem; color: var(--muted); margin: 4px 0 8px; }
+      .th-key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+      .th-cmp { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .th-cmp th, .th-cmp td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .th-cmp th { color: var(--muted); font-weight: 600; }
+      .fk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .fk-box { border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; background: var(--surface); min-width: 0; }
+      .fk-box h4 { margin: 0 0 6px; font-size: .95rem; }
+      .fk-box .v { font-family: var(--mono); font-size: 1.05rem; }
+      .fk-box .chg { color: var(--warm); font-weight: 700; }
+      @media (max-width: 600px) { .fk-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="threads">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 25</div>
+        <h1>Threads</h1>
+        <p class="page-lead">A thread is a separate path of execution inside one process. Threads share the process's memory and files, so they are cheap to create and quick to switch — and that sharing is exactly why they need synchronization.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine one kitchen, several cooks</h2>
+            <div class="cs-story">
+              <p>A dhaba kitchen has one fridge, one spice rack and one gas line. During the lunch rush the owner doesn't build a second kitchen (that would be a new <b>process</b>) — he calls in two more cooks.</p>
+              <p>All three cooks use the <b>same</b> fridge, spices and orders board (shared memory, files). But each has his <b>own</b> chopping board, his own place in his own recipe and his own two hands (own stack, program counter, registers).</p>
+              <p>If one cook waits for the tandoor to heat up, the others keep cooking — that's why a browser can keep scrolling while one tab loads. And if two cooks grab the last tomato together, there's trouble — that's why threads need locks.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="th-hero" viewBox="0 0 680 300" role="img" aria-labelledby="th-hero-t">
+                <title id="th-hero-t">One process box. Shared by all threads: code, global data, heap, open files. Each of three threads has its own stack, registers and program counter.</title>
+              </svg>
+              <figcaption>Everything in the top band is shared by all threads of the process; each thread keeps only its own stack, registers and program counter (plus a thread ID and state).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-fork">
+            <h2>Lab 1 — fork() vs pthread_create() on the same variable</h2>
+            <p>The parent has a global <code>count = 10</code>. It creates a child <b>process</b> or a <b>thread</b>, which does <code>count = count + 5</code>. What does the parent see afterwards?</p>
+            <div class="cs-lab" id="lab1">
+              <div class="th-row"><label>Create with <select id="fk-mode" style="width:auto"><option value="thread">pthread_create() — a new thread</option><option value="fork">fork() — a new process</option></select></label>
+              <label>count starts at <input type="number" id="fk-c0" value="10" min="0" max="99" style="width:4.5em"></label>
+              <label>the new one adds <input type="number" id="fk-add" value="5" min="1" max="50" style="width:4.5em"></label></div>
+              <div class="fk-grid" id="fk-grid"></div>
+              <div id="fk-step"></div>
+              <div class="cs-log" id="fk-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-models">
+            <h2>Lab 2 — Threading models and a blocking system call</h2>
+            <p>User threads (created by a library) run on <b>kernel threads</b> (the units the OS schedules). Give each user thread a script — <code>c3</code> = compute 3 units, <code>b4</code> = blocking I/O for 4 units — pick a model and watch what happens when one thread blocks.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="th-row">
+                <label>Model <select id="th-model" style="width:auto"><option value="m1">Many-to-one (one kernel thread)</option><option value="11">One-to-one</option><option value="mm">Many-to-many</option></select></label>
+                <label>kernel threads (many-to-many) <input type="number" id="th-k" value="2" min="1" max="4" style="width:4em"></label>
+                <label>CPU cores <input type="number" id="th-cpu" value="2" min="1" max="4" style="width:4em"></label>
+                <button type="button" class="cs-btn" id="th-add">+ Thread</button>
+              </div>
+              <div class="cs-scroll"><table class="th-in" id="th-in"></table></div>
+              <div class="th-res" id="th-res"></div>
+              <div class="th-key"><span><i style="background:var(--c-a)"></i>running</span><span><i style="background:var(--c-c);opacity:.6"></i>blocked in I/O</span><span><i style="background:var(--danger);opacity:.35"></i>ready but stuck (its kernel thread is blocked)</span><span><i style="background:var(--surface-sunk);border:1px solid var(--line-strong)"></i>ready, waiting for a CPU / kernel thread</span></div>
+              <div class="cs-scroll"><svg id="th-svg" role="img" aria-label="Timeline of user threads"></svg></div>
+              <div id="th-step"></div>
+              <div class="cs-log" id="th-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · What a thread is</h3><p>The smallest unit the CPU scheduler runs: a thread ID, program counter, registers and a stack. A process is a container (address space, files) with one or more threads in it.</p></div>
+              <div class="cs-idea"><h3>2 · Shared vs private</h3><p><b>Shared</b>: code, global data, heap, open files, signal handlers, the address space. <b>Private</b>: stack, registers, program counter, thread ID, state.</p></div>
+              <div class="cs-idea"><h3>3 · Why "light-weight"</h3><p>Creating a thread doesn't copy an address space, and switching between threads of one process keeps the same page tables — so creation and context switch are much cheaper than for processes.</p></div>
+              <div class="cs-idea"><h3>4 · Benefits</h3><p><b>Responsiveness</b> (UI keeps working while one thread waits), <b>resource sharing</b>, <b>economy</b>, <b>scalability</b> on multicore CPUs.</p></div>
+              <div class="cs-idea"><h3>5 · User-level vs kernel-level</h3><p>User-level threads are managed by a library — very fast switches, no kernel support needed, but the kernel sees one process: one blocking call blocks them all and they can't use two cores. Kernel-level threads are scheduled by the OS — each can block or run on its own core.</p></div>
+              <div class="cs-idea"><h3>6 · Mapping models</h3><p><b>Many-to-one</b> (old green threads), <b>one-to-one</b> (Linux, Windows, macOS today), <b>many-to-many</b> (M user threads on N kernel threads — Go goroutines, Java virtual threads).</p></div>
+            </div>
+            <h3 style="margin-top:26px">Process vs thread</h3>
+            <div class="cs-scroll">
+              <table class="th-cmp">
+                <tr><th></th><th>Process</th><th>Thread</th></tr>
+                <tr><td><b>Memory</b></td><td>own address space</td><td>shares the process's address space</td></tr>
+                <tr><td><b>Creation</b></td><td>heavy (fork copies page tables; copy-on-write)</td><td>light (new stack + registers)</td></tr>
+                <tr><td><b>Context switch</b></td><td>slower — address space changes, TLB flush</td><td>faster within the same process</td></tr>
+                <tr><td><b>Communication</b></td><td>needs IPC (pipes, shared memory, messages)</td><td>just read/write shared variables (with locks)</td></tr>
+                <tr><td><b>A crash</b></td><td>kills only that process</td><td>can bring down the whole process</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Programs must do several things at once — draw the screen, download, decode video — and modern CPUs have many cores. Separate processes for each would be heavy and awkward to share data between.</div>
+              <div><b>Practical use</b>A web server handles each request on a worker thread from a pool; a browser runs layout, JavaScript, networking and GPU work on different threads; a game uses separate threads for physics, audio and rendering; UPI apps keep the UI thread free while a network thread talks to the bank.</div>
+              <div><b>In a real system</b>Linux creates threads with <code>clone()</code> sharing the memory map (<code>CLONE_VM</code>) — to the kernel a thread is just a task that shares an mm; see them with <code>ps -eLf</code> or <code>top -H</code>. POSIX threads: <code>pthread_create()</code>, <code>pthread_join()</code>. Windows: <code>CreateThread()</code>. macOS: pthreads plus Grand Central Dispatch queues. Java 21 virtual threads and Go goroutines multiplex many user threads on a few kernel threads (many-to-many).</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Threads share the stack."</b> Each thread has its own stack; they share code, data, heap and files.</li>
+              <li><b>"Threads share registers / the program counter."</b> Those are private — each thread is at its own place in the code.</li>
+              <li><b>"Blocking one kernel-level thread blocks all threads of the process."</b> That is true of <b>user-level</b> threads (many-to-one), not kernel-level ones.</li>
+              <li><b>"A forked child's changes are visible to the parent."</b> fork() gives the child its own (copy-on-write) memory; only threads see each other's writes.</li>
+              <li><b>"More threads always means faster."</b> On a single core, threads only help when some of them block; and shared data needs locks.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Thread = PC + registers + stack (+ ID, state) inside a process.</li>
+              <li>Shared: code, data, heap, files, address space. Private: stack, registers, PC.</li>
+              <li>Threads are cheaper to create and switch than processes.</li>
+              <li>User-level threads: fast, but one blocking call blocks all; kernel-level: true parallelism.</li>
+              <li>Models: many-to-one, one-to-one (Linux/Windows), many-to-many (Go, Java virtual threads).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2017","q":"Which of the following is/are shared by all the threads in a process? I. Program counter  II. Stack  III. Address space  IV. Registers","options":["I and II only","III only","IV only","III and IV only"],"answer":1,"solution":["Each thread has its own program counter, stack and registers; only the <b>address space</b> (code, data, heap, files) is shared."]},
+ {"exam":"GATE CS","label":"GATE CS 2004","q":"Which one of the following is NOT shared by the threads of the same process?","options":["Stack","Address space","File descriptor table","Message queue"],"answer":0,"solution":["Every thread needs its own <b>stack</b> for its own function calls. Address space, open files and message queues belong to the process."]},
+ {"exam":"GATE CS","label":"GATE CS 2011","q":"A thread is usually called a light-weight process because the OS maintains smaller data structures for a thread than for a process. Which is TRUE?","options":["On a per-thread basis, the OS maintains only CPU register state","The OS does not maintain a separate stack for each thread","On a per-thread basis, the OS does not maintain virtual memory state","On a per-thread basis, the OS maintains only scheduling and accounting information"],"answer":2,"solution":["Virtual-memory state (page tables) belongs to the process and is shared by its threads. Per thread the OS keeps registers, a stack, scheduling state and more — so the \"only\" options are wrong."]},
+ {"exam":"GATE CS","label":"GATE CS 2007","q":"Which statement about user-level and kernel-level threads is FALSE?","options":["Context switch time is longer for kernel-level threads than for user-level threads","User-level threads do not need any hardware support","Related kernel-level threads can be scheduled on different processors in a multiprocessor system","Blocking one kernel-level thread blocks all related threads"],"answer":3,"solution":["The kernel schedules each kernel-level thread separately, so one blocking does not block the others. (\"Blocking one blocks all\" describes user-level threads in many-to-one.) Lab 2 shows both."]},
+ {"exam":"Practice","label":"Practice","q":"In Lab 2's default scripts (T1: c2 b4 c2, T2: c3, T3: c3, 2 cores), how long does the whole job take under many-to-one and under one-to-one?","options":["14 and 8","8 and 14","10 and 8","14 and 10"],"answer":0,"solution":["Many-to-one: while T1 blocks (t = 2–6) the single kernel thread is blocked, so T2 and T3 are stuck; everything runs one at a time → 14.","One-to-one: T2 and T3 run on the two cores while T1 waits for I/O → 8. (Numbers from the simulator.)"]},
+ {"exam":"Practice","label":"Practice","q":"A process has a global variable g = 10. It calls fork(); the child sets g = 15 and exits. What value of g does the parent print?","options":["10","15","25","undefined"],"answer":0,"solution":["fork() gives the child its own copy of memory (copy-on-write). The parent's g is still <b>10</b>. With a thread it would be 15 (Lab 1)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A thread is also called a","options":["heavy-weight process","light-weight process","daemon","kernel"],"answer":1,"solution":["Light-weight process — it shares its process's resources and is cheap to create and switch."]},
+ {"exam":"Practice","label":"UGC NET style","q":"Which multithreading model maps each user thread to its own kernel thread?","options":["Many-to-one","One-to-one","Many-to-many","Two-level"],"answer":1,"solution":["One-to-one — used by Linux (NPTL), Windows and macOS."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<rect x="10" y="10" width="660" height="280" rx="14" class="th-proc"/><text x="26" y="34" class="th-b">one process</text>';
+            ["code", "global data", "heap", "open files"].forEach(function (t, i) { g += '<g class="th-a" style="animation-delay:' + (0.2 + i * 0.3).toFixed(1) + 's"><rect x="' + (30 + i * 158) + '" y="48" width="146" height="54" rx="8" class="th-shared"/><text x="' + (103 + i * 158) + '" y="80" text-anchor="middle" class="th-b">' + t + "</text></g>"; });
+            g += '<text x="30" y="124" class="th-muted">shared by every thread ↑</text>';
+            for (var k = 0; k < 3; k++) {
+              var x = 40 + k * 215, d = (1.6 + k * 0.6).toFixed(1);
+              g += '<g class="th-a" style="animation-delay:' + d + 's"><path d="M' + (x + 40) + " 140 q 20 30 0 60 q -20 30 0 60" + '" fill="none" stroke-width="4" class="sch-c' + k + '" style="stroke:var(--c-' + "abc"[k] + ')"/>' +
+                '<text x="' + (x + 70) + '" y="156" class="th-b">thread ' + (k + 1) + "</text>" +
+                '<rect x="' + (x + 70) + '" y="166" width="110" height="30" rx="6" class="th-own"/><text x="' + (x + 80) + '" y="186" class="th-muted">own stack</text>' +
+                '<rect x="' + (x + 70) + '" y="202" width="110" height="30" rx="6" class="th-own"/><text x="' + (x + 80) + '" y="222" class="th-muted">own registers</text>' +
+                '<rect x="' + (x + 70) + '" y="238" width="110" height="30" rx="6" class="th-own"/><text x="' + (x + 80) + '" y="258" class="th-muted">own PC</text></g>';
+            }
+            document.getElementById("th-hero").innerHTML += g;
+          })();
+
+          /* ---------- Lab 1: fork vs thread ---------- */
+          var fkMode = document.getElementById("fk-mode"), fkSteps = [];
+          function fkBuild() {
+            var c0 = Math.round(Number(document.getElementById("fk-c0").value) || 0), add = Math.round(Number(document.getElementById("fk-add").value) || 0), thr = fkMode.value === "thread";
+            var parentMem = { count: c0, local: 1 }, childMem = null, s = [];
+            s.push({ p: { count: c0, local: 1 }, c: null, msg: "The parent runs with global <code>count = " + c0 + "</code> and a local variable <code>local = 1</code> on its stack." });
+            if (thr) s.push({ p: { count: c0, local: 1 }, c: { count: c0, local: 0, shared: true }, msg: "<code>pthread_create()</code>: the new thread gets its <b>own stack</b> (its own <code>local</code>) but the <b>same</b> global data — there is only one <code>count</code>." });
+            else s.push({ p: { count: c0, local: 1 }, c: { count: c0, local: 1, shared: false }, msg: "<code>fork()</code>: the child gets a <b>copy</b> of the whole address space (copy-on-write: pages are copied only when someone writes). It has its own <code>count = " + c0 + "</code>." });
+            s.push({ p: { count: thr ? c0 + add : c0, local: 1 }, c: { count: c0 + add, local: thr ? 0 : 1, shared: thr, chg: true }, msg: "The new one runs <code>count = count + " + add + "</code>. " + (thr ? "It writes the shared variable, so the parent's <code>count</code> is now <b>" + (c0 + add) + "</b> too." : "It writes its <b>own copy</b>; the kernel copies that page first. The parent's <code>count</code> is still <b>" + c0 + "</b>.") });
+            s.push({ p: { count: thr ? c0 + add : c0, local: 1 }, c: null, msg: (thr ? "<code>pthread_join()</code> waits for the thread. Parent prints <b>count = " + (c0 + add) + "</b>." : "<code>wait()</code> collects the child. Parent prints <b>count = " + c0 + "</b> — to share results a child must use IPC (pipe, shared memory, exit status).") + (thr ? " Two threads doing this at once would need a lock (race condition!)." : "") });
+            fkSteps = s; void parentMem; void childMem;
+            if (fkSt) fkSt.reset();
+          }
+          function fkRender(i) {
+            var s = fkSteps[i], thr = fkMode.value === "thread";
+            function box(title, m, sub) {
+              if (!m) return '<div class="fk-box" style="opacity:.4"><h4>' + title + "</h4><p style='margin:0'>(not running)</p></div>";
+              return '<div class="fk-box"><h4>' + title + "</h4>" + (sub ? '<p style="margin:0 0 6px;font-size:.85rem;color:var(--muted)">' + sub + "</p>" : "") +
+                '<div class="v">count = <span class="' + (m.chg ? "chg" : "") + '">' + m.count + '</span></div><div class="v">local = ' + m.local + "</div></div>";
+            }
+            document.getElementById("fk-grid").innerHTML = box("Parent", s.p, thr ? "main thread" : "process (PID 100)") + box(thr ? "New thread" : "Child process", s.c, s.c ? (thr ? "same address space — count is the very same variable" : "PID 101 — its own copy of memory") : "");
+            document.getElementById("fk-log").innerHTML = "<b>Step " + i + ":</b> " + s.msg;
+          }
+          var fkSt = null;
+          fkBuild();
+          fkSt = new CS.Stepper(document.getElementById("fk-step"), { total: function () { return fkSteps.length - 1; }, render: fkRender, speed: 1500 });
+          [fkMode, document.getElementById("fk-c0"), document.getElementById("fk-add")].forEach(function (e) { e.addEventListener("input", fkBuild); e.addEventListener("change", fkBuild); });
+
+          /* user threads: [{n, seg:[{c:n}|{b:n}]}]; model: "m1" many-to-one, "11" one-to-one, "mm" many-to-many(k); cpus */
+function thrSim(threads, model, k, cpus) {
+  var nK = model === "m1" ? 1 : model === "11" ? threads.length : Math.max(1, k), T = [], t = 0;
+  var st = threads.map(function (th) { return { seg: 0, left: th.seg.length ? (th.seg[0].c || th.seg[0].b) : 0, kt: -1, done: th.seg.length === 0, fin: null }; });
+  function kind(i) { var s = threads[i].seg[st[i].seg]; return s ? (s.c != null ? "c" : "b") : null; }
+  var kOwner = []; for (var q = 0; q < nK; q++) kOwner.push(-1);
+  if (model === "11") threads.forEach(function (x, i) { kOwner[i] = i; st[i].kt = i; });
+  var rr = 0;
+  while (t < 300 && st.some(function (s) { return !s.done; })) {
+    /* bind ready user threads to free kernel threads (m1 / mm) */
+    if (model !== "11") {
+      for (var kt = 0; kt < nK; kt++) {
+        if (kOwner[kt] >= 0) continue;
+        for (var c = 0; c < threads.length; c++) { var i = (rr + c) % threads.length; if (!st[i].done && st[i].kt < 0 && kind(i) === "c") { kOwner[kt] = i; st[i].kt = kt; rr = (i + 1) % threads.length; break; } }
+      }
+    }
+    /* which user threads run this unit: those holding a kernel thread, in compute, up to cpus */
+    var running = [];
+    for (var kt2 = 0; kt2 < nK && running.length < cpus; kt2++) { var u = kOwner[kt2]; if (u >= 0 && !st[u].done && kind(u) === "c") running.push(u); }
+    var row = threads.map(function (x, i) {
+      if (st[i].done) return "done";
+      if (running.indexOf(i) >= 0) return "run";
+      if (kind(i) === "b") return "io";
+      if (model === "m1" && kOwner[0] >= 0 && kind(kOwner[0]) === "b") return "stuck";
+      return "ready";
+    });
+    T.push(row);
+    /* advance */
+    threads.forEach(function (x, i) {
+      if (st[i].done) return;
+      var kd = kind(i);
+      if (kd === "b" || running.indexOf(i) >= 0) {
+        st[i].left--;
+        if (st[i].left <= 0) {
+          st[i].seg++;
+          if (st[i].seg >= x.seg.length) { st[i].done = true; st[i].fin = t + 1; if (st[i].kt >= 0 && model !== "11") { kOwner[st[i].kt] = -1; st[i].kt = -1; } }
+          else { var s2 = x.seg[st[i].seg]; st[i].left = s2.c || s2.b; }
+        }
+      }
+    });
+    /* after an I/O finishes the thread keeps its kernel thread (it was bound while blocked) */
+    t++;
+  }
+  return { T: T, fin: st.map(function (s) { return s.fin; }), len: T.length, nK: nK };
+}
+
+
+          /* ---------- Lab 2 ---------- */
+          var threads = [{ n: "T1", s: "c2 b4 c2" }, { n: "T2", s: "c3" }, { n: "T3", s: "c3" }];
+          var model = document.getElementById("th-model"), kIn = document.getElementById("th-k"), cpuIn = document.getElementById("th-cpu"), R, ALL, st = null;
+          function parse(str) {
+            return String(str).toLowerCase().split(/[\s,]+/).map(function (t) { var m = /^([cb])(\d{1,2})$/.exec(t); if (!m) return null; var v = Math.max(1, Math.min(20, Number(m[2]))); return m[1] === "c" ? { c: v } : { b: v }; }).filter(Boolean);
+          }
+          function inputs() {
+            document.getElementById("th-in").innerHTML = "<tr><th>User thread</th><th>Script (c = compute, b = blocking I/O)</th><th></th></tr>" + threads.map(function (t, i) {
+              return '<tr><td><span class="sch-dot sch-c' + (i % 6) + '"></span>' + esc(t.n) + '</td><td><input type="text" value="' + esc(t.s) + '" data-i="' + i + '" aria-label="' + esc(t.n) + ' script"></td><td><button type="button" class="sch-del" data-i="' + i + '"' + (threads.length <= 1 ? " disabled" : "") + ' aria-label="Remove">×</button></td></tr>';
+            }).join("");
+          }
+          function recompute() {
+            var th = threads.map(function (t) { return { n: t.n, seg: parse(t.s) }; }), k = Math.max(1, Math.min(4, Math.round(Number(kIn.value) || 1))), c = Math.max(1, Math.min(4, Math.round(Number(cpuIn.value) || 1)));
+            ALL = { m1: thrSim(th, "m1", 1, c), "11": thrSim(th, "11", 0, c), mm: thrSim(th, "mm", k, c) };
+            R = ALL[model.value];
+            var names = { m1: "Many-to-one", "11": "One-to-one", mm: "Many-to-many (" + k + " kernel thr.)" };
+            document.getElementById("th-res").innerHTML = ["m1", "11", "mm"].map(function (m) { return '<div class="' + (m === model.value ? "cur" : "") + '">' + names[m] + "<b>all done at t = " + ALL[m].len + "</b></div>"; }).join("");
+            if (st) st.reset();
+          }
+          function draw(upto) {
+            var n = threads.length, L = R.len, unit = Math.max(14, Math.min(32, 620 / Math.max(L, 1))), left = 48, rowH = 32, W = left + L * unit + 20, H = n * rowH + 26, g = "";
+            threads.forEach(function (t, i) {
+              var y = i * rowH + 4;
+              g += '<text x="0" y="' + (y + 18) + '" style="font-weight:700">' + esc(t.n) + "</text>";
+              for (var x = 0; x < Math.min(upto, L); x++) { var s = R.T[x][i]; if (s === "done") continue; g += '<rect x="' + (left + x * unit + 1) + '" y="' + (y + 2) + '" width="' + (unit - 2) + '" height="22" rx="3" class="th-' + s + '"/>'; }
+            });
+            for (var t2 = 0; t2 <= L; t2 += (L > 24 ? 2 : 1)) g += '<text x="' + (left + t2 * unit) + '" y="' + (H - 4) + '" text-anchor="middle" class="th-muted">' + t2 + "</text>";
+            if (upto > 0 && upto < L) g += '<line class="th-now" x1="' + (left + upto * unit) + '" y1="0" x2="' + (left + upto * unit) + '" y2="' + (H - 16) + '"/>';
+            var svg = document.getElementById("th-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+          function render(i) {
+            draw(i);
+            var log = document.getElementById("th-log");
+            if (i === 0) { log.innerHTML = "One step = one time unit. " + (model.value === "m1" ? "Many-to-one: all user threads share <b>one</b> kernel thread." : model.value === "11" ? "One-to-one: every user thread has its own kernel thread." : "Many-to-many: user threads are multiplexed onto " + R.nK + " kernel thread(s)."); return; }
+            var row = R.T[i - 1], parts = [];
+            threads.forEach(function (t, k) { var s = row[k]; if (s !== "done") parts.push(esc(t.n) + ": " + { run: "<b>runs</b>", io: "waits for I/O", ready: "ready", stuck: '<span class="ps-bad">stuck — the only kernel thread is blocked</span>' }[s]); });
+            log.innerHTML = "<b>t = " + (i - 1) + " → " + i + ":</b> " + parts.join(" · ") + (i === R.len ? "<br><b>All threads finished at t = " + R.len + ".</b>" : "");
+          }
+          inputs(); recompute();
+          st = new CS.Stepper(document.getElementById("th-step"), { total: function () { return R.len; }, render: render, speed: 700 });
+          [model, kIn, cpuIn].forEach(function (e) { e.addEventListener("input", recompute); e.addEventListener("change", recompute); });
+          document.getElementById("th-in").addEventListener("input", function (e) { var i = e.target.getAttribute("data-i"); if (i == null) return; threads[Number(i)].s = e.target.value; recompute(); });
+          document.getElementById("th-in").addEventListener("click", function (e) { var b = e.target.closest(".sch-del"); if (!b || threads.length <= 1) return; threads.splice(Number(b.getAttribute("data-i")), 1); inputs(); recompute(); });
+          document.getElementById("th-add").addEventListener("click", function () { if (threads.length >= 5) return; threads.push({ n: "T" + (threads.length + 1), s: "c2 b2 c1" }); inputs(); recompute(); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

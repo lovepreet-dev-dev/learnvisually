@@ -217,8 +217,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "threads",
    "title": "Threads",
-   "summary": "",
-   "built": false
+   "summary": "What threads share, fork() vs pthread_create(), and a many-to-one / one-to-one / many-to-many simulator.",
+   "built": true
   },
   {
    "subject": "os",
