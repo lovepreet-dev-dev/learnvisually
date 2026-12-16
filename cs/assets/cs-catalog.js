@@ -413,8 +413,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "candidate-keys",
    "title": "Finding Candidate Keys",
-   "summary": "",
-   "built": false
+   "summary": "Key finder: sorts attributes into core / both / right-only, tests sets smallest-first, skips supersets; counts superkeys and prime attributes; 7 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "dbms",

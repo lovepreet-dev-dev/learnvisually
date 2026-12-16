@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finding Candidate Keys — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Find every candidate key from functional dependencies: core attributes, closure tests smallest-first, superkeys and prime attributes, step by step on GATE questions — with every GATE PYQ on candidate keys." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/candidate-keys.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Finding Candidate Keys — DBMS | Learn Visually" />
+    <meta property="og:description" content="Find every candidate key from functional dependencies: core attributes, closure tests smallest-first, superkeys and prime attributes, step by step on GATE questions — with every GATE PYQ on candidate keys." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/candidate-keys.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Finding Candidate Keys — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Find every candidate key from functional dependencies: core attributes, closure tests smallest-first, superkeys and prime attributes, step by step on GATE questions — with every GATE PYQ on candidate keys." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/dbms/candidate-keys.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .fc-b { font: 600 15px var(--mono); } .fc-s { font: 14px var(--body); } .fc-big { font: 700 20px var(--mono); }
+      .fc-chip { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.5; }
+      .fc-chip.fc-new { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .fc-done { fill: color-mix(in srgb, var(--ok) 18%, transparent); stroke: var(--ok); stroke-width: 2; }
+      .fc-box { fill: var(--surface-sunk); stroke: var(--line); }
+      .fc-arrow { stroke: var(--muted); stroke-width: 2; fill: none; marker-end: none; }
+      .fc-a { opacity: 0; animation: fcIn .5s ease forwards; }
+      @keyframes fcIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .fc-a { animation: none; opacity: 1; } }
+      .fc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .fc-row label, .fc-block { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .fc-row select { min-width: 0; width: 22em; max-width: 100%; }
+      .cs-lab input.fc-wide { width: 100%; max-width: 100%; font-family: var(--mono); }
+      .fc-block { margin-bottom: 8px; } .fc-block input { flex: 1 1 14em; }
+      .fc-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .fc-set { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+      .fc-c { min-width: 2.2em; text-align: center; padding: 6px 8px; border-radius: 8px; border: 1px dashed var(--line-strong); font: 700 1.05rem var(--mono); color: var(--muted); }
+      .fc-c.in { border-style: solid; border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+      .fc-c.start { box-shadow: inset 0 -3px 0 var(--accent); }
+      .fc-c.fresh { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, transparent); }
+      .fc-fds { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+      .fc-fd { font: .95rem var(--mono); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-sunk); }
+      .fc-fd.fire { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 20%, transparent); font-weight: 700; }
+      .fc-fd.noop { border-color: var(--accent); }
+      .fc-fd.skip { border-color: var(--danger); text-decoration: line-through; }
+      .cs-lab textarea.fc-ta { width: 100%; max-width: 100%; box-sizing: border-box; min-height: 8em; font: .95rem var(--mono); padding: 8px; border-radius: var(--radius-xs); border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); margin-bottom: 8px; }
+      .fc-t { border-collapse: collapse; font: .92rem var(--mono); width: 100%; }
+      .fc-t th, .fc-t td { border-bottom: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+      .fc-t th { color: var(--muted); font-family: var(--body); }
+      .fc-t th.l { color: var(--accent); } .fc-t th.r { color: var(--ok); }
+      .fc-t tr.bad td { background: color-mix(in srgb, var(--danger) 14%, transparent); }
+      .ck-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 6px 0 10px; font-size: .92rem; }
+      .ck-groups > div { background: var(--surface-sunk); border: 1px solid var(--line); border-radius: var(--radius-xs); padding: 8px 10px; }
+      .fc-c.core { border-color: var(--accent); } .fc-c.never { border-color: var(--line-strong); background: transparent; color: var(--muted); }
+      .ck-none { color: var(--muted); font-size: .9rem; }
+      .fc-t tr.ck-key td { background: color-mix(in srgb, var(--ok) 16%, transparent); }
+      .fc-t tr.ck-skip td { color: var(--muted); }
+      .fc-t tr.ck-now td { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .ck-more { color: var(--muted); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="candidate-keys">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 17</div>
+        <h1>Finding Candidate Keys</h1>
+        <p class="page-lead">Given a table and its functional dependencies, which smallest sets of columns identify every row? Learn the core trick that finds candidate keys in seconds, then watch the search run on GATE questions.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the exam-hall seating chart</h2>
+            <div class="cs-story">
+              <p>On a university exam day in Patiala, the seating chart has three columns: <b>roll number</b>, <b>hall</b> and <b>seat</b>. Give the invigilator a roll number and she can point to the exact hall and seat. Give her a hall and a seat and she can tell you whose roll number sits there.</p>
+              <p>So there are two different ways to pin down one row: {roll} alone, or {hall, seat} together. Neither can be made smaller — hall alone or seat alone is not enough. Both are <b>candidate keys</b>.</p>
+              <p>With more columns and rules, guessing stops working. The method on this page finds every candidate key by asking one question again and again: <i>"Does this set of columns determine everything?"</i></p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg viewBox="0 0 680 280" role="img" aria-labelledby="ck-t">
+                <title id="ck-t">GATE 2005: R(A, B, C, D, E, H) with FDs A → B, BC → D, E → C, D → A drawn as arrows. E and H have no incoming arrow, so they form the core and must be in every key. EH alone reaches only E, H and C. Adding A, B or D reaches everything, giving the candidate keys AEH, BEH and DEH.</title>
+                <text x="30" y="26" class="fc-b">F = { A → B, BC → D, E → C, D → A }  on  R(A, B, C, D, E, H)</text>
+                <g class="fc-a" style="animation-delay:.2s">
+                  <rect x="40" y="60" width="44" height="40" rx="8" class="fc-chip"/><text x="62" y="86" text-anchor="middle" class="fc-big">A</text>
+                  <rect x="140" y="60" width="44" height="40" rx="8" class="fc-chip"/><text x="162" y="86" text-anchor="middle" class="fc-big">B</text>
+                  <rect x="240" y="60" width="44" height="40" rx="8" class="fc-chip"/><text x="262" y="86" text-anchor="middle" class="fc-big">C</text>
+                  <rect x="340" y="60" width="44" height="40" rx="8" class="fc-chip"/><text x="362" y="86" text-anchor="middle" class="fc-big">D</text>
+                  <path d="M86 80 L136 80" class="fc-arrow"/><path d="M184 80 L336 80" class="fc-arrow" stroke-dasharray="5 4"/><path d="M340 100 C 290 150, 110 150, 64 102" class="fc-arrow"/>
+                  <text x="110" y="72" text-anchor="middle" class="fc-s">A → B</text><text x="300" y="52" text-anchor="middle" class="fc-s">BC → D</text><text x="210" y="160" text-anchor="middle" class="fc-s">D → A</text>
+                </g>
+                <g class="fc-a" style="animation-delay:1s">
+                  <rect x="460" y="60" width="44" height="40" rx="8" class="fc-chip fc-new"/><text x="482" y="86" text-anchor="middle" class="fc-big">E</text>
+                  <rect x="560" y="60" width="44" height="40" rx="8" class="fc-chip fc-new"/><text x="582" y="86" text-anchor="middle" class="fc-big">H</text>
+                  <path d="M458 72 C 400 30, 310 30, 270 58" class="fc-arrow"/><text x="380" y="34" text-anchor="middle" class="fc-s">E → C</text>
+                  <text x="532" y="124" text-anchor="middle" class="fc-s">no arrow comes in → core {E, H}</text>
+                </g>
+                <g class="fc-a" style="animation-delay:2s"><text x="30" y="198" class="fc-s">(EH)⁺ = {C, E, H} — not everything, so try core + one more attribute:</text></g>
+                <g class="fc-a" style="animation-delay:2.8s"><rect x="30" y="214" width="620" height="44" rx="10" class="fc-done"/>
+                  <text x="46" y="242" class="fc-b">(AEH)⁺ = (BEH)⁺ = (DEH)⁺ = R   →  keys AEH, BEH, DEH</text></g>
+              </svg>
+              <figcaption>An attribute that no FD can produce (no incoming arrow) must be typed in by hand, so it is in <b>every</b> key. Start from that core and add other attributes one at a time (notes p.23, GATE 2005).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-keys">
+            <h2>Lab — Find every candidate key</h2>
+            <p>Type the attributes and FDs. The lab first sorts the attributes: <b>core</b> (on no right side — in every key), <b>right-only</b> (never in a key) and <b>both sides</b> (maybe). Then each <b>Step ▸</b> tests the core plus a few "both" attributes, smallest sets first, and skips any set that already contains a key it found.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="fc-row">
+                <label>Example <select id="ck-pre">
+                  <option value="g05">GATE 2005 — A → B, BC → D, E → C, D → A</option>
+                  <option value="g13">GATE 2013 — eight attributes, how many keys?</option>
+                  <option value="g14">GATE 2014 — R(E … N)</option>
+                  <option value="g99">GATE 1999 — C → F, E → A, EC → D, A → B</option>
+                  <option value="it06">GATE IT 2006 — VY → W, WX → Z, ZY → V</option>
+                  <option value="nb21">Notes p.21 — A → B, B → C, C → A</option>
+                  <option value="nb22">Notes p.22 — AB → CD, D → A</option>
+                  <option value="cyc">A cycle: every attribute is a key</option>
+                  <option value="hall">Exam hall: R → HS, HS → R</option>
+                </select></label>
+              </div>
+              <div class="fc-row"><label>Attributes <input type="text" id="ck-attrs" spellcheck="false" style="width:10em"></label></div>
+              <label class="fc-block">FDs <input type="text" id="ck-fds" class="fc-wide" spellcheck="false" aria-label="Functional dependencies"></label>
+              <p class="fc-err" id="ck-err" aria-live="polite"></p>
+              <div class="ck-groups" id="ck-groups"></div>
+              <div id="ck-step"></div>
+              <div class="cs-scroll"><table class="fc-t" id="ck-tab"></table></div>
+              <div class="cs-log" id="ck-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Superkey</h3><p>A set X whose closure X⁺ is every attribute of R: knowing X tells you the whole row. Any superset of a superkey is also a superkey.</p></div>
+              <div class="cs-idea"><h3>2 · Candidate key</h3><p>A <b>minimal</b> superkey: remove any one attribute and it stops being a superkey. A relation can have several; the one the designer picks is the primary key.</p></div>
+              <div class="cs-idea"><h3>3 · The core is in every key</h3><p>An attribute that appears on no right side can never be derived, so every key must contain it. If core⁺ = R, the core is the <b>only</b> candidate key — stop.</p></div>
+              <div class="cs-idea"><h3>4 · Right-only attributes are never in a key</h3><p>An attribute that appears only on right sides is always derivable and never helps derive anything else, so a minimal key never needs it.</p></div>
+              <div class="cs-idea"><h3>5 · Grow the core, smallest first</h3><p>Add one "both sides" attribute at a time, then two, and so on. Whenever a set works, never extend it — any bigger set containing it is only a superkey.</p></div>
+              <div class="cs-idea"><h3>6 · Prime attributes</h3><p>An attribute that belongs to <b>some</b> candidate key is prime; the rest are non-prime. This split decides 2NF and 3NF on the next pages.</p></div>
+              <div class="cs-idea"><h3>7 · Cycles mean many keys</h3><p>When every attribute is on some right side there is no core. Look for cycles: in A → B → C → D → A every single attribute is a candidate key.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Keys from the notes (checked by script)</h3>
+            <div class="cs-scroll">
+              <table class="fc-t">
+                <tr><th>FDs</th><th>Core</th><th>Candidate keys</th></tr>
+                <tr><td>R(ABCD): A → B, B → C, C → A</td><td>D</td><td>AD, BD, CD</td></tr>
+                <tr><td>R(ABCD): AB → CD, D → A</td><td>B</td><td>AB, BD</td></tr>
+                <tr><td>GATE 2005: R(ABCDEH): A → B, BC → D, E → C, D → A</td><td>EH</td><td>AEH, BEH, DEH</td></tr>
+                <tr><td>GATE 2013: R(A–H): CH → G, A → BC, B → CFH, E → A, F → EG</td><td>D</td><td>AD, BD, DE, DF</td></tr>
+                <tr><td>GATE 2014: R(E–N): EF → G, F → IJ, EH → KL, K → M, L → N</td><td>EFH</td><td>EFH only</td></tr>
+                <tr><td>R(ABC): AB → C, C → B</td><td>A</td><td>AB, AC</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — GATE 2013 (notes p.23–24)</h3>
+            <div class="cs-story">
+              <p>R(A … H), F = { CH → G, A → BC, B → CFH, E → A, F → EG }. D appears on no right side, so D is the core. D⁺ = D: not enough.</p>
+              <p>Add one attribute: (AD)⁺, (BD)⁺, (DE)⁺ and (DF)⁺ are all of R — four keys. (CD)⁺, (GD)⁺ and (HD)⁺ fail, and every pair of them still fails.</p>
+              <p>So R has <b>4</b> candidate keys: AD, BD, DE, DF. Load the GATE 2013 preset and watch the lab skip every larger set that already contains one of these keys.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>The key decides how rows are identified, which duplicates are forbidden and how other tables point to this one. Missing a candidate key means a hidden uniqueness rule the database will not enforce; choosing a non-minimal one wastes space in every index and foreign key.</div>
+              <div><b>Practical use</b>A student table may have roll number, Aadhaar-linked ID and (hall, seat) on exam day; a bank has account number and (IFSC, branch account number); a train ticket has PNR and (train, date, coach, berth). Each is a candidate key worth declaring.</div>
+              <div><b>In a real system</b>The chosen key becomes PRIMARY KEY; every other candidate key should be declared UNIQUE NOT NULL so MySQL, PostgreSQL or Oracle builds an index and rejects duplicates. Design tools (and schema-normalisation libraries) run exactly this closure search to suggest keys from declared dependencies.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Calling a superkey a candidate key.</b> If (BC)⁺ = R but also B⁺ = R, then BC is only a superkey; B is the candidate key (notes p.25).</li>
+              <li><b>Extending a set that already works.</b> Once AD is a key, ADE, ADF … are only superkeys. Combine further only the sets that failed.</li>
+              <li><b>Forgetting attributes that appear in no FD at all.</b> H in GATE 2005 is on neither side, so it is in the core — every key ends with H.</li>
+              <li><b>Stopping at the first key.</b> GATE 2013 has four keys of the same size. Test every combination of the current size before moving on.</li>
+              <li><b>Ignoring the core in MCQs.</b> First strike out every option that does not contain the core attributes — UGC NET key questions fall to this alone.</li>
+              <li><b>Treating "unique today" as a key.</b> GATE 2011: a bank account number is not a candidate key of a student table, because two students can share a joint account.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Superkey: X⁺ = R. Candidate key: minimal superkey. Primary key: the chosen one.</li>
+              <li>Core = attributes on no right side (including those in no FD) → in every key.</li>
+              <li>core⁺ = R ⇒ core is the only key.</li>
+              <li>Right-only attributes are never in a candidate key.</li>
+              <li>Add "both-side" attributes smallest-first; never extend a set that works.</li>
+              <li>Prime attribute = in some candidate key. One key of k attributes among n ⇒ 2ⁿ⁻ᵏ superkeys.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"R(A, B, C, D) with A → B, B → C, C → A. What are the candidate keys?","options":["D only","AD only","AD, BD, CD","ABCD"],"answer":2,"solution":["D is on no right side, so it is in every key; D⁺ = D.","(AD)⁺ = (BD)⁺ = (CD)⁺ = ABCD, so all three are keys (A, B, C form a cycle)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"R(A, B, C, D) with AB → CD and D → A. What are the candidate keys?","options":["AB only","AB and BD","AB, BC, BD","B only"],"answer":1,"solution":["B is the core; B⁺ = B.","(AB)⁺ = ABCD ✓, (BC)⁺ = BC ✗, (BD)⁺ = BDA… = ABCD ✓. Keys AB and BD."]},
+ {"exam":"Practice","label":"Practice","q":"R(A, B, C, D) with A → B, B → C, C → D, D → A. How many candidate keys?","options":["1","2","3","4"],"answer":3,"solution":["The FDs form a cycle, so each single attribute determines all the others.","A, B, C and D are each a candidate key: <b>4</b>."]},
+ {"exam":"Practice","label":"Practice","q":"R(A, B, C, D, E) has the single candidate key AB. How many superkeys does it have?","options":["4","8","16","32"],"answer":1,"solution":["Every superkey must contain AB; each of C, D, E may or may not be added: 2³ = <b>8</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A minimal set of attributes that uniquely identifies each row of a table is called a:","options":["Super key","Candidate key","Foreign key","Composite attribute"],"answer":1,"solution":["A super key need not be minimal; a candidate key is a super key with nothing removable."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+          function letters(s) { var out = []; (s || "").replace(/[^A-Za-z]/g, "").split("").forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); }); return out; }
+          function parseFDs(s, attrs) {
+            var F = [], parts = s.split(/[,;\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
+            for (var i = 0; i < parts.length; i++) {
+              var m = parts[i].replace(/→/g, "->").split("->");
+              if (m.length !== 2) throw new Error("'" + parts[i] + "' is not of the form AB->C.");
+              var L = letters(m[0]), R = letters(m[1]);
+              if (!L.length || !R.length) throw new Error("'" + parts[i] + "' needs attributes on both sides.");
+              L.concat(R).forEach(function (a) { if (attrs.indexOf(a) < 0) throw new Error("'" + a + "' in " + parts[i] + " is not in the attribute list."); });
+              F.push({ L: L, R: R });
+            }
+            return F;
+          }
+          function sub(a, b) { return a.every(function (x) { return b.indexOf(x) >= 0; }); }
+          function closure(X, F) {
+            var cur = X.slice(), changed = true;
+            while (changed) { changed = false; F.forEach(function (f) { if (sub(f.L, cur)) f.R.forEach(function (a) { if (cur.indexOf(a) < 0) { cur.push(a); changed = true; } }); }); }
+            return cur;
+          }
+          function order(set, attrs) { return attrs.filter(function (a) { return set.indexOf(a) >= 0; }); }
+          // classify, then test core ∪ S for S ⊆ (attributes on both sides) by increasing size
+          function findKeys(attrs, F) {
+            var onL = {}, onR = {};
+            F.forEach(function (f) { f.L.forEach(function (a) { onL[a] = 1; }); f.R.forEach(function (a) { if (f.L.indexOf(a) < 0) onR[a] = 1; }); });
+            var core = attrs.filter(function (a) { return !onR[a]; });
+            var rOnly = attrs.filter(function (a) { return onR[a] && !onL[a]; });
+            var both = attrs.filter(function (a) { return onR[a] && onL[a]; });
+            var keys = [], steps = [];
+            for (var size = 0; size <= both.length; size++) {
+              var combos = [];
+              (function rec(start, pick) { if (pick.length === size) { combos.push(pick.slice()); return; } for (var i = start; i < both.length; i++) { pick.push(both[i]); rec(i + 1, pick); pick.pop(); } })(0, []);
+              combos.forEach(function (S) {
+                var K = order(core.concat(S), attrs), hit = keys.filter(function (k) { return sub(k, K); })[0];
+                if (hit) { steps.push({ K: K, skip: hit }); return; }
+                var cl = order(closure(K, F), attrs), isKey = cl.length === attrs.length;
+                if (isKey) keys.push(K);
+                steps.push({ K: K, cl: cl, key: isKey });
+              });
+              if (size === 0 && keys.length) break;   // core alone is a key: it is the only one
+            }
+            // super keys and prime attributes by full enumeration (≤ 12 attributes)
+            var nSuper = 0, n = attrs.length;
+            for (var m = 0; m < (1 << n); m++) { var X = attrs.filter(function (_, i) { return m & (1 << i); }); if (closure(X, F).length === n) nSuper++; }
+            var prime = attrs.filter(function (a) { return keys.some(function (k) { return k.indexOf(a) >= 0; }); });
+            return { core: core, rOnly: rOnly, both: both, keys: keys, steps: steps, nSuper: nSuper, prime: prime };
+          }
+          var PRE = {
+            g05: { a: "ABCDEH", f: "A->B, BC->D, E->C, D->A" },
+            g13: { a: "ABCDEFGH", f: "CH->G, A->BC, B->CFH, E->A, F->EG" },
+            g14: { a: "EFGHIJKLMN", f: "EF->G, F->IJ, EH->KL, K->M, L->N" },
+            g99: { a: "ABCDEF", f: "C->F, E->A, EC->D, A->B" },
+            it06: { a: "VWXYZ", f: "VY->W, WX->Z, ZY->V" },
+            nb21: { a: "ABCD", f: "A->B, B->C, C->A" },
+            nb22: { a: "ABCD", f: "AB->CD, D->A" },
+            cyc: { a: "ABCD", f: "A->B, B->C, C->D, D->A" },
+            hall: { a: "RHS", f: "R->HS, HS->R" }
+          };
+          var S = null, st = null;
+          function chips(list, cls) { return list.length ? list.map(function (a) { return '<span class="fc-c in ' + cls + '">' + esc(a) + "</span>"; }).join("") : '<span class="ck-none">none</span>'; }
+          function rebuild() {
+            var err = "";
+            try {
+              var attrs = letters($("ck-attrs").value);
+              if (!attrs.length) throw new Error("List the attributes, e.g. ABCDE.");
+              if (attrs.length > 12) throw new Error("This lab handles up to 12 attributes.");
+              var F = parseFDs($("ck-fds").value, attrs);
+              S = { attrs: attrs, F: F, R: findKeys(attrs, F) };
+            } catch (e) { err = e.message; S = null; }
+            $("ck-err").textContent = err;
+            $("ck-groups").innerHTML = S ? '<div><b>Core</b> (on no right side — in every key)<div class="fc-set">' + chips(S.R.core, "core") + '</div></div><div><b>Both sides</b> (may be in a key)<div class="fc-set">' + chips(S.R.both, "maybe") + '</div></div><div><b>Right side only</b> (never in a key)<div class="fc-set">' + chips(S.R.rOnly, "never") + "</div></div>" : "";
+            if (st) st.reset(); else st = new CS.Stepper($("ck-step"), { total: function () { return S ? S.R.steps.length : 0; }, render: render, speed: 700 });
+          }
+          function render(k) {
+            if (!S) { $("ck-tab").innerHTML = ""; $("ck-log").innerHTML = "Fix the input above."; return; }
+            var R = S.R, steps = R.steps, lo = Math.max(0, k - 10);
+            var h = "<tr><th>#</th><th>Set tested</th><th>Closure</th><th>Verdict</th></tr>";
+            if (lo > 0) h += '<tr><td colspan="4" class="ck-more">… ' + lo + " earlier tests</td></tr>";
+            for (var i = lo; i < k; i++) {
+              var s = steps[i];
+              h += '<tr class="' + (i === k - 1 ? "ck-now " : "") + (s.skip ? "ck-skip" : s.key ? "ck-key" : "") + '"><td>' + (i + 1) + "</td><td>" + esc(s.K.join("") || "∅") + "</td><td>" + (s.skip ? "—" : esc(s.cl.join(""))) + "</td><td>" +
+                (s.skip ? "skip: contains key " + esc(s.skip.join("")) : s.key ? "<b>candidate key ✓</b>" : "not a superkey") + "</td></tr>";
+            }
+            $("ck-tab").innerHTML = k ? h : "";
+            var msg;
+            if (k === 0) msg = "Core = {" + esc(R.core.join(", ") || "none") + "}. " + (R.core.length ? "Every key contains it. " : "No core: every attribute is on some right side, so look for cycles. ") + "Press <b>Step ▸</b> to test the core" + (R.both.length ? ", then the core plus " + esc(R.both.join(", ")) + " one, two, … at a time." : ".");
+            else {
+              var s2 = steps[k - 1];
+              msg = "<b>Test " + k + ": {" + esc(s2.K.join(", ") || "∅") + "}</b> — " + (s2.skip ? "it already contains the key " + esc(s2.skip.join("")) + ", so it could only be a superkey. Skip." :
+                "closure = {" + esc(s2.cl.join(", ")) + "}. " + (s2.key ? "That is every attribute, and no smaller tested set inside it worked, so it is a <b>candidate key</b>." : "Missing " + esc(S.attrs.filter(function (a) { return s2.cl.indexOf(a) < 0; }).join(", ")) + " — not a superkey."));
+            }
+            if (k === steps.length) msg += "<br><b>Done.</b> Candidate keys: <b>" + esc(R.keys.map(function (x) { return x.join(""); }).join(", ")) + "</b> (" + R.keys.length + "). Prime attributes: " + esc(R.prime.join(", ")) + ". Superkeys in total: " + R.nSuper + " of the " + Math.pow(2, S.attrs.length) + " subsets.";
+            $("ck-log").innerHTML = msg;
+          }
+          function load(key) { var p = PRE[key]; $("ck-attrs").value = p.a; $("ck-fds").value = p.f; rebuild(); }
+          ["ck-attrs", "ck-fds"].forEach(function (id) { $(id).addEventListener("input", rebuild); });
+          $("ck-pre").addEventListener("change", function () { load(this.value); });
+          load("g05");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
