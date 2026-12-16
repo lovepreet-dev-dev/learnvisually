@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DFA Basics — Theory of Computation | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Build your own DFA, type a string and watch it walk state by state, then list every string it accepts. NFAs, regular expressions, what is regular — with every GATE question on the topic." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/toc/dfa-basics.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="DFA Basics — Theory of Computation | Learn Visually" />
+    <meta property="og:description" content="Build your own DFA, type a string and watch it walk state by state, then list every string it accepts. NFAs, regular expressions, what is regular — with every GATE question on the topic." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/toc/dfa-basics.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DFA Basics — Theory of Computation | Learn Visually" />
+    <meta name="twitter:description" content="Build your own DFA, type a string and watch it walk state by state, then list every string it accepts. NFAs, regular expressions, what is regular — with every GATE question on the topic." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/toc/dfa-basics.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .db-st { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 2; }
+      .db-fin { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+      .db-edge { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+      .db-arrow { fill: var(--muted); }
+      .db-arrow-on { fill: var(--accent); }
+      .db-lbl { font: 600 14px var(--mono); }
+      .db-name { font: 700 15px var(--mono); }
+      .db-m { fill: var(--muted) !important; font-size: 12.5px; }
+      .db-st.on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+      .db-st.ok { fill: color-mix(in srgb, var(--ok) 22%, transparent); stroke: var(--ok); stroke-width: 3; }
+      .db-st.bad { fill: color-mix(in srgb, var(--danger) 18%, transparent); stroke: var(--danger); stroke-width: 3; }
+      .db-edge.on { stroke: var(--accent); stroke-width: 3; }
+      /* hero animation: the token visits q0 → q1 → q1 → q2 while the tape cursor moves */
+      .hx-st { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 2; }
+      .hx-glow { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; opacity: 0; animation: hxGlow 8s infinite; }
+      .hx-glow.fin { fill: color-mix(in srgb, var(--ok) 25%, transparent); stroke: var(--ok); }
+      @keyframes hxGlow { 0% { opacity: 0; } 3% { opacity: 1; } 22% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+      .hx-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .hx-cur { fill: none; stroke: var(--accent); stroke-width: 3; animation: hxCur 8s infinite steps(1); }
+      @keyframes hxCur { 0% { transform: translateX(0); opacity: 0; } 25% { transform: translateX(0); opacity: 1; } 50% { transform: translateX(48px); } 75% { transform: translateX(96px); } 100% { opacity: 0; } }
+      .hx-ok { fill: var(--ok) !important; font-weight: 700; opacity: 0; animation: hxOk 8s infinite; }
+      @keyframes hxOk { 0%, 74% { opacity: 0; } 78%, 97% { opacity: 1; } 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .hx-glow, .hx-cur, .hx-ok { animation: none; } .hx-glow.fin, .hx-ok { opacity: 1; } .hx-cur { opacity: 0; } }
+      .db-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .db-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .db-row input[type=text] { min-width: 0; width: 12em; max-width: 100%; }
+      .db-row input.short { width: 4.5em; }
+      .db-row select { min-width: 0; width: 19em; max-width: 100%; }
+      .db-tbl input[type=text] { width: 4.2em; }
+      .db-tbl select { min-width: 4.5em; }
+      .db-tbl td.cur { background: var(--accent-soft); }
+      .db-tape { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; }
+      .db-tape span { display: inline-flex; flex-direction: column; align-items: center; min-width: 2.2em; padding: 6px 4px; border: 1px solid var(--line-strong); border-radius: 8px; font: 700 1.1rem var(--mono); background: var(--surface-sunk); }
+      .db-tape span small { font: 400 .7rem var(--body); color: var(--muted); }
+      .db-tape span.done { opacity: .55; }
+      .db-tape span.now { background: var(--accent-soft); border-color: var(--accent); }
+      .db-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+      .db-chips span { font-family: var(--mono); font-size: .88rem; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; background: var(--surface-sunk); }
+      .db-res { font-weight: 600; margin: 8px 0; min-height: 1.3em; }
+      .db-res.bad { color: var(--danger); } .db-res.ok { color: var(--ok); }
+      .db-figwrap { background: var(--surface-sunk); border-radius: var(--radius-xs); margin: 10px 0; }
+      .db-figwrap svg { width: 100%; height: auto; display: block; }
+      @media (max-width: 600px) { .db-figwrap { overflow-x: auto; } .db-figwrap svg { min-width: 520px; } }
+      .db-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .db-tab th, .db-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .db-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="toc" data-cs-slug="dfa-basics">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Theory of Computation · Topic 2</div>
+        <h1>DFA Basics</h1>
+        <p class="page-lead">A DFA is the simplest possible computer: a few states, one move per symbol, no other memory. Build one, feed it a string and watch it decide — then see what such a small machine can and cannot recognise.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>ISRO</span><span>NIELIT</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the metro turnstile</h2>
+            <div class="cs-story">
+              <p>At a Delhi Metro gate, the flap is either <b>Locked</b> or <b>Open</b>. Tap a valid card: Locked becomes Open. Walk through: Open becomes Locked again. Push without tapping: it stays Locked.</p>
+              <p>The gate does not remember how many people passed today or who they were. It only knows <b>which state it is in right now</b>, and for every event it has exactly one rule for where to go next.</p>
+              <p>That is a <b>deterministic finite automaton</b>. Feed it a sequence of events — a string — and at the end it is either in an "accepting" state or not. Lifts, traffic lights, UPI payment screens and the text box that checks your PAN number all work this way.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="db-hero" viewBox="0 0 680 270" role="img" aria-labelledby="db-hero-t">
+                <title id="db-hero-t">A DFA for strings over a, b that end with ab, with states q0, q1 and q2 (final). The input tape a a b is read one symbol at a time; the highlighted state moves q0, q1, q1, q2 and the machine says accept.</title>
+                <defs><marker id="hx-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="db-arrow"/></marker></defs>
+              </svg>
+              <figcaption>The machine reads <b>aab</b> one symbol at a time. Each symbol moves it along exactly one arrow. It ends in the double circle q<sub>2</sub>, so <b>aab is accepted</b> — this DFA accepts every string that ends with ab.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-dfa">
+            <h2>Lab — Build a DFA and run it</h2>
+            <p>Edit the table: rename states, tick the final ones, choose the start state, and pick where each symbol goes ("—" means no move: the string gets stuck and is rejected). Type a string and press <b>Step ▸</b> to walk through it on the diagram. The second button lists every string the machine accepts up to a length you choose. Presets load GATE and notes examples.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="db-row">
+                <label>Example <select id="db-pre">
+                  <option value="g06">GATE IT 2006 — states s, y, t (notes)</option>
+                  <option value="g03">GATE 2003 — contains 001</option>
+                  <option value="g14">GATE 2014 — ends with 1</option>
+                  <option value="g23">GATE 2023 — s, p, q, r with a trap state</option>
+                  <option value="par">Even number of a's (2 states)</option>
+                  <option value="part">Starts with ab — no dead state drawn</option>
+                </select></label>
+                <label>Alphabet <input type="text" id="db-alpha" class="short" value="ab" maxlength="4" spellcheck="false" aria-label="Alphabet symbols, one character each"></label>
+                <button type="button" class="cs-btn" id="db-add">+ state</button>
+                <button type="button" class="cs-btn" id="db-del">− state</button>
+              </div>
+              <div class="cs-scroll"><table class="db-tbl" id="db-tbl"></table></div>
+              <div class="db-figwrap"><svg id="db-svg" viewBox="0 0 680 340" role="img" aria-label="Transition diagram of the DFA in the table"></svg></div>
+              <div class="db-row">
+                <label>Input string <input type="text" id="db-w" value="abbaba" maxlength="24" spellcheck="false"></label>
+              </div>
+              <div class="db-tape" id="db-tape" aria-label="Input tape"></div>
+              <div id="db-step"></div>
+              <p class="db-res" id="db-res" aria-live="polite"></p>
+              <div class="cs-log" id="db-log" aria-live="polite"></div>
+              <div class="db-row" style="margin-top:14px">
+                <label>List accepted strings up to length <input type="number" id="db-n" class="short" value="4" min="0" max="8"></label>
+                <button type="button" class="cs-btn" id="db-list">List them</button>
+              </div>
+              <div id="db-listout"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Five parts</h3><p>A DFA is M = (Q, Σ, δ, q<sub>0</sub>, F): a finite set of states Q, an alphabet Σ, a transition function δ, one start state q<sub>0</sub>, and a set of final states F (it may even be empty).</p></div>
+              <div class="cs-idea"><h3>2 · One move per symbol</h3><p>δ : Q × Σ → Q. For every state and every symbol there is <b>exactly one</b> next state. That is what "deterministic" means — no choices, no guessing.</p></div>
+              <div class="cs-idea"><h3>3 · Accept or reject</h3><p>Start in q<sub>0</sub>, follow one arrow per symbol. If the last state is final, the string is accepted. L(M) = all accepted strings. A language is <b>regular</b> if some DFA accepts it.</p></div>
+              <div class="cs-idea"><h3>4 · The dead (trap) state</h3><p>A state that is not final and loops to itself on every symbol. Once there, the string is lost. Diagrams often leave it out; a missing arrow silently means "go to the dead state".</p></div>
+              <div class="cs-idea"><h3>5 · NFA and ε-NFA</h3><p>An NFA may have several arrows (or none) on a symbol, and ε-arrows that move without reading. It accepts if <b>some</b> path ends in a final state. Every NFA can be turned into a DFA (subset construction), so they recognise the same languages.</p></div>
+              <div class="cs-idea"><h3>6 · Regular expressions</h3><p>+ is "or", juxtaposition is "then", * is "any number of times (including zero)". Regular expressions, DFAs and NFAs all describe exactly the same family: the regular languages.</p></div>
+              <div class="cs-idea"><h3>7 · What a DFA cannot do</h3><p>It has finite memory, so it can count only up to a fixed bound or modulo a number. a<sup>n</sup>b<sup>n</sup>, palindromes and ww need unbounded memory — they are not regular.</p></div>
+            </div>
+            <h3 style="margin-top:26px">DFA, NFA, regular expression side by side</h3>
+            <div class="cs-scroll">
+              <table class="db-tab">
+                <tr><th></th><th>DFA</th><th>NFA / ε-NFA</th><th>Regular expression</th></tr>
+                <tr><td>Moves per symbol</td><td>exactly one</td><td>zero, one or many (+ ε-moves)</td><td>—</td></tr>
+                <tr><td>Accepts when</td><td>the one path ends in F</td><td>at least one path ends in F</td><td>the string matches the pattern</td></tr>
+                <tr><td>Power</td><td colspan="3">all three describe exactly the regular languages</td></tr>
+                <tr><td>Size</td><td>can need up to 2<sup>n</sup> states</td><td>n states</td><td>usually shortest to write</td></tr>
+                <tr><td>Count of machines (n states, m symbols, fixed start)</td><td>2<sup>n</sup> · n<sup>n·m</sup> (2 states, 2 symbols: 64)</td><td>—</td><td>—</td></tr>
+              </table>
+            </div>
+            <h3 style="margin-top:26px">Worked example — GATE IT 2006 (from the notes)</h3>
+            <div class="cs-story">
+              <p>States s (start), y, t (final). Moves: s –a→ y, s –b→ t, y –a→ s, y –b→ y, t –a→ t, t –b→ s. Which of u = abbaba, v = bab, w = aabb are accepted?</p>
+              <p>u: s → y → y → y → s → t → t. Ends in t: <b>accepted</b>. v: s → t → t → s: rejected. w: s → y → s → t → s: rejected.</p>
+              <p>So the machine accepts <b>u only</b>. This is the first preset in the lab — step through all three strings.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A DFA answers "is this input valid?" in one left-to-right pass, using a fixed, tiny amount of memory and constant time per character. Nothing can be faster or simpler, so whenever a check fits a DFA, we use one.</div>
+              <div><b>Practical use</b>Vending machines, lifts, traffic signals, metro gates; input checks such as a 10-digit mobile number, a PAN (5 letters, 4 digits, 1 letter) or an IFSC code; keyboard and UI states; network protocol steps (TCP: LISTEN, SYN-SENT, ESTABLISHED…).</div>
+              <div><b>In a real system</b>Every OS kernel runs the TCP state machine. Google's RE2 and Rust's regex crate turn patterns into automata so matching always takes linear time. <code>lex</code>/<code>flex</code> build a table-driven DFA that splits source code into tokens. Intrusion detectors such as Snort and Suricata run automata over packet bytes.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Mis-tracing a run.</b> In GATE IT 2006 the notebook first concluded "rejects all three" after copying u wrongly; the real run of abbaba ends in t, so u is accepted. Always re-read the string and trace one arrow per symbol.</li>
+              <li><b>Not simplifying the final-state set.</b> In GATE 2007's parity DFA over {x, y}, the finals were (even x, odd y) and (odd x, even y). Together they mean "the total length is odd" — so a 2-state DFA would do; the 4-state one is not minimal.</li>
+              <li><b>"All states final ⇒ accepts Σ*".</b> True for a complete DFA, false for an NFA or a partial DFA: a missing move kills the string (GATE 2016).</li>
+              <li><b>Forgetting the dead state.</b> When counting states of a complete DFA, the trap state counts.</li>
+              <li><b>"Every subset of a regular language is regular."</b> No: a<sup>n</sup>b<sup>n</sup> ⊂ a*b*. Only <b>finite</b> subsets are guaranteed regular.</li>
+              <li><b>Forgetting ε in regular expressions.</b> X* always contains ε; check whether the language should (GATE 2022, GATE 1998).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>DFA = (Q, Σ, δ, q<sub>0</sub>, F); exactly one move per state and symbol.</li>
+              <li>Accept ⇔ the run ends in a final state; L(M) is the set of accepted strings.</li>
+              <li>A missing arrow means an implicit dead state.</li>
+              <li>DFA = NFA = ε-NFA = regular expressions in power; an NFA may be exponentially smaller.</li>
+              <li>Finite memory: counting mod n is fine, unbounded counting (a<sup>n</sup>b<sup>n</sup>) is not regular.</li>
+              <li>Number of DFAs with n states, m symbols, fixed start: 2<sup>n</sup> · n<sup>nm</sup>.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS July 2018","year":2018,"q":"A DFA over {a, b} has four states that track the parity of a's and of b's: q0 = (even a, even b) is the start state, q1 = (odd a, even b), q2 = (even a, odd b), q3 = (odd a, odd b). Reading a flips the a-parity, reading b flips the b-parity. Only q3 is final. Which language does it accept?","options":["Strings with an even number of a's and an even number of b's","Strings with an odd number of a's and an odd number of b's","Strings with an odd number of a's or an odd number of b's","Strings of odd length"],"answer":1,"solution":["The state always records (parity of a's, parity of b's) read so far.","Ending in q3 means both counts are odd: odd a's <b>and</b> odd b's. (Load the 'Even number of a's' preset and extend it to try.)"]},
+ {"exam":"Practice","label":"Practice","q":"How many different DFAs can be drawn with 2 states over the alphabet {a, b}, if the start state is fixed? (Different tables count as different machines.)","options":["16","32","64","128"],"answer":2,"solution":["Each of the 2 × 2 = 4 table entries can point to either state: 2⁴ = 16 tables.","Each state can be final or not: 2² = 4. Total 16 × 4 = <b>64</b> (formula 2ⁿ · n<sup>nm</sup>)."]},
+ {"exam":"Practice","label":"Practice","q":"A DFA over {x, y} tracks the parity of x's and of y's (4 states). Its final states are (even x, odd y) and (odd x, even y). What is the smallest number of states a DFA for the same language needs?","options":["1","2","3","4"],"answer":1,"solution":["One of the counts is odd and the other even ⇔ their sum is odd ⇔ the string has odd length.","Odd length needs just 2 states (even / odd so far)."]},
+ {"exam":"Practice","label":"Practice","q":"Run the DFA with states A (start), B (final): A –0→ A, A –1→ B, B –0→ A, B –1→ B on the string 0110. Where does it end?","options":["A — rejected","B — accepted","It gets stuck","A — accepted"],"answer":0,"solution":["A →0 A →1 B →1 B →0 A.","A is not final, so 0110 is rejected. (This DFA accepts exactly the strings that end with 1.)"]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which statement about a finite automaton is correct?","options":["It has a stack for unlimited memory","It can recognise every language a computer program can","Its only memory is the state it is currently in","It can move left and right on its input"],"answer":2,"solution":["A finite automaton reads the input once, left to right, and remembers only its current state — finitely many possibilities. Stacks belong to PDAs; moving both ways and unlimited memory belong to Turing machines."]},
+ {"exam":"Practice","label":"Practice","q":"Which language is NOT regular?","options":["Binary strings whose number of 1s is divisible by 4","Strings over {a, b} that contain aba","{aⁿbⁿ | n ≥ 0}","All strings of length at most 100"],"answer":2,"solution":["Counting mod 4, searching for a fixed pattern and a finite set all need only finitely many states.","aⁿbⁿ must remember n exactly — unbounded — so no DFA can do it."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var g = "", P = [[130, 105], [330, 105], [530, 105]];
+            g += '<path d="M60 105 L104 105" class="db-edge" marker-end="url(#hx-ar)"/>';
+            g += '<path d="M154 105 L304 105" class="db-edge" marker-end="url(#hx-ar)"/><text x="229" y="96" text-anchor="middle" class="db-lbl">a</text>';
+            g += '<path d="M354 105 L504 105" class="db-edge" marker-end="url(#hx-ar)"/><text x="429" y="96" text-anchor="middle" class="db-lbl">b</text>';
+            g += '<path d="M115 84 C 95 30, 165 30, 145 84" class="db-edge" marker-end="url(#hx-ar)"/><text x="130" y="36" text-anchor="middle" class="db-lbl">b</text>';
+            g += '<path d="M315 84 C 295 30, 365 30, 345 84" class="db-edge" marker-end="url(#hx-ar)"/><text x="330" y="36" text-anchor="middle" class="db-lbl">a</text>';
+            g += '<path d="M512 123 Q 430 175 350 125" class="db-edge" marker-end="url(#hx-ar)"/><text x="430" y="140" text-anchor="middle" class="db-lbl">a</text>';
+            g += '<path d="M520 128 Q 330 230 146 124" class="db-edge" marker-end="url(#hx-ar)"/><text x="330" y="196" text-anchor="middle" class="db-lbl">b</text>';
+            ["q0", "q1", "q2"].forEach(function (n, i) {
+              g += '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="24" class="hx-st"/>';
+            });
+            // glow sequence q0, q1, q1, q2 (four 2-second slots)
+            [[0, 0, ""], [1, 2, ""], [1, 4, ""], [2, 6, " fin"]].forEach(function (s) {
+              g += '<circle cx="' + P[s[0]][0] + '" cy="' + P[s[0]][1] + '" r="24" class="hx-glow' + s[2] + '" style="animation-delay:' + s[1] + 's"/>';
+            });
+            g += '<circle cx="530" cy="105" r="19" class="db-fin"/>';
+            ["q0", "q1", "q2"].forEach(function (n, i) { g += '<text x="' + P[i][0] + '" y="' + (P[i][1] + 5) + '" text-anchor="middle" class="db-name">' + n + "</text>"; });
+            var x0 = 250, y = 218;
+            "aab".split("").forEach(function (c, i) { g += '<rect x="' + (x0 + i * 48) + '" y="' + y + '" width="44" height="40" rx="6" class="hx-cell"/><text x="' + (x0 + i * 48 + 22) + '" y="' + (y + 27) + '" text-anchor="middle" class="db-lbl">' + c + "</text>"; });
+            g += '<rect x="' + (x0 - 2) + '" y="' + (y - 2) + '" width="48" height="44" rx="7" class="hx-cur" style="animation-delay:0s"/>';
+            g += '<text x="' + (x0 - 14) + '" y="' + (y + 26) + '" text-anchor="end" class="db-m">input</text>';
+            g += '<text x="430" y="244" class="hx-ok">✓ accepted</text>';
+            document.getElementById("db-hero").innerHTML += g;
+          })();
+
+          // ---- engine ----
+          // M = { alpha: ["a","b"], names: [...], fin: [bool], start: i, d: [[j or -1 per symbol]] }
+          function run(M, w) {
+            var path = [M.start], steps = [], q = M.start;
+            for (var i = 0; i < w.length; i++) {
+              var k = M.alpha.indexOf(w[i]);
+              if (k < 0) return { path: path, steps: steps, stuck: i, bad: w[i] };
+              var nq = M.d[q][k];
+              steps.push({ from: q, sym: w[i], to: nq });
+              if (nq < 0) return { path: path, steps: steps, stuck: i };
+              q = nq; path.push(q);
+            }
+            return { path: path, steps: steps, stuck: -1, end: q, ok: !!M.fin[q] };
+          }
+          function accepts(M, w) { var r = run(M, w); return r.stuck < 0 && r.ok; }
+          function listAccepted(M, n, cap) {
+            var out = [], perLen = [], frontier = [{ w: "", q: M.start }];
+            for (var len = 0; len <= n; len++) {
+              var c = 0;
+              frontier.forEach(function (f) { if (M.fin[f.q]) { c++; if (out.length < cap) out.push(f.w); } });
+              perLen.push(c);
+              if (len === n) break;
+              var nx = [];
+              frontier.forEach(function (f) { M.alpha.forEach(function (a, k) { var t = M.d[f.q][k]; if (t >= 0) nx.push({ w: f.w + a, q: t }); }); });
+              frontier = nx;
+            }
+            return { list: out, perLen: perLen, total: perLen.reduce(function (s, x) { return s + x; }, 0) };
+          }
+          function reachable(M) {
+            var seen = {}, st = [M.start]; seen[M.start] = 1;
+            while (st.length) { var q = st.pop(); M.d[q].forEach(function (t) { if (t >= 0 && !seen[t]) { seen[t] = 1; st.push(t); } }); }
+            return seen;
+          }
+          // ---- UI ----
+
+          var PRE = {
+            g06: { alpha: "ab", names: ["s", "y", "t"], fin: [0, 0, 1], start: 0, d: [["y", "t"], ["s", "y"], ["t", "s"]], w: "abbaba" },
+            g03: { alpha: "01", names: ["A", "B", "C", "D"], fin: [0, 0, 0, 1], start: 0, d: [["B", "A"], ["C", "A"], ["C", "D"], ["D", "D"]], w: "1001011" },
+            g14: { alpha: "01", names: ["A", "B"], fin: [0, 1], start: 0, d: [["A", "B"], ["A", "B"]], w: "0101" },
+            g23: { alpha: "01", names: ["s", "p", "q", "r"], fin: [0, 1, 0, 0], start: 0, d: [["r", "p"], ["p", "q"], ["r", "p"], ["r", "r"]], w: "10110" },
+            par: { alpha: "ab", names: ["E", "O"], fin: [1, 0], start: 0, d: [["O", "E"], ["E", "O"]], w: "abaab" },
+            part: { alpha: "ab", names: ["q0", "q1", "q2"], fin: [0, 0, 1], start: 0, d: [["q1", ""], ["", "q2"], ["q2", "q2"]], w: "ba" }
+          };
+          var M = null, R = null, st = null;
+          var tbl = document.getElementById("db-tbl"), svg = document.getElementById("db-svg"), log = document.getElementById("db-log");
+          function load(key) {
+            var p = PRE[key];
+            M = { alpha: p.alpha.split(""), names: p.names.slice(), fin: p.fin.map(Boolean), start: p.start, d: p.d.map(function (row) { return row.map(function (n) { return n ? p.names.indexOf(n) : -1; }); }) };
+            document.getElementById("db-alpha").value = p.alpha;
+            document.getElementById("db-w").value = p.w;
+            drawTable(); rerun();
+          }
+          function drawTable() {
+            var h = '<tr><th>Start</th><th>State</th><th>Final</th>' + M.alpha.map(function (a) { return "<th>on " + esc(a) + "</th>"; }).join("") + "</tr>";
+            M.names.forEach(function (n, i) {
+              h += '<tr data-i="' + i + '"><td><input type="radio" name="db-start" value="' + i + '"' + (M.start === i ? " checked" : "") + ' aria-label="Start state ' + esc(n) + '"></td>' +
+                '<td><input type="text" data-r="' + i + '" value="' + esc(n) + '" maxlength="4" spellcheck="false" aria-label="Name of state ' + (i + 1) + '"></td>' +
+                '<td><input type="checkbox" data-f="' + i + '"' + (M.fin[i] ? " checked" : "") + ' aria-label="' + esc(n) + ' is final"></td>';
+              M.alpha.forEach(function (a, k) {
+                h += '<td data-c="' + i + "-" + k + '"><select data-s="' + i + "-" + k + '" aria-label="From ' + esc(n) + " on " + esc(a) + '"><option value="-1">—</option>' +
+                  M.names.map(function (m, j) { return '<option value="' + j + '"' + (M.d[i][k] === j ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + "</select></td>";
+              });
+              h += "</tr>";
+            });
+            tbl.innerHTML = h;
+          }
+          tbl.addEventListener("change", function (e) {
+            var t = e.target;
+            if (t.name === "db-start") M.start = +t.value;
+            else if (t.hasAttribute("data-f")) M.fin[+t.getAttribute("data-f")] = t.checked;
+            else if (t.hasAttribute("data-s")) { var p = t.getAttribute("data-s").split("-"); M.d[+p[0]][+p[1]] = +t.value; }
+            else return;
+            rerun();
+          });
+          tbl.addEventListener("input", function (e) {
+            var t = e.target; if (!t.hasAttribute("data-r")) return;
+            var i = +t.getAttribute("data-r"), v = t.value.trim() || ("q" + i);
+            M.names[i] = v;
+            tbl.querySelectorAll("select").forEach(function (s) { s.options[i + 1].textContent = v; });
+            rerun();
+          });
+          document.getElementById("db-alpha").addEventListener("input", function () {
+            var chars = []; this.value.replace(/\s|,/g, "").split("").forEach(function (c) { if (chars.indexOf(c) < 0) chars.push(c); });
+            if (!chars.length) return;
+            var old = M.alpha;
+            M.d = M.d.map(function (row) { return chars.map(function (c) { var k = old.indexOf(c); return k >= 0 ? row[k] : -1; }); });
+            M.alpha = chars; drawTable(); rerun();
+          });
+          document.getElementById("db-add").addEventListener("click", function () {
+            if (M.names.length >= 8) return res("At most 8 states in this lab.", "bad");
+            var n = "q" + M.names.length, k = M.names.length; while (M.names.indexOf(n) >= 0) n = "q" + (++k);
+            M.names.push(n); M.fin.push(false); M.d.push(M.alpha.map(function () { return -1; }));
+            drawTable(); rerun();
+          });
+          document.getElementById("db-del").addEventListener("click", function () {
+            if (M.names.length <= 1) return;
+            var last = M.names.length - 1;
+            M.names.pop(); M.fin.pop(); M.d.pop();
+            M.d = M.d.map(function (row) { return row.map(function (t) { return t === last ? -1 : t; }); });
+            if (M.start === last) M.start = 0;
+            drawTable(); rerun();
+          });
+
+          // ---- diagram ----
+          function pos(n) {
+            var P = [], cx = 340, cy = 170, rx = n <= 2 ? 170 : 220, ry = 115;
+            for (var i = 0; i < n; i++) { var t = Math.PI + 2 * Math.PI * i / n; P.push([cx + rx * Math.cos(t), cy + ry * Math.sin(t)]); }
+            return P;
+          }
+          function drawDiagram(cur, edge, verdict) {
+            var n = M.names.length, P = pos(n), r = 24, g = "", lab = {};
+            g += '<defs><marker id="db-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="db-arrow"/></marker>' +
+              '<marker id="db-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="db-arrow-on"/></marker></defs>';
+            M.d.forEach(function (row, i) { row.forEach(function (j, k) { if (j >= 0) { var key = i + ">" + j; (lab[key] = lab[key] || []).push(M.alpha[k]); } }); });
+            var hot = edge ? edge.from + ">" + edge.to : null;
+            Object.keys(lab).forEach(function (key) {
+              var ij = key.split(">"), i = +ij[0], j = +ij[1], on = key === hot, cls = "db-edge" + (on ? " on" : ""), mk = on ? "db-ar2" : "db-ar", text = lab[key].map(esc).join(", "), d, lx, ly;
+              if (i === j) {
+                var vx = P[i][0] - 340, vy = P[i][1] - 170, L = Math.sqrt(vx * vx + vy * vy) || 1; vx /= L; vy /= L;
+                function rot(a) { return [vx * Math.cos(a) - vy * Math.sin(a), vx * Math.sin(a) + vy * Math.cos(a)]; }
+                var a1 = rot(-0.45), a2 = rot(0.45), c1 = rot(-0.6), c2 = rot(0.6);
+                d = "M" + (P[i][0] + a1[0] * r) + " " + (P[i][1] + a1[1] * r) + " C " + (P[i][0] + c1[0] * (r + 55)) + " " + (P[i][1] + c1[1] * (r + 55)) + ", " + (P[i][0] + c2[0] * (r + 55)) + " " + (P[i][1] + c2[1] * (r + 55)) + ", " + (P[i][0] + a2[0] * r) + " " + (P[i][1] + a2[1] * r);
+                lx = P[i][0] + vx * (r + 52); ly = P[i][1] + vy * (r + 52) + 5;
+              } else {
+                var x1 = P[i][0], y1 = P[i][1], x2 = P[j][0], y2 = P[j][1], dx = x2 - x1, dy = y2 - y1, D = Math.sqrt(dx * dx + dy * dy);
+                var both = !!lab[j + ">" + i], bend = both ? 34 : (n > 3 && Math.abs(i - j) !== 1 && Math.abs(i - j) !== n - 1 ? 18 : 0);
+                var mx = (x1 + x2) / 2 - dy / D * bend, my = (y1 + y2) / 2 + dx / D * bend;
+                function toward(px, py, qx, qy) { var ex = qx - px, ey = qy - py, E = Math.sqrt(ex * ex + ey * ey); return [px + ex / E * r, py + ey / E * r]; }
+                var s = toward(x1, y1, mx, my), e = toward(x2, y2, mx, my);
+                d = "M" + s[0] + " " + s[1] + " Q " + mx + " " + my + " " + e[0] + " " + e[1];
+                lx = 0.25 * x1 + 0.5 * mx + 0.25 * x2 - dy / D * 12; ly = 0.25 * y1 + 0.5 * my + 0.25 * y2 + dx / D * 12 + 5;
+              }
+              g += '<path d="' + d + '" class="' + cls + '" marker-end="url(#' + mk + ')"/><text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="db-lbl">' + text + "</text>";
+            });
+            var sp = P[M.start], sx = sp[0] - 340, sy = sp[1] - 170, SL = Math.sqrt(sx * sx + sy * sy) || 1, ux = -sy / SL, uy = sx / SL;
+            if (n === 1) { ux = -1; uy = 0; }
+            g += '<path d="M' + (sp[0] + ux * (r + 34)) + " " + (sp[1] + uy * (r + 34)) + " L" + (sp[0] + ux * (r + 2)) + " " + (sp[1] + uy * (r + 2)) + '" class="db-edge" marker-end="url(#db-ar)"/>';
+            g += '<text x="' + (sp[0] + ux * (r + 44)) + '" y="' + (sp[1] + uy * (r + 44) + 4) + '" text-anchor="middle" class="db-m">start</text>';
+            M.names.forEach(function (nm, i) {
+              var c = "db-st" + (i === cur ? (verdict === "ok" ? " ok" : verdict === "bad" ? " bad" : " on") : "");
+              g += '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="' + r + '" class="' + c + '"/>';
+              if (M.fin[i]) g += '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="' + (r - 5) + '" class="db-fin"/>';
+              g += '<text x="' + P[i][0] + '" y="' + (P[i][1] + 5) + '" text-anchor="middle" class="db-name">' + esc(nm) + "</text>";
+            });
+            svg.innerHTML = g;
+          }
+
+          function res(t, c) { var e = document.getElementById("db-res"); e.innerHTML = t; e.className = "db-res " + (c || ""); }
+          function total() { return R ? (R.stuck >= 0 ? R.steps.length : R.steps.length) : 0; }
+          function render(k) {
+            if (!R) return;
+            var w = R.w, n = M.names;
+            var stuckNow = R.stuck >= 0 && k === R.steps.length && k > 0 && R.steps[k - 1].to < 0;
+            var cur = k === 0 ? M.start : (R.steps[k - 1].to >= 0 ? R.steps[k - 1].to : R.steps[k - 1].from);
+            var done = k === total();
+            var verdict = done ? (R.stuck < 0 && R.ok ? "ok" : "bad") : "";
+            drawDiagram(cur, k > 0 && R.steps[k - 1].to >= 0 ? R.steps[k - 1] : null, verdict);
+            document.getElementById("db-tape").innerHTML = w.length ? w.split("").map(function (c, i) { return '<span class="' + (i < k ? "done" : i === k && !done ? "now" : "") + '">' + esc(c) + "<small>" + (i + 1) + "</small></span>"; }).join("") : '<span>ε<small>empty</small></span>';
+            tbl.querySelectorAll("td.cur").forEach(function (td) { td.classList.remove("cur"); });
+            if (k > 0) { var s = R.steps[k - 1], cell = tbl.querySelector('td[data-c="' + s.from + "-" + M.alpha.indexOf(s.sym) + '"]'); if (cell) cell.classList.add("cur"); }
+            var msg;
+            if (k === 0) msg = "Start in <b>" + esc(n[M.start]) + "</b>" + (w.length ? ". Press <b>Step ▸</b> to read the first symbol, " + esc(w[0]) + "." : ". The input is empty (ε), so the answer is decided right here.");
+            else {
+              var s2 = R.steps[k - 1];
+              msg = "<b>Step " + k + ":</b> in " + esc(n[s2.from]) + ", read <b>" + esc(s2.sym) + "</b> → " + (s2.to >= 0 ? "go to <b>" + esc(n[s2.to]) + "</b>" + (M.fin[s2.to] ? " (a final state)" : "") + "." : "there is <b>no move</b> — the string is stuck (an implicit dead state).");
+            }
+            if (done) {
+              if (R.bad !== undefined) msg += "<br><b>Rejected:</b> symbol '" + esc(R.bad) + "' is not in the alphabet.";
+              else if (R.stuck >= 0) msg += "<br><b>Rejected:</b> the machine got stuck after reading " + (R.stuck + 1) + " symbol" + (R.stuck ? "s" : "") + ".";
+              else msg += "<br><b>" + (R.ok ? "Accepted" : "Rejected") + ":</b> the run " + R.path.map(function (q) { return esc(n[q]); }).join(" → ") + " ends in " + esc(n[R.end]) + ", which is " + (R.ok ? "" : "not ") + "final.";
+            }
+            log.innerHTML = msg;
+            if (done) res(R.stuck < 0 && R.ok ? "✓ " + esc(w || "ε") + " is accepted" : "✗ " + esc(w || "ε") + " is rejected", R.stuck < 0 && R.ok ? "ok" : "bad");
+            else res("");
+          }
+          function rerun() {
+            var w = document.getElementById("db-w").value.replace(/\s+/g, "");
+            R = run(M, w); R.w = w;
+            var reach = reachable(M), unreach = M.names.filter(function (x, i) { return !reach[i]; });
+            var missing = 0; M.d.forEach(function (row) { row.forEach(function (t) { if (t < 0) missing++; }); });
+            document.getElementById("db-listout").innerHTML = '<p class="db-m" style="color:var(--muted)">' + (missing ? missing + " move" + (missing > 1 ? "s are" : " is") + " missing — a complete DFA would send " + (missing > 1 ? "them" : "it") + " to a dead state. " : "Every state has one move per symbol — a complete DFA. ") + (unreach.length ? "Unreachable from the start: " + unreach.map(esc).join(", ") + " (they never matter)." : "") + "</p>";
+            if (st) st.reset(); else st = new CS.Stepper(document.getElementById("db-step"), { total: total, render: render, speed: 900 });
+          }
+          document.getElementById("db-w").addEventListener("input", rerun);
+          document.getElementById("db-pre").addEventListener("change", function () { load(this.value); });
+          document.getElementById("db-list").addEventListener("click", function () {
+            var n = Math.max(0, Math.min(8, Math.floor(+document.getElementById("db-n").value || 0)));
+            var L = listAccepted(M, n, 300);
+            var all = 0; for (var i = 0; i <= n; i++) all += Math.pow(M.alpha.length, i);
+            document.getElementById("db-listout").innerHTML = "<p><b>" + L.total + "</b> of the " + all + " strings of length ≤ " + n + " are accepted. Per length: " + L.perLen.map(function (c, i) { return i + " → " + c; }).join(", ") + ".</p>" +
+              '<div class="db-chips" aria-label="Accepted strings">' + (L.list.length ? L.list.map(function (s) { return "<span>" + esc(s || "ε") + "</span>"; }).join("") : "<span>none</span>") + (L.total > L.list.length ? "<span>… " + (L.total - L.list.length) + " more</span>" : "") + "</div>";
+          });
+          load("g06");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

@@ -686,8 +686,8 @@ window.CSCatalog = {
    "subject": "toc",
    "slug": "dfa-basics",
    "title": "DFA Basics",
-   "summary": "",
-   "built": false
+   "summary": "Build a DFA in an editable table, step strings through it on a live diagram, list accepted strings; 49 GATE + 1 UGC NET PYQs.",
+   "built": true
   },
   {
    "subject": "toc",
