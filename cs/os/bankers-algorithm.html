@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banker's Algorithm — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Banker's algorithm step by step: edit Allocation and Max, watch the safety algorithm compare Need with Work process by process, count every safe sequence, and test resource requests — including the GATE 2014 REQ1/REQ2 question." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/bankers-algorithm.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Banker's Algorithm — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Banker's algorithm step by step: edit Allocation and Max, watch the safety algorithm compare Need with Work process by process, count every safe sequence, and test resource requests — including the GATE 2014 REQ1/REQ2 question." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/bankers-algorithm.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Banker's Algorithm — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Banker's algorithm step by step: edit Allocation and Max, watch the safety algorithm compare Need with Work process by process, count every safe sequence, and test resource requests — including the GATE 2014 REQ1/REQ2 question." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216m"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .bk-safe { fill: color-mix(in srgb, var(--ok) 16%, var(--surface)); stroke: var(--ok); stroke-width: 2; }
+      .bk-unsafe { fill: color-mix(in srgb, var(--warm) 18%, var(--surface)); stroke: var(--warm); stroke-width: 2; }
+      .bk-dead { fill: color-mix(in srgb, var(--danger) 22%, var(--surface)); stroke: var(--danger); stroke-width: 2; }
+      .bk-a { opacity: 0; animation: bkIn .45s ease forwards; }
+      @keyframes bkIn { from { opacity: 0; } to { opacity: 1; } }
+      .bk-muted { fill: var(--muted) !important; font-size: 12px; }
+      .bk-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; }
+      .bk-row label, .bk-row select { max-width: 100%; }
+      .bk-tab { border-collapse: collapse; font-size: .88rem; }
+      .bk-tab th, .bk-tab td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+      .bk-tab th { color: var(--muted); font-weight: 600; }
+      .bk-tab th.grp { border-bottom: 0; }
+      .bk-tab input { width: 3.2em; padding: 4px 4px; }
+      .bk-tab td.need { font-family: var(--mono); font-weight: 700; color: var(--accent-deep); }
+      .bk-tab td.neg { color: var(--danger); }
+      .bk-tab tr.chk td { background: var(--warm-soft); }
+      .bk-tab tr.yes td { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+      .bk-tab tr.fin td { opacity: .55; }
+      .bk-tab td.ord { font-weight: 700; color: var(--ok); }
+      .bk-vec { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .bk-vec div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .bk-vec b { display: block; font-family: var(--mono); font-size: 1.02rem; color: var(--accent-deep); }
+      .bk-vec .bad b { color: var(--danger); } .bk-vec .ok b { color: var(--ok); }
+      .bk-req { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; border: 1px dashed var(--line-strong); border-radius: 12px; margin: 14px 0 10px; }
+      .bk-req input { width: 3.6em; }
+      .bk-seqs { font-family: var(--mono); font-size: .85rem; color: var(--muted); word-break: break-word; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="bankers-algorithm">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 23</div>
+        <h1>Banker's Algorithm</h1>
+        <p class="page-lead">Deadlock avoidance: every process declares the most it could ever need, and the system grants a request only if it can still finish everyone in some order. Watch the safety check work through your own numbers.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a small-town moneylender</h2>
+            <div class="cs-story">
+              <p>A cooperative bank in a small town has ₹10 lakh to lend. Three shopkeepers have credit limits of ₹7 lakh, ₹5 lakh and ₹4 lakh, and each repays everything only after their full limit has been used for the season.</p>
+              <p>Before giving anyone more money, the manager asks: "If I give this, can I still find <b>some order</b> in which each shopkeeper gets the rest of their limit, finishes, and repays — so I can serve the next one?" If yes, the loan is <b>safe</b> and she gives it. If no, she makes the customer wait, even though the cash is in the drawer.</p>
+              <p>That manager is running the <b>banker's algorithm</b>. She never lets the bank reach a state where everyone is half-funded and nobody can finish.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="bk-hero" viewBox="0 0 680 280" role="img" aria-labelledby="bk-hero-t">
+                <title id="bk-hero-t">Three nested regions: safe states outside, unsafe states inside, deadlock states at the core. Every deadlock is unsafe, but an unsafe state is not yet a deadlock. The banker grants only requests that keep the system in the safe region.</title>
+              </svg>
+              <figcaption>Every deadlock state is unsafe, but an unsafe state is not (yet) a deadlock. The banker's rule: never leave the green region.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-bank">
+            <h2>Lab — Run the safety algorithm</h2>
+            <p>Edit <b>Available</b>, <b>Allocation</b> and <b>Max</b>; <b>Need = Max − Allocation</b> is computed. Step through the safety algorithm: start with Work = Available, look for an unfinished process with Need ≤ Work, let it finish and add its Allocation to Work. Then test a <b>request</b> below.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="bk-row">
+                <label>Example <select id="bk-pre" style="width:auto">
+                  <option value="galvin">Textbook (notes p.53): 5 processes, Available 3 3 2</option>
+                  <option value="p54">Notes p.54: total E F G = 8 4 6</option>
+                  <option value="p56">Notes p.56: total A B C = 11 6 8</option>
+                  <option value="g14">GATE 2014: P0, P1, P2, Available 3 2 2</option>
+                  <option value="unsafe">An unsafe state</option>
+                </select></label>
+              </div>
+              <div class="cs-scroll"><table class="bk-tab" id="bk-tab"></table></div>
+              <div class="bk-vec" id="bk-vec"></div>
+              <div id="bk-step"></div>
+              <div class="cs-log" id="bk-log" aria-live="polite"></div>
+              <div class="bk-req" id="bk-req"></div>
+              <div id="bk-reqout"></div>
+              <p class="bk-seqs" id="bk-seqs"></p>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Four tables</h3><p><b>Available[m]</b> free instances · <b>Max[n][m]</b> most each process may ever need · <b>Allocation[n][m]</b> held now · <b>Need = Max − Allocation</b> still to come.</p></div>
+              <div class="cs-idea"><h3>2 · Safe state</h3><p>A state is <b>safe</b> if there is at least one order (a <b>safe sequence</b>) in which every process can get its remaining Need from what is free plus what earlier processes give back.</p></div>
+              <div class="cs-idea"><h3>3 · Safety algorithm</h3><p>Work = Available. Repeat: find an unfinished Pi with Need<sub>i</sub> ≤ Work; pretend it finishes: Work = Work + Allocation<sub>i</sub>. All finish ⇒ safe. Cost O(m·n²).</p></div>
+              <div class="cs-idea"><h3>4 · Request algorithm</h3><p>Pi asks for Request<sub>i</sub>. Error if it exceeds Need<sub>i</sub>; wait if it exceeds Available. Otherwise pretend to grant (Available −, Allocation +, Need −) and run the safety algorithm: <b>grant only if still safe</b>.</p></div>
+              <div class="cs-idea"><h3>5 · Unsafe ≠ deadlock</h3><p>Unsafe means "no guarantee": processes might release early or ask for less than Max. The banker simply refuses to take that risk.</p></div>
+              <div class="cs-idea"><h3>6 · Why the notebook's update works</h3><p>The notebook writes Work = (Work − Need) + Max. Since Max − Need = Allocation, that's the same as Work + Allocation: the process takes its remaining need, then gives back its whole maximum.</p></div>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Prevention can waste resources by forbidding harmless patterns. Avoidance allows more concurrency while still promising that deadlock will never happen — provided the maximum needs are known.</div>
+              <div><b>Practical use</b>The same idea as a real bank (hence the name): lend only if every customer's credit limit can still be met in some order. Batch and cluster schedulers that make jobs declare resource limits up front and "admit only if it fits" follow the same spirit.</div>
+              <div><b>In a real system</b>Linux, Windows and macOS do <b>not</b> run the banker's algorithm: programs don't declare maximum needs, the set of processes changes every second, and an O(m·n²) check on every request is too costly. It appears in textbooks, some embedded and real-time designs, and as the idea behind admission control — and exams love it because it is fully computable.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"A process has multiple safe sequences."</b> A <b>state</b> has safe sequences (the notebook's p.55 wording); one is enough to call the state safe. The lab counts them all.</li>
+              <li><b>Arithmetic slip in Need.</b> The notebook wrote P5's need as 5 3 2; it is 5 3 3 − 0 0 2 = <b>5 3 1</b>.</li>
+              <li><b>Adding Max instead of Allocation to Work.</b> A finishing process returns what it <i>holds</i>; its remaining need was only borrowed for the moment.</li>
+              <li><b>"Unsafe means deadlocked."</b> Unsafe only means deadlock is possible; the banker avoids it to be sure.</li>
+              <li><b>Forgetting the first two checks of a request.</b> Request ≤ Need (else error) and Request ≤ Available (else wait) come <i>before</i> the safety test.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Need = Max − Allocation; Available = Total − Σ Allocation.</li>
+              <li>Safety: Work = Available; pick Pi with Need ≤ Work; Work += Allocation<sub>i</sub>; all done ⇒ safe.</li>
+              <li>Request: ≤ Need, ≤ Available, pretend, check safety, grant only if safe.</li>
+              <li>Deadlock ⊂ unsafe; safe ⇒ no deadlock.</li>
+              <li>Needs advance knowledge of Max; O(m·n²) per check; not used by general-purpose OSes.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Every answer below is reproduced by the lab (load the matching example).</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2014","q":"Banker's algorithm, resources X, Y, Z and processes P0, P1, P2. Allocation: P0 = 0 0 1, P1 = 3 2 0, P2 = 2 1 1. Max: P0 = 8 4 3, P1 = 6 2 0, P2 = 3 3 3. Available: 3 2 2 (the state is safe). Independent requests — REQ1: P0 requests 0 0 2; REQ2: P1 requests 2 0 0. Which is TRUE?","options":["Only REQ1 can be permitted","Only REQ2 can be permitted","Both REQ1 and REQ2 can be permitted","Neither REQ1 nor REQ2 can be permitted"],"answer":1,"solution":["REQ1: Available becomes 3 2 0. P2 needs 1 2 2 — doesn't fit; P1 (need 3 0 0) runs → 6 4 0; now neither P0 (8 4 0) nor P2 (1 2 2) fits ⇒ unsafe ⇒ refuse.","REQ2: Available becomes 1 2 2. P2 runs → 3 3 3, P1 → 6 5 3, P0 → safe ⇒ grant.","Answer: <b>only REQ2</b>. Load the GATE 2014 example and press the REQ1 / REQ2 buttons."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Allocation P1 0 1 0, P2 2 0 0, P3 3 0 2, P4 2 1 1, P5 0 0 2; Max P1 7 5 3, P2 3 2 2, P3 9 0 2, P4 4 2 2, P5 5 3 3; Available 3 3 2. What is P5's Need, and is the state safe?","options":["5 3 2, unsafe","5 3 1, safe","5 3 1, unsafe","5 3 3, safe"],"answer":1,"solution":["Need = Max − Allocation = 5 3 3 − 0 0 2 = <b>5 3 1</b> (the notebook's 5 3 2 was a slip).","Safe: e.g. P2 → P4 → P5 → P1 → P3. The lab finds 16 safe sequences in all."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Total E F G = 8 4 6. Allocation P0 1 0 1, P1 1 1 2, P2 1 0 3, P3 2 0 0; Max P0 4 3 1, P1 2 1 4, P2 1 3 3, P3 5 4 1. Which is a safe sequence?","options":["P3 → P0 → P1 → P2","P0 → P2 → P1 → P3","P1 → P0 → P2 → P3","The state is unsafe"],"answer":1,"solution":["Available = 8 4 6 − 5 1 6 = 3 3 0. P0 (need 3 3 0) fits → 4 3 1; P2 (0 3 0) → 5 3 4; P1 (1 0 2) → 6 4 6; P3 (3 4 1) → 8 4 6.","P3 cannot go first (needs 4 of F, only 3 free); P1 can't go first (needs 2 of G, 0 free)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Total A B C = 11 6 8; Allocation P1 1 0 1, P2 2 1 0, P3 2 0 3, P4 4 2 1; Needs P1 8 4 2, P2 1 1 2, P3 8 0 1, P4 2 0 2. How many safe sequences does this state have?","options":["0","2","4","24"],"answer":2,"solution":["Available = 2 3 3. Only P2 or P4 can start; after both, P1 and P3 in either order: P4→P2→{P1,P3} and P2→P4→{P1,P3} — <b>4</b>."]},
+ {"exam":"Practice","label":"Practice","q":"In the banker's algorithm, after process Pi finishes in the safety check, Work becomes","options":["Work + Max<sub>i</sub>","Work + Need<sub>i</sub>","Work + Allocation<sub>i</sub>","Work − Need<sub>i</sub>"],"answer":2,"solution":["A finishing process returns what it holds: Work + Allocation<sub>i</sub>. (Equivalently (Work − Need) + Max.)"]},
+ {"exam":"Practice","label":"Practice","q":"Which statement is TRUE?","options":["Every unsafe state is a deadlock","Every deadlock state is unsafe","A safe state can lead to deadlock if the banker grants every request","Safe states have exactly one safe sequence"],"answer":1,"solution":["Deadlock ⊂ unsafe. Unsafe states may still finish if processes release early; the banker refuses requests that would leave the safe set."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The banker's algorithm is used for","options":["deadlock prevention","deadlock avoidance","deadlock detection","deadlock recovery"],"answer":1,"solution":["It decides at run time whether granting a request keeps the system safe — <b>avoidance</b>."]},
+ {"exam":"Practice","label":"Practice","q":"The time complexity of the banker's safety algorithm for n processes and m resource types is","options":["O(n)","O(m·n)","O(m·n²)","O(n!)"],"answer":2,"solution":["Up to n passes, each scanning n processes and comparing m values: O(m·n²)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<ellipse cx="250" cy="140" rx="230" ry="120" class="bk-safe"/><text x="60" y="60" style="font-weight:700;fill:var(--ok)">SAFE</text>' +
+              '<g class="bk-a" style="animation-delay:.6s"><ellipse cx="300" cy="160" rx="150" ry="80" class="bk-unsafe"/><text x="190" y="120" style="font-weight:700;fill:var(--warm)">UNSAFE</text></g>' +
+              '<g class="bk-a" style="animation-delay:1.3s"><ellipse cx="340" cy="180" rx="70" ry="40" class="bk-dead"/><text x="340" y="185" text-anchor="middle" style="font-weight:700;fill:var(--danger)">DEADLOCK</text></g>' +
+              '<g class="bk-a" style="animation-delay:2s"><text x="500" y="90" style="font-weight:700">Banker\'s rule</text><text x="500" y="114" class="bk-muted">grant a request only if</text><text x="500" y="132" class="bk-muted">the new state is still SAFE</text>' +
+              '<text x="500" y="170" class="bk-muted">safe ⇒ no deadlock</text><text x="500" y="188" class="bk-muted">unsafe ⇒ deadlock possible</text><text x="500" y="206" class="bk-muted">deadlock ⇒ unsafe</text></g>';
+            document.getElementById("bk-hero").innerHTML += g;
+          })();
+
+          function bankerSafety(avail, alloc, need) {
+  var n = alloc.length, m = avail.length, work = avail.slice(), fin = alloc.map(function () { return false; }), ev = [], seq = [], i = 0, sinceProgress = 0;
+  function le(a, b) { for (var k = 0; k < m; k++) if (a[k] > b[k]) return false; return true; }
+  while (seq.length < n && sinceProgress < n) {
+    if (!fin[i]) {
+      var ok = le(need[i], work);
+      ev.push({ p: i, ok: ok, work: work.slice() });
+      if (ok) { fin[i] = true; seq.push(i); work = work.map(function (w, k) { return w + alloc[i][k]; }); ev[ev.length - 1].after = work.slice(); sinceProgress = 0; }
+      else sinceProgress++;
+    } else sinceProgress++;
+    i = (i + 1) % n;
+  }
+  return { safe: seq.length === n, seq: seq, ev: ev, work: work, stuck: fin.map(function (f, k) { return f ? -1 : k; }).filter(function (k) { return k >= 0; }) };
+}
+function allSafe(avail, alloc, need, cap) {
+  var n = alloc.length, m = avail.length, out = [], fin = alloc.map(function () { return false; }), seq = [];
+  function rec(work) {
+    if (out.length >= cap) return;
+    if (seq.length === n) { out.push(seq.slice()); return; }
+    for (var i = 0; i < n; i++) if (!fin[i] && need[i].every(function (x, k) { return x <= work[k]; })) { fin[i] = true; seq.push(i); rec(work.map(function (w, k) { return w + alloc[i][k]; })); seq.pop(); fin[i] = false; }
+  }
+  rec(avail.slice());
+  return out;
+}
+
+
+          var PRE = {
+            galvin: { R: ["A", "B", "C"], avail: [3, 3, 2], alloc: [[0, 1, 0], [2, 0, 0], [3, 0, 2], [2, 1, 1], [0, 0, 2]], max: [[7, 5, 3], [3, 2, 2], [9, 0, 2], [4, 2, 2], [5, 3, 3]], base: 1 },
+            p54: { R: ["E", "F", "G"], avail: [3, 3, 0], alloc: [[1, 0, 1], [1, 1, 2], [1, 0, 3], [2, 0, 0]], max: [[4, 3, 1], [2, 1, 4], [1, 3, 3], [5, 4, 1]], base: 0 },
+            p56: { R: ["A", "B", "C"], avail: [2, 3, 3], alloc: [[1, 0, 1], [2, 1, 0], [2, 0, 3], [4, 2, 1]], max: [[9, 4, 3], [3, 2, 2], [10, 0, 4], [6, 2, 3]], base: 1 },
+            g14: { R: ["X", "Y", "Z"], avail: [3, 2, 2], alloc: [[0, 0, 1], [3, 2, 0], [2, 1, 1]], max: [[8, 4, 3], [6, 2, 0], [3, 3, 3]], base: 0, reqs: [["REQ1: P0 asks 0 0 2", 0, [0, 0, 2]], ["REQ2: P1 asks 2 0 0", 1, [2, 0, 0]]] },
+            unsafe: { R: ["A", "B"], avail: [1, 1], alloc: [[2, 1], [1, 2], [2, 1]], max: [[4, 3], [3, 4], [4, 2]], base: 1 }
+          };
+          var S, view, run, st = null;
+          function clone(o) { return JSON.parse(JSON.stringify(o)); }
+          function needOf(x) { return x.max.map(function (r, i) { return r.map(function (v, k) { return v - x.alloc[i][k]; }); }); }
+          function pn(i) { return "P" + (i + S.base); }
+          function vec(a) { return a.join(" "); }
+          function compute() {
+            var nd = needOf(view), bad = nd.some(function (r) { return r.some(function (x) { return x < 0; }); });
+            run = bad ? null : bankerSafety(view.avail, view.alloc, nd);
+            if (st) st.reset();
+          }
+          function table(k) {
+            var nd = needOf(view), ev = run && k > 0 ? run.ev[Math.min(k, run.ev.length) - 1] : null, order = {};
+            if (run) for (var e = 0, c = 0; e < Math.min(k, run.ev.length); e++) if (run.ev[e].ok) order[run.ev[e].p] = ++c;
+            var m = S.R.length, edit = view === S;
+            var h = '<tr><th class="grp"></th><th class="grp" colspan="' + m + '">Allocation</th><th class="grp" colspan="' + m + '">Max</th><th class="grp" colspan="' + m + '">Need</th><th class="grp">done</th></tr><tr><th>Process</th>';
+            for (var g = 0; g < 3; g++) h += S.R.map(function (r) { return "<th>" + esc(r) + "</th>"; }).join("");
+            h += "<th>#</th></tr>";
+            view.alloc.forEach(function (row, i) {
+              var cls = ev && ev.p === i ? (ev.ok ? "yes" : "chk") : order[i] ? "fin" : "";
+              h += '<tr class="' + cls + '"><th>' + pn(i) + "</th>";
+              row.forEach(function (v, j) { h += "<td>" + (edit ? '<input type="number" min="0" max="15" value="' + v + '" data-k="alloc" data-i="' + i + '" data-j="' + j + '" aria-label="' + pn(i) + " allocation " + esc(S.R[j]) + '">' : v) + "</td>"; });
+              view.max[i].forEach(function (v, j) { h += "<td>" + (edit ? '<input type="number" min="0" max="15" value="' + v + '" data-k="max" data-i="' + i + '" data-j="' + j + '" aria-label="' + pn(i) + " max " + esc(S.R[j]) + '">' : v) + "</td>"; });
+              nd[i].forEach(function (v) { h += '<td class="need' + (v < 0 ? " neg" : "") + '">' + v + "</td>"; });
+              h += '<td class="ord">' + (order[i] ? order[i] : "") + "</td></tr>";
+            });
+            h += '<tr><th>Available</th>' + view.avail.map(function (v, j) { return "<td>" + (edit ? '<input type="number" min="0" max="15" value="' + v + '" data-k="avail" data-j="' + j + '" aria-label="available ' + esc(S.R[j]) + '">' : v) + "</td>"; }).join("") + '<td colspan="' + (2 * m + 1) + '"></td></tr>';
+            document.getElementById("bk-tab").innerHTML = h;
+          }
+          function render(k) {
+            table(k);
+            var log = document.getElementById("bk-log"), tot = view.avail.map(function (a, j) { var s = a; view.alloc.forEach(function (r) { s += r[j]; }); return s; });
+            if (!run) {
+              document.getElementById("bk-vec").innerHTML = '<div class="bad">Invalid<b>some Allocation exceeds Max</b></div>';
+              log.innerHTML = "Need can't be negative — a process can't hold more than its declared maximum."; return;
+            }
+            var ev = k > 0 ? run.ev[Math.min(k, run.ev.length) - 1] : null, work = k === 0 ? view.avail : (ev.after || ev.work);
+            var vh = "<div>Total<b>" + vec(tot) + "</b></div><div>Available<b>" + vec(view.avail) + "</b></div><div>Work now<b>" + vec(work) + "</b></div>";
+            if (k >= run.ev.length) vh += '<div class="' + (run.safe ? "ok" : "bad") + '">Result<b>' + (run.safe ? "SAFE: " + run.seq.map(pn).join(" → ") : "UNSAFE — stuck: " + run.stuck.map(pn).join(", ")) + "</b></div>";
+            document.getElementById("bk-vec").innerHTML = vh;
+            if (k === 0) { log.innerHTML = (view === S ? "" : "<b>Pretend state after the request.</b> ") + "Work = Available = <b>" + vec(view.avail) + "</b>. Press <b>Step ▸</b>: each step checks one process."; return; }
+            var nd = needOf(view)[ev.p];
+            log.innerHTML = "<b>Check " + k + ":</b> is Need(" + pn(ev.p) + ") = " + vec(nd) + " ≤ Work = " + vec(ev.work) + "? " +
+              (ev.ok ? '<b style="color:var(--ok)">Yes</b> — ' + pn(ev.p) + " can finish and returns its Allocation " + vec(view.alloc[ev.p]) + ": Work = " + vec(ev.work) + " + " + vec(view.alloc[ev.p]) + " = <b>" + vec(ev.after) + "</b>."
+                : '<b style="color:var(--warm)">No</b> (' + S.R.map(function (r, j) { return nd[j] > ev.work[j] ? esc(r) + ": " + nd[j] + " &gt; " + ev.work[j] : ""; }).filter(Boolean).join(", ") + ") — skip it for now.") +
+              (k >= run.ev.length ? (run.safe ? "<br><b>All processes can finish — the state is SAFE.</b>" : '<br><span class="ps-bad">A full pass made no progress: the state is UNSAFE.</span>') : "");
+          }
+          function seqs() {
+            if (!run) { document.getElementById("bk-seqs").textContent = ""; return; }
+            var all = allSafe(view.avail, view.alloc, needOf(view), 5000);
+            document.getElementById("bk-seqs").innerHTML = all.length ? "All safe sequences of this state (" + all.length + (all.length >= 5000 ? "+" : "") + "): " + all.slice(0, 20).map(function (s) { return s.map(pn).join("→"); }).join(" · ") + (all.length > 20 ? " …" : "") : "No safe sequence exists — the state is unsafe.";
+          }
+          function reqUI() {
+            var h = '<b style="font-size:.92rem">Resource request:</b> <label>process <select id="rq-p" style="width:auto">' + S.alloc.map(function (r, i) { return '<option value="' + i + '">' + pn(i) + "</option>"; }).join("") + "</select></label>" +
+              S.R.map(function (r, j) { return '<label>' + esc(r) + ' <input type="number" min="0" max="15" value="0" data-rq="' + j + '"></label>'; }).join("") +
+              '<button type="button" class="cs-btn" id="rq-go">Try request</button>';
+            (S.reqs || []).forEach(function (q, i) { h += '<button type="button" class="cs-btn" data-preset="' + i + '">' + esc(q[0]) + "</button>"; });
+            h += '<button type="button" class="cs-btn" id="rq-back" ' + (view === S ? "disabled" : "") + ">⟲ Back to the current state</button>";
+            document.getElementById("bk-req").innerHTML = h;
+          }
+          function tryReq(p, rq) {
+            var nd = needOf(S)[p], out = document.getElementById("bk-reqout"), msg;
+            if (rq.some(function (x, j) { return x > nd[j]; })) { out.innerHTML = '<div class="bk-vec"><div class="bad">Request ' + vec(rq) + " by " + pn(p) + "<b>ERROR — more than its Need " + vec(nd) + "</b></div></div>"; return; }
+            if (rq.some(function (x, j) { return x > S.avail[j]; })) { out.innerHTML = '<div class="bk-vec"><div class="bad">Request ' + vec(rq) + " by " + pn(p) + "<b>WAIT — more than Available " + vec(S.avail) + "</b></div></div>"; return; }
+            view = clone(S); view.R = S.R; view.base = S.base;
+            view.avail = view.avail.map(function (a, j) { return a - rq[j]; });
+            view.alloc[p] = view.alloc[p].map(function (a, j) { return a + rq[j]; });
+            compute();
+            msg = run.safe ? '<div class="ok">Request ' + vec(rq) + " by " + pn(p) + "<b>GRANT — still safe (" + run.seq.map(pn).join(" → ") + ")</b></div>" : '<div class="bad">Request ' + vec(rq) + " by " + pn(p) + "<b>REFUSE — the pretend state is unsafe</b></div>";
+            out.innerHTML = '<div class="bk-vec">' + msg + "<div>Pretend Available<b>" + vec(view.avail) + "</b></div></div>";
+            reqUI(); seqs();
+          }
+          function load(k) { S = clone(PRE[k]); view = S; document.getElementById("bk-reqout").innerHTML = ""; compute(); reqUI(); seqs(); }
+          load("galvin");
+          st = new CS.Stepper(document.getElementById("bk-step"), { total: function () { return run ? run.ev.length : 0; }, render: render, speed: 1100 });
+          document.getElementById("bk-pre").addEventListener("change", function () { load(this.value); });
+          document.getElementById("bk-tab").addEventListener("input", function (e) {
+            var k = e.target.getAttribute("data-k"); if (!k || view !== S || e.target.value === "") return;
+            var v = Math.round(Number(e.target.value)); if (!isFinite(v)) return;
+            if (k === "avail") S.avail[Number(e.target.getAttribute("data-j"))] = Math.max(0, Math.min(15, v));
+            else S[k][Number(e.target.getAttribute("data-i"))][Number(e.target.getAttribute("data-j"))] = Math.max(0, Math.min(15, v));
+            compute(); seqs(); document.getElementById("bk-reqout").innerHTML = "";
+            var f = document.querySelector('#bk-tab input[data-k="' + k + '"]' + (k === "avail" ? "" : '[data-i="' + e.target.getAttribute("data-i") + '"]') + '[data-j="' + e.target.getAttribute("data-j") + '"]'); if (f) { f.focus(); var L = f.value.length; try { f.setSelectionRange(L, L); } catch (x) { /* number inputs */ } }
+          });
+          document.getElementById("bk-req").addEventListener("click", function (e) {
+            var b = e.target.closest("button"); if (!b) return;
+            if (b.id === "rq-back") { view = S; compute(); reqUI(); seqs(); document.getElementById("bk-reqout").innerHTML = ""; return; }
+            if (b.hasAttribute("data-preset")) { var q = S.reqs[Number(b.getAttribute("data-preset"))]; tryReq(q[1], q[2]); return; }
+            if (b.id === "rq-go") {
+              var p = Number(document.getElementById("rq-p").value), rq = S.R.map(function (r, j) { return Math.max(0, Math.round(Number(document.querySelector('[data-rq="' + j + '"]').value) || 0)); });
+              tryReq(p, rq);
+            }
+          });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

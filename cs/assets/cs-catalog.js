@@ -203,8 +203,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "bankers-algorithm",
    "title": "Banker's Algorithm",
-   "summary": "",
-   "built": false
+   "summary": "Step through the safety algorithm on editable matrices, list every safe sequence and test requests (GATE 2014).",
+   "built": true
   },
   {
    "subject": "os",
