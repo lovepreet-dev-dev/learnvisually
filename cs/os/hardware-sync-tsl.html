@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hardware Sync: TSL, Swap &amp; Fetch-and-Add — Operating Systems | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Why real locks need atomic CPU instructions: run Test-and-Set, Swap, the GATE 2012 Fetch-and-Add lock and a ticket lock line by line, let a checker prove which requirements each meets, and watch priority inversion and its fix." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/os/hardware-sync-tsl.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Hardware Sync: TSL, Swap &amp; Fetch-and-Add — Operating Systems | Learn Visually" />
+    <meta property="og:description" content="Why real locks need atomic CPU instructions: run Test-and-Set, Swap, the GATE 2012 Fetch-and-Add lock and a ticket lock line by line, let a checker prove which requirements each meets, and watch priority inversion and its fix." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/os/hardware-sync-tsl.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hardware Sync: TSL, Swap &amp; Fetch-and-Add — Operating Systems | Learn Visually" />
+    <meta name="twitter:description" content="Why real locks need atomic CPU instructions: run Test-and-Set, Swap, the GATE 2012 Fetch-and-Add lock and a ticket lock line by line, let a checker prove which requirements each meets, and watch priority inversion and its fix." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261216g" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261216h"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261216e"></script>
+    <script defer src="../../cs/assets/sync-lab.js?v=20261216h"></script>
+    <style>
+      .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .hw-a { opacity: 0; animation: hwIn .5s ease forwards; }
+      @keyframes hwIn { from { opacity: 0; } to { opacity: 1; } }
+      .hw-p0 { fill: var(--c-a); } .hw-p1 { fill: var(--c-b); }
+      .hw-atom { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .hw-gap { fill: none; stroke: var(--danger); stroke-width: 2; stroke-dasharray: 5 4; }
+      .hw-onfill { fill: var(--c-on-fill) !important; font-size: 12px; font-weight: 700; }
+      .hw-mono { font-family: var(--mono) !important; font-size: 12px; }
+      .hw-bad { fill: var(--danger) !important; font-weight: 700; }
+      .hw-good { fill: var(--ok) !important; font-weight: 700; }
+      .hw-muted { fill: var(--muted) !important; font-size: 12px; }
+      .pi-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 10px; }
+      .pi-row label, .pi-row select { max-width: 100%; }
+      .pi-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 10px 0; }
+      .pi-stats div { background: var(--surface-sunk); border-radius: 10px; padding: 8px 12px; font-size: .88rem; }
+      .pi-stats b { display: block; font-family: var(--mono); font-size: 1.05rem; color: var(--accent-deep); }
+      .pi-stats .bad b { color: var(--danger); } .pi-stats .ok b { color: var(--ok); }
+      .pi-idle { fill: var(--surface-sunk); }
+      .pi-lock { fill: none; stroke: var(--ink); stroke-width: 2; }
+      .pi-blk { fill: var(--danger); opacity: .25; }
+      .pi-now { stroke: var(--ink); stroke-width: 1.5; }
+      .hw-sum { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .hw-sum th, .hw-sum td { border-bottom: 1px solid var(--line); padding: 8px; text-align: center; }
+      .hw-sum td:first-child, .hw-sum th:first-child, .hw-sum td:last-child { text-align: left; }
+      .hw-sum th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="os" data-cs-slug="hardware-sync-tsl">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Operating Systems · Topic 18</div>
+        <h1>Hardware Sync: TSL, Swap &amp; Fetch-and-Add</h1>
+        <p class="page-lead">Software locks fail because "check" and "grab" are two separate steps. The CPU offers one instruction that does both at once — and every real lock in Linux, Windows and macOS is built on it.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the trial-room token</h2>
+            <div class="cs-story">
+              <p>A clothes shop has one trial room and one "in use" token on a hook. If you first <i>look</i> at the hook ("token's there, room is free"), then turn to pick up your clothes, then reach for the token — someone else can grab it in between. You both walk to the same room.</p>
+              <p>The fix is simple: <b>look and grab in one motion</b>. Your hand closes on the hook; either you come away with the token (room was free, now it's yours) or with nothing (someone has it — wait). Nobody can slip in between your look and your grab.</p>
+              <p>That single motion is the CPU's <b>Test-and-Set</b> instruction. And the token-number machine at a passport office — take a number, wait until it's called — is the <b>ticket lock</b>, which also guarantees you are served in order.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="hw-hero" viewBox="0 0 680 300" role="img" aria-labelledby="hw-hero-t">
+                <title id="hw-hero-t">Top: a plain lock reads lock = false, then sets it in a second step; P1 slips in between and both enter. Bottom: test-and-set reads the old value and sets true in one atomic instruction; P1 gets true back and waits.</title>
+              </svg>
+              <figcaption>A plain lock has a gap between reading and setting — another process can run in that gap. Test-and-Set closes the gap: read-old-value-and-set-true is one indivisible instruction (the CPU locks the memory bus or cache line while it runs).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-locks">
+            <h2>Lab 1 — Run hardware locks and let the checker judge them</h2>
+            <p>Each line is one atomic step — and lines that call <code>test_and_set</code>, <code>swap</code> or <code>Fetch_And_Add</code> really are single CPU instructions. Give the CPU to P0 or P1, or press <b>Check all three requirements</b> to try every reachable state. Start with the plain lock, then switch to TSL and compare.</p>
+            <div class="cs-lab" id="lab1"></div>
+          </section>
+
+          <section id="lab-pi">
+            <h2>Lab 2 — Priority inversion (and the fix that saved a Mars rover)</h2>
+            <p>Three tasks share one CPU (higher number = higher priority, preemptive). <b>L</b> and <b>H</b> both need the same lock; <b>M</b> doesn't. Watch H, the most important task, wait for M — a task that has nothing to do with the lock. Then switch on priority inheritance.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="pi-row">
+                <label>Fix <select id="pi-mode" style="width:auto"><option value="0">No fix (plain mutex)</option><option value="1">Priority inheritance</option></select></label>
+                <label>H arrives at t = <input type="number" id="pi-harr" min="1" max="3" value="1" style="width:4.5em"></label>
+                <label>M runs for <input type="number" id="pi-mlen" min="1" max="10" value="5" style="width:4.5em"> units</label>
+              </div>
+              <div class="pi-stats" id="pi-stats"></div>
+              <div class="cs-scroll"><svg id="pi-svg" role="img" aria-label="Schedule of tasks L, M and H"></svg></div>
+              <div id="pi-step"></div>
+              <div class="cs-log" id="pi-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Disable interrupts</h3><p>Entry: turn interrupts off → no timer → no context switch → the CS runs alone. Only the kernel may do it (privileged), and it works only on a <b>single CPU</b> — another core can still enter.</p></div>
+              <div class="cs-idea"><h3>2 · Test-and-Set</h3><p><code>TSL(&amp;lock)</code> atomically returns the <b>old</b> value and sets lock = true. <code>while (TSL(&amp;lock));</code> — if the old value was false you got it; if true, someone has it, try again.</p></div>
+              <div class="cs-idea"><h3>3 · Swap</h3><p>Atomically exchange two variables. Each process sets its own <code>key = true</code> and keeps swapping it with <code>lock</code> until it gets <code>false</code> back. Same guarantees as TSL.</p></div>
+              <div class="cs-idea"><h3>4 · What TSL and Swap give</h3><p>Mutual exclusion ✓, progress ✓, deadlock-free ✓ — but <b>not bounded waiting</b>: the process that just left can grab the lock again before the waiting one gets lucky. And they <b>busy-wait</b> (spinlocks).</p></div>
+              <div class="cs-idea"><h3>5 · Fetch-and-Add &amp; tickets</h3><p><code>FAA(&amp;x, 1)</code> returns the old x and adds 1. Used as "take a token number" (<b>ticket lock</b>) it serves in FIFO order → bounded waiting ✓. Used carelessly (GATE 2012) it can jam the lock.</p></div>
+              <div class="cs-idea"><h3>6 · Priority inversion</h3><p>H waits for a lock held by L, and M (medium) preempts L — so H effectively waits for M. Fix: <b>priority inheritance</b> (L temporarily runs at H's priority) or a <b>priority ceiling</b>.</p></div>
+            </div>
+            <h3 style="margin-top:26px">Summary (matches the checker)</h3>
+            <div class="cs-scroll">
+              <table class="hw-sum">
+                <tr><th>Lock</th><th>Mutual exclusion</th><th>Progress</th><th>Bounded waiting</th><th>Note</th></tr>
+                <tr><td>Plain lock variable</td><td class="ps-bad">✗</td><td class="ps-ok">✓</td><td class="ps-bad">✗</td><td>gap between check and set</td></tr>
+                <tr><td>Test-and-Set</td><td class="ps-ok">✓</td><td class="ps-ok">✓</td><td class="ps-bad">✗</td><td>spinlock; deadlock-free</td></tr>
+                <tr><td>Swap</td><td class="ps-ok">✓</td><td class="ps-ok">✓</td><td class="ps-bad">✗</td><td>same as TSL</td></tr>
+                <tr><td>GATE 2012 FAA lock</td><td class="ps-ok">✓</td><td class="ps-bad">✗</td><td class="ps-bad">✗</td><td>L can stay non-zero when the lock is free</td></tr>
+                <tr><td>Ticket lock (FAA)</td><td class="ps-ok">✓</td><td class="ps-ok">✓</td><td class="ps-ok">✓</td><td>FIFO, like a token-number queue</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Every lock, semaphore and mutex must itself update a shared variable safely. On a multicore CPU the only truly indivisible operation is an atomic instruction the hardware guarantees — everything else is built on top of it.</div>
+              <div><b>Practical use</b>A video's view counter or a post's like counter is an atomic fetch-and-add (<code>std::atomic&lt;int&gt;::fetch_add</code>, Java <code>AtomicInteger.incrementAndGet</code>). C11 <code>atomic_flag_test_and_set()</code> is literally TSL. Lock-free queues are built on compare-and-swap.</div>
+              <div><b>In a real system</b>x86 has <code>XCHG</code> (swap, always locked), <code>LOCK XADD</code> (fetch-and-add) and <code>LOCK CMPXCHG</code> (compare-and-swap); ARM has <code>LDXR/STXR</code> and ARMv8.1 <code>SWP</code>, <code>LDADD</code>, <code>CAS</code> (Apple M-series Macs). Linux <code>spin_lock()</code> was a ticket lock and is now a queued spinlock — both FIFO. Linux <code>rt_mutex</code> and POSIX <code>PTHREAD_PRIO_INHERIT</code> implement priority inheritance. On Mars Pathfinder (1997) priority inversion made the rover keep rebooting; engineers switched on priority inheritance for that VxWorks mutex from Earth.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"TSL guarantees bounded waiting."</b> No — a process can leave and re-grab the lock again and again. The checker shows such an order. Ticket locks fix it.</li>
+              <li><b>"Disabling interrupts works on multiprocessors."</b> It stops only the current CPU's timer; other cores carry on.</li>
+              <li><b>GATE 2012: "L will overflow".</b> The notebook argued an unsigned L "overflows after 65,536 waiters". A 16-bit unsigned holds at most 65,535, and the question fixes no size. The intended answer is (B): L can be non-zero while the lock is actually free.</li>
+              <li><b>GATE 2009 labelled "GATE 2004".</b> The test-and-set enter/leave question is from GATE CS 2009.</li>
+              <li><b>"In priority inversion H is pre-empted by L."</b> H is <b>blocked</b> waiting for the lock L holds; the long delay comes from M running instead of L.</li>
+              <li><b>"TSL returns the new value."</b> It returns the <b>old</b> value (and always leaves true behind).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Software locks fail because check and set are separate steps.</li>
+              <li>Disable interrupts: kernel only, single CPU only.</li>
+              <li>TSL / Swap: atomic → ME ✓, progress ✓, deadlock-free; no bounded waiting; busy waiting.</li>
+              <li>Fetch-and-Add as a ticket lock → FIFO → bounded waiting ✓.</li>
+              <li>GATE 2012 FAA lock: fails because L can be non-zero when the lock is free.</li>
+              <li>Priority inversion: H blocked by L, L pre-empted by M. Fix: priority inheritance / ceiling.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>Both GATE answers were re-checked with the lab's state-space checker.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"GATE CS","label":"GATE CS 2009","q":"enter_CS(X) { while (test-and-set(X)); } and leave_CS(X) { X = 0; }, with X initialized to 0. Statements: I. The solution is deadlock-free. II. It is starvation-free. III. Processes enter the CS in FIFO order. IV. More than one process can enter the CS at the same time. Which are TRUE?","options":["I only","I and II","II and III","IV only"],"answer":0,"solution":["Test-and-set gives mutual exclusion (IV false) and someone always wins when the CS is free (I true).","A process can leave and re-grab the lock repeatedly while another keeps losing → not starvation-free (II false), and there is no queue, so no FIFO order (III false).","Answer: <b>I only</b>. In Lab 1 pick Test-and-Set: ME ✓, progress ✓, bounded waiting ✗."]},
+ {"exam":"GATE CS","label":"GATE CS 2012","q":"Fetch_And_Add(X, i) atomically reads X, adds i to it and returns the old value. A busy-wait lock uses an unsigned shared L, initially 0 (0 = available): AcquireLock(L) { while (Fetch_And_Add(L, 1)) L = 1; } ReleaseLock(L) { L = 0; } This implementation","options":["fails as L can overflow","fails as L can take on a non-zero value when the lock is actually available","works correctly but may starve some processes","works correctly without starvation"],"answer":1,"solution":["P1: FAA returns 0 → P1 is inside (L = 1). P2: FAA returns 1 → P2 is about to run L = 1.","P1 releases: L = 0. Now P2 runs L = 1 — the lock is free but L ≠ 0, so P2's next FAA returns 1 and it keeps spinning; any newcomer is stuck too.","Answer <b>(B)</b>. In Lab 1 pick the GATE 2012 lock and check: progress ✗ with the exact order."]},
+ {"exam":"Practice","label":"Practice","q":"Test-and-Set(&lock) atomically","options":["sets lock to true and returns true","returns the old value of lock and sets lock to true","returns the old value and sets lock to false","swaps lock with a local variable"],"answer":1,"solution":["It returns the <b>old</b> value and always leaves <b>true</b> behind. Old value false → you got the lock."]},
+ {"exam":"Practice","label":"Practice","q":"Why is disabling interrupts not a good critical-section solution on a multiprocessor?","options":["It is too slow","It only stops context switches on the current CPU; other CPUs can still enter","It causes deadlock","It needs a semaphore"],"answer":1,"solution":["Interrupts are per CPU. Another core keeps running and can enter the same CS. (It is also privileged — user programs can't use it.)"]},
+ {"exam":"Practice","label":"Practice","q":"Which requirement does a simple test-and-set spinlock NOT guarantee?","options":["Mutual exclusion","Progress","Bounded waiting","Freedom from deadlock"],"answer":2,"solution":["The lucky process can re-acquire the lock again and again; the checker finds such an order. A ticket lock (FIFO) fixes it."]},
+ {"exam":"Practice","label":"Practice","q":"Lock = false. P0 runs key = true; swap(&lock, &key). What are lock and P0's key now?","options":["lock = false, key = true","lock = true, key = false","both true","both false"],"answer":1,"solution":["Swap exchanges them: lock gets true, key gets false. key == false ends P0's loop → P0 enters. P1's swaps now exchange true with true and it keeps waiting."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A high-priority task waits for a lock held by a low-priority task, while a medium-priority task keeps running. This is called","options":["starvation","priority inversion","deadlock","thrashing"],"answer":1,"solution":["<b>Priority inversion</b>. Lab 2 shows it with your own numbers."]},
+ {"exam":"Practice","label":"Practice","q":"In Lab 2's default setup (L holds the lock from t = 0, H arrives at t = 1, M arrives at t = 2 and runs 5 units), when does H finish without and with priority inheritance?","options":["11 and 6","6 and 11","11 and 11","8 and 6"],"answer":0,"solution":["No fix: L runs 0–2, M preempts L for 2–7, L finishes its locked part at 8, H runs 8–11.","Inheritance: L runs at H's priority, so M can't preempt it; L releases at 3, H runs 3–6. (Both numbers come from the lab's simulator.)"]},
+ {"exam":"Practice","label":"UGC NET style","q":"Which hardware instruction is usually used to build a ticket (FIFO) spinlock?","options":["Test-and-Set","Fetch-and-Add","Load","Halt"],"answer":1,"solution":["my = FetchAndAdd(&next, 1); while (serving != my); … serving++ — each process takes a token number, served in order."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS || !window.CSSync) return setTimeout(start, 30);
+          var esc = CS.esc;
+
+          /* ---------- hero ---------- */
+          (function () {
+            var g = '<text x="10" y="24" style="font-weight:700">Plain lock: check, then set (two steps)</text>' +
+              '<g class="hw-a" style="animation-delay:.3s"><rect x="10" y="38" width="170" height="30" rx="6" class="hw-p0"/><text x="20" y="58" class="hw-onfill">P0: while (lock); → false</text></g>' +
+              '<g class="hw-a" style="animation-delay:1.1s"><rect x="190" y="38" width="190" height="30" rx="6" class="hw-gap"/><text x="200" y="58" class="hw-bad" style="font-size:12px">gap — P0 preempted here</text></g>' +
+              '<g class="hw-a" style="animation-delay:1.9s"><rect x="190" y="76" width="190" height="30" rx="6" class="hw-p1"/><text x="200" y="96" class="hw-onfill">P1: sees false, sets, enters</text></g>' +
+              '<g class="hw-a" style="animation-delay:2.7s"><rect x="390" y="38" width="130" height="30" rx="6" class="hw-p0"/><text x="400" y="58" class="hw-onfill">P0: lock = true</text><text x="530" y="58" class="hw-bad">both inside ✗</text></g>' +
+              '<text x="10" y="164" style="font-weight:700">Test-and-Set: check and set in ONE instruction</text>' +
+              '<g class="hw-a" style="animation-delay:3.6s"><rect x="10" y="178" width="300" height="34" rx="6" class="hw-atom"/><text x="20" y="200" class="hw-mono">P0: TSL(&amp;lock) → old false, lock = true</text></g>' +
+              '<g class="hw-a" style="animation-delay:4.4s"><rect x="320" y="222" width="200" height="30" rx="6" class="hw-p1"/><text x="330" y="242" class="hw-onfill">P1: TSL → old true → wait</text><text x="530" y="242" class="hw-good">one inside ✓</text></g>' +
+              '<text x="10" y="284" class="hw-muted">The CPU locks the memory bus / cache line for the whole instruction, so nothing can run "in between".</text>';
+            document.getElementById("hw-hero").innerHTML += g;
+          })();
+
+          var ALGOS = {
+  plain: { name: "Plain lock variable (check, then set)", vars: { lock: [false] }, wait: [1], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "spin", s: "while (lock);", c: function (v) { return v.lock; } },
+    { t: "set", s: "lock = true;", f: function (v) { v.lock = true; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "lock = false;", f: function (v) { v.lock = false; } }]; } },
+  tsl: { name: "Test-and-Set (TSL)", vars: { lock: [false] }, wait: [1], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "go", s: "while (test_and_set(&lock));", g: function (v) { var old = v.lock; v.lock = true; return old ? 1 : 2; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "lock = false;", f: function (v) { v.lock = false; } }]; } },
+  swap: { name: "Swap / Exchange", vars: { lock: [false], k0: [false], k1: [false] }, wait: [2], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "set", s: "key = true;", f: function (v) { v["k" + i] = true; } },
+    { t: "go", s: "while (key) swap(&lock, &key);", g: function (v) { if (!v["k" + i]) return 3; var t = v.lock; v.lock = v["k" + i]; v["k" + i] = t; return v["k" + i] ? 2 : 3; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "lock = false;", f: function (v) { v.lock = false; } }]; } },
+  faa: { name: "GATE 2012: Fetch-and-Add lock", vars: { L: [0] }, wait: [1, 2], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "go", s: "while (Fetch_And_Add(&L, 1))", g: function (v) { var old = v.L; v.L = Math.min(old + 1, 99); return old === 0 ? 3 : 2; } },
+    { t: "go", s: "    L = 1;", g: function (v) { v.L = 1; return 1; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "L = 0;   /* ReleaseLock */", f: function (v) { v.L = 0; } }]; } },
+  ticket: { name: "Ticket lock (fetch-and-add, FIFO)", vars: { next: [0], serving: [0], my0: [0], my1: [0] }, wait: [2], prog: function (i, j) { return [
+    { t: "rem", s: "remainder section" },
+    { t: "set", s: "my = Fetch_And_Add(&next, 1);", f: function (v) { v["my" + i] = v.next; v.next = (v.next + 1) % 3; } },
+    { t: "spin", s: "while (serving != my);", c: function (v) { return v.serving !== v["my" + i]; } },
+    { t: "cs", s: "critical section" },
+    { t: "set", s: "serving = serving + 1;", f: function (v) { v.serving = (v.serving + 1) % 3; } }]; } }
+};
+
+          CSSync.lab(document.getElementById("lab1"), { algos: ALGOS, start: "plain" });
+
+          /* priority-inversion simulator: unit time, preemptive priority (bigger = more urgent); one lock */
+function piSim(tasks, inherit, Tmax) {
+  var st = tasks.map(function (t) { return { done: 0 }; }), owner = -1, line = [], ev = [];
+  for (var t = 0; t < Tmax; t++) {
+    var cand = [];
+    tasks.forEach(function (k, i) {
+      if (k.arr > t || st[i].done >= k.seg.length) return;
+      var needs = k.seg[st[i].done] === "L";
+      if (needs && owner >= 0 && owner !== i) { st[i].blocked = true; return; }
+      st[i].blocked = false; cand.push(i);
+    });
+    function eff(i) {
+      var p = tasks[i].pr;
+      if (inherit && owner === i) tasks.forEach(function (k, j) { if (j !== i && st[j].blocked && k.arr <= t && st[j].done < k.seg.length) p = Math.max(p, k.pr); });
+      return p;
+    }
+    var best = -1; cand.forEach(function (i) { if (best < 0 || eff(i) > eff(best)) best = i; });
+    var info = { t: t, run: best, eff: best >= 0 ? eff(best) : 0, blocked: tasks.map(function (k, i) { return !!st[i].blocked && k.arr <= t && st[i].done < k.seg.length; }), owner: owner, acq: false, rel: false };
+    if (best >= 0) {
+      var k = tasks[best];
+      if (k.seg[st[best].done] === "L" && owner < 0) { owner = best; info.acq = true; }
+      st[best].done++;
+      if (owner === best && (st[best].done >= k.seg.length || k.seg[st[best].done] !== "L")) { owner = -1; info.rel = true; }
+      if (st[best].done >= k.seg.length) st[best].fin = t + 1;
+    }
+    line.push(info);
+    if (tasks.every(function (k, i) { return st[i].done >= k.seg.length; })) break;
+  }
+  return { line: line, fin: st.map(function (s) { return s.fin; }) };
+}
+
+          var mode = document.getElementById("pi-mode"), harr = document.getElementById("pi-harr"), mlen = document.getElementById("pi-mlen");
+          var NAMES = ["L", "M", "H"], tasks, R, R0, R1;
+          function build() {
+            var ha = Math.max(1, Math.min(3, Math.round(Number(harr.value) || 1))), ml = Math.max(1, Math.min(10, Math.round(Number(mlen.value) || 5)));
+            tasks = [
+              { n: "L", pr: 1, arr: 0, seg: ["L", "L", "L", "n"] },
+              { n: "M", pr: 2, arr: ha + 1, seg: Array(ml).fill("n") },
+              { n: "H", pr: 3, arr: ha, seg: ["L", "L", "n"] }
+            ];
+            R0 = piSim(tasks, false, 80); R1 = piSim(tasks, true, 80); R = mode.value === "1" ? R1 : R0;
+            var h0 = R0.fin[2] - tasks[2].arr, h1 = R1.fin[2] - tasks[2].arr;
+            document.getElementById("pi-stats").innerHTML =
+              '<div class="bad">H finishes (no fix)<b>t = ' + R0.fin[2] + " · waited " + (h0 - 3) + "</b></div>" +
+              '<div class="ok">H finishes (inheritance)<b>t = ' + R1.fin[2] + " · waited " + (h1 - 3) + "</b></div>" +
+              "<div>Task setup<b>L(1): 3 locked + 1 · H(3): 2 locked + 1 · M(2): " + ml + "</b></div>";
+            st.reset();
+          }
+          function draw(upto) {
+            var n = R.line.length, unit = Math.max(16, Math.min(34, 620 / n)), left = 54, top = 10, rowH = 34, W = left + n * unit + 16, H = top + rowH * 3 + 30, g = "";
+            [2, 1, 0].forEach(function (k, r) {
+              var y = top + r * rowH;
+              g += '<text x="0" y="' + (y + 19) + '" style="font-weight:700">' + NAMES[k] + " (" + tasks[k].pr + ")</text>";
+              g += '<line x1="' + (left + tasks[k].arr * unit) + '" y1="' + (y - 2) + '" x2="' + (left + tasks[k].arr * unit) + '" y2="' + (y + 28) + '" stroke="var(--muted)" stroke-width="1.5"/>';
+              R.line.forEach(function (x, t) {
+                if (t >= upto) return;
+                if (x.run === k) {
+                  var lockUnit = tasks[k].seg[R.line.slice(0, t).filter(function (z) { return z.run === k; }).length] === "L";
+                  g += '<rect class="sch-c' + k + '" x="' + (left + t * unit + 1) + '" y="' + (y + 2) + '" width="' + (unit - 2) + '" height="24" rx="3"/>';
+                  if (lockUnit) g += '<rect class="pi-lock" x="' + (left + t * unit + 3) + '" y="' + (y + 4) + '" width="' + (unit - 6) + '" height="20" rx="2"/>';
+                } else if (x.blocked[k]) g += '<rect class="pi-blk" x="' + (left + t * unit + 1) + '" y="' + (y + 2) + '" width="' + (unit - 2) + '" height="24" rx="3"/>';
+              });
+            });
+            for (var t = 0; t <= n; t += (n > 20 ? 2 : 1)) g += '<text x="' + (left + t * unit) + '" y="' + (H - 4) + '" text-anchor="middle" class="hw-muted">' + t + "</text>";
+            if (upto > 0 && upto < n) g += '<line class="pi-now" x1="' + (left + upto * unit) + '" y1="0" x2="' + (left + upto * unit) + '" y2="' + (H - 16) + '"/>';
+            var svg = document.getElementById("pi-svg");
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+            svg.innerHTML = g;
+          }
+          function render(i) {
+            draw(i);
+            var log = document.getElementById("pi-log");
+            if (i === 0) { log.innerHTML = "Boxes with an outline = work done while holding the lock; red shading = blocked waiting for the lock; vertical ticks = arrivals. Press <b>Step ▸</b>."; return; }
+            var x = R.line[i - 1], m = "";
+            if (x.run < 0) m = "CPU idle.";
+            else {
+              m = "<b>" + NAMES[x.run] + "</b> runs" + (x.eff > tasks[x.run].pr ? " at <b>inherited priority " + x.eff + "</b> (H is waiting for its lock)" : "") + ".";
+              if (x.acq) m += " It takes the lock.";
+              if (x.rel) m += " It releases the lock.";
+            }
+            if (x.blocked[2]) m += ' <span style="color:var(--danger);font-weight:700">H is blocked on the lock' + (x.run === 1 ? " — and M, a less important task, is running instead of L: priority inversion!" : ".") + "</span>";
+            if (i === R.line.length) m += "<br><b>All done.</b> H finished at t = " + R.fin[2] + ".";
+            log.innerHTML = "<b>t = " + (i - 1) + " → " + i + ":</b> " + m;
+          }
+          var st = new CS.Stepper(document.getElementById("pi-step"), { total: function () { return R ? R.line.length : 0; }, render: function (i) { if (R) render(i); }, speed: 900 });
+          [mode, harr, mlen].forEach(function (e) { e.addEventListener("input", build); e.addEventListener("change", build); });
+          build();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

@@ -63,7 +63,7 @@
         blocked = states.filter(function (s) { return s.pc[j] === 0 && inEntry(s, i) && !canReach(s, [i], function (x) { return x.pc[i] === CS[i]; }); })[0] || null;
         if (blocked) bi = i;
       });
-      if (dead) res.pr = { ok: false, why: "deadlock — both want to enter, both wait forever", tr: trace(key(dead)) };
+      if (dead) res.pr = { ok: false, why: "deadlock — both want to enter and neither can ever get in", tr: trace(key(dead)) };
       else if (blocked) res.pr = { ok: false, why: "P" + bi + " can never enter the empty critical section although P" + (1 - bi) + " is not interested", tr: trace(key(blocked)) };
       else res.pr = { ok: true };
       /* bounded waiting: while Pi waits (and keeps getting the CPU), Pj enters the CS twice */

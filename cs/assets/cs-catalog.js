@@ -168,8 +168,8 @@ window.CSCatalog = {
    "subject": "os",
    "slug": "hardware-sync-tsl",
    "title": "Hardware Sync (TSL, Swap)",
-   "summary": "",
-   "built": false
+   "summary": "TSL, Swap, the GATE 2012 FAA lock and a ticket lock under a state-space checker; priority inversion simulator.",
+   "built": true
   },
   {
    "subject": "os",
