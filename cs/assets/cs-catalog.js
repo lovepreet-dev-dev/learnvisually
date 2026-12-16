@@ -553,8 +553,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "quick-sort",
    "title": "Quick Sort",
-   "summary": "",
-   "built": false
+   "summary": "Step through Lomuto partitioning with first, last or middle pivot, watch i and j move, and compare comparisons and recursion depth for each pivot rule.",
+   "built": true
   },
   {
    "subject": "algo",

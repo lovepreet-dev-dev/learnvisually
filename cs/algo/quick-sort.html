@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Sort — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Quick sort made visual: step through Lomuto partitioning on your own array with first, last or middle pivot, watch i and j move, count comparisons and recursion depth, and see when quicksort turns quadratic — with every GATE question on quicksort." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/quick-sort.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Quick Sort — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Quick sort made visual: step through Lomuto partitioning on your own array with first, last or middle pivot, watch i and j move, count comparisons and recursion depth, and see when quicksort turns quadratic — with every GATE question on quicksort." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/quick-sort.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quick Sort — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Quick sort made visual: step through Lomuto partitioning on your own array with first, last or middle pivot, watch i and j move, count comparisons and recursion depth, and see when quicksort turns quadratic — with every GATE question on quicksort." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217w"></script>
+    <script defer src="../../cs/data/pyq/algo/quick-sort.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .qs-cell { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.2; }
+      .qs-cell.out { opacity: .35; }
+      .qs-cell.le { fill: var(--accent-soft); stroke: var(--accent); }
+      .qs-cell.piv { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2.6; }
+      .qs-cell.fix { fill: color-mix(in srgb, var(--ok) 18%, var(--surface)); stroke: var(--ok); stroke-width: 2; }
+      .qs-cell.cur { stroke: var(--danger); stroke-width: 2.6; }
+      .qs-v { font: 600 13px var(--mono); } .qs-m { fill: var(--muted) !important; font-size: 12px; } .qs-p { font: 700 12px var(--mono); fill: var(--warm) !important; }
+      .qs-a { opacity: 0; animation: qsIn .5s ease forwards; }
+      @keyframes qsIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .qs-a { animation: none; opacity: 1; } }
+      .qs-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .qs-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .qs-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .qs-row input[type=text] { width: auto; flex: 1 1 240px; min-width: 0; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .qs-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .qs-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .qs-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 10px 0; }
+      .qs-wrap svg { display: block; }
+      .qs-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .qs-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+      .qs-stats b { display: block; font: 700 1.3rem var(--mono); } .qs-stats small { color: var(--muted); }
+      .qs-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .qs-tab th, .qs-tab td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+      .qs-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="quick-sort">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 6</div>
+        <h1>Quick Sort</h1>
+        <p class="page-lead">Pick one element, put everything smaller on its left and everything bigger on its right — that element is now exactly where it belongs. Repeat on both sides. Usually the fastest sort; sometimes the slowest.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine splitting a class around one student's height</h2>
+            <div class="cs-story">
+              <p>The PT teacher picks one student, Aman, and says: "Shorter than Aman, stand on the left; taller, on the right." Without anyone being fully sorted, Aman is now standing exactly where he will be in the final line.</p>
+              <p>Now each group does the same with its own chosen student, and so on. If the teacher keeps picking someone of middle height, the groups halve each time — fast. If he always picks the shortest student, one group is empty and the other barely shrinks — painfully slow.</p>
+              <p>That chosen student is the <b>pivot</b>, and choosing it well is the whole story of quick sort.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="qs-hero" viewBox="0 0 680 210" role="img" aria-labelledby="qs-hero-t">
+                <title id="qs-hero-t">Array 70 20 60 30 10 50 with pivot 50. After partitioning: 20 30 10 on the left (all ≤ 50), 50 fixed in the middle, 60 70 on the right.</title>
+              </svg>
+              <figcaption>One <b>partition</b> fixes the pivot in its final position, with smaller elements on its left and larger ones on its right. Then both sides are sorted the same way — no merge step needed.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-qs">
+            <h2>Lab — Step through partitioning</h2>
+            <p>Type up to 16 numbers and choose the pivot rule. Each step compares A[j] with the pivot x; elements ≤ x are swapped into the teal region (up to index i). Fixed pivots turn green. Watch sorted input with a first or last pivot turn into the worst case.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="qs-row">
+                <label>Example <select id="qs-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">Notes: 70 20 60 30 10 50 (last pivot)</option>
+                  <option value="1">GATE 2014: 4 1 5 3 2 (first pivot)</option>
+                  <option value="2">GATE 2014: 1 2 3 4 5 (first pivot) — worst case</option>
+                  <option value="3">Sorted input, middle pivot</option>
+                </select></label>
+                <label>Pivot <select id="qs-rule" style="min-width:10em"><option value="last">last element</option><option value="first">first element</option><option value="middle">middle element</option></select></label>
+              </div>
+              <div class="qs-row">
+                <label style="flex:1 1 100%">Array <input type="text" id="qs-in" spellcheck="false" /></label>
+                <button type="button" id="qs-go" class="primary">Load</button>
+              </div>
+              <p class="qs-err" id="qs-err" aria-live="polite"></p>
+              <div id="qs-step"></div>
+              <div class="qs-wrap"><svg id="qs-svg" role="img" aria-label="Array during quick sort"></svg></div>
+              <div class="qs-stats" id="qs-stats"></div>
+              <div class="cs-log" id="qs-log" aria-live="polite"></div>
+              <h4 style="margin:18px 0 6px">Same array, each pivot rule</h4>
+              <div class="cs-scroll"><table class="qs-tab" id="qs-cmp"></table></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Partition</h3><p>Lomuto version (as in the notes): pivot x = A[r]; i marks the end of the "≤ x" zone. For each j, if A[j] ≤ x, grow the zone and swap A[j] into it. Finally swap the pivot to i + 1. n − 1 comparisons for n elements.</p></div>
+              <div class="cs-idea"><h3>2 · Recurse</h3><p>Sort the left part and the right part. There is no combine step — all the work is in dividing (the opposite of merge sort).</p></div>
+              <div class="cs-idea"><h3>3 · Best and average</h3><p>Pivots near the middle: T(n) = 2T(n/2) + n = Θ(n log n). Even a steady 1 : 4 split is Θ(n log n) (GATE 2008). On average over random inputs: about 1.39 n log₂ n comparisons.</p></div>
+              <div class="cs-idea"><h3>4 · Worst case</h3><p>The pivot is always the smallest or largest: T(n) = T(n − 1) + n = n(n − 1)/2 comparisons. Happens for sorted or reverse-sorted input with first/last pivot, and for all-equal keys with Lomuto.</p></div>
+              <div class="cs-idea"><h3>5 · Choosing the pivot</h3><p>Random pivot: expected Θ(n log n) for every input, worst case still Θ(n²). Median found in O(n): worst case Θ(n log n), but slower in practice. Median-of-three is the common compromise.</p></div>
+              <div class="cs-idea"><h3>6 · Properties</h3><p>In place (just the recursion stack, O(log n) on average), <b>not stable</b>, and cache-friendly — which is why it is usually the fastest in practice.</p></div>
+              <div class="cs-idea"><h3>7 · Quickselect</h3><p>To find the k-th smallest, partition once and recurse into only the side that contains position k: average O(n) (GATE 2015's kth_smallest).</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — the notes' partition</h3>
+            <div class="cs-story">
+              <p>A = 70 20 60 30 10 50, pivot x = 50, i = −1. j = 0: 70 &gt; 50 skip. j = 1: 20 ≤ 50 → i = 0, swap → 20 70 60 30 10 50. j = 2: 60 skip. j = 3: 30 → i = 1, swap → 20 30 60 70 10 50. j = 4: 10 → i = 2, swap → 20 30 10 70 60 50. End: swap A[3] with the pivot → <b>20 30 10 50 60 70</b>, return 3.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A tight inner loop, no extra array and sequential memory access make it the fastest general comparison sort on real hardware.</div>
+              <div><b>Practical use</b>Sorting arrays of numbers in memory; quickselect for medians and percentiles (e.g. a server's median response time) without sorting everything.</div>
+              <div><b>In a real system</b>C's <code>qsort</code>; C++ <code>std::sort</code> is introsort — quicksort with median-of-three that switches to heap sort if recursion gets too deep, so its worst case stays n log n; Java's <code>Arrays.sort(int[])</code> is dual-pivot quicksort; Go and Rust use pattern-defeating quicksort; C++ <code>std::nth_element</code> is quickselect.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Randomized quicksort is O(n log n) in the worst case."</b> Its expected time is; the worst case is still O(n²) (GATE 2001).</li>
+              <li><b>"Middle-position pivot avoids the worst case."</b> The middle position can still hold an extreme value (GATE 2014).</li>
+              <li><b>Thinking sorted and reverse-sorted differ.</b> With a first-element pivot both are worst cases with equal comparisons (GATE 1996).</li>
+              <li><b>Losing track of i and j in partition traces.</b> Write the array after every swap; the pivot ends at index i + 1.</li>
+              <li><b>Calling quicksort stable.</b> Long-distance swaps can reorder equal keys.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Partition around a pivot; pivot lands in its final place; recurse on both sides.</li>
+              <li>Best/average Θ(n log n); worst Θ(n²) = n(n − 1)/2 comparisons.</li>
+              <li>Any constant-fraction split (1/4, 1/5…) keeps Θ(n log n).</li>
+              <li>Median pivot (O(n) selection) → worst Θ(n log n); random pivot → expected Θ(n log n).</li>
+              <li>In place, unstable, fastest in practice; quickselect finds the k-th smallest in average O(n).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Lomuto partition (pivot = last element) on 70, 20, 60, 30, 10, 50. What is the array after the first partition?","options":["20 30 10 50 60 70","10 20 30 50 60 70","20 30 10 50 70 60","50 20 30 10 60 70"],"answer":0,"solution":["Elements ≤ 50 (20, 30, 10) are swapped forward in the order they are met; then the pivot moves to index 3: <b>20 30 10 50 60 70</b>."]},
+ {"exam":"Practice","label":"Practice","q":"How many comparisons does quicksort with last-element pivot make on an already sorted array of 100 elements?","options":["99","4950","5050","664"],"answer":1,"solution":["Each partition removes only the pivot: 99 + 98 + … + 1 = 100 × 99 / 2 = <b>4950</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which sorting algorithm is in place, not stable, and usually fastest in practice?","options":["Merge sort","Quick sort","Bubble sort","Counting sort"],"answer":1,"solution":["Quick sort: in place (only the recursion stack), unstable, and the fastest comparison sort on typical data."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function quickSort(input, pivotRule) {
+          var a = input.slice(), ev = [], cmp = 0, sw = 0, calls = 0, maxDepth = 0, fixed = [];
+          function snap(type, msg, extra) { ev.push({ type: type, msg: msg, arr: a.slice(), fixed: fixed.slice(), cmp: cmp, sw: sw, calls: calls, depth: maxDepth, x: extra || {} }); }
+          function swap(i, j) { if (i === j) return; var t = a[i]; a[i] = a[j]; a[j] = t; sw++; }
+          snap("start", "Start. Pivot rule: " + { last: "last element", first: "first element", middle: "middle element" }[pivotRule] + ". Partition = Lomuto (as in the notes): elements ≤ pivot gather on the left.");
+          (function qs(p, r, depth) {
+            if (p > r) return;
+            calls++; maxDepth = Math.max(maxDepth, depth);
+            if (p === r) { fixed.push(p); snap("single", "Range " + (p + 1) + "–" + (r + 1) + " has one element (" + a[p] + ") — already in place.", { range: [p, r] }); return; }
+            var pi = pivotRule === "last" ? r : pivotRule === "first" ? p : Math.floor((p + r) / 2);
+            if (pi !== r) { swap(pi, r); snap("pivot", "Pick pivot " + a[r] + " (" + pivotRule + " element of positions " + (p + 1) + "–" + (r + 1) + ") and move it to the end.", { range: [p, r], piv: r }); }
+            else snap("pivot", "Pick pivot " + a[r] + " (last element of positions " + (p + 1) + "–" + (r + 1) + ").", { range: [p, r], piv: r });
+            var x = a[r], i = p - 1;
+            for (var j = p; j < r; j++) {
+              cmp++;
+              if (a[j] <= x) { i++; var was = a[j]; swap(i, j); snap("cmp", was + " ≤ " + x + " → i = " + (i + 1) + (i !== j ? ", swap positions " + (i + 1) + " and " + (j + 1) : " (already in place)") + ".", { range: [p, r], piv: r, i: i, j: j }); }
+              else snap("cmp", a[j] + " > " + x + " → leave it on the right side.", { range: [p, r], piv: r, i: i, j: j });
+            }
+            swap(i + 1, r); fixed.push(i + 1);
+            snap("place", "Put the pivot " + x + " at position " + (i + 2) + ": everything left of it is ≤ " + x + ", everything right is > " + x + ". Left part " + (i + 1 - p) + " element" + (i + 1 - p === 1 ? "" : "s") + ", right part " + (r - i - 1) + ".", { range: [p, r], piv: i + 1 });
+            qs(p, i, depth + 1); qs(i + 2, r, depth + 1);
+          })(0, a.length - 1, 1);
+          snap("end", "Sorted with " + cmp + " comparisons and " + sw + " swaps; recursion depth " + maxDepth + ".");
+          return { ev: ev, cmp: cmp, sw: sw, depth: maxDepth };
+        }
+        // ENGINE END
+        var api = { quickSort: quickSort };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var before = [70, 20, 60, 30, 10, 50], after = [20, 30, 10, 50, 60, 70], g = "", cw = 60, x0 = 160;
+            before.forEach(function (v, i) { g += '<g class="qs-a" style="animation-delay:' + (i * 0.08) + 's"><rect x="' + (x0 + i * cw) + '" y="24" width="52" height="40" rx="6" class="qs-cell' + (v === 50 ? " piv" : "") + '"/><text x="' + (x0 + i * cw + 26) + '" y="49" text-anchor="middle" class="qs-v">' + v + "</text></g>"; });
+            g += '<text x="20" y="49" class="qs-m">before</text><text x="' + (x0 + 5 * cw + 26) + '" y="16" text-anchor="middle" class="qs-p">pivot</text>';
+            g += '<g class="qs-a" style="animation-delay:.9s"><path d="M340 70 L340 108" style="stroke:var(--line-strong);stroke-width:1.6"/><text x="352" y="94" class="qs-m">partition (5 comparisons)</text></g>';
+            after.forEach(function (v, i) { var c = v < 50 ? " le" : v === 50 ? " fix" : ""; g += '<g class="qs-a" style="animation-delay:' + (1.3 + i * 0.08) + 's"><rect x="' + (x0 + i * cw) + '" y="116" width="52" height="40" rx="6" class="qs-cell' + c + '"/><text x="' + (x0 + i * cw + 26) + '" y="141" text-anchor="middle" class="qs-v">' + v + "</text></g>"; });
+            g += '<text x="20" y="141" class="qs-m">after</text><g class="qs-a" style="animation-delay:2s"><text x="' + (x0 + 1 * cw + 26) + '" y="182" text-anchor="middle" class="qs-m">≤ 50: sort next</text><text x="' + (x0 + 3 * cw + 26) + '" y="182" text-anchor="middle" class="qs-m">final place</text><text x="' + (x0 + 4.5 * cw + 26) + '" y="182" text-anchor="middle" class="qs-m">&gt; 50: sort next</text></g>';
+            $("qs-hero").innerHTML += g;
+          })();
+
+          function draw(svg, e, n) {
+            var cw = n > 12 ? 42 : 54, W = 20 + n * cw, H = 100, g = "", X = e.x || {};
+            e.arr.forEach(function (v, i) {
+              var cls = "qs-cell";
+              if (e.fixed.indexOf(i) >= 0) cls += " fix";
+              else if (X.range && (i < X.range[0] || i > X.range[1])) cls += " out";
+              else if (X.piv === i) cls += " piv";
+              else if (X.i !== undefined && X.range && i >= X.range[0] && i <= X.i) cls += " le";
+              if (X.j === i) cls += " cur";
+              g += '<rect x="' + (10 + i * cw) + '" y="26" width="' + (cw - 6) + '" height="40" rx="6" class="' + cls + '"/><text x="' + (10 + i * cw + (cw - 6) / 2) + '" y="51" text-anchor="middle" class="qs-v">' + esc(String(v)) + '</text><text x="' + (10 + i * cw + (cw - 6) / 2) + '" y="84" text-anchor="middle" class="qs-m">' + (i + 1) + (X.j === i ? " j" : "") + (X.i === i ? " i" : "") + "</text>";
+            });
+            svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H); svg.innerHTML = g;
+          }
+
+          var PRE = [["70 20 60 30 10 50", "last"], ["4 1 5 3 2", "first"], ["1 2 3 4 5", "first"], ["1 2 3 4 5 6 7 8 9 10 11 12 13 14 15", "middle"]];
+          var S = null, st;
+          function load() {
+            $("qs-err").textContent = "";
+            try {
+              var arr = $("qs-in").value.trim().split(/[\s,]+/).filter(Boolean).map(function (s) { if (!/^-?\d+$/.test(s)) throw new Error("whole numbers only (got \"" + s + "\")"); return +s; });
+              if (arr.length < 2 || arr.length > 16) throw new Error("give 2 to 16 numbers");
+              S = { arr: arr, R: quickSort(arr, $("qs-rule").value) };
+              var n = arr.length;
+              $("qs-cmp").innerHTML = "<tr><th>Pivot rule</th><th>Comparisons</th><th>Swaps</th><th>Recursion depth</th></tr>" + ["first", "last", "middle"].map(function (r) { var q = quickSort(arr, r); return "<tr><td>" + r + " element</td><td>" + q.cmp + "</td><td>" + q.sw + "</td><td>" + q.depth + "</td></tr>"; }).join("") + '<tr><td colspan="4" style="color:var(--muted)">Worst possible: n(n − 1)/2 = ' + (n * (n - 1) / 2) + " comparisons; a perfect halving would need about n log₂ n ≈ " + Math.round(n * Math.log2(n)) + ".</td></tr>";
+            } catch (e) { S = null; $("qs-err").textContent = "✗ " + e.message; $("qs-cmp").innerHTML = ""; }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("qs-svg").innerHTML = ""; $("qs-stats").innerHTML = ""; $("qs-log").innerHTML = "Fix the array above, then press <b>Load</b>."; return; }
+            var e = S.R.ev[k];
+            draw($("qs-svg"), e, S.arr.length);
+            $("qs-stats").innerHTML = '<div><b>' + e.cmp + '</b><small>comparisons</small></div><div><b>' + e.sw + '</b><small>swaps</small></div><div><b>' + e.calls + '</b><small>calls</small></div><div><b>' + e.depth + '</b><small>max depth</small></div>';
+            $("qs-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st = new CS.Stepper($("qs-step"), { total: function () { return S ? S.R.ev.length - 1 : 0; }, render: render, speed: 800 });
+          $("qs-pre").addEventListener("change", function () { var p = PRE[+this.value]; $("qs-in").value = p[0]; $("qs-rule").value = p[1]; load(); });
+          $("qs-rule").addEventListener("change", load);
+          $("qs-go").addEventListener("click", load);
+          $("qs-in").value = PRE[0][0]; $("qs-rule").value = PRE[0][1]; load();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
