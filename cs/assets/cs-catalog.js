@@ -497,8 +497,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "indexing-bplus-trees",
    "title": "Indexing & B+ Trees",
-   "summary": "",
-   "built": false
+   "summary": "Insert keys and watch B+ tree leaves split and the tree grow, run range queries node by node, and compute node order and index levels from block sizes.",
+   "built": true
   },
   {
    "subject": "dbms",

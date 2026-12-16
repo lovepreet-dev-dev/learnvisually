@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indexing &amp; B+ Trees — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Database indexing and B+ trees made visual: insert keys and watch leaves split and the tree grow, run range queries node by node, and compute node order and index levels from block sizes — with all 24 GATE questions on indexing (1997–2026)." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/indexing-bplus-trees.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Indexing &amp; B+ Trees — DBMS | Learn Visually" />
+    <meta property="og:description" content="Database indexing and B+ trees made visual: insert keys and watch leaves split and the tree grow, run range queries node by node, and compute node order and index levels from block sizes — with all 24 GATE questions on indexing (1997–2026)." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/indexing-bplus-trees.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Indexing &amp; B+ Trees — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Database indexing and B+ trees made visual: insert keys and watch leaves split and the tree grow, run range queries node by node, and compute node order and index levels from block sizes — with all 24 GATE questions on indexing (1997–2026)." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217r"></script>
+    <script defer src="../../cs/data/pyq/dbms/indexing-bplus-trees.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .bp-node { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; }
+      .bp-leaf { fill: var(--surface-sunk); stroke: var(--line-strong); stroke-width: 1.4; }
+      .bp-hit { stroke: var(--warm) !important; stroke-width: 3 !important; }
+      .bp-new { fill: var(--warm-soft) !important; }
+      .bp-k { font: 600 13px var(--mono); }
+      .bp-edge { stroke: var(--line-strong); stroke-width: 1.4; fill: none; }
+      .bp-link { stroke: var(--accent); stroke-width: 1.2; fill: none; stroke-dasharray: 4 3; }
+      .bp-ord { fill: var(--warm) !important; font: 700 12px var(--body); }
+      .bp-m { fill: var(--muted) !important; font-size: 12px; }
+      .bp-a { opacity: 0; animation: bpIn .5s ease forwards; }
+      @keyframes bpIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .bp-a { animation: none; opacity: 1; } }
+      .bp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .bp-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .bp-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .cs-lab .bp-row input[type=text], .cs-lab .bp-row input[type=number] { width: 5.5em; min-width: 0; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); }
+      .cs-lab .bp-row input.wide { width: auto; flex: 1 1 240px; }
+      .bp-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .bp-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .bp-svgwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 10px 0; }
+      .bp-svgwrap svg { display: block; min-width: 100%; }
+      .bp-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .bp-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 100px; }
+      .bp-stats b { display: block; font: 700 1.3rem var(--mono); }
+      .bp-stats small { color: var(--muted); }
+      .bp-tab { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      .bp-tab th, .bp-tab td { border-bottom: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+      .bp-tab th { color: var(--muted); font-weight: 600; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="indexing-bplus-trees">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 29</div>
+        <h1>Indexing &amp; B<sup>+</sup> Trees</h1>
+        <p class="page-lead">How does a bank find one account among crores of rows in a few milliseconds? With an index — usually a B<sup>+</sup> tree only three or four levels deep. Build one key by key and see why.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine finding one PNR among a billion tickets</h2>
+            <div class="cs-story">
+              <p>Railway tickets fill millions of disk blocks. Reading them one by one to find PNR 4521903872 would take hours. Even binary search on a sorted file needs about 30 block reads — and every block read from disk is slow.</p>
+              <p>The book trick works better: a book's index sends you straight to the right page. A database index does the same, and a <b>B<sup>+</sup> tree</b> stacks indexes on indexes so wide that three or four block reads reach any one of a billion rows.</p>
+              <p>The secret is that a disk always reads a whole block anyway — so each tree node is a whole block packed with hundreds of keys.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="bp-hero" viewBox="0 0 680 240" role="img" aria-labelledby="bp-hero-t">
+                <title id="bp-hero-t">A three-level B+ tree: the root holds separator keys, internal nodes guide the search, and the leaves hold every key in sorted order, linked left to right. A search for 42 touches one node per level.</title>
+              </svg>
+              <figcaption>Internal nodes only <b>guide</b>; every key and record pointer lives in the <b>leaves</b>, which are linked in order for fast range scans. All leaves sit at the same depth, so every search costs the same few block reads.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-tree">
+            <h2>Lab 1 — Build a B<sup>+</sup> tree key by key</h2>
+            <p>Set how many keys fit in a leaf and how many child pointers fit in an internal node, type the keys and step through the inserts. Leaf splits <b>copy</b> the middle key up; internal splits <b>move</b> it up. Then run a range query and count the nodes fetched.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="bp-row">
+                <label>Example <select id="bp-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">GATE 2009 keys (leaf 2, internal 3 pointers)</option>
+                  <option value="1">GATE 2015 tree: range 7 ≤ key &lt; 15</option>
+                  <option value="2">Roll numbers, leaf 3, internal 4</option>
+                  <option value="3">Sorted input: watch the right edge split</option>
+                </select></label>
+              </div>
+              <div class="bp-row">
+                <label>Max keys per leaf <input type="number" id="bp-L" min="1" max="8" /></label>
+                <label>Max pointers per internal node <input type="number" id="bp-M" min="3" max="9" /></label>
+                <label>On a split, the extra key goes <select id="bp-bias" style="min-width:11em"><option value="left">to the left node</option><option value="right">to the right node</option></select></label>
+              </div>
+              <div class="bp-row">
+                <label style="flex:1 1 100%">Keys to insert <input type="text" id="bp-keys" class="wide" spellcheck="false" /></label>
+                <button type="button" id="bp-go" class="primary">Build</button>
+              </div>
+              <p class="bp-err" id="bp-err" aria-live="polite"></p>
+              <div id="bp-step"></div>
+              <div class="bp-svgwrap"><svg id="bp-svg" role="img" aria-label="B+ tree"></svg></div>
+              <div class="bp-stats" id="bp-stats"></div>
+              <div class="cs-log" id="bp-log" aria-live="polite"></div>
+              <div class="bp-row" style="margin-top:12px">
+                <label>Range query: from <input type="number" id="bp-lo" /></label>
+                <label>to (not including) <input type="number" id="bp-hi" /></label>
+                <button type="button" id="bp-rq">Run query on the final tree</button>
+              </div>
+              <div id="bp-rqout" class="cs-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-calc">
+            <h2>Lab 2 — Node order and index levels from block sizes</h2>
+            <p>Most GATE numericals are this one calculation: how many pointers and keys fit in one block, and how many levels are needed for N records.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="bp-row">
+                <label>Example <select id="cl-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="0">GATE 2020: 4 KB blocks, 1 million records</option>
+                  <option value="1">GATE 2017: maximum order</option>
+                  <option value="2">GATE 2007: leaf order</option>
+                  <option value="3">GATE IT 2004: B-tree order</option>
+                </select></label>
+              </div>
+              <div class="bp-row">
+                <label>Block (bytes) <input type="number" id="cl-B" /></label>
+                <label>Key <input type="number" id="cl-K" /></label>
+                <label>Block pointer <input type="number" id="cl-Pb" /></label>
+                <label>Record pointer <input type="number" id="cl-Pr" /></label>
+                <label>Records N <input type="number" id="cl-N" style="width:8em" /></label>
+              </div>
+              <div class="bp-stats" id="cl-out"></div>
+              <div class="cs-log" id="cl-log"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Index</h3><p>A small sorted file of (key, pointer) pairs. Search the small file, then jump to the right block of the big one — like a book index.</p></div>
+              <div class="cs-idea"><h3>2 · Dense vs sparse</h3><p><b>Dense</b>: one entry per record (or per key value). <b>Sparse</b>: one entry per data block — possible only if the file is sorted on that key.</p></div>
+              <div class="cs-idea"><h3>3 · Primary, clustering, secondary</h3><p>Primary: on the ordering <b>key</b> field (sparse). Clustering: on an ordering <b>non-key</b> field (one entry per distinct value). Secondary: on a non-ordering field (always dense).</p></div>
+              <div class="cs-idea"><h3>4 · Clustered index</h3><p>The file's records are stored in the same order as the index entries. A table can have only one; range scans through it read consecutive blocks.</p></div>
+              <div class="cs-idea"><h3>5 · Multilevel → B<sup>+</sup> tree</h3><p>An index is itself a file, so index it again, until one block remains. A B<sup>+</sup> tree is a multilevel index that stays balanced as rows are inserted and deleted.</p></div>
+              <div class="cs-idea"><h3>6 · B<sup>+</sup> tree rules</h3><p>All leaves at the same depth. Every node except the root at least half full. Internal nodes: p pointers, p − 1 keys. Leaves: (key, record pointer) pairs + a next-leaf pointer.</p></div>
+              <div class="cs-idea"><h3>7 · B-tree vs B<sup>+</sup> tree</h3><p>A B-tree stores record pointers in internal nodes too (fewer keys fit, slightly shallower for some keys). A B<sup>+</sup> tree keeps them only in leaves: higher fan-out and fast range scans.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">The formulas behind every numerical</h3>
+            <div class="cs-scroll">
+              <table class="bp-tab">
+                <tr><th>What</th><th>Fits in one block of B bytes when</th><th>Example</th></tr>
+                <tr><td>B<sup>+</sup> internal order p</td><td>p·P<sub>block</sub> + (p − 1)·K ≤ B</td><td>GATE 2004: 6p + 14(p − 1) ≤ 512 → 26</td></tr>
+                <tr><td>B<sup>+</sup> leaf order n</td><td>n·(K + P<sub>record</sub>) + P<sub>block</sub> ≤ B</td><td>GATE 2007: 16n + 6 ≤ 1024 → 63</td></tr>
+                <tr><td>B-tree order p</td><td>p·P<sub>block</sub> + (p − 1)·(K + P<sub>record</sub>) ≤ B</td><td>GATE IT 2004: 5p + 18(p − 1) ≤ 512 → 23</td></tr>
+                <tr><td>Index blocks</td><td>entries ÷ ⌊B / entry size⌋, rounded up</td><td>GATE 2021: 150000 ÷ 215 → 698</td></tr>
+                <tr><td>Min keys, non-root node</td><td>⌈order / 2⌉ − 1</td><td>GATE 2010: order 6 → 2</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — GATE 2020</h3>
+            <div class="cs-story">
+              <p>4 KB blocks, 12-byte keys, 8-byte pointers, a million records. Internal order: 8p + 12(p − 1) ≤ 4096 → p = 205. A leaf holds 204 entries.</p>
+              <p>Leaves ⌈10⁶ / 204⌉ = 4902 → next level ⌈4902 / 205⌉ = 24 → root. Three index levels plus the data block = <b>4</b> disk accesses. Load it in Lab 2.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Without an index every lookup scans the whole table. With a B<sup>+</sup> tree a lookup costs a few block reads, a range query walks the linked leaves, and inserts keep the tree balanced automatically.</div>
+              <div><b>Practical use</b><code>CREATE INDEX idx_pnr ON ticket(pnr);</code> makes PNR lookups instant. Primary keys get an index automatically. Too many indexes slow down inserts and updates, since every index must be changed too.</div>
+              <div><b>In a real system</b>MySQL InnoDB stores each table <i>as</i> a clustered B<sup>+</sup> tree on the primary key (16 KB pages); secondary indexes store the primary key. PostgreSQL's default index is a B-tree (B<sup>+</sup>-style, 8 KB pages) beside a heap table, with <code>CLUSTER</code> to reorder once. Oracle uses B-tree indexes plus index-organized tables. File systems (NTFS, APFS, ext4 htree, Btrfs) use B-tree variants too. <code>EXPLAIN</code> shows whether a query uses an index.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Putting record pointers in internal B<sup>+</sup> nodes.</b> Only leaves have them (GATE 2019); internal-node order uses block pointers only (GATE 2015, IT 2006).</li>
+              <li><b>Forgetting the next-leaf pointer</b> when computing leaf order (GATE 2007: 16n + 6 ≤ 1024).</li>
+              <li><b>Mixing "order" definitions.</b> Some questions mean max pointers, some max keys, some (GATE 1997) the minimum number of keys d. Read the definition given.</li>
+              <li><b>Making a secondary index sparse.</b> The file isn't ordered on that field, so it must have an entry per record (GATE 2008: 256 + 4 blocks).</li>
+              <li><b>Counting only the index levels.</b> Fetching the record itself is one more access (GATE 2020: 3 + 1).</li>
+              <li><b>Assuming one split convention.</b> When an overflowing node splits, books differ on which half gets the extra key; split counts can differ (try both in Lab 1).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Index = sorted (key, pointer) file; dense = per record, sparse = per block.</li>
+              <li>Primary (ordering key), clustering (ordering non-key), secondary (non-ordering, dense).</li>
+              <li>B<sup>+</sup> tree: balanced, ≥ half full except root, data only in linked leaves.</li>
+              <li>Internal: p·P + (p − 1)·K ≤ B. Leaf: n(K + P<sub>r</sub>) + P ≤ B.</li>
+              <li>Leaf split copies the key up; internal split moves it up; root split adds a level.</li>
+              <li>Disk reads per lookup = levels + 1 (the data block).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Bank SO IT style","q":"A table can have at most how many clustered indexes?","options":["None","One","Two","As many as its columns"],"answer":1,"solution":["The rows can be physically stored in only one order, so at most <b>one</b> clustered index; any number of secondary (non-clustered) ones."]},
+ {"exam":"Practice","label":"Practice","q":"Leaf capacity 2, internal nodes up to 3 pointers, splits give the extra key to the left node. Insert 10, 3, 6 into an empty B<sup>+</sup> tree. What does the tree look like?","options":["One leaf [3 6 10]","Root [6], leaves [3] [6 10]","Root [10], leaves [3 6] [10]","Root [3], leaves [3] [6 10]"],"answer":2,"solution":["10, 3 fill the leaf [3 10]. 6 overflows it: [3 6 10] splits into [3 6] and [10] (extra key left), and 10 is <b>copied</b> up as the root."]},
+ {"exam":"Practice","label":"Practice","q":"Block 1024 bytes, key 10 bytes, block pointer 6 bytes. What is the maximum number of children of a B<sup>+</sup> tree internal node?","options":["63","64","65","66"],"answer":1,"solution":["6p + 10(p − 1) ≤ 1024 → 16p ≤ 1034 → p ≤ 64.6, so p = <b>64</b> (65 would need 1040 bytes)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        // B+ tree: leafCap = max keys in a leaf, fan = max child pointers of an internal node (so max keys = fan - 1).
+        function BPT(leafCap, fan, bias) {
+          this.L = leafCap; this.M = fan; this.bias = bias || "left"; this.root = { leaf: true, keys: [] }; this.splits = { leaf: 0, internal: 0 };
+        }
+        BPT.prototype.clone = function () { var c = new BPT(this.L, this.M, this.bias); c.root = JSON.parse(JSON.stringify(this.root)); c.splits = { leaf: this.splits.leaf, internal: this.splits.internal }; return c; };
+        BPT.prototype.path = function (key) {
+          var n = this.root, p = [n];
+          while (!n.leaf) { var i = 0; while (i < n.keys.length && key >= n.keys[i]) i++; n = n.kids[i]; p.push(n); }
+          return p;
+        };
+        BPT.prototype.insert = function (key, log) {
+          var p = this.path(key), leaf = p[p.length - 1];
+          if (leaf.keys.indexOf(key) >= 0) { log.push(key + " is already in the tree — skipped."); return; }
+          log.push("Search for " + key + ": " + p.map(function (n) { return "[" + n.keys.join(" ") + "]"; }).join(" → ") + ".");
+          var i = 0; while (i < leaf.keys.length && leaf.keys[i] < key) i++;
+          leaf.keys.splice(i, 0, key);
+          if (leaf.keys.length <= this.L) { log.push("Leaf now [" + leaf.keys.join(" ") + "] — fits (max " + this.L + ")."); return; }
+          // split leaf
+          var nk = leaf.keys.length, cut = this.bias === "left" ? Math.ceil(nk / 2) : Math.floor(nk / 2);
+          var right = { leaf: true, keys: leaf.keys.slice(cut) }; leaf.keys = leaf.keys.slice(0, cut);
+          this.splits.leaf++;
+          var sep = right.keys[0];
+          log.push("Leaf overflows (" + nk + " keys > " + this.L + ") → <b>leaf split</b> into [" + leaf.keys.join(" ") + "] and [" + right.keys.join(" ") + "]; <b>copy</b> " + sep + " up to the parent.");
+          this.up(p, p.length - 1, leaf, sep, right, log);
+        };
+        BPT.prototype.up = function (p, idx, left, sep, right, log) {
+          if (idx === 0) { this.root = { leaf: false, keys: [sep], kids: [left, right] }; log.push("No parent — a <b>new root</b> [" + sep + "] is created; the tree grows one level taller."); return; }
+          var par = p[idx - 1], pos = par.kids.indexOf(left);
+          par.keys.splice(pos, 0, sep); par.kids.splice(pos + 1, 0, right);
+          if (par.kids.length <= this.M) { log.push("Parent becomes [" + par.keys.join(" ") + "] (" + par.kids.length + " pointers, max " + this.M + ")."); return; }
+          var mid = Math.floor(par.keys.length / 2);
+          if (this.bias === "right" && par.keys.length % 2 === 0) mid = par.keys.length / 2 - 1;
+          var upKey = par.keys[mid];
+          var r = { leaf: false, keys: par.keys.slice(mid + 1), kids: par.kids.slice(mid + 1) };
+          par.keys = par.keys.slice(0, mid); par.kids = par.kids.slice(0, mid + 1);
+          this.splits.internal++;
+          log.push("Internal node overflows (" + (par.kids.length + r.kids.length) + " pointers > " + this.M + ") → <b>internal split</b> into [" + par.keys.join(" ") + "] and [" + r.keys.join(" ") + "]; <b>move</b> " + upKey + " up (it is not kept below).");
+          this.up(p, idx - 1, par, upKey, r, log);
+        };
+        BPT.prototype.leaves = function () { var out = []; (function walk(n) { if (n.leaf) out.push(n); else n.kids.forEach(walk); })(this.root); return out; };
+        BPT.prototype.height = function () { var h = 1, n = this.root; while (!n.leaf) { h++; n = n.kids[0]; } return h; };
+        // range query lo <= key < hi : returns list of node references fetched in order
+        BPT.prototype.range = function (lo, hi) {
+          var p = this.path(lo), fetched = p.slice(), leaves = this.leaves(), li = leaves.indexOf(p[p.length - 1]), found = [];
+          var leaf = leaves[li];
+          while (leaf) {
+            var stop = false;
+            leaf.keys.forEach(function (k) { if (k >= lo && k < hi) found.push(k); if (k >= hi) stop = true; });
+            if (stop) break;
+            li++; leaf = leaves[li];
+            if (leaf) fetched.push(leaf);
+          }
+          return { fetched: fetched, found: found };
+        };
+        function fromShape(shape, L, M) {
+          var t = new BPT(L, M, "left");
+          (function build(s) { return s; });
+          function mk(s) { if (Array.isArray(s)) return { leaf: true, keys: s.slice() }; return { leaf: false, keys: s.k.slice(), kids: s.c.map(mk) }; }
+          t.root = mk(shape);
+          return t;
+        }
+        // size calculator
+        function orders(B, K, Pb, Pr) {
+          var o = {};
+          o.internal = Math.floor((B + K) / (K + Pb));           // p*Pb + (p-1)*K <= B
+          o.leaf = Math.floor((B - Pb) / (K + Pr));              // n*(K+Pr) + Pb <= B
+          o.btree = Math.floor((B + K + Pr) / (Pb + K + Pr));    // p*Pb + (p-1)(K+Pr) <= B
+          return o;
+        }
+        function levelsFor(N, leafCap, fan) {
+          var nodes = Math.ceil(N / leafCap), lv = [nodes], h = 1;
+          while (nodes > 1) { nodes = Math.ceil(nodes / fan); lv.push(nodes); h++; }
+          return { levels: h, perLevel: lv.reverse() };
+        }
+        // ENGINE END
+        var api = { BPT: BPT, fromShape: fromShape, orders: orders, levelsFor: levelsFor };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- tree drawing ----
+          function draw(svg, root, opt) {
+            opt = opt || {};
+            var KW = 30, H = 28, GAP = 14, LV = 70, levels = [];
+            (function walk(n, d) { (levels[d] = levels[d] || []).push(n); if (!n.leaf) n.kids.forEach(function (c) { walk(c, d + 1); }); })(root, 0);
+            var pos = new Map(), x = 10;
+            function w(n) { return Math.max(1, n.keys.length) * KW + 8; }
+            var leaves = levels[levels.length - 1];
+            leaves.forEach(function (n) { pos.set(n, { x: x, y: 10 + (levels.length - 1) * LV, w: w(n) }); x += w(n) + GAP; });
+            for (var d = levels.length - 2; d >= 0; d--) levels[d].forEach(function (n) {
+              var a = pos.get(n.kids[0]), b = pos.get(n.kids[n.kids.length - 1]), cx = (a.x + b.x + b.w) / 2, ww = w(n);
+              pos.set(n, { x: cx - ww / 2, y: 10 + d * LV, w: ww });
+            });
+            var minX = Infinity, maxX = 0; pos.forEach(function (p) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x + p.w); });
+            var shift = 10 - Math.min(minX, 10), W = Math.max(maxX + shift + 10, 300), Ht = levels.length * LV + 10;
+            var g = '<defs><marker id="bp-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>';
+            pos.forEach(function (p, n) {
+              if (n.leaf) return;
+              n.kids.forEach(function (c, i) { var q = pos.get(c); var sx = p.x + shift + 4 + i * ((p.w - 8) / n.kids.length) + ((p.w - 8) / n.kids.length) / 2; g += '<path d="M' + sx + " " + (p.y + H) + " L" + (q.x + shift + q.w / 2) + " " + q.y + '" class="bp-edge"/>'; });
+            });
+            for (var i = 0; i + 1 < leaves.length; i++) { var a = pos.get(leaves[i]), b = pos.get(leaves[i + 1]); g += '<path d="M' + (a.x + shift + a.w) + " " + (a.y + H / 2) + " L" + (b.x + shift - 2) + " " + (b.y + H / 2) + '" class="bp-link" marker-end="url(#bp-ar)"/>'; }
+            var order = opt.fetched || [];
+            pos.forEach(function (p, n) {
+              var hit = (opt.path && opt.path.indexOf(n) >= 0) || order.indexOf(n) >= 0, nw = opt.changed && opt.changed.indexOf(n) >= 0;
+              g += '<rect x="' + (p.x + shift) + '" y="' + p.y + '" width="' + p.w + '" height="' + H + '" rx="5" class="' + (n.leaf ? "bp-leaf" : "bp-node") + (hit ? " bp-hit" : "") + (nw ? " bp-new" : "") + '"/>';
+              n.keys.forEach(function (k, j) { g += '<text x="' + (p.x + shift + 4 + j * KW + KW / 2) + '" y="' + (p.y + 19) + '" text-anchor="middle" class="bp-k">' + esc(String(k)) + "</text>"; if (j) g += '<line x1="' + (p.x + shift + 4 + j * KW) + '" y1="' + (p.y + 4) + '" x2="' + (p.x + shift + 4 + j * KW) + '" y2="' + (p.y + H - 4) + '" style="stroke:var(--line-strong)"/>'; });
+              var oi = order.indexOf(n); if (oi >= 0) g += '<text x="' + (p.x + shift + p.w / 2) + '" y="' + (p.y - 4) + '" text-anchor="middle" class="bp-ord">#' + (oi + 1) + "</text>";
+            });
+            svg.setAttribute("viewBox", "0 0 " + W + " " + Ht); svg.setAttribute("width", W); svg.setAttribute("height", Ht);
+            svg.innerHTML = g;
+          }
+
+          // ---- hero ----
+          (function () {
+            var t = fromShape({ k: [40], c: [{ k: [15, 28], c: [[5, 9], [15, 21], [28, 33]] }, { k: [52, 70], c: [[40, 42], [52, 61], [70, 88]] }] }, 2, 3);
+            var path = t.path(42), tmp = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            draw(tmp, t.root, { path: path });
+            var vb = tmp.getAttribute("viewBox").split(" ").map(Number);
+            $("bp-hero").innerHTML += '<g class="bp-a" transform="translate(' + ((680 - vb[2]) / 2) + ' 6)">' + tmp.innerHTML + '</g><g class="bp-a" style="animation-delay:.8s"><text x="340" y="232" text-anchor="middle" class="bp-m">search 42: root → internal → leaf — one block read per level (highlighted)</text></g>';
+          })();
+
+          // ---- Lab 1 ----
+          var PRE = [
+            { L: 2, M: 3, bias: "left", keys: "10 3 6 8 4 2 1", lo: 3, hi: 9 },
+            { shape: { k: [9], c: [{ k: [5], c: [[1, 3], [5, 7]] }, { k: [13, 17], c: [[9, 11], [13, 15], [17]] }] }, L: 2, M: 3, bias: "left", keys: "", lo: 7, hi: 15 },
+            { L: 3, M: 4, bias: "left", keys: "101 57 88 23 140 65 12 99 77 130 45 110", lo: 50, hi: 100 },
+            { L: 2, M: 3, bias: "left", keys: "1 2 3 4 5 6 7 8", lo: 2, hi: 6 }
+          ];
+          var S = null, st, curPre = 0;
+          function build() {
+            $("bp-err").textContent = ""; $("bp-rqout").innerHTML = "";
+            try {
+              var L = +$("bp-L").value, M = +$("bp-M").value, bias = $("bp-bias").value;
+              if (!(L >= 1 && L <= 8)) throw new Error("max keys per leaf: 1–8");
+              if (!(M >= 3 && M <= 9)) throw new Error("max pointers per internal node: 3–9");
+              var keys = $("bp-keys").value.trim().split(/[\s,]+/).filter(Boolean).map(function (s) { if (!/^-?\d+$/.test(s)) throw new Error("keys must be whole numbers (got \"" + s + "\")"); return +s; });
+              if (keys.length > 40) throw new Error("at most 40 keys");
+              var p = PRE[curPre], t;
+              if (p.shape && $("bp-keys").value.trim() === "" ) t = fromShape(p.shape, L, M); else t = new BPT(L, M, bias);
+              t.bias = bias;
+              var frames = [{ tree: t.clone(), msgs: [p.shape && !keys.length ? "The tree from the question, as given." : "Empty tree: one empty leaf."], key: null }];
+              keys.forEach(function (k) {
+                var before = JSON.stringify(t.root), log = [];
+                t.insert(k, log);
+                frames.push({ tree: t.clone(), msgs: log, key: k });
+              });
+              S = { frames: frames, tree: t };
+            } catch (e) { S = null; $("bp-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("bp-svg").innerHTML = ""; $("bp-stats").innerHTML = ""; $("bp-log").innerHTML = "Fix the input above, then press <b>Build</b>."; return; }
+            var f = S.frames[k], t = f.tree, path = f.key !== null ? t.path(f.key) : [];
+            draw($("bp-svg"), t.root, { path: path });
+            $("bp-stats").innerHTML = '<div><b>' + t.height() + '</b><small>levels</small></div><div><b>' + t.leaves().length + '</b><small>leaves</small></div><div><b>' + t.splits.leaf + '</b><small>leaf splits</small></div><div><b>' + t.splits.internal + '</b><small>internal splits</small></div>';
+            $("bp-log").innerHTML = (f.key !== null ? "<b>Insert " + f.key + ":</b> " : "") + f.msgs.join(" ");
+          }
+          st = new CS.Stepper($("bp-step"), { total: function () { return S ? S.frames.length - 1 : 0; }, render: render, speed: 1200 });
+          function load(i) { curPre = i; var p = PRE[i]; $("bp-L").value = p.L; $("bp-M").value = p.M; $("bp-bias").value = p.bias; $("bp-keys").value = p.keys; $("bp-lo").value = p.lo; $("bp-hi").value = p.hi; build(); if (p.shape) runRange(); }
+          function runRange() {
+            if (!S) return;
+            var lo = +$("bp-lo").value, hi = +$("bp-hi").value;
+            if (!(hi > lo)) { $("bp-rqout").innerHTML = "Give a range with 'to' larger than 'from'."; return; }
+            var t = S.tree, r = t.range(lo, hi);
+            st.go(S.frames.length - 1);
+            draw($("bp-svg"), t.root, { fetched: r.fetched });
+            var nPath = t.path(lo).length;
+            $("bp-rqout").innerHTML = "<b>Range " + lo + " ≤ key &lt; " + hi + ":</b> go down " + nPath + " node" + (nPath > 1 ? "s" : "") + " to the leaf where " + lo + " would be, then follow the leaf links until a key ≥ " + hi + " (or the end). Nodes fetched: <b>" + r.fetched.length + "</b> (numbered #1…). Keys found: " + (r.found.join(", ") || "none") + ".";
+          }
+          $("bp-pre").addEventListener("change", function () { load(+this.value); });
+          $("bp-go").addEventListener("click", build);
+          $("bp-rq").addEventListener("click", runRange);
+          ["bp-L", "bp-M", "bp-bias"].forEach(function (id) { $(id).addEventListener("change", build); });
+          load(0);
+
+          // ---- Lab 2 ----
+          var CP = [[4096, 12, 8, 8, 1000000], [512, 8, 2, 2, 100000], [1024, 9, 6, 7, 50000], [512, 10, 5, 8, 100000]];
+          function calc() {
+            var B = +$("cl-B").value, K = +$("cl-K").value, Pb = +$("cl-Pb").value, Pr = +$("cl-Pr").value, N = +$("cl-N").value;
+            if (!(B > 0 && K > 0 && Pb > 0 && Pr > 0 && N > 0) || K + Pb > B) { $("cl-out").innerHTML = ""; $("cl-log").innerHTML = "Give positive sizes (key + pointer must fit in a block)."; return; }
+            var o = orders(B, K, Pb, Pr), lv = levelsFor(N, o.leaf, o.internal);
+            $("cl-out").innerHTML = '<div><b>' + o.internal + '</b><small>B<sup>+</sup> internal order (pointers)</small></div><div><b>' + (o.internal - 1) + '</b><small>keys per internal node</small></div><div><b>' + o.leaf + '</b><small>B<sup>+</sup> leaf order</small></div><div><b>' + o.btree + '</b><small>B-tree order</small></div><div><b>' + lv.levels + '</b><small>index levels for N</small></div><div><b>' + (lv.levels + 1) + '</b><small>disk reads per lookup</small></div>';
+            $("cl-log").innerHTML = "Internal: p·" + Pb + " + (p − 1)·" + K + " ≤ " + B + " → p = ⌊(" + B + " + " + K + ") / (" + Pb + " + " + K + ")⌋ = <b>" + o.internal + "</b>. Leaf: n·(" + K + " + " + Pr + ") + " + Pb + " ≤ " + B + " → n = <b>" + o.leaf + "</b>. B-tree: p·" + Pb + " + (p − 1)·(" + K + " + " + Pr + ") ≤ " + B + " → p = <b>" + o.btree + "</b>.<br>Densely packed nodes per level for N = " + N + ": " + lv.perLevel.join(" → ") + " (root first). Lookup = " + lv.levels + " index block" + (lv.levels > 1 ? "s" : "") + " + 1 data block.";
+          }
+          function loadC(i) { var p = CP[i]; ["cl-B", "cl-K", "cl-Pb", "cl-Pr", "cl-N"].forEach(function (id, j) { $(id).value = p[j]; }); calc(); }
+          ["cl-B", "cl-K", "cl-Pb", "cl-Pr", "cl-N"].forEach(function (id) { $(id).addEventListener("input", calc); });
+          $("cl-pre").addEventListener("change", function () { loadC(+this.value); });
+          loadC(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
