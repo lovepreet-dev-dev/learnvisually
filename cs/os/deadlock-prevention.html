@@ -33,6 +33,7 @@
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
     <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/deadlock-prevention.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
@@ -196,7 +197,6 @@
             <p>Every number below is reproduced by Lab 1 (brute force over all allocations).</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS","q":"A system has 3 processes sharing 4 instances of the same resource type. Each process can request at most K instances, one at a time. The largest K that always avoids deadlock is ____.","options":["1","2","3","4"],"answer":1,"solution":["K = 2: worst case each holds 1 (3 units) — one unit is still free, so someone finishes.","K = 3: holdings 2, 1, 1 use all 4 units and every process still needs one more ⇒ deadlock possible.","Rule: n(K − 1) &lt; r ⇒ 3(K − 1) &lt; 4 ⇒ K ≤ 2. (Load the K = 3 and K = 2 examples in Lab 1.)"]},
  {"exam":"Practice","label":"PYQ from the notes (exam not recorded)","q":"A system has 3 programs, each needing 3 tape units. The minimum number of tape units so that deadlock never arises is","options":["6","7","8","9"],"answer":1,"solution":["Worst case: each holds 2 → 6 units held, all waiting. One more unit lets someone finish: 2 + 2 + 2 + 1 = <b>7</b>."]},
  {"exam":"Practice","label":"PYQ from the notes (exam not recorded)","q":"Three processes have peak demands 2, 5 and 7 units. The minimum number of units m so that deadlock never occurs is","options":["11","12","13","14"],"answer":1,"solution":["Σ(S − 1) + 1 = 1 + 4 + 6 + 1 = <b>12</b>. With 11 the lab finds a deadlocking allocation (1, 4, 6)."]},
  {"exam":"Practice","label":"PYQ from the notes (exam not recorded)","q":"6 identical resources; N processes each need at most 2. For which N can deadlock occur?","options":["1","2","3","6"],"answer":3,"solution":["Deadlock possible ⇔ N(2 − 1) ≥ 6 ⇔ N ≥ 6. With N = 6 every process can hold 1 and wait for a second."]},

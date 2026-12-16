@@ -33,6 +33,7 @@
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
     <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/paging-tlb.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
@@ -181,9 +182,6 @@
             <p>Numbers can be checked with Lab 2 (EAT) and the Lab 1 statistics.</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2014","q":"Paging hardware with a TLB; the whole page table and all pages are in physical memory. Searching the TLB takes 10 ms and accessing physical memory takes 80 ms. If the TLB hit ratio is 0.6, the effective memory access time (in ms) is ____.","options":["98","106","122","140"],"answer":2,"solution":["Hit: 10 + 80 = 90. Miss: 10 + 80 (page table) + 80 = 170.","EAT = 0.6 × 90 + 0.4 × 170 = 54 + 68 = <b>122</b>. (Lab 2: h = 0.60, t = 10, m = 80.)"]},
- {"exam":"GATE CS","label":"GATE CS 2001","q":"A machine has 64 MB of physical memory and a 32-bit virtual address space. With 4 KB pages, the approximate size of the page table is","options":["16 MB","8 MB","2 MB","24 MB"],"answer":2,"solution":["Pages: 2<sup>32</sup> / 2<sup>12</sup> = 2<sup>20</sup> entries. Frames: 64 MB / 4 KB = 2<sup>14</sup> ⇒ 14 bits per entry ≈ 2 bytes.","2<sup>20</sup> × 2 B = <b>2 MB</b>."]},
- {"exam":"GATE CS","label":"GATE CS 2015","q":"A computer has a 40-bit virtual address, 8 KB pages and a 128-entry TLB organized as 32 sets of 4 ways. The TLB tag stores no process id. The minimum length of the TLB tag in bits is ____.","options":["20","22","24","27"],"answer":1,"solution":["Virtual page number = 40 − 13 = 27 bits. 32 sets ⇒ 5 index bits. Tag = 27 − 5 = <b>22</b>."]},
  {"exam":"Practice","label":"Practice","q":"Page size 1 KB. Which page and offset does logical address 5000 refer to?","options":["page 4, offset 904","page 5, offset 0","page 4, offset 1000","page 5, offset 904"],"answer":0,"solution":["5000 = 4 × 1024 + 904 ⇒ page 4, offset 904 (Lab 1's third address)."]},
  {"exam":"Practice","label":"Practice","q":"32-bit logical addresses, 4 KB pages, 4-byte page-table entries. Size of one process's single-level page table?","options":["1 MB","4 MB","4 KB","16 MB"],"answer":1,"solution":["2<sup>32−12</sup> = 2<sup>20</sup> entries × 4 B = <b>4 MB</b>."]},
  {"exam":"Practice","label":"Practice","q":"TLB 20 ns, memory 100 ns, hit ratio 0.98. Effective access time (sequential TLB search)?","options":["120 ns","122 ns","140 ns","102 ns"],"answer":1,"solution":["0.98 × 120 + 0.02 × 220 = 117.6 + 4.4 = <b>122 ns</b>."]},

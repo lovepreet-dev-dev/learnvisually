@@ -33,6 +33,7 @@
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
     <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/bankers-algorithm.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
@@ -165,7 +166,6 @@
             <p>Every answer below is reproduced by the lab (load the matching example).</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2014","q":"Banker's algorithm, resources X, Y, Z and processes P0, P1, P2. Allocation: P0 = 0 0 1, P1 = 3 2 0, P2 = 2 1 1. Max: P0 = 8 4 3, P1 = 6 2 0, P2 = 3 3 3. Available: 3 2 2 (the state is safe). Independent requests — REQ1: P0 requests 0 0 2; REQ2: P1 requests 2 0 0. Which is TRUE?","options":["Only REQ1 can be permitted","Only REQ2 can be permitted","Both REQ1 and REQ2 can be permitted","Neither REQ1 nor REQ2 can be permitted"],"answer":1,"solution":["REQ1: Available becomes 3 2 0. P2 needs 1 2 2 — doesn't fit; P1 (need 3 0 0) runs → 6 4 0; now neither P0 (8 4 0) nor P2 (1 2 2) fits ⇒ unsafe ⇒ refuse.","REQ2: Available becomes 1 2 2. P2 runs → 3 3 3, P1 → 6 5 3, P0 → safe ⇒ grant.","Answer: <b>only REQ2</b>. Load the GATE 2014 example and press the REQ1 / REQ2 buttons."]},
  {"exam":"Practice","label":"Practice (from the notes)","q":"Allocation P1 0 1 0, P2 2 0 0, P3 3 0 2, P4 2 1 1, P5 0 0 2; Max P1 7 5 3, P2 3 2 2, P3 9 0 2, P4 4 2 2, P5 5 3 3; Available 3 3 2. What is P5's Need, and is the state safe?","options":["5 3 2, unsafe","5 3 1, safe","5 3 1, unsafe","5 3 3, safe"],"answer":1,"solution":["Need = Max − Allocation = 5 3 3 − 0 0 2 = <b>5 3 1</b> (the notebook's 5 3 2 was a slip).","Safe: e.g. P2 → P4 → P5 → P1 → P3. The lab finds 16 safe sequences in all."]},
  {"exam":"Practice","label":"Practice (from the notes)","q":"Total E F G = 8 4 6. Allocation P0 1 0 1, P1 1 1 2, P2 1 0 3, P3 2 0 0; Max P0 4 3 1, P1 2 1 4, P2 1 3 3, P3 5 4 1. Which is a safe sequence?","options":["P3 → P0 → P1 → P2","P0 → P2 → P1 → P3","P1 → P0 → P2 → P3","The state is unsafe"],"answer":1,"solution":["Available = 8 4 6 − 5 1 6 = 3 3 0. P0 (need 3 3 0) fits → 4 3 1; P2 (0 3 0) → 5 3 4; P1 (1 0 2) → 6 4 6; P3 (3 4 1) → 8 4 6.","P3 cannot go first (needs 4 of F, only 3 free); P1 can't go first (needs 2 of G, 0 free)."]},
  {"exam":"Practice","label":"Practice (from the notes)","q":"Total A B C = 11 6 8; Allocation P1 1 0 1, P2 2 1 0, P3 2 0 3, P4 4 2 1; Needs P1 8 4 2, P2 1 1 2, P3 8 0 1, P4 2 0 2. How many safe sequences does this state have?","options":["0","2","4","24"],"answer":2,"solution":["Available = 2 3 3. Only P2 or P4 can start; after both, P1 and P3 in either order: P4→P2→{P1,P3} and P2→P4→{P1,P3} — <b>4</b>."]},

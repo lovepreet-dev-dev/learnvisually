@@ -33,6 +33,7 @@
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
     <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/io-dma.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
@@ -172,8 +173,6 @@
             <p>The numbers are reproduced by the lab (load the matching example).</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2004","q":"A hard disk with a transfer rate of 10 MB/s constantly transfers data to memory using DMA. The processor runs at 600 MHz and takes 300 and 900 clock cycles to initiate and complete a DMA transfer. If the size of the transfer is 20 KB, what percentage of processor time is consumed by the transfer?","options":["5.0 %","1.0 %","0.5 %","0.1 %"],"answer":3,"solution":["Transfer time = 20 KB / 10 MB/s = 2 ms (taking 1 MB = 1000 KB as the answer key does; with 1024 it is 1.95 ms).","CPU time = 1200 cycles / 600 MHz = 2 µs. 2 µs / 2 ms = <b>0.1 %</b>."]},
- {"exam":"GATE CS","label":"GATE CS (year not verified)","q":"A device with data transfer rate 10 KB/s is connected to a CPU; data moves byte by byte. Interrupt overhead is 4 µs; the byte transfer time itself is negligible. What is the minimum performance gain of interrupt mode over program-controlled mode?","options":["15","25","35","45"],"answer":1,"solution":["One byte every 1/10,000 s = 100 µs. Program-controlled: CPU busy all 100 µs. Interrupt mode: 4 µs per byte.","Gain = 100 / 4 = <b>25</b>. (Lab: \"Slow device\" example.)"]},
  {"exam":"Practice","label":"Practice","q":"In DMA transfer, the CPU is involved","options":["for every byte","only at the start (set-up) and at the end (completion interrupt)","never","only when an error occurs"],"answer":1,"solution":["The DMA controller moves the data; the CPU programs it and handles the completion interrupt."]},
  {"exam":"Practice","label":"Practice","q":"Cycle stealing refers to","options":["the CPU stealing cycles from DMA","the DMA controller using memory-bus cycles the CPU would otherwise use","an interrupt priority scheme","a scheduling algorithm"],"answer":1,"solution":["The DMA controller takes one bus cycle at a time, briefly delaying the CPU's memory accesses."]},
  {"exam":"Practice","label":"Bank SO IT style","q":"Which technique allows a device to transfer data to memory without passing it through the CPU?","options":["Polling","Interrupts","DMA","Spooling"],"answer":2,"solution":["<b>Direct Memory Access</b>."]},

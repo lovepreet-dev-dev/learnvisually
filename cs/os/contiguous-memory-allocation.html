@@ -33,6 +33,7 @@
     <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
     <script defer src="../../assets/adsense.js?v=20260827120000"></script>
     <script defer src="../../cs/assets/cs-catalog.js?v=20261217i"></script>
+    <script defer src="../../cs/data/pyq/os/contiguous-memory-allocation.js?v=20261216a"></script>
     <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
     <style>
       .cs-lab svg text, .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
@@ -162,7 +163,6 @@
             <p>Each answer can be reproduced in the lab.</p>
             <script type="application/json" class="pyq-data">
 {"questions":[
- {"exam":"GATE CS","label":"GATE CS 2015","q":"Six memory partitions of 200 KB, 400 KB, 600 KB, 500 KB, 300 KB and 250 KB are to be allotted to four processes of 357 KB, 210 KB, 468 KB and 491 KB, in that order. With best fit, which partitions are NOT allotted to any process?","options":["200 KB and 300 KB","200 KB and 250 KB","250 KB and 300 KB","300 KB and 400 KB"],"answer":0,"solution":["Best fit = smallest partition that fits: 357 → 400, 210 → 250, 468 → 500, 491 → 600.","Unused: <b>200 KB and 300 KB</b>. (Lab: first example; the comparison table shows first fit would fail on 491.)"]},
  {"exam":"Practice","label":"Practice (textbook)","q":"Holes of 100, 500, 200, 300 and 600 KB (in order). Processes of 212, 417, 112 and 426 KB arrive in order. Which algorithm places all four?","options":["First fit","Best fit","Worst fit","None of them"],"answer":1,"solution":["Best fit: 212 → 300, 417 → 500, 112 → 200, 426 → 600 — all placed.","First fit puts 212 in 500 and 417 in 600 and then 426 has no hole; worst fit also fails on 426. (Lab: second example.)"]},
  {"exam":"Practice","label":"Practice","q":"1000 KB free; A = 300, B = 200, C = 300 are loaded, then B is freed. A request for 250 KB fails although 400 KB is free. This is","options":["internal fragmentation","external fragmentation","thrashing","Belady's anomaly"],"answer":1,"solution":["Free memory exists but in pieces of 200 and 200 — none big enough: <b>external</b> fragmentation. Compaction joins them into one 400 KB hole (Lab: third example)."]},
  {"exam":"Practice","label":"Practice","q":"Fixed partitions of 100 KB each; a 70 KB process is loaded into one. The 30 KB left over is","options":["external fragmentation","internal fragmentation","a hole that another process can use","swap space"],"answer":1,"solution":["The space is inside the allocated partition and can't be given to anyone else: <b>internal</b> fragmentation."]},
