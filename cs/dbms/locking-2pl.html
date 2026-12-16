@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Locking &amp; Two-Phase Locking (2PL) — DBMS | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Shared and exclusive locks and two-phase locking made visual: run transactions through a live lock manager under basic, strict, rigorous and conservative 2PL, watch waits, lock points and deadlocks — with every GATE question on 2PL." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/dbms/locking-2pl.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Locking &amp; Two-Phase Locking (2PL) — DBMS | Learn Visually" />
+    <meta property="og:description" content="Shared and exclusive locks and two-phase locking made visual: run transactions through a live lock manager under basic, strict, rigorous and conservative 2PL, watch waits, lock points and deadlocks — with every GATE question on 2PL." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/dbms/locking-2pl.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Locking &amp; Two-Phase Locking (2PL) — DBMS | Learn Visually" />
+    <meta name="twitter:description" content="Shared and exclusive locks and two-phase locking made visual: run transactions through a live lock manager under basic, strict, rigorous and conservative 2PL, watch waits, lock points and deadlocks — with every GATE question on 2PL." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217m"></script>
+    <script defer src="../../cs/data/pyq/dbms/locking-2pl.js?v=20261216a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text { fill: var(--ink); font-family: var(--body); }
+      .lk-ax { stroke: var(--line-strong); stroke-width: 1.4; }
+      .lk-curve { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.4; }
+      .lk-draw { stroke-dasharray: 900; stroke-dashoffset: 900; animation: lkDraw 2.4s ease forwards .3s; }
+      @keyframes lkDraw { to { stroke-dashoffset: 0; } }
+      .lk-a { opacity: 0; animation: lkIn .5s ease forwards; }
+      @keyframes lkIn { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .lk-draw { animation: none; stroke-dashoffset: 0; } .lk-a { animation: none; opacity: 1; } }
+      .lk-t { font: 600 13px var(--body); } .lk-m { fill: var(--muted) !important; font-size: 12px; } .lk-w { fill: var(--warm) !important; font-weight: 700; font-size: 13px; }
+      .lk-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .lk-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .lk-row select, .lk-row input { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .lk-row input { font-family: var(--mono); }
+      .lk-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .lk-progs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+      .lk-progs label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
+      .cs-lab .lk-progs input[type=text] { width: 100%; box-sizing: border-box; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .9rem var(--mono); min-width: 0; }
+      .lk-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .lk-view { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 12px 0; }
+      .lk-panel { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface); }
+      .lk-panel h4 { margin: 0 0 8px; font-size: .9rem; color: var(--muted); font-weight: 600; }
+      .lk-tab { width: 100%; border-collapse: collapse; font-size: .9rem; }
+      .lk-tab th, .lk-tab td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+      .lk-tab th { color: var(--muted); font-weight: 600; }
+      .lk-tx { display: grid; gap: 6px; }
+      .lk-tx div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .9rem; }
+      .lk-chip { border-radius: 999px; padding: 2px 10px; font-size: .8rem; font-weight: 700; border: 1px solid var(--line-strong); background: var(--surface-sunk); }
+      .lk-chip.growing { border-color: var(--accent); color: var(--accent-deep); background: var(--accent-soft); }
+      .lk-chip.shrinking { border-color: var(--warm); color: var(--warm); }
+      .lk-chip.waiting { border-color: var(--danger); color: var(--danger); }
+      .lk-chip.committed { border-color: var(--ok); color: var(--ok); }
+      .lk-prod { display: flex; flex-wrap: wrap; gap: 4px; }
+      .lk-prod span { font: .8rem var(--mono); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; background: var(--surface-sunk); }
+      .lk-prod span.lock { border-color: var(--accent); color: var(--accent-deep); }
+      .lk-prod span.un { border-style: dashed; color: var(--muted); }
+      .lk-prod span.c { border-color: var(--ok); color: var(--ok); font-weight: 700; }
+      .lk-dead { color: var(--danger); font-weight: 700; } .lk-ok { color: var(--ok); font-weight: 700; }
+      .lk-mx { border-collapse: collapse; font-size: .95rem; }
+      .lk-mx th, .lk-mx td { border: 1px solid var(--line); padding: 8px 16px; text-align: center; }
+      .lk-mx th { background: var(--surface-sunk); }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="dbms" data-cs-slug="locking-2pl">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">DBMS · Topic 24</div>
+        <h1>Locking &amp; Two-Phase Locking</h1>
+        <p class="page-lead">Locks make one transaction wait while another uses a row. One extra rule — never take a lock after you have released one — is enough to make every schedule serializable. See it run in a live lock manager.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the library's only copy of a reference book</h2>
+            <div class="cs-story">
+              <p>Many students can read the book together at one table — reading doesn't disturb anyone. But when the librarian wants to correct a misprint, nobody may have it open: the librarian takes the book away from everyone until the correction is done.</p>
+              <p>That is a <b>shared</b> lock (many readers) and an <b>exclusive</b> lock (one writer, nobody else).</p>
+              <p>Locks alone still let a careless order slip through. The fix is a simple habit: <b>collect everything you need first, and only then start giving things back</b>. That habit is two-phase locking.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="lk-hero" viewBox="0 0 680 230" role="img" aria-labelledby="lk-hero-t">
+                <title id="lk-hero-t">Number of locks held over time: it rises during the growing phase, peaks at the lock point, and falls during the shrinking phase. No new lock may be taken once the curve starts falling.</title>
+              </svg>
+              <figcaption>Locks held over time under 2PL: the count only goes <b>up</b> (growing phase), peaks at the <b>lock point</b>, then only goes <b>down</b> (shrinking phase). Transactions serialize in the order of their lock points.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-lock">
+            <h2>Lab — A live lock manager</h2>
+            <p>Give each transaction its reads and writes, choose a 2PL variant and the order in which the transactions try to run. The lock manager takes locks automatically (S to read, X if the transaction will write that item), makes transactions wait, releases locks as the variant allows, and spots deadlocks.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="lk-row">
+                <label>Example <select id="lk-pre" style="flex:1 1 240px;min-width:200px">
+                  <option value="lost">Lost update stopped: both add to A</option>
+                  <option value="dead">Notes p.98: basic 2PL deadlock</option>
+                  <option value="cons">Same transactions, conservative 2PL</option>
+                  <option value="strict">Strict vs basic: early S release</option>
+                  <option value="g99">GATE 1999: try to force the schedule</option>
+                </select></label>
+                <label>Protocol <select id="lk-proto" style="min-width:11em">
+                  <option value="basic">Basic 2PL</option>
+                  <option value="strict">Strict 2PL</option>
+                  <option value="rigorous">Rigorous 2PL</option>
+                  <option value="conservative">Conservative 2PL</option>
+                </select></label>
+              </div>
+              <div class="lk-progs">
+                <label>T1 <input id="lk-t1" type="text" spellcheck="false" /></label>
+                <label>T2 <input id="lk-t2" type="text" spellcheck="false" /></label>
+                <label>T3 (optional) <input id="lk-t3" type="text" spellcheck="false" /></label>
+              </div>
+              <div class="lk-row">
+                <label>Who tries next <input id="lk-ord" type="text" style="width:14em" spellcheck="false" /></label>
+                <button type="button" id="lk-go" class="primary">Run</button>
+              </div>
+              <p class="lk-err" id="lk-err" aria-live="polite"></p>
+              <div id="lk-step"></div>
+              <div class="lk-view">
+                <div class="lk-panel"><h4>Lock table</h4><div id="lk-table"></div></div>
+                <div class="lk-panel"><h4>Transactions</h4><div class="lk-tx" id="lk-tx"></div></div>
+              </div>
+              <div class="cs-log" id="lk-log" aria-live="polite"></div>
+              <div class="lk-panel" style="margin-top:10px"><h4>Schedule produced so far (X/S = lock, U = unlock, c = commit)</h4><div class="lk-prod" id="lk-prod"></div></div>
+              <div id="lk-verdict" style="margin-top:10px"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Lock</h3><p>A small flag on a data item saying who may use it. A transaction must lock an item before reading or writing it, and unlock it afterwards.</p></div>
+              <div class="cs-idea"><h3>2 · Shared and exclusive</h3><p><b>S</b> (read lock): many transactions together. <b>X</b> (write lock): one transaction, nobody else holds anything. Only S with S is compatible — exactly the read–read pair that never conflicts.</p></div>
+              <div class="cs-idea"><h3>3 · Locks alone aren't enough</h3><p>With "unlock whenever you like", T1 can write A and unlock, T2 reads A and B, then T1 writes B: T1 → T2 on A, T2 → T1 on B — a cycle, though every lock was respected.</p></div>
+              <div class="cs-idea"><h3>4 · Two-phase locking</h3><p><b>Growing</b> phase: take locks, release none. <b>Shrinking</b> phase: release locks, take none. The moment of the last lock is the <b>lock point</b>.</p></div>
+              <div class="cs-idea"><h3>5 · Why it works</h3><p>Order the transactions by their lock points: that serial order is equivalent to the schedule. So every 2PL schedule is conflict serializable.</p></div>
+              <div class="cs-idea"><h3>6 · What 2PL doesn't fix</h3><p>Basic 2PL can <b>deadlock</b> (each holds what the other wants), can <b>starve</b> a writer behind endless readers, and can cascade rollbacks because X locks may be released before commit.</p></div>
+              <div class="cs-idea"><h3>7 · The variants</h3><p><b>Strict</b>: hold X locks until commit → strict, cascadeless, recoverable. <b>Rigorous</b>: hold all locks until commit → commit order = serial order. <b>Conservative</b>: take every lock before starting → no deadlock.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Lock compatibility</h3>
+            <div class="cs-scroll">
+              <table class="lk-mx">
+                <tr><th>Held \ Requested</th><th>S</th><th>X</th></tr>
+                <tr><th>S</th><td>grant</td><td>wait</td></tr>
+                <tr><th>X</th><td>wait</td><td>wait</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">The four kinds of 2PL</h3>
+            <div class="cs-scroll">
+              <table class="lk-tab">
+                <tr><th>Variant</th><th>Rule</th><th>Serializable</th><th>Deadlock-free</th><th>Cascadeless / strict</th></tr>
+                <tr><td>Basic</td><td>No lock after the first unlock.</td><td>✓</td><td>✗</td><td>✗ (X may be released before commit)</td></tr>
+                <tr><td>Conservative</td><td>Take all locks before starting (all or none).</td><td>✓</td><td>✓</td><td>✗</td></tr>
+                <tr><td>Strict</td><td>Basic + hold every X lock until commit/abort.</td><td>✓</td><td>✗</td><td>✓</td></tr>
+                <tr><td>Rigorous</td><td>Basic + hold every lock until commit/abort.</td><td>✓</td><td>✗</td><td>✓ (and commit order = serial order)</td></tr>
+              </table>
+            </div>
+            <p>Which unlock positions are valid? S(A) unlocked before commit: strict ✓, rigorous ✗. X(A) unlocked before commit: neither. Anything unlocked after commit: both.</p>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Locks are the most direct way to keep conflicting operations of different transactions apart. The two-phase rule turns "respects locks" into "is serializable"; holding X locks to commit adds recoverability.</div>
+              <div><b>Practical use</b><code>SELECT … FOR UPDATE</code> before changing a wallet balance; <code>SELECT … FOR SHARE</code> (PostgreSQL) / <code>LOCK IN SHARE MODE</code> (MySQL) to stop others changing a row you depend on. Banking code often locks accounts in ID order — the GATE 2016 trick — to avoid deadlocks.</div>
+              <div><b>In a real system</b>Every lock-based DBMS uses strict 2PL for writes. SQL Server and DB2 at SERIALIZABLE use rigorous 2PL with key-range locks; MySQL InnoDB holds X row locks to commit and adds gap/next-key locks against phantoms; PostgreSQL and Oracle lock rows for writers but let readers use MVCC snapshots instead of S locks. Real lock managers also have intention locks (IS, IX) for multiple granularity. Deadlocks are handled by detection — the "deadlock detected" error you may have seen. Watch locks live in PostgreSQL's <code>pg_locks</code>.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"2PL prevents deadlock."</b> Basic, strict and rigorous 2PL can all deadlock. Only conservative 2PL (or ordered locking) avoids it.</li>
+              <li><b>"Lock just before each operation and unlock just after."</b> That breaks the two-phase rule (GATE 2024 option B).</li>
+              <li><b>"Rigorous 2PL has no shrinking phase."</b> It has one — squeezed into a single instant at commit when all locks are released together (the notebook said otherwise).</li>
+              <li><b>"Timestamp protocols cascade but 2PL doesn't."</b> Basic 2PL can cascade too, because X locks may be released before commit (UGC NET 2017).</li>
+              <li><b>The notebook's "not serializable" lock example.</b> If T1 locks, writes and unlocks A and then B before T2 touches either, both conflicts point T1 → T2 — it <i>is</i> serializable. A real counter-example needs T2 to read B before T1 writes B.</li>
+              <li><b>Finer is always better.</b> Row locks give the most concurrency (GATE IT 2004), but cost more lock-manager work; that's why DBMSs escalate many row locks to a table lock.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>S = shared read lock; X = exclusive write lock; only S–S is compatible.</li>
+              <li>2PL: growing phase, lock point, shrinking phase — no lock after an unlock.</li>
+              <li>2PL ⇒ conflict serializable (order = lock points). Not deadlock-free.</li>
+              <li>Strict: X until commit. Rigorous: everything until commit. Conservative: everything up front (deadlock-free).</li>
+              <li>Same global lock order ⇒ no deadlock.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"UGC NET CS","label":"UGC NET CS June 2017","year":2017,"q":"Which statement is FALSE?","options":["Two-phase locking suffers from deadlock","Timestamp-ordering protocols suffer from more aborts","Timestamp-ordering protocols suffer from cascading rollbacks whereas 2PL does not"],"answer":2,"solution":["(A) true: basic 2PL can deadlock. (B) true: timestamp ordering rejects late operations by aborting.","(C) false: basic 2PL also allows cascading rollback, since a transaction may release an X lock before it commits and others may read that data."]},
+ {"exam":"UGC NET CS","label":"UGC NET CS Dec 2006 (options reconstructed)","year":2006,"q":"The two-phase locking protocol in a DBMS is","options":["a concurrency mechanism that is deadlock-free","a concurrency mechanism that is not deadlock-free","a recovery mechanism","a mechanism that lets a transaction lock again after unlocking"],"answer":1,"solution":["2PL guarantees serializability but <b>not</b> freedom from deadlock: two transactions can each hold a lock the other needs while still in their growing phases."]},
+ {"exam":"Practice","label":"Practice","q":"Under strict 2PL, which of these lock sequences for one transaction is NOT allowed?","options":["S(A) … unlock(A) … commit","S(A) … commit … unlock(A)","X(A) … unlock(A) … commit","X(A) … commit … unlock(A)"],"answer":2,"solution":["Strict 2PL holds every <b>exclusive</b> lock until commit/abort. Releasing X(A) before commit is forbidden; releasing a shared lock early is allowed (rigorous 2PL would forbid that too)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"T1 holds a shared lock on row R. T2 requests a shared lock on R, and T3 requests an exclusive lock on R. What happens?","options":["Both are granted","T2 is granted, T3 waits","T3 is granted, T2 waits","Both wait"],"answer":1,"solution":["S is compatible with S, so T2 gets it at once. X is compatible with nothing, so T3 waits until all shared locks are released."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseTx(text, n) {
+          var ops = [], re = /([rw])\s*\d*\s*\(\s*([a-z]\w*)\s*\)/gi, m, last = 0, src = String(text).replace(/[;,]/g, " ");
+          while ((m = re.exec(src))) {
+            var gap = src.slice(last, m.index).trim(); if (gap) throw new Error("T" + n + ": can't read \"" + gap + "\" — use r(A) w(A) …");
+            last = re.lastIndex; ops.push({ k: m[1].toLowerCase(), x: m[2].toUpperCase() });
+          }
+          if (src.slice(last).trim()) throw new Error("T" + n + ": can't read \"" + src.slice(last).trim() + "\"");
+          return ops;
+        }
+        var PROTO = {
+          basic: "Basic 2PL", strict: "Strict 2PL", rigorous: "Rigorous 2PL", conservative: "Conservative 2PL"
+        };
+        function simulate(progs, order, proto) {
+          var n = progs.length, T = progs.map(function (ops, i) {
+            var need = {}, lastUse = {};
+            ops.forEach(function (o, k) { need[o.x] = need[o.x] === "X" || o.k === "w" ? "X" : "S"; lastUse[o.x] = k; });
+            return { id: i + 1, ops: ops, pc: 0, need: need, lastUse: lastUse, held: {}, state: "growing", lockPoint: null, done: false, waitFor: null };
+          });
+          var locks = {}, frames = [], produced = [], tick = 0, lpSeq = [];
+          function lk(x) { return locks[x] || (locks[x] = { mode: null, holders: [] }); }
+          function canGrant(t, x, mode) {
+            var L = lk(x), others = L.holders.filter(function (h) { return h !== t.id; });
+            if (!others.length) return true;
+            return mode === "S" && L.mode === "S";
+          }
+          function grant(t, x, mode) {
+            var L = lk(x); if (L.holders.indexOf(t.id) < 0) L.holders.push(t.id); L.mode = L.mode === "X" || mode === "X" ? "X" : "S"; t.held[x] = mode;
+            produced.push({ t: t.id, k: mode === "X" ? "LX" : "LS", x: x });
+          }
+          function release(t, x) {
+            var L = lk(x); L.holders = L.holders.filter(function (h) { return h !== t.id; }); if (!L.holders.length) L.mode = null;
+            delete t.held[x]; produced.push({ t: t.id, k: "U", x: x });
+          }
+          function holdsAll(t) { return Object.keys(t.need).every(function (x) { return t.held[x]; }); }
+          function blockers(t, x, mode) { return lk(x).holders.filter(function (h) { return h !== t.id; }); }
+          function afterOp(t) {
+            // reach lock point?
+            var msg = "";
+            if (t.lockPoint === null && holdsAll(t)) { t.lockPoint = ++tick; lpSeq.push(t.id); msg += " T" + t.id + " now holds every lock it needs → <b>lock point</b> (growing phase ends)."; }
+            if (t.lockPoint !== null && proto !== "rigorous") {
+              var rel = Object.keys(t.held).filter(function (x) { return t.lastUse[x] < t.pc && !(proto === "strict" && t.held[x] === "X"); });
+              if (rel.length) { rel.forEach(function (x) { release(t, x); }); t.state = "shrinking"; msg += " Released " + rel.map(function (x) { return x; }).join(", ") + " (no longer needed) → <b>shrinking</b> phase."; }
+            }
+            return msg;
+          }
+          function snap(msg, kind) {
+            frames.push({ msg: msg, kind: kind || "", locks: JSON.parse(JSON.stringify(locks)), tx: T.map(function (t) { return { id: t.id, state: t.state, held: JSON.parse(JSON.stringify(t.held)), pc: t.pc, wait: t.waitFor }; }), produced: produced.slice() });
+          }
+          function waitsCycle() {
+            var adj = {}; T.forEach(function (t) { adj[t.id] = t.waitFor ? t.waitFor.on : []; });
+            var color = {}, stack = [], cyc = null;
+            function dfs(u) { color[u] = 1; stack.push(u); (adj[u] || []).forEach(function (v) { if (cyc) return; if (color[v] === 1) cyc = stack.slice(stack.indexOf(v)).concat([v]); else if (!color[v]) dfs(v); }); stack.pop(); color[u] = 2; }
+            T.forEach(function (t) { if (!color[t.id] && !cyc) dfs(t.id); });
+            return cyc;
+          }
+          // one attempt by transaction t; returns true if it made progress
+          function attempt(t) {
+            if (t.done) return false;
+            if (t.pc === t.ops.length) {
+              var rel = Object.keys(t.held); rel.forEach(function (x) { release(t, x); });
+              produced.push({ t: t.id, k: "C" });
+              t.done = true; t.state = "committed";
+              snap("T" + t.id + " <b>commits</b>" + (rel.length ? " and releases " + rel.join(", ") + (proto === "strict" || proto === "rigorous" ? " — only now, as " + PROTO[proto] + " requires" : "") : "") + ".", "commit");
+              return true;
+            }
+            if (proto === "conservative" && t.lockPoint === null) {
+              var items = Object.keys(t.need).sort(), busy = items.filter(function (x) { return !canGrant(t, x, t.need[x]); });
+              if (busy.length) {
+                if (t.state === "waiting") return false;
+                var on = []; busy.forEach(function (x) { blockers(t, x).forEach(function (h) { if (on.indexOf(h) < 0) on.push(h); }); });
+                t.waitFor = { x: busy.join(","), mode: "all", on: on }; t.state = "waiting";
+                snap("T" + t.id + " wants all its locks (" + items.map(function (x) { return (t.need[x] === "X" ? "X" : "S") + "(" + x + ")"; }).join(", ") + ") before starting, but " + busy.join(", ") + " " + (busy.length > 1 ? "are" : "is") + " held by T" + on.join(", T") + " → takes <b>none</b> and waits.", "wait");
+                return false;
+              }
+              items.forEach(function (x) { grant(t, x, t.need[x]); });
+              t.waitFor = null; t.state = "growing";
+              var m0 = "T" + t.id + " takes all its locks at once: " + items.map(function (x) { return t.need[x] + "(" + x + ")"; }).join(", ") + ".";
+              m0 += afterOp(t);
+              snap(m0, "lock");
+              return true;
+            }
+            var o = t.ops[t.pc], mode = t.need[o.x], msg = "";
+            if (!t.held[o.x]) {
+              if (t.lockPoint !== null) throw new Error("internal: lock after lock point");
+              if (!canGrant(t, o.x, mode)) {
+                if (t.state === "waiting" && t.waitFor && t.waitFor.x === o.x) return false;
+                var on2 = blockers(t, o.x, mode);
+                t.waitFor = { x: o.x, mode: mode, on: on2 }; t.state = "waiting";
+                var cyc = waitsCycle();
+                snap("T" + t.id + " asks for " + mode + "(" + o.x + ") — held " + (lk(o.x).mode === "S" ? "in shared mode " : "exclusively ") + "by T" + on2.join(", T") + " → <b>waits</b>." + (cyc ? " T" + cyc.join(" waits for T") + " — a cycle: <b>DEADLOCK</b>. Nobody can move; the DBMS must abort one of them (a victim) and restart it." : ""), cyc ? "deadlock" : "wait");
+                return cyc ? "deadlock" : false;
+              }
+              grant(t, o.x, mode); msg = "T" + t.id + " gets " + mode + "(" + o.x + ")" + (mode === "X" && o.k === "r" ? " (exclusive already, because it will also write " + o.x + ")" : "") + ", then ";
+              t.waitFor = null; if (t.state === "waiting") t.state = "growing";
+            } else msg = "T" + t.id + " already holds " + t.held[o.x] + "(" + o.x + "), so ";
+            produced.push({ t: t.id, k: o.k, x: o.x });
+            t.pc++;
+            msg += (o.k === "r" ? "reads " : "writes ") + o.x + ".";
+            msg += afterOp(t);
+            snap(msg, "op");
+            return true;
+          }
+          snap("Start: no locks held. Protocol: <b>" + PROTO[proto] + "</b>.", "");
+          var q = order.slice(), guard = 0, result = "done";
+          while (T.some(function (t) { return !t.done; }) && guard++ < 500) {
+            var want = q.length ? q.shift() : null, t = null;
+            if (want !== null && !T[want].done) t = T[want];
+            if (!t || t.done) t = T.filter(function (x) { return !x.done; })[0];
+            // if chosen is waiting and still blocked, try others that can move
+            var r = attempt(t);
+            if (r === "deadlock") { result = "deadlock"; break; }
+            if (r === false) {
+              var moved = false;
+              for (var k = 0; k < T.length && !moved; k++) {
+                var u = T[(t.id + k) % T.length];
+                if (u === t || u.done) continue;
+                if (u.state === "waiting") { var w = u.waitFor; if (w && w.mode !== "all" && !canGrant(u, w.x, w.mode)) continue; }
+                var r2 = attempt(u); if (r2 === "deadlock") { result = "deadlock"; break; }
+                if (r2) moved = true;
+              }
+              if (result === "deadlock") break;
+              if (!moved) { var cyc2 = waitsCycle(); snap("Every unfinished transaction is waiting" + (cyc2 ? ": T" + cyc2.join(" → T") + " — <b>DEADLOCK</b>." : "."), "deadlock"); result = "deadlock"; break; }
+            }
+          }
+          return { frames: frames, result: result, produced: produced, lockOrder: lpSeq };
+        }
+        function opStr(p) { return p.k === "C" ? "c" + p.t : p.k === "U" ? "U" + p.t + "(" + p.x + ")" : p.k === "LX" ? "X" + p.t + "(" + p.x + ")" : p.k === "LS" ? "S" + p.t + "(" + p.x + ")" : p.k + p.t + "(" + p.x + ")"; }
+        // ENGINE END
+        var api = { parseTx: parseTx, simulate: simulate, opStr: opStr };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var x0 = 60, y0 = 190, g = "";
+            g += '<line x1="' + x0 + '" y1="' + y0 + '" x2="640" y2="' + y0 + '" class="lk-ax"/><line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="20" class="lk-ax"/>';
+            g += '<text x="640" y="' + (y0 + 20) + '" text-anchor="end" class="lk-m">time →</text><text x="' + (x0 - 8) + '" y="30" text-anchor="end" class="lk-m">locks</text>';
+            var pts = [[60, 190], [120, 190], [120, 150], [200, 150], [200, 110], [280, 110], [280, 60], [380, 60], [380, 110], [450, 110], [450, 150], [530, 150], [530, 190], [600, 190]];
+            g += '<path d="M' + pts.map(function (p) { return p.join(" "); }).join(" L") + '" class="lk-curve lk-draw" style="fill:none"/>';
+            g += '<g class="lk-a" style="animation-delay:1s"><text x="160" y="50" text-anchor="middle" class="lk-t">growing phase</text><text x="160" y="68" text-anchor="middle" class="lk-m">take locks, release none</text></g>';
+            g += '<g class="lk-a" style="animation-delay:1.6s"><line x1="330" y1="60" x2="330" y2="30" class="lk-ax" style="stroke:var(--warm);stroke-dasharray:4 3"/><text x="330" y="24" text-anchor="middle" class="lk-w">lock point</text></g>';
+            g += '<g class="lk-a" style="animation-delay:2.2s"><text x="510" y="50" text-anchor="middle" class="lk-t">shrinking phase</text><text x="510" y="68" text-anchor="middle" class="lk-m">release locks, take none</text></g>';
+            $("lk-hero").innerHTML += g;
+          })();
+
+          // ---- lab ----
+          var PRE = {
+            lost: { t: ["r(A) w(A)", "r(A) w(A)", ""], ord: "1 2 1 2", proto: "basic" },
+            dead: { t: ["r(A) w(A) r(B) w(B)", "r(B) r(A)", ""], ord: "1 2 1 2", proto: "basic" },
+            cons: { t: ["r(A) w(A) r(B) w(B)", "r(B) r(A)", ""], ord: "1 2 1 2", proto: "conservative" },
+            strict: { t: ["r(A) r(B) w(B)", "r(A) w(A)", ""], ord: "1 1 2 1 2", proto: "strict" },
+            g99: { t: ["r(A) w(A) r(B) w(B)", "r(B) r(A) w(A) w(B)", ""], ord: "1 2 1 2 2 2 1 1", proto: "basic" }
+          };
+          var S = null, st;
+          function run() {
+            $("lk-err").textContent = "";
+            try {
+              var progs = [];
+              [1, 2, 3].forEach(function (i) { var v = $("lk-t" + i).value.trim(); if (v) { var p = parseTx(v, i); if (!p.length) throw new Error("T" + i + " has no operations"); progs.push(p); } });
+              if (progs.length < 1) throw new Error("give at least T1");
+              var ord = $("lk-ord").value.trim().split(/[\s,]+/).filter(Boolean).map(function (s) { if (!/^[1-3]$/.test(s) || +s > progs.length) throw new Error("\"who tries next\": use numbers 1–" + progs.length); return +s - 1; });
+              S = simulate(progs, ord, $("lk-proto").value);
+            } catch (e) { S = null; $("lk-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!S) { $("lk-table").innerHTML = ""; $("lk-tx").innerHTML = ""; $("lk-log").innerHTML = "Fix the input above, then press <b>Run</b>."; $("lk-prod").innerHTML = ""; $("lk-verdict").innerHTML = ""; return; }
+            var f = S.frames[k];
+            var items = Object.keys(f.locks).sort();
+            var waiting = f.tx.filter(function (t) { return t.wait; });
+            $("lk-table").innerHTML = items.length ? '<table class="lk-tab"><tr><th>Item</th><th>Mode</th><th>Held by</th><th>Waiting</th></tr>' + items.map(function (x) {
+              var L = f.locks[x], w = waiting.filter(function (t) { return t.wait.x.split(",").indexOf(x) >= 0; });
+              return "<tr><td>" + esc(x) + "</td><td>" + (L.mode || "—") + "</td><td>" + (L.holders.length ? "T" + L.holders.join(", T") : "—") + "</td><td>" + (w.length ? w.map(function (t) { return "T" + t.id + (t.wait.mode === "all" ? " (all)" : " wants " + t.wait.mode); }).join(", ") : "") + "</td></tr>";
+            }).join("") + "</table>" : '<span style="color:var(--muted)">no locks yet</span>';
+            $("lk-tx").innerHTML = f.tx.map(function (t) {
+              var held = Object.keys(t.held).map(function (x) { return t.held[x] + "(" + x + ")"; }).join(" ");
+              return "<div><b>T" + t.id + "</b><span class=\"lk-chip " + t.state + "\">" + t.state + "</span><span style=\"font-size:.84rem;color:var(--muted)\">" + (held ? "holds " + esc(held) : "holds nothing") + "</span></div>";
+            }).join("");
+            $("lk-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + f.msg;
+            $("lk-prod").innerHTML = f.produced.map(function (p) { var c = p.k === "LX" || p.k === "LS" ? "lock" : p.k === "U" ? "un" : p.k === "C" ? "c" : ""; return '<span class="' + c + '">' + esc(opStr(p)) + "</span>"; }).join("") || '<span style="opacity:.6">(nothing yet)</span>';
+            var last = k === S.frames.length - 1;
+            if (!last) { $("lk-verdict").innerHTML = ""; return; }
+            if (S.result === "deadlock") $("lk-verdict").innerHTML = '<p><span class="lk-dead">Deadlock.</span> Switch the protocol to <b>Conservative 2PL</b> (take every lock first) or change the order of lock requests so everyone locks items in the same order, and run again.</p>';
+            else {
+              var ops = S.produced.filter(function (p) { return p.k === "r" || p.k === "w"; }).map(function (p) { return p.t; }).join(" ");
+              $("lk-verdict").innerHTML = '<p><span class="lk-ok">All transactions committed.</span> Lock points were reached in the order <b>T' + S.lockOrder.join(" → T") + "</b> — that is the equivalent serial order. Reads/writes ran in the order <code>" + esc(ops) + "</code> (T numbers in order).</p>";
+            }
+          }
+          st = new CS.Stepper($("lk-step"), { total: function () { return S ? S.frames.length - 1 : 0; }, render: render, speed: 1100 });
+          function load(k) { var p = PRE[k]; $("lk-t1").value = p.t[0]; $("lk-t2").value = p.t[1]; $("lk-t3").value = p.t[2]; $("lk-ord").value = p.ord; $("lk-proto").value = p.proto; run(); }
+          $("lk-pre").addEventListener("change", function () { load(this.value); });
+          $("lk-proto").addEventListener("change", run);
+          $("lk-go").addEventListener("click", run);
+          load("lost");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

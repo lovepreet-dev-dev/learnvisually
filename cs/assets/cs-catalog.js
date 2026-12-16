@@ -462,8 +462,8 @@ window.CSCatalog = {
    "subject": "dbms",
    "slug": "locking-2pl",
    "title": "Locking & 2PL",
-   "summary": "",
-   "built": false
+   "summary": "A live lock manager: run transactions under basic, strict, rigorous and conservative 2PL and watch S/X locks, waits, lock points and deadlocks.",
+   "built": true
   },
   {
    "subject": "dbms",
