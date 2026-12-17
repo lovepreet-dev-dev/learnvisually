@@ -616,8 +616,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "sum-of-subsets-graph-colouring",
    "title": "Sum of Subsets & Graph Colouring",
-   "summary": "",
-   "built": false
+   "summary": "Watch the sum-of-subsets tree prune with its two bounds, colour your own graph with m colours, find the chromatic number, and meet Hamiltonian cycles.",
+   "built": true
   },
   {
    "subject": "algo",

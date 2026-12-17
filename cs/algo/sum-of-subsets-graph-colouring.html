@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sum of Subsets &amp; Graph Colouring — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Sum of subsets and graph colouring by backtracking, made visual: watch the subset tree prune with its two bounds, colour your own graph with m colours step by step, find the chromatic number, and meet Hamiltonian cycles — with the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/sum-of-subsets-graph-colouring.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Sum of Subsets &amp; Graph Colouring — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Sum of subsets and graph colouring by backtracking, made visual: watch the subset tree prune with its two bounds, colour your own graph with m colours step by step, find the chromatic number, and meet Hamiltonian cycles — with the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/sum-of-subsets-graph-colouring.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sum of Subsets &amp; Graph Colouring — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Sum of subsets and graph colouring by backtracking, made visual: watch the subset tree prune with its two bounds, colour your own graph with m colours step by step, find the chromatic number, and meet Hamiltonian cycles — with the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x6"></script>
+    <script defer src="../../cs/data/pyq/algo/sum-of-subsets-graph-colouring.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .sg-n { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .sg-n.dead { fill: color-mix(in srgb, var(--danger) 16%, var(--surface)); stroke: var(--danger); }
+      .sg-n.ok { fill: color-mix(in srgb, var(--ok) 26%, var(--surface)); stroke: var(--ok); stroke-width: 2.8; }
+      .sg-n.cur { stroke: var(--warm); stroke-width: 3.4; }
+      .sg-e { stroke: var(--line-strong); stroke-width: 1.4; }
+      .sg-e.bad { stroke: var(--danger); stroke-width: 3.4; }
+      .sg-l { font: 700 11px var(--mono); }
+      .sg-s { font: 600 10.5px var(--mono); }
+      .sg-v { font: 700 14px var(--mono); }
+      .sg-c0 { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .sg-c1 { fill: color-mix(in srgb, var(--danger) 45%, var(--surface)); stroke: var(--danger); stroke-width: 2; }
+      .sg-c2 { fill: color-mix(in srgb, var(--ok) 45%, var(--surface)); stroke: var(--ok); stroke-width: 2; }
+      .sg-c3 { fill: color-mix(in srgb, var(--accent) 45%, var(--surface)); stroke: var(--accent); stroke-width: 2; }
+      .sg-c4 { fill: color-mix(in srgb, var(--warm) 50%, var(--surface)); stroke: var(--warm); stroke-width: 2; }
+      .sg-c5 { fill: color-mix(in srgb, var(--ink) 30%, var(--surface)); stroke: var(--ink); stroke-width: 2; }
+      .sg-cur { stroke: var(--warm) !important; stroke-width: 4 !important; }
+      .sg-hero-in { opacity: 0; animation: sgIn .4s ease forwards; }
+      @keyframes sgIn { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .sg-hero-in { animation: none; opacity: 1; } }
+      .sg-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .sg-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .sg-row label.grow { flex: 1 1 260px; } .sg-row label.grow select { flex: 1 1 200px; }
+      .sg-row select, .sg-row input[type="text"], .sg-row input[type="number"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .sg-row input[type="text"] { width: 13em; } .sg-row input[type="number"] { width: 5em; }
+      .sg-row textarea { flex: 1 1 100%; width: 100%; min-height: 5em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .92rem/1.5 var(--mono); box-sizing: border-box; }
+      .sg-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .sg-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .sg-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .sg-box svg { display: block; width: 100%; height: auto; }
+      .sg-box svg.wide { min-width: 560px; }
+      .sg-box svg.graph { max-width: 440px; margin: 0 auto; }
+      .sg-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .sg-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+      .sg-stats b { display: block; font: 700 1.2rem var(--mono); overflow-wrap: anywhere; } .sg-stats small { color: var(--muted); }
+      .sg-sols { font: 600 .92rem var(--mono); overflow-wrap: anywhere; margin-top: 8px; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="sum-of-subsets-graph-colouring">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 15</div>
+        <h1>Sum of Subsets, Graph Colouring &amp; Hamiltonian Cycles</h1>
+        <p class="page-lead">Three classic backtracking problems: pick numbers that add up exactly, give neighbours different colours, and visit every place exactly once. Same recipe each time — decide one thing, check, and back up when stuck.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine three everyday puzzles</h2>
+            <div class="cs-story">
+              <p><b>Exact change:</b> a shopkeeper must hand you exactly ₹30 from notes of ₹5, 10, 12, 13, 15, 18 (coupons and odd notes). He adds notes one by one and drops a choice the moment it overshoots.</p>
+              <p><b>Exam slots:</b> two exams that share a student can't be on the same day. Exams are vertices, clashes are edges, days are colours — "can we finish in 3 days?" is a <b>graph colouring</b> question.</p>
+              <p><b>Delivery round:</b> a Zomato rider must visit every shop on the list exactly once and return to the kitchen — that round is a <b>Hamiltonian cycle</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="sg-hero" viewBox="0 0 680 230" role="img" aria-labelledby="sg-hero-t">
+                <title id="sg-hero-t">Left: a 4-cycle coloured red, green, red, green — adjacent vertices differ, so 2 colours are enough. Right: a 5-cycle needs a third colour because it has an odd length.</title>
+              </svg>
+              <figcaption>Colouring a cycle: an even cycle alternates 2 colours; an odd cycle needs a 3rd (the last vertex touches both). Backtracking tries colours in order and backs up when a vertex has no free colour.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-sos">
+            <h2>Lab 1 — Sum of subsets by backtracking</h2>
+            <p>Decide each number in turn: take it (left branch, 1) or skip it (right branch, 0). Each node shows <code>sum so far / still available</code>. A node is <b>pruned</b> when the next number no longer fits (sum + next &gt; m) or when even taking everything left can't reach m (sum + remaining &lt; m). Green leaves are exact subsets.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="sg-row">
+                <label>Numbers <input type="text" id="sos-w" value="5 10 12 13 15 18" spellcheck="false" /></label>
+                <label>Target m <input type="number" id="sos-m" value="30" min="1" max="200" /></label>
+                <button type="button" id="sos-go" class="primary">Load</button>
+              </div>
+              <p class="sg-err" id="sos-err" aria-live="polite"></p>
+              <div id="sos-step"></div>
+              <div class="sg-box"><svg id="sos-svg" class="wide" viewBox="0 0 680 300" role="img" aria-label="Sum of subsets state-space tree"></svg></div>
+              <div class="sg-stats" id="sos-stats"></div>
+              <div class="cs-log" id="sos-log" aria-live="polite"></div>
+              <div class="sg-sols" id="sos-sols"></div>
+            </div>
+          </section>
+
+          <section id="lab-col">
+            <h2>Lab 2 — m-colouring by backtracking</h2>
+            <p>Type a graph (edges as <code>u v</code>, up to 9 vertices) and the number of colours m. Vertices are coloured in name order; each gets the first colour not used by an already coloured neighbour. If none is free, the search backs up. "Find χ" runs it for m = 1, 2, 3, … and stops at the first m that works — the chromatic number.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="sg-row">
+                <label class="grow">Example <select id="col-pre"></select></label>
+              </div>
+              <div class="sg-row"><textarea id="col-in" spellcheck="false" aria-label="Edges, one per line: u v"></textarea></div>
+              <div class="sg-row">
+                <label>Colours m <input type="number" id="col-m" value="3" min="1" max="5" /></label>
+                <button type="button" id="col-go" class="primary">Load</button>
+                <button type="button" id="col-chi">Find χ</button>
+              </div>
+              <p class="sg-err" id="col-err" aria-live="polite"></p>
+              <div id="col-step"></div>
+              <div class="sg-box"><svg id="col-svg" class="graph" viewBox="0 0 440 340" role="img" aria-label="The graph with the colours assigned so far"></svg></div>
+              <div class="sg-stats" id="col-stats"></div>
+              <div class="cs-log" id="col-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Sum of subsets</h3><p>Given numbers w<sub>1</sub>…w<sub>n</sub> and a target m, find subsets summing exactly to m. Sort the numbers, decide each one in turn, keep (sum so far, sum still available).</p></div>
+              <div class="cs-idea"><h3>2 · Its two bounds</h3><p>Continue only if sum + w<sub>k+1</sub> ≤ m (the next number still fits) and sum + remaining ≥ m (m is still reachable). Worst case O(2<sup>n</sup>); the DP table is O(n·m).</p></div>
+              <div class="cs-idea"><h3>3 · Graph colouring</h3><p>Adjacent vertices get different colours. "Is m colours enough?" (m-colouring) is a decision problem; the smallest such m is the <b>chromatic number χ(G)</b> — NP-hard to find in general.</p></div>
+              <div class="cs-idea"><h3>4 · Colouring facts</h3><p>χ = 1 ⇔ no edges; χ = 2 ⇔ bipartite (no odd cycle, testable by BFS in O(V + E)); odd cycle → 3; K<sub>n</sub> → n; planar → ≤ 4; greedy uses ≤ Δ + 1.</p></div>
+              <div class="cs-idea"><h3>5 · Hamiltonian cycle</h3><p>Visit every vertex exactly once and return. Deciding it is NP-complete; backtracking extends a path one unused neighbour at a time. K<sub>n</sub> has (n − 1)!/2 Hamiltonian cycles.</p></div>
+              <div class="cs-idea"><h3>6 · Euler is different</h3><p>An Euler circuit uses every <i>edge</i> once — easy: connected and every degree even. Don't mix it up with Hamiltonian (every <i>vertex</i> once — hard).</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked examples — from the notes</h3>
+            <div class="cs-story">
+              <p><b>Sum of subsets:</b> w = {5, 10, 12, 13, 15, 18}, m = 30, total 73. Path (0, 73) → take 5 → (5, 68) → take 10 → (15, 58) → take 12 → (27, 46) → 13 would give 40 &gt; 30, back up … → take 15 → (30, 18) = <b>{5, 10, 15}</b>. All solutions: <b>{5, 10, 15}, {5, 12, 13}, {12, 18}</b> (Lab 1 default).</p>
+              <p><b>Colouring:</b> the 4-cycle 1–2–3–4–1 with colours {R, G, B} has <b>18</b> proper colourings out of 3⁴ = 81; its chromatic number is <b>2</b> (an even cycle is bipartite).</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>"These two things must not share a resource" (colouring) and "pick items that hit an exact total" (subset sum) appear everywhere; there is no fast formula, so a well-pruned search is the practical tool.</div>
+              <div><b>Practical use</b>Exam timetables, map colouring, Wi-Fi / radio channel assignment, Sudoku (a colouring with 9 colours); budget and cargo filling (subset sum, knapsack); delivery rounds and PCB drilling order (Hamiltonian cycle / TSP).</div>
+              <div><b>In a real system</b>GCC and LLVM assign variables to CPU registers by colouring the interference graph (Chaitin's algorithm) and "spill" to memory when colours run out. Mobile networks colour cells to pick frequencies. Route planners solve the TSP with branch and bound and heuristics (e.g. Concorde, OR-Tools).</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Counting colourings as "(colours)<sup>nodes</sup> + 1".</b> The notebook wrote that; the number of ways to colour n vertices with m colours (no rule) is m<sup>n</sup>. The "+1"-style sum belongs to the node count of the state-space tree, 1 + m + … + m<sup>n</sup>.</li>
+              <li><b>"Hamiltonian path is easier than Hamiltonian cycle."</b> The notebook said so; both are NP-complete. Having a cycle implies having a path, not the other way round (the Petersen graph has a path but no cycle).</li>
+              <li><b>Euler vs Hamiltonian.</b> Every edge once (Euler: easy, even degrees) ≠ every vertex once (Hamiltonian: NP-complete).</li>
+              <li><b>Assuming greedy colouring is optimal.</b> It is proper and uses ≤ Δ + 1 colours, but the vertex order can make it use more than χ.</li>
+              <li><b>Thinking "no triangle ⇒ 3 colours are enough".</b> Odd cycles need 3, and some triangle-free graphs need 4 or more (Grötzsch graph).</li>
+              <li><b>Forgetting to sort for sum of subsets.</b> The "next number fits" bound only works well when the numbers are in increasing order.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Sum of subsets: take/skip tree; prune if sum + next &gt; m or sum + rest &lt; m; O(2<sup>n</sup>).</li>
+              <li>m-colouring: first free colour per vertex, back up when none; O(n·m<sup>n</sup>) worst case.</li>
+              <li>χ: 2 ⇔ bipartite (BFS, O(V + E)); odd cycle 3; K<sub>n</sub> n; planar ≤ 4; greedy ≤ Δ + 1.</li>
+              <li>Hamiltonian cycle: NP-complete; K<sub>n</sub> has (n − 1)!/2.</li>
+              <li>Euler circuit: connected + all degrees even.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"w = {5, 10, 12, 13, 15, 18}, m = 30. How many subsets sum to exactly 30?","nat":[3,3],"solution":["{5, 10, 15}, {5, 12, 13} and {12, 18} — <b>3</b> subsets (run Lab 1 to see the pruned tree)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"How many proper colourings does the 4-cycle 1–2–3–4–1 have with 3 colours?","options":["6","12","18","81"],"answer":2,"solution":["Colour 1: 3 ways. If 3 gets the same colour as 1: 2 choices each for 2 and 4 → 3 × 2 × 2 = 12. If 3 differs from 1: 2 choices for 3, then 1 each for 2 and 4 → 3 × 2 × 1 × 1 = 6.","Total <b>18</b> out of 3⁴ = 81 unrestricted colourings."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Which statement about Hamiltonian problems is correct?","options":["Hamiltonian path is in P, Hamiltonian cycle is NP-complete","Both Hamiltonian path and Hamiltonian cycle are NP-complete","Both are in P","Hamiltonian cycle means using every edge once"],"answer":1,"solution":["Each reduces to the other in polynomial time — <b>both NP-complete</b>. Every edge once is the Euler circuit, which is easy."]},
+ {"exam":"Practice","label":"Practice","q":"What is the chromatic number of the complete graph K<sub>6</sub>?","nat":[6,6],"solution":["Every two vertices are adjacent, so all 6 need different colours: <b>6</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Compilers decide which variables share a CPU register using:","options":["Topological sorting","Graph colouring of the interference graph","Binary search","Huffman coding"],"answer":1,"solution":["Variables alive at the same time interfere (edge); registers are colours — <b>graph colouring</b> (Chaitin)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function sos(w0, m) {
+          var w = w0.slice().sort(function (a, b) { return a - b; }), n = w.length, nodes = [], ev = [], sols = [];
+          var total = w.reduce(function (s, x) { return s + x; }, 0);
+          function snap(o) { o.cnt = nodes.length; o.nsol = sols.length; ev.push(o); }
+          var root = { id: 0, parent: -1, depth: 0, sum: 0, rest: total, take: null, st: "live" }; nodes.push(root);
+          snap({ cur: 0, msg: "Sorted numbers: {" + w.join(", ") + "}, total " + total + ". Root: sum 0, " + total + " still available." });
+          (function go(id, k, sum, rest, chosen) {
+            if (sum === m) { nodes[id].st = "ok"; sols.push(chosen.slice()); snap({ cur: id, msg: "Sum is exactly " + m + " → <b>solution {" + chosen.join(", ") + "}</b>. Back up and keep searching." }); return; }
+            if (k === n) { nodes[id].st = "dead"; snap({ cur: id, msg: "No numbers left and sum " + sum + " ≠ " + m + " — dead end." }); return; }
+            // take w[k]
+            var t = { id: nodes.length, parent: id, depth: k + 1, sum: sum + w[k], rest: rest - w[k], take: 1, label: w[k] }; nodes.push(t);
+            if (sum + w[k] > m) { t.st = "dead"; snap({ cur: t.id, msg: "Take " + w[k] + ": " + sum + " + " + w[k] + " = " + (sum + w[k]) + " &gt; " + m + " — <b>pruned</b> (and every larger number would overshoot too)." }); }
+            else { t.st = "live"; snap({ cur: t.id, msg: "Take " + w[k] + ": sum " + (sum + w[k]) + ", still available " + (rest - w[k]) + "." }); go(t.id, k + 1, sum + w[k], rest - w[k], chosen.concat([w[k]])); }
+            // skip w[k]
+            var s = { id: nodes.length, parent: id, depth: k + 1, sum: sum, rest: rest - w[k], take: 0, label: w[k] }; nodes.push(s);
+            if (sum + rest - w[k] < m) { s.st = "dead"; snap({ cur: s.id, msg: "Skip " + w[k] + ": even taking all of the rest gives " + sum + " + " + (rest - w[k]) + " = " + (sum + rest - w[k]) + " &lt; " + m + " — <b>pruned</b>." }); }
+            else if (k + 1 < n && sum + w[k + 1] > m) { s.st = "dead"; snap({ cur: s.id, msg: "Skip " + w[k] + ": the next number " + w[k + 1] + " would give " + (sum + w[k + 1]) + " &gt; " + m + " and all later ones are larger — <b>pruned</b>." }); }
+            else { s.st = "live"; snap({ cur: s.id, msg: "Skip " + w[k] + ": sum stays " + sum + ", still available " + (rest - w[k]) + "." }); go(s.id, k + 1, sum, rest - w[k], chosen); }
+          })(0, 0, 0, total, []);
+          snap({ done: true, msg: "Search finished: <b>" + sols.length + "</b> subset" + (sols.length === 1 ? "" : "s") + " sum to " + m + ". Nodes generated: " + nodes.length + " (a full take/skip tree has " + (Math.pow(2, n + 1) - 1) + ")." });
+          return { w: w, m: m, nodes: nodes, ev: ev, sols: sols };
+        }
+        function parseEdges(text) {
+          var E = [], names = [], seen = {}, ks = {};
+          text.split("\n").forEach(function (line, li) {
+            var t = line.replace(/#.*/, "").trim(); if (!t) return;
+            var m = /^(\w{1,5})\s*(?:-|–|\s)\s*(\w{1,5})$/.exec(t.replace(/\s+/g, " "));
+            if (!m) throw new Error("line " + (li + 1) + ": write an edge as \"u v\" (got \"" + t + "\")");
+            if (m[1] === m[2]) throw new Error("line " + (li + 1) + ": a self-loop can never be coloured");
+            var k = [m[1], m[2]].sort().join("|"); if (ks[k]) return; ks[k] = 1;
+            [m[1], m[2]].forEach(function (v) { if (!seen[v]) { seen[v] = 1; names.push(v); } });
+            E.push([m[1], m[2]]);
+          });
+          if (!names.length) throw new Error("give at least one edge");
+          if (names.length > 9) throw new Error("use at most 9 vertices (got " + names.length + ")");
+          var num = names.every(function (s) { return /^\d+$/.test(s); });
+          names.sort(num ? function (a, b) { return a - b; } : undefined);
+          var idx = {}; names.forEach(function (s, i) { idx[s] = i; });
+          var adj = names.map(function () { return []; });
+          E.forEach(function (e) { adj[idx[e[0]]].push(idx[e[1]]); adj[idx[e[1]]].push(idx[e[0]]); });
+          return { names: names, n: names.length, edges: E.map(function (e) { return [idx[e[0]], idx[e[1]]]; }), adj: adj };
+        }
+        function colour(G, m, limit) {
+          var n = G.n, col = [], ev = [], found = false, tries = 0, LIM = limit || 4000;
+          for (var i = 0; i < n; i++) col.push(0);
+          function snap(o) { o.col = col.slice(); o.tries = tries; ev.push(o); }
+          snap({ msg: "Colour vertices in the order " + G.names.join(", ") + " with colours 1…" + m + "." });
+          (function go(v) {
+            if (found || ev.length > LIM) return;
+            if (v === n) { found = true; snap({ done: true, ok: true, msg: "Every vertex is coloured and every edge joins different colours: <b>" + m + " colour" + (m > 1 ? "s are" : " is") + " enough</b>." }); return; }
+            for (var c = 1; c <= m && !found; c++) {
+              tries++;
+              var clash = -1; G.adj[v].forEach(function (u) { if (u < v && col[u] === c) clash = u; });
+              if (clash >= 0) { col[v] = c; snap({ v: v, bad: [v, clash], msg: "Vertex " + G.names[v] + ", colour " + c + ": neighbour " + G.names[clash] + " already has colour " + c + " — try the next colour." }); col[v] = 0; continue; }
+              col[v] = c; snap({ v: v, msg: "Vertex " + G.names[v] + " gets colour " + c + " (no coloured neighbour uses it)." });
+              go(v + 1);
+              if (found) return;
+              col[v] = 0;
+            }
+            if (!found && v > 0) snap({ v: v, back: true, msg: "Vertex " + G.names[v] + " has no free colour among 1…" + m + " — <b>backtrack</b> to " + G.names[v - 1] + "." });
+          })(0);
+          if (!found) snap({ done: true, ok: false, cut: ev.length > LIM, msg: ev.length > LIM ? "Stopped after many steps without success (search cut short for the page)." : "Every possibility failed: <b>" + m + " colour" + (m > 1 ? "s are" : " is") + " NOT enough</b>." });
+          return { ev: ev, ok: found, m: m };
+        }
+        function chromatic(G) { for (var m = 1; m <= G.n; m++) { if (colour(G, m, 200000).ok) return m; } return G.n; }
+        // ENGINE END
+        var api = { sos: sos, parseEdges: parseEdges, colour: colour, chromatic: chromatic };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var g = "", q = 0;
+            function cyc(cx, cy, r, cols, lab) {
+              var k = cols.length, P = [];
+              for (var i = 0; i < k; i++) { var a = -Math.PI / 2 + 2 * Math.PI * i / k; P.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+              for (i = 0; i < k; i++) { var A = P[i], B = P[(i + 1) % k]; g += '<line class="sg-e" x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '"/>'; }
+              for (i = 0; i < k; i++) g += '<circle class="sg-c' + cols[i] + ' sg-hero-in" style="animation-delay:' + (0.3 + (q++) * 0.35) + 's" cx="' + P[i][0].toFixed(1) + '" cy="' + P[i][1].toFixed(1) + '" r="20"/>';
+              g += '<text class="sg-v" x="' + cx + '" y="' + (cy + r + 46) + '" text-anchor="middle">' + lab + "</text>";
+            }
+            cyc(180, 95, 70, [1, 2, 1, 2], "4-cycle: 2 colours");
+            cyc(500, 95, 70, [1, 2, 1, 2, 3], "5-cycle: needs a 3rd");
+            $("sg-hero").innerHTML += g;
+          })();
+
+          // ---- Lab 1 ----
+          var A = null, st1;
+          function loadA() {
+            $("sos-err").textContent = "";
+            try {
+              var t = $("sos-w").value.trim().split(/[\s,]+/).filter(Boolean);
+              var w = t.map(function (x) { if (!/^\d+$/.test(x) || +x < 1) throw new Error("\"" + x + "\" is not a positive whole number"); return +x; });
+              if (w.length < 1) throw new Error("type some numbers");
+              if (w.length > 7) throw new Error("use at most 7 numbers so the tree fits");
+              var m = Math.round(+$("sos-m").value); if (!(m >= 1)) throw new Error("the target must be a positive number");
+              A = sos(w, m);
+            } catch (e) { A = null; $("sos-err").textContent = "✗ " + e.message; }
+            st1.reset();
+          }
+          function renderA(k) {
+            if (!A) { $("sos-svg").innerHTML = ""; $("sos-stats").innerHTML = ""; $("sos-sols").innerHTML = ""; $("sos-log").innerHTML = "Fix the numbers above, then press <b>Load</b>."; return; }
+            var e = A.ev[k], N = A.nodes.slice(0, e.cnt), x = 0, pos = {}, maxD = 0;
+            (function lay(id) { var kids = N.filter(function (c) { return c.parent === id; }); if (N[id].depth > maxD) maxD = N[id].depth; if (!kids.length) { pos[id] = x++; return; } kids.forEach(function (c) { lay(c.id); }); pos[id] = (pos[kids[0].id] + pos[kids[kids.length - 1].id]) / 2; })(0);
+            var W = Math.max(680, x * 46), sx = x > 1 ? (W - 60) / (x - 1) : 0, sy = 58, g = "";
+            function P(id) { return [x > 1 ? 30 + pos[id] * sx : W / 2, 24 + N[id].depth * sy]; }
+            N.forEach(function (nd) { if (nd.parent < 0) return; var a = P(nd.parent), b = P(nd.id); g += '<line class="sg-e" x1="' + a[0].toFixed(1) + '" y1="' + a[1] + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1] + '"/>'; var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; g += '<text class="sg-s" x="' + (mx + (nd.take ? -6 : 6)).toFixed(1) + '" y="' + (my - 2) + '" text-anchor="' + (nd.take ? "end" : "start") + '">' + (nd.take ? "+" + nd.label : "−" + nd.label) + "</text>"; });
+            N.forEach(function (nd) { var p = P(nd.id), cls = nd.st === "dead" ? " dead" : nd.st === "ok" ? " ok" : ""; if (nd.id === e.cur && !e.done) cls += " cur"; g += '<circle class="sg-n' + cls + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1] + '" r="14"/><text class="sg-l" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4) + '" text-anchor="middle">' + nd.sum + "</text>"; if (nd.depth <= 2 || nd.id === e.cur) g += '<text class="sg-s" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 26) + '" text-anchor="middle">/' + nd.rest + "</text>"; });
+            var svg = $("sos-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + (24 + maxD * sy + 34)); svg.style.minWidth = Math.min(W, 1100) + "px"; svg.innerHTML = g;
+            $("sos-stats").innerHTML = '<div><b>' + e.cnt + '</b><small>nodes generated</small></div><div><b>' + e.nsol + '</b><small>solutions</small></div><div><b>' + (Math.pow(2, A.w.length + 1) - 1) + '</b><small>full tree nodes</small></div>';
+            $("sos-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+            $("sos-sols").innerHTML = e.done && A.sols.length ? "Subsets: " + A.sols.map(function (s) { return "{" + s.join(", ") + "}"; }).join("  ") : "";
+          }
+          st1 = new CS.Stepper($("sos-step"), { total: function () { return A ? A.ev.length - 1 : 0; }, render: renderA, speed: 700 });
+          $("sos-go").addEventListener("click", loadA);
+          ["sos-w", "sos-m"].forEach(function (id) { $(id).addEventListener("keydown", function (ev) { if (ev.key === "Enter") loadA(); }); });
+          loadA();
+
+          // ---- Lab 2 ----
+          var PRE = [
+            ["Notes: 4-cycle 1–2–3–4–1", "1 2\n2 3\n3 4\n4 1", 3],
+            ["5-cycle (odd)", "1 2\n2 3\n3 4\n4 5\n5 1", 2],
+            ["GATE 2018 graph (χ = 3)", "a b\na c\na e\nb c\nb d\nb f\nc d\nc e\nd f\ne f", 3],
+            ["GATE 2004 graph (χ = 4)", "L T\nL a\nL c\nL B\nR T\nR b\nR d\nR B\nT a\nT b\nB c\nB d\na b\na c\nb d\nc d", 3],
+            ["Exam clash graph", "DBMS OS\nDBMS CN\nOS CN\nOS TOC\nCN COA\nTOC COA\nDS OS", 3],
+            ["K4 (complete)", "1 2\n1 3\n1 4\n2 3\n2 4\n3 4", 3]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("col-pre").appendChild(o); });
+          var C = null, st2;
+          function loadC(chi) {
+            $("col-err").textContent = "";
+            try {
+              var G = parseEdges($("col-in").value), m;
+              if (chi) { m = chromatic(G); $("col-m").value = m; }
+              else { m = Math.round(+$("col-m").value); if (!(m >= 1 && m <= 5)) throw new Error("choose between 1 and 5 colours"); }
+              C = { G: G, R: colour(G, m), chi: chi ? m : null };
+            } catch (e) { C = null; $("col-err").textContent = "✗ " + e.message; }
+            st2.reset();
+          }
+          function pos(n, i) { var a = -Math.PI / 2 + 2 * Math.PI * i / n, r = n <= 4 ? 115 : 135; return [220 + r * Math.cos(a), 170 + r * Math.sin(a)]; }
+          function renderC(k) {
+            if (!C) { $("col-svg").innerHTML = ""; $("col-stats").innerHTML = ""; $("col-log").innerHTML = "Fix the edges above, then press <b>Load</b>."; return; }
+            var G = C.G, e = C.R.ev[k], g = "", bad = e.bad ? e.bad[0] + "-" + e.bad[1] : "";
+            G.edges.forEach(function (ed) { var A2 = pos(G.n, ed[0]), B2 = pos(G.n, ed[1]), isBad = bad === ed[0] + "-" + ed[1] || bad === ed[1] + "-" + ed[0]; g += '<line class="sg-e' + (isBad ? " bad" : "") + '" x1="' + A2[0].toFixed(1) + '" y1="' + A2[1].toFixed(1) + '" x2="' + B2[0].toFixed(1) + '" y2="' + B2[1].toFixed(1) + '"/>'; });
+            for (var v = 0; v < G.n; v++) { var p = pos(G.n, v), r = G.names[v].length > 2 ? 24 : 19; g += '<circle class="sg-c' + Math.min(e.col[v], 5) + (e.v === v ? " sg-cur" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '"/><text class="sg-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" style="font-size:' + (G.names[v].length > 2 ? 11 : 14) + 'px">' + esc(G.names[v]) + "</text>"; }
+            $("col-svg").innerHTML = g;
+            var used = {}; e.col.forEach(function (c) { if (c) used[c] = 1; });
+            $("col-stats").innerHTML = '<div><b>' + C.R.m + '</b><small>colours allowed</small></div><div><b>' + Object.keys(used).length + '</b><small>colours in use</small></div><div><b>' + e.tries + '</b><small>colour tries</small></div><div><b>' + Math.pow(C.R.m, G.n).toLocaleString("en-IN") + '</b><small>m<sup>n</sup> colourings</small></div>' + (C.chi ? '<div><b>' + C.chi + '</b><small>χ(G)</small></div>' : "");
+            $("col-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg + (e.done && C.chi ? " Smaller m failed, so the chromatic number is <b>" + C.chi + "</b>." : "");
+          }
+          st2 = new CS.Stepper($("col-step"), { total: function () { return C ? C.R.ev.length - 1 : 0; }, render: renderC, speed: 700 });
+          $("col-pre").addEventListener("change", function () { var p = PRE[+this.value]; $("col-in").value = p[1]; $("col-m").value = p[2]; loadC(false); });
+          $("col-go").addEventListener("click", function () { loadC(false); });
+          $("col-chi").addEventListener("click", function () { loadC(true); });
+          $("col-in").value = PRE[0][1]; $("col-m").value = PRE[0][2]; loadC(false);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
