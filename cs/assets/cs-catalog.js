@@ -574,8 +574,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "floyd-warshall",
    "title": "Floyd–Warshall",
-   "summary": "",
-   "built": false
+   "summary": "Type a weighted graph and step through every D[i][j] = min(D[i][j], D[i][k] + D[k][j]) check on the graph and the table; rebuild paths, spot negative cycles.",
+   "built": true
   },
   {
    "subject": "algo",

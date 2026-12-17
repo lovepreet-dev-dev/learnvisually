@@ -81,7 +81,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (d4e7147) algo/merge-sort — Merge Sort (algo2)
 - [x] (3890b8f) algo/quick-sort — Quick Sort (algo2)
 - [x] (6a7a938) algo/heap-sort — Heap Sort (algo2)
-- [ ] algo/growth-rate-ranking — Growth-Rate Ranking (algo2)
+- [x] algo/growth-rate-ranking — Growth-Rate Ranking (algo2) (cf61339)
 - [ ] algo/floyd-warshall — Floyd–Warshall (algo2)
 - [ ] algo/dynamic-programming-intro — Dynamic Programming (algo3)
 - [ ] algo/lcs — Longest Common Subsequence (algo3)
