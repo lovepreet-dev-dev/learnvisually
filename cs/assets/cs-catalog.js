@@ -630,8 +630,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "max-flow",
    "title": "Max Flow (Ford–Fulkerson)",
-   "summary": "",
-   "built": false
+   "summary": "Ford–Fulkerson / Edmonds–Karp stepper on your own network with residual undo steps, min cut shown and a try-your-own-cut checker; 5 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "ds",

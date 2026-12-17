@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Max Flow (Ford–Fulkerson) — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Maximum flow made visual: push water through your own network with Ford–Fulkerson and Edmonds–Karp, watch residual edges and augmenting paths, then find the minimum cut yourself — max-flow min-cut, matchings and the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/max-flow.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Max Flow (Ford–Fulkerson) — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Maximum flow made visual: push water through your own network with Ford–Fulkerson and Edmonds–Karp, watch residual edges and augmenting paths, then find the minimum cut yourself — max-flow min-cut, matchings and the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/max-flow.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Max Flow (Ford–Fulkerson) — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Maximum flow made visual: push water through your own network with Ford–Fulkerson and Edmonds–Karp, watch residual edges and augmenting paths, then find the minimum cut yourself — max-flow min-cut, matchings and the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x8"></script>
+    <script defer src="../../cs/data/pyq/algo/max-flow.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .mf-e { stroke: var(--line-strong); stroke-width: 2; fill: none; }
+      .mf-e.full { stroke: var(--danger); }
+      .mf-e.used { stroke: var(--accent); }
+      .mf-e.path { stroke: var(--ok); stroke-width: 4.5; }
+      .mf-e.cut { stroke: var(--warm); stroke-width: 4.5; stroke-dasharray: 8 5; }
+      .mf-ar { fill: var(--line-strong); }
+      .mf-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .mf-n.src { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+      .mf-n.snk { fill: color-mix(in srgb, var(--ok) 26%, var(--surface)); stroke: var(--ok); stroke-width: 3; }
+      .mf-n.side { fill: color-mix(in srgb, var(--warm) 30%, var(--surface)); }
+      .mf-v { font: 700 14px var(--mono); }
+      .mf-l { font: 700 12px var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+      .mf-water { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 6 14; animation: mfFlow 1.2s linear infinite; }
+      @keyframes mfFlow { to { stroke-dashoffset: -40; } }
+      @media (prefers-reduced-motion: reduce) { .mf-water { animation: none; } }
+      .mf-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .mf-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .mf-row label.grow { flex: 1 1 260px; } .mf-row label.grow select { flex: 1 1 200px; }
+      .mf-row select, .mf-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .mf-row input[type="text"] { width: 5em; }
+      .mf-row textarea { flex: 1 1 100%; width: 100%; min-height: 6em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .92rem/1.5 var(--mono); box-sizing: border-box; }
+      .mf-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .mf-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .mf-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .mf-box svg { display: block; width: 100%; height: auto; min-width: 480px; max-width: 640px; margin: 0 auto; }
+      .mf-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .mf-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; max-width: 100%; }
+      .mf-stats b { display: block; font: 700 1.1rem var(--mono); overflow-wrap: anywhere; } .mf-stats small { color: var(--muted); }
+      .mf-cut { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+      .mf-cut label { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font: .9rem var(--mono); cursor: pointer; }
+      .mf-cut label.fixed { opacity: .6; cursor: default; }
+      .mf-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--muted); }
+      .mf-legend i { display: inline-block; width: 22px; height: 0; border-top: 4px solid var(--ok); vertical-align: middle; margin-right: 5px; }
+      .mf-legend i.f { border-top-color: var(--danger); border-top-width: 3px; } .mf-legend i.u { border-top-color: var(--accent); border-top-width: 3px; } .mf-legend i.c { border-top: 4px dashed var(--warm); }
+      .pyq-edges { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="max-flow">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 17</div>
+        <h1>Maximum Flow: Ford–Fulkerson &amp; Min Cut</h1>
+        <p class="page-lead">How much water, traffic or data can a network carry from a source to a sink? Keep finding a path with spare room and push more along it. When no such path is left, the flow is as large as it can be — and the narrowest "cut" shows exactly why.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine the city's water tanker routes</h2>
+            <div class="cs-story">
+              <p>In summer a city sends water from the reservoir to a thirsty colony through a web of pipes. Each pipe has a limit — 16 kilolitres an hour here, only 4 there. The water board asks: <b>what is the most water per hour we can deliver?</b></p>
+              <p>Pushing water through the widest-looking pipe first can block better plans. The trick is to keep looking for any route that still has spare room — even one that <i>takes back</i> some water sent earlier and re-routes it. And when no route is left, the answer comes with proof: a set of pipes that every drop must cross, whose limits add up to exactly the flow. That set is the <b>minimum cut</b> — the bottleneck to widen next.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="mf-hero" viewBox="0 0 680 250" role="img" aria-labelledby="mf-hero-t">
+                <title id="mf-hero-t">A small network from s to t with capacities. Flow labels show flow over capacity; the dashed line marks the minimum cut, whose capacities add up to the maximum flow of 15.</title>
+              </svg>
+              <figcaption>Network from the notes' practice question: the maximum flow is <b>15</b>. The dashed cut crosses a→t (5) and b→t (10): 5 + 10 = 15, so no plan can ever do better.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-flow">
+            <h2>Lab — Ford–Fulkerson step by step</h2>
+            <p>Type directed edges as <code>u v capacity</code> and pick the source and sink. Each round searches the <b>residual graph</b> (spare room forward, plus flow that could be cancelled backward) for an s→t path, pushes its bottleneck, and updates every edge. <b>BFS</b> picks the shortest path (Edmonds–Karp, O(V·E²)); <b>DFS</b> is plain Ford–Fulkerson and can need many more rounds. At the end the lab shows the minimum cut. Then tick vertices below to try your own cut.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="mf-row"><label class="grow">Example <select id="mf-pre"></select></label></div>
+              <div class="mf-row"><textarea id="mf-in" spellcheck="false" aria-label="Edges, one per line: u v capacity"></textarea></div>
+              <div class="mf-row">
+                <label>Source <input type="text" id="mf-s" value="s" spellcheck="false" /></label>
+                <label>Sink <input type="text" id="mf-t" value="t" spellcheck="false" /></label>
+                <label>Path search <select id="mf-how"><option value="bfs">BFS (Edmonds–Karp)</option><option value="dfs">DFS (plain Ford–Fulkerson)</option></select></label>
+                <button type="button" id="mf-go" class="primary">Load</button>
+              </div>
+              <p class="mf-err" id="mf-err" aria-live="polite"></p>
+              <div id="mf-step"></div>
+              <div class="mf-box"><svg id="mf-svg" viewBox="0 0 640 340" role="img" aria-label="The flow network: flow over capacity on each edge"></svg></div>
+              <div class="mf-legend"><span><i></i>augmenting path</span><span><i class="u"></i>carries flow</span><span><i class="f"></i>full (saturated)</span><span><i class="c"></i>cut edge</span></div>
+              <div class="mf-stats" id="mf-stats"></div>
+              <div class="cs-log" id="mf-log" aria-live="polite"></div>
+              <h3 style="margin-top:18px">Try a cut yourself</h3>
+              <p>Put the ticked vertices on the source side S (s is always in S, t never is). The cut capacity adds the capacities of edges going from S to the other side. Every cut is ≥ the maximum flow; the smallest equals it. (In the default network both {s} and {s, a, b} give 15.)</p>
+              <div class="mf-cut" id="mf-cutbox"></div>
+              <div class="cs-log" id="mf-cutlog" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · A flow network</h3><p>A directed graph with a <b>source s</b>, a <b>sink t</b> and a <b>capacity</b> c(u, v) ≥ 0 on each edge. A flow puts an amount f(u, v) on every edge.</p></div>
+              <div class="cs-idea"><h3>2 · Two rules</h3><p><b>Capacity:</b> 0 ≤ f(u, v) ≤ c(u, v). <b>Conservation:</b> at every vertex except s and t, what flows in flows out. The flow's <b>value</b> is the net amount leaving s (= entering t).</p></div>
+              <div class="cs-idea"><h3>3 · Residual graph</h3><p>For each edge keep c − f of <b>spare room forward</b> and f of <b>"undo" room backward</b>. A backward step means "send less on that edge and re-route". Without undo, greedy pushing can get stuck below the maximum.</p></div>
+              <div class="cs-idea"><h3>4 · Ford–Fulkerson</h3><p>While the residual graph has an s→t path (an <b>augmenting path</b>), push its bottleneck along it. With integer capacities each round adds ≥ 1, so it ends in at most |f*| rounds: O(E·|f*|).</p></div>
+              <div class="cs-idea"><h3>5 · Edmonds–Karp</h3><p>Choose the <b>shortest</b> augmenting path by BFS. Then the number of rounds is O(V·E) no matter how big the capacities are — total <b>O(V·E²)</b>. (Dinic's algorithm improves it further.)</p></div>
+              <div class="cs-idea"><h3>6 · Max-flow = min-cut</h3><p>An s–t cut splits vertices into S ∋ s and T ∋ t; its capacity is the sum of capacities of edges from S to T. Every flow ≤ every cut, and at the end of Ford–Fulkerson the vertices still reachable from s form a cut that <b>equals</b> the flow.</p></div>
+              <div class="cs-idea"><h3>7 · Matching is a flow</h3><p>Students on the left, colleges on the right, an edge for each acceptable pair: add s → every student and every college → t, all with capacity 1. The max flow is the <b>maximum matching</b>. With unit capacities, max-flow also counts edge-disjoint paths (Menger's theorem).</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked examples — from the notes</h3>
+            <div class="cs-story">
+              <p><b>Practice network:</b> s→a 10, s→b 5, a→b 15, a→t 5, b→t 10. BFS finds s→a→t (push 5), then s→b→t (push 5), then s→a→b→t (push 5). No path is left: <b>max flow 15</b>. Two cuts prove it: {a→t, b→t} = 5 + 10 and {s→a, s→b} = 10 + 5 — a network can have several minimum cuts; the lab reports the one next to s (Lab default).</p>
+              <p><b>The classic CLRS network:</b> s→v1 16, s→v2 13, v1→v3 12, v2→v1 4, v2→v4 14, v3→v2 9, v3→t 20, v4→v3 7, v4→t 4. <b>Max flow 23</b>, matching the cut {v1→v3 12, v4→v3 7, v4→t 4} (Lab preset).</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>"How much can this network carry at most, and where is the bottleneck?" — for pipes, roads, data links and supply chains. The min cut tells you which links to upgrade first.</div>
+              <div><b>Practical use</b>Bandwidth planning between data centres, freight and airline routing, assigning students to colleges or jobs to machines (bipartite matching), project selection, image segmentation (cut the picture into foreground and background at the cheapest boundary).</div>
+              <div><b>In a real system</b>NetworkX <code>maximum_flow</code> / <code>minimum_cut</code> and Google OR-Tools (max-flow and min-cost-flow solvers) are used for logistics and scheduling; graph-cut segmentation powers "select subject" style tools; cluster schedulers and ride-matching systems solve matching and flow problems at scale.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Forgetting backward residual edges.</b> Without them, an early bad choice (like s→a→b→t first) can block the true maximum. Backward room lets later paths cancel and re-route flow.</li>
+              <li><b>Adding capacities of edges in both directions across a cut.</b> A cut's capacity counts only edges from S to T; edges from T back to S add nothing.</li>
+              <li><b>Thinking the max flow is unique.</b> The maximum <i>value</i> is unique; the flow on individual edges may differ between optimal solutions, and there can be several minimum cuts.</li>
+              <li><b>"Ford–Fulkerson is always fast."</b> With unlucky path choices it can need as many rounds as the flow value (the zig-zag network can take 200 rounds if every path uses the middle edge; the lab's DFS needs 4 there, BFS 2), and with irrational capacities it may never stop. Use BFS (Edmonds–Karp).</li>
+              <li><b>Flow ≠ path count.</b> Only with unit capacities does max flow equal the number of edge-disjoint paths.</li>
+              <li><b>Assuming the notebook covers it.</b> The notebook file is named after Ford–Fulkerson but no page covers flow networks — this topic was added from the syllabus.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Flow: 0 ≤ f ≤ c on every edge; inflow = outflow except at s and t; value = net flow out of s.</li>
+              <li>Residual: c − f forward, f backward. Augmenting path = s→t path in the residual graph.</li>
+              <li>Ford–Fulkerson O(E·|f*|); Edmonds–Karp (BFS) O(V·E²).</li>
+              <li>Max-flow = min-cut; the final residual reachable set from s gives the min cut.</li>
+              <li>Bipartite matching and edge-disjoint paths are max-flow with capacity 1.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Network s→a 10, s→b 5, a→b 15, a→t 5, b→t 10. What is the maximum flow from s to t?","nat":[15,15],"solution":["Push 5 on s→a→t, 5 on s→b→t, 5 on s→a→b→t.","Now a→t and b→t are full: the cut {a→t, b→t} has capacity 5 + 10 = 15, so nothing more fits. Max flow <b>15</b>."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"In the classic network s→v1 16, s→v2 13, v1→v3 12, v2→v1 4, v2→v4 14, v3→v2 9, v3→t 20, v4→v3 7, v4→t 4, what is the maximum flow?","options":["19","23","24","29"],"answer":1,"solution":["Cut S = {s, v1, v2, v4}: edges out of S are v1→v3 12, v4→v3 7, v4→t 4 = 23, so the flow is at most 23.","Edmonds–Karp reaches 23 (Lab preset), so the max flow is <b>23</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Edmonds–Karp differs from generic Ford–Fulkerson because it:","options":["Uses DFS to find augmenting paths","Always augments along a shortest (fewest-edges) path found by BFS","Never uses backward residual edges","Works only on bipartite graphs"],"answer":1,"solution":["It chooses the shortest augmenting path by <b>BFS</b>, which bounds the rounds by O(V·E) and the total time by O(V·E²)."]},
+ {"exam":"Practice","label":"Practice","q":"Every edge of a network has capacity 1. The max flow from s to t is 3. What does that tell you?","options":["There are exactly 3 vertices between s and t","There are 3 edge-disjoint s→t paths, and removing some 3 edges cuts s from t","The graph has 3 cycles","t has indegree 3"],"answer":1,"solution":["With unit capacities each unit of flow is one path using distinct edges, and the min cut has 3 edges (max-flow min-cut = Menger's theorem)."]},
+ {"exam":"Practice","label":"Practice","q":"Which statement about an s–t cut (S, T) and any flow f is always true?","options":["value(f) ≥ capacity(S, T)","value(f) ≤ capacity(S, T)","value(f) = capacity(S, T)","They are unrelated"],"answer":1,"solution":["All flow from s to t must cross from S to T, and the edges crossing can carry at most their capacities: value(f) <b>≤</b> capacity of every cut (equality only for a max flow and a min cut)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseNet(text) {
+          var E = [], names = [], seen = {};
+          text.split("\n").forEach(function (line, li) {
+            var t = line.replace(/#.*/, "").trim(); if (!t) return;
+            var m = /^(\w{1,6})\s*(?:->|→|\s)\s*(\w{1,6})\s+(\d+)$/.exec(t.replace(/\s+/g, " "));
+            if (!m) throw new Error("line " + (li + 1) + ": write an edge as \"u v capacity\" (got \"" + t + "\")");
+            if (m[1] === m[2]) throw new Error("line " + (li + 1) + ": a self-loop carries no flow");
+            if (+m[3] > 9999) throw new Error("line " + (li + 1) + ": keep capacities ≤ 9999");
+            [m[1], m[2]].forEach(function (v) { if (!seen[v]) { seen[v] = 1; names.push(v); } });
+            E.push([m[1], m[2], +m[3]]);
+          });
+          if (!E.length) throw new Error("give at least one edge");
+          if (names.length > 12) throw new Error("use at most 12 vertices (got " + names.length + ")");
+          var idx = {}; names.forEach(function (s, i) { idx[s] = i; });
+          var n = names.length, cap = [];
+          for (var i = 0; i < n; i++) { cap.push([]); for (var j = 0; j < n; j++) cap[i].push(0); }
+          var edges = [], ek = {};
+          E.forEach(function (e) { var u = idx[e[0]], v = idx[e[1]]; cap[u][v] += e[2]; if (ek[u + ">" + v] === undefined) { ek[u + ">" + v] = edges.length; edges.push([u, v]); } });
+          return { names: names, n: n, cap: cap, edges: edges, idx: idx };
+        }
+        function maxflow(N, s, t, how, limit) {
+          var n = N.n, f = [], ev = [], total = 0, rounds = 0, LIM = limit || 400;
+          for (var i = 0; i < n; i++) { f.push([]); for (var j = 0; j < n; j++) f[i].push(0); }
+          function res(u, v) { return N.cap[u][v] - f[u][v]; }
+          function snap(o) { o.f = f.map(function (r) { return r.slice(); }); o.total = total; o.rounds = rounds; ev.push(o); }
+          function find() {
+            var par = []; for (var i = 0; i < n; i++) par.push(-1); par[s] = s;
+            if (how === "dfs") {
+              (function go(u) { for (var v = 0; v < n && par[t] < 0; v++) if (par[v] < 0 && res(u, v) > 0) { par[v] = u; go(v); } })(s);
+            } else {
+              var q = [s];
+              while (q.length && par[t] < 0) { var u = q.shift(); for (var v = 0; v < n; v++) if (par[v] < 0 && res(u, v) > 0) { par[v] = u; q.push(v); } }
+            }
+            if (par[t] < 0) return { reach: par.map(function (p) { return p >= 0; }) };
+            var path = [t]; while (path[0] !== s) path.unshift(par[path[0]]);
+            return { path: path };
+          }
+          var nm = N.names;
+          snap({ msg: "Start with zero flow everywhere. Look for a path from " + nm[s] + " to " + nm[t] + " that has spare room on every step (" + (how === "dfs" ? "DFS" : "BFS — shortest first") + ")." });
+          while (true) {
+            var r = find();
+            if (!r.path) {
+              var S = r.reach, cut = [], cc = 0;
+              N.edges.forEach(function (e) { if (S[e[0]] && !S[e[1]]) { cut.push(e); cc += N.cap[e[0]][e[1]]; } });
+              snap({ done: true, S: S, cut: cut, msg: "No augmenting path is left. Vertices still reachable from " + nm[s] + ": {" + nm.filter(function (x, i) { return S[i]; }).join(", ") + "}. Edges leaving that set: " + (cut.length ? cut.map(function (e) { return nm[e[0]] + "→" + nm[e[1]] + " (" + N.cap[e[0]][e[1]] + ")"; }).join(" + ") : "none") + " = <b>" + cc + "</b>. <b>Maximum flow = " + total + "</b> = minimum cut." });
+              return { ev: ev, value: total, cut: cut, S: S, cutCap: cc, rounds: rounds };
+            }
+            if (rounds >= LIM) { snap({ done: true, stopped: true, msg: "Stopped after " + LIM + " rounds to keep the page fast (flow so far " + total + "). DFS can need as many rounds as the flow value — switch to BFS." }); return { ev: ev, value: total, stopped: true, rounds: rounds }; }
+            var p = r.path, b = Infinity, parts = [];
+            for (var k = 0; k + 1 < p.length; k++) { var x = p[k], y = p[k + 1], rr = res(x, y); b = Math.min(b, rr); parts.push(nm[x] + "→" + nm[y] + " " + rr + (f[x][y] < 0 ? " (undo " + Math.min(rr, -f[x][y]) + ")" : "")); }
+            rounds++;
+            snap({ path: p, b: b, msg: "Round " + rounds + ": augmenting path <b>" + p.map(function (v) { return nm[v]; }).join(" → ") + "</b>. Spare room on its steps: " + parts.join(", ") + ". Bottleneck = <b>" + b + "</b>." });
+            for (k = 0; k + 1 < p.length; k++) { f[p[k]][p[k + 1]] += b; f[p[k + 1]][p[k]] -= b; }
+            total += b;
+            snap({ path: p, pushed: true, msg: "Push " + b + " along the path (a backward step cancels flow on the opposite edge). Flow value is now <b>" + total + "</b>." });
+          }
+        }
+        function cutCap(N, S) { var c = 0; N.edges.forEach(function (e) { if (S[e[0]] && !S[e[1]]) c += N.cap[e[0]][e[1]]; }); return c; }
+        function edgeFlow(N, f, u, v) { var net = f[u][v]; if (N.cap[v][u] > 0) return Math.max(0, Math.min(N.cap[u][v], net)); return Math.max(0, net); }
+        // ENGINE END
+        var api = { parseNet: parseNet, maxflow: maxflow, cutCap: cutCap, edgeFlow: edgeFlow };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var $ = function (id) { return document.getElementById(id); };
+          function arrowLine(a, b, r, cls, mk, bend) {
+            var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
+            var x1 = a[0] + ux * r, y1 = a[1] + uy * r, x2 = b[0] - ux * (r + 3), y2 = b[1] - uy * (r + 3);
+            var mx = (x1 + x2) / 2 - uy * bend, my = (y1 + y2) / 2 + ux * bend;
+            return { d: '<path class="mf-e' + (cls ? " " + cls : "") + '" d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1) + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>", lx: (x1 + 2 * mx + x2) / 4, ly: (y1 + 2 * my + y2) / 4 };
+          }
+          function marker(id) { return '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mf-ar" d="M0 0L10 5L0 10z"/></marker></defs>'; }
+          function layout(N, s, t, W, H) {
+            var n = N.n, d = []; for (var i = 0; i < n; i++) d.push(-1); d[s] = 0; var q = [s];
+            while (q.length) { var u = q.shift(); for (var v = 0; v < n; v++) if (d[v] < 0 && (N.cap[u][v] > 0 || N.cap[v][u] > 0)) { d[v] = d[u] + 1; q.push(v); } }
+            var maxD = 0; d.forEach(function (x, i) { if (x < 0) d[i] = 1; if (i !== t) maxD = Math.max(maxD, d[i]); });
+            d[t] = maxD + 1; maxD++;
+            var by = {}; d.forEach(function (x, i) { (by[x] = by[x] || []).push(i); });
+            var P = [];
+            Object.keys(by).forEach(function (l) { by[l].forEach(function (v, k, arr) { P[v] = [40 + (+l) * (W - 80) / maxD, (k + 1) * H / (arr.length + 1) + (arr.length > 1 && (+l) % 2 ? 14 : 0)]; }); });
+            return P;
+          }
+
+          // ---- hero ----
+          (function () {
+            var P = { s: [70, 125], a: [250, 55], b: [250, 195], t: [450, 125] }, g = marker("mf-hm");
+            [["s", "a", "10/10", 0], ["s", "b", "5/5", 0], ["a", "b", "5/15", 0], ["a", "t", "5/5", 0], ["b", "t", "10/10", 0]].forEach(function (e) {
+              var L = arrowLine(P[e[0]], P[e[1]], 24, "used", "mf-hm", 0);
+              g += L.d + L.d.replace('class="mf-e used"', 'class="mf-water"').replace(/ marker-end="[^"]*"/, "") + '<text class="mf-l" x="' + L.lx.toFixed(1) + '" y="' + (L.ly - 6).toFixed(1) + '" text-anchor="middle">' + e[2] + "</text>";
+            });
+            g += '<path class="mf-e cut" d="M350 20 L350 230"/><text class="mf-l" x="356" y="236">min cut = 5 + 10 = 15</text>';
+            Object.keys(P).forEach(function (k) { g += '<circle class="mf-n' + (k === "s" ? " src" : k === "t" ? " snk" : "") + '" cx="' + P[k][0] + '" cy="' + P[k][1] + '" r="24"/><text class="mf-v" x="' + P[k][0] + '" y="' + (P[k][1] + 5) + '" text-anchor="middle">' + k + "</text>"; });
+            g += '<text class="mf-v" x="560" y="110" text-anchor="middle">max flow</text><text class="mf-v" x="560" y="140" text-anchor="middle" style="font-size:26px">15</text>';
+            $("mf-hero").innerHTML = $("mf-hero").innerHTML + g;
+          })();
+
+          // ---- Lab ----
+          var PRE = [
+            ["Notes practice (max flow 15)", "s a 10\ns b 5\na b 15\na t 5\nb t 10", "s", "t"],
+            ["Classic CLRS network (max flow 23)", "s v1 16\ns v2 13\nv1 v3 12\nv2 v1 4\nv2 v4 14\nv3 v2 9\nv3 t 20\nv4 v3 7\nv4 t 4", "s", "t"],
+            ["Zig-zag middle edge: DFS 4 rounds, BFS 2", "s a 100\ns b 100\na b 1\na t 100\nb t 100", "s", "t"],
+            ["Needs an undo step", "s a 1\ns b 1\na c 1\na d 1\nb c 1\nc t 1\nd t 1", "s", "t"],
+            ["Students → colleges (matching)", "s Asha 1\ns Ravi 1\ns Meena 1\ns Kabir 1\nAsha IIT 1\nAsha NIT 1\nRavi IIT 1\nMeena NIT 1\nMeena IIIT 1\nKabir IIT 1\nIIT t 1\nNIT t 1\nIIIT t 1", "s", "t"],
+            ["Water: reservoir → colony", "Dam P1 12\nDam P2 8\nP1 P2 4\nP1 P3 7\nP2 P3 6\nP2 P4 5\nP3 Colony 10\nP4 Colony 9", "Dam", "Colony"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("mf-pre").appendChild(o); });
+          var A = null, st, userS = [];
+          function load() {
+            $("mf-err").textContent = "";
+            try {
+              var N = parseNet($("mf-in").value), sn = $("mf-s").value.trim(), tn = $("mf-t").value.trim();
+              if (N.idx[sn] === undefined) throw new Error("source \"" + sn + "\" is not a vertex of the network");
+              if (N.idx[tn] === undefined) throw new Error("sink \"" + tn + "\" is not a vertex of the network");
+              if (sn === tn) throw new Error("source and sink must differ");
+              var s = N.idx[sn], t = N.idx[tn];
+              A = { N: N, s: s, t: t, R: maxflow(N, s, t, $("mf-how").value), P: layout(N, s, t, 640, 340) };
+              userS = N.names.map(function (x, i) { return i === s; });
+            } catch (e) { A = null; $("mf-err").textContent = "✗ " + e.message; }
+            buildCut(); st.reset();
+          }
+          function render(k) {
+            if (!A) { $("mf-svg").innerHTML = ""; $("mf-stats").innerHTML = ""; $("mf-log").innerHTML = "Fix the network above, then press <b>Load</b>."; return; }
+            var N = A.N, e = A.R.ev[k], P = A.P, g = marker("mf-m"), R = 21, onPath = {}, cutE = {};
+            if (e.path) for (var i = 0; i + 1 < e.path.length; i++) onPath[e.path[i] + ">" + e.path[i + 1]] = onPath[e.path[i + 1] + ">" + e.path[i]] = 1;
+            (e.cut || []).forEach(function (c) { cutE[c[0] + ">" + c[1]] = 1; });
+            var labels = "";
+            N.edges.forEach(function (ed) {
+              var u = ed[0], v = ed[1], c = N.cap[u][v], fl = edgeFlow(N, e.f, u, v), anti = N.cap[v][u] > 0;
+              var cls = onPath[u + ">" + v] && !e.pushed ? "path" : cutE[u + ">" + v] ? "cut" : fl >= c && c > 0 ? "full" : fl > 0 ? "used" : "";
+              if (onPath[u + ">" + v] && e.pushed) cls = fl >= c ? "full path" : "path";
+              var L = arrowLine(P[u], P[v], R, cls, "mf-m", anti ? 18 : 0);
+              g += L.d; labels += '<text class="mf-l" x="' + L.lx.toFixed(1) + '" y="' + (L.ly - 4).toFixed(1) + '" text-anchor="middle">' + fl + "/" + c + "</text>";
+            });
+            g += labels;
+            for (var v = 0; v < N.n; v++) {
+              var p = P[v], nm = N.names[v], cl = v === A.s ? " src" : v === A.t ? " snk" : e.S && e.S[v] ? " side" : "";
+              g += '<circle class="mf-n' + cl + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + R + '"/><text class="mf-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" style="font-size:' + (nm.length > 3 ? 9.5 : 14) + 'px">' + nm + "</text>";
+            }
+            $("mf-svg").innerHTML = g;
+            $("mf-stats").innerHTML = '<div><b>' + e.total + '</b><small>flow value</small></div><div><b>' + e.rounds + '</b><small>augmenting paths</small></div>' + (e.b !== undefined ? '<div><b>' + e.b + '</b><small>bottleneck</small></div>' : "") + (e.done && !e.stopped ? '<div><b>' + A.R.cutCap + '</b><small>min-cut capacity</small></div>' : "");
+            $("mf-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          function buildCut() {
+            var box = $("mf-cutbox"); box.innerHTML = "";
+            if (!A) { $("mf-cutlog").innerHTML = ""; return; }
+            A.N.names.forEach(function (nm, i) {
+              var lab = document.createElement("label"), cb = document.createElement("input");
+              cb.type = "checkbox"; cb.checked = userS[i]; cb.disabled = i === A.s || i === A.t;
+              if (cb.disabled) lab.className = "fixed";
+              cb.addEventListener("change", function () { userS[i] = cb.checked; showCut(); });
+              lab.appendChild(cb); lab.appendChild(document.createTextNode(" " + nm)); box.appendChild(lab);
+            });
+            showCut();
+          }
+          function showCut() {
+            var N = A.N, c = cutCap(N, userS), list = [];
+            N.edges.forEach(function (e) { if (userS[e[0]] && !userS[e[1]]) list.push(N.names[e[0]] + "→" + N.names[e[1]] + " (" + N.cap[e[0]][e[1]] + ")"); });
+            var mf = A.R.stopped ? null : A.R.value;
+            $("mf-cutlog").innerHTML = "S = {" + N.names.filter(function (x, i) { return userS[i]; }).join(", ") + "}. Edges from S to the rest: " + (list.length ? list.join(" + ") : "none") + " → cut capacity <b>" + c + "</b>." + (mf === null ? "" : c === mf ? " That equals the max flow " + mf + " — <b>a minimum cut!</b>" : " Max flow is " + mf + ", so this cut is " + (c - mf) + " more than the minimum.");
+          }
+          st = new CS.Stepper($("mf-step"), { total: function () { return A ? A.R.ev.length - 1 : 0; }, render: render, speed: 900 });
+          function usePre(i) { var p = PRE[i]; $("mf-in").value = p[1]; $("mf-s").value = p[2]; $("mf-t").value = p[3]; load(); }
+          $("mf-pre").addEventListener("change", function () { usePre(+this.value); });
+          $("mf-how").addEventListener("change", load);
+          $("mf-go").addEventListener("click", load);
+          usePre(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
