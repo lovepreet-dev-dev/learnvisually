@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Growth-Rate Ranking — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Rank functions like n log n, n^√n, 2^n and n! by how fast they grow: race your own formulas from n = 2 to n = 2^512, see where one overtakes another, and learn the log trick — with every GATE growth-rate question." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/growth-rate-ranking.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Growth-Rate Ranking — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Rank functions like n log n, n^√n, 2^n and n! by how fast they grow: race your own formulas from n = 2 to n = 2^512, see where one overtakes another, and learn the log trick — with every GATE growth-rate question." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/growth-rate-ranking.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Growth-Rate Ranking — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Rank functions like n log n, n^√n, 2^n and n! by how fast they grow: race your own formulas from n = 2 to n = 2^512, see where one overtakes another, and learn the log trick — with every GATE growth-rate question." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y"></script>
+    <script defer src="../../cs/data/pyq/algo/growth-rate-ranking.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .gr-axis { stroke: var(--line-strong); stroke-width: 1.4; fill: none; }
+      .gr-grid { stroke: var(--line); stroke-width: 1; }
+      .gr-c { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: grDraw 2.4s ease forwards; }
+      .gr-c.c0 { stroke: var(--muted); } .gr-c.c1 { stroke: var(--accent); animation-delay: .3s; } .gr-c.c2 { stroke: var(--ok); animation-delay: .6s; }
+      .gr-c.c3 { stroke: var(--warm); animation-delay: .9s; } .gr-c.c4 { stroke: var(--danger); animation-delay: 1.2s; }
+      .gr-lab { font-size: 13px; font-weight: 700; opacity: 0; animation: grIn .4s ease forwards; }
+      .gr-lab.c0 { fill: var(--muted) !important; animation-delay: 2s; } .gr-lab.c1 { fill: var(--accent) !important; animation-delay: 2.2s; }
+      .gr-lab.c2 { fill: var(--ok) !important; animation-delay: 2.4s; } .gr-lab.c3 { fill: var(--warm) !important; animation-delay: 2.6s; }
+      .gr-lab.c4 { fill: var(--danger) !important; animation-delay: 2.8s; }
+      .gr-small { font-size: 11.5px; fill: var(--muted) !important; }
+      @keyframes grDraw { to { stroke-dashoffset: 0; } }
+      @keyframes grIn { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .gr-c { animation: none; stroke-dashoffset: 0; } .gr-lab { animation: none; opacity: 1; } }
+      .gr-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .gr-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .gr-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .gr-row textarea { flex: 1 1 100%; width: 100%; min-height: 8.5em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .92rem/1.5 var(--mono); box-sizing: border-box; }
+      .gr-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .gr-help { color: var(--muted); font-size: .88rem; margin: 0 0 8px; }
+      .gr-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .gr-n { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin: 10px 0 6px; }
+      .gr-n b { font: 700 1.5rem var(--mono); color: var(--accent-deep); }
+      .gr-bars { display: grid; gap: 8px; margin: 8px 0 12px; }
+      .gr-bar { display: grid; grid-template-columns: minmax(70px, 11em) 1fr; gap: 10px; align-items: center; }
+      .gr-name { font: 600 .88rem var(--mono); overflow-wrap: anywhere; }
+      .gr-track { position: relative; height: 30px; background: var(--surface-sunk); border-radius: 8px; overflow: hidden; }
+      .gr-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: var(--accent-soft); border-right: 3px solid var(--accent); transition: width .5s ease; }
+      .gr-fill.top { background: var(--warm-soft); border-right-color: var(--warm); }
+      .gr-fill.up { background: color-mix(in srgb, var(--ok) 22%, var(--surface)); border-right-color: var(--ok); }
+      .gr-val { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); font: 600 .82rem var(--mono); color: var(--ink); white-space: nowrap; }
+      .gr-rank { font: 700 1rem var(--mono); line-height: 1.9; overflow-wrap: anywhere; }
+      .gr-rank .rel { color: var(--warm); padding: 0 .35em; }
+      .gr-notes { margin: 6px 0 0; padding-left: 1.2em; color: var(--muted); font-size: .9rem; }
+      @media (prefers-reduced-motion: reduce) { .gr-fill { transition: none; } }
+      @media (max-width: 560px) { .gr-bar { grid-template-columns: minmax(28px, 4.5em) 1fr; gap: 6px; } .gr-val { font-size: .74rem; left: 6px; } }
+      .gr-scale { color: var(--muted); font-size: .85rem; }
+      .gr-ladder { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 600 .92rem var(--mono); }
+      .gr-ladder span { border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; background: var(--surface); }
+      .gr-ladder i { color: var(--muted); font-style: normal; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="growth-rate-ranking">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 8</div>
+        <h1>Growth-Rate Ranking</h1>
+        <p class="page-lead">Which grows faster: n<sup>log n</sup> or n<sup>√n</sup>? n² log n or n(log n)<sup>10</sup>? Race the functions to huge n, watch who overtakes whom, and learn the one trick that settles every GATE ordering question: compare the logs.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine two plans for a ration-card database</h2>
+            <div class="cs-story">
+              <p>A state government wants software to check its ration cards for duplicates. Vendor A's program takes <b>0.0001·n²</b> milliseconds; vendor B's takes <b>10·n·log₁₀ n</b> milliseconds. In the district pilot with 10,000 cards, A finishes in 10 seconds and B takes 400 — A looks a clear winner.</p>
+              <p>Then the program goes state-wide: 1 crore cards. Now A needs about <b>116 days</b> while B needs about <b>8 days</b>. The constant 0.0001 made A look fast on small data, but n² grows faster than n log n, and growth always wins in the end. Ranking growth rates is how you see this <i>before</i> buying the software — it is exactly GATE 2010's question.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="gr-hero" viewBox="0 0 680 300" role="img" aria-labelledby="gr-hero-t">
+                <title id="gr-hero-t">Five curves for n from 1 to 16: log n stays near the bottom, n rises slowly, n log n faster, n squared faster still, and 2 to the n shoots off the top almost at once.</title>
+              </svg>
+              <figcaption>The same input size n, five growth rates. At n = 16: log n = 4, n = 16, n log n = 64, n² = 256, 2ⁿ = 65,536. Constants only shift a curve; the <b>shape</b> decides who is on top for large n.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-race">
+            <h2>Lab — The growth race</h2>
+            <p>Type up to 6 functions of n (one per line, optional <code>name = formula</code>). Each step doubles the <i>exponent</i> of n — n = 2, 4, 8 … 2<sup>512</sup>. Bars are drawn on a log-log scale (log-log-log once values become astronomical) so that 10 and 2<sup>(10^150)</sup> fit on one screen. The log tells you who overtook whom and roughly where.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="gr-row">
+                <label>Example <select id="gr-pre" style="flex:1 1 240px;min-width:200px"></select></label>
+              </div>
+              <p class="gr-help">Write: <code>n</code>, numbers, <code>+ − * / ^</code>, <code>!</code> (factorial), <code>log n</code> (base 2), <code>ln</code>, <code>log10</code>, <code>sqrt n</code>, <code>exp</code>, <code>e</code>, <code>log^9 n</code> = (log n)⁹. "n log n" and "3n" work without *.</p>
+              <div class="gr-row">
+                <textarea id="gr-in" spellcheck="false" aria-label="Functions, one per line"></textarea>
+                <button type="button" id="gr-go" class="primary">Start the race</button>
+              </div>
+              <p class="gr-err" id="gr-err" aria-live="polite"></p>
+              <div id="gr-step"></div>
+              <div class="gr-n" id="gr-n"></div>
+              <div class="gr-bars" id="gr-bars"></div>
+              <div class="cs-log" id="gr-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Only large n counts</h3><p>"f grows slower than g" means: from some n on, f stays below every constant multiple c·g. What happens for small n — even up to n = 10,000 — does not matter (GATE 1994).</p></div>
+              <div class="cs-idea"><h3>2 · Constants and lower terms vanish</h3><p>10⁷·n is still Θ(n); 3n<sup>√n</sup> is Θ(n<sup>√n</sup>); n² + 1000n is Θ(n²). Drop them before comparing.</p></div>
+              <div class="cs-idea"><h3>3 · The ladder</h3><p>Remember one chain and place every function on it (below). Anything not on it: simplify until it is.</p></div>
+              <div class="cs-idea"><h3>4 · Powers beat logs</h3><p>Any positive power n<sup>ε</sup>, even n<sup>0.000001</sup>, eventually beats (log n)<sup>k</sup> for any fixed k. That is why n² log n beats n(log n)¹⁰ (GATE 2001) — but only after n ≈ 2<sup>51</sup>.</p></div>
+              <div class="cs-idea"><h3>5 · The log trick</h3><p>For towers like n<sup>log n</sup>, n<sup>√n</sup>, 10<sup>n</sup>: take log₂ of each and compare the results: (log n)², √n·log n, 3.32n. Log keeps the order of positive functions — but log only shows the class: n and 2n have logs that differ by 1, yet they are both Θ(n).</p></div>
+              <div class="cs-idea"><h3>6 · Rewrite first</h3><p>2<sup>log n</sup> = n. 2<sup>√n·log n</sup> = n<sup>√n</sup>. log(n!) = Θ(n log n). 2<sup>2n+1</sup> = 2·4ⁿ — not O(2ⁿ). Most "tricky" options become easy after one rewrite.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">The ladder, slowest to fastest</h3>
+            <div class="gr-ladder" aria-label="Growth ladder">
+              <span>1</span><i>&lt;</i><span>log log n</span><i>&lt;</i><span>log n</span><i>&lt;</i><span>(log n)<sup>k</sup></span><i>&lt;</i><span>n<sup>ε</sup> (0&lt;ε&lt;1)</span><i>&lt;</i><span>n</span><i>&lt;</i><span>n log n</span><i>&lt;</i><span>n<sup>c</sup></span><i>&lt;</i><span>n<sup>log n</sup></span><i>&lt;</i><span>n<sup>√n</sup></span><i>&lt;</i><span>cⁿ</span><i>&lt;</i><span>n!</span><i>&lt;</i><span>nⁿ</span>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes (GATE 2021)</h3>
+            <div class="cs-story">
+              <p>Order f1 = 10ⁿ, f2 = n<sup>log n</sup>, f3 = n<sup>√n</sup>. Take log₂: log f1 = 3.32·n, log f2 = (log n)², log f3 = √n·log n.</p>
+              <p>At n = 64: (log n)² = 36, √n·log n = 48, 3.32n ≈ 213 — so f2 = 2³⁶ &lt; f3 = 2⁴⁸ &lt; f1 ≈ 2²¹³, and the gaps only widen. Answer <b>f2, f3, f1</b>. Load "GATE 2021" in the lab and step to n = 64 to see the same numbers.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>It tells you, before writing code, whether an approach survives real data sizes — a constant factor never rescues a worse growth rate.</div>
+              <div><b>Practical use</b>Back-of-envelope checks: at ~10⁸ simple steps per second, n = 10⁶ takes ~0.2 s for n log n but ~3 hours for n²; 2ⁿ is hopeless beyond n ≈ 50. Competitive programmers pick algorithms from n's limit this way.</div>
+              <div><b>In a real system</b>Database planners (PostgreSQL <code>EXPLAIN</code>, MySQL, Oracle) estimate plan costs with such formulas — nested-loop join ≈ n·m, hash join ≈ n + m, sort ≈ n log n — and pick the cheapest. Python's <code>sorted</code> (Timsort) and C++ <code>std::sort</code> guarantee n log n because n² would freeze on large lists.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Plugging in small n.</b> n(log n)¹⁰ is bigger than n² log n for every n you could ever type — until about 2⁵¹. Use the ladder or logs, not a calculator.</li>
+              <li><b>Letting constants decide.</b> 10⁷·n vs n<sup>0.999999</sup>log n is decided by the tiny power gap, not the 10⁷.</li>
+              <li><b>"Equal logs means equal growth" — the other way round.</b> log(2ⁿ) and log(4ⁿ) differ only by a factor 2, yet 4ⁿ is not O(2ⁿ). Equal logs up to a constant factor do not make the functions Θ of each other.</li>
+              <li><b>Forgetting to rewrite.</b> GATE 2000: 2<sup>√n·log₂ n</sup> is just n<sup>√n</sup>, so f = 3g and f = O(g). The notebook wrote "doubt" here — no doubt is needed.</li>
+              <li><b>Treating log(n!) as huge.</b> log(n!) is only Θ(n log n); n! itself is above every cⁿ.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Drop constants and lower-order terms; only large n matters.</li>
+              <li>1 &lt; log n &lt; (log n)ᵏ &lt; n<sup>ε</sup> &lt; n &lt; n log n &lt; nᶜ &lt; n<sup>log n</sup> &lt; n<sup>√n</sup> &lt; cⁿ &lt; n! &lt; nⁿ.</li>
+              <li>Towers: compare log₂ of each.</li>
+              <li>Rewrite: 2<sup>log n</sup> = n, log n! = Θ(n log n), 2<sup>2n</sup> = 4ⁿ.</li>
+              <li>Crossovers can be astronomically far — trust the ladder.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"Which function grows the fastest?","options":["n<sup>100</sup>","1.01<sup>n</sup>","n<sup>log n</sup>","(log n)<sup>log n</sup>"],"answer":1,"solution":["Logs: 100·log n, n·log 1.01 ≈ 0.0144n, (log n)², log n·log log n.","Any linear function of n beats every polylog, so 1.01ⁿ wins — even though n<sup>100</sup> is larger for all n you might test."]},
+ {"exam":"Practice","label":"Practice","q":"Is 2<sup>2n</sup> = O(2<sup>n</sup>)?","options":["Yes, constants don't matter","No, because 2<sup>2n</sup> = 4<sup>n</sup> and 4ⁿ/2ⁿ = 2ⁿ grows without bound","Yes, both are exponential","Only for n &gt; 2"],"answer":1,"solution":["The '2' in the exponent is not a constant factor: 2<sup>2n</sup> = (2²)ⁿ = 4ⁿ.","4ⁿ / 2ⁿ = 2ⁿ → ∞, so no constant c makes 4ⁿ ≤ c·2ⁿ. (Contrast 2<sup>n+1</sup> = 2·2ⁿ, which IS O(2ⁿ) — GATE 2003.)"]},
+ {"exam":"Practice","label":"Practice","q":"log(n!) is …","options":["Θ(log n)","Θ(n)","Θ(n log n)","Θ(n!)"],"answer":2,"solution":["log n! = log 1 + log 2 + … + log n ≤ n log n.","At least the top half of the terms are ≥ log(n/2), so log n! ≥ (n/2)·log(n/2). Both bounds are Θ(n log n)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Algorithm A takes n² steps and algorithm B takes 100·n·log₂ n steps. For large inputs, which statement is correct?","options":["A is always faster","B is faster for large n","Both are equally fast","It depends only on the computer"],"answer":1,"solution":["n² grows faster than n log n, so beyond some n the constant 100 no longer helps A.","Here A is faster up to n ≈ 1000 (where n = 100·log₂ n ≈ 996); beyond that B wins."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        var LN2 = Math.LN2, ZERO = { s: 0, l: -Infinity };
+        function num(x) { if (x === 0) return ZERO; if (x !== x) throw new Error("not a number"); return { s: x < 0 ? -1 : 1, l: Math.log2(Math.abs(x)) }; }
+        function real(v) { return v.s === 0 ? 0 : v.s * Math.pow(2, v.l); }
+        function add(a, b) {
+          if (a.s === 0) return b; if (b.s === 0) return a;
+          var big = a.l >= b.l ? a : b, sm = big === a ? b : a, d = big.l - sm.l;
+          if (big.l === Infinity) return big;
+          if (a.s === b.s) return { s: a.s, l: big.l + Math.log2(1 + Math.pow(2, -d)) };
+          if (d === 0) return ZERO;
+          return { s: big.s, l: big.l + Math.log1p(-Math.pow(2, -d)) / LN2 };
+        }
+        function neg(a) { return { s: -a.s, l: a.l }; }
+        function mul(a, b) { if (a.s === 0 || b.s === 0) return ZERO; return { s: a.s * b.s, l: a.l + b.l }; }
+        function div(a, b) { if (b.s === 0) throw new Error("division by zero"); if (a.s === 0) return ZERO; return { s: a.s * b.s, l: a.l - b.l }; }
+        function pow(a, b) {
+          var e = real(b);
+          if (a.s < 0) throw new Error("negative number raised to a power");
+          if (a.s === 0) { if (e > 0) return ZERO; throw new Error("0 raised to a non-positive power"); }
+          if (a.l === 0) return { s: 1, l: 0 };
+          return { s: 1, l: e * a.l };
+        }
+        function lgamma(z) { // ln Γ(z), z > 0
+          if (z === Infinity) return Infinity;
+          var acc = 0; while (z < 8) { acc -= Math.log(z); z += 1; }
+          return acc + (z - 0.5) * Math.log(z) - z + 0.5 * Math.log(2 * Math.PI) + 1 / (12 * z) - 1 / (360 * z * z * z);
+        }
+        var FUNCS = {
+          log: function (a) { if (a.s <= 0) throw new Error("log of a value ≤ 0"); return num(a.l); },
+          ln: function (a) { if (a.s <= 0) throw new Error("ln of a value ≤ 0"); return num(a.l * LN2); },
+          log10: function (a) { if (a.s <= 0) throw new Error("log10 of a value ≤ 0"); return num(a.l * Math.LOG10E * LN2); },
+          sqrt: function (a) { if (a.s < 0) throw new Error("square root of a negative value"); return a.s === 0 ? ZERO : { s: 1, l: a.l / 2 }; },
+          exp: function (a) { var x = real(a); return { s: 1, l: x / LN2 }; }
+        };
+        FUNCS.lg = FUNCS.log2 = FUNCS.log;
+        function tokenize(src) {
+          var t = [], i = 0, s = src.replace(/√/g, " sqrt ").replace(/·|×/g, "*").replace(/−/g, "-").replace(/\*\*/g, "^");
+          while (i < s.length) {
+            var c = s[i];
+            if (/\s/.test(c)) { i++; continue; }
+            var m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i));
+            if (m && /\d|\./.test(c)) { t.push({ k: "num", v: parseFloat(m[0]) }); i += m[0].length; continue; }
+            m = /^[a-z][a-z0-9]*/i.exec(s.slice(i));
+            if (m) {
+              var w = m[0].toLowerCase();
+              if (w !== "n" && w !== "e" && !FUNCS[w]) {
+                // split glued words like "nlogn" / "nlog" into n + log...
+                var k = 0, parts = [];
+                while (k < w.length) {
+                  var hit = null;
+                  ["log10", "log2", "log", "lg", "ln", "sqrt", "exp", "n", "e"].some(function (f) { if (w.substr(k, f.length) === f) { hit = f; return true; } return false; });
+                  if (!hit) throw new Error("unknown word \"" + m[0] + "\" (use n, e, log, ln, log10, sqrt, exp, !)");
+                  parts.push(hit); k += hit.length;
+                }
+                parts.forEach(function (p) { t.push({ k: "id", v: p }); });
+              } else t.push({ k: "id", v: w });
+              i += m[0].length; continue;
+            }
+            if ("+-*/^()!".indexOf(c) >= 0) { t.push({ k: c }); i++; continue; }
+            throw new Error("unexpected character \"" + c + "\"");
+          }
+          return t;
+        }
+        // AST nodes: {t:"num",v} {t:"n"} {t:"bin",op,a,b} {t:"neg",a} {t:"fn",f,a,p} {t:"fact",a}
+        function parse(src) {
+          var tk = tokenize(src), p = 0;
+          function peek() { return tk[p]; }
+          function eat(k) { var x = tk[p]; if (!x || x.k !== k) throw new Error("expected \"" + k + "\""); p++; return x; }
+          function startsPrimary(x) { return x && (x.k === "num" || x.k === "id" || x.k === "("); }
+          function expr() { var a = term(); while (peek() && (peek().k === "+" || peek().k === "-")) { var op = tk[p++].k; a = { t: "bin", op: op, a: a, b: term() }; } return a; }
+          function term() {
+            var a = unary();
+            for (;;) {
+              var x = peek();
+              if (x && (x.k === "*" || x.k === "/")) { p++; a = { t: "bin", op: x.k, a: a, b: unary() }; }
+              else if (startsPrimary(x)) a = { t: "bin", op: "*", a: a, b: power() };
+              else return a;
+            }
+          }
+          function unary() { if (peek() && peek().k === "-") { p++; return { t: "neg", a: unary() }; } return power(); }
+          function power() { var b = postfix(); if (peek() && peek().k === "^") { p++; return { t: "bin", op: "^", a: b, b: unary() }; } return b; }
+          function postfix() { var a = primary(); while (peek() && peek().k === "!") { p++; a = { t: "fact", a: a }; } return a; }
+          function primary() {
+            var x = peek();
+            if (!x) throw new Error("the formula ends too early");
+            if (x.k === "num") { p++; return { t: "num", v: x.v }; }
+            if (x.k === "(") { p++; var e = expr(); eat(")"); return e; }
+            if (x.k === "id") {
+              p++;
+              if (x.v === "n") return { t: "n" };
+              if (x.v === "e") return { t: "num", v: Math.E };
+              var pw = null;
+              if (peek() && peek().k === "^" && x.v !== "exp" && x.v !== "sqrt") { p++; pw = postfix(); } // log^9 n = (log n)^9
+              if (!peek()) throw new Error(x.v + " needs an argument");
+              var arg = peek().k === "(" ? (p++, (function () { var e2 = expr(); eat(")"); return e2; })()) : power();
+              return { t: "fn", f: x.v, a: arg, p: pw };
+            }
+            throw new Error("unexpected \"" + x.k + "\"");
+          }
+          var tree = expr();
+          if (p < tk.length) throw new Error("unexpected \"" + (tk[p].k === "num" ? tk[p].v : tk[p].k === "id" ? tk[p].v : tk[p].k) + "\"");
+          return tree;
+        }
+        // evaluate with n = 2^L, returning {s, l = log2|value|}
+        function evalAt(node, L) {
+          switch (node.t) {
+            case "num": return num(node.v);
+            case "n": return { s: 1, l: L };
+            case "neg": return neg(evalAt(node.a, L));
+            case "fact": { var x = real(evalAt(node.a, L)); if (x < 0) throw new Error("factorial of a negative value"); return { s: 1, l: lgamma(x + 1) / LN2 }; }
+            case "fn": { var r = FUNCS[node.f](evalAt(node.a, L)); return node.p ? pow(r, evalAt(node.p, L)) : r; }
+            case "bin": {
+              var a = evalAt(node.a, L), b = evalAt(node.b, L);
+              return node.op === "+" ? add(a, b) : node.op === "-" ? add(a, neg(b)) : node.op === "*" ? mul(a, b) : node.op === "/" ? div(a, b) : pow(a, b);
+            }
+          }
+          throw new Error("bad formula");
+        }
+        function key(v) { return v.s > 0 ? v.l : v.s === 0 ? -1e300 : -1e301; }
+        var CHECK = [1, 2, 3, 4, 5, 6, 8, 10, 16, 20, 32, 64, 128, 256, 512];
+        var PRECISE = 1e12; // log2 values above this lose the small differences
+        // fns: [{name, expr}] → race
+        function race(fns) {
+          var F = fns.map(function (f) { return { name: f.name, src: f.expr, ast: parse(f.expr) }; });
+          function k(f, L) { return key(evalAt(f.ast, L)); }
+          function order(L) { var ks = F.map(function (f) { return k(f, L); }); return F.map(function (_, i) { return i; }).sort(function (a, b) { return ks[a] - ks[b] || a - b; }); }
+          function cross(i, j, L0, L1) { // L where sign of k(i)-k(j) flips, by bisection
+            var d0 = k(F[i], L0) - k(F[j], L0);
+            for (var it = 0; it < 60; it++) { var m = (L0 + L1) / 2, dm = k(F[i], m) - k(F[j], m); if ((dm > 0) === (d0 > 0)) { L0 = m; d0 = dm; } else L1 = m; }
+            return (L0 + L1) / 2;
+          }
+          var steps = [], prev = null;
+          CHECK.forEach(function (L, idx) {
+            var vals = F.map(function (f) { return evalAt(f.ast, L); }), ord = order(L), over = [];
+            if (prev) {
+              for (var i = 0; i < F.length; i++) for (var j = 0; j < F.length; j++) {
+                if (i === j) continue;
+                var bi = prev.ord.indexOf(i) < prev.ord.indexOf(j), ai = ord.indexOf(i) < ord.indexOf(j);
+                var kp = k(F[i], prev.L) - k(F[j], prev.L), kc = k(F[i], L) - k(F[j], L);
+                if (bi && !ai && kp < 0 && kc > 0) over.push({ up: i, down: j, at: cross(i, j, prev.L, L) });
+              }
+            }
+            prev = { L: L, ord: ord };
+            steps.push({ L: L, vals: vals, ord: ord, over: over });
+          });
+          // final classes: adjacent pairs Θ-same? judged on the two largest checkpoints where values are still precise
+          var last = steps[steps.length - 1], rel = [];
+          for (var q = 0; q + 1 < last.ord.length; q++) {
+            var a = last.ord[q], b = last.ord[q + 1];
+            var pts = CHECK.filter(function (L) { var x = k(F[a], L), y = k(F[b], L); return isFinite(x) && isFinite(y) && Math.abs(x) < PRECISE && Math.abs(y) < PRECISE && L >= 16; });
+            var r = { a: a, b: b, rel: "<", note: "" };
+            if (pts.length >= 2) {
+              var L1 = pts[pts.length - 2], L2 = pts[pts.length - 1];
+              var d1 = k(F[b], L1) - k(F[a], L1), d2 = k(F[b], L2) - k(F[a], L2);
+              if (Math.abs(d2 - d1) < 0.01 && Math.abs(d2) < 64) { r.rel = "≍"; r.ratio = Math.pow(2, d2); }
+              else if (d2 < d1 && d2 < 4 * (d1 - d2)) r.note = "the gap is closing fast at n = 2^512 — these two may swap later; settle it with logs";
+            } else r.note = "too large to separate numerically — compare the logs by hand";
+            rel.push(r);
+          }
+          return { F: F, steps: steps, rel: rel };
+        }
+        function fmtNum(x) { if (x === 0) return "0"; var a = Math.abs(x); if (a >= 1e-3 && a < 1e6) return String(+x.toPrecision(4)); return x.toExponential(2).replace("e+", " × 10^").replace("e-", " × 10^-"); }
+        function fmtVal(v) {
+          if (v.s === 0) return "0";
+          if (v.l === Infinity) return "∞ (too big)";
+          if (v.l < 19.9 && v.l > -10) return fmtNum(real(v));
+          var d = v.l * Math.log10(2), sg = v.s < 0 ? "−" : "";
+          if (d < 1e6) return sg + "≈ 10^" + (d < 1000 ? d.toFixed(1) : Math.round(d).toLocaleString("en-IN"));
+          return sg + "≈ 2^(" + v.l.toExponential(2).replace("e+", "×10^") + ")";
+        }
+        function fmtN(L) { return L <= 20 ? String(Math.round(Math.pow(2, L)).toLocaleString("en-IN")) : "2^" + L; }
+        function fmtCross(L) { return L < 40 ? "n ≈ " + Math.round(Math.pow(2, L)).toLocaleString("en-IN") : "n ≈ 2^" + L.toFixed(1); }
+        // ENGINE END
+
+        var api = { parse: parse, evalAt: evalAt, race: race, real: real, fmtVal: fmtVal, fmtCross: fmtCross };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero: five curves, n = 1..16, y clipped at 260 ----
+          (function () {
+            var W = 680, H = 300, x0 = 56, y0 = 262, xw = 560, yh = 240, ymax = 260;
+            var fs = [["log n", function (n) { return Math.log2(n); }], ["n", function (n) { return n; }], ["n log n", function (n) { return n * Math.log2(n); }], ["n²", function (n) { return n * n; }], ["2ⁿ", function (n) { return Math.pow(2, n); }]];
+            var g = '<line class="gr-axis" x1="' + x0 + '" y1="' + y0 + '" x2="' + (x0 + xw) + '" y2="' + y0 + '"/><line class="gr-axis" x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + (y0 - yh) + '"/>';
+            [4, 8, 12, 16].forEach(function (n) { var x = x0 + (n - 1) / 15 * xw; g += '<line class="gr-grid" x1="' + x + '" y1="' + y0 + '" x2="' + x + '" y2="' + (y0 - yh) + '"/><text class="gr-small" x="' + x + '" y="' + (y0 + 18) + '" text-anchor="middle">n = ' + n + "</text>"; });
+            [100, 200].forEach(function (v) { var y = y0 - v / ymax * yh; g += '<line class="gr-grid" x1="' + x0 + '" y1="' + y + '" x2="' + (x0 + xw) + '" y2="' + y + '"/><text class="gr-small" x="' + (x0 - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + v + "</text>"; });
+            fs.forEach(function (f, i) {
+              var d = "", lx = 0, ly = 0;
+              for (var n = 1; n <= 16.001; n += 0.05) {
+                var v = f[1](n); if (v > ymax) { v = ymax; }
+                var x = x0 + (n - 1) / 15 * xw, y = y0 - v / ymax * yh;
+                d += (d ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); lx = x; ly = y;
+                if (v >= ymax) break;
+              }
+              g += '<path class="gr-c c' + i + '" pathLength="1" d="' + d + '"/>';
+              var tx = Math.min(lx + 8, W - 60), ty = ly <= y0 - yh + 2 ? y0 - yh - 6 : i === 0 ? ly + 14 : ly - 8;
+              g += '<text class="gr-lab c' + i + '" x="' + tx + '" y="' + ty + '">' + f[0] + "</text>";
+            });
+            $("gr-hero").innerHTML += g;
+          })();
+
+          var PRE = [
+            ["GATE 2021: 10ⁿ, n^log n, n^√n", "f1 = 10^n\nf2 = n^(log n)\nf3 = n^(sqrt n)"],
+            ["GATE 2011: 2ⁿ, n^1.5, n log n, n^log n", "f1 = 2^n\nf2 = n^(3/2)\nf3 = n log n\nf4 = n^(log n)"],
+            ["GATE 2017: 10, √n, n, log n, 100/n", "10\nsqrt n\nn\nlog n\n100/n"],
+            ["GATE IT 2008: five functions A–E", "A = n^(1/3)\nB = e^n\nC = n^(7/4)\nD = n log^9 n\nE = 1.0000001^n"],
+            ["GATE 2001: n² log n vs n(log n)¹⁰", "f = n^2 log n\ng = n (log n)^10"],
+            ["GATE 2010: 0.0001n² vs 10 n log₁₀ n", "A = 0.0001 n^2\nB = 10 n log10 n"],
+            ["GATE 2000: 3n^√n, 2^(√n log n), n!", "f = 3 n^(sqrt n)\ng = 2^(sqrt n * log n)\nh = n!"],
+            ["GATE 2026: n^⅓, log n, log n!, 2^log n", "n^(1/3)\nlog n\nlog(n!)\n2^(log n)"],
+            ["Ladder: log n … n!", "log n\nsqrt n\nn log n\nn^2\n2^n\nn!"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("gr-pre").appendChild(o); });
+
+          var S = null, st;
+          function load() {
+            $("gr-err").textContent = "";
+            try {
+              var lines = $("gr-in").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+              if (lines.length < 2 || lines.length > 6) throw new Error("give 2 to 6 functions, one per line");
+              var fns = lines.map(function (ln, i) {
+                var m = /^([A-Za-z][A-Za-z0-9_]{0,5})\s*=\s*(.+)$/.exec(ln);
+                return m ? { name: m[1], expr: m[2] } : { name: ln.length <= 14 ? ln : "f" + (i + 1), expr: ln };
+              });
+              fns.forEach(function (f) { try { parse(f.expr); } catch (e) { throw new Error(f.name + ": " + e.message); } });
+              S = race(fns);
+              S.steps.forEach(function (s0) { s0.vals.forEach(function (v) { if (v.l !== v.l) throw new Error("a value could not be computed (check the formula)"); }); });
+            } catch (e) { S = null; $("gr-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function nm(i) { return esc(S.F[i].name); }
+          function metric(v, deep) { if (v.s <= 0) return 0; if (v.l === Infinity) return Infinity; var m = Math.log2(1 + Math.max(0, v.l)); return deep ? Math.log2(1 + m) : m; }
+          function render(k) {
+            if (!S) { $("gr-n").innerHTML = ""; $("gr-bars").innerHTML = ""; $("gr-log").innerHTML = "Fix the functions above, then press <b>Start the race</b>."; return; }
+            if (k === 0) {
+              $("gr-n").innerHTML = "<span>Ready:</span> <b>" + S.F.length + " functions</b>";
+              $("gr-bars").innerHTML = S.F.map(function (f) { return '<div class="gr-bar"><div class="gr-name">' + esc(f.name) + '</div><div class="gr-track"><div class="gr-fill" style="width:0"></div><span class="gr-val">' + esc(f.src) + "</span></div></div>"; }).join("");
+              $("gr-log").innerHTML = "Press <b>Step ▸</b> or <b>▶ Play</b>. Each step makes n = 2, 4, 8, 16, 32, 64, 256, 1024, 2<sup>16</sup>, 2<sup>20</sup>, 2<sup>32</sup> … 2<sup>512</sup> and re-ranks the functions.";
+              return;
+            }
+            var s = S.steps[k - 1], deep = s.vals.some(function (v) { return v.s > 0 && v.l > 1e9; }), ms = s.vals.map(function (v) { return metric(v, deep); }), finite = ms.filter(isFinite), mx = Math.max.apply(null, finite.concat([1]));
+            var upSet = {}; s.over.forEach(function (o) { upSet[o.up] = 1; });
+            $("gr-n").innerHTML = "<span>n =</span> <b>" + esc(fmtN(s.L)) + "</b>" + (s.L > 20 ? "<span>(log₂ n = " + s.L + ")</span>" : "") + '<span class="gr-scale">bar scale: ' + (deep ? "log log log — some values are astronomically large" : "log log") + "</span>";
+            var rows = s.ord.slice().reverse();
+            $("gr-bars").innerHTML = rows.map(function (i, r) {
+              var w = isFinite(ms[i]) ? Math.max(1.5, ms[i] / mx * 100) : 100;
+              return '<div class="gr-bar"><div class="gr-name">' + nm(i) + '</div><div class="gr-track"><div class="gr-fill' + (r === 0 ? " top" : upSet[i] ? " up" : "") + '" style="width:' + w.toFixed(1) + '%"></div><span class="gr-val">' + esc(fmtVal(s.vals[i])) + "</span></div></div>";
+            }).join("");
+            var msg = "<b>n = " + esc(fmtN(s.L)) + ":</b> " + s.ord.map(nm).join(" &lt; ") + ".";
+            if (s.over.length) msg += "<br>" + s.over.map(function (o) { return "↑ <b>" + nm(o.up) + "</b> overtook " + nm(o.down) + " near " + esc(fmtCross(o.at)) + "."; }).join("<br>");
+            else if (k > 1) msg += " No change in order since the last step.";
+            if (k === S.steps.length) {
+              var line = nm(s.ord[0]);
+              S.rel.forEach(function (r) { line += '<span class="rel">' + (r.rel === "≍" ? "≍" : "&lt;") + "</span>" + nm(r.b); });
+              var notes = S.rel.filter(function (r) { return r.rel === "≍" || r.note; }).map(function (r) {
+                return "<li>" + nm(r.a) + " vs " + nm(r.b) + ": " + (r.rel === "≍" ? "same growth rate (Θ) — " + (r.ratio >= 1 ? nm(r.b) + " / " + nm(r.a) + " ≈ " + esc(fmtNum(r.ratio)) : nm(r.a) + " / " + nm(r.b) + " ≈ " + esc(fmtNum(1 / r.ratio))) + ", a constant" : esc(r.note)) + "</li>";
+              }).join("");
+              msg += '<br><br><b>Final ranking as n → ∞</b> (judged at n = 2<sup>512</sup>; ≍ = same Θ class):<div class="gr-rank">' + line + "</div>" + (notes ? '<ul class="gr-notes">' + notes + "</ul>" : "") +
+                "Bars use log scales. A crossover beyond 2<sup>512</sup> (like n vs (log n)<sup>200</sup>) can't be seen here — that is what the ladder and the log trick are for.";
+            }
+            $("gr-log").innerHTML = msg;
+          }
+          st = new CS.Stepper($("gr-step"), { total: function () { return S ? S.steps.length : 0; }, render: render, speed: 1000 });
+          $("gr-pre").addEventListener("change", function () { $("gr-in").value = PRE[+this.value][1]; load(); });
+          $("gr-go").addEventListener("click", load);
+          $("gr-in").value = PRE[0][1]; load();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

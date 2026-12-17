@@ -567,8 +567,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "growth-rate-ranking",
    "title": "Growth-Rate Ranking",
-   "summary": "",
-   "built": false
+   "summary": "Race your own functions from n = 2 to n = 2^512, see who overtakes whom and where, and settle every GATE ordering question with the log trick.",
+   "built": true
   },
   {
    "subject": "algo",
