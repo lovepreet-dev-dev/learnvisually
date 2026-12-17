@@ -118,6 +118,7 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - Gotcha: `CS.Stepper` renders once in its constructor — create it only after the data its render() reads exists.
 
 - 2026-12-17 R12: ds/expression-trees committed (left uncommitted by a cut-off run); checked with node --check + headless Chrome only (Claude Browser denied this run — lab stepping, PYQ clicks and dark theme not checked interactively). Next: ds/bst-operations. Not pushed (no push-ok.txt).
+- 2026-12-17 R13: ds/bst-operations (search/insert/delete succ|pred/range stepper, 17 GATE PYQs incl. GATE 2015 successor Q from the ds1 notes) and ds/bst-counting (search-path range checker + insertion-order/Catalan counter, 11 GATE PYQs). Checked: node --check, engines in node vs notes and brute force (all GATE answers reproduced), Claude Browser (labs stepped, PYQ answer + solution, dark, 375 px no overflow, console clean). The BST PYQs already on tree-from-traversals / binary-tree-formulas / growth-rate / recurrences / indexing pages were not duplicated. Stopped at weekly 88 %. Next: ds/arrays-address-calculation. Not pushed (no push-ok.txt).
 ## Verified (and how)
 - Engine: node script compared `CSSched.run` with the notes' Python simulator on 21 notebook + GATE cases
   (Gantt + CT + RT identical); LRTF re-checked on GATE 2006 (avg TAT 13).
