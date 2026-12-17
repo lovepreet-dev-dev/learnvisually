@@ -588,8 +588,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "lcs",
    "title": "Longest Common Subsequence",
-   "summary": "",
-   "built": false
+   "summary": "Fill the LCS table cell by cell with arrows, trace an answer back, list every distinct LCS, and compare with the longest common substring.",
+   "built": true
   },
   {
    "subject": "algo",

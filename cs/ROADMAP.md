@@ -84,7 +84,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] algo/growth-rate-ranking — Growth-Rate Ranking (algo2) (cf61339)
 - [x] (9efa6d0) algo/floyd-warshall — Floyd–Warshall (algo2)
 - [x] algo/dynamic-programming-intro — Dynamic Programming (algo3)
-- [ ] algo/lcs — Longest Common Subsequence (algo3)
+- [x] algo/lcs — Longest Common Subsequence (algo3)
 - [ ] algo/matrix-chain — Matrix Chain Multiplication (algo3)
 - [ ] algo/minimum-spanning-tree — Minimum Spanning Tree (algo3)
 - [ ] algo/backtracking-branch-bound — Backtracking & Branch and Bound (algo4)
