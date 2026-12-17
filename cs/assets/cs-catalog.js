@@ -595,8 +595,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "matrix-chain",
    "title": "Matrix Chain Multiplication",
-   "summary": "",
-   "built": false
+   "summary": "Type the matrix sizes, fill the m and s tables diagonal by diagonal comparing every split k, and read off the cheapest bracketing.",
+   "built": true
   },
   {
    "subject": "algo",

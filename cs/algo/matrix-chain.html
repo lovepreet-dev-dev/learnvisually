@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matrix Chain Multiplication — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Matrix chain multiplication made visual: type the matrix sizes, fill the m and s tables diagonal by diagonal while every split k is compared, read off the cheapest bracketing and see how much it saves — with the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/matrix-chain.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Matrix Chain Multiplication — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Matrix chain multiplication made visual: type the matrix sizes, fill the m and s tables diagonal by diagonal while every split k is compared, read off the cheapest bracketing and see how much it saves — with the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/matrix-chain.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Matrix Chain Multiplication — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Matrix chain multiplication made visual: type the matrix sizes, fill the m and s tables diagonal by diagonal while every split k is compared, read off the cheapest bracketing and see how much it saves — with the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x3"></script>
+    <script defer src="../../cs/data/pyq/algo/matrix-chain.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .mc-m { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .mc-m.big { fill: var(--warm-soft); stroke: var(--warm); }
+      .mc-t { font: 700 14px var(--mono); }
+      .mc-s { font: 600 12px var(--mono); }
+      .mc-bad { fill: var(--danger); } .mc-good { fill: var(--ok); }
+      .mc-bar { fill: var(--danger); transform-origin: left; transform: scaleX(0); animation: mcGrow 1.2s ease .3s forwards; }
+      .mc-bar.ok { fill: var(--ok); animation-delay: 1.4s; }
+      @keyframes mcGrow { to { transform: scaleX(1); } }
+      @media (prefers-reduced-motion: reduce) { .mc-bar { animation: none; transform: none; } }
+      .mc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .mc-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .mc-row label.grow { flex: 1 1 260px; } .mc-row label.grow select, .mc-row label.grow input { flex: 1 1 200px; }
+      .mc-row select, .mc-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .mc-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .mc-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .mc-dims { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; font: 600 .9rem var(--mono); }
+      .mc-dims span { padding: 3px 9px; border-radius: 8px; background: var(--accent-soft); border: 1px solid var(--accent); }
+      .mc-dims span.on { background: var(--warm-soft); border-color: var(--warm); }
+      .mc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 10px 0; }
+      @media (max-width: 860px) { .mc-grid { grid-template-columns: minmax(0, 1fr); } }
+      .mc-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; }
+      .mc-cap { font-size: .85rem; color: var(--muted); margin: 0 0 6px; }
+      table.mc-tab { border-collapse: separate; border-spacing: 3px; margin: 0 auto; font: 600 .88rem var(--mono); }
+      table.mc-tab th { color: var(--muted); font-weight: 700; padding: 3px 6px; text-transform: none; white-space: nowrap; }
+      table.mc-tab td { min-width: 3.4em; text-align: center; padding: 5px 3px; border-radius: 6px; background: var(--surface-sunk); border: 1px solid transparent; white-space: nowrap; }
+      table.mc-tab td.na { background: transparent; }
+      table.mc-tab td.empty { color: var(--muted); }
+      table.mc-tab td.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+      table.mc-tab td.src { border-color: var(--warm); background: var(--warm-soft); }
+      table.mc-tab td.ans { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 22%, var(--surface)); }
+      table.mc-cand { border-collapse: collapse; margin: 8px 0; font: .9rem var(--mono); width: 100%; }
+      table.mc-cand td, table.mc-cand th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; text-transform: none; }
+      table.mc-cand tr.win td { color: var(--ok); font-weight: 700; }
+      .mc-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .mc-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+      .mc-stats b { display: block; font: 700 1.2rem var(--mono); overflow-wrap: anywhere; } .mc-stats small { color: var(--muted); }
+      .mc-paren { font: 700 1.05rem var(--mono); overflow-wrap: anywhere; margin: 8px 0; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="matrix-chain">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 12</div>
+        <h1>Matrix Chain Multiplication</h1>
+        <p class="page-lead">Multiplying a chain of matrices gives the same answer whatever brackets you use — but the work can differ by thousands of times. Dynamic programming finds the cheapest brackets before a single number is multiplied.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine packing a wedding order</h2>
+            <div class="cs-story">
+              <p>A sweet shop in Ludhiana must combine four big orders into one delivery plan. Combining two lists costs time proportional to their sizes, and the shop may combine them in any order — first and second, then the third; or second and third first; and so on. The final plan is the same every time.</p>
+              <p>One order of combining finishes before lunch; another keeps the staff busy till night. The owner doesn't want to try every order (there are dozens even for five lists), so she writes the cheapest cost for every small group of neighbouring lists in a table and builds bigger groups from smaller ones. That table is the <b>matrix-chain DP</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="mc-hero" viewBox="0 0 680 258" role="img" aria-labelledby="mc-hero-t">
+                <title id="mc-hero-t">A is 2 by 3, B is 3 by 4, C is 4 by 5. Computing (AB)C costs 24 plus 40 equals 64 multiplications; A(BC) costs 60 plus 30 equals 90. Same result, different work.</title>
+              </svg>
+              <figcaption>Multiplying a×b by b×c costs <b>a·b·c</b> scalar multiplications. Brackets don't change the answer (associative) — they change the cost. Here (AB)C = 64, A(BC) = 90.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-mc">
+            <h2>Lab — Find the cheapest bracketing</h2>
+            <p>Enter the dimension list p<sub>0</sub>, p<sub>1</sub>, …, p<sub>n</sub> (matrix A<sub>i</sub> is p<sub>i−1</sub> × p<sub>i</sub>; up to 7 matrices). The table is filled <b>diagonal by diagonal</b> — chains of length 2, then 3, … Each step fills one cell m[i][j] by trying every split k: cost = m[i][k] + m[k+1][j] + p<sub>i−1</sub>·p<sub>k</sub>·p<sub>j</sub>. The orange cells are the two halves of the winning split; s[i][j] remembers that k.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="mc-row">
+                <label class="grow">Example <select id="mc-pre"></select></label>
+              </div>
+              <div class="mc-row">
+                <label class="grow">Dimensions p <input type="text" id="mc-p" spellcheck="false" autocomplete="off" /></label>
+                <button type="button" id="mc-go" class="primary">Load</button>
+              </div>
+              <p class="mc-err" id="mc-err" aria-live="polite"></p>
+              <div class="mc-dims" id="mc-dims"></div>
+              <div id="mc-step"></div>
+              <div class="mc-grid">
+                <div class="mc-box"><p class="mc-cap">m[i][j] — cheapest cost of A<sub>i</sub>…A<sub>j</sub></p><div id="mc-m"></div></div>
+                <div class="mc-box"><p class="mc-cap">s[i][j] — best split k</p><div id="mc-s"></div></div>
+              </div>
+              <div id="mc-cands"></div>
+              <div class="mc-stats" id="mc-stats"></div>
+              <div class="cs-log" id="mc-log" aria-live="polite"></div>
+              <div class="mc-paren" id="mc-paren"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Cost of one product</h3><p>(a×b)·(b×c) gives an a×c matrix and needs a·b·c multiplications. 3×3 · 3×3 = 27; 2×4 · 4×2 = 16. The inner sizes must match.</p></div>
+              <div class="cs-idea"><h3>2 · Brackets change the cost, not the answer</h3><p>Matrix multiplication is <b>associative</b> ((AB)C = A(BC)) but <b>not commutative</b> (AB ≠ BA in general). So we may move brackets, never swap matrices.</p></div>
+              <div class="cs-idea"><h3>3 · Too many bracketings</h3><p>n matrices can be bracketed in Catalan(n−1) ways: 1, 1, 2, 5, 14, 42, 132 … — exponential growth. Trying all is hopeless for long chains.</p></div>
+              <div class="cs-idea"><h3>4 · The last multiplication</h3><p>Whatever the best bracketing is, its last step multiplies (A<sub>i</sub>…A<sub>k</sub>) by (A<sub>k+1</sub>…A<sub>j</sub>) for some k. Both halves must themselves be cheapest — optimal substructure.</p></div>
+              <div class="cs-idea"><h3>5 · The recurrence</h3><p>m[i][i] = 0. m[i][j] = min over i ≤ k &lt; j of m[i][k] + m[k+1][j] + p<sub>i−1</sub>·p<sub>k</sub>·p<sub>j</sub>. Store the winning k in s[i][j].</p></div>
+              <div class="cs-idea"><h3>6 · Order and cost</h3><p>Fill by chain length (diagonals). n(n−1)/2 cells, up to n−1 splits each → Θ(n³) time, Θ(n²) space. Rebuild the brackets from s recursively.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes (CLRS)</h3>
+            <div class="cs-story">
+              <p>Sizes 30×35, 35×15, 15×5, 5×10, 10×20 → p = 30, 35, 15, 5, 10, 20.</p>
+              <p>m[1][3] = min(m[1][1] + m[2][3] + 30·35·5, m[1][2] + m[3][3] + 30·15·5) = min(0 + 2625 + 5250, 15750 + 0 + 2250) = <b>7875</b>. m[1][5] = min(28125, 27250, <b>11875</b>, 15375) at k = 3, giving <b>((A1(A2A3))(A4A5))</b> with 11,875 multiplications.</p>
+              <p>Example 2 (p = 2, 25, 3, 16, 1, 1000 — the GATE 2018 chain): m[1][5] = <b>2173</b> at k = 4 → ((A1(A2(A3A4)))A5). Both are lab presets.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>The cost gap between bracketings can be thousands of times. Choosing the order first is cheap (n³ on tiny numbers) compared with the multiplications it saves.</div>
+              <div><b>Practical use</b>Chains of transformation matrices in graphics, chains of tensor products in machine learning, and — the same "best split of a range" DP — optimal binary search trees, polygon triangulation, and choosing the order to join database tables.</div>
+              <div><b>In a real system</b>NumPy's <code>np.linalg.multi_dot</code> and <code>np.einsum(..., optimize=True)</code> choose the multiplication order with this DP. Database optimizers (System R, PostgreSQL's standard planner) pick join orders with a DP over subsets of tables; PostgreSQL switches to a genetic search above <code>geqo_threshold</code> = 12 tables.</div>
+            </div>
+            <pre class="term" style="margin-top:12px;overflow-x:auto"><code>$ python3 -c "
+import numpy as np
+A,B,C=np.ones((10,100)),np.ones((100,5)),np.ones((5,50))
+print(np.linalg.multi_dot([A,B,C]).shape)"   # picks (AB)C by itself</code></pre>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Using the wrong p in the last term.</b> The split cost is p<sub>i−1</sub>·p<sub>k</sub>·p<sub>j</sub>. The notebook wrote 4000 for m[1][5] at k = 2 in Example 2; it is 2·3·1000 = <b>6000</b> (total 9198, not 7098) — the final answer 2173 at k = 4 is unchanged.</li>
+              <li><b>Thinking the DP multiplies the matrices.</b> It only chooses the brackets; the real multiplication happens afterwards in that order.</li>
+              <li><b>Swapping matrices.</b> Brackets may move; the order A1, A2, … may not (not commutative).</li>
+              <li><b>Filling row by row from the top.</b> m[1][4] needs m[2][4] (a lower row). Fill by chain length, or rows bottom-up.</li>
+              <li><b>Greedy "cheapest pair first".</b> Multiplying the currently cheapest pair is not always optimal — the DP compares every split.</li>
+              <li><b>Counting ways as 2ⁿ or n!.</b> The number of bracketings of n matrices is the Catalan number C<sub>n−1</sub> (5 matrices → 14).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>(a×b)(b×c): a·b·c multiplications, result a×c.</li>
+              <li>A<sub>i</sub> is p<sub>i−1</sub> × p<sub>i</sub>; m[i][i] = 0.</li>
+              <li>m[i][j] = min<sub>k</sub> m[i][k] + m[k+1][j] + p<sub>i−1</sub>p<sub>k</sub>p<sub>j</sub>; s[i][j] = best k.</li>
+              <li>Fill by chain length; Θ(n³) time, Θ(n²) space.</li>
+              <li>Bracketings of n matrices: Catalan C<sub>n−1</sub> = 1, 1, 2, 5, 14, 42 …</li>
+              <li>CLRS 30,35,15,5,10,20 → 11,875; 2,25,3,16,1,1000 → 2,173.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Matrices of sizes 30×35, 35×15, 15×5, 5×10, 10×20 are to be multiplied. What is the minimum number of scalar multiplications?","options":["15125","11875","7875","9375"],"answer":1,"solution":["p = 30, 35, 15, 5, 10, 20. The DP gives m[1][5] = min(28125, 27250, 11875, 15375) at k = 3.","Minimum <b>11,875</b> with ((A1(A2A3))(A4A5)). (15125 is the CLRS 6-matrix answer — a different chain.)"]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Matrices 10×20, 20×5, 5×30. What is the cheapest cost?","nat":[2500,2500],"solution":["(A1A2)A3 = 10·20·5 + 10·5·30 = 1000 + 1500 = <b>2500</b>.","A1(A2A3) = 20·5·30 + 10·20·30 = 3000 + 6000 = 9000."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"In how many different ways can a product of 5 matrices be fully parenthesized?","options":["5","14","24","42"],"answer":1,"solution":["The count is the Catalan number C<sub>n−1</sub> = C<sub>4</sub> = <b>14</b> (sequence 1, 1, 2, 5, 14, 42 …)."]},
+ {"exam":"Practice","label":"Practice","q":"What is the time complexity of the standard matrix-chain DP for n matrices?","options":["O(n²)","O(n³)","O(2ⁿ)","O(n log n)"],"answer":1,"solution":["About n²/2 cells, each trying up to n − 1 split points → <b>O(n³)</b>; space O(n²)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Matrix multiplication is:","options":["Commutative and associative","Associative but not commutative","Commutative but not associative","Neither"],"answer":1,"solution":["(AB)C = A(BC) always, but AB ≠ BA in general — <b>associative, not commutative</b>. That is why only the brackets can be chosen."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function mcm(p) {
+          var n = p.length - 1, m = [], s = [], ev = [], i, j, k;
+          for (i = 0; i <= n; i++) { m.push([]); s.push([]); for (j = 0; j <= n; j++) { m[i].push(null); s[i].push(null); } }
+          for (i = 1; i <= n; i++) m[i][i] = 0;
+          function snap(o) { o.m = m.map(function (r) { return r.slice(); }); o.s = s.map(function (r) { return r.slice(); }); ev.push(o); }
+          snap({ msg: "Diagonal m[i][i] = 0: a single matrix needs no multiplication. Now chains of length 2, then 3, … up to " + n + "." });
+          for (var L = 2; L <= n; L++) {
+            for (i = 1; i + L - 1 <= n; i++) {
+              j = i + L - 1;
+              var cands = [], best = Infinity, bk = -1;
+              for (k = i; k < j; k++) {
+                var c = m[i][k] + m[k + 1][j] + p[i - 1] * p[k] * p[j];
+                cands.push({ k: k, a: m[i][k], b: m[k + 1][j], t: p[i - 1] * p[k] * p[j], terms: [p[i - 1], p[k], p[j]], c: c });
+                if (c < best) { best = c; bk = k; }
+              }
+              m[i][j] = best; s[i][j] = bk;
+              snap({ i: i, j: j, L: L, k: bk, cands: cands, msg: "m[" + i + "][" + j + "] (A" + i + "…A" + j + ", length " + L + "): tried " + cands.length + " split" + (cands.length > 1 ? "s" : "") + " — the cheapest is k = " + bk + ": m[" + i + "][" + bk + "] + m[" + (bk + 1) + "][" + j + "] + " + p[i - 1] + "·" + p[bk] + "·" + p[j] + " = " + m[i][bk] + " + " + m[bk + 1][j] + " + " + p[i - 1] * p[bk] * p[j] + " = <b>" + best + "</b>." });
+            }
+          }
+          var paren = par(s, 1, n), pairs = [];
+          (function walk(i, j) { if (i === j) return; var q = s[i][j]; if (q === i && q + 1 === j) pairs.push("A" + i + "A" + j); walk(i, q); walk(q + 1, j); })(1, n);
+          var costs = allCosts(p), worst = Math.max.apply(null, costs), left = leftCost(p);
+          snap({ done: true, paren: paren, pairs: pairs, msg: "Done: minimum cost m[1][" + n + "] = <b>" + m[1][n] + "</b> with " + paren + ". Directly multiplied pairs: " + (pairs.join(", ") || "none") + ". Left to right would cost " + left + "; the worst of the " + costs.length + " bracketings costs " + worst + "." });
+          return { p: p, n: n, m: m, s: s, ev: ev, best: n >= 1 ? m[1][n] : 0, paren: paren, ways: costs.length, worst: worst, left: left, pairs: pairs };
+        }
+        function par(s, i, j) { return i === j ? "A" + i : "(" + par(s, i, s[i][j]) + par(s, s[i][j] + 1, j) + ")"; }
+        function leftCost(p) { var c = 0, r = p[0]; for (var k = 1; k + 1 < p.length; k++) c += r * p[k] * p[k + 1]; return c; }
+        function allCosts(p) { // cost of every bracketing (brute force, for comparison)
+          var memo = {};
+          function go(i, j) {
+            var key = i + "," + j; if (memo[key]) return memo[key];
+            if (i === j) return (memo[key] = [0]);
+            var out = [];
+            for (var k = i; k < j; k++) { var A = go(i, k), B = go(k + 1, j), t = p[i - 1] * p[k] * p[j]; A.forEach(function (a) { B.forEach(function (b) { out.push(a + b + t); }); }); }
+            return (memo[key] = out);
+          }
+          return go(1, p.length - 1);
+        }
+        // ENGINE END
+        var api = { mcm: mcm, allCosts: allCosts, leftCost: leftCost };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero ----
+          (function () {
+            var g = "";
+            function mat(x, y, w, h, lab, cls) { g += '<rect class="mc-m ' + (cls || "") + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6"/><text class="mc-t" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 5) + '" text-anchor="middle">' + lab + "</text>"; }
+            mat(40, 30, 36, 24, "A"); mat(84, 30, 42, 30, "B"); mat(134, 30, 52, 36, "C");
+            g += '<text class="mc-s" x="40" y="88">2×3</text><text class="mc-s" x="88" y="88">3×4</text><text class="mc-s" x="142" y="88">4×5</text>';
+            g += '<text class="mc-t" x="230" y="44">(AB)C:</text><text class="mc-s" x="300" y="44">2·3·4 = 24, then 2·4·5 = 40</text>';
+            g += '<rect class="mc-bar ok" x="230" y="56" width="' + (64 * 3.6) + '" height="16" rx="4"/><text class="mc-t mc-good" x="' + (238 + 64 * 3.6) + '" y="70">64</text>';
+            g += '<text class="mc-t" x="230" y="124">A(BC):</text><text class="mc-s" x="300" y="124">3·4·5 = 60, then 2·3·5 = 30</text>';
+            g += '<rect class="mc-bar" x="230" y="136" width="' + (90 * 3.6) + '" height="16" rx="4"/><text class="mc-t mc-bad" x="' + (238 + 90 * 3.6) + '" y="150">90</text>';
+            g += '<text class="mc-s" x="40" y="200">Same 2×5 answer either way.</text><text class="mc-s" x="40" y="222">With bigger matrices the gap grows to thousands of times,</text><text class="mc-s" x="40" y="242">so the DP picks the cheapest brackets first.</text>';
+            $("mc-hero").innerHTML += g;
+          })();
+
+          var PRE = [
+            ["Notes (CLRS): 30×35, 35×15, 15×5, 5×10, 10×20", "30 35 15 5 10 20"],
+            ["GATE 2018 / notes ex. 2: 2, 25, 3, 16, 1, 1000", "2 25 3 16 1 1000"],
+            ["GATE 2016: 10×5, 5×20, 20×10, 10×5", "10 5 20 10 5"],
+            ["GATE 2011: p=10, q=100, r=20, s=5, t=80", "10 100 20 5 80"],
+            ["Notes practice: 10×20, 20×5, 5×30", "10 20 5 30"],
+            ["CLRS 6 matrices: 30, 35, 15, 5, 10, 20, 25", "30 35 15 5 10 20 25"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("mc-pre").appendChild(o); });
+
+          var S = null, st;
+          function load() {
+            $("mc-err").textContent = "";
+            try {
+              var t = $("mc-p").value.trim().split(/[\s,×x]+/).filter(Boolean);
+              var p = t.map(function (x) { if (!/^\d+$/.test(x) || +x < 1) throw new Error("\"" + x + "\" is not a positive whole number"); return +x; });
+              if (p.length < 3) throw new Error("give at least 3 numbers (2 matrices)");
+              if (p.length > 8) throw new Error("use at most 8 numbers (7 matrices)");
+              S = mcm(p);
+            } catch (e) { S = null; $("mc-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function tbl(T, e, isS) {
+            var n = S.n, h = '<table class="mc-tab"><tr><th>i \\ j</th>';
+            for (var j = 1; j <= n; j++) h += "<th>" + j + "</th>";
+            h += "</tr>";
+            for (var i = 1; i <= n; i++) {
+              h += "<tr><th>" + i + "</th>";
+              for (j = 1; j <= n; j++) {
+                if (j < i || (isS && i === j)) { h += '<td class="na"></td>'; continue; }
+                var v = T[i][j], c = [];
+                if (v === null) c.push("empty");
+                if (!e.done && e.i === i && e.j === j) c.push("cur");
+                if (!e.done && e.i != null && !isS && ((i === e.i && j === e.k) || (i === e.k + 1 && j === e.j))) c.push("src");
+                if (e.done && i === 1 && j === n) c.push("ans");
+                h += '<td class="' + c.join(" ") + '">' + (v === null ? "·" : v) + "</td>";
+              }
+              h += "</tr>";
+            }
+            return h + "</table>";
+          }
+          function render(k) {
+            if (!S) { ["mc-m", "mc-s", "mc-cands", "mc-stats", "mc-paren", "mc-dims"].forEach(function (id) { $(id).innerHTML = ""; }); $("mc-log").innerHTML = "Fix the dimension list above, then press <b>Load</b>."; return; }
+            var e = S.ev[k];
+            var d = ""; for (var q = 1; q <= S.n; q++) d += '<span class="' + (e.i != null && !e.done && q >= e.i && q <= e.j ? "on" : "") + '">A' + q + " " + S.p[q - 1] + "×" + S.p[q] + "</span>";
+            $("mc-dims").innerHTML = d;
+            $("mc-m").innerHTML = tbl(e.m, e, false);
+            $("mc-s").innerHTML = tbl(e.s, e, true);
+            if (e.cands) {
+              var h = '<div class="cs-scroll"><table class="mc-cand"><tr><th>k</th><th>m[' + e.i + '][k] + m[k+1][' + e.j + '] + p·p·p</th><th>cost</th></tr>';
+              e.cands.forEach(function (c) { h += '<tr class="' + (c.k === e.k ? "win" : "") + '"><td>' + c.k + "</td><td>" + c.a + " + " + c.b + " + " + c.terms.join("·") + " (" + c.t + ")</td><td>" + c.c + (c.k === e.k ? " ✓" : "") + "</td></tr>"; });
+              $("mc-cands").innerHTML = h + "</table></div>";
+            } else $("mc-cands").innerHTML = "";
+            $("mc-stats").innerHTML = '<div><b>' + (e.done ? S.best : "…") + '</b><small>minimum cost</small></div><div><b>' + S.left + '</b><small>left-to-right cost</small></div><div><b>' + S.worst + '</b><small>worst bracketing</small></div><div><b>' + S.ways + '</b><small>bracketings (Catalan)</small></div>';
+            $("mc-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+            $("mc-paren").innerHTML = e.done ? "Best order: " + esc(S.paren) : "";
+          }
+          st = new CS.Stepper($("mc-step"), { total: function () { return S ? S.ev.length - 1 : 0; }, render: render, speed: 900 });
+          $("mc-pre").addEventListener("change", function () { $("mc-p").value = PRE[+this.value][1]; load(); });
+          $("mc-go").addEventListener("click", load);
+          $("mc-p").addEventListener("keydown", function (ev) { if (ev.key === "Enter") load(); });
+          $("mc-p").value = PRE[0][1]; load();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
