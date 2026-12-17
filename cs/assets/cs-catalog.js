@@ -668,8 +668,8 @@ window.CSCatalog = {
    "subject": "ds",
    "slug": "expression-trees",
    "title": "Expression Trees",
-   "summary": "",
-   "built": false
+   "summary": "Infix to postfix with an operator stack, the expression tree, one-stack evaluation, prefix/postfix and register labels; 9 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "ds",
