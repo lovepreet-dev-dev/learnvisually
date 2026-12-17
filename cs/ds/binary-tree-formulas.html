@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Binary Tree Formulas — Data Structures | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Binary tree counting formulas made visual: tallest and shortest trees for n nodes, nodes for a height h, leaves = two-child nodes + 1, and array storage with 2i / 2i+1 indices — on trees you type, with all the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/ds/binary-tree-formulas.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Binary Tree Formulas — Data Structures | Learn Visually" />
+    <meta property="og:description" content="Binary tree counting formulas made visual: tallest and shortest trees for n nodes, nodes for a height h, leaves = two-child nodes + 1, and array storage with 2i / 2i+1 indices — on trees you type, with all the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/ds/binary-tree-formulas.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Binary Tree Formulas — Data Structures | Learn Visually" />
+    <meta name="twitter:description" content="Binary tree counting formulas made visual: tallest and shortest trees for n nodes, nodes for a height h, leaves = two-child nodes + 1, and array storage with 2i / 2i+1 indices — on trees you type, with all the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y4"></script>
+    <script defer src="../../cs/assets/tree-lab.js?v=20261217a"></script>
+    <script defer src="../../cs/data/pyq/ds/binary-tree-formulas.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .tl-e { stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n.n0 { fill: color-mix(in srgb, var(--ok) 24%, var(--surface)); stroke: var(--ok); }
+      .tl-n.n1 { fill: color-mix(in srgb, var(--warm) 26%, var(--surface)); stroke: var(--warm); }
+      .tl-n.n2 { fill: var(--accent-soft); stroke: var(--accent); }
+      .tl-n.cur { stroke: var(--danger); stroke-width: 4; }
+      .tl-v { font: 700 14px var(--mono); }
+      .tl-s { font: 700 10.5px var(--mono); fill: var(--accent) !important; }
+      .bf-cell { fill: var(--surface); stroke: var(--line); }
+      .bf-cell.full { fill: var(--accent-soft); stroke: var(--accent); }
+      .bf-cell.now { fill: color-mix(in srgb, var(--danger) 25%, var(--surface)); stroke: var(--danger); stroke-width: 2.5; }
+      .bf-grow { transform-origin: bottom; transform-box: fill-box; animation: bfGrow 2.8s ease-in-out infinite alternate; }
+      @keyframes bfGrow { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+      @media (prefers-reduced-motion: reduce) { .bf-grow { animation: none; } }
+      .bf-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .bf-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .bf-row label.grow { flex: 1 1 260px; } .bf-row label.grow select, .bf-row label.grow input[type="text"] { flex: 1 1 200px; }
+      .bf-row select, .bf-row input[type="text"], .bf-row input[type="number"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .bf-row input[type="number"] { width: 5em; }
+      .bf-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .bf-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .bf-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .bf-box svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+      .bf-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+      .bf-two h4 { margin: 4px 0; font-size: .95rem; }
+      .bf-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .bf-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 84px; }
+      .bf-stats b { display: block; font: 700 1.1rem var(--mono); } .bf-stats small { color: var(--muted); }
+      .bf-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--muted); }
+      .bf-tab { border-collapse: collapse; font: .9rem var(--mono); margin: 8px 0; }
+      .bf-tab th, .bf-tab td { border: 1px solid var(--line); padding: 4px 10px; text-align: center; }
+      .bf-tab th { background: var(--accent-soft); }
+      .pyq-card { min-width: 0; } .pyq-q pre { overflow-x: auto; max-width: 100%; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="ds" data-cs-slug="binary-tree-formulas">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Data Structures · Topic 2</div>
+        <h1>Binary Tree Formulas</h1>
+        <p class="page-lead">How tall can a binary tree with n nodes get, and how short? How many nodes fit in height h? Why does every binary tree have exactly one more leaf than two-child nodes? Four formulas, one handshake trick and an array layout answer most GATE tree-counting questions.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a knock-out cricket tournament</h2>
+            <div class="cs-story">
+              <p>An inter-college tournament has 16 teams in a knock-out bracket. Every match is a node with two incoming winners; the final is the root. How many matches are played? Each match knocks out exactly one team, and 15 teams must go out — so <b>15 matches</b>, one fewer than the 16 teams (leaves). That is "leaves = two-child nodes + 1", in cricket.</p>
+              <p>How many rounds? A perfectly balanced bracket needs only 4 (height log<sub>2</sub> 16). A "king of the hill" format where the champion plays every challenger one by one needs 15 rounds — the same 16 teams, but a chain. Same number of nodes, very different heights: that gap is what search trees try to avoid.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="bf-hero" viewBox="0 0 680 240" role="img" aria-labelledby="bf-hero-t">
+                <title id="bf-hero-t">Left: a perfect binary tree of height 2 with 7 nodes. Right: a chain of 3 nodes, also height 2. Below: the bars for 1, 2, 4 nodes per level adding to 7.</title>
+              </svg>
+              <figcaption>Height 2 holds at most 1 + 2 + 4 = 7 nodes (perfect tree) and at least 3 (a chain). Each level can hold twice as many nodes as the one above it.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-array">
+            <h2>Lab 1 — Your binary tree: counts and array storage</h2>
+            <p>Type a binary tree like <code>A(B(D,E),C(,F))</code> (empty slot = missing child). The lab colours nodes by their number of children (n<sub>0</sub> green, n<sub>1</sub> orange, n<sub>2</sub> blue) and checks <b>n<sub>0</sub> = n<sub>2</sub> + 1</b>. Then step through it in level order, storing each node at array index i, its left child at 2i and right child at 2i + 1 (root at 1). Skewed trees need huge arrays — watch the size.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="bf-row"><label class="grow">Example <select id="bf-pre"></select></label></div>
+              <div class="bf-row"><label class="grow">Tree <input type="text" id="bf-in" spellcheck="false" /></label><button type="button" id="bf-go" class="primary">Load</button></div>
+              <p class="bf-err" id="bf-err" aria-live="polite"></p>
+              <div id="bf-step"></div>
+              <div class="bf-box"><svg id="bf-svg" viewBox="0 0 640 260" role="img" aria-label="Your binary tree with array indices"></svg></div>
+              <div class="bf-legend"><span>green = leaf (n<sub>0</sub>)</span><span>orange = one child (n<sub>1</sub>)</span><span>blue = two children (n<sub>2</sub>)</span><span>small number = array index</span></div>
+              <div class="bf-box"><svg id="bf-arr" viewBox="0 0 640 70" role="img" aria-label="The array X with each node at its index"></svg></div>
+              <div class="bf-stats" id="bf-stats"></div>
+              <div class="cs-log" id="bf-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-shape">
+            <h2>Lab 2 — Tallest and shortest trees</h2>
+            <p>Choose a number of nodes n (or a height h). The lab draws the shortest possible binary tree (complete) and the tallest (a chain), and evaluates the four formulas with your number.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="bf-row"><label>Nodes n <input type="number" id="sh-n" min="1" max="31" value="15" /></label><label>Height h <input type="number" id="sh-h" min="0" max="5" value="5" /></label><button type="button" id="sh-go" class="primary">Show</button></div>
+              <div class="bf-two">
+                <div><h4 id="sh-t1">Shortest</h4><div class="bf-box"><svg id="sh-min" viewBox="0 0 320 200" role="img" aria-label="Shortest binary tree with n nodes"></svg></div></div>
+                <div><h4 id="sh-t2">Tallest</h4><div class="bf-box"><svg id="sh-max" viewBox="0 0 320 200" role="img" aria-label="Tallest binary tree with n nodes"></svg></div></div>
+              </div>
+              <div class="cs-scroll" id="sh-tab"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Most nodes for height h</h3><p>Fill every level: 1 + 2 + 4 + … + 2<sup>h</sup> = <b>2<sup>h+1</sup> − 1</b> (a perfect tree). Height 5 → 63 nodes.</p></div>
+              <div class="cs-idea"><h3>2 · Fewest nodes for height h</h3><p>One node per level — a chain (skewed tree): <b>h + 1</b> nodes. Height 5 → 6 nodes.</p></div>
+              <div class="cs-idea"><h3>3 · Height range for n nodes</h3><p>Shortest: complete tree, <b>⌊log<sub>2</sub> n⌋</b> (= ⌈log<sub>2</sub>(n + 1)⌉ − 1). Tallest: chain, <b>n − 1</b>. 15 nodes → between 3 and 14.</p></div>
+              <div class="cs-idea"><h3>4 · Leaves = two-child nodes + 1</h3><p>Edges = n − 1 = n<sub>1</sub> + 2n<sub>2</sub>, and n = n<sub>0</sub> + n<sub>1</sub> + n<sub>2</sub>. Subtract: <b>n<sub>0</sub> = n<sub>2</sub> + 1</b>, no matter how many one-child nodes there are.</p></div>
+              <div class="cs-idea"><h3>5 · Kinds of binary tree</h3><p><b>Full/strict:</b> 0 or 2 children → n = 2I + 1. <b>Perfect:</b> all leaves on one level. <b>Complete:</b> all levels full except the last, filled from the left. <b>Skewed:</b> a chain.</p></div>
+              <div class="cs-idea"><h3>6 · Array storage</h3><p>Root at 1, children of i at 2i and 2i + 1, parent at ⌊i/2⌋ (0-based: 2i + 1, 2i + 2, parent ⌊(i − 1)/2⌋, level ⌊log<sub>2</sub>(i + 1)⌋). Perfect for complete trees (heaps); a skewed tree of n nodes needs 2<sup>n</sup> − 1 cells.</p></div>
+              <div class="cs-idea"><h3>7 · Recursion reads the formulas</h3><p>height(t) = 1 + max(height(L), height(R)) with height(empty) = −1; leaves(t) = leaves(L) + leaves(R) (1 for a leaf); size(t) = 1 + size(L) + size(R). Each is one O(n) pass.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked examples — from the notes</h3>
+            <div class="cs-story">
+              <p><b>GATE 2015:</b> 15 nodes → minimum height 3 (2<sup>4</sup> − 1 = 15 fills four levels), maximum 14 (a chain). Height 5 → at most 63, at least 6 nodes. <b>Capgemini:</b> height 6 → at most 2<sup>7</sup> − 1 = 127 nodes.</p>
+              <p><b>GATE 2005 (|L − R| ≤ 2 at every node):</b> minimum nodes for height h is 2<sup>h−1</sup> + 1 — checked by search for h = 1…5: 2, 3, 5, 9, 17.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>The height decides the cost: search, insert and delete in a tree all walk one root-to-leaf path. Knowing that n nodes can be packed into ⌊log<sub>2</sub> n⌋ levels — or stretched to n − 1 — tells you the best and worst case of every tree algorithm.</div>
+              <div><b>Practical use</b>Sizing arrays for heaps, estimating index depth in databases, tournament brackets, binary decision trees (each question halves the options), Huffman and prefix codes.</div>
+              <div><b>In a real system</b>Priority queues in the Linux kernel, Java's <code>PriorityQueue</code> and Python's <code>heapq</code> store a complete binary tree in a plain array using exactly the 2i + 1 / 2i + 2 rule. Balanced trees (red-black in the Linux scheduler and C++ <code>std::map</code>) keep height ≤ 2 log<sub>2</sub>(n + 1).</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Height in nodes vs edges.</b> GATE counts edges (single node = 0). With nodes, every formula shifts by one (max nodes 2<sup>h</sup> − 1).</li>
+              <li><b>Thinking one-child nodes change n<sub>0</sub> = n<sub>2</sub> + 1.</b> They don't — GATE 2015 asked exactly this (20 leaves → 19, not "any number").</li>
+              <li><b>Using the array scheme for any tree.</b> It only saves space for complete trees; a right chain of n nodes reaches index 2<sup>n</sup> − 1.</li>
+              <li><b>Mixing 0-based and 1-based parent formulas.</b> 1-based: parent ⌊i/2⌋; 0-based: ⌊(i − 1)/2⌋ = ⌈i/2⌉ − 1.</li>
+              <li><b>"Complete" vs "full" vs "perfect".</b> Read the question's own definition — GATE 2019 calls a tree with every level full "full".</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Height h: max nodes 2<sup>h+1</sup> − 1, min nodes h + 1.</li>
+              <li>n nodes: min height ⌊log<sub>2</sub> n⌋, max height n − 1.</li>
+              <li>n<sub>0</sub> = n<sub>2</sub> + 1; full tree: n = 2I + 1.</li>
+              <li>Array (1-based): children 2i, 2i + 1, parent ⌊i/2⌋; skewed needs 2<sup>n</sup> − 1 cells.</li>
+              <li>Height/size/leaf counts are one recursive O(n) pass.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Placement test (from the notes)","q":"What is the maximum number of nodes in a binary tree of height 6 (height in edges)?","nat":[127,127],"solution":["2<sup>6+1</sup> − 1 = <b>127</b>."]},
+ {"exam":"Practice","label":"Practice","q":"A binary tree has 7 nodes with two children and 4 nodes with one child. How many nodes does it have in total?","nat":[19,19],"solution":["Leaves = 7 + 1 = 8. Total = 8 + 4 + 7 = <b>19</b>."]},
+ {"exam":"Practice","label":"Practice","q":"In a 1-based array heap, which index holds the parent of the node at index 13?","nat":[6,6],"solution":["⌊13/2⌋ = <b>6</b> (its children would be 26 and 27)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The minimum height of a binary tree with 1000 nodes is about:","options":["9","10","500","999"],"answer":0,"solution":["⌊log<sub>2</sub> 1000⌋ = <b>9</b> (2<sup>10</sup> − 1 = 1023 nodes fit in height 9)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS || !window.TreeLab) return setTimeout(start, 30);
+          var T = window.TreeLab, $ = function (id) { return document.getElementById(id); }, esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var g = "", P = [[150, 40], [90, 110], [210, 110], [60, 180], [120, 180], [180, 180], [240, 180]];
+            [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]].forEach(function (e) { g += '<line class="tl-e" x1="' + P[e[0]][0] + '" y1="' + P[e[0]][1] + '" x2="' + P[e[1]][0] + '" y2="' + P[e[1]][1] + '"/>'; });
+            P.forEach(function (p, i) { g += '<circle class="tl-n ' + (i ? (i > 2 ? "n0" : "n2") : "n2") + '" cx="' + p[0] + '" cy="' + p[1] + '" r="16"/>'; });
+            g += '<text class="tl-v" x="150" y="226" text-anchor="middle" style="font-size:12px">perfect: 7 nodes, height 2</text>';
+            var C = [[400, 40], [430, 110], [460, 180]];
+            g += '<line class="tl-e" x1="400" y1="40" x2="430" y2="110"/><line class="tl-e" x1="430" y1="110" x2="460" y2="180"/>';
+            C.forEach(function (p, i) { g += '<circle class="tl-n ' + (i < 2 ? "n1" : "n0") + '" cx="' + p[0] + '" cy="' + p[1] + '" r="16"/>'; });
+            g += '<text class="tl-v" x="430" y="226" text-anchor="middle" style="font-size:12px">chain: 3 nodes, height 2</text>';
+            [[1, 560], [2, 600], [4, 640]].forEach(function (b, i) { var h = b[0] * 35; g += '<rect class="bf-cell full bf-grow" style="animation-delay:' + i * 0.3 + 's" x="' + (b[1] - 14) + '" y="' + (190 - h) + '" width="28" height="' + h + '" rx="4"/><text class="tl-v" x="' + b[1] + '" y="208" text-anchor="middle" style="font-size:12px">' + b[0] + "</text>"; });
+            g += '<text class="tl-v" x="600" y="226" text-anchor="middle" style="font-size:12px">per level → 2^h</text>';
+            $("bf-hero").innerHTML = $("bf-hero").innerHTML + g;
+          })();
+
+          // ---- Lab 1 ----
+          var PRE = [
+            ["Notes: A(B(E,D),C(,G))", "A(B(E,D),C(,G))"],
+            ["GATE 2023 tree (foo)", "10(5(3,8),11(,13))"],
+            ["Complete tree of 10 nodes", "1(2(4(8,9),5(10)),3(6,7))"],
+            ["Right-skewed chain (worst array)", "A(,B(,C(,D(,E))))"],
+            ["Full tree (0 or 2 children)", "a(b(d,e(f,g)),c)"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("bf-pre").appendChild(o); });
+          var A = null, st;
+          function load() {
+            $("bf-err").textContent = "";
+            try {
+              var root = T.parse($("bf-in").value, true), idx = {}, order = [];
+              (function go(n, i) { if (!n) return; idx[n.id] = i; go(n.kids[0], 2 * i); go(n.kids[1], 2 * i + 1); })(root, 1);
+              order = T.level(root);
+              var maxI = 0; Object.keys(idx).forEach(function (k) { maxI = Math.max(maxI, idx[k]); });
+              if (maxI > 4096) throw new Error("this shape needs an array of " + maxI + " cells — too big to draw; try a shorter chain");
+              var cnt = [0, 0, 0]; T.walk(root, function (n) { cnt[T.kidsOf(n).length]++; });
+              A = { root: root, idx: idx, order: order, maxI: maxI, cnt: cnt, h: T.height(root) };
+            } catch (e) { A = null; $("bf-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!A) { $("bf-svg").innerHTML = ""; $("bf-arr").innerHTML = ""; $("bf-stats").innerHTML = ""; $("bf-log").innerHTML = "Fix the tree, then press <b>Load</b>."; return; }
+            var placed = A.order.slice(0, k), cls = {}, sub = {}, cur = k ? A.order[k - 1] : null;
+            T.walk(A.root, function (n) { cls[n.id] = "n" + T.kidsOf(n).length; });
+            placed.forEach(function (n) { sub[n.id] = A.idx[n.id]; });
+            if (cur) cls[cur.id] += " cur";
+            T.draw($("bf-svg"), A.root, { binary: true, cls: cls, sub: sub });
+            var N = A.maxI, cw = Math.max(26, Math.min(44, 620 / N)), W = Math.max(640, N * cw + 20), g = "", at = {};
+            placed.forEach(function (n) { at[A.idx[n.id]] = n; });
+            for (var i = 1; i <= N; i++) { var x = 10 + (i - 1) * cw, n = at[i]; g += '<rect class="bf-cell' + (n ? (n === cur ? " now" : " full") : "") + '" x="' + x.toFixed(1) + '" y="8" width="' + (cw - 2).toFixed(1) + '" height="30" rx="4"/><text class="tl-v" x="' + (x + cw / 2 - 1).toFixed(1) + '" y="28" text-anchor="middle" style="font-size:' + (cw < 32 ? 10 : 12) + 'px">' + (n ? esc(n.v) : "") + '</text><text class="tl-s" x="' + (x + cw / 2 - 1).toFixed(1) + '" y="54" text-anchor="middle">' + i + "</text>"; }
+            var svg = $("bf-arr"); svg.setAttribute("viewBox", "0 0 " + W + " 64"); svg.style.minWidth = Math.min(W, 1400) + "px"; svg.innerHTML = g;
+            var n = A.cnt[0] + A.cnt[1] + A.cnt[2];
+            $("bf-stats").innerHTML = '<div><b>' + n + '</b><small>nodes</small></div><div><b>' + A.cnt[0] + '</b><small>n₀ leaves</small></div><div><b>' + A.cnt[1] + '</b><small>n₁ one child</small></div><div><b>' + A.cnt[2] + '</b><small>n₂ two children</small></div><div><b>' + A.h + '</b><small>height</small></div><div><b>' + A.maxI + '</b><small>array size needed</small></div>';
+            if (!k) { $("bf-log").innerHTML = "n₀ = " + A.cnt[0] + " and n₂ + 1 = " + (A.cnt[2] + 1) + (A.cnt[0] === A.cnt[2] + 1 ? " ✓ — equal, as always." : "") + " Height " + A.h + ": this tree has " + n + " nodes, between the minimum " + (A.h + 1) + " and the maximum " + (Math.pow(2, A.h + 1) - 1) + " for that height. Press <b>Step ▸</b> to store it in an array."; return; }
+            var i2 = A.idx[cur.id], ks = [];
+            if (cur.kids[0]) ks.push("left child " + esc(cur.kids[0].v) + " → X[" + 2 * i2 + "]"); if (cur.kids[1]) ks.push("right child " + esc(cur.kids[1].v) + " → X[" + (2 * i2 + 1) + "]");
+            $("bf-log").innerHTML = "<b>Step " + k + ":</b> " + esc(cur.v) + " goes to <b>X[" + i2 + "]</b>" + (i2 > 1 ? " (parent at X[⌊" + i2 + "/2⌋] = X[" + Math.floor(i2 / 2) + "])" : " (the root)") + ". " + (ks.length ? ks.join(", ") + "." : "No children.") + (k === A.order.length ? " Done: " + n + " nodes need an array of <b>" + A.maxI + "</b> cells" + (A.maxI > n ? " — " + (A.maxI - n) + " cells stay empty because the tree is not complete." : " — no gaps, the tree is complete.") : "");
+          }
+          st = new CS.Stepper($("bf-step"), { total: function () { return A ? A.order.length : 0; }, render: render, speed: 900 });
+          $("bf-pre").addEventListener("change", function () { $("bf-in").value = PRE[+this.value][1]; load(); });
+          $("bf-go").addEventListener("click", load);
+          $("bf-in").addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+          $("bf-in").value = PRE[0][1]; load();
+
+          // ---- Lab 2 ----
+          function complete(n) { var nodes = []; for (var i = 1; i <= n; i++) nodes.push(T.node(String(i), [null, null])); for (i = 1; i <= n; i++) { if (2 * i <= n) nodes[i - 1].kids[0] = nodes[2 * i - 1]; if (2 * i + 1 <= n) nodes[i - 1].kids[1] = nodes[2 * i]; } return nodes[0]; }
+          function chain(n) { var r = null; for (var i = n; i >= 1; i--) r = T.node(String(i), [null, r]); return r; }
+          function shapes() {
+            var n = Math.max(1, Math.min(31, Math.round(+$("sh-n").value) || 1)), h = Math.max(0, Math.min(5, Math.round(+$("sh-h").value) || 0));
+            $("sh-n").value = n; $("sh-h").value = h;
+            var a = complete(n), b = chain(Math.min(n, 12));
+            T.draw($("sh-min"), a, { binary: true, r: 13, sy: 46, minW: 300, maxMin: 300 });
+            T.draw($("sh-max"), b, { binary: true, r: 13, sy: 30, minW: 300, maxMin: 300 });
+            $("sh-t1").textContent = "Shortest: complete tree, height " + Math.floor(Math.log2(n));
+            $("sh-t2").textContent = "Tallest: chain, height " + (n - 1) + (n > 12 ? " (first 12 nodes drawn)" : "");
+            $("sh-tab").innerHTML = '<table class="bf-tab"><tr><th>question</th><th>formula</th><th>your value</th></tr><tr><td>min height, n = ' + n + '</td><td>⌊log₂ n⌋</td><td>' + Math.floor(Math.log2(n)) + '</td></tr><tr><td>max height, n = ' + n + '</td><td>n − 1</td><td>' + (n - 1) + '</td></tr><tr><td>max nodes, h = ' + h + '</td><td>2<sup>h+1</sup> − 1</td><td>' + (Math.pow(2, h + 1) - 1) + '</td></tr><tr><td>min nodes, h = ' + h + '</td><td>h + 1</td><td>' + (h + 1) + '</td></tr><tr><td>array cells for a chain of n</td><td>2<sup>n</sup> − 1</td><td>' + (Math.pow(2, n) - 1).toLocaleString("en-IN") + '</td></tr></table>';
+          }
+          $("sh-go").addEventListener("click", shapes);
+          ["sh-n", "sh-h"].forEach(function (id) { $(id).addEventListener("change", shapes); });
+          shapes();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

@@ -647,8 +647,8 @@ window.CSCatalog = {
    "subject": "ds",
    "slug": "binary-tree-formulas",
    "title": "Binary Tree Formulas",
-   "summary": "",
-   "built": false
+   "summary": "Height/node bounds with tallest vs shortest shapes, n0 = n2 + 1 checked on your tree, 2i/2i+1 array storage stepper; 18 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "ds",
