@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counting BSTs &amp; Search Paths — Data Structures | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Is this a possible BST search sequence? Check it by narrowing an allowed range node by node. Then count BSTs: Catalan numbers, insertion orders that build the same tree, chains of height n − 1 — with every GATE question on search paths and counting." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/ds/bst-counting.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Counting BSTs &amp; Search Paths — Data Structures | Learn Visually" />
+    <meta property="og:description" content="Is this a possible BST search sequence? Check it by narrowing an allowed range node by node. Then count BSTs: Catalan numbers, insertion orders that build the same tree, chains of height n − 1 — with every GATE question on search paths and counting." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/ds/bst-counting.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Counting BSTs &amp; Search Paths — Data Structures | Learn Visually" />
+    <meta name="twitter:description" content="Is this a possible BST search sequence? Check it by narrowing an allowed range node by node. Then count BSTs: Catalan numbers, insertion orders that build the same tree, chains of height n − 1 — with every GATE question on search paths and counting." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/tree-lab.js?v=20261217a"></script>
+    <script defer src="../../cs/data/pyq/ds/bst-counting.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .tl-e { stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n.path { fill: var(--accent-soft); stroke: var(--accent); }
+      .tl-n.cur { fill: color-mix(in srgb, var(--warm) 34%, var(--surface)); stroke: var(--warm); stroke-width: 4; }
+      .tl-n.ok { fill: color-mix(in srgb, var(--ok) 38%, var(--surface)); stroke: var(--ok); stroke-width: 4; }
+      .tl-n.bad { fill: color-mix(in srgb, var(--danger) 30%, var(--surface)); stroke: var(--danger); stroke-width: 4; }
+      .tl-v { font: 700 14px var(--mono); }
+      .tl-s { font: 700 10.5px var(--mono); fill: var(--muted) !important; }
+      .bc-axis { stroke: var(--line-strong); stroke-width: 2; }
+      .bc-band { fill: color-mix(in srgb, var(--ok) 24%, transparent); stroke: var(--ok); stroke-width: 1.5; }
+      .bc-tick { stroke: var(--muted); stroke-width: 1.5; }
+      .bc-key { fill: var(--accent); }
+      .bc-dot { fill: var(--warm); } .bc-dot.bad { fill: var(--danger); } .bc-dot.ok { fill: var(--ok); }
+      .bc-small { font: 600 11px var(--mono); fill: var(--muted) !important; }
+      .bc-in { opacity: .35; animation: bcIn .7s ease both; }
+      @keyframes bcIn { from { opacity: 0; } to { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) { .bc-in { animation: none; } }
+      .bc-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .bc-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .bc-row label.grow { flex: 1 1 260px; } .bc-row label.grow select, .bc-row label.grow input { flex: 1 1 200px; }
+      .bc-row select, .bc-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .bc-row input.num { width: 5.5em; }
+      .bc-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .bc-row button.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+      .bc-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .bc-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .bc-box svg { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; }
+      .bc-out { font: 600 .92rem var(--mono); overflow-wrap: anywhere; line-height: 1.8; }
+      .pyq-card { min-width: 0; } .pyq-q pre { overflow-x: auto; max-width: 100%; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="ds" data-cs-slug="bst-counting">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Data Structures · Topic 7</div>
+        <h1>Counting BSTs &amp; Search Paths</h1>
+        <p class="page-lead">Two kinds of BST question show up again and again: "could the search really have visited these nodes in this order?" and "how many trees, or insertion orders, are there?" One idea answers the first — a range that keeps shrinking — and three small formulas answer the second.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine checking a "higher or lower" game</h2>
+            <div class="cs-story">
+              <p>Aarav thinks of a number from 1 to 100 and his sister Meera guesses: <b>50</b> — "lower"; <b>20</b> — "higher"; <b>60</b>…? Meera wouldn't say 60: "lower than 50" already ruled it out. Every answer shrinks the range of possible numbers, and any later guess outside that range shows the record is fake.</p>
+              <p>A BST search is exactly this game: each node visited is a guess, and "go left / go right" is "lower / higher". So to check a claimed search path, just carry the range along and see whether every node fits inside it.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <div class="bc-box" style="margin:0"><svg id="bc-hero" viewBox="0 0 640 150" role="img" aria-labelledby="bc-hero-t"><title id="bc-hero-t">Searching for 43: the allowed range starts as the whole number line and shrinks after each node visited, closing in on 43.</title></svg></div>
+              <figcaption>Search for 43 along 10 → 65 → 31 → 48 → 37 → 43: the allowed range (green band) shrinks around 43 after every node. A valid path never steps outside the band.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-path">
+            <h2>Lab 1 — Is this a possible search sequence?</h2>
+            <p>Type the key you search for and the nodes claimed to be visited, in order. Step through: each node must lie inside the allowed range; then the range is cut at that node, on the side away from the key.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="bc-row"><label class="grow">Example <select id="bc-pre"></select></label></div>
+              <div class="bc-row"><label>Search key <input type="text" class="num" id="bc-key" spellcheck="false" /></label><label class="grow">Nodes visited <input type="text" id="bc-seq" spellcheck="false" /></label><button type="button" id="bc-go" class="primary">Check</button></div>
+              <p class="bc-err" id="bc-err" aria-live="polite"></p>
+              <div id="bc-step"></div>
+              <div class="bc-box"><svg id="bc-line" viewBox="0 0 640 110" role="img" aria-label="Number line with the allowed range"></svg></div>
+              <div class="bc-box"><svg id="bc-svg" viewBox="0 0 640 260" role="img" aria-label="The search path drawn as a chain of left and right moves"></svg></div>
+              <div class="cs-log" id="bc-log" aria-live="polite"></div>
+              <div class="bc-out" id="bc-out"></div>
+            </div>
+          </section>
+
+          <section id="lab-count">
+            <h2>Lab 2 — Count trees and insertion orders</h2>
+            <p>Type an insertion order. The lab builds the BST, writes each node's subtree size beside it, and counts how many other insertion orders give the <b>very same tree</b>, how many different BST shapes n keys allow, and how many orders give a chain.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="bc-row"><label class="grow">Example <select id="bk-pre"></select></label></div>
+              <div class="bc-row"><label class="grow">Insert in this order <input type="text" id="bk-keys" spellcheck="false" /></label><button type="button" id="bk-go" class="primary">Count</button></div>
+              <p class="bc-err" id="bk-err" aria-live="polite"></p>
+              <div class="bc-box"><svg id="bk-svg" viewBox="0 0 640 260" role="img" aria-label="The BST with subtree sizes"></svg></div>
+              <div class="cs-log" id="bk-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · The range test</h3><p>Start with (−∞, +∞). Each node must lie inside. If the key is smaller, the search goes left: set high = node. If larger, it goes right: set low = node. One node outside → impossible sequence.</p></div>
+              <div class="cs-idea"><h3>2 · Two sorted streams</h3><p>On a search path for x, the nodes smaller than x appear in <b>increasing</b> order and the larger ones in <b>decreasing</b> order. So with a smaller and b larger keys, the number of possible paths is C(a + b, a).</p></div>
+              <div class="cs-idea"><h3>3 · How many BST shapes? Catalan</h3><p>Pick the k-th key as root: k − 1 keys go left, n − k go right. T(n) = Σ T(k − 1)·T(n − k) gives 1, 1, 2, 5, 14, 42, 132 … = C(2n, n)/(n + 1). Same count as binary-tree shapes.</p></div>
+              <div class="cs-idea"><h3>4 · One shape, one labelling</h3><p>Given a shape and n distinct keys, there is exactly <b>one</b> way to make it a BST: the inorder positions must get the keys in sorted order.</p></div>
+              <div class="cs-idea"><h3>5 · Orders that build the same tree</h3><p>A node must come before everything in its subtree; subtrees can interleave freely. Count = n! / (product of all subtree sizes). For 4 2 6 1 3 5 7: 7!/(7·3·3) = 80.</p></div>
+              <div class="cs-idea"><h3>6 · Chains and roots</h3><p>A chain (height n − 1) needs every key to be the current smallest or largest: 2<sup>n−1</sup> orders. The first key inserted is the root; if its right subtree holds p of 1…n, the root is n − p.</p></div>
+            </div>
+
+            <div class="cs-scroll" style="margin-top:18px">
+              <table class="cs-table">
+                <thead><tr><th>n</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+                <tbody>
+                  <tr><td>BST shapes (Catalan)</td><td>1</td><td>2</td><td>5</td><td>14</td><td>42</td><td>132</td><td>429</td></tr>
+                  <tr><td>Insertion orders (n!)</td><td>1</td><td>2</td><td>6</td><td>24</td><td>120</td><td>720</td><td>5040</td></tr>
+                  <tr><td>Orders giving a chain (2<sup>n−1</sup>)</td><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked examples — from the notes</h3>
+            <div class="cs-story">
+              <p><b>GATE IT 2008</b> (search for 273): in sequence I, at 285 the search must go left (273 &lt; 285), so everything after must be below 285 — but 376 follows. Only III survives the range test (Lab 1 examples).</p>
+              <p><b>GATE 2016</b>: 1…7 inserted to give height 6 = a chain → 2<sup>6</sup> = <b>64</b> orders. <b>GATE IT 2007</b>: 10, 20, 40, 50 below 60 and 70, 80, 90 above → C(7, 3) = <b>35</b>.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>The range test is how you <b>validate</b> a tree: checking only parent–child pairs misses errors deep inside. Counting tells you how likely a bad (tall) tree is when keys arrive in random order.</div>
+              <div><b>Practical use</b>Checking that a search index is not corrupted; deciding whether to shuffle input before building a tree; estimating the number of possible query plans or parse trees, which also grow like Catalan numbers.</div>
+              <div><b>In a real system</b>PostgreSQL's <code>amcheck</code> extension (<code>bt_index_check</code>) verifies that every B-tree page's keys lie within the bounds set by its parent — the same range rule. MySQL's <code>CHECK TABLE</code> does a similar check. Database optimisers count join orders with Catalan-style formulas, which is why they stop trying every order beyond a dozen tables.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Comparing only with the previous node.</b> In 2 3 50 40 60 (search 43) every step looks fine locally, but 60 breaks the range set at 50.</li>
+              <li><b>Forgetting the "≤" side.</b> The range is open: a node equal to an earlier node can't appear again (keys are distinct).</li>
+              <li><b>Using n! for the number of BSTs.</b> n! counts insertion orders; different orders often give the same tree. Distinct trees = Catalan(n).</li>
+              <li><b>Mixing up the root formula.</b> With p keys in the right subtree of 1…n, the root is n − p (not n − p + 1).</li>
+              <li><b>Treating "height 6 with 7 keys" as many shapes.</b> It is always a chain: 2<sup>n−1</sup> orders.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Valid search path: carry (low, high); each node must fit; go left → high = node, go right → low = node.</li>
+              <li>Smaller-than-key nodes increase, larger-than-key nodes decrease along the path; orders = C(a + b, a).</li>
+              <li>BSTs on n keys = Catalan: 1, 2, 5, 14, 42, 132, 429.</li>
+              <li>Given a shape: exactly 1 BST labelling.</li>
+              <li>Orders building one tree = n! / ∏ subtree sizes; chains = 2<sup>n−1</sup>.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"How many insertion orders of 1, 2, 3 build a BST with root 2?","options":["1","2","3","6"],"answer":1,"solution":["2 must come first; then 1 and 3 in either order.","<b>2</b> orders: 2 1 3 and 2 3 1 (= 3!/(3·1·1))."]},
+ {"exam":"Practice","label":"Practice","q":"Searching for 30, can the visited nodes be 50, 10, 40, 20, 30?","options":["Yes","No"],"answer":0,"solution":["(−∞, ∞) → 50: go left, (−∞, 50) → 10: go right, (10, 50) → 40: go left, (10, 40) → 20: go right, (20, 40) → 30 found.","Every node fits its range: <b>yes</b>."]},
+ {"exam":"Practice","label":"Practice","q":"How many BSTs can be built from 5 distinct keys?","options":["14","42","120","32"],"answer":1,"solution":["Catalan C<sub>5</sub> = 10!/(6!·5!) = <b>42</b>."]},
+ {"exam":"Practice","label":"Practice","q":"A BST search for 55 meets 3 keys smaller than 55 and 2 keys larger, before reaching 55. How many orders of these 5 keys are possible?","options":["10","20","60","120"],"answer":0,"solution":["Smaller keys must appear increasing, larger keys decreasing; only the interleaving is free.","C(5, 2) = <b>10</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function nums(text) {
+          var a = String(text).trim().split(/[\s,{}]+/).filter(Boolean);
+          a.forEach(function (x) { if (!/^-?\d+(\.\d+)?$/.test(x)) throw new Error("\"" + x + "\" is not a number"); });
+          if (a.length > 31) throw new Error("use at most 31 numbers");
+          return a.map(Number);
+        }
+        // range test, one event per node
+        function pathCheck(seq, key) {
+          var lo = -Infinity, hi = Infinity, ev = [], ok = true, found = false;
+          ev.push({ i: -1, lo: lo, hi: hi, msg: "Start: the allowed range is (−∞, +∞). Searching for " + key + "." });
+          for (var i = 0; i < seq.length; i++) {
+            var v = seq[i];
+            if (found) { ok = false; ev.push({ i: i, lo: lo, hi: hi, bad: true, msg: key + " was already found — the search stops there, so " + v + " can't come after it. <b>Impossible.</b>" }); break; }
+            if (!(v > lo && v < hi)) { ok = false; ev.push({ i: i, lo: lo, hi: hi, bad: true, msg: v + " is <b>outside</b> the allowed range (" + fmtB(lo) + ", " + fmtB(hi) + ") — the search could never reach it. <b>Impossible sequence.</b>" }); break; }
+            if (v === key) { found = true; ev.push({ i: i, lo: lo, hi: hi, found: true, msg: v + " is inside (" + fmtB(lo) + ", " + fmtB(hi) + ") and equals the key — <b>found</b>." }); continue; }
+            var left = key < v, nlo = left ? lo : v, nhi = left ? v : hi;
+            ev.push({ i: i, lo: nlo, hi: nhi, left: left, msg: v + " is inside (" + fmtB(lo) + ", " + fmtB(hi) + "). " + key + (left ? " &lt; " : " &gt; ") + v + ", so the search goes <b>" + (left ? "left" : "right") + "</b>: the range becomes (" + fmtB(nlo) + ", " + fmtB(nhi) + ")." });
+            lo = nlo; hi = nhi;
+          }
+          if (ok) ev.push({ i: seq.length, lo: lo, hi: hi, done: true, msg: "Every node fitted its range — this <b>is a possible</b> search sequence" + (found ? " (successful search)." : " (the key was not found: an unsuccessful search).") });
+          return { ev: ev, ok: ok, found: found };
+        }
+        function fmtB(x) { return x === Infinity ? "+∞" : x === -Infinity ? "−∞" : String(x); }
+        function fact(n) { var f = 1; for (var i = 2; i <= n; i++) f *= i; return f; }
+        function binom(n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
+        function catalan(n) { return Math.round(binom(2 * n, n) / (n + 1)); }
+        function orderCount(T, root) { var n = T.count(root), prod = 1, sizes = []; T.walk(root, function (x) { var s = T.count(x); prod *= s; sizes.push(s); }); return { n: n, sizes: sizes, prod: prod, count: Math.round(fact(n) / prod) }; }
+        // ENGINE END
+        if (typeof module !== "undefined" && module.exports) { module.exports = { nums: nums, pathCheck: pathCheck, fact: fact, binom: binom, catalan: catalan, orderCount: orderCount }; return; }
+
+        function start() {
+          if (!window.CS || !window.TreeLab) return setTimeout(start, 30);
+          var T = window.TreeLab, $ = function (id) { return document.getElementById(id); };
+
+          // number line: values -> x
+          function lineSVG(vals, key, lo, hi, marks, W, cls) {
+            var mn = Math.min.apply(null, vals.concat([key])), mx = Math.max.apply(null, vals.concat([key])), pad = (mx - mn) * 0.08 || 5;
+            mn -= pad; mx += pad;
+            function X(v) { return 30 + (v - mn) / (mx - mn) * (W - 60); }
+            var a = lo === -Infinity ? 18 : X(lo), b = hi === Infinity ? W - 18 : X(hi), g = "";
+            g += '<rect class="bc-band' + (cls || "") + '" x="' + a.toFixed(1) + '" y="30" width="' + Math.max(2, b - a).toFixed(1) + '" height="30" rx="6"/>';
+            g += '<line class="bc-axis" x1="14" y1="45" x2="' + (W - 14) + '" y2="45"/>';
+            marks.forEach(function (m) { g += '<line class="bc-tick" x1="' + X(m.v).toFixed(1) + '" y1="36" x2="' + X(m.v).toFixed(1) + '" y2="54"/><circle class="bc-dot' + (m.c ? " " + m.c : "") + '" cx="' + X(m.v).toFixed(1) + '" cy="45" r="' + (m.c ? 7 : 4) + '"/>' + (m.c ? '<text class="tl-v" x="' + X(m.v).toFixed(1) + '" y="80" text-anchor="middle" style="font-size:12px">' + m.v + "</text>" : ""); });
+            g += '<polygon class="bc-key" points="' + X(key).toFixed(1) + ',26 ' + (X(key) - 6).toFixed(1) + ',14 ' + (X(key) + 6).toFixed(1) + ',14"/><text class="bc-small" x="' + X(key).toFixed(1) + '" y="10" text-anchor="middle">key ' + key + "</text>";
+            g += '<text class="bc-small" x="' + a.toFixed(1) + '" y="100" text-anchor="middle">' + fmtB(lo) + '</text><text class="bc-small" x="' + b.toFixed(1) + '" y="100" text-anchor="middle">' + fmtB(hi) + "</text>";
+            return g;
+          }
+
+          // ---- hero: shrinking band around 43 ----
+          (function () {
+            var seq = [10, 65, 31, 48, 37, 43], g = "", W = 640;
+            function X(v) { return 30 + v / 80 * (W - 60); }
+            g += '<line class="bc-axis" x1="14" y1="70" x2="' + (W - 14) + '" y2="70"/>';
+            var R = pathCheck(seq, 43).ev, last = R[R.length - 2];
+            R.slice(1, -1).forEach(function (e, i) { var a = e.lo === -Infinity ? 14 : X(e.lo), b = e.hi === Infinity ? W - 14 : X(e.hi); g += '<rect class="bc-band bc-in" style="animation-delay:' + (i * 0.9).toFixed(1) + 's" x="' + a.toFixed(1) + '" y="55" width="' + (b - a).toFixed(1) + '" height="30" rx="6"/>'; });
+            seq.forEach(function (v, i) { g += '<circle class="bc-dot' + (v === 43 ? " ok" : "") + '" cx="' + X(v).toFixed(1) + '" cy="70" r="7"/><text class="tl-v" x="' + X(v).toFixed(1) + '" y="' + (i % 2 ? 112 : 40) + '" text-anchor="middle" style="font-size:13px">' + v + "</text>"; });
+            g += '<text class="bc-small" x="' + (W / 2) + '" y="140" text-anchor="middle">final range (' + last.lo + ", " + last.hi + ") holds only 43</text>";
+            $("bc-hero").innerHTML += g;
+          })();
+
+          // ---- Lab 1 ----
+          var PRE = [
+            ["GATE 1996 (a): 61 52 14 17 40 43", 43, "61 52 14 17 40 43"],
+            ["GATE 1996 (b): 2 3 50 40 60 43", 43, "2 3 50 40 60 43"],
+            ["GATE 1996 (c): 10 65 31 48 37 43", 43, "10 65 31 48 37 43"],
+            ["GATE 1996 (e): 17 77 27 66 18 43", 43, "17 77 27 66 18 43"],
+            ["GATE IT 2006 (c): search 55", 55, "9 85 47 68 43 57 55"],
+            ["GATE IT 2008 I: unsuccessful 273", 273, "81 537 102 439 285 376 305"],
+            ["GATE IT 2008 III: unsuccessful 273", 273, "142 248 520 386 345 270 307"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("bc-pre").appendChild(o); });
+          var A = null, st;
+          function load() {
+            $("bc-err").textContent = "";
+            try {
+              var k = nums($("bc-key").value); if (k.length !== 1) throw new Error("type one search key");
+              var seq = nums($("bc-seq").value); if (!seq.length) throw new Error("type the visited nodes");
+              A = { key: k[0], seq: seq, R: pathCheck(seq, k[0]) };
+              $("bc-out").innerHTML = "<b>Verdict:</b> " + (A.R.ok ? "possible ✓" : "impossible ✗");
+            } catch (e) { A = null; $("bc-err").textContent = "✗ " + e.message; $("bc-out").innerHTML = ""; }
+            st.reset();
+          }
+          function chain(upto, e) {
+            // build the path as a chain: each node child of previous on the side the search went
+            var root = null, prev = null, side = 0, cls = {};
+            for (var i = 0; i <= upto && i < A.seq.length; i++) {
+              var n = T.node(A.seq[i], [null, null]);
+              if (!prev) root = n; else prev.kids[side] = n;
+              cls[n.id] = i === upto ? (e.bad ? "bad" : e.found ? "ok" : "cur") : "path";
+              side = A.key < A.seq[i] ? 0 : 1; prev = n;
+            }
+            return { root: root, cls: cls };
+          }
+          function render(k) {
+            if (!A) { $("bc-line").innerHTML = ""; $("bc-svg").innerHTML = ""; $("bc-log").innerHTML = "Fix the inputs, then press <b>Check</b>."; return; }
+            var e = A.R.ev[k], upto = Math.min(e.i, A.seq.length - 1), marks = [];
+            for (var i = 0; i <= upto; i++) marks.push({ v: A.seq[i], c: i === e.i ? (e.bad ? "bad" : e.found ? "ok" : "cur") : "" });
+            $("bc-line").innerHTML = lineSVG(A.seq, A.key, e.lo, e.hi, marks, 640, e.bad ? "" : "");
+            if (upto >= 0) { var c = chain(upto, e); T.draw($("bc-svg"), c.root, { binary: true, cls: c.cls, maxMin: 290 }); } else $("bc-svg").innerHTML = "";
+            $("bc-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st = new CS.Stepper($("bc-step"), { total: function () { return A ? A.R.ev.length - 1 : 0; }, render: render, speed: 1100 });
+          function usePre(i) { var p = PRE[i]; $("bc-key").value = p[1]; $("bc-seq").value = p[2]; load(); }
+          $("bc-pre").addEventListener("change", function () { usePre(+this.value); });
+          $("bc-go").addEventListener("click", load);
+          usePre(2);
+          $("bc-pre").value = 2;
+
+          // ---- Lab 2 ----
+          var PRE2 = [["Balanced 7: 4 2 6 1 3 5 7", "4 2 6 1 3 5 7"], ["Chain: 1 2 3 4 5 6 7", "1 2 3 4 5 6 7"], ["Zig-zag chain: 1 7 2 6 3 5 4", "1 7 2 6 3 5 4"], ["GATE 1996 keys", "50 15 62 5 20 58 91 3 8 37 60 24"], ["Perfect 15 (GATE 2026)", "8 4 12 2 6 10 14 1 3 5 7 9 11 13 15"]];
+          PRE2.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("bk-pre").appendChild(o); });
+          function count() {
+            $("bk-err").textContent = "";
+            try {
+              var ks = nums($("bk-keys").value), seen = {};
+              if (!ks.length) throw new Error("type some keys");
+              if (ks.length > 18) throw new Error("use at most 18 keys (the counts get too big to show exactly)");
+              ks.forEach(function (k) { if (seen[k]) throw new Error(k + " appears twice — keys must be distinct"); seen[k] = 1; });
+              var r = T.bstFrom(ks), oc = orderCount(T, r), sub = {}, h = T.height(r), n = oc.n;
+              T.walk(r, function (x) { sub[x.id] = T.count(x); });
+              T.draw($("bk-svg"), r, { binary: true, sub: sub, maxMin: 290 });
+              $("bk-log").innerHTML = "<b>n = " + n + "</b>, height " + h + (h === n - 1 ? " (a chain)" : "") + ".<br>" +
+                "Insertion orders that give <b>exactly this tree</b> = n! / product of subtree sizes = " + n + "! / (" + oc.sizes.join("·") + ") = " + fact(n).toLocaleString("en-IN") + " / " + oc.prod.toLocaleString("en-IN") + " = <b>" + oc.count.toLocaleString("en-IN") + "</b>.<br>" +
+                "All insertion orders of " + n + " keys: " + n + "! = " + fact(n).toLocaleString("en-IN") + ". Different BST shapes they produce: Catalan(" + n + ") = <b>" + catalan(n).toLocaleString("en-IN") + "</b>.<br>" +
+                "Orders that give a chain (height " + (n - 1) + "): 2<sup>" + (n - 1) + "</sup> = <b>" + Math.pow(2, n - 1).toLocaleString("en-IN") + "</b>. Root = first key inserted = " + ks[0] + "; its right subtree holds " + (r.kids[1] ? T.count(r.kids[1]) : 0) + " keys.";
+            } catch (e) { $("bk-err").textContent = "✗ " + e.message; $("bk-svg").innerHTML = ""; $("bk-log").innerHTML = ""; }
+          }
+          $("bk-pre").addEventListener("change", function () { $("bk-keys").value = PRE2[+this.value][1]; count(); });
+          $("bk-go").addEventListener("click", count);
+          $("bk-keys").value = PRE2[0][1]; count();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

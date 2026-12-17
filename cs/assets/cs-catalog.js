@@ -682,8 +682,8 @@ window.CSCatalog = {
    "subject": "ds",
    "slug": "bst-counting",
    "title": "Counting BSTs & Search Paths",
-   "summary": "",
-   "built": false
+   "summary": "Check any claimed BST search path with a shrinking (low, high) range, and count BST shapes (Catalan), insertion orders and chains; 11 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "toc",
