@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tree Terminology — Data Structures | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Tree words made visual: type any tree and walk through it node by node — root, leaf, internal node, depth, height, degree, ancestors and descendants — plus k-ary leaf formulas, left-child right-sibling form and the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/ds/tree-terminology.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Tree Terminology — Data Structures | Learn Visually" />
+    <meta property="og:description" content="Tree words made visual: type any tree and walk through it node by node — root, leaf, internal node, depth, height, degree, ancestors and descendants — plus k-ary leaf formulas, left-child right-sibling form and the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/ds/tree-terminology.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tree Terminology — Data Structures | Learn Visually" />
+    <meta name="twitter:description" content="Tree words made visual: type any tree and walk through it node by node — root, leaf, internal node, depth, height, degree, ancestors and descendants — plus k-ary leaf formulas, left-child right-sibling form and the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y3"></script>
+    <script defer src="../../cs/assets/tree-lab.js?v=20261217a"></script>
+    <script defer src="../../cs/data/pyq/ds/tree-terminology.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .tl-e { stroke: var(--line-strong); stroke-width: 2; }
+      .tl-e.path { stroke: var(--warm); stroke-width: 3.5; }
+      .tl-e.sib { stroke: var(--ok); stroke-dasharray: 6 4; stroke-width: 2.4; }
+      .tl-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n.leaf { fill: color-mix(in srgb, var(--ok) 22%, var(--surface)); stroke: var(--ok); }
+      .tl-n.root { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+      .tl-n.cur { fill: color-mix(in srgb, var(--warm) 45%, var(--surface)); stroke: var(--warm); stroke-width: 4; }
+      .tl-n.anc { fill: color-mix(in srgb, var(--warm) 18%, var(--surface)); stroke: var(--warm); }
+      .tl-n.desc { fill: color-mix(in srgb, var(--accent) 30%, var(--surface)); stroke: var(--accent); }
+      .tl-v { font: 700 14px var(--mono); }
+      .tl-s { font: 600 10.5px var(--mono); fill: var(--muted) !important; }
+      .tt-in { opacity: 0; animation: ttIn .5s ease forwards; }
+      @keyframes ttIn { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .tt-in { animation: none; opacity: 1; } }
+      .tt-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .tt-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .tt-row label.grow { flex: 1 1 260px; } .tt-row label.grow select, .tt-row label.grow input { flex: 1 1 200px; }
+      .tt-row select, .tt-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .tt-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .tt-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .tt-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .tt-box svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+      .tt-card { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--surface); margin: 8px 0; }
+      .tt-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+      .tt-card dt { font-weight: 700; } .tt-card dd { margin: 0; font-family: var(--mono); overflow-wrap: anywhere; }
+      .tt-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .tt-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 84px; }
+      .tt-stats b { display: block; font: 700 1.1rem var(--mono); } .tt-stats small { color: var(--muted); }
+      .tt-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--muted); }
+      .pyq-card { min-width: 0; } .pyq-q pre { overflow-x: auto; max-width: 100%; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="ds" data-cs-slug="tree-terminology">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Data Structures · Topic 1</div>
+        <h1>Tree Terminology</h1>
+        <p class="page-lead">Root, leaf, parent, depth, height, degree — the handful of words every tree question is written in. Learn them on a tree you type yourself, and the counting formulas (like "leaves = (k − 1) × internal + 1") stop being magic.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a family tree and your phone's folders</h2>
+            <div class="cs-story">
+              <p>Your grandmother's family tree starts with her at the top. Each person has exactly one parent line in the drawing, and the youngest cousins with no children yet sit at the bottom. "How many generations below Dadi?" is the <b>depth</b> of a cousin; "how many generations does Chacha's branch go down?" is the <b>height</b> of his node.</p>
+              <p>Your phone's storage is the same shape: <code>/</code> holds <code>DCIM</code>, <code>Download</code>, <code>WhatsApp</code>; <code>WhatsApp</code> holds <code>Media</code>, which holds <code>Images</code> … A list of all files would hide that shape. A <b>tree</b> keeps it, so the phone can jump straight down one branch instead of scanning everything.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="tt-hero" viewBox="0 0 680 250" role="img" aria-labelledby="tt-hero-t">
+                <title id="tt-hero-t">A tree with root A at level 0, internal nodes B and C at level 1, and leaves D, E, F, G at level 2. Height of the tree is 2.</title>
+              </svg>
+              <figcaption>One root (no parent), internal nodes (at least one child), leaves (no children). Depth counts edges down from the root; the height of a node counts edges down to its deepest leaf. The tree's height = the root's height.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-terms">
+            <h2>Lab — Walk a tree node by node</h2>
+            <p>Type a tree as <code>A(B(D,E),C(F))</code>: a label, then its children in brackets. Any number of children is allowed. Each step visits one node in level order and lists everything the exam words mean for it — its depth, height, degree, parent, ancestors (orange) and descendants (blue).</p>
+            <div class="cs-lab" id="lab1">
+              <div class="tt-row"><label class="grow">Example <select id="tt-pre"></select></label></div>
+              <div class="tt-row"><label class="grow">Tree <input type="text" id="tt-in" spellcheck="false" /></label><button type="button" id="tt-go" class="primary">Load</button><label><input type="checkbox" id="tt-lcrs" /> left-child right-sibling view</label></div>
+              <p class="tt-err" id="tt-err" aria-live="polite"></p>
+              <div id="tt-step"></div>
+              <div class="tt-box"><svg id="tt-svg" viewBox="0 0 640 260" role="img" aria-label="Your tree; the current node is highlighted"></svg></div>
+              <div class="tt-legend"><span>green = leaf</span><span>orange = current node and its ancestors</span><span>blue = its descendants</span><span>small number = height of that node</span></div>
+              <div class="tt-card" id="tt-card"></div>
+              <div class="tt-stats" id="tt-stats"></div>
+              <div class="cs-log" id="tt-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · What a tree is</h3><p>Nodes joined by edges in a parent → child hierarchy: one <b>root</b> with no parent, every other node has exactly <b>one parent</b>, and there are no cycles. A node with two parents makes it a DAG, not a tree.</p></div>
+              <div class="cs-idea"><h3>2 · Leaves and internal nodes</h3><p>A <b>leaf</b> (external node) has no children; an <b>internal</b> node has at least one. Nodes with the same parent are <b>siblings</b>.</p></div>
+              <div class="cs-idea"><h3>3 · Depth, level, height</h3><p><b>Depth</b> = edges from the root down to the node (root = 0). <b>Height</b> of a node = edges on its longest path down to a leaf; a leaf has height 0, an empty tree −1. GATE counts edges — some books count nodes, so check the question.</p></div>
+              <div class="cs-idea"><h3>4 · Degree</h3><p>In tree language, <b>degree</b> = number of children. In graph language (some GATE questions say so explicitly) it is the number of <i>neighbours</i>, parent included. A tree with n nodes has n − 1 edges and the graph degrees add up to 2(n − 1).</p></div>
+              <div class="cs-idea"><h3>5 · Ancestors and descendants</h3><p>Ancestors lie on the path up to the root; descendants are everything in the node's subtree. Read the question: sometimes a node counts as its own descendant.</p></div>
+              <div class="cs-idea"><h3>6 · Full k-ary trees</h3><p>If every internal node has exactly k children: edges = k·I = I + L − 1, so <b>L = (k − 1)·I + 1</b>. Binary (k = 2): leaves = internal + 1.</p></div>
+              <div class="cs-idea"><h3>7 · Left-child right-sibling</h3><p>Any tree can be stored with just two pointers per node: first child and next sibling. That turns a general tree into a binary tree — a node with no first child is a leaf.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes</h3>
+            <div class="cs-story">
+              <p>The notes' tree A(B(E,D),C(,G)): root A; internal nodes A, B, C; leaves E, D, G. Path A–B–E has length 2. Depth(E) = 2, height(B) = 1, height of the tree = 2. B has degree 2, C has degree 1 (its only child is G on the right). With 6 nodes there are 5 edges (Lab default).</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Much real data is hierarchical: folders in folders, a company's reporting chain, chapters → sections → paragraphs. A tree keeps that shape and lets programs work on one branch at a time.</div>
+              <div><b>Practical use</b>File systems, the HTML DOM of every web page, JSON/XML documents, organisation charts, menus, comment threads, category trees on shopping sites, syntax trees in compilers.</div>
+              <div><b>In a real system</b>Linux keeps directories as a tree of dentries (<code>tree</code>, <code>find</code> walk it); browsers build a DOM tree from HTML; every process has one parent, forming the tree <code>pstree</code> shows; compilers parse code into a syntax tree; Linux's VFS and the kernel's red-black trees reuse the same words — parent, child, height.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Mixing up depth and height.</b> Depth is measured from the root down to the node; height from the node down to its deepest leaf.</li>
+              <li><b>Counting height in nodes when the question counts edges</b> (or the reverse). Every formula shifts by 1. GATE usually says "single node has height 0".</li>
+              <li><b>Using "degree = children" when the question means neighbours.</b> GATE IT 2008 defines degree as the number of neighbours, so the root has degree 2 and other nodes count their parent too.</li>
+              <li><b>Calling a node with two parents a tree node.</b> That is a DAG; every node of a tree except the root has exactly one parent.</li>
+              <li><b>"Leaves not a power of 2 ⇒ not binary."</b> False (a 1987 notebook question): a binary tree can have 3 leaves.</li>
+              <li><b>Forgetting the +1 in L = (k − 1)I + 1.</b> Test it on the smallest case: one internal node with k children has k leaves.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Root (no parent), leaf (no children), internal (≥ 1 child), siblings (same parent).</li>
+              <li>Depth = edges from root; height = edges to the deepest leaf; tree height = root's height; single node 0.</li>
+              <li>n nodes → n − 1 edges; sum of (graph) degrees = 2(n − 1).</li>
+              <li>Full k-ary: L = (k − 1)I + 1; binary: L = I + 1.</li>
+              <li>Left-child right-sibling turns any tree into a binary tree.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Placement test (from the notes)","q":"What is the maximum number of children a node can have in a binary tree?","nat":[2,2],"solution":["By definition each node has at most a left and a right child: <b>2</b>."]},
+ {"exam":"Practice","label":"Practice (from the notes, 1987)","q":"True or false: if the number of leaves of a tree is not a power of 2, the tree is not a binary tree.","options":["True","False"],"answer":1,"solution":["<b>False.</b> Root with children B and C, where B has two children: leaves = 3, and it is a binary tree."]},
+ {"exam":"Practice","label":"Practice","q":"In the tree A(B(E,D),C(,G)), what is the height of node C and the depth of node G?","options":["1 and 2","2 and 1","1 and 1","0 and 2"],"answer":0,"solution":["C → G is one edge down: height(C) = 1. A → C → G is two edges from the root: depth(G) = <b>2</b>."]},
+ {"exam":"Practice","label":"Practice","q":"A full ternary tree (every internal node has 3 children) has 13 leaves. How many internal nodes does it have?","nat":[6,6],"solution":["L = (3 − 1)·I + 1 → 13 = 2I + 1 → I = <b>6</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"In a computer's file system, folders and files are organised mainly as a:","options":["Stack","Queue","Tree","Hash table"],"answer":2,"solution":["Folders contain sub-folders and files, each item has one parent folder: a <b>tree</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        function start() {
+          if (!window.CS || !window.TreeLab) return setTimeout(start, 30);
+          var T = window.TreeLab, $ = function (id) { return document.getElementById(id); }, esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var P = { A: [340, 40, 0], B: [210, 120, 1], C: [470, 120, 1], D: [140, 200, 2], E: [280, 200, 2], F: [410, 200, 2], G: [530, 200, 2] }, g = "";
+            [["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"], ["C", "F"], ["C", "G"]].forEach(function (e) { g += '<line class="tl-e" x1="' + P[e[0]][0] + '" y1="' + (P[e[0]][1] + 20) + '" x2="' + P[e[1]][0] + '" y2="' + (P[e[1]][1] - 20) + '"/>'; });
+            Object.keys(P).forEach(function (k, i) { var p = P[k], cls = k === "A" ? "root" : p[2] === 2 ? "leaf" : ""; g += '<g class="tt-in" style="animation-delay:' + (0.2 + i * 0.25) + 's"><circle class="tl-n ' + cls + '" cx="' + p[0] + '" cy="' + p[1] + '" r="20"/><text class="tl-v" x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle">' + k + "</text></g>"; });
+            g += '<text class="tl-s" x="20" y="45">level 0 — root</text><text class="tl-s" x="20" y="125">level 1 — internal</text><text class="tl-s" x="20" y="205">level 2 — leaves</text>';
+            g += '<text class="tl-v" x="600" y="45" style="font-size:12px">height = 2</text><line class="tl-e path" x1="600" y1="55" x2="600" y2="200"/>';
+            $("tt-hero").innerHTML += g;
+          })();
+
+          var PRE = [
+            ["Notes: A(B(E,D),C(,G))", "A(B(E,D),C(,G))"],
+            ["Family tree (general)", "Dadi(Papa(Riya,Aman),Chacha(Kabir),Bua(Isha,Tara,Neel))"],
+            ["Phone folders", "root(DCIM(Camera),Download,WhatsApp(Media(Images,Voice),Backups))"],
+            ["Full ternary tree (L = 2I + 1)", "1(2(5,6,7),3,4(8,9,10))"],
+            ["The notes' bigger tree", "a(b(d,e(k(l))),c(f(,g(h,i)),j))"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("tt-pre").appendChild(o); });
+          var A = null, st;
+          function load() {
+            $("tt-err").textContent = "";
+            try {
+              var root = T.parse($("tt-in").value, false), I = T.info(root), order = T.level(root);
+              A = { root: root, I: I, order: order, bin: T.lcrs(root) };
+            } catch (e) { A = null; $("tt-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!A) { $("tt-svg").innerHTML = ""; $("tt-card").innerHTML = ""; $("tt-stats").innerHTML = ""; $("tt-log").innerHTML = "Fix the tree, then press <b>Load</b>."; return; }
+            var I = A.I, cur = k ? A.order[k - 1] : null, o = cur ? I.byId[cur.id] : null, cls = {}, sub = {}, ec = {};
+            I.list.forEach(function (x) { cls[x.n.id] = x.parent ? (x.deg ? "" : "leaf") : "root"; sub[x.n.id] = x.h; });
+            if (o) {
+              o.anc.forEach(function (a) { cls[a.id] = "anc"; });
+              T.walk(cur, function (d) { if (d !== cur) cls[d.id] = "desc"; });
+              cls[cur.id] = "cur";
+              var p = cur; o.anc.forEach(function (a) { ec[p.id] = "path"; p = a; });
+            }
+            if ($("tt-lcrs").checked) {
+              var bc = {}, bsub = {};
+              T.walk(A.bin, function (b, d, par) { var x = I.byId[b.src]; bc[b.id] = cls[b.src]; if (par && par.kids[1] === b) ec[b.id] = "sib"; });
+              T.draw($("tt-svg"), A.bin, { binary: true, cls: bc, edgeCls: ec });
+            } else T.draw($("tt-svg"), A.root, { binary: false, cls: cls, sub: sub, edgeCls: ec });
+            var leaves = I.list.filter(function (x) { return !x.deg; }).map(function (x) { return x.n.v; }), intl = I.list.filter(function (x) { return x.deg; }).map(function (x) { return x.n.v; });
+            var degs = {}; I.list.forEach(function (x) { if (x.deg) degs[x.deg] = 1; }); var ks = Object.keys(degs), full = ks.length === 1 ? +ks[0] : 0;
+            $("tt-stats").innerHTML = '<div><b>' + I.n + '</b><small>nodes</small></div><div><b>' + (I.n - 1) + '</b><small>edges</small></div><div><b>' + I.leaves + '</b><small>leaves</small></div><div><b>' + I.internal + '</b><small>internal</small></div><div><b>' + I.height + '</b><small>height</small></div><div><b>' + I.maxDeg + '</b><small>max degree</small></div>';
+            if (!o) {
+              $("tt-card").innerHTML = "<dl><dt>Root</dt><dd>" + esc(A.root.v) + "</dd><dt>Leaves</dt><dd>" + leaves.map(esc).join(", ") + "</dd><dt>Internal</dt><dd>" + (intl.map(esc).join(", ") || "—") + "</dd></dl>";
+              $("tt-log").innerHTML = "The tree has " + I.n + " nodes and " + (I.n - 1) + " edges (every node except the root hangs from exactly one edge). " + (full ? "Every internal node has exactly " + full + " child" + (full > 1 ? "ren" : "") + ", so L = (" + full + " − 1)·" + I.internal + " + 1 = <b>" + ((full - 1) * I.internal + 1) + "</b> — and the tree has " + I.leaves + " leaves ✓." : "Internal nodes have different numbers of children, so the full k-ary formula doesn't apply here.") + " Press <b>Step ▸</b> to visit the nodes one by one.";
+              return;
+            }
+            var kids = T.kidsOf(cur).map(function (c) { return c.v; });
+            var type = !o.parent ? "root" + (o.deg ? " (also internal)" : " (and a leaf — a one-node tree)") : o.deg ? "internal node" : "leaf (external node)";
+            var sibs = o.parent ? T.kidsOf(o.parent).filter(function (s) { return s !== cur; }).map(function (s) { return s.v; }) : [];
+            $("tt-card").innerHTML = "<dl><dt>Node</dt><dd>" + esc(cur.v) + " — " + type + "</dd><dt>Parent</dt><dd>" + (o.parent ? esc(o.parent.v) : "none (it is the root)") + "</dd><dt>Children</dt><dd>" + (kids.length ? kids.map(esc).join(", ") : "none") + "</dd><dt>Siblings</dt><dd>" + (sibs.length ? sibs.map(esc).join(", ") : "none") + "</dd><dt>Depth / level</dt><dd>" + o.depth + "</dd><dt>Height</dt><dd>" + o.h + "</dd><dt>Degree</dt><dd>" + o.deg + " child" + (o.deg === 1 ? "" : "ren") + " (as a graph: " + (o.deg + (o.parent ? 1 : 0)) + " neighbours)</dd><dt>Ancestors</dt><dd>" + (o.anc.length ? o.anc.map(function (a) { return esc(a.v); }).join(", ") : "none") + "</dd><dt>Descendants</dt><dd>" + (o.desc - 1) + " below it (" + o.desc + " counting itself)</dd></dl>";
+            $("tt-log").innerHTML = "<b>Step " + k + ":</b> visiting <b>" + esc(cur.v) + "</b> (level order). It is " + (o.parent ? o.depth + " edge" + (o.depth === 1 ? "" : "s") + " below the root" : "the root") + ", and its deepest descendant is " + o.h + " edge" + (o.h === 1 ? "" : "s") + " further down." + ($("tt-lcrs").checked ? " In the left-child right-sibling view, a left link goes to the first child and a dashed right link to the next sibling." : "");
+          }
+          st = new CS.Stepper($("tt-step"), { total: function () { return A ? A.order.length : 0; }, render: render, speed: 1100 });
+          $("tt-pre").addEventListener("change", function () { $("tt-in").value = PRE[+this.value][1]; load(); });
+          $("tt-go").addEventListener("click", load);
+          $("tt-in").addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+          $("tt-lcrs").addEventListener("change", function () { st.redraw(); });
+          $("tt-in").value = PRE[0][1]; load();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
