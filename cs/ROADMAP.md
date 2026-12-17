@@ -96,12 +96,12 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] (8ab72c1) algo/greedy-algorithms — Greedy: Huffman, Fractional Knapsack, Job Sequencing (syllabus, many GATE PYQs)
 
 ## Data Structures
-- [ ] ds/tree-terminology — Tree Terminology (ds1)
-- [ ] ds/binary-tree-formulas — Binary Tree Formulas (ds1)
-- [ ] ds/tree-traversals — Tree Traversals (ds1)
-- [ ] ds/tree-from-traversals — Building a Tree from Traversals (ds1)
+- [x] (a8d7173) ds/tree-terminology — Tree Terminology (ds1)
+- [x] (ef6a4ee) ds/binary-tree-formulas — Binary Tree Formulas (ds1)
+- [x] (a3b3670) ds/tree-traversals — Tree Traversals (ds1)
+- [x] (50d70db) ds/tree-from-traversals — Building a Tree from Traversals (ds1)
 - [x] ds/expression-trees — Expression Trees (ds1) (18c0001)
-- [ ] ds/bst-operations — BST Search, Insert & Delete (ds1)
+- [x] ds/bst-operations — BST Search, Insert & Delete (ds1)
 - [ ] ds/bst-counting — Counting BSTs & Search Paths (ds1)
 - [ ] ds/arrays-address-calculation — Arrays & Address Calculation (syllabus, GATE PYQs)
 - [ ] ds/stacks-queues — Stacks & Queues (syllabus, GATE PYQs)

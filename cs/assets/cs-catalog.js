@@ -675,8 +675,8 @@ window.CSCatalog = {
    "subject": "ds",
    "slug": "bst-operations",
    "title": "BST Search, Insert & Delete",
-   "summary": "",
-   "built": false
+   "summary": "Build your own BST and step through search, insert, delete (successor or predecessor) and range queries comparison by comparison; 17 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "ds",

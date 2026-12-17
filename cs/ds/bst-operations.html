@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BST Search, Insert &amp; Delete — Data Structures | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Search, insert and delete in a binary search tree, one comparison at a time: build your own BST, watch each step, delete with the predecessor or successor, run a range query, and solve every GATE question on BST operations." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/ds/bst-operations.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="BST Search, Insert &amp; Delete — Data Structures | Learn Visually" />
+    <meta property="og:description" content="Search, insert and delete in a binary search tree, one comparison at a time: build your own BST, watch each step, delete with the predecessor or successor, run a range query, and solve every GATE question on BST operations." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/ds/bst-operations.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BST Search, Insert &amp; Delete — Data Structures | Learn Visually" />
+    <meta name="twitter:description" content="Search, insert and delete in a binary search tree, one comparison at a time: build your own BST, watch each step, delete with the predecessor or successor, run a range query, and solve every GATE question on BST operations." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y8"></script>
+    <script defer src="../../cs/assets/tree-lab.js?v=20261217a"></script>
+    <script defer src="../../cs/data/pyq/ds/bst-operations.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .tl-e { stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n.path { fill: var(--accent-soft); stroke: var(--accent); }
+      .tl-n.cur { fill: color-mix(in srgb, var(--warm) 34%, var(--surface)); stroke: var(--warm); stroke-width: 4; }
+      .tl-n.new, .tl-n.found { fill: color-mix(in srgb, var(--ok) 38%, var(--surface)); stroke: var(--ok); stroke-width: 4; }
+      .tl-n.gone { fill: color-mix(in srgb, var(--danger) 30%, var(--surface)); stroke: var(--danger); stroke-width: 4; }
+      .tl-n.out { opacity: .45; }
+      .tl-n.in { fill: color-mix(in srgb, var(--ok) 22%, var(--surface)); stroke: var(--ok); }
+      .tl-v { font: 700 14px var(--mono); }
+      .tl-s { font: 700 10.5px var(--mono); fill: var(--muted) !important; }
+      .bo-hp { animation: boHop 6s infinite; }
+      .bo-hp.d1 { animation-delay: 1.2s; } .bo-hp.d2 { animation-delay: 2.4s; } .bo-hp.d3 { animation-delay: 3.6s; }
+      @keyframes boHop { 0%, 8% { fill: var(--surface); stroke: var(--line-strong); } 12%, 85% { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 4; } 100% { fill: var(--surface); } }
+      .bo-hp.d3 { animation-name: boFound; }
+      @keyframes boFound { 0%, 8% { fill: var(--surface); } 12%, 85% { fill: color-mix(in srgb, var(--ok) 40%, var(--surface)); stroke: var(--ok); stroke-width: 4; } 100% { fill: var(--surface); } }
+      @media (prefers-reduced-motion: reduce) { .bo-hp { animation: none; fill: var(--accent-soft); stroke: var(--accent); } }
+      .bo-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .bo-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .bo-row label.grow { flex: 1 1 260px; } .bo-row label.grow select, .bo-row label.grow input { flex: 1 1 200px; }
+      .bo-row select, .bo-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .bo-row input.num { width: 5.5em; }
+      .bo-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .bo-row button.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+      .bo-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .bo-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .bo-box svg { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; }
+      .bo-out { font: 600 .92rem var(--mono); overflow-wrap: anywhere; line-height: 1.8; }
+      .bo-key { display: flex; flex-wrap: wrap; gap: 12px; font-size: .86rem; color: var(--muted); }
+      .bo-key i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 2px solid; vertical-align: -2px; margin-right: 4px; }
+      .bo-key .k1 { background: var(--accent-soft); border-color: var(--accent); }
+      .bo-key .k2 { background: color-mix(in srgb, var(--warm) 34%, var(--surface)); border-color: var(--warm); }
+      .bo-key .k3 { background: color-mix(in srgb, var(--ok) 38%, var(--surface)); border-color: var(--ok); }
+      .bo-key .k4 { background: color-mix(in srgb, var(--danger) 30%, var(--surface)); border-color: var(--danger); }
+      .pyq-card { min-width: 0; } .pyq-q pre { overflow-x: auto; max-width: 100%; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="ds" data-cs-slug="bst-operations">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Data Structures · Topic 6</div>
+        <h1>BST Search, Insert &amp; Delete</h1>
+        <p class="page-lead">A binary search tree keeps smaller keys on the left and larger keys on the right — so every question "is it here?" becomes a walk down one path. Watch search, insert, delete and range queries happen one comparison at a time, on a tree you build yourself.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a cricket-ground ticket line, sorted by seat number</h2>
+            <div class="cs-story">
+              <p>At a stadium in Mohali, ticket holders must find their seat among 40,000. If the seats were just one long row, Simran with seat 27,412 would walk past thousands of people. Instead the steward at the gate says: <b>"Below 20,000? Go left. Above? Go right."</b> The next steward splits again, and the next. After about 15 such questions she is at her seat.</p>
+              <p>When a latecomer arrives with a new seat number, the stewards don't rebuild the stadium — the person follows the same questions and gets a chair at the place where the questions run out. When someone leaves, the gap is filled by the neighbour closest in number. That is exactly how a binary search tree searches, inserts and deletes.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <div class="bo-box" style="margin:0"><svg id="bo-hero" viewBox="0 0 640 260" role="img" aria-labelledby="bo-hero-t"><title id="bo-hero-t">Searching 60 in a BST: 60 is larger than 50, go right to 62; smaller than 62, go left to 58; larger than 58, go right — found 60.</title></svg></div>
+              <figcaption>Search 60: 60 &gt; 50 → right; 60 &lt; 62 → left; 60 &gt; 58 → right; found. Each comparison throws away a whole subtree, so the work equals the length of one path — the tree's <b>height</b>.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-ops">
+            <h2>Lab — Run BST operations step by step</h2>
+            <p>Type the keys to insert (in order) and press <b>Build</b>. Then choose an operation and a key and press <b>Run</b>; step through the comparisons with Step / Play. After an insert or delete finishes, the changed tree becomes the tree for your next operation.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="bo-row"><label class="grow">Example <select id="bo-pre"></select></label></div>
+              <div class="bo-row"><label class="grow">Insert in this order <input type="text" id="bo-keys" spellcheck="false" /></label><button type="button" id="bo-build" class="primary">Build</button></div>
+              <div class="bo-row">
+                <label class="grow">Operation <select id="bo-op"><option value="search">Search</option><option value="insert">Insert</option><option value="delS">Delete (use successor)</option><option value="delP">Delete (use predecessor)</option><option value="range">Range [a, b]</option></select></label>
+                <label id="bo-l1">Key <input type="text" class="num" id="bo-k" spellcheck="false" /></label>
+                <label id="bo-l2">b <input type="text" class="num" id="bo-k2" spellcheck="false" /></label>
+                <button type="button" id="bo-run" class="primary">Run</button>
+              </div>
+              <p class="bo-err" id="bo-err" aria-live="polite"></p>
+              <div id="bo-step"></div>
+              <div class="bo-box"><svg id="bo-svg" viewBox="0 0 640 260" role="img" aria-label="The BST and the current step"></svg></div>
+              <div class="bo-key"><span><i class="k1"></i>on the path</span><span><i class="k2"></i>comparing now</span><span><i class="k3"></i>found / new / in range</span><span><i class="k4"></i>being removed</span></div>
+              <div class="cs-log" id="bo-log" aria-live="polite"></div>
+              <div class="bo-out" id="bo-out"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · The BST rule is about whole subtrees</h3><p>Every key in a node's <b>left subtree</b> is smaller than the node, every key in its <b>right subtree</b> is larger. Checking only parent–child pairs is not enough: in 8(3(1, 9)) each pair looks fine, but 9 sits left of 8.</p></div>
+              <div class="cs-idea"><h3>2 · Search walks one path</h3><p>Compare with the current node: equal → found; smaller → go left; larger → go right. If the child you need is missing, the key is not in the tree.</p></div>
+              <div class="cs-idea"><h3>3 · Insert = a failed search</h3><p>Search for the new key; where the search falls off the tree, hang the new node. New keys always become <b>leaves</b>, and the first key inserted stays the root.</p></div>
+              <div class="cs-idea"><h3>4 · Delete has three cases</h3><p><b>Leaf</b>: just remove it. <b>One child</b>: the child (with its whole subtree) moves up. <b>Two children</b>: copy in the inorder successor (smallest key on the right) or predecessor (largest on the left), then delete that node — it has at most one child.</p></div>
+              <div class="cs-idea"><h3>5 · Successor and predecessor</h3><p>The successor of a node with a right subtree is the <b>leftmost</b> node there, so it has no left child. The predecessor is the rightmost node of the left subtree, so it has no right child.</p></div>
+              <div class="cs-idea"><h3>6 · Cost = height</h3><p>Search, insert and delete each cost O(h). Balanced: h ≈ log<sub>2</sub> n. Inserting sorted keys builds a chain with h = n − 1, so the worst case of a plain BST is <b>O(n)</b>.</p></div>
+              <div class="cs-idea"><h3>7 · Range queries and sorted output</h3><p>The inorder of any BST is its keys in increasing order. Listing the k keys between a and b costs O(h + k) — O(log n + k) in a balanced tree.</p></div>
+            </div>
+
+            <div class="cs-scroll" style="margin-top:18px">
+              <table class="cs-table">
+                <thead><tr><th>Operation</th><th>Best</th><th>Average (random order)</th><th>Worst (skewed)</th><th>Balanced (AVL / red-black)</th></tr></thead>
+                <tbody>
+                  <tr><td>Search</td><td>O(1)</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+                  <tr><td>Insert</td><td>O(1)</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+                  <tr><td>Delete</td><td>O(1)</td><td>O(log n)</td><td>O(n)</td><td>O(log n)</td></tr>
+                  <tr><td>Range [a, b], k results</td><td>O(1 + k)</td><td>O(log n + k)</td><td>O(n)</td><td>O(log n + k)</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes</h3>
+            <div class="cs-story">
+              <p>Build 50, 15, 62, 5, 20, 58, 91, 3, 21, 60, 63 (Lab example "Notes p.50–53"). Then delete <b>60</b> (leaf — just removed), <b>20</b> (one child — 21 moves up), <b>91</b> (one child — 63 moves up), and <b>50</b> using the predecessor: the inorder is 3 5 15 21 50 58 62 63, so <b>21</b> replaces 50.</p>
+              <p>Result: 21(15(5(3)), 62(58, 63)). Now delete 21: its left subtree still holds 15, so with the predecessor rule 15 moves up; with the successor rule 58 takes its place. Both are valid BSTs.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A sorted array searches fast but inserts slowly (everything shifts); a linked list inserts fast but searches slowly. A BST gives binary search on a collection that keeps growing and shrinking.</div>
+              <div><b>Practical use</b>Anything that must stay sorted while it changes: a leaderboard, products sorted by price, calendar events, "all orders between two dates" (a range query), the next free time slot (successor).</div>
+              <div><b>In a real system</b>Plain BSTs can become chains, so libraries balance them: C++ <code>std::map</code>/<code>std::set</code> and Java <code>TreeMap</code> are red-black trees, and the Linux kernel keeps its scheduler run-queue and memory areas in red-black trees. Their delete is exactly this page's "swap with successor, unlink", followed by a few rotations. Databases use the many-keys-per-node cousin, the B+ tree, for indexes.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Checking only parent and child.</b> The rule covers whole subtrees — 8(3(1, 9)) is <i>not</i> a BST. (A correction made in the notes.)</li>
+              <li><b>Putting a larger key on the left.</b> Inserting 9 below the leaf 8: 9 &gt; 8, so it is the <b>right</b> child (the notebook wrote "left" — corrected).</li>
+              <li><b>Inventing a fourth delete case.</b> A node with no predecessor but one child is just the one-child case: the child moves up (notebook "case 4" — corrected).</li>
+              <li><b>Thinking only the successor is allowed.</b> Predecessor or successor both keep the order; follow what the question says.</li>
+              <li><b>Using O(log n) for a plain BST's worst case.</b> Without balancing the worst case is O(n); O(log n) needs "balanced" or "AVL" in the question.</li>
+              <li><b>Thinking the insertion order changes the inorder.</b> It changes the shape (root, pre/postorder), never the inorder — that is always sorted.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Left subtree &lt; node &lt; right subtree, for every node.</li>
+              <li>Search: compare and go left/right; one path, O(h).</li>
+              <li>Insert: failed search, new key becomes a leaf; first key stays the root.</li>
+              <li>Delete: leaf → remove; one child → child moves up; two children → copy successor/predecessor, delete it.</li>
+              <li>Successor (two-child case) has no left child; predecessor has no right child.</li>
+              <li>Worst case O(n) (skewed), balanced O(log n); range query O(log n + k).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Delete 20 from the BST 50(20(10, 30(25)), 70) using the inorder successor. Which key takes 20's place?","options":["10","25","30","50"],"answer":1,"solution":["20 has two children, so take its successor: the smallest key in its right subtree 30(25), which is <b>25</b>.","25 moves up; the tree becomes 50(25(10, 30), 70)."]},
+ {"exam":"Practice","label":"Practice","q":"Is 8(3(1, 9), 10) a binary search tree?","options":["Yes — every child is on the correct side of its parent","No — 9 is in 8's left subtree but 9 &gt; 8"],"answer":1,"solution":["The rule is about whole subtrees: everything left of 8 must be smaller than 8.","9 is a right child of 3 (fine for 3) but still inside 8's left subtree — <b>not a BST</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Insert 1, 2, 3, 4, 5, 6, 7 in this order into an empty BST. How many comparisons does searching for 7 need?","options":["3","4","7","6"],"answer":2,"solution":["Sorted input builds a right-leaning chain 1 → 2 → … → 7 (height 6).","Searching 7 compares with every node: <b>7</b> comparisons. Inserting 4, 2, 6, 1, 3, 5, 7 instead gives a balanced tree and only 3."]},
+ {"exam":"Practice","label":"Practice","q":"In the BST 40(20(10, 30), 60(50, 70)), what is the inorder predecessor of 40?","options":["20","30","50","10"],"answer":1,"solution":["The predecessor is the largest key in the left subtree 20(10, 30): go left once, then right as far as possible → <b>30</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        // Every operation returns { ev: [{root, cls, msg}], root: newRoot, out: "summary html" }. Trees are cloned per snapshot.
+        function mk(T, k) { var n = T.node(k, [null, null]); n.key = k; return n; }
+        function fmt(k) { return String(k); }
+        function snapper(T, ev) {
+          return function (root, cls, msg) { ev.push({ root: T.clone(root), cls: Object.assign({}, cls), msg: msg }); };
+        }
+        function search(T, root, k) {
+          var ev = [], snap = snapper(T, ev), cls = {}, cur = root, steps = 0;
+          snap(root, cls, "Search " + fmt(k) + ": start at the root.");
+          while (cur) {
+            steps++; cls[cur.id] = "cur";
+            if (k === cur.key) { cls[cur.id] = "found"; snap(root, cls, "Compare " + fmt(k) + " with " + cur.v + ": equal — <b>found</b> after " + steps + " comparison" + (steps > 1 ? "s" : "") + "."); return { ev: ev, root: root, out: "Found " + fmt(k) + " in " + steps + " comparisons (depth " + (steps - 1) + ")." }; }
+            var side = k < cur.key ? 0 : 1, nxt = cur.kids[side];
+            snap(root, cls, "Compare " + fmt(k) + " with " + cur.v + ": " + fmt(k) + (side ? " &gt; " : " &lt; ") + cur.v + ", so go <b>" + (side ? "right" : "left") + "</b>" + (nxt ? " to " + nxt.v + "." : " — but " + cur.v + " has no " + (side ? "right" : "left") + " child."));
+            cls[cur.id] = "path"; cur = nxt;
+          }
+          snap(root, cls, "The search fell off the tree: <b>" + fmt(k) + " is not in the BST</b> (" + steps + " comparisons). An insert would hang it exactly here.");
+          return { ev: ev, root: root, out: fmt(k) + " not found — " + steps + " comparisons." };
+        }
+        function insert(T, root, k) {
+          var ev = [], snap = snapper(T, ev), cls = {};
+          if (!root) { var r = mk(T, k); cls[r.id] = "new"; snap(r, cls, "The tree is empty, so " + fmt(k) + " becomes the <b>root</b>."); return { ev: ev, root: r, out: "Inserted " + fmt(k) + " as the root." }; }
+          snap(root, cls, "Insert " + fmt(k) + ": search for it first, starting at the root.");
+          var cur = root, d = 0;
+          while (true) {
+            cls[cur.id] = "cur";
+            if (k === cur.key) { cls[cur.id] = "found"; snap(root, cls, fmt(k) + " equals " + cur.v + " — it is already in the tree, so nothing is inserted (keys are distinct)."); return { ev: ev, root: root, out: fmt(k) + " already present — no change." }; }
+            var side = k < cur.key ? 0 : 1;
+            if (!cur.kids[side]) {
+              var n = mk(T, k); cur.kids[side] = n; cls[cur.id] = "path"; cls[n.id] = "new";
+              snap(root, cls, fmt(k) + (side ? " &gt; " : " &lt; ") + cur.v + " and " + cur.v + " has no " + (side ? "right" : "left") + " child, so " + fmt(k) + " becomes its <b>" + (side ? "right" : "left") + " child</b> — a new leaf at depth " + (d + 1) + ".");
+              return { ev: ev, root: root, out: "Inserted " + fmt(k) + " at depth " + (d + 1) + " after " + (d + 1) + " comparisons." };
+            }
+            snap(root, cls, "Compare " + fmt(k) + " with " + cur.v + ": go <b>" + (side ? "right" : "left") + "</b>.");
+            cls[cur.id] = "path"; cur = cur.kids[side]; d++;
+          }
+        }
+        function del(T, root, k, useSucc) {
+          var ev = [], snap = snapper(T, ev), cls = {}, cur = root, par = null, pside = 0;
+          snap(root, cls, "Delete " + fmt(k) + ": first search for it.");
+          while (cur && cur.key !== k) {
+            cls[cur.id] = "cur"; var side = k < cur.key ? 0 : 1;
+            snap(root, cls, "Compare " + fmt(k) + " with " + cur.v + ": go " + (side ? "right" : "left") + ".");
+            cls[cur.id] = "path"; par = cur; pside = side; cur = cur.kids[side];
+          }
+          if (!cur) { snap(root, cls, fmt(k) + " is not in the tree — nothing to delete."); return { ev: ev, root: root, out: fmt(k) + " not found — no change." }; }
+          function relink(p, s, child) { if (!p) root = child; else p.kids[s] = child; }
+          var L = cur.kids[0], R = cur.kids[1];
+          if (!L && !R) {
+            cls[cur.id] = "gone"; snap(root, cls, "Found " + cur.v + ". It is a <b>leaf</b> (case 1): just remove it.");
+            relink(par, pside, null); delete cls[cur.id];
+            snap(root, cls, "Done — " + fmt(k) + " removed.");
+            return { ev: ev, root: root, out: "Deleted leaf " + fmt(k) + "." };
+          }
+          if (!L || !R) {
+            var ch = L || R; cls[cur.id] = "gone"; cls[ch.id] = "new";
+            snap(root, cls, "Found " + cur.v + ". It has <b>one child</b> (" + ch.v + ") — case 2: that child, with its whole subtree, takes " + cur.v + "'s place.");
+            relink(par, pside, ch); delete cls[cur.id];
+            snap(root, cls, "Done — " + ch.v + " moved up" + (par ? " under " + par.v : " and is the new root") + ".");
+            return { ev: ev, root: root, out: "Deleted " + fmt(k) + " (one child: " + ch.v + " moved up)." };
+          }
+          cls[cur.id] = "gone";
+          snap(root, cls, "Found " + cur.v + ". It has <b>two children</b> — case 3: replace its key by its inorder " + (useSucc ? "successor (smallest key in the right subtree)" : "predecessor (largest key in the left subtree)") + ".");
+          var sp = cur, ss = useSucc ? 1 : 0, s = useSucc ? R : L, dir = useSucc ? 0 : 1;
+          cls[s.id] = "cur";
+          snap(root, cls, "Step once " + (useSucc ? "right" : "left") + " to " + s.v + ", then keep going " + (useSucc ? "left" : "right") + " as far as possible.");
+          while (s.kids[dir]) { cls[s.id] = "path"; sp = s; ss = dir; s = s.kids[dir]; cls[s.id] = "cur"; snap(root, cls, "Go " + (useSucc ? "left" : "right") + " to " + s.v + "."); }
+          cls[s.id] = "new";
+          snap(root, cls, "<b>" + s.v + "</b> is the " + (useSucc ? "successor — it has no left child" : "predecessor — it has no right child") + ". Copy " + s.v + " into " + cur.v + "'s node.");
+          var old = cur.v; cur.v = s.v; cur.key = s.key;
+          var rest = s.kids[useSucc ? 1 : 0];
+          sp.kids[ss] = rest; delete cls[s.id]; cls[cur.id] = "new";
+          snap(root, cls, "The old " + s.v + " node is removed from below" + (rest ? " — its only child " + rest.v + " moves up (case 2)." : " — it was a leaf (case 1).") + " " + old + " is gone and the BST order is kept.");
+          return { ev: ev, root: root, out: "Deleted " + old + " (two children: " + (useSucc ? "successor " : "predecessor ") + cur.v + " took its place)." };
+        }
+        function range(T, root, a, b) {
+          var ev = [], snap = snapper(T, ev), cls = {}, got = [], visited = 0;
+          snap(root, cls, "Report every key in [" + fmt(a) + ", " + fmt(b) + "] by an inorder walk that skips subtrees that can't contain them.");
+          (function go(n) {
+            if (!n) return;
+            visited++; cls[n.id] = "cur";
+            var goL = a < n.key, goR = b > n.key, inR = a <= n.key && n.key <= b;
+            snap(root, cls, "Visit " + n.v + ": " + (inR ? "inside the range." : n.key < a ? "smaller than " + fmt(a) + " — outside." : "larger than " + fmt(b) + " — outside.") + (goL ? "" : " Its left subtree holds only smaller keys — <b>skip it</b>.") + (goR ? "" : " Its right subtree holds only larger keys — <b>skip it</b>."));
+            cls[n.id] = "path";
+            if (goL) go(n.kids[0]);
+            if (inR) { got.push(n.v); cls[n.id] = "in"; snap(root, cls, "Report <b>" + n.v + "</b> (results so far: " + got.join(", ") + ")."); }
+            else cls[n.id] = "out";
+            if (goR) go(n.kids[1]);
+          })(root);
+          snap(root, cls, "Done: k = " + got.length + " keys reported, " + visited + " nodes visited. The extra visits lie on the two boundary paths, so the cost is O(h + k).");
+          return { ev: ev, root: root, out: "Range [" + fmt(a) + ", " + fmt(b) + "]: " + (got.length ? got.join(", ") : "none") + " — k = " + got.length + ", nodes visited = " + visited + "." };
+        }
+        function keys(text) {
+          var a = String(text).trim().split(/[\s,]+/).filter(Boolean);
+          a.forEach(function (x) { if (!/^-?\d+(\.\d+)?$/.test(x)) throw new Error("\"" + x + "\" is not a number"); });
+          if (a.length > 31) throw new Error("use at most 31 keys");
+          return a.map(Number);
+        }
+        // ENGINE END
+        if (typeof module !== "undefined" && module.exports) { module.exports = { search: search, insert: insert, del: del, range: range, keys: keys }; return; }
+
+        function start() {
+          if (!window.CS || !window.TreeLab) return setTimeout(start, 30);
+          var T = window.TreeLab, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero: search 60 in the notes' tree ----
+          (function () {
+            var r = T.bstFrom([50, 15, 62, 5, 20, 58, 91, 3, 21, 60, 63]), cls = {};
+            var path = [50, 62, 58, 60], d = ["", " d1", " d2", " d3"];
+            T.walk(r, function (n) { var i = path.indexOf(n.key); if (i >= 0) cls[n.id] = "bo-hp" + d[i]; });
+            T.draw($("bo-hero"), r, { binary: true, cls: cls, maxMin: 230 });
+          })();
+
+          var PRE = [
+            ["Notes p.50–53: delete demo", "50 15 62 5 20 58 91 3 21 60 63", "delP", "50", ""],
+            ["GATE 1996: 12 keys", "50 15 62 5 20 58 91 3 8 37 60 24", "search", "24", ""],
+            ["GATE 2015: lowest level", "71 65 84 69 67 83", "insert", "68", ""],
+            ["GATE 2004: height", "10 1 3 5 15 12 16", "delS", "10", ""],
+            ["GATE 2025: path from 19", "10 -4 15 30 20 5 60 19", "search", "19", ""],
+            ["Range query (GATE 2020 idea)", "40 20 60 10 30 50 70 5 15 25 35 45 55 65 75", "range", "18", "52"],
+            ["Skewed: sorted input", "1 2 3 4 5 6 7", "search", "7", ""]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("bo-pre").appendChild(o); });
+
+          var tree = null, R = null, st;
+          function opLabels() { var r = $("bo-op").value === "range"; $("bo-l2").style.display = r ? "" : "none"; $("bo-l1").firstChild.nodeValue = (r ? "a" : "Key") + " "; }
+          function build() {
+            $("bo-err").textContent = "";
+            try {
+              var ks = keys($("bo-keys").value), seen = {};
+              ks.forEach(function (k) { if (seen[k]) throw new Error(k + " appears twice — BST keys here are distinct"); seen[k] = 1; });
+              tree = T.bstFrom(ks); R = null;
+              $("bo-out").innerHTML = summary(tree);
+            } catch (e) { tree = null; R = null; $("bo-err").textContent = "✗ " + e.message; $("bo-out").innerHTML = ""; }
+            st.reset();
+          }
+          function summary(t) {
+            if (!t) return "<b>Tree:</b> empty";
+            return "<b>Inorder (always sorted):</b> " + T.inorder(t).map(function (n) { return n.v; }).join(" ") + "<br><b>Preorder:</b> " + T.pre(t).map(function (n) { return n.v; }).join(" ") + "<br><b>Nodes:</b> " + T.count(t) + " · <b>Height:</b> " + T.height(t) + " · <b>Text:</b> " + T.toText(t);
+          }
+          function run() {
+            $("bo-err").textContent = "";
+            try {
+              var op = $("bo-op").value, k = keys($("bo-k").value);
+              if (k.length !== 1) throw new Error("type one key");
+              k = k[0];
+              if (op !== "insert" && !tree) throw new Error("the tree is empty — build it or insert first");
+              var base = T.clone(tree);
+              if (op === "search") R = search(T, base, k);
+              else if (op === "insert") R = insert(T, base, k);
+              else if (op === "range") { var b = keys($("bo-k2").value); if (b.length !== 1) throw new Error("type one number for b"); if (b[0] < k) throw new Error("a must be ≤ b"); R = range(T, base, k, b[0]); }
+              else R = del(T, base, k, op === "delS");
+              tree = R.root;
+              $("bo-out").innerHTML = "<b>Result:</b> " + R.out + "<br>" + summary(tree);
+            } catch (e) { $("bo-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(i) {
+            if (!R) { if (tree) T.draw($("bo-svg"), tree, { binary: true, maxMin: 290 }); else $("bo-svg").innerHTML = ""; $("bo-log").innerHTML = tree ? "Tree built. Choose an operation and press <b>Run</b>." : "Type some keys and press <b>Build</b>."; return; }
+            var e = R.ev[i];
+            if (e.root) T.draw($("bo-svg"), e.root, { binary: true, cls: e.cls, maxMin: 290 }); else $("bo-svg").innerHTML = "";
+            $("bo-log").innerHTML = (i ? "<b>Step " + i + ":</b> " : "") + e.msg;
+          }
+          st = new CS.Stepper($("bo-step"), { total: function () { return R ? R.ev.length - 1 : 0; }, render: render, speed: 1000 });
+          function usePre(i) { var p = PRE[i]; $("bo-keys").value = p[1]; $("bo-op").value = p[2]; $("bo-k").value = p[3]; $("bo-k2").value = p[4]; opLabels(); build(); run(); }
+          $("bo-pre").addEventListener("change", function () { usePre(+this.value); });
+          $("bo-op").addEventListener("change", opLabels);
+          $("bo-build").addEventListener("click", build);
+          $("bo-run").addEventListener("click", run);
+          usePre(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
