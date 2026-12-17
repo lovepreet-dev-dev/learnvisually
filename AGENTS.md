@@ -99,8 +99,17 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - R8 skips (left out, key convention-dependent or ambiguous): GATE 2009 B+ tree max leaf splits (3 or 5 by split
   convention, key 4), GATE IT 2007 strict-2PL lock schemes (option images unclear), GATE 2006 query-plan comparison,
   GATE IT 2008 radix sort Θ(n log n) (base-dependent), GATE 1999 subjective B-tree derivation.
-- Next: algo/growth-rate-ranking, floyd-warshall, dynamic-programming-intro …; three-schema-architecture backfill
-  (GATE 2026 Q 215477); OS backfill for page-replacement, file-systems, disk-scheduling (see cs/ROADMAP.md).
+- R10 (2026-12-17 morning, no run-log line written): algo/growth-rate-ranking, floyd-warshall.
+- R11 (2026-12-17 11:05–11:45): 7 algo pages — dynamic-programming-intro (Fibonacci call tree with/without memo +
+  subset-sum / 0-1 knapsack / coin-change table filler), lcs (table + arrows + trace + all distinct LCSs + substring
+  mode), matrix-chain (m/s tables by diagonal, every split k listed, Catalan count), minimum-spanning-tree (Kruskal with
+  union-find components / Prim with crossing edges, brute-force MST counter; 42 GATE PYQs, figures redrawn as edge
+  lists), backtracking-branch-bound (N-Queens board + FIFO B&B job-sequencing tree; no GATE question is mainly on it —
+  practice only, says so), sum-of-subsets-graph-colouring (subset tree with both bounds, m-colouring + "find χ"; 16 GATE).
+  Every engine was compared in node with brute force (random cases) and the notes' answers before use. 85 of 130 built.
+- Next: algo/articulation-points-topological-sort, max-flow, then the syllabus algo pages (BFS/DFS, Dijkstra,
+  greedy), DS, TOC, CD, COA; three-schema-architecture backfill done in R9; OS backfill for page-replacement,
+  file-systems, disk-scheduling still open (see cs/ROADMAP.md).
 - Skipped PYQ: GATE 2002 "which test identifies the BCNF vs the 3NF decomposition" (pool key 'lossless-join' is disputed).
 - Open: `<pre>` code inside PYQ cards can widen the page on phones; some pages fix it locally
   (`.pyq-q pre { white-space: pre-wrap }`, `#pyq .pyq-card * { min-width: 0 }`) — move into cs.css with a version bump.
@@ -125,6 +134,13 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   inline, dark + 375 px scrollWidth 375, console clean). Bugs found this way and fixed: hashing SVG quote error,
   wait-die livelock in the scheduler (fair round-robin), recoverability verdict wording, input widths (cs.css sets
   `.cs-lab input[type=text]{width:64px}` — pages must override with `.cs-lab .x input[type=text]`).
+- R11 pages: node --check on extracted inline JS + bank files; engines vs brute force in node (subset/knapsack 300 random,
+  LCS all-distinct 200 random, MCM all bracketings, Kruskal = Prim = brute force 200 random graphs, job B&B 300 random,
+  subset tree 300 random); every image-based GATE figure was downloaded, looked at, redrawn and re-solved by script.
+  Claude Browser: presets stepped to the end and compared with notes/GATE answers, PYQ card count = bank + inline,
+  NAT/option feedback clicked, dark + 375 px (scrollWidth = innerWidth), console clean. Bugs found and fixed: Stepper
+  rendered before data (N-Queens), board column collapse, hidden label shown (display:flex beats [hidden]), narrow
+  selects on phones, 3-char vertex-name limit.
 - Not checked: real phones/Safari; keyboard-only use beyond ←/→ in labs; AdSense rendering.
 - Page conventions: each topic page = hero + "Imagine" story + one SVG picture + 1–2 labs (CS.Stepper) +
   idea cards + why/practical/real-system box + common mistakes (incl. notebook corrections) + recap + PYQs last.
