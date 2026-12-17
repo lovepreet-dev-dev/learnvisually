@@ -609,8 +609,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "backtracking-branch-bound",
    "title": "Backtracking & Branch and Bound",
-   "summary": "",
-   "built": false
+   "summary": "Watch N-Queens place, clash and backtrack on a real board, then see branch and bound prune a job-sequencing tree with upper bounds.",
+   "built": true
   },
   {
    "subject": "algo",

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Backtracking &amp; Branch and Bound — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Backtracking and branch and bound made visual: watch N-Queens place, clash and back up on a real board, compare the nodes visited with brute force, then see branch and bound prune a job-sequencing tree with bounds." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/backtracking-branch-bound.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Backtracking &amp; Branch and Bound — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Backtracking and branch and bound made visual: watch N-Queens place, clash and back up on a real board, compare the nodes visited with brute force, then see branch and bound prune a job-sequencing tree with bounds." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/backtracking-branch-bound.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Backtracking &amp; Branch and Bound — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Backtracking and branch and bound made visual: watch N-Queens place, clash and back up on a real board, compare the nodes visited with brute force, then see branch and bound prune a job-sequencing tree with bounds." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x5"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .bt-n { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .bt-n.dead { fill: color-mix(in srgb, var(--danger) 16%, var(--surface)); stroke: var(--danger); }
+      .bt-n.ok { fill: color-mix(in srgb, var(--ok) 22%, var(--surface)); stroke: var(--ok); stroke-width: 2.6; }
+      .bt-n.ghost { fill: none; stroke: var(--line); stroke-dasharray: 3 4; }
+      .bt-e { stroke: var(--line-strong); stroke-width: 1.5; }
+      .bt-e.ghost { stroke: var(--line); stroke-dasharray: 3 4; }
+      .bt-l { font: 700 12px var(--mono); }
+      .bt-s { font: 600 11px var(--mono); }
+      .bt-x { fill: var(--danger); font: 700 14px var(--mono); }
+      .bt-hero-in { opacity: 0; animation: btIn .4s ease forwards; }
+      @keyframes btIn { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .bt-hero-in { animation: none; opacity: 1; } }
+      .bt-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .bt-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .bt-row select, .bt-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .bt-row input[type="text"] { width: 10em; }
+      .bt-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .bt-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .bt-grid { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; margin: 10px 0; }
+      @media (max-width: 760px) { .bt-grid { grid-template-columns: minmax(0, 1fr); } }
+      .bt-board { display: grid; gap: 0; border: 2px solid var(--line-strong); border-radius: 8px; overflow: hidden; width: 100%; max-width: 340px; aspect-ratio: 1; margin: 0 auto; }
+      .bt-board div { display: flex; align-items: center; justify-content: center; font-size: clamp(14px, 4vw, 26px); color: var(--ink); background: var(--surface); }
+      .bt-board div.dk { background: var(--surface-sunk); }
+      .bt-board div.att { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); }
+      .bt-board div.try { box-shadow: inset 0 0 0 3px var(--warm); }
+      .bt-board div.bad { box-shadow: inset 0 0 0 3px var(--danger); }
+      .bt-board div.q { color: var(--accent-deep); font-weight: 700; }
+      .bt-board div.sol { background: color-mix(in srgb, var(--ok) 26%, var(--surface)); }
+      .bt-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+      .bt-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+      .bt-stats b { display: block; font: 700 1.2rem var(--mono); } .bt-stats small { color: var(--muted); }
+      .bt-sols { font: 600 .9rem var(--mono); overflow-wrap: anywhere; margin-top: 8px; }
+      .bt-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .bt-box svg { display: block; width: 100%; min-width: 520px; height: auto; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="backtracking-branch-bound">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 14</div>
+        <h1>Backtracking &amp; Branch and Bound</h1>
+        <p class="page-lead">When there is no clever formula, search — but search smartly. Build the answer one choice at a time, and the moment a partial answer is hopeless, throw away that whole branch.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine setting a school exam timetable</h2>
+            <div class="cs-story">
+              <p>The exam cell must give each of 8 papers a slot so that no student has two papers at once. Writing out every possible timetable would take years. Instead, the clerk fills slots one paper at a time. If paper 5 clashes with every free slot, she doesn't continue — she <b>goes back</b> to paper 4 and moves it to another slot. That is <b>backtracking</b>.</p>
+              <p>The principal adds a goal: "use as few rooms as possible". Now the clerk also keeps the best timetable found so far, and drops any half-made plan that already needs more rooms than that best. Cutting branches by a <b>bound</b> on cost is <b>branch and bound</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="bt-hero" viewBox="0 0 680 260" role="img" aria-labelledby="bt-hero-t">
+                <title id="bt-hero-t">A state-space tree: each level makes one decision. Branches marked with a red cross break a rule and are cut off, so their whole subtree is never explored. One green leaf is a solution.</title>
+              </svg>
+              <figcaption>A <b>state-space tree</b>: every level makes one decision. A red ✗ means "this partial answer already breaks a rule" — the whole subtree under it is skipped (pruned). Pruning is what makes an exponential search usable.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-queens">
+            <h2>Lab — N-Queens by backtracking</h2>
+            <p>Place N queens on an N × N board so that no two share a row, column or diagonal. The search places one queen per row, trying columns left to right. Orange outline = the square being tried; red = it is attacked (shaded squares are attacked by queens already placed); when a row has no safe square, the queen above is moved — that is the backtrack. Green = a full solution.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="bt-row">
+                <label>N <select id="bt-n"><option>4</option><option>5</option><option>6</option><option>8</option></select></label>
+                <label>Stop at <select id="bt-mode"><option value="first">first solution</option><option value="all">all solutions</option></select></label>
+                <button type="button" id="bt-go" class="primary">Load</button>
+              </div>
+              <div id="bt-step"></div>
+              <div class="bt-grid">
+                <div><div class="bt-board" id="bt-board" role="img" aria-label="Chess board with the queens placed so far"></div></div>
+                <div>
+                  <div class="bt-stats" id="bt-stats"></div>
+                  <div class="cs-log" id="bt-log" aria-live="polite"></div>
+                  <div class="bt-sols" id="bt-sols"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="lab-bb">
+            <h2>Lab — Branch and bound on job sequencing</h2>
+            <p>Each job takes one unit of time and earns its profit only if finished by its deadline. The FIFO branch-and-bound tree adds one job per level (only jobs with a larger number than the last one, so every set appears once). A node is <b>killed</b> if its jobs cannot all meet their deadlines, or if its <b>upper bound</b> (profit so far + every remaining job's profit) cannot beat the best schedule already found. Edit the jobs and step through.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="bt-row">
+                <label>Profits <input type="text" id="bb-p" value="10 5 8 3" spellcheck="false" /></label>
+                <label>Deadlines <input type="text" id="bb-d" value="1 2 1 2" spellcheck="false" /></label>
+                <button type="button" id="bb-go" class="primary">Load</button>
+              </div>
+              <p class="bt-err" id="bb-err" aria-live="polite"></p>
+              <div id="bb-step"></div>
+              <div class="bt-box"><svg id="bb-svg" viewBox="0 0 680 300" role="img" aria-label="Branch and bound tree"></svg></div>
+              <div class="bt-stats" id="bb-stats"></div>
+              <div class="cs-log" id="bb-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · State-space tree</h3><p>Root = nothing decided. Each level decides one thing (row r's queen, take item i or not). Leaves are complete candidates — usually exponentially many.</p></div>
+              <div class="cs-idea"><h3>2 · Backtracking</h3><p>Explore depth-first (recursion). Before going deeper, test the partial answer; if it already breaks a rule, return and try the next choice. Used to find <b>any or all feasible</b> answers.</p></div>
+              <div class="cs-idea"><h3>3 · Bounding function</h3><p>The test that kills a node: "two queens attack", "sum already exceeds the target", "this vertex has no free colour". A good test kills early and saves huge subtrees.</p></div>
+              <div class="cs-idea"><h3>4 · Branch and bound</h3><p>For <b>optimisation</b> problems. Live nodes wait in a FIFO queue, a LIFO stack or a priority queue (least-cost B&amp;B). A node is killed when its bound shows it can't beat the best answer so far.</p></div>
+              <div class="cs-idea"><h3>5 · Classic problems</h3><p>Backtracking: N-queens, sum of subsets, graph colouring, Hamiltonian cycle, Sudoku. B&amp;B: 0/1 knapsack, job sequencing, travelling salesman, integer programming.</p></div>
+              <div class="cs-idea"><h3>6 · Still exponential</h3><p>Pruning helps in practice, but the worst case stays exponential (e.g. O(2<sup>n</sup>), O(m<sup>n</sup>), O(n!)). These problems are NP-hard; no polynomial method is known.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Backtracking vs branch and bound</h3>
+            <div class="cs-scroll">
+              <table class="cs-table">
+                <tr><th></th><th>Backtracking</th><th>Branch and bound</th></tr>
+                <tr><td>Goal</td><td>any / all feasible answers</td><td>the optimal answer</td></tr>
+                <tr><td>Order</td><td>depth-first (stack / recursion)</td><td>BFS (FIFO), LIFO or best-first (priority queue)</td></tr>
+                <tr><td>Kills a node when</td><td>a constraint is broken</td><td>its bound can't beat the best so far (or it is infeasible)</td></tr>
+                <tr><td>Examples</td><td>N-queens, sum of subsets, colouring</td><td>0/1 knapsack, job sequencing, TSP</td></tr>
+              </table>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes</h3>
+            <div class="cs-story">
+              <p>Jobs J1–J4 with profits 10, 5, 8, 3 and deadlines 1, 2, 1, 2. Only two time slots exist, and J1 and J3 both need slot 1, so they can't both be done. The best schedule is <b>J1 then J2</b>, profit <b>15</b> (the notebook draws the tree but stops before the answer; brute force over all subsets confirms 15). It is the default in the second lab.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>NP-hard problems have no known fast algorithm, yet real instances must be solved. Clever pruning often makes them solvable exactly, or proves a solution is optimal.</div>
+              <div><b>Practical use</b>Exam and railway timetables, airline crew rostering, delivery routes, Sudoku and puzzle solvers, chip layout, register allocation.</div>
+              <div><b>In a real system</b>Integer-programming solvers (Gurobi, CPLEX, Google OR-Tools CP-SAT, open-source CBC/HiGHS) are branch-and-bound engines at heart. SAT solvers, Prolog, and regex engines with backreferences (Perl, Python <code>re</code>) are backtracking searches.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Swapping the traversal orders.</b> Backtracking is depth-first; classic branch and bound expands live nodes from a queue (FIFO/LIFO) or by least cost.</li>
+              <li><b>"Backtracking makes it polynomial."</b> Pruning cuts the work in practice; the worst case is still exponential.</li>
+              <li><b>Bound in the wrong direction.</b> For a maximisation problem the bound is an <i>upper</i> bound on what a node can still reach; kill the node if it is ≤ the best found.</li>
+              <li><b>Stopping the B&amp;B tree too early.</b> The notebook drew the job-sequencing tree but stopped before the answer; finish it — J1 + J2, profit 15.</li>
+              <li><b>Counting tree nodes wrongly.</b> A complete m-ary decision tree of depth n has 1 + m + … + m<sup>n</sup> nodes; the number of leaves (candidates) is m<sup>n</sup>.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>State-space tree: one decision per level; leaves = full candidates.</li>
+              <li>Backtracking = DFS + bounding function; finds feasible answers.</li>
+              <li>Branch and bound = live-node queue + cost bound; finds the optimum.</li>
+              <li>Prune as early as possible — a dead node removes its whole subtree.</li>
+              <li>Worst case stays exponential (NP-hard problems).</li>
+              <li>4-queens: 2 solutions; 8-queens: 92.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <p>No GATE question in 1996–2026 is mainly about this topic; GATE asks it inside "match the algorithm with its paradigm" questions (on the <a href="floyd-warshall.html#pyq">Floyd–Warshall page</a>) and through its problems — see <a href="sum-of-subsets-graph-colouring.html">Sum of Subsets &amp; Graph Colouring</a>. The questions below are practice.</p>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Which search order does backtracking use?","options":["Breadth-first","Depth-first","Best-first with a priority queue","Random order"],"answer":1,"solution":["Backtracking goes deep along one choice and returns (backtracks) when it hits a dead end — <b>depth-first</b>. Branch and bound typically uses a FIFO queue or a priority queue."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Jobs J1–J4 have profits 10, 5, 8, 3 and deadlines 1, 2, 1, 2; each takes one unit of time. What is the maximum total profit?","nat":[15,15],"solution":["Only 2 time slots exist. J1 and J3 both need slot 1, so at most one of them.","Best: J1 (10) in slot 1 and J2 (5) in slot 2 = <b>15</b> (J3 + J2 gives 13)."]},
+ {"exam":"Practice","label":"Practice","q":"How many solutions does the 4-queens problem have?","options":["0","1","2","4"],"answer":2,"solution":["Columns per row (2, 4, 1, 3) and its mirror (3, 1, 4, 2): <b>2</b> solutions. Run the lab with N = 4 and 'all solutions'."]},
+ {"exam":"Practice","label":"Practice","q":"Which problem is usually solved with branch and bound rather than plain backtracking?","options":["N-queens (any solution)","0/1 knapsack (maximum profit)","Graph colouring with m colours (yes/no)","Finding one Hamiltonian cycle"],"answer":1,"solution":["Branch and bound is for <b>optimisation</b>: 0/1 knapsack asks for the maximum profit, and bounds prune nodes that can't beat the best so far.","The others are feasibility (decision) searches — natural for backtracking."]},
+ {"exam":"Practice","label":"Practice","q":"A state-space tree decides n binary choices (take / skip), one per level. How many nodes does the full tree have?","options":["2<sup>n</sup>","2<sup>n+1</sup> − 1","n²","n·2<sup>n</sup>"],"answer":1,"solution":["Level k has 2<sup>k</sup> nodes, k = 0 … n: 1 + 2 + … + 2<sup>n</sup> = <b>2<sup>n+1</sup> − 1</b> (of which 2<sup>n</sup> are leaves)."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Solvers like Gurobi, CPLEX and CBC solve integer programs mainly with:","options":["Dynamic programming","Branch and bound","Greedy choice","Divide and conquer"],"answer":1,"solution":["They are <b>branch-and-bound</b> (branch-and-cut) engines: solve a relaxation for a bound, branch on a variable, prune by the bound."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function queens(n, all) {
+          var col = [], ev = [], sols = [], nodes = 0, stop = false;
+          function safe(r, c) { for (var i = 0; i < r; i++) { if (col[i] === c || Math.abs(col[i] - c) === r - i) return i; } return -1; }
+          function snap(o) { o.col = col.slice(); o.nodes = nodes; o.nsol = sols.length; ev.push(o); }
+          snap({ msg: "Empty board. Row 1 first: try column 1, 2, … in order." });
+          (function place(r) {
+            if (stop) return;
+            if (r === n) { sols.push(col.slice()); snap({ sol: true, msg: "All " + n + " rows have a queen — <b>solution " + sols.length + "</b>: columns (" + col.map(function (c) { return c + 1; }).join(", ") + ")." + (all ? " Keep searching for more." : "") }); if (!all) stop = true; return; }
+            for (var c = 0; c < n && !stop; c++) {
+              nodes++;
+              var hit = safe(r, c);
+              if (hit >= 0) { snap({ r: r, c: c, bad: true, by: hit, msg: "Row " + (r + 1) + ", column " + (c + 1) + ": attacked by the queen in row " + (hit + 1) + " (column " + (col[hit] + 1) + ") — " + (col[hit] === c ? "same column" : "same diagonal") + ". Prune: try the next column." }); continue; }
+              col[r] = c;
+              snap({ r: r, c: c, put: true, msg: "Row " + (r + 1) + ", column " + (c + 1) + " is safe → place a queen and go down to row " + (r + 2 <= n ? r + 2 : "—") + "." });
+              place(r + 1);
+              if (stop) return;
+              col.length = r;
+              snap({ r: r, back: true, msg: (r + 1 < n ? "No way to finish from here — " : "") + "<b>backtrack</b>: lift the queen from row " + (r + 1) + " and try its next column." });
+            }
+          })(0);
+          var brute = Math.pow(n, n);
+          snap({ done: true, msg: (all ? "Search finished: <b>" + sols.length + "</b> solutions." : "Stopped at the first solution.") + " Squares tried: " + nodes + " — compared with " + brute.toLocaleString("en-IN") + " ways to put one queen in each row without any pruning." });
+          return { n: n, ev: ev, sols: sols, nodes: nodes };
+        }
+        function jobsBB(P, D) {
+          var n = P.length, nodes = [], ev = [], best = 0, bestSet = [], queue = [];
+          function feasible(set) { var ds = set.map(function (j) { return D[j]; }).sort(function (a, b) { return a - b; }); for (var i = 0; i < ds.length; i++) if (ds[i] < i + 1) return false; return true; }
+          function snap(o) { o.state = nodes.map(function (x) { return x.state; }); o.best = best; o.bestSet = bestSet.slice(); ev.push(o); }
+          var root = { id: 0, set: [], last: -1, profit: 0, parent: -1, depth: 0, state: "live" };
+          root.ub = P.reduce(function (s, x) { return s + x; }, 0);
+          nodes.push(root); queue.push(0);
+          snap({ msg: "Root: no job chosen. Upper bound = all profits = " + root.ub + ". Live nodes wait in a FIFO queue." });
+          while (queue.length) {
+            var id = queue.shift(), nd = nodes[id];
+            if (nd.ub <= best && id !== 0) { nd.state = "killed"; snap({ cur: id, msg: "Take {" + name(nd.set) + "} from the queue: its upper bound " + nd.ub + " ≤ best " + best + " — <b>killed by the bound</b>, children not generated." }); continue; }
+            nd.state = "exp";
+            var kids = [];
+            for (var j = nd.last + 1; j < n; j++) {
+              var set = nd.set.concat([j]), pr = nd.profit + P[j], rest = 0;
+              for (var k = j + 1; k < n; k++) rest += P[k];
+              var ch = { id: nodes.length, set: set, last: j, profit: pr, ub: pr + rest, parent: id, depth: nd.depth + 1 };
+              if (!feasible(set)) { ch.state = "infeasible"; }
+              else { ch.state = "live"; queue.push(ch.id); if (pr > best) { best = pr; bestSet = set.slice(); } }
+              nodes.push(ch); kids.push(ch);
+            }
+            snap({ cur: id, msg: "Expand {" + name(nd.set) + "}: " + (kids.length ? kids.map(function (c) { return "{" + name(c.set) + "} profit " + c.profit + ", bound " + c.ub + (c.state === "infeasible" ? " ✗ deadlines can't all be met" : ""); }).join("; ") : "no later jobs") + ". Best so far: " + best + " {" + name(bestSet) + "}." });
+            nd.state = "done";
+          }
+          snap({ done: true, msg: "Queue empty. Optimal schedule {" + name(bestSet) + "} with profit <b>" + best + "</b>. " + nodes.length + " nodes generated (the full tree has " + Math.pow(2, n) + ")." });
+          function name(s) { return s.map(function (j) { return "J" + (j + 1); }).join(", "); }
+          return { nodes: nodes, ev: ev, best: best, bestSet: bestSet };
+        }
+        // ENGINE END
+        var api = { queens: queens, jobsBB: jobsBB };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero: small binary state-space tree ----
+          (function () {
+            var g = "", lv = [[340], [190, 490], [110, 270, 410, 570], [70, 150, 230, 310, 370, 450, 530, 610]];
+            var dead = { "2-1": 1, "2-2": 1, "3-6": 1 }, sol = "3-1", ghost = { "3-2": 1, "3-3": 1, "3-4": 1, "3-5": 1 };
+            for (var d = 1; d < lv.length; d++) lv[d].forEach(function (x, i) {
+              var px = lv[d - 1][Math.floor(i / 2)], key = d + "-" + i, gh = ghost[key];
+              g += '<line class="bt-e' + (gh ? " ghost" : "") + '" x1="' + px + '" y1="' + (30 + (d - 1) * 70) + '" x2="' + x + '" y2="' + (30 + d * 70) + '"/>';
+            });
+            var q = 0;
+            for (d = 0; d < lv.length; d++) lv[d].forEach(function (x, i) {
+              var key = d + "-" + i, cls = dead[key] ? " dead" : key === sol ? " ok" : ghost[key] ? " ghost" : "";
+              g += '<g class="bt-hero-in" style="animation-delay:' + (0.2 + (q++) * 0.15) + 's"><circle class="bt-n' + cls + '" cx="' + x + '" cy="' + (30 + d * 70) + '" r="15"/>' + (dead[key] ? '<text class="bt-x" x="' + x + '" y="' + (35 + d * 70) + '" text-anchor="middle">✗</text>' : key === sol ? '<text class="bt-l" x="' + x + '" y="' + (34 + d * 70) + '" text-anchor="middle">✓</text>' : "") + "</g>";
+            });
+            g += '<text class="bt-s" x="420" y="128">✗ rule broken → whole subtree skipped</text><text class="bt-s" x="8" y="258">level = one decision</text>';
+            $("bt-hero").innerHTML += g;
+          })();
+
+          // ---- Lab 1: queens ----
+          var Q = null, st1;
+          function loadQ() { Q = queens(+$("bt-n").value, $("bt-mode").value === "all"); st1.reset(); }
+          function renderQ(k) {
+            if (!Q) return;
+            var e = Q.ev[k], n = Q.n, b = $("bt-board"), h = "", att = {};
+            b.style.gridTemplateColumns = "repeat(" + n + ", 1fr)";
+            for (var r0 = 0; r0 < e.col.length; r0++) for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+              if (r === r0) continue;
+              if (c === e.col[r0] || Math.abs(c - e.col[r0]) === Math.abs(r - r0)) att[r + "-" + c] = 1;
+            }
+            for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
+              var cls = (r + c) % 2 ? "dk" : "", isQ = e.col[r] === c && r < e.col.length;
+              if (att[r + "-" + c] && !isQ) cls += " att";
+              if (e.r === r && e.c === c) cls += e.bad ? " bad" : " try";
+              if (isQ) cls += " q" + (e.sol ? " sol" : "");
+              h += '<div class="' + cls + '">' + (isQ ? "♛" : "") + "</div>";
+            }
+            b.innerHTML = h;
+            $("bt-stats").innerHTML = '<div><b>' + e.nodes + '</b><small>squares tried</small></div><div><b>' + e.nsol + '</b><small>solutions found</small></div><div><b>' + Math.pow(n, n).toLocaleString("en-IN") + '</b><small>no-pruning leaves</small></div>';
+            $("bt-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+            $("bt-sols").innerHTML = e.done && Q.sols.length ? "Solutions (column per row): " + Q.sols.slice(0, 12).map(function (s) { return "(" + s.map(function (x) { return x + 1; }).join(",") + ")"; }).join(" ") + (Q.sols.length > 12 ? " …" : "") : "";
+          }
+          st1 = new CS.Stepper($("bt-step"), { total: function () { return Q ? Q.ev.length - 1 : 0; }, render: renderQ, speed: 600 });
+          ["bt-n", "bt-mode"].forEach(function (id) { $(id).addEventListener("change", loadQ); });
+          $("bt-go").addEventListener("click", loadQ);
+          loadQ();
+
+          // ---- Lab 2: job sequencing B&B ----
+          var B = null, st2;
+          function nums(s, what) { var t = s.trim().split(/[\s,]+/).filter(Boolean); if (!t.length) throw new Error("type the " + what); return t.map(function (x) { if (!/^\d+$/.test(x) || +x < 1) throw new Error(what + ": \"" + x + "\" is not a positive whole number"); return +x; }); }
+          function loadB() {
+            $("bb-err").textContent = "";
+            try {
+              var P = nums($("bb-p").value, "profits"), D = nums($("bb-d").value, "deadlines");
+              if (P.length !== D.length) throw new Error("give one deadline per job (" + P.length + " profits, " + D.length + " deadlines)");
+              if (P.length > 5) throw new Error("use at most 5 jobs so the tree fits");
+              B = jobsBB(P, D);
+            } catch (e) { B = null; $("bb-err").textContent = "✗ " + e.message; }
+            st2.reset();
+          }
+          function renderB(k) {
+            if (!B) { $("bb-svg").innerHTML = ""; $("bb-stats").innerHTML = ""; $("bb-log").innerHTML = "Fix the jobs above, then press <b>Load</b>."; return; }
+            var e = B.ev[k], N = B.nodes, shown = {};
+            // a node is shown once its parent has been expanded (or it is the root)
+            for (var q = 0; q < N.length; q++) if (e.state[q] !== undefined) shown[q] = 1;
+            var byDepth = {}, maxD = 0;
+            N.forEach(function (nd) { if (!shown[nd.id]) return; (byDepth[nd.depth] = byDepth[nd.depth] || []).push(nd); if (nd.depth > maxD) maxD = nd.depth; });
+            // leaf-order x layout among shown nodes
+            var x = 0, pos = {};
+            (function lay(id) {
+              var kids = N.filter(function (c) { return c.parent === id && shown[c.id]; });
+              if (!kids.length) { pos[id] = x++; return; }
+              kids.forEach(function (c) { lay(c.id); });
+              pos[id] = (pos[kids[0].id] + pos[kids[kids.length - 1].id]) / 2;
+            })(0);
+            var W = 680, sx = x > 1 ? (W - 80) / (x - 1) : 0, sy = 62, g = "";
+            function P(id) { return [x > 1 ? 40 + pos[id] * sx : W / 2, 26 + N[id].depth * sy]; }
+            N.forEach(function (nd) { if (!shown[nd.id] || nd.parent < 0) return; var a = P(nd.parent), b = P(nd.id); g += '<line class="bt-e" x1="' + a[0].toFixed(1) + '" y1="' + a[1] + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1] + '"/>'; });
+            N.forEach(function (nd) {
+              if (!shown[nd.id]) return;
+              var p = P(nd.id), s = e.state[nd.id], isBest = e.done && nd.set.join() === B.bestSet.join() && nd.profit === B.best;
+              var cls = s === "infeasible" || s === "killed" ? " dead" : isBest ? " ok" : "";
+              g += '<circle class="bt-n' + cls + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1] + '" r="16"' + (nd.id === e.cur ? ' style="stroke:var(--warm);stroke-width:3.4"' : "") + "/>";
+              g += '<text class="bt-l" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4) + '" text-anchor="middle">' + (nd.id ? "J" + (nd.last + 1) : "–") + "</text>";
+              g += '<text class="bt-s" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 29) + '" text-anchor="middle">' + nd.profit + "/" + nd.ub + "</text>";
+              if (s === "infeasible" || s === "killed") g += '<text class="bt-x" x="' + (p[0] + 14).toFixed(1) + '" y="' + (p[1] - 10) + '">✗</text>';
+            });
+            $("bb-svg").setAttribute("viewBox", "0 0 680 " + Math.max(140, 26 + maxD * sy + 44));
+            $("bb-svg").innerHTML = g;
+            var gen = 0; for (q = 0; q < N.length; q++) if (shown[q]) gen++;
+            $("bb-stats").innerHTML = '<div><b>' + e.best + '</b><small>best profit so far</small></div><div><b>' + gen + '</b><small>nodes generated</small></div><div><b>' + Math.pow(2, N.filter(function (n0) { return n0.depth === 1; }).length) + '</b><small>subsets in full tree</small></div>';
+            $("bb-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg + '<br><small>Each node shows profit / upper bound.</small>';
+          }
+          st2 = new CS.Stepper($("bb-step"), { total: function () { return B ? B.ev.length - 1 : 0; }, render: renderB, speed: 1100 });
+          $("bb-go").addEventListener("click", loadB);
+          ["bb-p", "bb-d"].forEach(function (id) { $(id).addEventListener("keydown", function (ev) { if (ev.key === "Enter") loadB(); }); });
+          loadB();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
