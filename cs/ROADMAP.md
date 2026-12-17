@@ -86,7 +86,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] algo/dynamic-programming-intro — Dynamic Programming (algo3)
 - [x] algo/lcs — Longest Common Subsequence (algo3)
 - [x] algo/matrix-chain — Matrix Chain Multiplication (algo3)
-- [ ] algo/minimum-spanning-tree — Minimum Spanning Tree (algo3)
+- [x] algo/minimum-spanning-tree — Minimum Spanning Tree (algo3)
 - [ ] algo/backtracking-branch-bound — Backtracking & Branch and Bound (algo4)
 - [ ] algo/sum-of-subsets-graph-colouring — Sum of Subsets & Graph Colouring (algo4)
 - [ ] algo/articulation-points-topological-sort — Articulation Points & Topological Sort (algo4)

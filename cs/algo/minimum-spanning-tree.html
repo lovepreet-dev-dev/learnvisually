@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Minimum Spanning Tree — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Minimum spanning trees made visual: type your own weighted graph, run Kruskal (sorted edges + union–find) or Prim (grow one tree) step by step, count how many MSTs exist, and learn the cut and cycle properties — with 42 GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/minimum-spanning-tree.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Minimum Spanning Tree — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Minimum spanning trees made visual: type your own weighted graph, run Kruskal (sorted edges + union–find) or Prim (grow one tree) step by step, count how many MSTs exist, and learn the cut and cycle properties — with 42 GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/minimum-spanning-tree.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Minimum Spanning Tree — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Minimum spanning trees made visual: type your own weighted graph, run Kruskal (sorted edges + union–find) or Prim (grow one tree) step by step, count how many MSTs exist, and learn the cut and cycle properties — with 42 GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x4"></script>
+    <script defer src="../../cs/data/pyq/algo/minimum-spanning-tree.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .ms-node { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .ms-node.in { fill: color-mix(in srgb, var(--ok) 22%, var(--surface)); stroke: var(--ok); stroke-width: 2.6; }
+      .ms-node.hl { stroke: var(--warm); stroke-width: 3.2; }
+      .ms-v { font: 700 14px var(--mono); }
+      .ms-e { stroke: var(--line-strong); stroke-width: 1.6; }
+      .ms-e.tree { stroke: var(--ok); stroke-width: 4.2; }
+      .ms-e.cur { stroke: var(--warm); stroke-width: 4.2; }
+      .ms-e.rej { stroke: var(--danger); stroke-width: 2.2; stroke-dasharray: 5 5; }
+      .ms-e.cand { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 2 4; }
+      .ms-wbg { fill: var(--surface); stroke: var(--line); }
+      .ms-w { font: 600 12px var(--mono); }
+      .ms-hero-e { stroke-dasharray: 1; stroke-dashoffset: 1; animation: msDraw .6s ease forwards; }
+      .ms-hero-x { opacity: 0; animation: msIn .4s ease 3.6s forwards; }
+      @keyframes msDraw { to { stroke-dashoffset: 0; } }
+      @keyframes msIn { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .ms-hero-e { animation: none; stroke-dashoffset: 0; } .ms-hero-x { animation: none; opacity: 1; } }
+      .ms-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .ms-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .ms-row label.grow { flex: 1 1 260px; } .ms-row label.grow select { flex: 1 1 200px; }
+      .ms-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; }
+      .ms-row textarea { flex: 1 1 100%; width: 100%; min-height: 7em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .92rem/1.5 var(--mono); box-sizing: border-box; }
+      .ms-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .ms-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .ms-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 10px 0; }
+      @media (max-width: 860px) { .ms-grid { grid-template-columns: minmax(0, 1fr); } }
+      .ms-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; }
+      .ms-box svg { display: block; width: 100%; height: auto; max-width: 460px; margin: 0 auto; }
+      .ms-cap { font-size: .85rem; color: var(--muted); margin: 0 0 6px; }
+      table.ms-list { border-collapse: collapse; width: 100%; font: .9rem var(--mono); }
+      table.ms-list td, table.ms-list th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; text-transform: none; }
+      table.ms-list tr.tree td { color: var(--ok); font-weight: 700; }
+      table.ms-list tr.rej td { color: var(--danger); text-decoration: line-through; }
+      table.ms-list tr.cur td { background: var(--warm-soft); }
+      table.ms-list tr.cand td { color: var(--accent-deep); }
+      .ms-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .ms-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+      .ms-stats b { display: block; font: 700 1.25rem var(--mono); } .ms-stats small { color: var(--muted); }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="minimum-spanning-tree">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 13</div>
+        <h1>Minimum Spanning Tree: Kruskal &amp; Prim</h1>
+        <p class="page-lead">Connect every town with the least total cable and no wasted loops. Two simple greedy rules — "take the cheapest safe edge" — always find the best network.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine laying fibre to six villages</h2>
+            <div class="cs-story">
+              <p>A district office must connect six villages near Bathinda with optical fibre so that every village can reach every other. The engineer has a cost for each possible cable: ₹1 lakh here, ₹4 lakh there, a costly river crossing somewhere else.</p>
+              <p>She doesn't need every cable — only enough to keep all villages connected. A loop would be money wasted, because one cable of the loop could be removed and everyone would still be connected. The cheapest loop-free network that reaches every village is a <b>minimum spanning tree</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ms-hero" viewBox="0 0 680 260" role="img" aria-labelledby="ms-hero-t">
+                <title id="ms-hero-t">Five villages and seven possible cables. The green cables (1, 2, 3, 4) form the minimum spanning tree of weight 10; the costly cables 5 and 6 would only close loops.</title>
+              </svg>
+              <figcaption>Kruskal looks at cables from cheapest to dearest and keeps one unless it would close a loop. Here 1, 2, 3, 4 are kept (total <b>10</b>); 5 and 6 would only make loops, so they are skipped. V vertices always need exactly <b>V − 1</b> edges.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-mst">
+            <h2>Lab — Run Kruskal or Prim on your graph</h2>
+            <p>One edge per line as <code>u v weight</code> (undirected, up to 10 vertices). <b>Kruskal</b> walks down the sorted edge list and keeps an edge only if its ends are in different components (union–find); a rejected edge is struck out. <b>Prim</b> grows one tree from the start vertex: the dotted blue edges are the ones leaving the tree, and it takes the cheapest. The lab also counts every minimum spanning tree by brute force.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ms-row">
+                <label class="grow">Example <select id="ms-pre"></select></label>
+              </div>
+              <div class="ms-row">
+                <textarea id="ms-in" spellcheck="false" aria-label="Edges, one per line: u v weight"></textarea>
+              </div>
+              <div class="ms-row">
+                <label>Algorithm <select id="ms-alg"><option value="k">Kruskal</option><option value="p">Prim</option></select></label>
+                <label id="ms-startw">Start <select id="ms-start"></select></label>
+                <button type="button" id="ms-go" class="primary">Load</button>
+              </div>
+              <p class="ms-err" id="ms-err" aria-live="polite"></p>
+              <div id="ms-step"></div>
+              <div class="ms-grid">
+                <div class="ms-box"><p class="ms-cap">Graph — green = tree, orange = edge being checked</p><svg id="ms-svg" viewBox="0 0 460 360" role="img" aria-label="The graph with the tree built so far"></svg></div>
+                <div class="ms-box"><p class="ms-cap" id="ms-lcap">Edges</p><div id="ms-list"></div></div>
+              </div>
+              <div class="ms-stats" id="ms-stats"></div>
+              <div class="cs-log" id="ms-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Spanning tree</h3><p>A subgraph that touches <b>every</b> vertex, is connected, and has <b>no cycle</b>. With V vertices it always has exactly V − 1 edges. A graph usually has many of them.</p></div>
+              <div class="cs-idea"><h3>2 · Minimum spanning tree</h3><p>The spanning tree with the smallest total weight (connected, undirected, weighted graph). Several MSTs can exist only when some weights are equal; distinct weights ⇒ exactly one MST.</p></div>
+              <div class="cs-idea"><h3>3 · Cut property</h3><p>Split the vertices into two groups. The lightest edge crossing between them is in some MST (in every MST if it is strictly lightest). This is why greedy works.</p></div>
+              <div class="cs-idea"><h3>4 · Cycle property</h3><p>The strictly heaviest edge on any cycle is in no MST — the rest of the cycle already connects its ends more cheaply.</p></div>
+              <div class="cs-idea"><h3>5 · Kruskal</h3><p>Sort all edges; add each one that joins two different components (union–find). O(E log E) = O(E log V). Good for sparse graphs; works on the edge list.</p></div>
+              <div class="cs-idea"><h3>6 · Prim</h3><p>Start anywhere; repeatedly add the cheapest edge leaving the tree. With a binary heap O(E log V); with an adjacency matrix O(V²) — good for dense graphs.</p></div>
+              <div class="cs-idea"><h3>7 · Counting trees</h3><p>K<sub>n</sub> has n<sup>n−2</sup> spanning trees (Cayley): K<sub>4</sub> has 16. Counting <i>minimum</i> ones = multiply the choices among equal-weight edges, as in the lab.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes</h3>
+            <div class="cs-story">
+              <p>Edges A–d 1, d–c 2, A–c 3, A–b 4, b–c 5. One spanning tree {A–b, A–d, A–c} costs 4 + 1 + 3 = 8. Kruskal takes A–d (1), d–c (2), skips A–c (3, it would close the loop A–d–c), takes A–b (4): the MST costs <b>7</b>.</p>
+              <p>The notes' 9-vertex graph (the classic textbook one) has MST weight <b>37</b>. Both are presets in the lab.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Whenever every point must be connected and each link costs money, any loop is waste. The MST is the cheapest loop-free way to connect everything.</div>
+              <div><b>Practical use</b>Laying fibre, power lines, pipes and roads between towns; circuit wiring; clustering (cut the most expensive MST edges to get groups); a 2-approximation for the travelling-salesman tour.</div>
+              <div><b>In a real system</b>Ethernet switches run the Spanning Tree Protocol (IEEE 802.1D / RSTP) to switch off redundant links so frames never loop. NetworkX <code>minimum_spanning_tree</code> and SciPy <code>minimum_spanning_tree</code> implement Kruskal/Prim; image-segmentation tools (Felzenszwalb) are built on Kruskal.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Adding the weights wrong.</b> The notebook wrote the MST cost as "4 + 2 + 1 = 17"; it is <b>7</b>. Always re-add at the end.</li>
+              <li><b>"MST is dynamic programming."</b> Kruskal and Prim are <b>greedy</b>: one choice per step, never undone. (Floyd–Warshall is the DP.)</li>
+              <li><b>Prim jumping around.</b> Prim's edges always touch the tree built so far; a sequence that adds a far-away cheap edge first is Kruskal, not Prim.</li>
+              <li><b>Kruskal out of order.</b> Kruskal may reorder edges of <i>equal</i> weight, never a heavier edge before a lighter one that is still usable.</li>
+              <li><b>Confusing MST paths with shortest paths.</b> The MST path between two vertices can be longer than the shortest path; adding a constant to every edge keeps the MST but can change shortest paths.</li>
+              <li><b>"The heaviest edge is never in the MST."</b> It is, if it is a bridge (the only link to some vertex).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Spanning tree: all V vertices, V − 1 edges, no cycle.</li>
+              <li>Cut property: lightest crossing edge is safe. Cycle property: heaviest cycle edge is not needed.</li>
+              <li>Kruskal: sort edges + union–find, O(E log E). Prim: grow from a vertex, O(E log V) heap / O(V²) matrix.</li>
+              <li>Distinct weights ⇒ unique MST. Equal weights ⇒ possibly several.</li>
+              <li>Cayley: K<sub>n</sub> has n<sup>n−2</sup> spanning trees.</li>
+              <li>+c on every edge keeps MSTs; shortest paths may change.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Edges A–d 1, d–c 2, A–c 3, A–b 4, b–c 5. What is the weight of the minimum spanning tree?","options":["7","8","10","17"],"answer":0,"solution":["Kruskal: A–d 1 ✓, d–c 2 ✓, A–c 3 ✗ (cycle A–d–c), A–b 4 ✓ — 3 edges for 4 vertices.","Total 1 + 2 + 4 = <b>7</b> (the notebook's '17' was an addition slip)."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"How many edges does a spanning tree of a connected graph with 12 vertices have?","nat":[11,11],"solution":["Always V − 1 = <b>11</b>: fewer cannot connect 12 vertices, more would create a cycle."]},
+ {"exam":"Practice","label":"Practice","q":"Which design technique do Kruskal's and Prim's algorithms use?","options":["Dynamic programming","Greedy method","Divide and conquer","Backtracking"],"answer":1,"solution":["Both take the cheapest safe edge at every step and never undo a choice — the <b>greedy method</b>, justified by the cut property."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which protocol lets Ethernet switches disable redundant links using a spanning tree, so that frames do not loop?","options":["ARP","STP","DHCP","ICMP"],"answer":1,"solution":["<b>STP</b> — the Spanning Tree Protocol (IEEE 802.1D; RSTP is the faster version)."]},
+ {"exam":"Practice","label":"Practice","q":"Prim's algorithm with an adjacency matrix and a simple array (no heap) runs in:","options":["O(V²)","O(E log V)","O(V + E)","O(V³)"],"answer":0,"solution":["V rounds, each scanning up to V key values to find the minimum and updating a row of the matrix: <b>O(V²)</b> — fine for dense graphs."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseGraph(text) {
+          var edges = [], names = [], seen = {}, keyset = {};
+          text.split("\n").forEach(function (line, li) {
+            var t = line.replace(/#.*/, "").trim(); if (!t) return;
+            var m = /^(\w{1,3})\s*(?:-|–|\s)\s*(\w{1,3})\s*[: ,]\s*(-?\d+(?:\.\d+)?)$/.exec(t.replace(/\s+/g, " "));
+            if (!m) throw new Error("line " + (li + 1) + ": write an edge as \"u v weight\" (got \"" + t + "\")");
+            if (m[1] === m[2]) throw new Error("line " + (li + 1) + ": a self-loop is never in a spanning tree");
+            var k = [m[1], m[2]].sort().join("|");
+            if (keyset[k]) throw new Error("line " + (li + 1) + ": edge " + m[1] + "–" + m[2] + " is given twice");
+            keyset[k] = 1;
+            [m[1], m[2]].forEach(function (v) { if (!seen[v]) { seen[v] = 1; names.push(v); } });
+            edges.push({ u: m[1], v: m[2], w: +m[3] });
+          });
+          if (names.length < 2) throw new Error("give at least one edge");
+          if (names.length > 10) throw new Error("use at most 10 vertices (got " + names.length + ")");
+          var num = names.every(function (s) { return /^\d+$/.test(s); });
+          names.sort(num ? function (a, b) { return a - b; } : undefined);
+          var idx = {}; names.forEach(function (s, i) { idx[s] = i; });
+          edges.forEach(function (e, i) { e.a = idx[e.u]; e.b = idx[e.v]; e.id = i; });
+          var G = { names: names, n: names.length, edges: edges };
+          if (!connected(G)) throw new Error("the graph is not connected, so it has no spanning tree");
+          return G;
+        }
+        function connected(G) {
+          var p = G.names.map(function (_, i) { return i; }); function f(x) { while (p[x] !== x) x = p[x]; return x; }
+          var c = G.n; G.edges.forEach(function (e) { var a = f(e.a), b = f(e.b); if (a !== b) { p[a] = b; c--; } }); return c === 1;
+        }
+        function kruskal(G) {
+          var nm = G.names, order = G.edges.slice().sort(function (x, y) { return x.w - y.w || x.id - y.id; });
+          var p = nm.map(function (_, i) { return i; }), ev = [], tree = [], status = {}, total = 0;
+          function f(x) { while (p[x] !== x) x = p[x]; return x; }
+          function comps() { var g = {}; nm.forEach(function (_, i) { var r = f(i); (g[r] = g[r] || []).push(nm[i]); }); return Object.keys(g).map(function (k) { return "{" + g[k].join(", ") + "}"; }); }
+          function snap(o) { o.tree = tree.slice(); o.status = JSON.parse(JSON.stringify(status)); o.total = total; o.comps = comps(); ev.push(o); }
+          snap({ order: order, msg: "Sort the " + order.length + " edges by weight (left list). Every vertex starts as its own component: " + comps().join(" ") + "." });
+          for (var q = 0; q < order.length && tree.length < G.n - 1; q++) {
+            var e = order[q], a = f(e.a), b = f(e.b);
+            if (a !== b) { p[a] = b; tree.push(e.id); status[e.id] = "tree"; total += e.w; snap({ cur: e.id, order: order, msg: "Edge " + e.u + "–" + e.v + " (" + e.w + "): " + e.u + " and " + e.v + " are in different components → <b>take it</b>. Tree weight " + total + ", " + tree.length + " of " + (G.n - 1) + " edges." }); }
+            else { status[e.id] = "rej"; snap({ cur: e.id, order: order, msg: "Edge " + e.u + "–" + e.v + " (" + e.w + "): both ends are already in the same component — it would close a cycle → <b>skip</b>." }); }
+          }
+          var left = order.length - Object.keys(status).length;
+          snap({ done: true, order: order, msg: "Done: " + (G.n - 1) + " edges chosen, MST weight <b>" + total + "</b>." + (left ? " The remaining " + left + " heavier edge(s) need not be checked." : "") });
+          return { ev: ev, total: total, tree: tree, order: order };
+        }
+        function prim(G, s) {
+          var nm = G.names, inT = nm.map(function () { return false; }), ev = [], tree = [], total = 0;
+          inT[s] = true;
+          function cross() { return G.edges.filter(function (e) { return inT[e.a] !== inT[e.b]; }).sort(function (x, y) { return x.w - y.w || x.id - y.id; }); }
+          function snap(o) { o.tree = tree.slice(); o.inT = inT.slice(); o.total = total; o.cands = cross().map(function (e) { return e.id; }); ev.push(o); }
+          snap({ msg: "Start the tree at <b>" + nm[s] + "</b>. The dotted blue edges leave the tree; Prim always takes the cheapest of them." });
+          while (tree.length < G.n - 1) {
+            var c = cross(), e = c[0], tie = c.filter(function (x) { return x.w === e.w; }).length;
+            var nv = inT[e.a] ? e.b : e.a; inT[nv] = true; tree.push(e.id); total += e.w;
+            snap({ cur: e.id, add: nv, msg: c.length + " edge(s) leave the tree; the cheapest is " + e.u + "–" + e.v + " (" + e.w + ")" + (tie > 1 ? " (a tie with " + (tie - 1) + " other — any of them gives an MST)" : "") + " → add it and vertex <b>" + nm[nv] + "</b>. Tree weight " + total + "." });
+          }
+          snap({ done: true, msg: "Done: all " + G.n + " vertices are in the tree; MST weight <b>" + total + "</b>." });
+          return { ev: ev, total: total, tree: tree };
+        }
+        function countMST(G) { // brute force over (V−1)-edge subsets, with a cap
+          var E = G.edges, n = G.n, k = n - 1, best = Infinity, cnt = 0, checked = 0, CAP = 400000;
+          function comb(nn, kk) { var r = 1; for (var i = 1; i <= kk; i++) r = r * (nn - kk + i) / i; return r; }
+          if (comb(E.length, k) > CAP) return null;
+          var pick = [];
+          (function go(i) {
+            if (pick.length === k) {
+              checked++;
+              var p = []; for (var q = 0; q < n; q++) p.push(q);
+              var f = function (x) { while (p[x] !== x) x = p[x]; return x; }, w = 0;
+              for (var j = 0; j < k; j++) { var e = E[pick[j]], a = f(e.a), b = f(e.b); if (a === b) return; p[a] = b; w += e.w; }
+              if (w < best - 1e-9) { best = w; cnt = 1; } else if (Math.abs(w - best) < 1e-9) cnt++;
+              return;
+            }
+            if (E.length - i < k - pick.length) return;
+            pick.push(i); go(i + 1); pick.pop(); go(i + 1);
+          })(0);
+          return { best: best, count: cnt };
+        }
+        // ENGINE END
+        var api = { parseGraph: parseGraph, kruskal: kruskal, prim: prim, countMST: countMST };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero: 5 villages ----
+          (function () {
+            var P = { A: [90, 70], B: [300, 40], C: [520, 80], D: [190, 210], E: [430, 210] };
+            var E = [["A", "B", 1], ["B", "E", 2], ["A", "D", 3], ["C", "E", 4], ["D", "E", 5], ["B", "C", 6], ["A", "E", 7]], g = "", taken = { 1: 1, 2: 1, 3: 1, 4: 1 }, q = 0;
+            E.forEach(function (e) {
+              var a = P[e[0]], b = P[e[1]], t = taken[e[2]];
+              g += '<line class="ms-e' + (t ? " tree ms-hero-e" : "") + '" pathLength="1" style="animation-delay:' + (t ? 0.4 + (q++) * 0.7 : 0) + 's" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>';
+              var mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+              g += '<rect class="ms-wbg" x="' + (mx - 12) + '" y="' + (my - 11) + '" width="24" height="20" rx="5"/><text class="ms-w" x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle">' + e[2] + "</text>";
+              if (!t) g += '<text class="ms-w ms-hero-x" x="' + (mx + 16) + '" y="' + (my - 8) + '">✗ loop</text>';
+            });
+            Object.keys(P).forEach(function (k) { g += '<circle class="ms-node in" cx="' + P[k][0] + '" cy="' + P[k][1] + '" r="20"/><text class="ms-v" x="' + P[k][0] + '" y="' + (P[k][1] + 5) + '" text-anchor="middle">' + k + "</text>"; });
+            g += '<text class="ms-v ms-hero-x" x="340" y="252" text-anchor="middle">MST weight 1 + 2 + 3 + 4 = 10</text>';
+            $("ms-hero").innerHTML += g;
+          })();
+
+          var PRE = [
+            ["Notes: A–d 1, d–c 2, A–c 3, A–b 4, b–c 5", "A d 1\nd c 2\nA c 3\nA b 4\nb c 5"],
+            ["Notes / textbook 9 vertices (MST 37)", "0 1 4\n0 7 8\n1 2 8\n1 7 11\n2 3 7\n2 8 2\n2 5 4\n3 4 9\n3 5 14\n4 5 10\n5 6 2\n6 7 1\n6 8 6\n7 8 7"],
+            ["GATE 2006 (Kruskal order)", "a b 1\nd f 1\nc d 2\nb f 2\nb c 3\nd e 3\nb d 4\nc e 4\ne f 5\na c 6\nc f 7"],
+            ["GATE 2009 (Kruskal order)", "b e 2\na c 3\ne f 3\nb c 4\nf g 4\na b 5\nc d 5\ne g 5\nb d 6\nc f 6\nd e 6\nd f 6"],
+            ["GATE IT 2004 (Prim from A)", "E G 2\nC F 4\nF G 5\nA D 7\nA B 10\nC E 10\nA C 22\nD F 22\nC D 26\nB C 30\nB E 49"],
+            ["GATE 2014 Set 2 (count MSTs: 6)", "P S 1\nQ T 1\nR U 1\nS U 1\nW X 1\nP Q 2\nP R 2\nQ S 2\nR S 2\nS T 2\nU V 2\nV W 2\nV X 2"],
+            ["GATE 2024 Set 2 (count MSTs: 9)", "a b 1\na f 1\nc d 1\nd e 1\na g 2\nb g 2\nc g 2\nd g 2\ne g 2\nf g 2\nb c 3\nf e 3"],
+            ["Villages (picture above)", "A B 1\nB E 2\nA D 3\nC E 4\nD E 5\nB C 6\nA E 7"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("ms-pre").appendChild(o); });
+
+          var S = null, st;
+          function load(keepStart) {
+            $("ms-err").textContent = "";
+            try {
+              var G = parseGraph($("ms-in").value);
+              var sel = $("ms-start"), old = sel.value;
+              sel.innerHTML = ""; G.names.forEach(function (v, i) { var o = document.createElement("option"); o.value = i; o.textContent = v; sel.appendChild(o); });
+              if (keepStart && +old < G.n) sel.value = old;
+              var alg = $("ms-alg").value;
+              S = { G: G, alg: alg, R: alg === "k" ? kruskal(G) : prim(G, +sel.value), C: countMST(G) };
+            } catch (e) { S = null; $("ms-err").textContent = "✗ " + e.message; }
+            $("ms-startw").hidden = $("ms-alg").value !== "p";
+            st.reset();
+          }
+          function pos(n, i) { var a = -Math.PI / 2 + 2 * Math.PI * i / n, r = n <= 4 ? 120 : 145; return [230 + r * Math.cos(a), 180 + r * Math.sin(a)]; }
+          function render(k) {
+            if (!S) { $("ms-svg").innerHTML = ""; $("ms-list").innerHTML = ""; $("ms-stats").innerHTML = ""; $("ms-log").innerHTML = "Fix the edges above, then press <b>Load</b>."; return; }
+            var G = S.G, e = S.R.ev[k], inTree = {}, rej = {}, cand = {};
+            e.tree.forEach(function (id) { inTree[id] = 1; });
+            if (e.status) Object.keys(e.status).forEach(function (id) { if (e.status[id] === "rej") rej[id] = 1; });
+            if (e.cands && !e.done) e.cands.forEach(function (id) { cand[id] = 1; });
+            var g = "";
+            G.edges.forEach(function (ed) {
+              var A = pos(G.n, ed.a), B = pos(G.n, ed.b), cls = inTree[ed.id] ? " tree" : rej[ed.id] ? " rej" : cand[ed.id] ? " cand" : "";
+              if (ed.id === e.cur && !inTree[ed.id] && !rej[ed.id]) cls = " cur";
+              if (ed.id === e.cur) cls += " cur";
+              g += '<line class="ms-e' + cls + '" x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) + '"/>';
+            });
+            G.edges.forEach(function (ed) {
+              var A = pos(G.n, ed.a), B = pos(G.n, ed.b), t = 0.42, x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t, s = String(ed.w), w = 10 + s.length * 7.5;
+              g += '<rect class="ms-wbg" x="' + (x - w / 2).toFixed(1) + '" y="' + (y - 10).toFixed(1) + '" width="' + w + '" height="18" rx="5"/><text class="ms-w" x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle">' + esc(s) + "</text>";
+            });
+            var touched = {}; e.tree.forEach(function (id) { var ed = G.edges[id]; touched[ed.a] = touched[ed.b] = 1; });
+            for (var v = 0; v < G.n; v++) {
+              var p = pos(G.n, v), isIn = S.alg === "p" ? e.inT[v] : touched[v], hl = S.alg === "p" && e.add === v;
+              g += '<circle class="ms-node' + (isIn ? " in" : "") + (hl ? " hl" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="19"/><text class="ms-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle">' + esc(G.names[v]) + "</text>";
+            }
+            $("ms-svg").innerHTML = g;
+            // list
+            var h = '<table class="ms-list"><tr><th>edge</th><th>w</th><th>status</th></tr>', list;
+            if (S.alg === "k") {
+              list = S.R.order;
+              list.forEach(function (ed) { var c = inTree[ed.id] ? "tree" : rej[ed.id] ? "rej" : ""; if (ed.id === e.cur) c += " cur"; h += '<tr class="' + c + '"><td>' + esc(ed.u + "–" + ed.v) + "</td><td>" + ed.w + "</td><td>" + (inTree[ed.id] ? "taken" : rej[ed.id] ? "cycle" : "") + "</td></tr>"; });
+              $("ms-lcap").textContent = "Edges sorted by weight";
+            } else {
+              list = G.edges.slice().sort(function (x, y) { return x.w - y.w || x.id - y.id; });
+              list.forEach(function (ed) { var c = inTree[ed.id] ? "tree" : cand[ed.id] ? "cand" : ""; if (ed.id === e.cur) c += " cur"; h += '<tr class="' + c + '"><td>' + esc(ed.u + "–" + ed.v) + "</td><td>" + ed.w + "</td><td>" + (inTree[ed.id] ? "in tree" : cand[ed.id] ? "leaves tree" : "") + "</td></tr>"; });
+              $("ms-lcap").textContent = "Edges (blue = leaving the tree now)";
+            }
+            $("ms-list").innerHTML = h + "</table>";
+            var cnt = S.C ? S.C.count : "many";
+            $("ms-stats").innerHTML = '<div><b>' + e.tree.length + " / " + (G.n - 1) + '</b><small>tree edges</small></div><div><b>' + e.total + '</b><small>tree weight</small></div><div><b>' + (S.C ? S.C.best : "—") + '</b><small>MST weight</small></div><div><b>' + cnt + '</b><small>distinct MSTs</small></div>' + (S.alg === "k" ? '<div><b>' + e.comps.length + '</b><small>components</small></div>' : "");
+            $("ms-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg + (e.done && S.C ? " Brute force over all spanning trees: <b>" + S.C.count + "</b> distinct MST" + (S.C.count > 1 ? "s" : "") + " of weight " + S.C.best + (S.C.count > 1 ? " (equal weights allow different choices)." : " — unique.") : "") + (S.alg === "k" && !e.done ? "<br>Components: " + esc(e.comps.join(" ")) : "");
+          }
+          st = new CS.Stepper($("ms-step"), { total: function () { return S ? S.R.ev.length - 1 : 0; }, render: render, speed: 900 });
+          $("ms-pre").addEventListener("change", function () { $("ms-in").value = PRE[+this.value][1]; if (+this.value === 4) { $("ms-alg").value = "p"; } load(false); });
+          $("ms-alg").addEventListener("change", function () { load(true); });
+          $("ms-start").addEventListener("change", function () { load(true); });
+          $("ms-go").addEventListener("click", function () { load(true); });
+          $("ms-in").value = PRE[0][1]; load(false);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

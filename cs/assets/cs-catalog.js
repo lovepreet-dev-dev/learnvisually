@@ -602,8 +602,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "minimum-spanning-tree",
    "title": "Minimum Spanning Tree",
-   "summary": "",
-   "built": false
+   "summary": "Run Kruskal or Prim step by step on your own graph, count how many MSTs exist, and learn the cut and cycle properties (42 GATE PYQs).",
+   "built": true
   },
   {
    "subject": "algo",
