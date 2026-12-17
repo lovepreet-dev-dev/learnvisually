@@ -851,7 +851,7 @@ window.CSCatalog = {
    "built": false
   },
   {"subject": "algo", "slug": "graph-traversals-bfs-dfs", "title": "Graph Traversals: BFS & DFS", "summary": "Queue vs stack stepper on your own graph (levels, d/f times, edge types, components) plus a valid-BFS/DFS-order checker; 32 GATE PYQs.", "built": true},
-  {"subject": "algo", "slug": "shortest-paths-dijkstra", "title": "Shortest Paths: Dijkstra & Bellman–Ford", "summary": "Dijkstra and Bellman–Ford steppers on your own weighted graph: settle order, relaxations, a negative edge fooling Dijkstra, negative-cycle check; 13 GATE PYQs.", "built": true},
+  {"subject": "algo", "slug": "shortest-paths-dijkstra", "title": "Shortest Paths: Dijkstra & Bellman–Ford", "summary": "Dijkstra and Bellman–Ford steppers on your own weighted graph: settle order, relaxations, a negative edge fooling Dijkstra, negative-cycle check; 14 GATE PYQs.", "built": true},
   {"subject": "algo", "slug": "greedy-algorithms", "title": "Greedy: Huffman, Fractional Knapsack, Job Sequencing", "summary": "Huffman tree builder from text or frequencies, deadline job-sequencing slots, fractional vs 0/1 greedy vs DP knapsack; 9 GATE PYQs.", "built": true},
   {"subject": "ds", "slug": "arrays-address-calculation", "title": "Arrays & Address Calculation", "summary": "", "built": false},
   {"subject": "ds", "slug": "stacks-queues", "title": "Stacks & Queues", "summary": "", "built": false},

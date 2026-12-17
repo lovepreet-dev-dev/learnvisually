@@ -89,11 +89,11 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] algo/minimum-spanning-tree — Minimum Spanning Tree (algo3)
 - [x] algo/backtracking-branch-bound — Backtracking & Branch and Bound (algo4)
 - [x] algo/sum-of-subsets-graph-colouring — Sum of Subsets & Graph Colouring (algo4)
-- [ ] algo/articulation-points-topological-sort — Articulation Points & Topological Sort (algo4)
-- [ ] algo/max-flow — Max Flow (Ford–Fulkerson) (algo4)
-- [ ] algo/graph-traversals-bfs-dfs — Graph Traversals: BFS & DFS (syllabus, many GATE PYQs)
-- [ ] algo/shortest-paths-dijkstra — Shortest Paths: Dijkstra & Bellman–Ford (syllabus, many GATE PYQs)
-- [ ] algo/greedy-algorithms — Greedy: Huffman, Fractional Knapsack, Job Sequencing (syllabus, many GATE PYQs)
+- [x] (92fd300) algo/articulation-points-topological-sort — Articulation Points & Topological Sort (algo4)
+- [x] (9d0d9ca) algo/max-flow — Max Flow (Ford–Fulkerson) (algo4)
+- [x] (4fa7295) algo/graph-traversals-bfs-dfs — Graph Traversals: BFS & DFS (syllabus, many GATE PYQs)
+- [x] (4e95de2) algo/shortest-paths-dijkstra — Shortest Paths: Dijkstra & Bellman–Ford (syllabus, many GATE PYQs)
+- [x] (8ab72c1) algo/greedy-algorithms — Greedy: Huffman, Fractional Knapsack, Job Sequencing (syllabus, many GATE PYQs)
 
 ## Data Structures
 - [ ] ds/tree-terminology — Tree Terminology (ds1)
