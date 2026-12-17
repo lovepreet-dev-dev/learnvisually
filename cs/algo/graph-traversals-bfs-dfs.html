@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graph Traversals: BFS &amp; DFS — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="BFS and DFS made visual: step through a queue and a stack on your own graph, see levels, discovery/finish times and edge types, and check whether any visiting order is a valid BFS or DFS — with all 32 GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/graph-traversals-bfs-dfs.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Graph Traversals: BFS &amp; DFS — Algorithms | Learn Visually" />
+    <meta property="og:description" content="BFS and DFS made visual: step through a queue and a stack on your own graph, see levels, discovery/finish times and edge types, and check whether any visiting order is a valid BFS or DFS — with all 32 GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/graph-traversals-bfs-dfs.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Graph Traversals: BFS &amp; DFS — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="BFS and DFS made visual: step through a queue and a stack on your own graph, see levels, discovery/finish times and edge types, and check whether any visiting order is a valid BFS or DFS — with all 32 GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x9"></script>
+    <script defer src="../../cs/data/pyq/algo/graph-traversals-bfs-dfs.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .gt-e { stroke: var(--line-strong); stroke-width: 1.8; fill: none; }
+      .gt-e.tree { stroke: var(--accent); stroke-width: 3.4; }
+      .gt-e.back { stroke: var(--warm); stroke-width: 2.4; stroke-dasharray: 6 4; }
+      .gt-e.fwd { stroke: var(--ok); stroke-width: 2.4; stroke-dasharray: 2 4; }
+      .gt-e.cross { stroke: var(--danger); stroke-width: 2.4; stroke-dasharray: 8 3 2 3; }
+      .gt-e.hot { stroke: var(--ok); stroke-width: 4; }
+      .gt-ar { fill: var(--line-strong); }
+      .gt-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .gt-n.wait { fill: color-mix(in srgb, var(--warm) 32%, var(--surface)); stroke: var(--warm); }
+      .gt-n.seen { fill: var(--accent-soft); stroke: var(--accent); }
+      .gt-n.done { fill: color-mix(in srgb, var(--accent) 40%, var(--surface)); stroke: var(--accent); }
+      .gt-n.cur { stroke: var(--ok); stroke-width: 4.5; }
+      .gt-v { font: 700 14px var(--mono); }
+      .gt-s { font: 600 11px var(--mono); }
+      .gt-wave { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; animation: gtWave 3.6s ease-out infinite; }
+      .gt-wave.w2 { animation-delay: 1.2s; } .gt-wave.w3 { animation-delay: 2.4s; }
+      @keyframes gtWave { 0% { opacity: .8; transform: scale(.2); } 100% { opacity: 0; transform: scale(1); } }
+      .gt-dot { fill: var(--warm); }
+      @media (prefers-reduced-motion: reduce) { .gt-wave { animation: none; opacity: .35; } .gt-dot animateMotion { display: none; } }
+      .gt-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .gt-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .gt-row label.grow { flex: 1 1 260px; } .gt-row label.grow select, .gt-row label.grow input { flex: 1 1 200px; }
+      .gt-row select, .gt-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .gt-row input.short { width: 5em; }
+      .gt-row textarea { flex: 1 1 100%; width: 100%; min-height: 6em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .92rem/1.5 var(--mono); box-sizing: border-box; }
+      .gt-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .gt-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+      .gt-tabs button { border: 0; border-radius: 0; padding: 6px 14px; background: var(--surface); color: var(--ink); cursor: pointer; font: 600 .95rem var(--body); }
+      .gt-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+      .gt-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .gt-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .gt-box svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+      .gt-ds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 600 .95rem var(--mono); margin: 6px 0; min-height: 2em; }
+      .gt-ds b { font-family: var(--body); margin-right: 4px; }
+      .gt-ds span.cell { border: 1.5px solid var(--warm); border-radius: 6px; padding: 2px 8px; background: color-mix(in srgb, var(--warm) 18%, var(--surface)); }
+      .gt-ds span.none { color: var(--muted); font-weight: 400; }
+      .gt-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--muted); }
+      .gt-legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--accent); vertical-align: middle; margin-right: 5px; }
+      .gt-legend i.b { border-top: 3px dashed var(--warm); } .gt-legend i.f { border-top: 3px dotted var(--ok); } .gt-legend i.c { border-top: 3px dashed var(--danger); }
+      .gt-verdict { font-weight: 700; margin-top: 6px; }
+      .gt-verdict.ok { color: var(--ok); } .gt-verdict.bad { color: var(--danger); }
+      .pyq-edges { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="graph-traversals-bfs-dfs">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 18</div>
+        <h1>Graph Traversals: BFS &amp; DFS</h1>
+        <p class="page-lead">Two ways to visit every vertex of a graph. BFS spreads out in rings — all neighbours first, using a queue. DFS dives down one road as far as it can and backs up — using a stack. Both take O(V + E), and almost every graph algorithm is built on one of them.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine spreading news and exploring a maze</h2>
+            <div class="cs-story">
+              <p><b>Wedding invitation on WhatsApp.</b> You message all your direct contacts first. Each of them forwards it to their contacts, and so on. People hear the news in "rings": first your friends, then friends of friends. The ring number is the fewest forwards needed to reach someone — that is <b>BFS</b>, and it gives shortest distances when every hop costs the same.</p>
+              <p><b>The old-city lanes.</b> Lost in the lanes of Chandni Chowk, you pick a lane and keep walking deeper, turning into new lanes, until you hit a dead end or a place you've already seen. Then you walk back to the last junction with an unexplored lane. That is <b>DFS</b> — go deep, back up, try the next branch. It finds everything reachable and reveals the graph's structure: cycles, components, dependencies.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="gt-hero" viewBox="0 0 680 250" role="img" aria-labelledby="gt-hero-t">
+                <title id="gt-hero-t">Left: BFS spreads from the source in rings, level 0, 1, 2. Right: DFS follows one path deep down a tree, then backs up to try the next branch.</title>
+              </svg>
+              <figcaption>Left — BFS: everything at distance 1 before anything at distance 2 (a queue keeps that order). Right — DFS: the walker goes deep first and backs up only at dead ends (a stack, or recursion, remembers the way back).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-trav">
+            <h2>Lab 1 — Run BFS or DFS on your graph</h2>
+            <p>Type edges as <code>u v</code> (tick "directed" for one-way edges), choose a start vertex and BFS or DFS. Neighbours are tried in name order. Watch the <b>queue</b> or <b>stack</b>, the visit order, BFS levels or DFS discovery/finish times, and the edge types. If some vertices can't be reached, the search restarts from the smallest unvisited one — each restart is a new connected component (for undirected graphs).</p>
+            <div class="cs-lab" id="lab1">
+              <div class="gt-row"><label class="grow">Example <select id="gt-pre"></select></label></div>
+              <div class="gt-row"><textarea id="gt-in" spellcheck="false" aria-label="Edges, one per line: u v"></textarea></div>
+              <div class="gt-row">
+                <span class="gt-tabs" role="group" aria-label="Traversal"><button type="button" id="gt-bfs" aria-pressed="true">BFS</button><button type="button" id="gt-dfs" aria-pressed="false">DFS</button></span>
+                <label>Start <input type="text" class="short" id="gt-start" spellcheck="false" /></label>
+                <label><input type="checkbox" id="gt-dir" /> directed</label>
+                <button type="button" id="gt-go" class="primary">Load</button>
+              </div>
+              <p class="gt-err" id="gt-err" aria-live="polite"></p>
+              <div id="gt-step"></div>
+              <div class="gt-box"><svg id="gt-svg" viewBox="0 0 560 340" role="img" aria-label="The graph during the traversal"></svg></div>
+              <div class="gt-legend"><span><i></i>tree edge</span><span><i class="b"></i>back edge</span><span><i class="f"></i>forward edge</span><span><i class="c"></i>cross edge</span><span>orange = waiting in queue/stack</span></div>
+              <div class="gt-ds" id="gt-ds"></div>
+              <div class="gt-ds" id="gt-order"></div>
+              <div class="cs-log" id="gt-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-check">
+            <h2>Lab 2 — Is this a valid BFS / DFS order?</h2>
+            <p>GATE's favourite question: "which of these sequences can BFS (or DFS) produce?" Type a sequence for the graph in Lab 1 (any neighbour order allowed, start = first vertex). The checker replays it and points at the first vertex that breaks the rule.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="gt-row">
+                <label class="grow">Sequence <input type="text" id="ck-seq" value="Q M N P R O" spellcheck="false" /></label>
+                <button type="button" id="ck-bfs" class="primary">Check as BFS</button>
+                <button type="button" id="ck-dfs">Check as DFS</button>
+              </div>
+              <div class="cs-log" id="ck-log" aria-live="polite">Type a sequence and press a button.</div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · BFS uses a queue</h3><p>Put the start in the queue. Repeatedly take the front vertex and add all its <b>unvisited</b> neighbours to the back (marking them visited as you add them). Vertices come out level by level: distance 0, 1, 2, …</p></div>
+              <div class="cs-idea"><h3>2 · BFS = shortest paths (unweighted)</h3><p>The BFS tree path from s to x has exactly d(s, x) edges. For every edge (u, v): |d(u) − d(v)| ≤ 1. Non-tree edges join the same or adjacent levels. With weights, use Dijkstra instead.</p></div>
+              <div class="cs-idea"><h3>3 · DFS uses a stack</h3><p>Visit a vertex, then immediately go to one of its unvisited neighbours; back up only when none is left. Recursion keeps the stack for you. Record <b>d[u]</b> (discovered) and <b>f[u]</b> (finished).</p></div>
+              <div class="cs-idea"><h3>4 · Parenthesis rule</h3><p>The intervals [d[u], f[u]] of two vertices are either nested (one is the other's descendant) or disjoint — never overlapping. That is why "d[u] &lt; d[v] &lt; f[u] &lt; f[v]" can never happen.</p></div>
+              <div class="cs-idea"><h3>5 · Edge types</h3><p><b>Tree</b> (discovers a vertex), <b>back</b> (to an ancestor — means a cycle), <b>forward</b> (to a deeper descendant), <b>cross</b> (to a finished vertex elsewhere). Undirected DFS has only tree and back edges.</p></div>
+              <div class="cs-idea"><h3>6 · Cost: O(V + E) with lists</h3><p>Each vertex is enqueued/visited once and each adjacency list is scanned once: <b>O(V + E)</b>. With an adjacency matrix, finding neighbours scans a whole row: <b>O(V²)</b>.</p></div>
+              <div class="cs-idea"><h3>7 · What they power</h3><p>Connected components (count restarts; a forest of n vertices and k trees has n − k edges), bipartite test (BFS 2-colouring), cycle detection, topological sort and SCCs (DFS), tree diameter (BFS twice), web crawlers, garbage collectors.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — GATE 2008 graph</h3>
+            <div class="cs-story">
+              <p>Edges M–R, M–N, M–Q, N–O, N–Q, Q–P, O–P. <b>BFS from Q:</b> queue [Q] → take Q, add M, N, P → take M, add R → take N, add O → take P (O already added) → take R → take O. Order <b>Q M N P R O</b>, levels Q 0; M, N, P 1; R, O 2. <b>DFS from Q</b> (name order): Q → M → N → O → P, back up, then R: <b>Q M N O P R</b> (Lab 1 default).</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A graph has no natural "first, second, third" like an array. BFS and DFS give a systematic way to reach every vertex exactly once — the starting point for answering "is it connected?", "how far?", "is there a cycle?".</div>
+              <div><b>Practical use</b>Fewest-hops routes (metro stops, network hops), "people you may know" (friends at distance 2), maze and puzzle solving, flood fill in paint apps, checking that a build has no circular dependency, finding all pages of a website.</div>
+              <div><b>In a real system</b>Web crawlers run BFS over links; Java and Go garbage collectors mark reachable objects with a graph traversal; <code>find</code> and <code>du</code> walk the file-system tree depth-first; Git walks commit graphs (e.g. <code>git log</code>, reachability for <code>gc</code>); routers' link-state protocols build shortest-path trees; LinkedIn shows 1st/2nd/3rd-degree connections — BFS levels.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Marking visited when dequeuing instead of when enqueuing (BFS).</b> Then a vertex can enter the queue twice; mark it the moment it is added.</li>
+              <li><b>Thinking DFS gives shortest paths.</b> It doesn't — on a triangle DFS can reach a direct neighbour through the third vertex. Use BFS (unweighted) or Dijkstra (weighted).</li>
+              <li><b>Breaking the queue order in "possible BFS order" questions.</b> Children of an earlier-dequeued vertex must all come before children of a later one.</li>
+              <li><b>Breaking the "go deep" rule in DFS orders.</b> The next new vertex must be a neighbour of the deepest vertex that still has an unvisited neighbour — you can't jump back while the current vertex has unexplored neighbours.</li>
+              <li><b>Quoting O(V + E) for an adjacency matrix.</b> With a matrix it is O(V²).</li>
+              <li><b>Expecting cross edges in an undirected DFS.</b> There are none; every non-tree edge goes to an ancestor.</li>
+              <li><b>Forgetting disconnected graphs.</b> One BFS/DFS from one start only covers its component; loop over all vertices to cover the rest.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>BFS: queue, level by level, shortest paths in unweighted graphs, |d(u) − d(v)| ≤ 1 on every edge.</li>
+              <li>DFS: stack/recursion, d and f times, intervals nest or are disjoint.</li>
+              <li>Edges: tree, back (⇒ cycle), forward, cross; undirected DFS: tree + back only.</li>
+              <li>Time O(V + E) with adjacency lists, O(V²) with a matrix.</li>
+              <li>Components = number of restarts; forest edges = n − components.</li>
+              <li>Uses: bipartite test, cycle detection, topological sort, SCC, diameter of a tree (BFS twice).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"BFS from Q on the graph M–R, M–N, M–Q, N–O, N–Q, Q–P, O–P (neighbours taken in alphabetical order). Which vertex is visited last?","options":["R","O","P","N"],"answer":1,"solution":["Q; then M, N, P; then R (from M) and O (from N) — M is dequeued before N, so R comes before O.","Order Q M N P R O: <b>O</b> is last."]},
+ {"exam":"Practice","label":"Practice","q":"A connected undirected graph has 10 vertices and 14 edges. How many non-tree edges does any DFS of it produce?","nat":[5,5],"solution":["A spanning tree of 10 vertices has 9 edges; the other 14 − 9 = <b>5</b> are non-tree (back) edges."]},
+ {"exam":"Practice","label":"Practice","q":"Which data structure turns the generic graph search into BFS?","options":["Stack","Queue","Min-heap keyed by distance","Hash set only"],"answer":1,"solution":["First-in first-out keeps vertices in order of their distance: a <b>queue</b>. A stack gives DFS; a min-heap gives Dijkstra."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A social network shows 'friends of friends' you may know. Which traversal finds exactly the people at distance 2 from you?","options":["DFS from you","BFS from you, level 2","Binary search","Inorder traversal"],"answer":1,"solution":["BFS levels are distances: level 1 = friends, <b>level 2</b> = friends of friends."]},
+ {"exam":"Practice","label":"Practice","q":"An undirected graph G has 12 vertices and its DFS forest has 9 edges. How many connected components does G have?","nat":[3,3],"solution":["Forest edges = n − k → 9 = 12 − k → k = <b>3</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseGraph(text, directed) {
+          var E = [], names = [], seen = {}, ks = {};
+          text.split("\n").forEach(function (line, li) {
+            var t = line.replace(/#.*/, "").trim(); if (!t) return;
+            var m = /^(\w{1,10})(?:\s*(?:->|→|-|–|\s)\s*(\w{1,10}))?$/.exec(t.replace(/\s+/g, " "));
+            if (!m) throw new Error("line " + (li + 1) + ": write an edge as \"u v\" (got \"" + t + "\")");
+            if (!m[2]) { if (!seen[m[1]]) { seen[m[1]] = 1; names.push(m[1]); } return; }
+            if (m[1] === m[2]) throw new Error("line " + (li + 1) + ": self-loops are not allowed here");
+            var k = directed ? m[1] + ">" + m[2] : [m[1], m[2]].sort().join("|"); if (ks[k]) return; ks[k] = 1;
+            [m[1], m[2]].forEach(function (v) { if (!seen[v]) { seen[v] = 1; names.push(v); } });
+            E.push([m[1], m[2]]);
+          });
+          if (!names.length) throw new Error("give at least one edge");
+          if (names.length > 14) throw new Error("use at most 14 vertices (got " + names.length + ")");
+          var num = names.every(function (s) { return /^\d+$/.test(s); });
+          names.sort(num ? function (a, b) { return a - b; } : function (a, b) { return a.localeCompare(b, "en", { numeric: true }); });
+          var idx = {}; names.forEach(function (s, i) { idx[s] = i; });
+          var adj = names.map(function () { return []; });
+          var edges = E.map(function (e) { return [idx[e[0]], idx[e[1]]]; });
+          edges.forEach(function (e) { adj[e[0]].push(e[1]); if (!directed) adj[e[1]].push(e[0]); });
+          adj.forEach(function (l) { l.sort(function (a, b) { return a - b; }); });
+          return { names: names, n: names.length, edges: edges, adj: adj, idx: idx, directed: directed };
+        }
+        function ekey(G, u, v) { return G.directed ? u + ">" + v : (u < v ? u + "|" + v : v + "|" + u); }
+        function bfs(G, s) {
+          var n = G.n, dist = [], vis = [], order = [], q = [], ev = [], etype = {}, comp = 0, cur = -1, nm = G.names;
+          for (var i = 0; i < n; i++) { dist.push(-1); vis.push(false); }
+          function snap(o) { o.ds = q.slice(); o.order = order.slice(); o.dist = dist.slice(); o.vis = vis.slice(); o.etype = Object.assign({}, etype); o.cur = cur; o.comp = comp; ev.push(o); }
+          var starts = [s]; for (i = 0; i < n; i++) if (i !== s) starts.push(i);
+          starts.forEach(function (r) {
+            if (vis[r]) return;
+            comp++; vis[r] = true; dist[r] = 0; q.push(r); cur = -1;
+            snap({ msg: (comp === 1 ? "Start: " : "Some vertices are still unvisited — <b>restart</b> from " + nm[r] + " (component " + comp + "). ") + "Enqueue <b>" + nm[r] + "</b> (level 0). Queue: [" + q.map(function (x) { return nm[x]; }).join(", ") + "]." });
+            while (q.length) {
+              var u = q.shift(); cur = u; order.push(u);
+              var add = [], old = [];
+              G.adj[u].forEach(function (v) {
+                if (!vis[v]) { vis[v] = true; dist[v] = dist[u] + 1; q.push(v); add.push(nm[v]); etype[ekey(G, u, v)] = "tree"; }
+                else if (!etype[ekey(G, u, v)]) { etype[ekey(G, u, v)] = "other"; old.push(nm[v]); }
+              });
+              snap({ msg: "Dequeue <b>" + nm[u] + "</b> (level " + dist[u] + ") and visit it. " + (add.length ? "Unvisited neighbours " + add.join(", ") + " go to the back of the queue at level " + (dist[u] + 1) + "." : "No new neighbours.") + (old.length ? " (" + old.join(", ") + " already seen — non-tree edge.)" : "") + " Queue: [" + q.map(function (x) { return nm[x]; }).join(", ") + "]." });
+            }
+          });
+          cur = -1;
+          snap({ done: true, msg: "BFS order: <b>" + order.map(function (x) { return nm[x]; }).join(" ") + "</b>. Levels = shortest distances (in edges) from the start of each component." + (G.directed ? "" : " Connected components: <b>" + comp + "</b>.") });
+          return { ev: ev, order: order, dist: dist, comp: comp };
+        }
+        function dfs(G, s) {
+          var n = G.n, d = [], f = [], col = [], order = [], st = [], ev = [], etype = {}, t = 0, comp = 0, cur = -1, nm = G.names, parent = [];
+          for (var i = 0; i < n; i++) { d.push(0); f.push(0); col.push(0); parent.push(-1); }
+          function snap(o) { o.ds = st.slice(); o.order = order.slice(); o.d = d.slice(); o.f = f.slice(); o.col = col.slice(); o.etype = Object.assign({}, etype); o.cur = cur; o.comp = comp; ev.push(o); }
+          function go(u) {
+            col[u] = 1; d[u] = ++t; order.push(u); st.push(u); cur = u;
+            snap({ msg: "Discover <b>" + nm[u] + "</b> at time " + t + (parent[u] >= 0 ? " (from " + nm[parent[u]] + ")" : "") + ". Stack: [" + st.map(function (x) { return nm[x]; }).join(", ") + "]." });
+            G.adj[u].forEach(function (v) {
+              var k = ekey(G, u, v);
+              if (col[v] === 0) { etype[k] = "tree"; parent[v] = u; go(v); cur = u; }
+              else if (!G.directed) { if (v !== parent[u] && !etype[k]) { etype[k] = "back"; snap({ msg: "Edge " + nm[u] + "–" + nm[v] + " leads to ancestor " + nm[v] + " (still on the stack): <b>back edge</b> — there is a cycle." }); } }
+              else if (!etype[k]) {
+                var ty = col[v] === 1 ? "back" : d[v] > d[u] ? "fwd" : "cross";
+                etype[k] = ty;
+                snap({ msg: "Edge " + nm[u] + "→" + nm[v] + ": " + (ty === "back" ? nm[v] + " is still on the stack — <b>back edge</b> (a directed cycle)." : ty === "fwd" ? nm[v] + " is a finished descendant — <b>forward edge</b>." : nm[v] + " finished earlier in another branch — <b>cross edge</b>.") });
+              }
+            });
+            col[u] = 2; f[u] = ++t; st.pop(); cur = u;
+            snap({ msg: "All neighbours of <b>" + nm[u] + "</b> are done: finish at time " + t + " (interval [" + d[u] + ", " + f[u] + "]). " + (st.length ? "Back up to " + nm[st[st.length - 1]] + "." : "Stack empty.") });
+          }
+          var starts = [s]; for (i = 0; i < n; i++) if (i !== s) starts.push(i);
+          starts.forEach(function (r) {
+            if (col[r]) return;
+            comp++;
+            if (comp > 1) { cur = -1; snap({ msg: "Some vertices are still unvisited — <b>restart</b> DFS from " + nm[r] + " (tree " + comp + " of the DFS forest)." }); }
+            go(r);
+          });
+          cur = -1;
+          snap({ done: true, msg: "DFS order: <b>" + order.map(function (x) { return nm[x]; }).join(" ") + "</b>. The DFS forest has " + comp + " tree" + (comp > 1 ? "s" : "") + " and " + (n - comp) + " tree edges (n − trees)." });
+          return { ev: ev, order: order, d: d, f: f, comp: comp };
+        }
+        function checkOrder(G, seq, kind) {
+          var nm = G.names, ids = [];
+          for (var i = 0; i < seq.length; i++) { var x = G.idx[seq[i]]; if (x === undefined) return { ok: false, msg: "\"" + seq[i] + "\" is not a vertex of the graph." }; if (ids.indexOf(x) >= 0) return { ok: false, msg: seq[i] + " appears twice." }; ids.push(x); }
+          if (!ids.length) return { ok: false, msg: "Type a sequence." };
+          var vis = {}; vis[ids[0]] = 1;
+          if (kind === "bfs") {
+            var q = [ids[0]], k = 1;
+            while (q.length && k < ids.length) {
+              var u = q.shift(), nb = G.adj[u].filter(function (v) { return !vis[v]; });
+              for (var j = 0; j < nb.length; j++) {
+                var y = ids[k + j];
+                if (y === undefined) return { ok: false, msg: "The sequence stops early: after " + nm[u] + " is dequeued, " + nb.map(function (v) { return nm[v]; }).join(", ") + " must still be visited." };
+                if (nb.indexOf(y) < 0) return { ok: false, at: k + j, msg: "Position " + (k + j + 1) + ": <b>" + nm[y] + "</b> is not allowed here. The front of the queue is " + nm[u] + ", so its unvisited neighbours {" + nb.map(function (v) { return nm[v]; }).join(", ") + "} must come next." };
+              }
+              for (j = 0; j < nb.length; j++) { vis[ids[k + j]] = 1; q.push(ids[k + j]); }
+              k += nb.length;
+            }
+            if (k < ids.length) return { ok: false, msg: "After the queue empties, " + nm[ids[k]] + " is not reachable from " + nm[ids[0]] + " — BFS from one start never visits it." };
+            if (ids.length < reachCount(G, ids[0])) return { ok: false, msg: "Valid so far, but some reachable vertices are missing." };
+            return { ok: true, msg: "Valid BFS order: every vertex's unvisited neighbours appear right after the vertices queued before them." };
+          }
+          var st = [ids[0]];
+          for (var p = 1; p < ids.length; p++) {
+            var z = ids[p];
+            while (st.length && !G.adj[st[st.length - 1]].some(function (v) { return !vis[v]; })) st.pop();
+            if (!st.length) return { ok: false, at: p, msg: "Position " + (p + 1) + ": <b>" + nm[z] + "</b> is not reachable from " + nm[ids[0]] + " — DFS from one start never visits it." };
+            var top = st[st.length - 1];
+            if (G.adj[top].indexOf(z) < 0 || vis[z]) { var free = G.adj[top].filter(function (v) { return !vis[v]; }).map(function (v) { return nm[v]; }); return { ok: false, at: p, msg: "Position " + (p + 1) + ": <b>" + nm[z] + "</b> is not allowed. DFS is at " + nm[top] + ", which still has unvisited neighbour" + (free.length > 1 ? "s " : " ") + free.join(", ") + " — the next vertex must be one of them." }; }
+            vis[z] = 1; st.push(z);
+          }
+          if (ids.length < reachCount(G, ids[0])) return { ok: false, msg: "Valid so far, but some reachable vertices are missing." };
+          return { ok: true, msg: "Valid DFS order: each new vertex is a neighbour of the deepest vertex that still had unvisited neighbours." };
+        }
+        function reachCount(G, s) { var seen = {}, q = [s], c = 0; seen[s] = 1; while (q.length) { var u = q.shift(); c++; G.adj[u].forEach(function (v) { if (!seen[v]) { seen[v] = 1; q.push(v); } }); } return c; }
+        // ENGINE END
+        var api = { parseGraph: parseGraph, bfs: bfs, dfs: dfs, checkOrder: checkOrder };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var $ = function (id) { return document.getElementById(id); };
+          function line(a, b, r, cls, mk) {
+            var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
+            return '<line class="gt-e' + (cls ? " " + cls : "") + '" x1="' + (a[0] + ux * r).toFixed(1) + '" y1="' + (a[1] + uy * r).toFixed(1) + '" x2="' + (b[0] - ux * (r + (mk ? 3 : 0))).toFixed(1) + '" y2="' + (b[1] - uy * (r + (mk ? 3 : 0))).toFixed(1) + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>";
+          }
+
+          // ---- hero ----
+          (function () {
+            var g = "";
+            g += '<circle class="gt-wave" cx="170" cy="125" r="110"/><circle class="gt-wave w2" cx="170" cy="125" r="110"/><circle class="gt-wave w3" cx="170" cy="125" r="110"/>';
+            var B = [[170, 125, 0]], ring1 = [[110, 70], [230, 70], [110, 180], [230, 180]], ring2 = [[50, 40], [290, 40], [50, 210], [290, 210], [170, 25]];
+            ring1.forEach(function (p) { g += line([170, 125], p, 16); }); [[0, 0], [1, 1], [2, 2], [3, 3], [1, 4]].forEach(function (e) { g += line(ring1[e[0]], ring2[e[1]], 16); });
+            g += '<circle class="gt-n done" cx="170" cy="125" r="16"/><text class="gt-s" x="170" y="129" text-anchor="middle">0</text>';
+            ring1.forEach(function (p) { g += '<circle class="gt-n seen" cx="' + p[0] + '" cy="' + p[1] + '" r="16"/><text class="gt-s" x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle">1</text>'; });
+            ring2.forEach(function (p) { g += '<circle class="gt-n wait" cx="' + p[0] + '" cy="' + p[1] + '" r="16"/><text class="gt-s" x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle">2</text>'; });
+            var T = { r: [510, 30], a: [440, 95], b: [580, 95], c: [400, 160], d: [480, 160], e: [400, 225], f: [580, 160] }, TE = [["r", "a"], ["r", "b"], ["a", "c"], ["a", "d"], ["c", "e"], ["b", "f"]];
+            TE.forEach(function (e) { g += line(T[e[0]], T[e[1]], 16, "tree"); });
+            var ord = ["r", "a", "c", "e", "d", "b", "f"];
+            ord.forEach(function (k, i) { g += '<circle class="gt-n seen" cx="' + T[k][0] + '" cy="' + T[k][1] + '" r="16"/><text class="gt-s" x="' + T[k][0] + '" y="' + (T[k][1] + 4) + '" text-anchor="middle">' + (i + 1) + "</text>"; });
+            g += '<path id="gt-walk" d="M510 30 L440 95 L400 160 L400 225 L400 160 L440 95 L480 160 L440 95 L510 30 L580 95 L580 160" fill="none"/>';
+            g += '<circle class="gt-dot" r="7"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#gt-walk"/></animateMotion></circle>';
+            g += '<text class="gt-v" x="170" y="246" text-anchor="middle">BFS — rings (queue)</text><text class="gt-v" x="490" y="246" text-anchor="middle">DFS — go deep, back up (stack)</text>';
+            $("gt-hero").innerHTML += g;
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { var am = $("gt-hero").querySelector("animateMotion"); if (am) am.parentNode.removeChild(am); }
+          })();
+
+          // ---- Lab 1 ----
+          var PRE = [
+            ["GATE 2008 graph (start Q)", "M R\nM N\nM Q\nN O\nN Q\nQ P\nO P", "Q", false, "Q M N P R O"],
+            ["GATE 2017 graph (start P)", "M N\nM R\nM Q\nN O\nN Q\nO Q\nO P\nP Q", "P", false, "P O Q N M R"],
+            ["GATE 2003 graph (start a)", "a b\na e\na f\nb e\nb f\nb h\ne g\nf g\nf h\ng h", "a", false, "a b f h g e"],
+            ["GATE IT 2008 graph (start a)", "a b\na d\nb c\nb d\nb e\nc e\nc f\nd e\nd g\ne f\ne g\nf g", "a", false, "a b e f c g d"],
+            ["Disconnected: 3 components", "1 2\n2 3\n3 1\n4 5\n6 7\n7 8", "1", false, "1 2 3"],
+            ["Directed: all four edge types", "A B\nB C\nC A\nA D\nD C\nB E\nE C\nA E", "A", true, "A B C E D"],
+            ["Metro lines (fewest stops)", "Rajiv Kashmere\nRajiv Mandi\nRajiv Barakh\nKashmere ISBT\nMandi Central\nCentral ISBT\nBarakh Central\nISBT Azad", "Rajiv", false, "Rajiv Barakh Kashmere Mandi Central ISBT Azad"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("gt-pre").appendChild(o); });
+          var kind = "bfs", A = null, st;
+          function load() {
+            $("gt-err").textContent = "";
+            try {
+              var G = parseGraph($("gt-in").value, $("gt-dir").checked), sn = $("gt-start").value.trim();
+              if (G.idx[sn] === undefined) throw new Error("start vertex \"" + sn + "\" is not in the graph");
+              var s = G.idx[sn];
+              A = { G: G, s: s, R: kind === "bfs" ? bfs(G, s) : dfs(G, s), P: layout(G, s) };
+            } catch (e) { A = null; $("gt-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function layout(G, s) {
+            var n = G.n, W = 560, H = 340, P = [];
+            if (kind === "bfs") {
+              var R = bfs(G, s), lv = R.dist.slice(), mx = 0, by = {};
+              // vertices of other components: place after the last level
+              lv.forEach(function (l) { mx = Math.max(mx, l); });
+              lv.forEach(function (l, v) { (by[l] = by[l] || []).push(v); });
+              Object.keys(by).forEach(function (l) { by[l].forEach(function (v, k, arr) { P[v] = [mx ? 40 + (+l) * (W - 80) / mx : W / 2, (k + 1) * H / (arr.length + 1)]; }); });
+              return P;
+            }
+            for (var v = 0; v < n; v++) { var a = -Math.PI / 2 + 2 * Math.PI * v / n, r = 136; P.push([W / 2 + r * Math.cos(a), H / 2 + r * Math.sin(a)]); }
+            return P;
+          }
+          function render(k) {
+            if (!A) { $("gt-svg").innerHTML = ""; $("gt-ds").innerHTML = ""; $("gt-order").innerHTML = ""; $("gt-log").innerHTML = "Fix the graph above, then press <b>Load</b>."; return; }
+            var G = A.G, e = A.R.ev[k], P = A.P, g = '<defs><marker id="gt-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="gt-ar" d="M0 0L10 5L0 10z"/></marker></defs>', R = 21;
+            G.edges.forEach(function (ed) { var ty = e.etype[ekey(G, ed[0], ed[1])]; g += line(P[ed[0]], P[ed[1]], R, ty === "tree" ? "tree" : ty === "back" ? "back" : ty === "fwd" ? "fwd" : ty === "cross" ? "cross" : "", G.directed ? "gt-m" : ""); });
+            var inDs = {}; e.ds.forEach(function (x) { inDs[x] = 1; });
+            for (var v = 0; v < G.n; v++) {
+              var p = P[v], nm = G.names[v], cls;
+              if (kind === "bfs") cls = e.order.indexOf(v) >= 0 ? "done" : inDs[v] ? "wait" : "";
+              else cls = e.col[v] === 2 ? "done" : e.col[v] === 1 ? "wait" : "";
+              g += '<circle class="gt-n ' + cls + (e.cur === v ? " cur" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + R + '"/><text class="gt-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" style="font-size:' + (nm.length > 3 ? 9.5 : 14) + 'px">' + nm + "</text>";
+              var lab = kind === "bfs" ? (e.dist[v] >= 0 ? "L" + e.dist[v] : "") : (e.d[v] ? e.d[v] + "/" + (e.f[v] || "·") : "");
+              if (lab) g += '<text class="gt-s" x="' + (p[0] + R - 4).toFixed(1) + '" y="' + (p[1] - R + 2).toFixed(1) + '">' + lab + "</text>";
+            }
+            $("gt-svg").innerHTML = g;
+            var cells = e.ds.map(function (x) { return '<span class="cell">' + G.names[x] + "</span>"; }).join("");
+            $("gt-ds").innerHTML = "<b>" + (kind === "bfs" ? "Queue (front → back):" : "Stack (bottom → top):") + "</b>" + (cells || '<span class="none">empty</span>');
+            $("gt-order").innerHTML = "<b>Visit order:</b>" + (e.order.length ? e.order.map(function (x) { return G.names[x]; }).join(" ") : '<span class="none">—</span>');
+            $("gt-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st = new CS.Stepper($("gt-step"), { total: function () { return A ? A.R.ev.length - 1 : 0; }, render: render, speed: 900 });
+          function setKind(k2) { kind = k2; $("gt-bfs").setAttribute("aria-pressed", k2 === "bfs"); $("gt-dfs").setAttribute("aria-pressed", k2 === "dfs"); load(); }
+          $("gt-bfs").addEventListener("click", function () { setKind("bfs"); });
+          $("gt-dfs").addEventListener("click", function () { setKind("dfs"); });
+          function usePre(i) { var p = PRE[i]; $("gt-in").value = p[1]; $("gt-start").value = p[2]; $("gt-dir").checked = p[3]; $("ck-seq").value = p[4]; load(); }
+          $("gt-pre").addEventListener("change", function () { usePre(+this.value); });
+          $("gt-go").addEventListener("click", load);
+          $("gt-dir").addEventListener("change", load);
+          usePre(0);
+
+          // ---- Lab 2 ----
+          function check(k2) {
+            var out = $("ck-log");
+            try {
+              var G = parseGraph($("gt-in").value, $("gt-dir").checked);
+              var seq = $("ck-seq").value.trim().split(/[\s,]+/).filter(Boolean), r = checkOrder(G, seq, k2);
+              out.innerHTML = '<div class="gt-verdict ' + (r.ok ? "ok" : "bad") + '">' + (r.ok ? "✓ " : "✗ ") + (k2 === "bfs" ? "BFS" : "DFS") + ": " + (r.ok ? "possible" : "not possible") + "</div>" + r.msg;
+            } catch (e) { out.innerHTML = '<div class="gt-verdict bad">✗ ' + CS.esc(e.message) + "</div>"; }
+          }
+          $("ck-bfs").addEventListener("click", function () { check("bfs"); });
+          $("ck-dfs").addEventListener("click", function () { check("dfs"); });
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

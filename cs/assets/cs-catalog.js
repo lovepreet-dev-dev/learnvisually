@@ -850,7 +850,7 @@ window.CSCatalog = {
    "summary": "",
    "built": false
   },
-  {"subject": "algo", "slug": "graph-traversals-bfs-dfs", "title": "Graph Traversals: BFS & DFS", "summary": "", "built": false},
+  {"subject": "algo", "slug": "graph-traversals-bfs-dfs", "title": "Graph Traversals: BFS & DFS", "summary": "Queue vs stack stepper on your own graph (levels, d/f times, edge types, components) plus a valid-BFS/DFS-order checker; 32 GATE PYQs.", "built": true},
   {"subject": "algo", "slug": "shortest-paths-dijkstra", "title": "Shortest Paths: Dijkstra & Bellman–Ford", "summary": "", "built": false},
   {"subject": "algo", "slug": "greedy-algorithms", "title": "Greedy: Huffman, Fractional Knapsack, Job Sequencing", "summary": "", "built": false},
   {"subject": "ds", "slug": "arrays-address-calculation", "title": "Arrays & Address Calculation", "summary": "", "built": false},
