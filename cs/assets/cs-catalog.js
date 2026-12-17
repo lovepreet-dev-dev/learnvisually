@@ -661,8 +661,8 @@ window.CSCatalog = {
    "subject": "ds",
    "slug": "tree-from-traversals",
    "title": "Building a Tree from Traversals",
-   "summary": "",
-   "built": false
+   "summary": "Rebuild a tree from inorder + pre/postorder step by step, BSTs from one traversal, why pre + post fails; 14 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "ds",
