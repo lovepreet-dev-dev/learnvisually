@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greedy: Huffman, Fractional Knapsack, Job Sequencing — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Greedy algorithms made visual: build a Huffman tree from your own text or frequencies, schedule jobs with deadlines slot by slot, and compare fractional, greedy and optimal knapsack — with when greedy fails and the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/greedy-algorithms.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Greedy: Huffman, Fractional Knapsack, Job Sequencing — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Greedy algorithms made visual: build a Huffman tree from your own text or frequencies, schedule jobs with deadlines slot by slot, and compare fractional, greedy and optimal knapsack — with when greedy fails and the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/greedy-algorithms.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Greedy: Huffman, Fractional Knapsack, Job Sequencing — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Greedy algorithms made visual: build a Huffman tree from your own text or frequencies, schedule jobs with deadlines slot by slot, and compare fractional, greedy and optimal knapsack — with when greedy fails and the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y2"></script>
+    <script defer src="../../cs/data/pyq/algo/greedy-algorithms.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .gr-e { stroke: var(--line-strong); stroke-width: 2; }
+      .gr-e.new { stroke: var(--ok); stroke-width: 3.4; }
+      .gr-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .gr-n.leaf { fill: var(--accent-soft); stroke: var(--accent); }
+      .gr-n.new { fill: color-mix(in srgb, var(--ok) 28%, var(--surface)); stroke: var(--ok); stroke-width: 3; }
+      .gr-n.pick { stroke: var(--warm); stroke-width: 3.5; }
+      .gr-v { font: 700 13px var(--mono); }
+      .gr-s { font: 600 11px var(--mono); }
+      .gr-b { font: 700 11px var(--mono); fill: var(--accent) !important; }
+      .gr-slot { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+      .gr-slot.full { fill: color-mix(in srgb, var(--accent) 30%, var(--surface)); stroke: var(--accent); }
+      .gr-slot.now { fill: color-mix(in srgb, var(--ok) 34%, var(--surface)); stroke: var(--ok); stroke-width: 3; }
+      .gr-coin { fill: color-mix(in srgb, var(--warm) 55%, var(--surface)); stroke: var(--warm); stroke-width: 2; }
+      .gr-drop { animation: grDrop 3.2s ease-in-out infinite; }
+      .gr-drop.d2 { animation-delay: .8s; } .gr-drop.d3 { animation-delay: 1.6s; }
+      @keyframes grDrop { 0%, 15% { transform: translateY(-40px); opacity: 0; } 45%, 85% { transform: translateY(0); opacity: 1; } 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .gr-drop { animation: none; } }
+      .gr-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .gr-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .gr-row label.grow { flex: 1 1 260px; } .gr-row label.grow select, .gr-row label.grow input { flex: 1 1 200px; }
+      .gr-row select, .gr-row input[type="text"], .gr-row input[type="number"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .gr-row input[type="number"] { width: 5.5em; }
+      .gr-row textarea { flex: 1 1 100%; width: 100%; min-height: 4.5em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .92rem/1.5 var(--mono); box-sizing: border-box; }
+      .gr-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .gr-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .gr-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .gr-box svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+      .gr-pq { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 600 .92rem var(--mono); margin: 6px 0; }
+      .gr-pq b { font-family: var(--body); margin-right: 4px; }
+      .gr-pq span { border: 1.5px solid var(--line-strong); border-radius: 6px; padding: 2px 8px; }
+      .gr-pq span.pick { border-color: var(--warm); background: color-mix(in srgb, var(--warm) 22%, var(--surface)); }
+      .gr-tab { border-collapse: collapse; font: .9rem var(--mono); margin: 8px 0; }
+      .gr-tab th, .gr-tab td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; }
+      .gr-tab th { background: var(--accent-soft); }
+      .gr-tab td.on { font-weight: 700; color: var(--accent); }
+      .gr-tab td.off { color: var(--muted); text-decoration: line-through; }
+      .gr-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .gr-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; max-width: 100%; }
+      .gr-stats b { display: block; font: 700 1.1rem var(--mono); overflow-wrap: anywhere; } .gr-stats small { color: var(--muted); }
+      .pyq-edges { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+      .pyq-card { min-width: 0; } .pyq-q pre { overflow-x: auto; max-width: 100%; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="greedy-algorithms">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 20</div>
+        <h1>Greedy Algorithms: Huffman, Knapsack &amp; Job Sequencing</h1>
+        <p class="page-lead">A greedy algorithm makes the choice that looks best right now and never looks back. For some problems that is provably optimal — Huffman codes, fractional knapsack, deadlines, activity selection. For others it quietly fails. Learn to tell which is which.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a shopkeeper giving change</h2>
+            <div class="cs-story">
+              <p>You pay ₹500 for a ₹137 bill. The shopkeeper hands back ₹363 by always picking the biggest note that still fits: ₹200, ₹100, ₹50, ₹10, ₹2, ₹1. Six pieces — the fewest possible with Indian notes and coins. That is <b>greedy</b>: grab the best-looking piece now, never undo it.</p>
+              <p>Now imagine a country whose coins are ₹1, ₹3 and ₹4, and you need ₹6. Greedy takes 4 + 1 + 1 (three coins), but 3 + 3 uses only two. Same habit, wrong answer. Greedy works only when the problem has the right structure — the <b>greedy-choice property</b> plus <b>optimal substructure</b>. This page shows three problems where it does, and one famous trap where it doesn't.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="gr-hero" viewBox="0 0 680 230" role="img" aria-labelledby="gr-hero-t">
+                <title id="gr-hero-t">Left: coins dropping into a pile, biggest first, to make change. Right: a small Huffman tree where frequent letters sit near the top with short codes and rare letters sit deep with long codes.</title>
+              </svg>
+              <figcaption>Left: change for ₹363, largest note first. Right: Huffman merges the two rarest symbols again and again, so rare letters end up deep (long codes) and common letters near the root (short codes).</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-huff">
+            <h2>Lab 1 — Build a Huffman code</h2>
+            <p>Give symbol frequencies as <code>symbol:count</code> (or type any text and press "From text"). Each step takes the two smallest weights from the priority queue (ties → the one that entered first), joins them under a new node, and puts the sum back. The first one picked goes on the <b>0</b> side. At the end every symbol's code is the path from the root.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="gr-row"><label class="grow">Example <select id="hf-pre"></select></label></div>
+              <div class="gr-row"><textarea id="hf-in" spellcheck="false" aria-label="Frequencies as symbol:count"></textarea></div>
+              <div class="gr-row">
+                <button type="button" id="hf-go" class="primary">Load</button>
+                <label class="grow">Text <input type="text" id="hf-text" value="abbccddeee" spellcheck="false" /></label>
+                <button type="button" id="hf-fromtext">From text</button>
+              </div>
+              <p class="gr-err" id="hf-err" aria-live="polite"></p>
+              <div id="hf-step"></div>
+              <div class="gr-pq" id="hf-pq"></div>
+              <div class="gr-box"><svg id="hf-svg" viewBox="0 0 640 300" role="img" aria-label="The Huffman forest being built"></svg></div>
+              <div class="cs-scroll" id="hf-tab"></div>
+              <div class="gr-stats" id="hf-stats"></div>
+              <div class="cs-log" id="hf-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-job">
+            <h2>Lab 2 — Job sequencing with deadlines</h2>
+            <p>Each job takes one time unit and pays its profit only if finished by its deadline. Greedy: take jobs in decreasing profit order and put each in the <b>latest free slot</b> on or before its deadline; if none is free, drop it. Rows are <code>name profit deadline</code>.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="gr-row"><label class="grow">Example <select id="js-pre"></select></label></div>
+              <div class="gr-row"><textarea id="js-in" spellcheck="false" aria-label="Jobs: name profit deadline"></textarea></div>
+              <div class="gr-row"><button type="button" id="js-go" class="primary">Load</button></div>
+              <p class="gr-err" id="js-err" aria-live="polite"></p>
+              <div id="js-step"></div>
+              <div class="gr-box"><svg id="js-svg" viewBox="0 0 640 120" role="img" aria-label="Time slots and the job placed in each"></svg></div>
+              <div class="cs-scroll" id="js-tab"></div>
+              <div class="cs-log" id="js-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-knap">
+            <h2>Lab 3 — Knapsack: when greedy wins and when it loses</h2>
+            <p>Rows are <code>name weight value</code>. Three answers are computed at once: <b>fractional</b> greedy (may take part of an item — always optimal), <b>0/1 greedy</b> by value/weight ratio (whole items only — can be wrong), and the true <b>0/1 optimum</b> by dynamic programming.</p>
+            <div class="cs-lab" id="lab3">
+              <div class="gr-row"><label class="grow">Example <select id="kn-pre"></select></label></div>
+              <div class="gr-row"><textarea id="kn-in" spellcheck="false" aria-label="Items: name weight value"></textarea></div>
+              <div class="gr-row"><label>Capacity <input type="number" id="kn-cap" min="1" max="500" value="11" /></label><button type="button" id="kn-go" class="primary">Compare</button></div>
+              <p class="gr-err" id="kn-err" aria-live="polite"></p>
+              <div class="cs-scroll" id="kn-tab"></div>
+              <div class="gr-stats" id="kn-stats"></div>
+              <div class="cs-log" id="kn-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · The greedy recipe</h3><p>Sort or keep a priority queue by some "goodness" key, take the best item that is still allowed, commit to it, repeat. Usually O(n log n) because of the sort or heap.</p></div>
+              <div class="cs-idea"><h3>2 · When is it correct?</h3><p><b>Greedy-choice property:</b> some optimal answer starts with the greedy choice (proved by an exchange argument). <b>Optimal substructure:</b> what's left is a smaller copy of the same problem.</p></div>
+              <div class="cs-idea"><h3>3 · Huffman coding</h3><p>Prefix-free variable-length codes: repeatedly merge the two least frequent nodes. Frequent symbols get short codes. Cost = Σ freq × depth, the minimum possible for a prefix code. O(n log n) with a heap.</p></div>
+              <div class="cs-idea"><h3>4 · Fractional knapsack</h3><p>Take items by decreasing value/weight; split the last one to fill the bag exactly. Optimal. The same rule for <b>0/1 knapsack</b> (no splitting) is <i>not</i> optimal — that needs DP, O(n·W).</p></div>
+              <div class="cs-idea"><h3>5 · Job sequencing with deadlines</h3><p>Unit jobs, profit if done by the deadline: highest profit first, into the latest free slot. Optimal (it is a matroid). O(n²) simply, O(n log n) with union-find for slots.</p></div>
+              <div class="cs-idea"><h3>6 · Activity selection &amp; rooms</h3><p>Most non-overlapping activities: pick the one that <b>finishes earliest</b>, drop clashes, repeat. Fewest rooms for all activities = the maximum number running at once (sweep starts and ends).</p></div>
+              <div class="cs-idea"><h3>7 · Greedy elsewhere</h3><p>Prim, Kruskal (MST) and Dijkstra (shortest paths) are greedy too. Coin change is greedy-safe only for "canonical" coin systems like ₹1, 2, 5, 10, 20, 50 …; in general it needs DP.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked examples — from the notes and GATE</h3>
+            <div class="cs-story">
+              <p><b>Job sequencing (notes):</b> jobs J1…J4 with profits 10, 5, 8, 3 and deadlines 1, 2, 1, 2. J1 (10) → slot 1; J3 (8, deadline 1): slot 1 taken → drop; J2 (5) → slot 2; J4 (3): no free slot ≤ 2 → drop. Best = J1 + J2 = <b>15</b> (the notebook drew this as a branch-and-bound tree but left the answer unwritten).</p>
+              <p><b>Huffman (GATE 2007):</b> probabilities ½, ¼, ⅛, 1/16, 1/32, 1/32 give code lengths 1, 2, 3, 4, 5, 5 and average <b>1.9375</b> bits (Lab 1 default).</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Many real decisions must be fast and simple: pick something good now, move on. When the problem has the greedy structure, you get the best answer in O(n log n) instead of a slow search.</div>
+              <div><b>Practical use</b>Compression (shorter codes for common symbols), loading trucks with divisible goods (fractional knapsack), scheduling paid jobs before deadlines, booking halls and classrooms, cashier change, network design (MST).</div>
+              <div><b>In a real system</b>Huffman coding is a stage inside DEFLATE — used by ZIP, gzip, PNG and HTTP compression — and inside JPEG and MP3. Operating systems and cloud schedulers use greedy heuristics (earliest deadline first, shortest job first). Linux's <code>gzip -9</code> still builds Huffman trees block by block.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Using ratio-greedy for 0/1 knapsack.</b> GATE 2018: greedy gets ₹44, the optimum is ₹60. Greedy is optimal only for the fractional version.</li>
+              <li><b>Merging the two largest in Huffman.</b> Always merge the two <i>smallest</i> weights.</li>
+              <li><b>Thinking the Huffman code is unique.</b> Ties and the 0/1 side choice change the codes; the code <i>lengths'</i> total cost is what is fixed.</li>
+              <li><b>Putting a job in the earliest free slot.</b> Use the <i>latest</i> free slot before its deadline, so earlier slots stay open for jobs with tighter deadlines.</li>
+              <li><b>Activity selection by earliest start or shortest length.</b> Both can fail; earliest <b>finish</b> is the rule that is always optimal.</li>
+              <li><b>Assuming greedy coin change always works.</b> With coins {1, 3, 4} and amount 6, greedy gives 3 coins but 2 are enough.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Greedy = best local choice, never undone; correct only with the greedy-choice property + optimal substructure.</li>
+              <li>Huffman: merge two smallest; cost Σ f·depth; O(n log n).</li>
+              <li>Fractional knapsack: by value/weight, split last item — optimal. 0/1 knapsack: DP.</li>
+              <li>Job sequencing: by profit, latest free slot ≤ deadline.</li>
+              <li>Activity selection: earliest finish. Rooms needed = peak overlap.</li>
+              <li>MST (Prim/Kruskal) and Dijkstra are greedy too.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Jobs J1–J4 have profits 10, 5, 8, 3 and deadlines 1, 2, 1, 2 (one unit each). What is the maximum profit?","nat":[15,15],"solution":["Only 2 slots exist. J1 (10) → slot 1, J3 (8) can't fit (slot 1 used), J2 (5) → slot 2, J4 dropped.","Maximum profit <b>15</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Items (weight, value): (10, 60), (20, 100), (30, 120); capacity 50. What is the maximum value if items may be split (fractional knapsack)?","nat":[240,240],"solution":["Ratios 6, 5, 4. Take item 1 (10 kg, 60) and item 2 (20 kg, 100), then 20 of item 3's 30 kg: 120 × 2/3 = 80.","Total <b>240</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Which rule always selects the maximum number of non-overlapping activities?","options":["Earliest start first","Shortest duration first","Earliest finish first","Fewest overlaps first"],"answer":2,"solution":["<b>Earliest finish first</b> leaves the most room for the rest (exchange argument). The others have counterexamples."]},
+ {"exam":"Practice","label":"Practice","q":"Coins are 1, 3 and 4. How many coins does greedy (largest first) use for amount 6, and what is the optimum?","options":["3 and 2","2 and 2","3 and 3","4 and 2"],"answer":0,"solution":["Greedy: 4 + 1 + 1 = 3 coins. Optimal: 3 + 3 = 2 coins. Greedy fails here."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"ZIP, gzip and PNG compression use which greedy coding technique?","options":["Run-length coding only","Huffman coding","Hamming code","Gray code"],"answer":1,"solution":["DEFLATE = LZ77 + <b>Huffman coding</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseFreq(text) {
+          var out = [], seen = {};
+          text.split(/[\n,]+/).forEach(function (tok, li) {
+            var t = tok.trim(); if (!t) return;
+            var m = /^(\S{1,6})\s*[:=\s]\s*(\d+(?:\.\d+)?)$/.exec(t);
+            if (!m) throw new Error("write each entry as symbol:count (got \"" + t + "\")");
+            if (seen[m[1]]) throw new Error("symbol " + m[1] + " appears twice");
+            if (!(+m[2] > 0)) throw new Error("counts must be positive (" + m[1] + ")");
+            seen[m[1]] = 1; out.push({ s: m[1], f: +m[2] });
+          });
+          if (out.length < 2) throw new Error("give at least two symbols");
+          if (out.length > 12) throw new Error("use at most 12 symbols");
+          return out;
+        }
+        function round(x) { return Math.round(x * 1e6) / 1e6; }
+        function huffman(F) {
+          var seq = 0, nodes = [], pq = [], ev = [];
+          F.forEach(function (x) { var nd = { id: nodes.length, w: x.f, s: x.s, kids: null, seq: seq++ }; nodes.push(nd); pq.push(nd); });
+          function sortPQ() { pq.sort(function (a, b) { return a.w - b.w || a.seq - b.seq; }); }
+          sortPQ();
+          function snap(o) { o.pq = pq.map(function (n) { return n.id; }); o.cnt = nodes.length; ev.push(o); }
+          snap({ msg: "Priority queue (smallest first): " + pq.map(function (n) { return label(n) + " " + round(n.w); }).join(", ") + "." });
+          while (pq.length > 1) {
+            var a = pq.shift(), b = pq.shift();
+            var nd = { id: nodes.length, w: round(a.w + b.w), s: null, kids: [a.id, b.id], seq: seq++ };
+            nodes.push(nd);
+            snap({ pick: [a.id, b.id], pre: true, msg: "Take the two smallest: <b>" + label(a) + " (" + round(a.w) + ")</b> and <b>" + label(b) + " (" + round(b.w) + ")</b>." });
+            pq.push(nd); sortPQ();
+            snap({ made: nd.id, msg: "Join them under a new node of weight " + round(a.w) + " + " + round(b.w) + " = <b>" + nd.w + "</b> (" + label(a) + " on the 0 side) and put it back. Queue: " + pq.map(function (n) { return label(n) + " " + n.w; }).join(", ") + "." });
+          }
+          var root = pq[0], codes = {};
+          (function walk(id, code) { var n = nodes[id]; if (!n.kids) { codes[n.s] = code || "0"; return; } walk(n.kids[0], code + "0"); walk(n.kids[1], code + "1"); })(root.id, "");
+          var total = 0, sum = 0; F.forEach(function (x) { total += x.f * codes[x.s].length; sum += x.f; });
+          var fixed = Math.max(1, Math.ceil(Math.log2(F.length)));
+          snap({ done: true, msg: "One tree left — done. Codes: " + F.map(function (x) { return x.s + " = " + codes[x.s]; }).join(", ") + ". Cost Σ freq × length = <b>" + round(total) + "</b>; average <b>" + round(total / sum) + "</b> bits per symbol (a fixed-length code needs " + fixed + ")." });
+          function label(n) { return n.s !== null ? n.s : "(" + leaves(n.id).join("") + ")"; }
+          function leaves(id) { var n = nodes[id]; return n.kids ? leaves(n.kids[0]).concat(leaves(n.kids[1])) : [n.s]; }
+          return { nodes: nodes, ev: ev, codes: codes, total: round(total), avg: round(total / sum), sum: sum, fixed: fixed, root: root.id };
+        }
+        function parseRows(text, cols, what) {
+          var out = [], seen = {};
+          text.split("\n").forEach(function (line, li) {
+            var t = line.replace(/#.*/, "").trim(); if (!t) return;
+            var p = t.split(/[\s,]+/);
+            if (p.length !== 3 || !/^\d+$/.test(p[1]) || !/^\d+$/.test(p[2])) throw new Error("line " + (li + 1) + ": write " + what);
+            if (seen[p[0]]) throw new Error("line " + (li + 1) + ": name " + p[0] + " used twice");
+            seen[p[0]] = 1; var o = { name: p[0] }; o[cols[0]] = +p[1]; o[cols[1]] = +p[2]; out.push(o);
+          });
+          if (!out.length) throw new Error("give at least one row");
+          if (out.length > 15) throw new Error("use at most 15 rows");
+          return out;
+        }
+        function jobSeq(J) {
+          var maxD = 0; J.forEach(function (j) { if (j.d < 1) throw new Error(j.name + ": deadline must be ≥ 1"); maxD = Math.max(maxD, j.d); });
+          var T = Math.min(maxD, J.length), slot = [], ev = [], order = J.map(function (j, i) { return i; }).sort(function (a, b) { return J[b].p - J[a].p || a - b; });
+          for (var i = 0; i <= T; i++) slot.push(-1);
+          var stat = J.map(function () { return ""; }), profit = 0;
+          function snap(o) { o.slot = slot.slice(); o.stat = stat.slice(); o.profit = profit; ev.push(o); }
+          snap({ msg: "Sort by profit (high → low): " + order.map(function (i) { return J[i].name + " " + J[i].p; }).join(", ") + ". There are " + T + " useful slots (1 … " + T + ")." });
+          order.forEach(function (i) {
+            var j = J[i], s = Math.min(j.d, T); while (s >= 1 && slot[s] >= 0) s--;
+            if (s >= 1) { slot[s] = i; stat[i] = "on"; profit += j.p; snap({ cur: i, at: s, msg: "<b>" + j.name + "</b> (profit " + j.p + ", deadline " + j.d + ") → latest free slot ≤ " + j.d + " is <b>" + s + "</b>. Profit so far " + profit + "." }); }
+            else { stat[i] = "off"; snap({ cur: i, msg: "<b>" + j.name + "</b> (profit " + j.p + ", deadline " + j.d + "): slots 1 … " + Math.min(j.d, T) + " are all taken → <b>drop it</b>." }); }
+          });
+          var dropped = J.filter(function (j, i) { return stat[i] === "off"; }).map(function (j) { return j.name; });
+          snap({ done: true, msg: "Schedule: " + slot.slice(1).map(function (x, k) { return (k + 1) + ":" + (x >= 0 ? J[x].name : "—"); }).join("  ") + ". Total profit <b>" + profit + "</b>." + (dropped.length ? " Left out: " + dropped.join(", ") + "." : " Every job fits.") });
+          return { ev: ev, profit: profit, T: T, dropped: dropped };
+        }
+        function knap(I, W) {
+          var ord = I.map(function (x, i) { return i; }).sort(function (a, b) { return I[b].v / I[b].w - I[a].v / I[a].w || a - b; });
+          var cap = W, frac = 0, fr = I.map(function () { return 0; });
+          ord.forEach(function (i) { if (cap <= 0) return; var take = Math.min(1, cap / I[i].w); fr[i] = take; frac += take * I[i].v; cap -= take * I[i].w; });
+          cap = W; var g = 0, gs = I.map(function () { return 0; });
+          ord.forEach(function (i) { if (I[i].w <= cap) { gs[i] = 1; cap -= I[i].w; g += I[i].v; } });
+          var n = I.length, dp = [], keep = [];
+          for (var k = 0; k <= n; k++) { dp.push(new Array(W + 1).fill(0)); keep.push(new Array(W + 1).fill(false)); }
+          for (k = 1; k <= n; k++) for (var c = 0; c <= W; c++) { dp[k][c] = dp[k - 1][c]; if (I[k - 1].w <= c && dp[k - 1][c - I[k - 1].w] + I[k - 1].v > dp[k][c]) { dp[k][c] = dp[k - 1][c - I[k - 1].w] + I[k - 1].v; keep[k][c] = true; } }
+          var os = I.map(function () { return 0; }); c = W; for (k = n; k >= 1; k--) if (keep[k][c]) { os[k - 1] = 1; c -= I[k - 1].w; }
+          return { ord: ord, frac: round(frac), fr: fr, greedy: g, gs: gs, opt: dp[n][W], os: os };
+        }
+        // ENGINE END
+        var api = { parseFreq: parseFreq, huffman: huffman, parseRows: parseRows, jobSeq: jobSeq, knap: knap };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var $ = function (id) { return document.getElementById(id); }, esc = CS.esc;
+          function fill(sel, list) { list.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; sel.appendChild(o); }); }
+
+          // ---- hero ----
+          (function () {
+            var g = "", notes = [["200", 34], ["100", 28], ["50", 24], ["10", 20], ["2", 16], ["1", 14]], x = 40;
+            notes.forEach(function (n, i) { g += '<g class="gr-drop' + (i % 3 ? " d" + (i % 3 + 1) : "") + '"><circle class="gr-coin" cx="' + (x + n[1]) + '" cy="150" r="' + n[1] + '"/><text class="gr-s" x="' + (x + n[1]) + '" y="154" text-anchor="middle">₹' + n[0] + "</text></g>"; x += 2 * n[1] + 6; });
+            g += '<text class="gr-v" x="190" y="215" text-anchor="middle">₹363 = 200 + 100 + 50 + 10 + 2 + 1</text>';
+            var N = { r: [560, 30, "1"], a: [500, 85, "a"], i1: [620, 85, ""], b: [575, 140, "b"], i2: [660, 140, ""], c: [625, 195, "c"], d: [672, 195, "d"] };
+            [["r", "a", "0"], ["r", "i1", "1"], ["i1", "b", "0"], ["i1", "i2", "1"], ["i2", "c", "0"], ["i2", "d", "1"]].forEach(function (e) { var A = N[e[0]], B = N[e[1]]; g += '<line class="gr-e" x1="' + A[0] + '" y1="' + A[1] + '" x2="' + B[0] + '" y2="' + B[1] + '"/><text class="gr-b" x="' + ((A[0] + B[0]) / 2 + (e[2] === "0" ? -9 : 6)) + '" y="' + ((A[1] + B[1]) / 2) + '">' + e[2] + "</text>"; });
+            Object.keys(N).forEach(function (k) { var n = N[k]; g += '<circle class="gr-n' + (n[2] && k !== "r" ? " leaf" : "") + '" cx="' + n[0] + '" cy="' + n[1] + '" r="' + (n[2] && k !== "r" ? 14 : 8) + '"/>' + (n[2] && k !== "r" ? '<text class="gr-v" x="' + n[0] + '" y="' + (n[1] + 5) + '" text-anchor="middle">' + n[2] + "</text>" : ""); });
+            g += '<text class="gr-s" x="440" y="90">a = 0</text><text class="gr-s" x="512" y="150">b = 10</text><text class="gr-s" x="540" y="222">c = 110, d = 111</text>';
+            $("gr-hero").innerHTML += g;
+          })();
+
+          // ---- Lab 1: Huffman ----
+          var HP = [
+            ["GATE 2007: a ½ … f 1/32", "a:16, b:8, c:4, d:2, e:1, f:1"],
+            ["GATE 2017: P Q R S T", "P:22, Q:34, R:17, S:19, T:8"],
+            ["GATE IT 2006: Fibonacci a…h", "a:1, b:1, c:2, d:3, e:5, f:8, g:13, h:21"],
+            ["GATE 2021: abbccddeee", "a:1, b:2, c:2, d:2, e:3"],
+            ["Equal counts (no gain)", "A:5, B:5, C:5, D:5"]
+          ];
+          fill($("hf-pre"), HP);
+          var H = null, st1;
+          function loadH() {
+            $("hf-err").textContent = "";
+            try { H = huffman(parseFreq($("hf-in").value)); } catch (e) { H = null; $("hf-err").textContent = "✗ " + e.message; }
+            st1.reset();
+          }
+          function renderH(k) {
+            if (!H) { $("hf-svg").innerHTML = ""; $("hf-pq").innerHTML = ""; $("hf-tab").innerHTML = ""; $("hf-stats").innerHTML = ""; $("hf-log").innerHTML = "Fix the frequencies, then press <b>Load</b>."; return; }
+            var e = H.ev[k], N = H.nodes.slice(0, e.cnt), roots = e.pq.slice(), pick = {};
+            (e.pick || []).forEach(function (x) { pick[x] = 1; });
+            if (e.pre) roots = roots.concat(e.pick);
+            roots.sort(function (a, b) { return N[a].w - N[b].w || N[a].seq - N[b].seq; });
+            var pos = {}, col = 0, maxD = 0;
+            function lay(id, d) { var n = N[id]; if (d > maxD) maxD = d; if (!n.kids) { pos[id] = [col++, d]; return; } lay(n.kids[0], d + 1); lay(n.kids[1], d + 1); pos[id] = [(pos[n.kids[0]][0] + pos[n.kids[1]][0]) / 2, d]; }
+            roots.forEach(function (r) { lay(r, 0); col += 0.6; });
+            var W = Math.max(640, col * 52), sx = (W - 60) / Math.max(1, col - 0.6 - 1 + 1), sy = 62, g = "";
+            function P(id) { return [30 + pos[id][0] * sx, 30 + pos[id][1] * sy]; }
+            Object.keys(pos).forEach(function (id) { var n = N[id]; if (!n.kids) return; n.kids.forEach(function (c, bi) { var a = P(id), b = P(c); g += '<line class="gr-e' + (+id === e.made ? " new" : "") + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1] + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1] + '"/><text class="gr-b" x="' + ((a[0] + b[0]) / 2 + (bi ? 5 : -11)).toFixed(1) + '" y="' + ((a[1] + b[1]) / 2 - 2) + '">' + bi + "</text>"; }); });
+            Object.keys(pos).forEach(function (id) { var n = N[id], p = P(id), cls = n.kids ? (+id === e.made ? "new" : "") : "leaf"; if (pick[id]) cls += " pick"; g += '<circle class="gr-n ' + cls + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1] + '" r="17"/><text class="gr-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] + (n.kids ? 4 : -1)) + '" text-anchor="middle" style="font-size:' + (n.kids ? 11 : 12) + 'px">' + (n.kids ? n.w : esc(n.s)) + "</text>" + (n.kids ? "" : '<text class="gr-s" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 11) + '" text-anchor="middle" style="font-size:9px">' + n.w + "</text>"); });
+            var svg = $("hf-svg"); svg.setAttribute("viewBox", "0 0 " + W + " " + (30 + maxD * sy + 30)); svg.style.minWidth = Math.min(W, 900) + "px"; svg.innerHTML = g;
+            $("hf-pq").innerHTML = "<b>Queue:</b>" + e.pq.map(function (id) { return "<span>" + (N[id].kids ? N[id].w : esc(N[id].s) + " " + N[id].w) + "</span>"; }).join("") + (e.pre ? e.pick.map(function (id) { return '<span class="pick">' + (N[id].kids ? N[id].w : esc(N[id].s) + " " + N[id].w) + " ✓</span>"; }).join("") : "");
+            $("hf-tab").innerHTML = e.done ? '<table class="gr-tab"><tr><th>symbol</th>' + Object.keys(H.codes).map(function (s) { return "<th>" + esc(s) + "</th>"; }).join("") + "</tr><tr><th>code</th>" + Object.keys(H.codes).map(function (s) { return "<td>" + H.codes[s] + "</td>"; }).join("") + "</tr><tr><th>bits</th>" + Object.keys(H.codes).map(function (s) { return "<td>" + H.codes[s].length + "</td>"; }).join("") + "</tr></table>" : "";
+            $("hf-stats").innerHTML = e.done ? '<div><b>' + H.total + '</b><small>total bits</small></div><div><b>' + H.avg + '</b><small>avg bits / symbol</small></div><div><b>' + H.fixed + '</b><small>fixed-length bits</small></div>' : "";
+            $("hf-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st1 = new CS.Stepper($("hf-step"), { total: function () { return H ? H.ev.length - 1 : 0; }, render: renderH, speed: 900 });
+          $("hf-pre").addEventListener("change", function () { $("hf-in").value = HP[+this.value][1]; loadH(); });
+          $("hf-go").addEventListener("click", loadH);
+          $("hf-fromtext").addEventListener("click", function () {
+            var t = $("hf-text").value, c = {}, order = [];
+            for (var i = 0; i < t.length; i++) { var ch = t[i] === " " ? "␣" : t[i]; if (!c[ch]) { c[ch] = 0; order.push(ch); } c[ch]++; }
+            $("hf-in").value = order.map(function (ch) { return ch + ":" + c[ch]; }).join(", "); loadH();
+          });
+          $("hf-in").value = HP[0][1]; loadH();
+
+          // ---- Lab 2: jobs ----
+          var JP = [
+            ["Notes: J1…J4", "J1 10 1\nJ2 5 2\nJ3 8 1\nJ4 3 2"],
+            ["GATE 2005: nine tasks", "T1 15 7\nT2 20 2\nT3 30 5\nT4 18 3\nT5 18 4\nT6 10 5\nT7 23 2\nT8 16 7\nT9 25 3"],
+            ["Tailor's orders before Diwali", "Kurta 400 2\nSherwani 1200 4\nBlouse 300 1\nSuit 900 2\nLehenga 1500 3\nShirt 250 1"]
+          ];
+          fill($("js-pre"), JP);
+          var J = null, st2;
+          function loadJ() {
+            $("js-err").textContent = "";
+            try { var rows = parseRows($("js-in").value, ["p", "d"], "\"name profit deadline\""); J = { rows: rows, R: jobSeq(rows) }; } catch (e) { J = null; $("js-err").textContent = "✗ " + e.message; }
+            st2.reset();
+          }
+          function renderJ(k) {
+            if (!J) { $("js-svg").innerHTML = ""; $("js-tab").innerHTML = ""; $("js-log").innerHTML = "Fix the jobs, then press <b>Load</b>."; return; }
+            var e = J.R.ev[k], T = J.R.T, W = Math.max(640, T * 70 + 40), w = (W - 40) / T, g = "";
+            for (var s = 1; s <= T; s++) { var x = 20 + (s - 1) * w, jb = e.slot[s]; g += '<rect class="gr-slot' + (jb >= 0 ? (e.at === s ? " now" : " full") : "") + '" x="' + (x + 3).toFixed(1) + '" y="30" width="' + (w - 6).toFixed(1) + '" height="50" rx="8"/><text class="gr-s" x="' + (x + w / 2).toFixed(1) + '" y="22" text-anchor="middle">slot ' + s + "</text>" + (jb >= 0 ? '<text class="gr-v" x="' + (x + w / 2).toFixed(1) + '" y="52" text-anchor="middle">' + esc(J.rows[jb].name) + '</text><text class="gr-s" x="' + (x + w / 2).toFixed(1) + '" y="70" text-anchor="middle">₹' + J.rows[jb].p + "</text>" : ""); }
+            g += '<text class="gr-s" x="20" y="106">profit so far: ' + e.profit + "</text>";
+            var svg = $("js-svg"); svg.setAttribute("viewBox", "0 0 " + W + " 120"); svg.style.minWidth = Math.min(W, 900) + "px"; svg.innerHTML = g;
+            $("js-tab").innerHTML = '<table class="gr-tab"><tr><th>job</th>' + J.rows.map(function (r) { return "<th>" + esc(r.name) + "</th>"; }).join("") + "</tr><tr><th>profit</th>" + J.rows.map(function (r, i) { return '<td class="' + e.stat[i] + '">' + r.p + "</td>"; }).join("") + "</tr><tr><th>deadline</th>" + J.rows.map(function (r, i) { return '<td class="' + e.stat[i] + '">' + r.d + "</td>"; }).join("") + "</tr></table>";
+            $("js-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st2 = new CS.Stepper($("js-step"), { total: function () { return J ? J.R.ev.length - 1 : 0; }, render: renderJ, speed: 900 });
+          $("js-pre").addEventListener("change", function () { $("js-in").value = JP[+this.value][1]; loadJ(); });
+          $("js-go").addEventListener("click", loadJ);
+          $("js-in").value = JP[0][1]; loadJ();
+
+          // ---- Lab 3: knapsack ----
+          var KP = [
+            ["GATE 2018 (capacity 11)", "1 10 60\n2 7 28\n3 4 20\n4 2 24", 11],
+            ["Classic (capacity 50)", "A 10 60\nB 20 100\nC 30 120", 50],
+            ["Kirana van (capacity 20 kg)", "Rice 10 500\nDal 5 300\nOil 4 320\nSugar 6 240\nTea 2 180", 20]
+          ];
+          fill($("kn-pre"), KP);
+          function runK() {
+            $("kn-err").textContent = "";
+            try {
+              var I = parseRows($("kn-in").value, ["w", "v"], "\"name weight value\""), W = Math.round(+$("kn-cap").value);
+              if (!(W >= 1 && W <= 500)) throw new Error("capacity must be 1 … 500");
+              I.forEach(function (x) { if (x.w < 1) throw new Error(x.name + ": weight must be ≥ 1"); });
+              var R = knap(I, W);
+              $("kn-tab").innerHTML = '<table class="gr-tab"><tr><th>item</th><th>weight</th><th>value</th><th>value/weight</th><th>fractional</th><th>0/1 greedy</th><th>0/1 optimal</th></tr>' + R.ord.map(function (i) { var x = I[i]; return "<tr><td>" + esc(x.name) + "</td><td>" + x.w + "</td><td>" + x.v + "</td><td>" + (Math.round(x.v / x.w * 100) / 100) + '</td><td class="' + (R.fr[i] ? "on" : "off") + '">' + (R.fr[i] === 1 ? "all" : R.fr[i] ? (Math.round(R.fr[i] * 1000) / 1000) + " of it" : "—") + '</td><td class="' + (R.gs[i] ? "on" : "off") + '">' + (R.gs[i] ? "take" : "—") + '</td><td class="' + (R.os[i] ? "on" : "off") + '">' + (R.os[i] ? "take" : "—") + "</td></tr>"; }).join("") + "</table>";
+              $("kn-stats").innerHTML = '<div><b>' + R.frac + '</b><small>fractional (greedy, optimal)</small></div><div><b>' + R.greedy + '</b><small>0/1 by ratio (greedy)</small></div><div><b>' + R.opt + '</b><small>0/1 optimal (DP)</small></div>';
+              $("kn-log").innerHTML = "Items sorted by value/weight. " + (R.greedy === R.opt ? "Here 0/1 greedy happens to match the optimum (" + R.opt + ") — no guarantee in general." : "0/1 greedy gets <b>" + R.greedy + "</b> but the best whole-item choice is <b>" + R.opt + "</b>: a loss of " + (R.opt - R.greedy) + ". Greedy is only safe when items can be split (fractional value " + R.frac + ").");
+            } catch (e) { $("kn-err").textContent = "✗ " + e.message; $("kn-tab").innerHTML = ""; $("kn-stats").innerHTML = ""; $("kn-log").innerHTML = ""; }
+          }
+          $("kn-pre").addEventListener("change", function () { var p = KP[+this.value]; $("kn-in").value = p[1]; $("kn-cap").value = p[2]; runK(); });
+          $("kn-go").addEventListener("click", runK);
+          $("kn-in").value = KP[0][1]; $("kn-cap").value = KP[0][2]; runK();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
