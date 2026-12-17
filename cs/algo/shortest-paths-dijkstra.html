@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shortest Paths: Dijkstra &amp; Bellman–Ford — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Single-source shortest paths made visual: step through Dijkstra's greedy choices and Bellman–Ford's rounds on your own weighted graph, see why a negative edge fools Dijkstra and how a negative cycle is caught — with the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/shortest-paths-dijkstra.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Shortest Paths: Dijkstra &amp; Bellman–Ford — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Single-source shortest paths made visual: step through Dijkstra's greedy choices and Bellman–Ford's rounds on your own weighted graph, see why a negative edge fools Dijkstra and how a negative cycle is caught — with the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/shortest-paths-dijkstra.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shortest Paths: Dijkstra &amp; Bellman–Ford — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Single-source shortest paths made visual: step through Dijkstra's greedy choices and Bellman–Ford's rounds on your own weighted graph, see why a negative edge fools Dijkstra and how a negative cycle is caught — with the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y1"></script>
+    <script defer src="../../cs/data/pyq/algo/shortest-paths-dijkstra.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .sp-e { stroke: var(--line-strong); stroke-width: 1.8; fill: none; }
+      .sp-e.tree { stroke: var(--accent); stroke-width: 3.6; }
+      .sp-e.hot { stroke: var(--ok); stroke-width: 4; }
+      .sp-e.bad { stroke: var(--danger); stroke-width: 4; }
+      .sp-ar { fill: var(--line-strong); }
+      .sp-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .sp-n.open { fill: color-mix(in srgb, var(--warm) 30%, var(--surface)); stroke: var(--warm); }
+      .sp-n.fin { fill: color-mix(in srgb, var(--accent) 38%, var(--surface)); stroke: var(--accent); }
+      .sp-n.src { stroke: var(--accent); stroke-width: 3.5; }
+      .sp-n.cur { stroke: var(--ok); stroke-width: 4.5; }
+      .sp-v { font: 700 14px var(--mono); }
+      .sp-w { font: 700 12px var(--mono); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+      .sp-d { font: 700 12px var(--mono); fill: var(--accent) !important; }
+      .sp-pulse { fill: none; stroke: var(--accent); stroke-width: 2.5; animation: spPulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes spPulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.2); } }
+      @media (prefers-reduced-motion: reduce) { .sp-pulse { animation: none; opacity: .4; } }
+      .sp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .sp-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .sp-row label.grow { flex: 1 1 260px; } .sp-row label.grow select { flex: 1 1 200px; }
+      .sp-row select, .sp-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .sp-row input.short { width: 6em; }
+      .sp-row textarea { flex: 1 1 100%; width: 100%; min-height: 6em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .92rem/1.5 var(--mono); box-sizing: border-box; }
+      .sp-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .sp-tabs { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+      .sp-tabs button { border: 0; border-radius: 0; padding: 6px 12px; background: var(--surface); color: var(--ink); cursor: pointer; font: 600 .92rem var(--body); }
+      .sp-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+      .sp-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .sp-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .sp-box svg { display: block; width: 100%; height: auto; min-width: 460px; max-width: 640px; margin: 0 auto; }
+      .sp-tab { border-collapse: collapse; font: .9rem var(--mono); margin: 8px 0; }
+      .sp-tab th, .sp-tab td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; }
+      .sp-tab th { background: var(--accent-soft); }
+      .sp-tab td.fin { font-weight: 700; color: var(--accent); }
+      .sp-tab td.chg { background: color-mix(in srgb, var(--ok) 22%, var(--surface)); }
+      .sp-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--muted); }
+      .sp-legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--accent); vertical-align: middle; margin-right: 5px; }
+      .sp-legend i.h { border-top-color: var(--ok); } .sp-legend i.b { border-top-color: var(--danger); }
+      .pyq-edges { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="shortest-paths-dijkstra">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 19</div>
+        <h1>Shortest Paths: Dijkstra &amp; Bellman–Ford</h1>
+        <p class="page-lead">From one starting point, find the cheapest route to every other place. Dijkstra greedily settles the nearest unsettled place each time — fast, but only for non-negative weights. Bellman–Ford patiently relaxes every road again and again — slower, but it handles negative weights and catches negative cycles.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine planning deliveries from a warehouse</h2>
+            <div class="cs-story">
+              <p>A delivery hub in Pune sends vans to every town nearby. Each road has a travel time. The planner wants the quickest route from the hub to <i>every</i> town, not just one.</p>
+              <p>Dijkstra's idea is what a sensible planner does: the nearest town is already settled — nothing can beat going there directly. From the settled towns, look at roads going out, update the best known times, and settle the next nearest. Repeat. A map app answers "fastest route" this way (with extra tricks) millions of times a minute.</p>
+              <p>But suppose some road gives you a <b>cashback</b> — a negative cost. Then "the nearest is final" is no longer safe: a longer-looking detour might end with a refund. Bellman–Ford handles that by re-checking every road, round after round.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="sp-hero" viewBox="0 0 680 240" role="img" aria-labelledby="sp-hero-t">
+                <title id="sp-hero-t">A source S with settled vertices nearest to it shaded, a frontier of tentative distances around them, and the rest still unknown.</title>
+              </svg>
+              <figcaption>Dijkstra grows a "settled" region outward from S in order of distance. Each step settles the frontier vertex with the smallest tentative distance (here B at 3), then relaxes its outgoing edges: if dist[u] + w &lt; dist[v], improve dist[v].</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-sp">
+            <h2>Lab — Dijkstra and Bellman–Ford step by step</h2>
+            <p>Type edges as <code>u v weight</code> (weights may be negative for Bellman–Ford). Tick "directed" for one-way roads. <b>Dijkstra</b> settles the closest open vertex each step (ties → smaller name) and relaxes its edges; updates happen only on a <i>strictly</i> shorter distance, like GATE assumes. <b>Bellman–Ford</b> relaxes every edge in each of V − 1 rounds, then does one more round to look for a negative cycle.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="sp-row"><label class="grow">Example <select id="sp-pre"></select></label></div>
+              <div class="sp-row"><textarea id="sp-in" spellcheck="false" aria-label="Edges, one per line: u v weight"></textarea></div>
+              <div class="sp-row">
+                <span class="sp-tabs" role="group" aria-label="Algorithm"><button type="button" id="sp-dj" aria-pressed="true">Dijkstra</button><button type="button" id="sp-bf" aria-pressed="false">Bellman–Ford</button></span>
+                <label>Source <input type="text" class="short" id="sp-s" spellcheck="false" /></label>
+                <label><input type="checkbox" id="sp-dir" checked /> directed</label>
+                <button type="button" id="sp-go" class="primary">Load</button>
+              </div>
+              <p class="sp-err" id="sp-err" aria-live="polite"></p>
+              <div id="sp-step"></div>
+              <div class="sp-box"><svg id="sp-svg" viewBox="0 0 640 340" role="img" aria-label="The weighted graph with current distances"></svg></div>
+              <div class="sp-legend"><span><i></i>shortest-path tree (parent links)</span><span><i class="h"></i>edge being relaxed</span><span><i class="b"></i>negative cycle / wrong result</span><span>blue number = current distance</span></div>
+              <div class="cs-scroll" id="sp-tab"></div>
+              <div class="cs-log" id="sp-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Single-source shortest paths</h3><p>Given a weighted graph and a source s, find dist(s, v) for every v and a parent for each so the paths can be traced back. The parents form a <b>shortest-path tree</b>.</p></div>
+              <div class="cs-idea"><h3>2 · Relaxation</h3><p>The one move both algorithms make: for edge u → v with weight w, if dist[u] + w &lt; dist[v], set dist[v] = dist[u] + w and parent[v] = u. Distances only go down, never below the truth.</p></div>
+              <div class="cs-idea"><h3>3 · Dijkstra (greedy)</h3><p>Repeatedly settle the open vertex with the smallest dist and relax its edges. Correct when all weights are <b>≥ 0</b>: no later path can come back cheaper. Array: O(V²); binary heap: <b>O((V + E) log V)</b>; Fibonacci heap: O(E + V log V).</p></div>
+              <div class="cs-idea"><h3>4 · Negative edges break Dijkstra</h3><p>A vertex settled early may later be reachable more cheaply through a negative edge, but Dijkstra never revisits it. Try the "negative edge" preset: Dijkstra reports a wrong distance; Bellman–Ford gets it right.</p></div>
+              <div class="cs-idea"><h3>5 · Bellman–Ford (DP)</h3><p>After round k, dist[v] is at most the best path using ≤ k edges. A shortest simple path has ≤ V − 1 edges, so V − 1 rounds suffice: <b>O(V·E)</b> (Θ(n³) on a complete graph).</p></div>
+              <div class="cs-idea"><h3>6 · Negative cycles</h3><p>If an edge can still be relaxed in round V, a negative cycle is <b>reachable from s</b> — shortest paths are undefined there (you could loop forever). Cycles s can't reach are never seen.</p></div>
+              <div class="cs-idea"><h3>7 · Special cases</h3><p>Unweighted: BFS, O(V + E). DAG: relax in topological order, O(V + E), negatives fine. All pairs: Floyd–Warshall O(V³), or Johnson's reweighting w′ = w + h(u) − h(v) plus Dijkstra from every vertex.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — GATE 2004 graph</h3>
+            <div class="cs-story">
+              <p>Edges P→Q 1, P→S 6, P→T 7, Q→R 1, Q→S 4, R→S 2, R→U 1, S→T 3, S→U 2, T→U 2; source P. Settle P (0): Q = 1, S = 6, T = 7. Settle Q (1): R = 2, S = 5. Settle R (2): S = 4, U = 3. Settle U (3). Settle S (4): T stays 7 (4 + 3 is not strictly smaller). Settle T (7). Order <b>P, Q, R, U, S, T</b> — distances 0, 1, 2, 3, 4, 7 (Lab default).</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>"Cheapest / fastest / fewest-hops from here" is one of the most common questions asked of any network — roads, flights, packets, even moves in a game.</div>
+              <div><b>Practical use</b>Navigation and ride-hailing ETAs, flight and train route planners, network routing, robot path planning, currency arbitrage detection (a negative cycle in −log exchange rates is a profit loop), project critical paths on DAGs.</div>
+              <div><b>In a real system</b>OSPF and IS-IS routers run Dijkstra (SPF) over the link-state map; RIP and BGP-style distance-vector protocols are distributed Bellman–Ford (hence "count to infinity"). Map services use Dijkstra plus speed-ups such as A* and contraction hierarchies; pgRouting and NetworkX ship both algorithms.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Using Dijkstra with negative edges.</b> It can finalise a vertex too early and give wrong distances, even without a negative cycle. Use Bellman–Ford (or a DAG algorithm when acyclic).</li>
+              <li><b>"Bellman–Ford finds every negative cycle."</b> Only those reachable from the source.</li>
+              <li><b>Mixing up the complexities.</b> Dijkstra with a binary heap is O((V + E) log V), not O(E + V log V) (that needs a Fibonacci heap); Bellman–Ford is O(VE).</li>
+              <li><b>Ignoring the tie rule.</b> GATE often says "update only on a strictly shorter path" — the reported path then depends on which vertex set the distance first.</li>
+              <li><b>Thinking the MST contains all shortest paths.</b> An MST minimises total weight, not each s–v distance; the shortest-path tree can be very different.</li>
+              <li><b>Running Dijkstra on an unweighted graph with a heap.</b> A plain queue (BFS) is enough and linear.</li>
+              <li><b>Undirected negative edges.</b> An undirected edge of weight −1 is a negative cycle by itself (go back and forth), so Bellman–Ford will report a cycle.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Relax: if d[u] + w &lt; d[v] then d[v] = d[u] + w, parent[v] = u.</li>
+              <li>Dijkstra: weights ≥ 0, settle min open vertex; O(V²) array, O((V + E) log V) heap.</li>
+              <li>Bellman–Ford: V − 1 rounds over all edges, O(VE); round V finds reachable negative cycles.</li>
+              <li>Unweighted → BFS; DAG → topological order, O(V + E); all pairs → Floyd–Warshall O(V³).</li>
+              <li>Edge (u, v) always satisfies d(v) ≤ d(u) + w(u, v).</li>
+              <li>Adding h(u) − h(v) to every edge (any h) keeps the same shortest paths.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"Edges A→B 4, A→C 2, C→B 1, B→D 5, C→D 8. Dijkstra from A: in which order are vertices settled?","options":["A C B D","A B C D","A C D B","A B D C"],"answer":0,"solution":["A 0 → C 2 (B becomes 3 via C, D 10) → B 3 (D becomes 8) → D 8.","Order <b>A C B D</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Edges S→A 2, S→B 3, B→A −2. Dijkstra (with weights as given) from S reports dist(A) = ?, while the true shortest distance is ?","options":["2 and 1","1 and 1","2 and 2","3 and 1"],"answer":0,"solution":["Dijkstra settles A at 2 before looking at B; B→A −2 would give 1, but A is already final.","True distance: S→B→A = 3 − 2 = 1. So Dijkstra says <b>2</b>, truth is <b>1</b> — load the 'negative edge' preset."]},
+ {"exam":"Practice","label":"Practice","q":"How many rounds of relaxing all edges does Bellman–Ford need on a graph with 8 vertices (before the extra negative-cycle check)?","nat":[7,7],"solution":["A shortest simple path has at most V − 1 = <b>7</b> edges, so 7 rounds suffice."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"The OSPF routing protocol computes routes with:","options":["Bellman–Ford","Dijkstra's shortest path first","Kruskal's algorithm","Binary search"],"answer":1,"solution":["OSPF is link-state: every router has the full map and runs <b>Dijkstra (SPF)</b>. RIP is distance-vector (Bellman–Ford)."]},
+ {"exam":"Practice","label":"Practice","q":"Which algorithm computes single-source shortest paths in a weighted DAG fastest (negative weights allowed)?","options":["Dijkstra with a heap","Bellman–Ford","Relaxing edges in topological order","Floyd–Warshall"],"answer":2,"solution":["One pass in <b>topological order</b> relaxes every edge once: O(V + E)."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseW(text, directed) {
+          var E = [], names = [], seen = {};
+          text.split("\n").forEach(function (line, li) {
+            var t = line.replace(/#.*/, "").trim(); if (!t) return;
+            var m = /^(\w{1,10})\s*(?:->|→|-|–|\s)\s*(\w{1,10})\s+(-?\d+)$/.exec(t.replace(/\s+/g, " "));
+            if (!m) throw new Error("line " + (li + 1) + ": write an edge as \"u v weight\" (got \"" + t + "\")");
+            if (m[1] === m[2]) throw new Error("line " + (li + 1) + ": self-loops are not allowed");
+            if (Math.abs(+m[3]) > 9999) throw new Error("line " + (li + 1) + ": keep weights between −9999 and 9999");
+            [m[1], m[2]].forEach(function (v) { if (!seen[v]) { seen[v] = 1; names.push(v); } });
+            E.push([m[1], m[2], +m[3]]);
+          });
+          if (!E.length) throw new Error("give at least one edge");
+          if (names.length > 12) throw new Error("use at most 12 vertices (got " + names.length + ")");
+          names.sort(function (a, b) { return a.localeCompare(b, "en", { numeric: true }); });
+          var idx = {}; names.forEach(function (s, i) { idx[s] = i; });
+          var arcs = [], edges = [];
+          E.forEach(function (e) { var u = idx[e[0]], v = idx[e[1]]; edges.push([u, v, e[2]]); arcs.push([u, v, e[2], edges.length - 1]); if (!directed) arcs.push([v, u, e[2], edges.length - 1]); });
+          var out = names.map(function () { return []; });
+          arcs.forEach(function (a) { out[a[0]].push(a); });
+          out.forEach(function (l) { l.sort(function (a, b) { return a[1] - b[1]; }); });
+          return { names: names, n: names.length, edges: edges, arcs: arcs, out: out, idx: idx, directed: directed };
+        }
+        var INF = Infinity;
+        function fmt(x) { return x === INF ? "∞" : String(x); }
+        function dijkstra(G, s) {
+          var n = G.n, d = [], par = [], fin = [], ev = [], nm = G.names, order = [], neg = G.edges.some(function (e) { return e[2] < 0; });
+          for (var i = 0; i < n; i++) { d.push(INF); par.push(-1); fin.push(false); }
+          d[s] = 0;
+          function snap(o) { o.d = d.slice(); o.par = par.slice(); o.fin = fin.slice(); o.order = order.slice(); ev.push(o); }
+          snap({ msg: "dist[" + nm[s] + "] = 0, every other distance ∞. Nothing is settled yet." + (neg ? " <b>Warning:</b> this graph has a negative edge — Dijkstra's answer may be wrong (compare with Bellman–Ford)." : "") });
+          while (true) {
+            var u = -1;
+            for (var v = 0; v < n; v++) if (!fin[v] && d[v] < INF && (u < 0 || d[v] < d[u])) u = v;
+            if (u < 0) break;
+            fin[u] = true; order.push(u);
+            var ch = [], same = [];
+            G.out[u].forEach(function (a) {
+              var w = a[1]; if (fin[w]) { if (d[u] + a[2] < d[w]) same.push(nm[w] + " (would be " + (d[u] + a[2]) + ", but it is already settled!)"); return; }
+              if (d[u] + a[2] < d[w]) { ch.push(nm[w] + ": " + fmt(d[w]) + " → " + (d[u] + a[2])); d[w] = d[u] + a[2]; par[w] = u; }
+            });
+            snap({ cur: u, hot: G.out[u].map(function (a) { return a[3]; }), msg: "Settle <b>" + nm[u] + "</b> (smallest open distance " + d[u] + "). Relax its edges: " + (ch.length ? ch.join(", ") : "no distance improves") + "." + (same.length ? " <b>Missed:</b> " + same.join(", ") + "." : "") });
+          }
+          var unr = []; for (v = 0; v < n; v++) if (d[v] === INF) unr.push(nm[v]);
+          snap({ done: true, msg: "Done. Settled in order <b>" + order.map(function (x) { return nm[x]; }).join(", ") + "</b>. Distances: " + nm.map(function (x, i) { return x + " = " + fmt(d[i]); }).join(", ") + "." + (unr.length ? " Unreachable: " + unr.join(", ") + "." : "") });
+          return { ev: ev, d: d, par: par, order: order };
+        }
+        function bellmanFord(G, s) {
+          var n = G.n, d = [], par = [], ev = [], nm = G.names, cyc = false;
+          for (var i = 0; i < n; i++) { d.push(INF); par.push(-1); }
+          d[s] = 0;
+          function snap(o) { o.d = d.slice(); o.par = par.slice(); ev.push(o); }
+          snap({ msg: "dist[" + nm[s] + "] = 0, others ∞. Each round relaxes every edge" + (G.directed ? "" : " (both directions)") + "; at most " + (n - 1) + " rounds are needed." });
+          for (var r = 1; r <= n - 1; r++) {
+            var ch = [], hot = [], prev = d.slice();
+            G.arcs.forEach(function (a) { if (d[a[0]] < INF && d[a[0]] + a[2] < d[a[1]]) { d[a[1]] = d[a[0]] + a[2]; par[a[1]] = a[0]; ch.push(nm[a[1]] + " → " + d[a[1]] + " (via " + nm[a[0]] + ")"); hot.push(a[3]); } });
+            snap({ round: r, prev: prev, hot: hot, msg: "Round " + r + ": " + (ch.length ? ch.join(", ") : "nothing changed") + "." + (ch.length ? "" : " No change means every distance is final — we can stop early.") });
+            if (!ch.length) break;
+          }
+          var bad = [];
+          G.arcs.forEach(function (a) { if (d[a[0]] < INF && d[a[0]] + a[2] < d[a[1]]) bad.push(a); });
+          if (bad.length) { cyc = true; snap({ done: true, cyc: true, hot: bad.map(function (a) { return a[3]; }), msg: "Check round: edge" + (bad.length > 1 ? "s " : " ") + bad.map(function (a) { return nm[a[0]] + "→" + nm[a[1]]; }).join(", ") + " can <b>still</b> be relaxed after " + (n - 1) + " rounds → a <b>negative cycle is reachable from " + nm[s] + "</b>. Shortest paths are undefined for vertices it can reach." }); }
+          else snap({ done: true, msg: "Check round: no edge can be relaxed → no negative cycle reachable from " + nm[s] + ". Distances: " + nm.map(function (x, i) { return x + " = " + fmt(d[i]); }).join(", ") + "." });
+          return { ev: ev, d: d, par: par, cyc: cyc };
+        }
+        // ENGINE END
+        var api = { parseW: parseW, dijkstra: dijkstra, bellmanFord: bellmanFord };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var $ = function (id) { return document.getElementById(id); };
+          function curve(a, b, r, cls, mk, bend) {
+            var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
+            var x1 = a[0] + ux * r, y1 = a[1] + uy * r, x2 = b[0] - ux * (r + (mk ? 3 : 0)), y2 = b[1] - uy * (r + (mk ? 3 : 0));
+            var mx = (x1 + x2) / 2 - uy * bend, my = (y1 + y2) / 2 + ux * bend;
+            return { d: '<path class="sp-e' + (cls ? " " + cls : "") + '" d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1) + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>", lx: (x1 + 2 * mx + x2) / 4, ly: (y1 + 2 * my + y2) / 4 };
+          }
+
+          // ---- hero ----
+          (function () {
+            var P = { S: [70, 120], A: [200, 50], B: [190, 175], C: [330, 110], D: [460, 45], E: [470, 190], F: [600, 115] }, g = "";
+            var E = [["S", "A", 4], ["S", "B", 3], ["A", "C", 2], ["B", "C", 5], ["B", "E", 9], ["C", "D", 3], ["C", "E", 4], ["D", "F", 2], ["E", "F", 1]];
+            E.forEach(function (e) { var L = curve(P[e[0]], P[e[1]], 22, e[0] === "S" ? "tree" : "", "", 0); g += L.d + '<text class="sp-w" x="' + L.lx.toFixed(1) + '" y="' + (L.ly - 5).toFixed(1) + '" text-anchor="middle">' + e[2] + "</text>"; });
+            var st = { S: "fin src", A: "open", B: "open cur", C: "", D: "", E: "", F: "" }, dl = { S: "0", A: "4", B: "3", C: "∞", D: "∞", E: "∞", F: "∞" };
+            g += '<circle class="sp-pulse" cx="190" cy="175" r="22"/>';
+            Object.keys(P).forEach(function (k) { g += '<circle class="sp-n ' + st[k] + '" cx="' + P[k][0] + '" cy="' + P[k][1] + '" r="22"/><text class="sp-v" x="' + P[k][0] + '" y="' + (P[k][1] + 5) + '" text-anchor="middle">' + k + '</text><text class="sp-d" x="' + P[k][0] + '" y="' + (P[k][1] - 28) + '" text-anchor="middle">' + dl[k] + "</text>"; });
+            g += '<text class="sp-w" x="70" y="225" text-anchor="middle">settled</text><text class="sp-w" x="200" y="225" text-anchor="middle">frontier: settle B next</text><text class="sp-w" x="500" y="232" text-anchor="middle">unknown (∞)</text>';
+            $("sp-hero").innerHTML += g;
+          })();
+
+          // ---- Lab ----
+          var PRE = [
+            ["GATE 2004 graph (source P)", "P Q 1\nP S 6\nP T 7\nQ R 1\nQ S 4\nR S 2\nR U 1\nS T 3\nS U 2\nT U 2", "P", true, "dj"],
+            ["GATE 2012 graph (strict updates)", "S A 4\nS B 3\nS D 7\nB S 3\nB D 4\nA C 1\nC D 3\nC E 1\nC G 2\nD E 1\nD F 5\nD T 3\nE T 4\nG E 2\nG T 3\nT F 5", "S", true, "dj"],
+            ["GATE 1996 graph (source A)", "A B 6\nA C 90\nA F 70\nB D 41\nC B 12\nC F 10\nD C 12\nE A 2\nE B 22\nE C 60\nE D 50\nF E 15", "A", true, "dj"],
+            ["Road map (undirected)", "Pune Lonavala 65\nPune Satara 110\nPune Ahmednagar 120\nLonavala Mumbai 85\nSatara Kolhapur 125\nAhmednagar Nashik 160\nMumbai Nashik 170\nPune Nashik 210", "Pune", false, "dj"],
+            ["Negative edge: Dijkstra goes wrong", "S A 2\nS B 3\nB A -2\nA C 1", "S", true, "dj"],
+            ["Negative cycle (Bellman–Ford)", "S A 4\nA B -2\nB C 1\nC A -1\nC D 3", "S", true, "bf"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("sp-pre").appendChild(o); });
+          var algo = "dj", A = null, st;
+          function layout(G, s) {
+            var n = G.n, h = []; for (var i = 0; i < n; i++) h.push(-1); h[s] = 0; var q = [s];
+            while (q.length) { var u = q.shift(); G.arcs.forEach(function (a) { var x = a[0] === u ? a[1] : (!G.directed ? -1 : (a[1] === u ? a[0] : -1)); if (x >= 0 && h[x] < 0) { h[x] = h[u] + 1; q.push(x); } }); }
+            var mx = 0; h.forEach(function (x, i) { if (x < 0) h[i] = 1; mx = Math.max(mx, h[i]); });
+            var by = {}; h.forEach(function (x, i) { (by[x] = by[x] || []).push(i); });
+            var P = [];
+            Object.keys(by).forEach(function (l) { by[l].forEach(function (v, k, arr) { P[v] = [mx ? 44 + (+l) * (640 - 88) / mx : 320, (k + 1) * 340 / (arr.length + 1) + ((+l) % 2 && arr.length > 1 ? 16 : 0)]; }); });
+            return P;
+          }
+          function load() {
+            $("sp-err").textContent = "";
+            try {
+              var G = parseW($("sp-in").value, $("sp-dir").checked), sn = $("sp-s").value.trim();
+              if (G.idx[sn] === undefined) throw new Error("source \"" + sn + "\" is not in the graph");
+              var s = G.idx[sn];
+              A = { G: G, s: s, R: algo === "dj" ? dijkstra(G, s) : bellmanFord(G, s), P: layout(G, s) };
+              if (algo === "dj" && G.edges.some(function (e) { return e[2] < 0; })) A.truth = bellmanFord(G, s);
+            } catch (e) { A = null; $("sp-err").textContent = "✗ " + e.message; }
+            st.reset();
+          }
+          function render(k) {
+            if (!A) { $("sp-svg").innerHTML = ""; $("sp-tab").innerHTML = ""; $("sp-log").innerHTML = "Fix the graph above, then press <b>Load</b>."; return; }
+            var G = A.G, e = A.R.ev[k], P = A.P, R = 21, g = '<defs><marker id="sp-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="sp-ar" d="M0 0L10 5L0 10z"/></marker></defs>', labels = "";
+            var hot = {}; (e.hot || []).forEach(function (x) { hot[x] = 1; });
+            var pairs = {}; G.edges.forEach(function (ed) { pairs[ed[0] + ">" + ed[1]] = 1; });
+            G.edges.forEach(function (ed, i) {
+              var u = ed[0], v = ed[1], tree = e.par[v] === u || (!G.directed && e.par[u] === v);
+              var cls = hot[i] ? (e.cyc ? "bad" : "hot") : tree ? "tree" : "";
+              var L = curve(P[u], P[v], R, cls, G.directed ? "sp-m" : "", G.directed && pairs[v + ">" + u] ? 16 : 0);
+              g += L.d; labels += '<text class="sp-w" x="' + L.lx.toFixed(1) + '" y="' + (L.ly - 4).toFixed(1) + '" text-anchor="middle">' + ed[2] + "</text>";
+            });
+            g += labels;
+            for (var v = 0; v < G.n; v++) {
+              var p = P[v], nm = G.names[v], cls = algo === "dj" ? (e.fin[v] ? "fin" : e.d[v] < Infinity ? "open" : "") : (e.d[v] < Infinity ? "open" : "");
+              var wrong = e.done && A.truth && A.truth.d[v] !== e.d[v] && !A.truth.cyc;
+              g += '<circle class="sp-n ' + cls + (v === A.s ? " src" : "") + (e.cur === v ? " cur" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + R + '"' + (wrong ? ' style="stroke:var(--danger);stroke-width:4"' : "") + '/><text class="sp-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" style="font-size:' + (nm.length > 3 ? 9 : 14) + 'px">' + nm + '</text><text class="sp-d" x="' + p[0].toFixed(1) + '" y="' + (p[1] - R - 6).toFixed(1) + '" text-anchor="middle">' + (e.d[v] === Infinity ? "∞" : e.d[v]) + "</text>";
+            }
+            $("sp-svg").innerHTML = g;
+            var prev = e.prev || (k > 0 ? A.R.ev[k - 1].d : e.d);
+            var t = '<table class="sp-tab"><tr><th>vertex</th>' + G.names.map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr><tr><th>dist</th>" + e.d.map(function (x, i) { var c = (algo === "dj" && e.fin[i]) ? "fin" : ""; if (x !== prev[i]) c += " chg"; return '<td class="' + c + '">' + (x === Infinity ? "∞" : x) + "</td>"; }).join("") + "</tr><tr><th>parent</th>" + e.par.map(function (x) { return "<td>" + (x < 0 ? "–" : G.names[x]) + "</td>"; }).join("") + "</tr>" + (e.done && A.truth ? "<tr><th>true dist</th>" + A.truth.d.map(function (x) { return "<td>" + (x === Infinity ? "∞" : x) + "</td>"; }).join("") + "</tr>" : "") + "</table>";
+            $("sp-tab").innerHTML = t;
+            var extra = "";
+            if (e.done && A.truth && !A.truth.cyc) { var w = []; A.truth.d.forEach(function (x, i) { if (x !== e.d[i]) w.push(G.names[i] + " (Dijkstra " + e.d[i] + ", true " + x + ")"); }); extra = w.length ? " <b>Wrong because of the negative edge:</b> " + w.join(", ") + " — Bellman–Ford gets the true values." : " This time the negative edge did not cause an error, but Dijkstra gives no guarantee."; }
+            $("sp-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg + extra;
+          }
+          st = new CS.Stepper($("sp-step"), { total: function () { return A ? A.R.ev.length - 1 : 0; }, render: render, speed: 1000 });
+          function setAlgo(a) { algo = a; $("sp-dj").setAttribute("aria-pressed", a === "dj"); $("sp-bf").setAttribute("aria-pressed", a === "bf"); load(); }
+          $("sp-dj").addEventListener("click", function () { setAlgo("dj"); });
+          $("sp-bf").addEventListener("click", function () { setAlgo("bf"); });
+          function usePre(i) { var p = PRE[i]; $("sp-in").value = p[1]; $("sp-s").value = p[2]; $("sp-dir").checked = p[3]; setAlgo(p[4]); }
+          $("sp-pre").addEventListener("change", function () { usePre(+this.value); });
+          $("sp-go").addEventListener("click", load);
+          $("sp-dir").addEventListener("change", load);
+          usePre(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
