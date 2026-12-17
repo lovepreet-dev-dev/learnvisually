@@ -623,8 +623,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "articulation-points-topological-sort",
    "title": "Articulation Points & Topological Sort",
-   "summary": "",
-   "built": false
+   "summary": "Kahn's algorithm on your own task graph with every valid order counted, and DFS disc/low finding cut vertices and bridges; 10 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "algo",

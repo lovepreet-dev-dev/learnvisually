@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Articulation Points &amp; Topological Sort — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Topological sort and articulation points made visual: run Kahn's algorithm on your own task graph and count every valid order, then watch DFS disc/low values find cut vertices and bridges — with all the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/articulation-points-topological-sort.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Articulation Points &amp; Topological Sort — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Topological sort and articulation points made visual: run Kahn's algorithm on your own task graph and count every valid order, then watch DFS disc/low values find cut vertices and bridges — with all the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/articulation-points-topological-sort.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Articulation Points &amp; Topological Sort — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Topological sort and articulation points made visual: run Kahn's algorithm on your own task graph and count every valid order, then watch DFS disc/low values find cut vertices and bridges — with all the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x7"></script>
+    <script defer src="../../cs/data/pyq/algo/articulation-points-topological-sort.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .ap-e { stroke: var(--line-strong); stroke-width: 1.8; fill: none; }
+      .ap-e.done { stroke: var(--muted); stroke-dasharray: 4 4; opacity: .55; }
+      .ap-e.tree { stroke: var(--accent); stroke-width: 3; }
+      .ap-e.back { stroke: var(--warm); stroke-width: 2.4; stroke-dasharray: 6 4; }
+      .ap-e.bridge { stroke: var(--danger); stroke-width: 4; }
+      .ap-e.hot { stroke: var(--ok); stroke-width: 3.4; }
+      .ap-arrow { fill: var(--line-strong); }
+      .ap-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .ap-n.ready { fill: color-mix(in srgb, var(--ok) 26%, var(--surface)); stroke: var(--ok); }
+      .ap-n.out { fill: color-mix(in srgb, var(--muted) 22%, var(--surface)); stroke: var(--muted); opacity: .7; }
+      .ap-n.cyc { fill: color-mix(in srgb, var(--danger) 20%, var(--surface)); stroke: var(--danger); }
+      .ap-n.seen { fill: var(--accent-soft); stroke: var(--accent); }
+      .ap-n.fin { fill: color-mix(in srgb, var(--accent) 34%, var(--surface)); stroke: var(--accent); }
+      .ap-n.cut { fill: color-mix(in srgb, var(--danger) 40%, var(--surface)); stroke: var(--danger); stroke-width: 3; }
+      .ap-n.cur { stroke: var(--warm); stroke-width: 4; }
+      .ap-v { font: 700 14px var(--mono); }
+      .ap-s { font: 600 11px var(--mono); }
+      .ap-hero-in { opacity: 0; animation: apIn .45s ease forwards; }
+      @keyframes apIn { to { opacity: 1; } }
+      .ap-blink { animation: apBlink 1.6s ease-in-out 3s infinite; }
+      @keyframes apBlink { 50% { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) { .ap-hero-in { animation: none; opacity: 1; } .ap-blink { animation: none; } }
+      .ap-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .ap-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .ap-row label.grow { flex: 1 1 260px; } .ap-row label.grow select { flex: 1 1 200px; }
+      .ap-row select { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .ap-row textarea { flex: 1 1 100%; width: 100%; min-height: 6em; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .92rem/1.5 var(--mono); box-sizing: border-box; }
+      .ap-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .ap-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .ap-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .ap-box svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; }
+      .ap-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .ap-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; max-width: 100%; }
+      .ap-stats b { display: block; font: 700 1.1rem var(--mono); overflow-wrap: anywhere; } .ap-stats small { color: var(--muted); }
+      .ap-out { font: 600 .92rem var(--mono); overflow-wrap: anywhere; margin-top: 8px; }
+      .ap-tab { border-collapse: collapse; font: .9rem var(--mono); margin: 8px 0; }
+      .ap-tab th, .ap-tab td { border: 1px solid var(--line); padding: 4px 9px; text-align: center; }
+      .ap-tab th { background: var(--accent-soft); }
+      .ap-tab td.cut { color: var(--danger); font-weight: 700; }
+      .ap-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .88rem; color: var(--muted); }
+      .ap-legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--accent); vertical-align: middle; margin-right: 5px; }
+      .ap-legend i.b { border-top: 3px dashed var(--warm); } .ap-legend i.r { border-top: 4px solid var(--danger); }
+      .pyq-edges { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="articulation-points-topological-sort">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 16</div>
+        <h1>Topological Sort &amp; Articulation Points</h1>
+        <p class="page-lead">Two quick graph tricks. Topological sort puts tasks in an order that respects every "this before that". Articulation points are the single places whose failure cuts a network in two. Both take one pass over the graph, O(V + E).</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a wedding and a railway junction</h2>
+            <div class="cs-story">
+              <p><b>The wedding checklist.</b> The caterer can't be paid before the guest count is final, invitations can't be printed before the venue is booked, and the guest count waits for the RSVPs. Thirty jobs, dozens of "this before that" rules. Doing things in a random order means printing cards with the wrong hall on them. You need an order that respects <i>every</i> rule — that is a <b>topological sort</b>.</p>
+              <p><b>The junction.</b> Many trains between north and south India pass through one big junction. If that single station shuts for repairs, whole regions lose their direct link. In a graph, a vertex whose removal splits the network is an <b>articulation point</b> (cut vertex); a single link like that is a <b>bridge</b>. Network engineers hunt for them so they can add a backup route.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="ap-hero" viewBox="0 0 680 250" role="img" aria-labelledby="ap-hero-t">
+                <title id="ap-hero-t">Left: morning tasks as a graph — wake, bath, tea, dress, shoes, leave — numbered in a valid topological order. Right: two clusters of stations joined only through one junction, shown in red as an articulation point.</title>
+                <defs><marker id="ap-hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ap-arrow" d="M0 0L10 5L0 10z" /></marker></defs>
+              </svg>
+              <figcaption>Left: every arrow points forward in the order 1 → 6, so the order is a topological sort (Tea could also come at 2 — orders are not unique). Right: every route between the two clusters passes through the red junction J, so J is an articulation point.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-topo">
+            <h2>Lab 1 — Topological sort (Kahn's algorithm)</h2>
+            <p>Type directed edges as <code>u v</code> (meaning u must come before v), up to 12 vertices. The algorithm keeps the indegree of every vertex. Green vertices have indegree 0 — nothing is waiting for them. Each step outputs one green vertex (the smallest name, to keep things repeatable), deletes its edges and lowers its neighbours' indegrees. If vertices remain but none is green, there is a <b>cycle</b>. The lab also counts every valid order.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ap-row"><label class="grow">Example <select id="tp-pre"></select></label></div>
+              <div class="ap-row"><textarea id="tp-in" spellcheck="false" aria-label="Directed edges, one per line: u v"></textarea></div>
+              <div class="ap-row"><button type="button" id="tp-go" class="primary">Load</button></div>
+              <p class="ap-err" id="tp-err" aria-live="polite"></p>
+              <div id="tp-step"></div>
+              <div class="ap-box"><svg id="tp-svg" viewBox="0 0 560 320" role="img" aria-label="The directed graph with indegrees"></svg></div>
+              <div class="ap-stats" id="tp-stats"></div>
+              <div class="cs-log" id="tp-log" aria-live="polite"></div>
+              <div class="ap-out" id="tp-all"></div>
+            </div>
+          </section>
+
+          <section id="lab-ap">
+            <h2>Lab 2 — Articulation points and bridges by DFS (Tarjan)</h2>
+            <p>Type undirected edges as <code>u v</code>. DFS numbers each vertex when it is discovered (<b>disc</b>) and works out <b>low</b> = the smallest disc reachable from its subtree using at most one back edge. Rules: a non-root u is a cut vertex if some child v has <b>low[v] ≥ disc[u]</b>; the root is one if it has <b>2 or more children</b>; edge u–v is a bridge if <b>low[v] &gt; disc[u]</b>.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="ap-row"><label class="grow">Example <select id="ar-pre"></select></label></div>
+              <div class="ap-row"><textarea id="ar-in" spellcheck="false" aria-label="Undirected edges, one per line: u v"></textarea></div>
+              <div class="ap-row"><button type="button" id="ar-go" class="primary">Load</button></div>
+              <p class="ap-err" id="ar-err" aria-live="polite"></p>
+              <div id="ar-step"></div>
+              <div class="ap-box"><svg id="ar-svg" viewBox="0 0 560 340" role="img" aria-label="The undirected graph during DFS"></svg></div>
+              <div class="ap-legend"><span><i></i>tree edge</span><span><i class="b"></i>back edge</span><span><i class="r"></i>bridge</span><span>red vertex = articulation point</span></div>
+              <div class="cs-scroll" id="ar-tab"></div>
+              <div class="cs-log" id="ar-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Dependencies as a DAG</h3><p>Vertices are tasks; an edge u → v means "u before v". A <b>topological order</b> lists all vertices so that every edge points forward. It exists <b>only for a DAG</b> (directed, no cycle).</p></div>
+              <div class="cs-idea"><h3>2 · Kahn's way: peel off sources</h3><p>Output any vertex with indegree 0, delete it, update indegrees, repeat. Each vertex and edge is touched once: <b>O(V + E)</b>. If you get stuck with vertices left, they contain a cycle.</p></div>
+              <div class="cs-idea"><h3>3 · DFS way: reverse finish time</h3><p>Run DFS; when a vertex finishes, push it on a list. For every edge u → v of a DAG, f[u] &gt; f[v], so the list read backwards is a topological order. A back edge during DFS means a cycle.</p></div>
+              <div class="cs-idea"><h3>4 · Orders are not unique</h3><p>Whenever two vertices are free at the same time, either can go first. Two independent chains of lengths a and b interleave in C(a + b, a) ways. The order is unique only if consecutive vertices are joined by edges (a Hamiltonian path).</p></div>
+              <div class="cs-idea"><h3>5 · Cut vertices and bridges</h3><p>An <b>articulation point</b> is a vertex whose removal disconnects the graph; a <b>bridge</b> is such an edge. A graph with no cut vertex is <b>biconnected</b>. An edge is a bridge exactly when it lies on no cycle.</p></div>
+              <div class="cs-idea"><h3>6 · disc and low</h3><p>One DFS finds them all in O(V + E). low[u] = min(disc[u], disc of back-edge targets from u, low of children). A child whose low can't climb above u (low[v] ≥ disc[u]) is trapped below u — remove u and it falls off.</p></div>
+              <div class="cs-idea"><h3>7 · The root is special</h3><p>The DFS root has no vertex above it, so the low rule doesn't apply. In an undirected DFS there are no cross edges, so the root's subtrees touch only through the root: it is a cut vertex <b>iff it has ≥ 2 DFS children</b>.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked examples — from the notes</h3>
+            <div class="cs-story">
+              <p><b>Topological sort:</b> T1→T2, T1→T3, T1→T4, T2→T3, T2→T4, T3→T5, T4→T5. Indegrees 0, 1, 2, 2, 2. Output T1 → T2 → then T3 and T4 are both free → T5. Two valid orders: <b>T1 T2 T3 T4 T5</b> and <b>T1 T2 T4 T3 T5</b> (Lab 1 default).</p>
+              <p><b>The notes' unsolved Q2:</b> T1→T3, T2→T3, T3→T4, T3→T5, T5→T4, T4→T6, T5→T6. T1 and T2 can go in either order, then T3, T5, T4, T6 are forced: <b>2</b> orders (T1 T2 T3 T5 T4 T6 and T2 T1 T3 T5 T4 T6).</p>
+              <p><b>Articulation points:</b> 1–2, 2–4, 4–3, 3–1, 3–5, 5–6. Removing 3 cuts {5, 6} off; removing 5 cuts 6 off. Cut vertices: <b>3 and 5</b>; bridges: 3–5 and 5–6 (Lab 2 default).</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Real work comes with prerequisites, and real networks have weak spots. Topological sort turns a pile of "before" rules into a schedule (or proves the rules contradict each other). Cut vertices and bridges show where one failure isolates part of a network.</div>
+              <div><b>Practical use</b>Course prerequisites and semester planning, project schedules (critical path in PERT/CPM runs in topological order), spreadsheet recalculation (a cell after the cells it uses; a cycle is the "circular reference" error), road and power-grid resilience studies.</div>
+              <div><b>In a real system</b><code>make</code>, Bazel and Gradle build targets in topological order; apt, npm and pip install dependencies first; <code>systemd</code> orders services by <code>After=</code>/<code>Requires=</code>; Apache Airflow runs DAGs of jobs; Unix <code>tsort</code> does it directly. Compilers schedule instructions in topological order of their dependency DAG. NetworkX has <code>articulation_points()</code> and <code>bridges()</code>; ISPs check their router graphs for single points of failure.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"Pick the vertex with minimum indegree."</b> The notebook wrote that; it must have indegree <b>exactly 0</b>. If the smallest indegree left is 1 or more, the graph has a cycle and no topological order exists.</li>
+              <li><b>Stopping at the first articulation point.</b> In the notes' graph 3 is a cut vertex — and so is <b>5</b>, the only link to 6. Check every vertex.</li>
+              <li><b>Thinking a topological order is unique.</b> It is unique only when the graph forces a single chain; GATE loves "how many orders?" questions.</li>
+              <li><b>Using finish time in increasing order.</b> DFS gives a topological order by <i>decreasing</i> finish time (reverse post-order), not by discovery time.</li>
+              <li><b>Applying the low rule to the root.</b> The root is a cut vertex only if it has 2 or more DFS children; a leaf of the DFS tree is never one.</li>
+              <li><b>low[v] ≥ disc[u] vs low[v] &gt; disc[u].</b> "≥" marks the vertex u as a cut vertex; strict "&gt;" marks the edge u–v as a bridge.</li>
+              <li><b>Thinking a pendant vertex can be a cut vertex.</b> A degree-1 vertex never is — but its neighbour usually is.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Topological order: every edge points forward; exists ⇔ DAG; not unique.</li>
+              <li>Kahn: repeatedly output an indegree-0 vertex; stuck with vertices left ⇒ cycle. O(V + E).</li>
+              <li>DFS: reverse finish order; for every DAG edge u → v, f[u] &gt; f[v].</li>
+              <li>Cut vertex: non-root u with a child v, low[v] ≥ disc[u]; root with ≥ 2 children.</li>
+              <li>Bridge u–v: low[v] &gt; disc[u]; an edge is a bridge ⇔ it is on no cycle; every tree edge is a bridge.</li>
+              <li>Biconnected = no articulation point. All of this is one DFS, O(V + E).</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"T1→T3, T2→T3, T3→T4, T3→T5, T5→T4, T4→T6, T5→T6. How many topological orders does this graph have?","nat":[2,2],"solution":["T1 and T2 both have indegree 0 — either can go first (2 ways).","After them only T3 is free, then only T5 (T4 still waits for T5), then T4, then T6.","Total <b>2</b> orders."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Undirected graph 1–2, 2–4, 4–3, 3–1, 3–5, 5–6. Which vertices are articulation points?","options":["Only 3","3 and 5","3, 5 and 6","None — the graph has a cycle"],"answer":1,"solution":["1, 2, 3, 4 form a cycle, so removing 1, 2 or 4 disconnects nothing.","Removing 3 cuts {5, 6} off; removing 5 cuts 6 off; 6 is a leaf.","Answer: <b>3 and 5</b>."]},
+ {"exam":"Practice","label":"Practice","q":"Kahn's algorithm stops with vertices still left, and every remaining vertex has indegree ≥ 1. What does that prove?","options":["The graph is disconnected","The remaining vertices contain a directed cycle","The graph has a bridge","The order found so far is wrong"],"answer":1,"solution":["Walk backwards from any remaining vertex along incoming edges from other remaining vertices; with finitely many vertices you must repeat one — a <b>directed cycle</b>."]},
+ {"exam":"Practice","label":"Practice","q":"How many topological orders does a DAG on n vertices with no edges at all have?","options":["1","n","n!","2<sup>n</sup>"],"answer":2,"solution":["No rule restricts anything, so every permutation is valid: <b>n!</b>."]},
+ {"exam":"Practice","label":"Practice","q":"A tree has 10 vertices. How many bridges does it have?","nat":[9,9],"solution":["A tree has n − 1 = 9 edges and no cycles, so every edge is a bridge: <b>9</b>."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"A build tool such as <code>make</code> decides in which order to compile files using:","options":["Binary search","Topological sorting of the dependency graph","Huffman coding","Round-robin scheduling"],"answer":1,"solution":["Each target depends on others; building in <b>topological order</b> guarantees dependencies are built first."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function parseGraph(text, directed) {
+          var E = [], names = [], seen = {}, ks = {};
+          text.split("\n").forEach(function (line, li) {
+            var t = line.replace(/#.*/, "").trim(); if (!t) return;
+            var m = /^(\w{1,6})\s*(?:->|→|-|–|\s)\s*(\w{1,6})$/.exec(t.replace(/\s+/g, " "));
+            if (!m) throw new Error("line " + (li + 1) + ": write an edge as \"u v\" (got \"" + t + "\")");
+            if (m[1] === m[2]) throw new Error("line " + (li + 1) + ": a self-loop " + (directed ? "is a cycle by itself" : "is not allowed"));
+            var k = directed ? m[1] + ">" + m[2] : [m[1], m[2]].sort().join("|"); if (ks[k]) return; ks[k] = 1;
+            [m[1], m[2]].forEach(function (v) { if (!seen[v]) { seen[v] = 1; names.push(v); } });
+            E.push([m[1], m[2]]);
+          });
+          if (!names.length) throw new Error("give at least one edge");
+          if (names.length > 12) throw new Error("use at most 12 vertices (got " + names.length + ")");
+          var num = names.every(function (s) { return /^\d+$/.test(s); });
+          names.sort(num ? function (a, b) { return a - b; } : function (a, b) { return a.length - b.length || (a < b ? -1 : a > b ? 1 : 0); });
+          var idx = {}; names.forEach(function (s, i) { idx[s] = i; });
+          var out = names.map(function () { return []; }), inn = names.map(function () { return []; });
+          var edges = E.map(function (e) { return [idx[e[0]], idx[e[1]]]; });
+          edges.forEach(function (e) { out[e[0]].push(e[1]); inn[e[1]].push(e[0]); if (!directed) { out[e[1]].push(e[0]); inn[e[0]].push(e[1]); } });
+          out.forEach(function (l) { l.sort(function (a, b) { return a - b; }); });
+          return { names: names, n: names.length, edges: edges, out: out, inn: inn, directed: directed };
+        }
+        function kahn(G) {
+          var n = G.n, deg = G.inn.map(function (l) { return l.length; }), gone = [], order = [], ev = [];
+          for (var i = 0; i < n; i++) gone.push(false);
+          function ready() { var r = []; for (var v = 0; v < n; v++) if (!gone[v] && deg[v] === 0) r.push(v); return r; }
+          function snap(o) { o.deg = deg.slice(); o.gone = gone.slice(); o.order = order.slice(); o.ready = ready(); ev.push(o); }
+          var r0 = ready();
+          snap({ msg: "Indegrees: " + G.names.map(function (s, v) { return s + "=" + deg[v]; }).join(", ") + ". Indegree 0 (free to start): " + (r0.length ? r0.map(function (v) { return G.names[v]; }).join(", ") : "none") + "." });
+          while (order.length < n) {
+            var r = ready();
+            if (!r.length) {
+              var left = []; for (var v = 0; v < n; v++) if (!gone[v]) left.push(v);
+              snap({ cycle: left, done: true, msg: "Stuck: " + left.map(function (v) { return G.names[v]; }).join(", ") + " remain but every one still has an incoming edge. They contain a <b>cycle</b>, so <b>no topological order exists</b>." });
+              return { ev: ev, ok: false, order: order };
+            }
+            var u = r[0]; gone[u] = true; order.push(u);
+            var dec = [], freed = [];
+            G.out[u].forEach(function (w) { deg[w]--; dec.push(G.names[w] + "→" + deg[w]); if (deg[w] === 0) freed.push(G.names[w]); });
+            snap({ cur: u, msg: "Output <b>" + G.names[u] + "</b>" + (r.length > 1 ? " (free were " + r.map(function (v) { return G.names[v]; }).join(", ") + " — any of them would do; we take the smallest)" : "") + ". " + (dec.length ? "Delete its edges: indegree " + dec.join(", ") + "." : "It has no outgoing edges.") + (freed.length ? " Newly free: " + freed.join(", ") + "." : "") });
+          }
+          snap({ done: true, msg: "All " + n + " vertices output — topological order: <b>" + order.map(function (v) { return G.names[v]; }).join(" → ") + "</b>." });
+          return { ev: ev, ok: true, order: order };
+        }
+        function countTopo(G, maxList) {
+          var n = G.n, need = G.inn.map(function (l) { return l.reduce(function (m, u) { return m | (1 << u); }, 0); });
+          var ways = new Array(1 << n); for (var i = 0; i < ways.length; i++) ways[i] = 0; ways[0] = 1;
+          for (var mask = 0; mask < (1 << n); mask++) {
+            if (!ways[mask]) continue;
+            for (var v = 0; v < n; v++) if (!(mask & (1 << v)) && (need[v] & mask) === need[v]) ways[mask | (1 << v)] += ways[mask];
+          }
+          var list = [], cur = [];
+          (function go(mask) {
+            if (list.length >= maxList) return;
+            if (cur.length === n) { list.push(cur.slice()); return; }
+            for (var v = 0; v < n; v++) if (!(mask & (1 << v)) && (need[v] & mask) === need[v]) { cur.push(v); go(mask | (1 << v)); cur.pop(); }
+          })(0);
+          return { count: ways[(1 << n) - 1], list: list };
+        }
+        function tarjan(G) {
+          var n = G.n, disc = [], low = [], par = [], kids = [], cut = [], t = 0, ev = [], tree = {}, back = {}, bridges = {}, cur = -1;
+          for (var i = 0; i < n; i++) { disc.push(0); low.push(0); par.push(-1); kids.push(0); cut.push(false); }
+          function key(a, b) { return a < b ? a + "|" + b : b + "|" + a; }
+          function snap(o) { o.disc = disc.slice(); o.low = low.slice(); o.cut = cut.slice(); o.tree = Object.assign({}, tree); o.back = Object.assign({}, back); o.bridges = Object.assign({}, bridges); o.cur = cur; ev.push(o); }
+          var nm = G.names, roots = [];
+          function dfs(u) {
+            disc[u] = low[u] = ++t; cur = u;
+            snap({ msg: "Visit <b>" + nm[u] + "</b>: disc = low = " + t + (par[u] < 0 ? " (DFS root)." : ", reached from " + nm[par[u]] + ".") });
+            G.out[u].forEach(function (v) {
+              if (!disc[v]) {
+                par[v] = u; kids[u]++; tree[key(u, v)] = 1; dfs(v); cur = u;
+                var old = low[u]; low[u] = Math.min(low[u], low[v]);
+                var m = "Back at <b>" + nm[u] + "</b> from child " + nm[v] + ": low[" + nm[v] + "] = " + low[v] + (low[u] < old ? ", so low[" + nm[u] + "] drops to " + low[u] : ", low[" + nm[u] + "] stays " + low[u]) + ".";
+                if (par[u] >= 0 && low[v] >= disc[u]) { if (!cut[u]) m += " low[" + nm[v] + "] = " + low[v] + " ≥ disc[" + nm[u] + "] = " + disc[u] + ": " + nm[v] + "'s subtree can't climb above " + nm[u] + " → <b>" + nm[u] + " is an articulation point</b>."; else m += " (" + nm[u] + " is already marked.)"; cut[u] = true; }
+                if (low[v] > disc[u]) { bridges[key(u, v)] = 1; m += " low[" + nm[v] + "] &gt; disc[" + nm[u] + "] → edge <b>" + nm[u] + "–" + nm[v] + " is a bridge</b>."; }
+                snap({ msg: m });
+              } else if (v !== par[u] && disc[v] < disc[u]) {
+                back[key(u, v)] = 1; var o2 = low[u]; low[u] = Math.min(low[u], disc[v]);
+                snap({ msg: "Back edge <b>" + nm[u] + "–" + nm[v] + "</b> to an ancestor (disc " + disc[v] + ")" + (low[u] < o2 ? ": low[" + nm[u] + "] drops to " + low[u] + "." : ": low[" + nm[u] + "] stays " + low[u] + ".") });
+              }
+            });
+          }
+          for (var s = 0; s < n; s++) if (!disc[s]) {
+            roots.push(s); dfs(s); cur = s;
+            if (kids[s] >= 2) { cut[s] = true; snap({ msg: "Root <b>" + nm[s] + "</b> finished with " + kids[s] + " DFS children → the root rule makes it an <b>articulation point</b>." }); }
+            else snap({ msg: "Root <b>" + nm[s] + "</b> finished with " + kids[s] + " DFS child" + (kids[s] === 1 ? "" : "ren") + " → not an articulation point (root rule)." });
+          }
+          var cuts = [], br = Object.keys(bridges).map(function (k) { return k.split("|").map(function (x) { return nm[+x]; }).join("–"); });
+          cut.forEach(function (c, v) { if (c) cuts.push(nm[v]); });
+          cur = -1;
+          snap({ done: true, msg: "Done. Articulation points: <b>" + (cuts.length ? cuts.join(", ") : "none") + "</b>" + (cuts.length ? "" : " — the graph is biconnected" + (roots.length > 1 ? " in each component" : "")) + ". Bridges: <b>" + (br.length ? br.join(", ") : "none") + "</b>." + (roots.length > 1 ? " (The graph had " + roots.length + " components; each got its own DFS root.)" : "") });
+          return { ev: ev, cuts: cuts, bridges: br, par: par };
+        }
+        function levels(G) {
+          var n = G.n, deg = G.inn.map(function (l) { return l.length; }), lv = [], q = [], seen = 0;
+          for (var v = 0; v < n; v++) { lv.push(0); if (!deg[v]) q.push(v); }
+          while (q.length) { var u = q.shift(); seen++; G.out[u].forEach(function (w) { lv[w] = Math.max(lv[w], lv[u] + 1); if (--deg[w] === 0) q.push(w); }); }
+          return seen === n ? lv : null;
+        }
+        // ENGINE END
+        var api = { parseGraph: parseGraph, kahn: kahn, countTopo: countTopo, tarjan: tarjan, levels: levels };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var $ = function (id) { return document.getElementById(id); };
+          var MARK = '<defs><marker id="MID" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ap-arrow" d="M0 0L10 5L0 10z"/></marker></defs>';
+
+          function line(a, b, r, cls, mk) {
+            var dx = b[0] - a[0], dy = b[1] - a[1], L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
+            return '<line class="ap-e' + (cls ? " " + cls : "") + '" x1="' + (a[0] + ux * r).toFixed(1) + '" y1="' + (a[1] + uy * r).toFixed(1) + '" x2="' + (b[0] - ux * (r + (mk ? 3 : 0))).toFixed(1) + '" y2="' + (b[1] - uy * (r + (mk ? 3 : 0))).toFixed(1) + '"' + (mk ? ' marker-end="url(#' + mk + ')"' : "") + "/>";
+          }
+          function layout(G, W, H) {
+            var P = [], lv = G.directed ? levels(G) : null;
+            if (lv) {
+              var maxL = Math.max.apply(null, lv), by = {};
+              lv.forEach(function (l, v) { (by[l] = by[l] || []).push(v); });
+              for (var l = 0; l <= maxL; l++) (by[l] || []).forEach(function (v, i, arr) { P[v] = [maxL ? 40 + l * (W - 80) / maxL : W / 2, (i + 1) * H / (arr.length + 1)]; });
+            } else {
+              for (var v = 0; v < G.n; v++) { var a = -Math.PI / 2 + 2 * Math.PI * v / G.n, r = Math.min(W, H) / 2 - 34; P.push([W / 2 + r * Math.cos(a), H / 2 + r * Math.sin(a)]); }
+            }
+            return P;
+          }
+
+          // ---- hero ----
+          (function () {
+            var g = "", T = [["Wake", 40, 125], ["Bath", 130, 60], ["Tea", 130, 190], ["Dress", 220, 60], ["Shoes", 300, 125], ["Leave", 300, 205]];
+            var E = [[0, 1], [0, 2], [1, 3], [3, 4], [4, 5], [2, 5]], ord = [1, 2, 3, 4, 5, 6];
+            E.forEach(function (e) { g += line([T[e[0]][1], T[e[0]][2]], [T[e[1]][1], T[e[1]][2]], 26, "", "ap-hm"); });
+            T.forEach(function (t, i) { g += '<g class="ap-hero-in" style="animation-delay:' + (0.3 + i * 0.4) + 's"><circle class="ap-n ready" cx="' + t[1] + '" cy="' + t[2] + '" r="26"/><text class="ap-s" x="' + t[1] + '" y="' + (t[2] + 4) + '" text-anchor="middle">' + t[0] + '</text><text class="ap-v" x="' + (t[1] + 22) + '" y="' + (t[2] - 22) + '">' + ord[i] + "</text></g>"; });
+            var S = [["A", 410, 70], ["B", 410, 180], ["C", 470, 125], ["J", 540, 125], ["D", 610, 70], ["E", 610, 180], ["F", 650, 125]];
+            [[0, 1], [0, 2], [1, 2], [2, 3], [3, 4], [3, 5], [4, 6], [5, 6], [4, 5]].forEach(function (e) { g += line([S[e[0]][1], S[e[0]][2]], [S[e[1]][1], S[e[1]][2]], 18, e[0] === 2 && e[1] === 3 ? "bridge" : ""); });
+            S.forEach(function (s, i) { g += '<circle class="ap-n' + (s[0] === "J" ? " cut ap-blink" : " seen") + '" cx="' + s[1] + '" cy="' + s[2] + '" r="18"/><text class="ap-v" x="' + s[1] + '" y="' + (s[2] + 5) + '" text-anchor="middle">' + s[0] + "</text>"; });
+            g += '<text class="ap-s" x="180" y="244" text-anchor="middle">topological order 1 → 6</text><text class="ap-s" x="530" y="244" text-anchor="middle">J = articulation point</text>';
+            $("ap-hero").innerHTML += g;
+          })();
+
+          // ---- Lab 1 ----
+          var PRE1 = [
+            ["Notes: T1…T5 tasks", "T1 T2\nT1 T3\nT1 T4\nT2 T3\nT2 T4\nT3 T5\nT4 T5"],
+            ["Notes Q2 (left unsolved there)", "T1 T3\nT2 T3\nT3 T4\nT3 T5\nT5 T4\nT4 T6\nT5 T6"],
+            ["GATE 2007 DAG", "1 2\n1 3\n2 4\n2 5\n3 4\n3 6\n4 5\n4 6"],
+            ["GATE 2014 (P, Q, R, S)", "P Q\nP R\nR Q\nS R\nS Q"],
+            ["GATE 2016 (6 orders)", "a b\nb c\nc f\na d\nd e\ne f"],
+            ["Wedding checklist", "venue cards\nvenue decor\nRSVP count\ncards RSVP\ncount cater\ncount seats\ndecor seats"],
+            ["With a cycle", "A B\nB C\nC D\nD B\nA E"]
+          ];
+          PRE1.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("tp-pre").appendChild(o); });
+          var A = null, st1;
+          function loadA() {
+            $("tp-err").textContent = "";
+            try { var G = parseGraph($("tp-in").value, true); A = { G: G, R: kahn(G), C: countTopo(G, 24) }; }
+            catch (e) { A = null; $("tp-err").textContent = "✗ " + e.message; }
+            st1.reset();
+          }
+          function renderA(k) {
+            if (!A) { $("tp-svg").innerHTML = ""; $("tp-stats").innerHTML = ""; $("tp-all").innerHTML = ""; $("tp-log").innerHTML = "Fix the edges above, then press <b>Load</b>."; return; }
+            var G = A.G, e = A.R.ev[k], W = 560, H = 320, P = layout(G, W, H), g = MARK.replace("MID", "tp-m"), R = 22;
+            G.edges.forEach(function (ed) { var dead = e.gone[ed[0]]; g += line(P[ed[0]], P[ed[1]], R, e.cur === ed[0] ? "hot" : dead ? "done" : "", "tp-m"); });
+            var cyc = {}; (e.cycle || []).forEach(function (v) { cyc[v] = 1; });
+            for (var v = 0; v < G.n; v++) {
+              var cls = e.gone[v] ? "out" : cyc[v] ? "cyc" : e.ready.indexOf(v) >= 0 ? "ready" : "", p = P[v], nm = G.names[v];
+              g += '<circle class="ap-n ' + cls + (e.cur === v ? " cur" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + R + '"/><text class="ap-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" style="font-size:' + (nm.length > 3 ? 10 : 14) + 'px">' + nm + "</text>";
+              if (!e.gone[v]) g += '<text class="ap-s" x="' + (p[0] + R - 2).toFixed(1) + '" y="' + (p[1] - R + 2).toFixed(1) + '">in ' + e.deg[v] + "</text>";
+              else g += '<text class="ap-s" x="' + (p[0] + R - 2).toFixed(1) + '" y="' + (p[1] - R + 2).toFixed(1) + '">#' + (e.order.indexOf(v) + 1) + "</text>";
+            }
+            $("tp-svg").innerHTML = g;
+            $("tp-stats").innerHTML = '<div><b>' + (e.order.length ? e.order.map(function (x) { return G.names[x]; }).join(" ") : "—") + '</b><small>output so far</small></div><div><b>' + (e.ready.length ? e.ready.map(function (x) { return G.names[x]; }).join(", ") : "—") + '</b><small>indegree 0 now</small></div><div><b>' + A.C.count.toLocaleString("en-IN") + '</b><small>valid orders in total</small></div>';
+            $("tp-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+            $("tp-all").innerHTML = e.done ? (A.C.count ? "All valid orders" + (A.C.count > A.C.list.length ? " (first " + A.C.list.length + " of " + A.C.count.toLocaleString("en-IN") + ")" : "") + ":<br>" + A.C.list.map(function (o) { return o.map(function (x) { return G.names[x]; }).join(" "); }).join("<br>") : "0 valid orders — the graph has a cycle.") : "";
+          }
+          st1 = new CS.Stepper($("tp-step"), { total: function () { return A ? A.R.ev.length - 1 : 0; }, render: renderA, speed: 900 });
+          $("tp-pre").addEventListener("change", function () { $("tp-in").value = PRE1[+this.value][1]; loadA(); });
+          $("tp-go").addEventListener("click", loadA);
+          $("tp-in").value = PRE1[0][1]; loadA();
+
+          // ---- Lab 2 ----
+          var PRE2 = [
+            ["Notes: 1–2–4–3–1 + 3–5–6", "1 2\n2 4\n4 3\n3 1\n3 5\n5 6"],
+            ["GATE 1999 (3 cut vertices)", "1 2\n1 3\n2 3\n2 4\n3 5\n5 6\n5 7"],
+            ["Root with 2 children (bow-tie)", "C A\nC B\nA B\nC D\nC E\nD E"],
+            ["Cycle — biconnected", "1 2\n2 3\n3 4\n4 5\n5 1"],
+            ["A tree (all edges bridges)", "1 2\n1 3\n2 4\n2 5\n3 6"],
+            ["Rail junction", "Delhi Agra\nAgra Jhansi\nDelhi Jhansi\nJhansi Itarsi\nItarsi Nagpur\nItarsi Bhopal\nBhopal Nagpur\nNagpur Hyd"]
+          ];
+          PRE2.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("ar-pre").appendChild(o); });
+          var B = null, st2;
+          function loadB() {
+            $("ar-err").textContent = "";
+            try { var G = parseGraph($("ar-in").value, false); B = { G: G, R: tarjan(G) }; }
+            catch (e) { B = null; $("ar-err").textContent = "✗ " + e.message; }
+            st2.reset();
+          }
+          function renderB(k) {
+            if (!B) { $("ar-svg").innerHTML = ""; $("ar-tab").innerHTML = ""; $("ar-log").innerHTML = "Fix the edges above, then press <b>Load</b>."; return; }
+            var G = B.G, e = B.R.ev[k], P = layout(G, 560, 340), g = "", R = 22;
+            G.edges.forEach(function (ed) { var kk = ed[0] < ed[1] ? ed[0] + "|" + ed[1] : ed[1] + "|" + ed[0]; g += line(P[ed[0]], P[ed[1]], R, e.bridges[kk] ? "bridge" : e.tree[kk] ? "tree" : e.back[kk] ? "back" : ""); });
+            for (var v = 0; v < G.n; v++) {
+              var p = P[v], nm = G.names[v], cls = e.cut[v] ? "cut" : e.disc[v] ? "seen" : "";
+              g += '<circle class="ap-n ' + cls + (e.cur === v ? " cur" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + R + '"/><text class="ap-v" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '" text-anchor="middle" style="font-size:' + (nm.length > 3 ? 10 : 14) + 'px">' + nm + "</text>";
+              if (e.disc[v]) g += '<text class="ap-s" x="' + (p[0] + R - 4).toFixed(1) + '" y="' + (p[1] - R + 2).toFixed(1) + '">' + e.disc[v] + "/" + e.low[v] + "</text>";
+            }
+            $("ar-svg").innerHTML = g;
+            var h = '<table class="ap-tab"><tr><th>vertex</th>' + G.names.map(function (s) { return "<th>" + s + "</th>"; }).join("") + "</tr><tr><th>disc</th>" + e.disc.map(function (d) { return "<td>" + (d || "–") + "</td>"; }).join("") + "</tr><tr><th>low</th>" + e.low.map(function (d, v) { return "<td" + (e.cut[v] ? ' class="cut"' : "") + ">" + (e.disc[v] ? d : "–") + "</td>"; }).join("") + "</tr></table>";
+            $("ar-tab").innerHTML = h;
+            $("ar-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg + (k === 0 ? " Labels on vertices show disc/low." : "");
+          }
+          st2 = new CS.Stepper($("ar-step"), { total: function () { return B ? B.R.ev.length - 1 : 0; }, render: renderB, speed: 900 });
+          $("ar-pre").addEventListener("change", function () { $("ar-in").value = PRE2[+this.value][1]; loadB(); });
+          $("ar-go").addEventListener("click", loadB);
+          $("ar-in").value = PRE2[0][1]; loadB();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
