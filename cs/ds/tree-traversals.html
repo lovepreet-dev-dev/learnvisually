@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tree Traversals — Data Structures | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Preorder, inorder, postorder and level order made visual: a walker goes round your binary tree and touches each node three times — see exactly when each traversal writes a node down, with the call stack, the queue and the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/ds/tree-traversals.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Tree Traversals — Data Structures | Learn Visually" />
+    <meta property="og:description" content="Preorder, inorder, postorder and level order made visual: a walker goes round your binary tree and touches each node three times — see exactly when each traversal writes a node down, with the call stack, the queue and the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/ds/tree-traversals.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tree Traversals — Data Structures | Learn Visually" />
+    <meta name="twitter:description" content="Preorder, inorder, postorder and level order made visual: a walker goes round your binary tree and touches each node three times — see exactly when each traversal writes a node down, with the call stack, the queue and the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y5"></script>
+    <script defer src="../../cs/assets/tree-lab.js?v=20261217a"></script>
+    <script defer src="../../cs/data/pyq/ds/tree-traversals.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .tl-e { stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+      .tl-n.done { fill: var(--accent-soft); stroke: var(--accent); }
+      .tl-n.stack { fill: color-mix(in srgb, var(--warm) 22%, var(--surface)); stroke: var(--warm); }
+      .tl-n.cur { fill: color-mix(in srgb, var(--ok) 40%, var(--surface)); stroke: var(--ok); stroke-width: 4; }
+      .tl-v { font: 700 14px var(--mono); }
+      .tl-s { font: 700 10.5px var(--mono); fill: var(--accent) !important; }
+      .tv-walk { fill: none; stroke: var(--warm); stroke-width: 2; stroke-dasharray: 5 5; opacity: .7; }
+      .tv-dot { fill: var(--warm); }
+      .tv-tag { font: 700 11px var(--mono); }
+      @media (prefers-reduced-motion: reduce) { .tv-dot { display: none; } }
+      .tv-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .tv-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .tv-row label.grow { flex: 1 1 260px; } .tv-row label.grow select, .tv-row label.grow input { flex: 1 1 200px; }
+      .tv-row select, .tv-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .tv-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .tv-tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-strong); border-radius: 10px; overflow: hidden; }
+      .tv-tabs button { border: 0; border-radius: 0; padding: 6px 11px; background: var(--surface); color: var(--ink); cursor: pointer; font: 600 .9rem var(--body); }
+      .tv-tabs button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+      .tv-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .tv-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .tv-box svg { display: block; width: 100%; height: auto; max-width: 720px; margin: 0 auto; }
+      .tv-ds { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 600 .95rem var(--mono); margin: 6px 0; min-height: 2em; }
+      .tv-ds b { font-family: var(--body); margin-right: 4px; }
+      .tv-ds span.c { border: 1.5px solid var(--warm); border-radius: 6px; padding: 2px 8px; background: color-mix(in srgb, var(--warm) 16%, var(--surface)); }
+      .tv-ds span.o { border: 1.5px solid var(--accent); border-radius: 6px; padding: 2px 8px; background: var(--accent-soft); }
+      .tv-ds span.none { color: var(--muted); font-weight: 400; }
+      .tv-all { font: 600 .92rem var(--mono); overflow-wrap: anywhere; line-height: 1.8; }
+      .pyq-card { min-width: 0; } .pyq-q pre { overflow-x: auto; max-width: 100%; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="ds" data-cs-slug="tree-traversals">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Data Structures · Topic 3</div>
+        <h1>Tree Traversals: Pre, In, Post &amp; Level Order</h1>
+        <p class="page-lead">Walk around a binary tree keeping the tree on your left, and you pass every node three times: arriving, coming back from the left child, and leaving. Preorder writes a node on the first pass, inorder on the second, postorder on the third. Level order is different — it reads the tree row by row with a queue.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine visiting every house in a gated colony</h2>
+            <div class="cs-story">
+              <p>A census worker must visit every house in a colony whose lanes branch like a tree: the main gate, then left and right lanes, each splitting again. She walks the lanes keeping the wall on her left, so she passes each junction three times — going in, coming back from the left lane, and leaving after the right lane.</p>
+              <p>When does she write the house down? If she notes it the <b>first</b> time she sees it, her list is the <b>preorder</b>. If she notes it when she comes back from its left lane, it is the <b>inorder</b>. If she waits until she leaves for good, it is the <b>postorder</b>. Same walk, three different lists. A drone surveying the colony row by row from the gate outward would give the <b>level order</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="tv-hero" viewBox="0 0 680 250" role="img" aria-labelledby="tv-hero-t">
+                <title id="tv-hero-t">A walker circles the tree A(B(D,E),C). Each node shows three marks: 1 before its left subtree (preorder), 2 between its subtrees (inorder), 3 after its right subtree (postorder).</title>
+              </svg>
+              <figcaption>The walker passes every node three times. Write it at mark 1 → preorder A B D E C; at mark 2 → inorder D B E A C; at mark 3 → postorder D E B C A.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-trav">
+            <h2>Lab — Watch a traversal step by step</h2>
+            <p>Type a binary tree like <code>A(B(D,E),C(,F))</code> (empty slot = no child) or a general tree for level order. Pick a traversal. Each step shows the recursion stack (orange) or the BFS queue, the node being visited (green) and the output so far. "New-order" is root–right–left (GATE 2016).</p>
+            <div class="cs-lab" id="lab1">
+              <div class="tv-row"><label class="grow">Example <select id="tv-pre"></select></label></div>
+              <div class="tv-row"><label class="grow">Tree <input type="text" id="tv-in" spellcheck="false" /></label><button type="button" id="tv-go" class="primary">Load</button></div>
+              <div class="tv-row"><span class="tv-tabs" role="group" aria-label="Traversal"><button type="button" data-k="pre" aria-pressed="true">Preorder</button><button type="button" data-k="in" aria-pressed="false">Inorder</button><button type="button" data-k="post" aria-pressed="false">Postorder</button><button type="button" data-k="level" aria-pressed="false">Level order</button><button type="button" data-k="new" aria-pressed="false">New-order</button></span></div>
+              <p class="tv-err" id="tv-err" aria-live="polite"></p>
+              <div id="tv-step"></div>
+              <div class="tv-box"><svg id="tv-svg" viewBox="0 0 640 260" role="img" aria-label="The tree during the traversal; small numbers give the visiting position"></svg></div>
+              <div class="tv-ds" id="tv-ds"></div>
+              <div class="tv-ds" id="tv-out"></div>
+              <div class="cs-log" id="tv-log" aria-live="polite"></div>
+              <div class="tv-all" id="tv-all"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Three depth-first orders</h3><p><b>Preorder</b> N L R, <b>inorder</b> L N R, <b>postorder</b> L R N. The name says where the Node goes; Left always comes before Right.</p></div>
+              <div class="cs-idea"><h3>2 · One walk, three marks</h3><p>The Euler tour touches each node before its left subtree, between the subtrees and after the right subtree. Pick the 1st, 2nd or 3rd touch to get pre, in or post.</p></div>
+              <div class="cs-idea"><h3>3 · Recursion = a stack</h3><p>The recursive code is three lines; under the hood the call stack holds the path from the root to the current node — at most height + 1 frames. Iterative versions use an explicit stack.</p></div>
+              <div class="cs-idea"><h3>4 · Level order = BFS</h3><p>Put the root in a queue; repeatedly take the front and add its children. Nodes come out level by level, left to right. Uses a queue, not a stack.</p></div>
+              <div class="cs-idea"><h3>5 · Quick facts</h3><p>Preorder starts with the root; postorder ends with it. Inorder of a BST is sorted. Reversed postorder = root-right-left ("New-order"). All four take O(n) time.</p></div>
+              <div class="cs-idea"><h3>6 · General trees</h3><p>Pre/post-order work the same with many children. Inorder for a general tree = first child's subtree, the node, then the rest (GATE 2014).</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked examples — from the notes</h3>
+            <div class="cs-story">
+              <p><b>Notes tree</b> a(b(d,e(k(l))),c(f(,g(h,i)),j)): preorder a b d e k l c f g h i j; inorder d b l k e a f h g i c j; postorder d l k e b h i g f j c a (Lab preset).</p>
+              <p><b>GATE 1996:</b> postorder of a(b(c(g),d),e(f)) is <b>g c d b f e a</b>.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>A tree has no single "next" element like an array, so you need a rule for visiting everything once. Each rule suits a different job: copy a tree (preorder), list a BST in sorted order (inorder), delete or evaluate bottom-up (postorder), process by distance (level order).</div>
+              <div><b>Practical use</b>Printing a folder listing (preorder), computing folder sizes (postorder — children first), sorted output of a BST (inorder), drawing an org chart level by level, evaluating arithmetic expressions (postorder).</div>
+              <div><b>In a real system</b><code>du</code> adds up sizes bottom-up (postorder); <code>find</code> and <code>ls -R</code> list in preorder; compilers evaluate and generate code from syntax trees in postorder; Java's <code>TreeMap</code> iterates its red-black tree in order; browsers walk the DOM depth-first to lay out and paint a page.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Visiting right before left.</b> All three standard orders go left before right; only the node moves.</li>
+              <li><b>Using a stack for level order.</b> Level order needs a queue (BFS); a stack gives a depth-first order.</li>
+              <li><b>Forgetting a missing left child.</b> In C(,F), F is a <i>right</i> child: inorder gives C F, not F C.</li>
+              <li><b>Thinking any traversal alone fixes the tree.</b> You need inorder plus one of pre/post/level (next topic).</li>
+              <li><b>"Randomized traversal" is a binary-tree technique.</b> It isn't — the standard ones are pre, in, post and level order (a notes placement question).</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>Pre = N L R, In = L N R, Post = L R N; level = BFS with a queue.</li>
+              <li>Euler tour: 1st touch → pre, 2nd → in, 3rd → post.</li>
+              <li>Pre starts with root, post ends with root; BST inorder is sorted.</li>
+              <li>Recursion depth = height + 1; time O(n).</li>
+              <li>Reverse of postorder = root-right-left.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Placement test (from the notes)","q":"Which traversal visits nodes in the order Left – Middle (node) – Right?","options":["Preorder","Inorder","Postorder","Level order"],"answer":1,"solution":["Node in the middle: <b>inorder</b>."]},
+ {"exam":"Practice","label":"Placement test (from the notes)","q":"Which technique is NOT a standard way to traverse a binary tree?","options":["Preorder","Inorder","Randomized traversal","Level order"],"answer":2,"solution":["The standard traversals are pre, in, post and level order; <b>randomized traversal</b> is not one of them."]},
+ {"exam":"Practice","label":"Placement test (from the notes)","q":"How many different binary trees with 3 nodes have postorder A B C?","nat":[5,5],"solution":["C must be the root (last in postorder). The remaining two nodes can take every one of the 5 shapes of a 3-node binary tree, each with exactly one labelling that gives postorder A B C: <b>5</b>."]},
+ {"exam":"Practice","label":"Practice","q":"What is the inorder traversal of A(B(D,E),C(,F))?","options":["D B E A C F","D B E A F C","A B D E C F","D E B F C A"],"answer":0,"solution":["Left subtree D B E, then A, then C's subtree: C has no left child, so C then F → <b>D B E A C F</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        function events(T, root, kind) {
+          var ev = [], out = [], stack = [], pos = {};
+          function snap(o) { o.out = out.slice(); o.ds = stack.map(function (n) { return n; }); o.pos = Object.assign({}, pos); ev.push(o); }
+          function emit(n, why) { out.push(n); pos[n.id] = out.length; snap({ cur: n, emit: true, msg: "Write <b>" + n.v + "</b> — " + why + "." }); }
+          if (kind === "level") {
+            var q = [root];
+            stack = q;
+            snap({ msg: "Put the root " + root.v + " in the queue." });
+            while (q.length) {
+              var x = q.shift(); out.push(x); pos[x.id] = out.length;
+              var ks = T.kidsOf(x); ks.forEach(function (k) { q.push(k); });
+              snap({ cur: x, emit: true, msg: "Take <b>" + x.v + "</b> from the front and write it. " + (ks.length ? "Add its children " + ks.map(function (k) { return k.v; }).join(", ") + " to the back." : "It has no children.") });
+            }
+            snap({ done: true, msg: "Queue empty. Level order: <b>" + out.map(function (n) { return n.v; }).join(" ") + "</b>." });
+            return ev;
+          }
+          var names = { pre: "preorder (node first)", in: "inorder (left, node, right)", post: "postorder (node last)", new: "New-order (node, right, left)" };
+          (function go(n) {
+            if (!n) return;
+            stack.push(n);
+            var L = n.kids[0], R = n.kids[1] || null, rest = n.kids.slice(1).filter(function (k) { return k; });
+            snap({ cur: n, msg: "Arrive at <b>" + n.v + "</b> (first touch)." });
+            if (kind === "pre" || kind === "new") emit(n, "first touch: " + names[kind]);
+            if (kind === "new") { rest.slice().reverse().forEach(go); if (L) go(L); }
+            else {
+              if (L) go(L);
+              if (L) snap({ cur: n, msg: "Back at <b>" + n.v + "</b> from its left subtree (second touch)." });
+              if (kind === "in") emit(n, L ? "second touch: its left subtree is finished" : "it has no left subtree, so write it now");
+              rest.forEach(go);
+            }
+            if (rest.length || (kind === "new" && L)) snap({ cur: n, msg: "Back at <b>" + n.v + "</b> after all its children (third touch)." });
+            if (kind === "post") emit(n, "third touch: both subtrees are finished");
+            stack.pop();
+          })(root);
+          snap({ done: true, msg: names[kind].charAt(0).toUpperCase() + names[kind].slice(1) + ": <b>" + out.map(function (n) { return n.v; }).join(" ") + "</b>." });
+          return ev;
+        }
+        // ENGINE END
+        if (typeof module !== "undefined" && module.exports) { module.exports = { events: events }; return; }
+
+        function start() {
+          if (!window.CS || !window.TreeLab) return setTimeout(start, 30);
+          var T = window.TreeLab, $ = function (id) { return document.getElementById(id); }, esc = CS.esc;
+
+          // ---- hero ----
+          (function () {
+            var P = { A: [330, 50], B: [230, 120], C: [430, 120], D: [170, 195], E: [290, 195] }, g = "";
+            [["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"]].forEach(function (e) { g += '<line class="tl-e" x1="' + P[e[0]][0] + '" y1="' + P[e[0]][1] + '" x2="' + P[e[1]][0] + '" y2="' + P[e[1]][1] + '"/>'; });
+            Object.keys(P).forEach(function (k) { var p = P[k]; g += '<circle class="tl-n" cx="' + p[0] + '" cy="' + p[1] + '" r="18"/><text class="tl-v" x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle">' + k + '</text><text class="tv-tag" x="' + (p[0] - 30) + '" y="' + (p[1] + 4) + '" text-anchor="middle">1</text><text class="tv-tag" x="' + p[0] + '" y="' + (p[1] + 34) + '" text-anchor="middle">2</text><text class="tv-tag" x="' + (p[0] + 30) + '" y="' + (p[1] + 4) + '" text-anchor="middle">3</text>'; });
+            g += '<path id="tv-walk" class="tv-walk" d="M312 40 L212 112 L152 188 Q170 228 188 188 L230 150 L272 188 Q290 228 308 188 L248 112 L330 80 L412 112 Q430 160 448 112 L348 40 Q330 18 312 40"/>';
+            g += '<circle class="tv-dot" r="7"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#tv-walk"/></animateMotion></circle>';
+            g += '<text class="tl-v" x="520" y="80" style="font-size:12px">mark 1 → pre:  A B D E C</text><text class="tl-v" x="520" y="120" style="font-size:12px">mark 2 → in:   D B E A C</text><text class="tl-v" x="520" y="160" style="font-size:12px">mark 3 → post: D E B C A</text>';
+            $("tv-hero").innerHTML += g;
+            if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { var am = $("tv-hero").querySelector("animateMotion"); if (am) am.parentNode.removeChild(am); }
+          })();
+
+          var PRE = [
+            ["Small: A(B(D,E),C(,F))", "A(B(D,E),C(,F))"],
+            ["Notes' tree a…l", "a(b(d,e(k(l))),c(f(,g(h,i)),j))"],
+            ["GATE 1996: a(b(c(g),d),e(f))", "a(b(c(g),d),e(f))"],
+            ["GATE 2016 RPN expression tree", "-(^(-(*(3,4),5),2),+(*(6,7),1))"],
+            ["GATE 2014 general tree (inorder)", "P(Q(S),R(T,U(W),V))"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("tv-pre").appendChild(o); });
+          var kind = "pre", A = null, st;
+          function load() {
+            $("tv-err").textContent = "";
+            try {
+              var txt = $("tv-in").value, bin = true, root;
+              try { root = T.parse(txt, true); } catch (e) { if (/at most 2/.test(e.message)) { root = T.parse(txt, false); bin = false; } else throw e; }
+              if (!bin && (kind === "new")) throw new Error("New-order is defined for binary trees — this tree has a node with 3+ children");
+              A = { root: root, bin: bin, ev: events(T, root, kind) };
+              var all = ["pre", "in", "post", "level"].map(function (k) { var e = events(T, root, k); return "<b>" + { pre: "Pre", in: "In", post: "Post", level: "Level" }[k] + ":</b> " + e[e.length - 1].out.map(function (n) { return esc(n.v); }).join(" "); });
+              $("tv-all").innerHTML = all.join("<br>");
+            } catch (e) { A = null; $("tv-err").textContent = "✗ " + e.message; $("tv-all").innerHTML = ""; }
+            st.reset();
+          }
+          function render(k) {
+            if (!A) { $("tv-svg").innerHTML = ""; $("tv-ds").innerHTML = ""; $("tv-out").innerHTML = ""; $("tv-log").innerHTML = "Fix the tree, then press <b>Load</b>."; return; }
+            var e = A.ev[k], cls = {}, sub = {};
+            e.out.forEach(function (n) { cls[n.id] = "done"; });
+            if (kind !== "level") e.ds.forEach(function (n) { if (!cls[n.id]) cls[n.id] = "stack"; });
+            if (e.cur) cls[e.cur.id] = "cur";
+            Object.keys(e.pos).forEach(function (id) { sub[id] = e.pos[id]; });
+            T.draw($("tv-svg"), A.root, { binary: A.bin, cls: cls, sub: sub });
+            var cells = e.ds.map(function (n) { return '<span class="c">' + esc(n.v) + "</span>"; }).join("");
+            $("tv-ds").innerHTML = "<b>" + (kind === "level" ? "Queue (front → back):" : "Call stack (root → current):") + "</b>" + (cells || '<span class="none">empty</span>');
+            $("tv-out").innerHTML = "<b>Output:</b>" + (e.out.length ? e.out.map(function (n) { return '<span class="o">' + esc(n.v) + "</span>"; }).join("") : '<span class="none">—</span>');
+            $("tv-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st = new CS.Stepper($("tv-step"), { total: function () { return A ? A.ev.length - 1 : 0; }, render: render, speed: 800 });
+          [].forEach.call(document.querySelectorAll(".tv-tabs button"), function (b) { b.addEventListener("click", function () { kind = b.getAttribute("data-k"); [].forEach.call(document.querySelectorAll(".tv-tabs button"), function (x) { x.setAttribute("aria-pressed", x === b); }); load(); }); });
+          $("tv-pre").addEventListener("change", function () { $("tv-in").value = PRE[+this.value][1]; load(); });
+          $("tv-go").addEventListener("click", load);
+          $("tv-in").addEventListener("keydown", function (e) { if (e.key === "Enter") load(); });
+          $("tv-in").value = PRE[0][1]; load();
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

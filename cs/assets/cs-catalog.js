@@ -654,8 +654,8 @@ window.CSCatalog = {
    "subject": "ds",
    "slug": "tree-traversals",
    "title": "Tree Traversals",
-   "summary": "",
-   "built": false
+   "summary": "Pre/in/post-order as three touches of one walk, level order with a queue, New-order; call stack and output step by step on your tree; 8 GATE PYQs.",
+   "built": true
   },
   {
    "subject": "ds",
