@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Programming — Algorithms | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Dynamic programming made visual: watch plain recursion recompute Fibonacci again and again, switch on memoization and see the calls collapse, then fill subset-sum, 0/1 knapsack and coin-change tables cell by cell — with the GATE questions." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/algo/dynamic-programming-intro.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Dynamic Programming — Algorithms | Learn Visually" />
+    <meta property="og:description" content="Dynamic programming made visual: watch plain recursion recompute Fibonacci again and again, switch on memoization and see the calls collapse, then fill subset-sum, 0/1 knapsack and coin-change tables cell by cell — with the GATE questions." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/algo/dynamic-programming-intro.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dynamic Programming — Algorithms | Learn Visually" />
+    <meta name="twitter:description" content="Dynamic programming made visual: watch plain recursion recompute Fibonacci again and again, switch on memoization and see the calls collapse, then fill subset-sum, 0/1 knapsack and coin-change tables cell by cell — with the GATE questions." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217x1"></script>
+    <script defer src="../../cs/data/pyq/algo/dynamic-programming-intro.js?v=20261217a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .dp-n { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+      .dp-n.rep { fill: var(--warm-soft); stroke: var(--warm); stroke-width: 2.6; }
+      .dp-n.hit { fill: color-mix(in srgb, var(--ok) 22%, var(--surface)); stroke: var(--ok); stroke-width: 2.6; stroke-dasharray: 4 3; }
+      .dp-n.cur { stroke: var(--danger); stroke-width: 3.4; }
+      .dp-n.wait { fill: var(--surface); stroke: var(--line-strong); }
+      .dp-n.ghost { fill: none; stroke: var(--line); stroke-dasharray: 3 4; }
+      .dp-e { stroke: var(--line-strong); stroke-width: 1.5; }
+      .dp-e.ghost { stroke: var(--line); stroke-dasharray: 3 4; }
+      .dp-l { font: 700 12px var(--mono); }
+      .dp-v { font: 600 11px var(--mono); }
+      .dp-memo rect { fill: var(--surface-sunk); stroke: var(--line-strong); }
+      .dp-memo rect.on { fill: color-mix(in srgb, var(--ok) 22%, var(--surface)); stroke: var(--ok); }
+      .dp-hero-rep { animation: dpGlow 2.4s ease-in-out infinite; }
+      .dp-hero-cell { opacity: 0; animation: dpIn .4s ease forwards; }
+      @keyframes dpGlow { 0%, 100% { stroke-width: 2.6; } 50% { stroke-width: 5; } }
+      @keyframes dpIn { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .dp-hero-rep { animation: none; } .dp-hero-cell { animation: none; opacity: 1; } }
+      .dp-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .dp-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .dp-row select, .dp-row input[type="text"], .dp-row input[type="number"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .dp-row label[hidden] { display: none; }
+      .dp-row label.grow { flex: 1 1 260px; } .dp-row label.grow select { flex: 1 1 200px; }
+      .dp-row input[type="number"] { width: 5em; }
+      .dp-row input[type="text"] { width: 13em; }
+      .dp-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .dp-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .dp-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .dp-box svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+      .dp-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+      .dp-stats div { border: 1px solid var(--line); border-radius: 12px; padding: 6px 14px; text-align: center; background: var(--surface); min-width: 90px; }
+      .dp-stats b { display: block; font: 700 1.3rem var(--mono); } .dp-stats small { color: var(--muted); }
+      table.dp-t { border-collapse: separate; border-spacing: 3px; margin: 0 auto; font: 600 .9rem var(--mono); }
+      table.dp-t th { color: var(--muted); font-weight: 700; padding: 3px 6px; white-space: nowrap; }
+      table.dp-t td { min-width: 2.1em; text-align: center; padding: 5px 3px; border-radius: 6px; background: var(--surface-sunk); border: 1px solid transparent; }
+      table.dp-t td.empty { color: transparent; }
+      table.dp-t td.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+      table.dp-t td.src { border-color: var(--warm); background: var(--warm-soft); }
+      table.dp-t td.yes { color: var(--ok); }
+      table.dp-t td.path { background: color-mix(in srgb, var(--ok) 26%, var(--surface)); }
+      table.dp-t td.ans { border-color: var(--ok); }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="algo" data-cs-slug="dynamic-programming-intro">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Algorithms · Topic 10</div>
+        <h1>Dynamic Programming: Solve Each Small Problem Once</h1>
+        <p class="page-lead">When a big problem keeps asking the same small questions again and again, write each answer down the first time and just look it up after that. That single habit turns hours of work into milliseconds.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine a maths teacher checking homework</h2>
+            <div class="cs-story">
+              <p>Ravi's teacher gives 40 sums. Sum 12 needs the answer of sum 7, sum 18 needs sums 7 and 12, sum 25 needs sum 18… A student who never writes anything down solves sum 7 again every single time it is needed — and runs out of time.</p>
+              <p>Ravi keeps a small "answers" box on the last page of his notebook. The first time he solves sum 7, he writes its answer there. Next time, he copies it in one second. Same sums, same rules — but each one is solved <b>once</b>. That box is <b>dynamic programming</b>.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <svg id="dp-hero" viewBox="0 0 680 270" role="img" aria-labelledby="dp-hero-t">
+                <title id="dp-hero-t">The recursion tree of F(5): F(3) appears twice and F(2) three times (orange). On the right, a memo table F0 to F5 is filled once, and every repeat becomes a single lookup.</title>
+              </svg>
+              <figcaption>Plain recursion for F(5) makes <b>15 calls</b>; the orange nodes are the same questions asked again. A table with one box per subproblem needs only <b>6 answers</b> (F0 … F5). For F(30): 2,692,537 calls versus 31 boxes.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-fib">
+            <h2>Lab 1 — Recursion vs memoization</h2>
+            <p>Pick n and step through the calls of <code>F(n) = F(n−1) + F(n−2)</code>, with F(0) = 0 and F(1) = 1. Red ring = the call running now; orange = a call whose answer was already worked out somewhere else (wasted work); green dashed = a memo lookup (answered from the table, no further calls). Turn memoization on and compare the call counts.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="dp-row">
+                <label>n <input type="number" id="fib-n" min="1" max="30" value="5" /></label>
+                <label><input type="checkbox" id="fib-memo" /> memoization (store answers)</label>
+                <button type="button" id="fib-go" class="primary">Load</button>
+              </div>
+              <p class="dp-err" id="fib-err" aria-live="polite"></p>
+              <div id="fib-step"></div>
+              <div class="dp-box"><svg id="fib-svg" viewBox="0 0 680 300" role="img" aria-label="Recursion tree of the calls made so far, with the memo table"></svg></div>
+              <div class="dp-stats" id="fib-stats"></div>
+              <div class="cs-log" id="fib-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="lab-table">
+            <h2>Lab 2 — Fill a DP table cell by cell</h2>
+            <p>Row i allows the first i items; column j is the target (sum, capacity or amount). Each step fills one cell from cells already filled — the orange cells are the ones it reads. At the end, the green path traces back which items were used. Edit the numbers and press Load.</p>
+            <div class="cs-lab" id="lab2">
+              <div class="dp-row">
+                <label class="grow">Problem <select id="tb-mode">
+                  <option value="subset">Subset sum (true / false)</option>
+                  <option value="knap">0/1 knapsack (max value)</option>
+                  <option value="coin">Coin change (number of ways, coins reusable)</option>
+                </select></label>
+              </div>
+              <div class="dp-row">
+                <label><span id="tb-alab">Numbers</span> <input type="text" id="tb-a" spellcheck="false" /></label>
+                <label id="tb-vwrap">Values <input type="text" id="tb-v" spellcheck="false" /></label>
+                <label><span id="tb-wlab">Target W</span> <input type="number" id="tb-w" min="1" max="30" /></label>
+                <button type="button" id="tb-go" class="primary">Load</button>
+              </div>
+              <p class="dp-err" id="tb-err" aria-live="polite"></p>
+              <div id="tb-step"></div>
+              <div class="dp-box cs-scroll"><div id="tb-table"></div></div>
+              <div class="dp-stats" id="tb-stats"></div>
+              <div class="cs-log" id="tb-log" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · Divide &amp; conquer vs DP</h3><p>Divide and conquer splits into <i>independent</i> parts (merge sort's two halves never share work). DP is for parts that <i>share</i> smaller parts — plain recursion would solve them again and again.</p></div>
+              <div class="cs-idea"><h3>2 · Overlapping subproblems</h3><p>The same small question appears many times. In F(5), F(2) is computed 3 times; in F(30), millions of times. Storing it once removes the repeats.</p></div>
+              <div class="cs-idea"><h3>3 · Optimal substructure</h3><p>The best answer is built from best answers of smaller pieces. Shortest path A→C through B uses the shortest A→B and B→C. Without this property, a table of small answers does not help.</p></div>
+              <div class="cs-idea"><h3>4 · The four steps</h3><p>(1) Describe what an optimal solution looks like. (2) Write a recurrence for its value. (3) Compute the values, usually bottom-up in a table. (4) Rebuild the solution itself from stored choices.</p></div>
+              <div class="cs-idea"><h3>5 · Memoization vs tabulation</h3><p><b>Top-down</b>: keep the recursion, add a cache (Lab 1). <b>Bottom-up</b>: fill a table with loops from the smallest cases up (Lab 2). Same answers; the fill order only has to respect the dependencies.</p></div>
+              <div class="cs-idea"><h3>6 · Cost = cells × work per cell</h3><p>Fibonacci: n cells, O(1) each → O(n). Subset sum / knapsack: n·W cells → O(nW). LCS: O(mn). Matrix chain: n² cells × O(n) choices → O(n³).</p></div>
+              <div class="cs-idea"><h3>7 · DP vs greedy</h3><p>Greedy makes one choice and never looks back (fast, but only correct for some problems). DP looks at every choice for every subproblem — slower than greedy, far faster than trying everything.</p></div>
+            </div>
+
+            <h3 style="margin-top:26px">Worked example — from the notes</h3>
+            <div class="cs-story">
+              <p>F(5) by plain recursion: F(5) calls F(4) and F(3); F(4) calls F(3) and F(2); … Counting every call gives <b>15 calls</b>, and F(2) alone is computed <b>3 times</b>. In general plain recursion makes 2·F(n+1) − 1 calls — exponential.</p>
+              <p>With DP each F(i) is computed once and stored: F(0) … F(5) = 0, 1, 1, 2, 3, <b>5</b>. For F(30) that is 31 table entries instead of 2,692,537 calls. Load n = 5 in Lab 1, then tick memoization: 15 calls drop to 9 calls (6 real computations plus 3 lookups).</p>
+            </div>
+
+            <h3 style="margin-top:26px">Where you meet DP in this syllabus</h3>
+            <div class="cs-scroll">
+              <table class="cs-table">
+                <tr><th>Problem</th><th>Table cell means</th><th>Time</th></tr>
+                <tr><td>Fibonacci</td><td>F(i)</td><td>O(n)</td></tr>
+                <tr><td>Subset sum / 0-1 knapsack</td><td>best using first i items with limit j</td><td>O(nW) (pseudo-polynomial)</td></tr>
+                <tr><td>Longest common subsequence</td><td>LCS of prefixes X[1..i], Y[1..j]</td><td>O(mn)</td></tr>
+                <tr><td>Matrix chain multiplication</td><td>cheapest cost of A<sub>i</sub>…A<sub>j</sub></td><td>O(n³)</td></tr>
+                <tr><td>Floyd–Warshall</td><td>shortest i→j using stops 1..k</td><td>O(n³)</td></tr>
+                <tr><td>Bellman–Ford</td><td>shortest path with ≤ k edges</td><td>O(VE)</td></tr>
+                <tr><td>Longest increasing subsequence</td><td>longest run starting/ending at i</td><td>O(n²)</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>Many problems have an astronomical number of possible answers (2ⁿ subsets, n! orders) but only a few distinct sub-questions. Storing the sub-answers turns "try everything" into "fill a table".</div>
+              <div><b>Practical use</b>Autocorrect and spell-check (edit distance), <code>diff</code> and git merges (LCS), DNA alignment, route planning, budgeting with limited money (knapsack), speech recognition (Viterbi), breaking a paragraph into nice lines.</div>
+              <div><b>In a real system</b>Python's <code>functools.lru_cache</code> is memoization in one line. TeX breaks paragraphs with a DP (Knuth–Plass). PostgreSQL and the classic System R optimizer choose the join order with DP over subsets of tables. RIP routers run a distributed Bellman–Ford, a DP.</div>
+            </div>
+            <pre class="term" style="margin-top:12px;overflow-x:auto"><code>$ python3 -c "
+from functools import lru_cache
+@lru_cache(None)
+def F(n): return n if n &lt; 2 else F(n-1) + F(n-2)
+print(F(90))"      # instant; without the cache it would run for centuries</code></pre>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>"DP = recursion."</b> Plain recursion with overlapping calls is the <i>problem</i>; DP is recursion <i>plus</i> stored answers (or a bottom-up table).</li>
+              <li><b>Using DP where parts don't overlap.</b> Merge sort's halves share nothing — a memo table would only waste memory. That is divide and conquer.</li>
+              <li><b>Only one step of "the four steps".</b> The notebook listed only "characterize the structure"; the full list is structure → recurrence → compute bottom-up → rebuild the solution.</li>
+              <li><b>Wrong fill order.</b> A cell may be computed only after every cell it reads. Row by row and diagonal by diagonal can both be right (GATE 2026) — check the dependencies, not the habit.</li>
+              <li><b>Subset sum: reading the same row.</b> X[i][j − a<sub>i</sub>] lets a<sub>i</sub> be used again (coin change). For "each number once" read X[i−1][j − a<sub>i</sub>] (GATE 2008).</li>
+              <li><b>"O(nW) is polynomial."</b> W is a number, not an input length; O(nW) is <i>pseudo-polynomial</i>. Subset sum and knapsack are still NP-complete.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>DP = overlapping subproblems + optimal substructure; solve each subproblem once and store it.</li>
+              <li>Top-down memoization or bottom-up tabulation — same answers.</li>
+              <li>Four steps: structure → recurrence → compute (table) → rebuild solution.</li>
+              <li>Plain Fibonacci: 2·F(n+1) − 1 calls (F(5): 15); DP: n + 1 values.</li>
+              <li>Time = number of cells × work per cell (O(nW), O(mn), O(n³)).</li>
+              <li>Subset sum: X[i][j] = X[i−1][j] ∨ X[i−1][j − a<sub>i</sub>]; answer X[n][W].</li>
+              <li>DP examples: LCS, matrix chain, knapsack, Floyd–Warshall, Bellman–Ford, LIS.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice (from the notes)","q":"How many calls does plain recursive Fibonacci make to compute F(5), counting the first call (F(0) = 0, F(1) = 1)?","options":["5","9","15","32"],"answer":2,"solution":["calls(n) = 1 + calls(n−1) + calls(n−2) with calls(0) = calls(1) = 1: 1, 1, 3, 5, 9, <b>15</b>.","This equals 2·F(n+1) − 1 = 2·8 − 1 = 15. F(2) alone is computed 3 times."]},
+ {"exam":"Practice","label":"Practice (from the notes)","q":"Which two properties must a problem have for dynamic programming to pay off?","options":["Independent subproblems and a greedy choice","Overlapping subproblems and optimal substructure","A sorted input and a divide step","Only a recursive definition"],"answer":1,"solution":["Overlapping subproblems — the same sub-question repeats, so storing it saves work.","Optimal substructure — an optimal answer is made of optimal answers to smaller pieces, so the stored answers can be combined."]},
+ {"exam":"Practice","label":"Practice","q":"Coins of ₹1, ₹2 and ₹5 can be used any number of times. In how many ways can you pay exactly ₹10 (order does not matter)?","nat":[10,10],"solution":["W[j] = number of ways to make j. Add coins one type at a time: W[j] += W[j − c].","After ₹1: all 1s. After ₹2: W[10] = 6. After ₹5: W[10] = 6 + W[5] = 6 + 4 = <b>10</b>. (Load the coin-change example in Lab 2.)"]},
+ {"exam":"Practice","label":"Practice","q":"0/1 knapsack, capacity 7: items (weight, value) = (1, 1), (3, 4), (4, 5), (5, 7). What is the maximum total value?","nat":[9,9],"solution":["K[i][j] = max(K[i−1][j], K[i−1][j − w<sub>i</sub>] + v<sub>i</sub>).","Best is items (3, 4) and (4, 5): weight 7, value <b>9</b>. (5, 7) + (1, 1) gives only 8. Load the knapsack example in Lab 2 to see the table."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which technique stores the results of function calls so that the same call is not computed again?","options":["Backtracking","Memoization","Branch and bound","Hashing"],"answer":1,"solution":["Memoization = top-down DP: on a repeated call, return the stored result."]},
+ {"exam":"Practice","label":"Bank SO IT style","q":"Which of these is NOT usually solved with dynamic programming?","options":["Longest common subsequence","Matrix chain multiplication","Merge sort","0/1 knapsack"],"answer":2,"solution":["Merge sort is divide and conquer: its two halves are independent, nothing overlaps.","LCS, matrix chain and 0/1 knapsack are the classic DP problems."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        // ---- Lab 1: Fibonacci call tree ----
+        function fibCalls(n, memo) {
+          var nodes = [], ev = [], cache = {}, leafX = 0, real = 0, hits = 0, firstDone = {};
+          function call(k, parent, depth) {
+            var id = nodes.length, node = { id: id, k: k, parent: parent, depth: depth, kids: [], hit: false, rep: false, val: null };
+            nodes.push(node); if (parent >= 0) nodes[parent].kids.push(id);
+            if (memo && cache[k] != null) {
+              node.hit = true; node.val = cache[k]; hits++; node.x = leafX++;
+              ev.push({ t: "hit", id: id, msg: "F(" + k + ") is already in the memo table = " + cache[k] + " → return it at once, no further calls." });
+              return cache[k];
+            }
+            if (!memo && firstDone[k]) node.rep = true;
+            ev.push({ t: "call", id: id, msg: "Call F(" + k + ")" + (k < 2 ? " — a base case." : " — needs F(" + (k - 1) + ") and F(" + (k - 2) + ") first.") + (node.rep ? " <b>F(" + k + ") was already computed elsewhere — this is repeated work.</b>" : "") });
+            var v;
+            if (k < 2) { v = k; node.x = leafX++; }
+            else {
+              var a = call(k - 1, id, depth + 1), b = call(k - 2, id, depth + 1); v = a + b;
+              var ks = node.kids; node.x = (nodes[ks[0]].x + nodes[ks[ks.length - 1]].x) / 2;
+            }
+            node.val = v; real++; firstDone[k] = true;
+            if (memo) cache[k] = v;
+            ev.push({ t: "ret", id: id, msg: "F(" + k + ") returns " + v + (k >= 2 ? " (= F(" + (k - 1) + ") + F(" + (k - 2) + ") = " + fibv(k - 1) + " + " + fibv(k - 2) + ")" : "") + (memo ? ". Stored in the memo table." : ".") });
+            return v;
+          }
+          var ans = call(n, -1, 0);
+          return { n: n, memo: memo, nodes: nodes, ev: ev, ans: ans, calls: nodes.length, real: real, hits: hits, width: leafX };
+        }
+        function fibv(k) { var a = 0, b = 1; for (var i = 0; i < k; i++) { var t = a + b; a = b; b = t; } return a; }
+        function plainCalls(n) { return 2 * fibv(n + 1) - 1; }
+
+        // ---- Lab 2: tables ----
+        function parseNums(s, what) {
+          var t = String(s).trim(); if (!t) throw new Error("type the " + what);
+          var a = t.split(/[\s,]+/).map(function (x) { if (!/^\d+$/.test(x)) throw new Error(what + ": \"" + x + "\" is not a positive whole number"); return +x; });
+          if (a.some(function (x) { return x < 1; })) throw new Error(what + ": use numbers ≥ 1");
+          return a;
+        }
+        function buildTable(mode, a, v, W) {
+          var n = a.length, T = [], ev = [];
+          if (n > 8) throw new Error("use at most 8 items");
+          if (!(W >= 1 && W <= 30)) throw new Error("the target must be between 1 and 30");
+          if (mode === "knap" && (!v || v.length !== n)) throw new Error("give one value per weight (" + n + " weights, " + (v ? v.length : 0) + " values)");
+          for (var i = 0; i <= n; i++) { T.push([]); for (var j = 0; j <= W; j++) T[i].push(null); }
+          var base = [];
+          for (j = 0; j <= W; j++) T[0][j] = mode === "subset" ? j === 0 : mode === "knap" ? 0 : (j === 0 ? 1 : 0);
+          function snap(o) { o.T = T.map(function (r) { return r.slice(); }); ev.push(o); }
+          var baseMsg = mode === "subset" ? "Row 0 (no numbers allowed): only sum 0 is possible (the empty set) → T, all other sums F." :
+            mode === "knap" ? "Row 0 (no items): value 0 for every capacity." : "Row 0 (no coins): exactly 1 way to pay 0 (pay nothing), 0 ways for any other amount.";
+          snap({ row0: true, msg: baseMsg });
+          for (i = 1; i <= n; i++) for (j = 0; j <= W; j++) {
+            var ai = a[i - 1], src = [[i - 1, j]], m, val;
+            if (mode === "subset") {
+              var skip = T[i - 1][j], take = j >= ai ? T[i - 1][j - ai] : null;
+              if (take !== null) src.push([i - 1, j - ai]);
+              val = skip || take === true;
+              m = "X[" + i + "][" + j + "]: without " + ai + " → X[" + (i - 1) + "][" + j + "] = " + (skip ? "T" : "F") +
+                (take === null ? "; " + ai + " &gt; " + j + " so it cannot be used" : "; with " + ai + " → X[" + (i - 1) + "][" + (j - ai) + "] = " + (take ? "T" : "F")) +
+                " ⇒ <b>" + (val ? "T" : "F") + "</b>" + (val && !skip ? " (sum " + j + " is new: reached by adding " + ai + ")" : "") + ".";
+            } else if (mode === "knap") {
+              var vi = v[i - 1], keep = T[i - 1][j], use = j >= ai ? T[i - 1][j - ai] + vi : null;
+              if (use !== null) src.push([i - 1, j - ai]);
+              val = use !== null && use > keep ? use : keep;
+              m = "K[" + i + "][" + j + "]: skip item " + i + " (w " + ai + ", v " + vi + ") → " + keep +
+                (use === null ? "; it does not fit in capacity " + j : "; take it → K[" + (i - 1) + "][" + (j - ai) + "] + " + vi + " = " + use) +
+                " ⇒ <b>" + val + "</b>.";
+            } else {
+              var no = T[i - 1][j], yes = j >= ai ? T[i][j - ai] : null;
+              if (yes !== null) src.push([i, j - ai]);
+              val = no + (yes || 0);
+              m = "W[" + i + "][" + j + "]: ways without coin " + ai + " → W[" + (i - 1) + "][" + j + "] = " + no +
+                (yes === null ? "; coin " + ai + " is bigger than " + j : "; ways that use at least one " + ai + " → W[" + i + "][" + (j - ai) + "] = " + yes + " (same row: the coin may be used again)") +
+                " ⇒ <b>" + val + "</b>.";
+            }
+            T[i][j] = val;
+            snap({ i: i, j: j, src: src, msg: m });
+          }
+          // trace back
+          var ans = T[n][W], path = [], used = [];
+          if (mode !== "coin" && (mode === "knap" || ans === true)) {
+            var jj = W;
+            for (i = n; i >= 1; i--) {
+              path.push([i, jj]);
+              var same = mode === "subset" ? T[i - 1][jj] === true : T[i - 1][jj] === T[i][jj];
+              if (!same) { used.unshift(i); jj -= a[i - 1]; }
+            }
+            path.push([0, jj]);
+          }
+          var fm;
+          if (mode === "subset") fm = ans ? "X[" + n + "][" + W + "] = T: a subset sums to " + W + ". Tracing back (go up when the cell above is T, else use the number): <b>{" + used.map(function (k) { return a[k - 1]; }).join(", ") + "}</b>." : "X[" + n + "][" + W + "] = F: no subset of these numbers sums to " + W + ".";
+          else if (mode === "knap") fm = "Best value K[" + n + "][" + W + "] = <b>" + ans + "</b>. Trace back (an item is taken where the value changes from the row above): items " + used.map(function (k) { return k + " (w " + a[k - 1] + ", v " + v[k - 1] + ")"; }).join(", ") + " → weight " + used.reduce(function (s, k) { return s + a[k - 1]; }, 0) + ".";
+          else fm = "W[" + n + "][" + W + "] = <b>" + ans + "</b> different ways to pay " + W + " with coins {" + a.join(", ") + "} (each coin reusable, order ignored).";
+          fm += " " + (n * (W + 1)) + " cells filled, O(1) work each → O(n·W).";
+          snap({ done: true, path: path, used: used, msg: fm });
+          return { mode: mode, a: a, v: v, W: W, n: n, ev: ev, ans: ans, used: used };
+        }
+        // ENGINE END
+        var api = { fibCalls: fibCalls, plainCalls: plainCalls, fibv: fibv, buildTable: buildTable, parseNums: parseNums };
+        if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var esc = CS.esc, $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero: F(5) tree + memo row ----
+          (function () {
+            var R = fibCalls(5, false), g = "", sx = 400 / (R.width - 1), seen = {};
+            function P(nd) { return [30 + nd.x * sx, 30 + nd.depth * 52]; }
+            R.nodes.forEach(function (nd) { if (nd.parent >= 0) { var a = P(R.nodes[nd.parent]), b = P(nd); g += '<line class="dp-e" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>'; } });
+            R.nodes.forEach(function (nd) { var p = P(nd); g += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="15" class="dp-n' + (nd.rep && nd.k >= 2 ? " rep dp-hero-rep" : "") + '"/><text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" class="dp-l">' + nd.k + "</text>"; });
+            g += '<text x="545" y="40" text-anchor="middle" class="dp-l">memo table</text>';
+            for (var k = 0; k <= 5; k++) {
+              var y = 56 + k * 32;
+              g += '<g class="dp-memo dp-hero-cell" style="animation-delay:' + (0.4 + k * 0.35) + 's"><rect class="on" x="495" y="' + y + '" width="100" height="26" rx="6"/><text x="545" y="' + (y + 18) + '" text-anchor="middle" class="dp-l">F' + k + " = " + fibv(k) + "</text></g>";
+            }
+            g += '<text x="230" y="262" text-anchor="middle" class="dp-v">15 calls · orange = asked again</text><text x="545" y="262" text-anchor="middle" class="dp-v">6 answers, each once</text>';
+            $("dp-hero").innerHTML += g;
+          })();
+
+          // ---- Lab 1 ----
+          var F = null, st1;
+          function loadFib() {
+            $("fib-err").textContent = "";
+            var n = Math.round(+$("fib-n").value), memo = $("fib-memo").checked;
+            if (!(n >= 1 && n <= 30)) { F = null; $("fib-err").textContent = "✗ choose n between 1 and 30"; st1.reset(); return; }
+            if (!memo && n > 8) { F = { big: true, n: n }; $("fib-err").textContent = ""; st1.reset(); return; }
+            F = fibCalls(n, memo); st1.reset();
+          }
+          function renderFib(k) {
+            if (!F) { $("fib-svg").innerHTML = ""; $("fib-stats").innerHTML = ""; $("fib-log").innerHTML = "Choose n, then press <b>Load</b>."; return; }
+            if (F.big) {
+              $("fib-svg").innerHTML = '<text x="340" y="130" text-anchor="middle" class="dp-l">Too many calls to draw: ' + plainCalls(F.n).toLocaleString("en-IN") + ' calls for F(' + F.n + ')</text><text x="340" y="160" text-anchor="middle" class="dp-v">Tick memoization to see the same answer with only ' + (2 * F.n - 1) + ' calls.</text>';
+              $("fib-stats").innerHTML = '<div><b>' + fibv(F.n).toLocaleString("en-IN") + '</b><small>F(' + F.n + ')</small></div><div><b>' + plainCalls(F.n).toLocaleString("en-IN") + '</b><small>plain calls</small></div><div><b>' + (F.n + 1) + '</b><small>DP table cells</small></div>';
+              $("fib-log").innerHTML = "Plain recursion for n = " + F.n + " makes 2·F(" + (F.n + 1) + ") − 1 = <b>" + plainCalls(F.n).toLocaleString("en-IN") + "</b> calls. The tree is drawn only up to n = 8 without memoization.";
+              return;
+            }
+            var shown = {}, done = {}, cur = -1;
+            for (var q = 0; q < k; q++) { var e = F.ev[q]; shown[e.id] = 1; if (e.t !== "call") done[e.id] = 1; cur = e.id; }
+            var maxDepth = 0; F.nodes.forEach(function (nd) { if (nd.depth > maxDepth) maxDepth = nd.depth; });
+            var memoW = 120, W = 680 - memoW, sx = F.width > 1 ? (W - 50) / (F.width - 1) : 0, sy = Math.min(56, 240 / Math.max(1, maxDepth)), r = F.width > 20 ? 11 : 15;
+            function P(nd) { return [25 + (F.width > 1 ? nd.x * sx : (W - 50) / 2), 24 + nd.depth * sy]; }
+            var g = "";
+            F.nodes.forEach(function (nd) {
+              if (nd.parent < 0) return; var a = P(F.nodes[nd.parent]), b = P(nd);
+              g += '<line class="dp-e' + (shown[nd.id] ? "" : " ghost") + '" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>';
+            });
+            F.nodes.forEach(function (nd) {
+              var p = P(nd), cls = !shown[nd.id] ? " ghost" : nd.hit ? " hit" : nd.rep ? " rep" : done[nd.id] ? "" : " wait";
+              if (nd.id === cur) cls += " cur";
+              g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + r + '" class="dp-n' + cls + '"/>';
+              if (shown[nd.id]) {
+                g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4).toFixed(1) + '" text-anchor="middle" class="dp-l">' + nd.k + "</text>";
+                if (done[nd.id] && r >= 15) g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + r + 12).toFixed(1) + '" text-anchor="middle" class="dp-v">=' + nd.val + "</text>";
+              }
+            });
+            // memo / result column
+            var stored = {}; for (q = 0; q < k; q++) { var e2 = F.ev[q]; if (e2.t === "ret") stored[F.nodes[e2.id].k] = F.nodes[e2.id].val; }
+            g += '<text x="' + (W + memoW / 2) + '" y="18" text-anchor="middle" class="dp-v">' + (F.memo ? "memo table" : "no table (answers forgotten)") + "</text>";
+            var rows = Math.min(F.n + 1, 11), h = Math.min(24, 270 / rows);
+            for (var t = 0; t < rows; t++) {
+              var kk = F.n + 1 > 11 ? Math.round(t * F.n / 10) : t, y = 26 + t * h, on = F.memo && stored[kk] != null;
+              g += '<g class="dp-memo"><rect class="' + (on ? "on" : "") + '" x="' + (W + 10) + '" y="' + y.toFixed(1) + '" width="' + (memoW - 20) + '" height="' + (h - 4).toFixed(1) + '" rx="5"/><text x="' + (W + memoW / 2) + '" y="' + (y + h / 2 + 2).toFixed(1) + '" text-anchor="middle" class="dp-v">F' + kk + (on ? " = " + stored[kk] : "") + "</text></g>";
+            }
+            var H = Math.max(300, 24 + maxDepth * sy + 40);
+            $("fib-svg").setAttribute("viewBox", "0 0 680 " + H.toFixed(0));
+            $("fib-svg").innerHTML = g;
+            var calls = 0, hits = 0, reps = 0; for (q = 0; q < k; q++) { var e3 = F.ev[q]; if (e3.t === "call") { calls++; if (F.nodes[e3.id].rep) reps++; } if (e3.t === "hit") { calls++; hits++; } }
+            $("fib-stats").innerHTML = '<div><b>' + calls + " / " + F.calls + '</b><small>calls so far</small></div><div><b>' + reps + '</b><small>repeated work</small></div><div><b>' + hits + '</b><small>memo lookups</small></div><div><b>' + plainCalls(F.n).toLocaleString("en-IN") + '</b><small>calls without memo</small></div>';
+            if (k === 0) $("fib-log").innerHTML = "Ready: compute F(" + F.n + ")" + (F.memo ? " with a memo table." : " by plain recursion.") + " Press Step or Play.";
+            else if (k === F.ev.length) $("fib-log").innerHTML = "<b>Step " + k + ":</b> " + F.ev[k - 1].msg + "<br>Done: F(" + F.n + ") = <b>" + F.ans + "</b> using <b>" + F.calls + "</b> calls" + (F.memo ? " (" + F.real + " real computations + " + F.hits + " lookups) instead of " + plainCalls(F.n) + "." : ", of which " + F.nodes.filter(function (x) { return x.rep; }).length + " recomputed something already known. Tick memoization to remove them.");
+            else $("fib-log").innerHTML = "<b>Step " + k + ":</b> " + F.ev[k - 1].msg;
+          }
+          st1 = new CS.Stepper($("fib-step"), { total: function () { return F && !F.big ? F.ev.length : 0; }, render: renderFib, speed: 700 });
+          $("fib-go").addEventListener("click", loadFib);
+          $("fib-memo").addEventListener("change", loadFib);
+          $("fib-n").addEventListener("keydown", function (ev) { if (ev.key === "Enter") loadFib(); });
+          loadFib();
+
+          // ---- Lab 2 ----
+          var PRE = {
+            subset: { a: "3 4 5 2", v: "", W: 9 },
+            knap: { a: "1 3 4 5", v: "1 4 5 7", W: 7 },
+            coin: { a: "1 2 5", v: "", W: 10 }
+          };
+          var B = null, st2;
+          function setMode(m) {
+            $("tb-a").value = PRE[m].a; $("tb-v").value = PRE[m].v; $("tb-w").value = PRE[m].W;
+            $("tb-vwrap").hidden = m !== "knap";
+            $("tb-alab").textContent = m === "subset" ? "Numbers" : m === "knap" ? "Weights" : "Coins";
+            $("tb-wlab").textContent = m === "subset" ? "Target sum W" : m === "knap" ? "Capacity W" : "Amount";
+            loadTable();
+          }
+          function loadTable() {
+            $("tb-err").textContent = "";
+            var m = $("tb-mode").value;
+            try {
+              var a = parseNums($("tb-a").value, m === "knap" ? "weights" : m === "coin" ? "coins" : "numbers");
+              var v = m === "knap" ? parseNums($("tb-v").value, "values") : null;
+              B = buildTable(m, a, v, Math.round(+$("tb-w").value));
+            } catch (e) { B = null; $("tb-err").textContent = "✗ " + e.message; }
+            st2.reset();
+          }
+          function cellTxt(x) { return x === null ? "·" : x === true ? "T" : x === false ? "F" : String(x); }
+          function renderTable(k) {
+            if (!B) { $("tb-table").innerHTML = ""; $("tb-stats").innerHTML = ""; $("tb-log").innerHTML = "Fix the inputs above, then press <b>Load</b>."; return; }
+            var e = B.ev[k], T = e.T, L = B.mode === "subset" ? "X" : B.mode === "knap" ? "K" : "W";
+            var srcSet = {}, pathSet = {};
+            (e.src || []).forEach(function (s) { srcSet[s[0] + "-" + s[1]] = 1; });
+            (e.path || []).forEach(function (s) { pathSet[s[0] + "-" + s[1]] = 1; });
+            var h = '<table class="dp-t"><tr><th>' + L + "[i][j]</th>";
+            for (var j = 0; j <= B.W; j++) h += "<th>" + j + "</th>";
+            h += "</tr>";
+            for (var i = 0; i <= B.n; i++) {
+              var lab = i === 0 ? "0: none" : i + ": " + (B.mode === "knap" ? "w" + B.a[i - 1] + " v" + B.v[i - 1] : B.mode === "coin" ? "coin " + B.a[i - 1] : B.a[i - 1]);
+              h += "<tr><th>" + esc(lab) + "</th>";
+              for (j = 0; j <= B.W; j++) {
+                var c = [], x = T[i][j], key = i + "-" + j;
+                if (x === null) c.push("empty");
+                if (x === true) c.push("yes");
+                if (e.i === i && e.j === j) c.push("cur");
+                if (srcSet[key]) c.push("src");
+                if (pathSet[key]) c.push("path");
+                if (e.done && i === B.n && j === B.W) c.push("ans");
+                h += '<td class="' + c.join(" ") + '">' + cellTxt(x) + "</td>";
+              }
+              h += "</tr>";
+            }
+            $("tb-table").innerHTML = h + "</table>";
+            var filled = 0; T.forEach(function (r, ri) { if (ri) r.forEach(function (x) { if (x !== null) filled++; }); });
+            $("tb-stats").innerHTML = '<div><b>' + filled + " / " + B.n * (B.W + 1) + '</b><small>cells filled</small></div><div><b>' + Math.pow(2, B.n) + '</b><small>subsets brute force</small></div><div><b>' + (e.done ? cellTxt(B.ans) : "…") + '</b><small>answer ' + L + "[" + B.n + "][" + B.W + "]</small></div>";
+            $("tb-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st2 = new CS.Stepper($("tb-step"), { total: function () { return B ? B.ev.length - 1 : 0; }, render: renderTable, speed: 500 });
+          $("tb-mode").addEventListener("change", function () { setMode(this.value); });
+          $("tb-go").addEventListener("click", loadTable);
+          setMode("subset");
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>

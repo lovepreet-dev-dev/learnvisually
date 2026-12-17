@@ -581,8 +581,8 @@ window.CSCatalog = {
    "subject": "algo",
    "slug": "dynamic-programming-intro",
    "title": "Dynamic Programming",
-   "summary": "",
-   "built": false
+   "summary": "Watch plain recursion repeat Fibonacci calls, switch on memoization, then fill subset-sum, knapsack and coin-change tables cell by cell.",
+   "built": true
   },
   {
    "subject": "algo",
