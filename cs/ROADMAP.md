@@ -103,7 +103,7 @@ Statuses: `[ ]` todo · `[~] note` in progress · `[x] (commit)` done. Source = 
 - [x] ds/expression-trees — Expression Trees (ds1) (18c0001)
 - [x] ds/bst-operations — BST Search, Insert & Delete (ds1)
 - [x] ds/bst-counting — Counting BSTs & Search Paths (ds1)
-- [ ] ds/arrays-address-calculation — Arrays & Address Calculation (syllabus, GATE PYQs)
+- [x] ds/arrays-address-calculation — Arrays & Address Calculation (syllabus, GATE PYQs) (R18)
 - [ ] ds/stacks-queues — Stacks & Queues (syllabus, GATE PYQs)
 - [ ] ds/linked-lists — Linked Lists (syllabus, GATE PYQs)
 - [ ] ds/heaps-priority-queues — Heaps & Priority Queues (syllabus, GATE PYQs)

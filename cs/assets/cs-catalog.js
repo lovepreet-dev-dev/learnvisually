@@ -853,7 +853,7 @@ window.CSCatalog = {
    "summary": "",
    "built": false
   },
-  {"subject": "ds", "slug": "arrays-address-calculation", "title": "Arrays & Address Calculation", "summary": "", "built": false},
+  {"subject": "ds", "slug": "arrays-address-calculation", "title": "Arrays & Address Calculation", "summary": "Row-major vs column-major, n-D strides and lower-triangular storage: step-through address calculator + 18 GATE PYQs on arrays and pointer arithmetic.", "built": true},
   {"subject": "ds", "slug": "stacks-queues", "title": "Stacks & Queues", "summary": "", "built": false},
   {"subject": "ds", "slug": "linked-lists", "title": "Linked Lists", "summary": "", "built": false},
   {"subject": "ds", "slug": "heaps-priority-queues", "title": "Heaps & Priority Queues", "summary": "", "built": false},

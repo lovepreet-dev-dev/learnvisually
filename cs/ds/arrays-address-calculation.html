@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arrays &amp; Address Calculation — Data Structures | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Where does A[i][j] live in memory? Step through row-major and column-major address formulas for 1-D, 2-D, 3-D and lower-triangular arrays with your own bounds, base address and element size — plus every GATE question on arrays and pointer arithmetic." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/cs/ds/arrays-address-calculation.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Arrays &amp; Address Calculation — Data Structures | Learn Visually" />
+    <meta property="og:description" content="Where does A[i][j] live in memory? Step through row-major and column-major address formulas for 1-D, 2-D, 3-D and lower-triangular arrays with your own bounds, base address and element size — plus every GATE question on arrays and pointer arithmetic." />
+    <meta property="og:url" content="https://www.learnvisually.fun/cs/ds/arrays-address-calculation.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Arrays &amp; Address Calculation — Data Structures | Learn Visually" />
+    <meta name="twitter:description" content="Where does A[i][j] live in memory? Step through row-major and column-major address formulas for 1-D, 2-D, 3-D and lower-triangular arrays with your own bounds, base address and element size — plus every GATE question on arrays and pointer arithmetic." />
+    <!-- meta:end -->
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <script defer src="../../assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="../../assets/adsense.js?v=20260827120000"></script>
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261218a"></script>
+    <script defer src="../../cs/data/pyq/ds/arrays-address-calculation.js?v=20261218a"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261217a"></script>
+    <style>
+      .cs-figure svg text, .cs-lab svg text { fill: var(--ink); font-family: var(--body); }
+      .ad-cell { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+      .ad-cell.skip { fill: var(--accent-soft); stroke: var(--accent); }
+      .ad-cell.target { fill: color-mix(in srgb, var(--warm) 40%, var(--surface)); stroke: var(--warm); stroke-width: 3; }
+      .ad-cell.zero { fill: color-mix(in srgb, var(--line) 55%, transparent); stroke: var(--line); stroke-dasharray: 3 3; }
+      .ad-num { font: 600 10px var(--mono); fill: var(--muted) !important; }
+      .ad-lab { font: 700 11px var(--mono); fill: var(--muted) !important; }
+      .ad-big { font: 700 13px var(--mono); }
+      .ad-bar { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5; }
+      .ad-seg0 { fill: var(--accent); opacity: .75; } .ad-seg1 { fill: var(--ok); opacity: .7; } .ad-seg2 { fill: var(--warm); opacity: .7; }
+      .ad-mark { stroke: var(--danger); stroke-width: 3; }
+      .ad-r0 { fill: var(--accent-soft); stroke: var(--accent); } .ad-r1 { fill: color-mix(in srgb, var(--ok) 28%, var(--surface)); stroke: var(--ok); } .ad-r2 { fill: color-mix(in srgb, var(--warm) 30%, var(--surface)); stroke: var(--warm); }
+      .ad-fly { animation: adFly .5s ease both; }
+      @keyframes adFly { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) { .ad-fly { animation: none; } }
+      .ad-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+      .ad-row label { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: 100%; }
+      .ad-row label.grow { flex: 1 1 240px; } .ad-row label.grow select, .ad-row label.grow input { flex: 1 1 160px; }
+      .ad-row select, .ad-row input[type="text"] { min-width: 0; max-width: 100%; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: .95rem var(--mono); }
+      .ad-row input.num { width: 6em; }
+      #ad-order, #ad-lay { min-width: 11.5em; }
+      .ad-row button { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; }
+      .ad-row button.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+      .ad-err { color: var(--danger); font-weight: 600; min-height: 1.2em; margin: 4px 0; }
+      .ad-box { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 8px; overflow-x: auto; margin: 10px 0; }
+      .ad-box svg { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; }
+      .ad-out { font: 600 .95rem var(--mono); overflow-wrap: anywhere; line-height: 1.8; }
+      .pyq-card { min-width: 0; } .pyq-q pre { overflow-x: auto; max-width: 100%; }
+      .cs-main code { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body data-cs-root="../../" data-cs-subject="ds" data-cs-slug="arrays-address-calculation">
+    <div class="site-shell">
+      <section class="page-hero">
+        <div class="eyebrow">Data Structures · Topic 8</div>
+        <h1>Arrays &amp; Address Calculation</h1>
+        <p class="page-lead">Memory is one long line of numbered boxes, but we write <code>A[i][j]</code> as if it were a table. One small formula turns the table position into a box number — learn it once, and every "find the address" question becomes two multiplications and an addition.</p>
+        <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+      </section>
+
+      <div class="cs-layout">
+        <main class="cs-main">
+          <section id="imagine">
+            <h2>Imagine finding your seat in a cinema</h2>
+            <div class="cs-story">
+              <p>Priya's ticket says <b>Row F, Seat 7</b> in a hall with 20 seats in every row. The usher doesn't walk past every seat counting; he thinks: rows A–E are full rows before F, that's 5 × 20 = 100 seats, then 6 more seats in row F — Priya's seat is the <b>107th</b> seat of the hall.</p>
+              <p>A computer does exactly this for <code>A[i][j]</code>. RAM has no rows — only box 0, box 1, box 2 … So the program counts "full rows before me" and "seats before me in my row", multiplies by the size of one box, and adds where the hall starts. That count is the address.</p>
+            </div>
+          </section>
+
+          <section id="picture">
+            <h2>The whole idea in one picture</h2>
+            <figure class="cs-figure">
+              <div class="ad-box" style="margin:0"><svg id="ad-hero" viewBox="0 0 640 210" role="img" aria-labelledby="ad-hero-t"><title id="ad-hero-t">A 3 by 4 table is laid into memory one row after another: row 0 first, then row 1, then row 2.</title></svg></div>
+              <figcaption>Row-major order (C, C++, Java, Python/NumPy): the table is cut into rows and the rows are laid end to end. Element [i][j] lands at position i × (columns) + j.</figcaption>
+            </figure>
+          </section>
+
+          <section id="lab-address">
+            <h2>Lab — Where does this element live?</h2>
+            <p>Give the bounds of each dimension (<code>1..10, 1..15</code> Pascal-style, or <code>100, 100</code> for C's <code>[100][100]</code> = 0..99), the element you want, the element size and the base address. Step through: each step skips whole blocks, then the leftover elements, then turns elements into bytes.</p>
+            <div class="cs-lab" id="lab1">
+              <div class="ad-row"><label class="grow">Example <select id="ad-pre"></select></label></div>
+              <div class="ad-row">
+                <label class="grow">Dimensions <input type="text" id="ad-dims" spellcheck="false" /></label>
+                <label>Element <input type="text" class="num" id="ad-idx" spellcheck="false" /></label>
+              </div>
+              <div class="ad-row">
+                <label>Size (bytes) <input type="text" class="num" id="ad-size" spellcheck="false" /></label>
+                <label>Base <input type="text" class="num" id="ad-base" spellcheck="false" /></label>
+                <label>Order <select id="ad-order"><option value="row">row-major</option><option value="col">column-major</option></select></label>
+                <label>Layout <select id="ad-lay"><option value="full">full array</option><option value="lower">lower-triangular (2-D)</option></select></label>
+                <button type="button" id="ad-go" class="primary">Calculate</button>
+              </div>
+              <p class="ad-err" id="ad-err" aria-live="polite"></p>
+              <div id="ad-step"></div>
+              <div class="ad-box"><svg id="ad-grid" viewBox="0 0 640 300" role="img" aria-label="The array as a table; skipped elements are shaded"></svg></div>
+              <div class="ad-box"><svg id="ad-mem" viewBox="0 0 640 150" role="img" aria-label="Memory as one line of elements, with the skipped part and the target"></svg></div>
+              <div class="cs-log" id="ad-log" aria-live="polite"></div>
+              <div class="ad-out" id="ad-out"></div>
+            </div>
+          </section>
+
+          <section id="ideas">
+            <h2>The concept, one idea at a time</h2>
+            <div class="cs-cards">
+              <div class="cs-idea"><h3>1 · An array is one block</h3><p>All elements sit next to each other, all the same size. So element k (counting from 0) is at <b>base + k × size</b>. That is why A[k] costs the same time for any k: O(1).</p></div>
+              <div class="cs-idea"><h3>2 · Subtract the lower bound</h3><p>If indexes start at lb (Pascal A[1..n], or A[−5..5]), first count how far you are from the start: k − lb. In C lb = 0, so the formula looks shorter.</p></div>
+              <div class="cs-idea"><h3>3 · Row-major: skip full rows</h3><p>A[lr..ur][lc..uc] has N = uc − lc + 1 columns. Address of A[i][j] = base + size × [ (i − lr) × N + (j − lc) ]. Rows are laid one after another.</p></div>
+              <div class="cs-idea"><h3>4 · Column-major: skip full columns</h3><p>With M = ur − lr + 1 rows: address = base + size × [ (j − lc) × M + (i − lr) ]. Used by Fortran, MATLAB, R and Julia. Note the multiplier is now the number of <b>rows</b>.</p></div>
+              <div class="cs-idea"><h3>5 · More dimensions = more strides</h3><p>For A[p][q][r] in row-major: offset = i·(q·r) + j·r + k. Each index is multiplied by the number of elements one step of it jumps — its <b>stride</b>. The first size p never appears.</p></div>
+              <div class="cs-idea"><h3>6 · Store only what's needed</h3><p>A lower-triangular n × n matrix has n(n + 1)/2 non-zero elements. Row-wise, element (i, j) with i ≥ j (from 0) is at position i(i + 1)/2 + j. Saves almost half the memory.</p></div>
+              <div class="cs-idea"><h3>7 · In C, a[i] is *(a + i)</h3><p>Adding 1 to a pointer moves one <b>element</b>, not one byte. For <code>int a[4][5]</code>, <code>a + 1</code> jumps a whole row of 5 ints, while <code>a[1] + 1</code> moves one int. Pointer minus pointer counts elements.</p></div>
+            </div>
+
+            <div class="cs-scroll" style="margin-top:18px">
+              <table class="cs-table">
+                <thead><tr><th>Array</th><th>Row-major offset (elements)</th><th>Column-major offset (elements)</th></tr></thead>
+                <tbody>
+                  <tr><td>A[lb..ub]</td><td colspan="2">k − lb</td></tr>
+                  <tr><td>A[M rows][N cols], from 0</td><td>i·N + j</td><td>j·M + i</td></tr>
+                  <tr><td>A[p][q][r], from 0</td><td>i·q·r + j·r + k</td><td>k·p·q + j·p + i</td></tr>
+                  <tr><td>Lower-triangular n × n, i ≥ j, from 0</td><td>i(i + 1)/2 + j</td><td>j·n − j(j − 1)/2 + (i − j)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Address = base + offset × element size.</p>
+
+            <h3 style="margin-top:26px">Worked examples</h3>
+            <div class="cs-story">
+              <p><b>GATE 1998</b>: A[1..10][1..15], one location per integer, row-major, base 100. Address of A[i][j] = 100 + 15(i − 1) + (j − 1) = <b>15i + j + 84</b>. The lab's first example prints this formula and checks it on A[5][7] = 166.</p>
+              <p><b>GATE 2014</b>: offsets i·1024 + j·32 + k·4 → element 4 bytes (int), last size 32/4 = 8, middle size 1024/32 = 32 → <code>int X[32][32][8]</code>. Try the third example: strides 1024, 32, 4 bytes.</p>
+            </div>
+          </section>
+
+          <section id="real">
+            <h2>Why it's needed · Practical use · In a real system</h2>
+            <div class="cs-why">
+              <div><b>Why it's needed</b>RAM is one-dimensional. Tables, images, matrices and game boards must be flattened, and the program must find any element in O(1) — the address formula is how.</div>
+              <div><b>Practical use</b>Looping in storage order is much faster because neighbouring elements share a cache line: in C, loop over j inside i, not the other way round. Image editors find pixel (x, y) at (y × width + x) × 4 bytes for RGBA.</div>
+              <div><b>In a real system</b>C compilers (GCC, Clang) turn <code>a[i][j]</code> into a multiply-add, often one x86 <code>lea</code> instruction with a scaled index. NumPy lets you choose <code>order='C'</code> (row-major) or <code>order='F'</code> (column-major, Fortran style); BLAS/LAPACK libraries expect column-major. GPUs store textures in tiles but use the same idea inside each tile.</div>
+            </div>
+          </section>
+
+          <section id="mistakes">
+            <h2>Common mistakes</h2>
+            <ul class="cs-mistakes">
+              <li><b>Forgetting the lower bound.</b> In A[1..10][1..15] the first element is A[1][1], so use (i − 1) and (j − 1), not i and j.</li>
+              <li><b>Multiplying by the wrong size.</b> Row-major multiplies the row index by the number of <b>columns</b>; column-major multiplies the column index by the number of <b>rows</b>.</li>
+              <li><b>Leaving out the element size.</b> The formula gives elements; multiply by bytes per element (int = 4, char = 1, double = 8) before adding the base.</li>
+              <li><b>Thinking a + 1 moves one byte.</b> Pointer arithmetic moves whole elements — and for a 2-D array name, whole rows.</li>
+              <li><b>Counting the number of elements in a range as ub − lb.</b> It is ub − lb + 1 (A[−5..5] has 11 elements).</li>
+              <li><b>Expecting the first dimension in the formula.</b> In row-major order the first size never appears (GATE 2014); in column-major the last size never appears.</li>
+            </ul>
+          </section>
+
+          <section id="recap">
+            <h2>One-minute recap</h2>
+            <ul class="cs-recap">
+              <li>1-D: base + (k − lb) × size.</li>
+              <li>Row-major 2-D: base + [(i − lr) × columns + (j − lc)] × size.</li>
+              <li>Column-major 2-D: base + [(j − lc) × rows + (i − lr)] × size.</li>
+              <li>n-D: sum of (index − lower bound) × stride; stride = product of the sizes of the faster-changing dimensions.</li>
+              <li>Lower-triangular, row-wise from 0: i(i + 1)/2 + j; total n(n + 1)/2 elements.</li>
+              <li>C: a[i] ≡ *(a + i); pointer steps are in elements.</li>
+            </ul>
+          </section>
+
+          <section id="pyq">
+            <h2>Previous year questions</h2>
+            <script type="application/json" class="pyq-data">
+{"questions":[
+ {"exam":"Practice","label":"Practice","q":"A[1..10][1..15] is stored in <b>column-major</b> order, one location per element, from location 100. What is the address of A[5][7]?","options":["164","166","170","174"],"answer":0,"solution":["Column-major: before column 7 come 6 full columns of 10 elements = 60; inside column 7, 4 elements come before row 5.","Address = 100 + 60 + 4 = <b>164</b> (row-major would give 166)."]},
+ {"exam":"Practice","label":"Practice","q":"<code>A[−5..5][0..9]</code> holds 2-byte integers in row-major order from address 500. What is the address of A[0][4]?","options":["554","604","608","612"],"answer":2,"solution":["Each row has 10 elements. Rows −5 … −1 come before row 0: 5 rows = 50 elements, then 4 more.","Offset = 54 elements × 2 bytes = 108 → address = 500 + 108 = <b>608</b>."]},
+ {"exam":"Practice","label":"Practice","q":"A 5 × 5 lower-triangular matrix (indexes 1..5) is stored row by row in a 1-D array starting at position 0. At which position is element (4, 2)?","options":["6","7","8","9"],"answer":1,"solution":["Rows 1, 2, 3 hold 1 + 2 + 3 = 6 elements before row 4.","Inside row 4, element (4, 1) comes first, so (4, 2) is 1 further: position <b>7</b>."]},
+ {"exam":"Practice","label":"Practice","q":"<code>int a[2][3][4]</code> (4-byte int, row-major) starts at address 1000. Where is a[1][2][3]?","options":["1023","1068","1092","1096"],"answer":2,"solution":["Strides: i jumps 3·4 = 12 elements, j jumps 4, k jumps 1.","Offset = 12 + 8 + 3 = 23 elements = 92 bytes → <b>1092</b>. (It is the very last element: 24·4 − 4 = 92.)"]},
+ {"exam":"Practice","label":"Practice","q":"How many elements must be stored for a 10 × 10 lower-triangular matrix if the zeros above the diagonal are not stored?","options":["45","50","55","100"],"answer":2,"solution":["Row r holds r elements: 1 + 2 + … + 10 = 10·11/2 = <b>55</b>."]}
+]}
+            </script>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+        // ENGINE START
+        var NAMES = ["i", "j", "k"];
+        function int(x, what) { x = String(x).trim(); if (!/^-?\d+$/.test(x)) throw new Error(what + ": \"" + x + "\" is not a whole number"); return parseInt(x, 10); }
+        function parseDims(text) {
+          var parts = String(text).replace(/[\[\]]/g, " ").split(/[,;]|\]\s*\[/).map(function (s) { return s.trim(); }).filter(Boolean);
+          if (parts.length < 1 || parts.length > 3) throw new Error("give 1, 2 or 3 dimensions, separated by commas");
+          return parts.map(function (p) {
+            var m = p.match(/^(-?\d+)\s*(?:\.\.|…|:)\s*(-?\d+)$/);
+            if (m) { var lo = +m[1], hi = +m[2]; if (hi < lo) throw new Error(p + ": upper bound is below lower bound"); return { lo: lo, hi: hi }; }
+            var n = int(p, "dimension"); if (n < 1) throw new Error("a dimension size must be at least 1");
+            return { lo: 0, hi: n - 1 };
+          });
+        }
+        function compute(dims, idx, order, layout, size, base) {
+          var n = dims.length, len = dims.map(function (d) { return d.hi - d.lo + 1; });
+          if (idx.length !== n) throw new Error("the element needs " + n + " index" + (n > 1 ? "es" : ""));
+          idx.forEach(function (v, k) { if (v < dims[k].lo || v > dims[k].hi) throw new Error("index " + NAMES[k] + " = " + v + " is outside " + dims[k].lo + ".." + dims[k].hi); });
+          if (size < 1) throw new Error("element size must be at least 1");
+          var total = len.reduce(function (a, b) { return a * b; }, 1), ev = [], cum = 0, segs = [], off, formula = null;
+          if (total > 1e9) throw new Error("that array is too big to draw — use fewer than a billion elements");
+          var dimTxt = dims.map(function (d, k) { return NAMES[k] + " in " + d.lo + ".." + d.hi + " (" + len[k] + ")"; }).join(", ");
+          if (layout === "lower") {
+            if (n !== 2) throw new Error("lower-triangular layout needs exactly 2 dimensions");
+            if (len[0] !== len[1]) throw new Error("a triangular matrix must be square");
+            var N = len[0], r = idx[0] - dims[0].lo, c = idx[1] - dims[1].lo;
+            if (c > r) throw new Error("(" + idx[0] + ", " + idx[1] + ") is above the diagonal: it is always 0 and not stored");
+            total = N * (N + 1) / 2;
+            ev.push({ cum: 0, msg: "A " + N + " × " + N + " lower-triangular matrix: only elements with row ≥ column are stored, " + N + "·" + (N + 1) + "/2 = <b>" + total + "</b> of them, " + (order === "row" ? "row by row" : "column by column") + ". Our element is " + (r + 1) + " rows and " + (c + 1) + " columns from the corner." });
+            var a1, a2, t1, t2;
+            if (order === "row") {
+              a1 = r * (r + 1) / 2; a2 = c;
+              t1 = "Rows before ours hold 1 + 2 + … + " + r + " = " + r + "·" + (r + 1) + "/2 = <b>" + a1 + "</b> elements" + (r === 0 ? " (none: we are in the first row)" : "") + ".";
+              t2 = "Inside our row, " + c + " stored element" + (c === 1 ? "" : "s") + " come before column " + idx[1] + ": +" + c + ".";
+            } else {
+              a1 = c * N - c * (c - 1) / 2; a2 = r - c;
+              t1 = "Columns before ours hold " + N + (c > 1 ? " + " + (N - 1) : "") + (c > 2 ? " + … + " + (N - c + 1) : "") + " = " + c + "·" + N + " − " + c + "·" + (c - 1) + "/2 = <b>" + a1 + "</b> elements" + (c === 0 ? " (none: we are in the first column)" : "") + ".";
+              t2 = "Our column starts at the diagonal (row " + idx[1] + "); " + (r - c) + " element" + (r - c === 1 ? "" : "s") + " come before row " + idx[0] + ": +" + (r - c) + ".";
+            }
+            cum = a1; segs.push({ n: a1, txt: order === "row" ? "earlier rows" : "earlier columns" }); ev.push({ cum: cum, segs: segs.slice(), msg: t1 + " Skipped so far: " + cum + "." });
+            cum += a2; segs.push({ n: a2, txt: order === "row" ? "in the row" : "in the column" }); ev.push({ cum: cum, segs: segs.slice(), msg: t2 + " Offset = <b>" + cum + "</b> elements." });
+            off = cum;
+          } else {
+            var stride = [], k;
+            if (order === "row") { stride[n - 1] = 1; for (k = n - 2; k >= 0; k--) stride[k] = stride[k + 1] * len[k + 1]; }
+            else { stride[0] = 1; for (k = 1; k < n; k++) stride[k] = stride[k - 1] * len[k - 1]; }
+            var seq = []; for (k = 0; k < n; k++) seq.push(k); if (order === "col") seq.reverse();
+            ev.push({ cum: 0, stride: stride, msg: "The array has " + dimTxt + ": <b>" + total + "</b> elements, " + (n === 1 ? "one after another." : order === "row" ? "stored row-major (the <b>last</b> index changes fastest)." : "stored column-major (the <b>first</b> index changes fastest).") + " Strides (elements jumped by one step of each index): " + stride.map(function (s, q) { return NAMES[q] + " → " + s; }).join(", ") + "." });
+            seq.forEach(function (q) {
+              var d = idx[q] - dims[q].lo, add = d * stride[q];
+              var unit = stride[q] === 1 ? "element" : n === 2 ? (order === "row" ? "full row of " + stride[q] : "full column of " + stride[q]) : "block of " + stride[q];
+              cum += add; segs.push({ n: add, txt: NAMES[q] + ": " + d + "×" + stride[q] });
+              ev.push({ cum: cum, segs: segs.slice(), q: q, msg: NAMES[q] + " = " + idx[q] + " is " + d + " step" + (d === 1 ? "" : "s") + " past its lower bound " + dims[q].lo + "; each step skips one " + unit + (stride[q] === 1 ? "" : " elements") + " → " + d + " × " + stride[q] + " = " + add + ". Skipped so far: <b>" + cum + "</b>." });
+            });
+            off = cum;
+            var cons = base, terms = [];
+            for (k = 0; k < n; k++) { cons -= size * stride[k] * dims[k].lo; terms.push((size * stride[k] === 1 ? "" : size * stride[k] + "·") + NAMES[k]); }
+            formula = "Address(" + NAMES.slice(0, n).join(", ") + ") = " + terms.join(" + ") + (cons ? (cons > 0 ? " + " : " − ") + Math.abs(cons) : "");
+          }
+          var bytes = off * size, addr = base + bytes;
+          ev.push({ cum: off, segs: segs.slice(), msg: "Elements → bytes: " + off + " × " + size + " byte" + (size === 1 ? "" : "s") + " = <b>" + bytes + "</b>." });
+          ev.push({ cum: off, segs: segs.slice(), done: true, msg: "Address = base + bytes = " + base + " + " + bytes + " = <b>" + addr + "</b>." + (formula ? " In general: " + formula + "." : "") });
+          return { ev: ev, off: off, addr: addr, total: total, formula: formula, len: len, n: n };
+        }
+        // offset of a cell (0-based positions p) for drawing; null = not stored
+        function cellOff(len, order, layout, p) {
+          var n = len.length, k, o = 0, s = 1;
+          if (layout === "lower") { var r = p[0], c = p[1], N = len[0]; if (c > r) return null; return order === "row" ? r * (r + 1) / 2 + c : c * N - c * (c - 1) / 2 + (r - c); }
+          if (order === "row") { for (k = n - 1; k >= 0; k--) { o += p[k] * s; s *= len[k]; } }
+          else { for (k = 0; k < n; k++) { o += p[k] * s; s *= len[k]; } }
+          return o;
+        }
+        // ENGINE END
+        if (typeof module !== "undefined" && module.exports) { module.exports = { parseDims: parseDims, compute: compute, cellOff: cellOff }; return; }
+
+        function start() {
+          if (!window.CS) return setTimeout(start, 30);
+          var $ = function (id) { return document.getElementById(id); };
+
+          // ---- hero: 3x4 grid flows into a strip ----
+          (function () {
+            var g = "", R = 3, C = 4, w = 44, h = 32, x0 = 30, y0 = 34;
+            g += '<text class="ad-lab" x="' + x0 + '" y="22">A[3][4] as we write it</text>';
+            for (var r = 0; r < R; r++) for (var c = 0; c < C; c++) {
+              g += '<rect class="ad-r' + r + '" x="' + (x0 + c * w) + '" y="' + (y0 + r * h) + '" width="' + (w - 4) + '" height="' + (h - 4) + '" rx="5"/>';
+              g += '<text class="ad-big" x="' + (x0 + c * w + w / 2 - 2) + '" y="' + (y0 + r * h + h / 2 + 3) + '" text-anchor="middle" style="font-size:11px">' + r + "," + c + "</text>";
+            }
+            var sx = 250, sy = 70, sw = 32;
+            g += '<text class="ad-lab" x="' + sx + '" y="' + (sy - 14) + '">…and as memory stores it (row-major)</text>';
+            for (var q = 0; q < R * C; q++) {
+              var rr = Math.floor(q / C), cc = q % C, X = sx + q * sw;
+              g += '<g class="ad-fly" style="animation-delay:' + (0.25 * q).toFixed(2) + 's"><rect class="ad-r' + rr + '" x="' + X + '" y="' + sy + '" width="' + (sw - 3) + '" height="34" rx="4"/>' +
+                '<text class="ad-big" x="' + (X + sw / 2 - 1) + '" y="' + (sy + 21) + '" text-anchor="middle" style="font-size:10px">' + rr + "," + cc + "</text>" +
+                '<text class="ad-num" x="' + (X + sw / 2 - 1) + '" y="' + (sy + 50) + '" text-anchor="middle">' + q + "</text></g>";
+            }
+            g += '<text class="ad-lab" x="' + sx + '" y="' + (sy + 70) + '">position = i × 4 + j &nbsp; e.g. [2][1] → 2×4+1 = 9</text>';
+            g += '<text class="ad-lab" x="' + x0 + '" y="190">address = base + position × element size</text>';
+            $("ad-hero").innerHTML = g;
+          })();
+
+          var PRE = [
+            ["GATE 1998: A[1..10][1..15], row-major, base 100", "1..10, 1..15", "5, 7", 1, 100, "row", "full"],
+            ["GATE 2002: char a[100][100], a[40][50]", "100, 100", "40, 50", 1, 0, "row", "full"],
+            ["GATE 2014: int X[32][32][8], X[1][2][3]", "32, 32, 8", "1, 2, 3", 4, 0, "row", "full"],
+            ["GATE 2021: int arr[4][5], *(arr[1]+9) = arr[2][4]", "4, 5", "2, 4", 4, 1000, "row", "full"],
+            ["Column-major: A[1..10][1..15], A[5][7]", "1..10, 1..15", "5, 7", 1, 100, "col", "full"],
+            ["Negative bounds: A[-5..5][0..9], 2-byte, A[0][4]", "-5..5, 0..9", "0, 4", 2, 500, "row", "full"],
+            ["Lower-triangular 5×5 (1..5), row-wise, (4, 2)", "1..5, 1..5", "4, 2", 1, 0, "row", "lower"],
+            ["Lower-triangular 5×5, column-wise, (4, 2)", "1..5, 1..5", "4, 2", 1, 0, "col", "lower"],
+            ["1-D: int A[1..50], A[20], base 2000", "1..50", "20", 4, 2000, "row", "full"]
+          ];
+          PRE.forEach(function (p, i) { var o = document.createElement("option"); o.value = i; o.textContent = p[0]; $("ad-pre").appendChild(o); });
+          var A = null, st;
+
+          function load() {
+            $("ad-err").textContent = "";
+            try {
+              var dims = parseDims($("ad-dims").value);
+              var idx = $("ad-idx").value.split(/[\s,]+/).filter(Boolean).map(function (x) { return int(x, "element"); });
+              var size = int($("ad-size").value, "size"), base = int($("ad-base").value, "base");
+              var order = $("ad-order").value, lay = $("ad-lay").value;
+              var R = compute(dims, idx, order, lay, size, base);
+              A = { dims: dims, idx: idx, order: order, lay: lay, size: size, base: base, R: R };
+              $("ad-out").innerHTML = "<b>Address = " + R.addr + "</b> (offset " + R.off + " element" + (R.off === 1 ? "" : "s") + ")" + (R.formula ? "<br>" + R.formula : "");
+            } catch (e) { A = null; $("ad-err").textContent = "✗ " + e.message; $("ad-out").innerHTML = ""; }
+            st.reset();
+          }
+
+          function drawGrid(e) {
+            var len = A.R.len, n = A.R.n, g = "", W = 640;
+            // view: last two dims (or 1 row for 1-D); for 3-D the slice of the first index
+            var rowsL = n === 1 ? 1 : len[n - 2], colsL = len[n - 1];
+            var DR = Math.min(rowsL, 14), DC = Math.min(colsL, 20), sampled = DR < rowsL || DC < colsL;
+            var cw = Math.min(40, (W - 70) / DC), ch = Math.min(30, 230 / DR), x0 = 50, y0 = 34;
+            var tp = A.idx.map(function (v, k) { return v - A.dims[k].lo; });
+            var title = n === 3 ? "slice i = " + A.idx[0] + " of " + len[0] + " (its " + rowsL + " × " + colsL + " table)" : n === 2 ? rowsL + " × " + colsL + " table" : len[0] + " elements";
+            if (sampled) title += " — drawn shrunk: one square ≈ " + Math.ceil(rowsL / DR) + " × " + Math.ceil(colsL / DC) + " elements";
+            g += '<text class="ad-lab" x="' + x0 + '" y="20">' + title + "</text>";
+            for (var a = 0; a < DR; a++) for (var b = 0; b < DC; b++) {
+              var r = Math.floor(a * rowsL / DR), c = Math.floor(b * colsL / DC);
+              var isT = sampled ? (Math.floor(tp[n === 1 ? 0 : n - 2] * DR / rowsL) === a || n === 1) && Math.floor(tp[n - 1] * DC / colsL) === b : (n === 1 || r === tp[n - 2]) && c === tp[n - 1];
+              var p = n === 1 ? [c] : n === 2 ? [r, c] : [tp[0], r, c];
+              var o = cellOff(len, A.order, A.lay, p), cls = o === null ? "zero" : isT && e.segs && e.segs.length ? "target" : o < e.cum ? "skip" : "";
+              var X = x0 + b * cw, Y = y0 + a * ch;
+              g += '<rect class="ad-cell ' + cls + '" x="' + X.toFixed(1) + '" y="' + Y.toFixed(1) + '" width="' + (cw - 2).toFixed(1) + '" height="' + (ch - 2).toFixed(1) + '" rx="3"/>';
+              if (!sampled && o !== null && cw >= 24 && ch >= 18 && o < 10000) g += '<text class="ad-num" x="' + (X + cw / 2 - 1).toFixed(1) + '" y="' + (Y + ch / 2 + 3).toFixed(1) + '" text-anchor="middle">' + o + "</text>";
+            }
+            // axis labels
+            if (n > 1) for (a = 0; a < DR; a += Math.max(1, Math.ceil(DR / 7))) g += '<text class="ad-num" x="' + (x0 - 6) + '" y="' + (y0 + a * ch + ch / 2 + 3).toFixed(1) + '" text-anchor="end">' + (A.dims[n - 2].lo + Math.floor(a * rowsL / DR)) + "</text>";
+            for (b = 0; b < DC; b += Math.max(1, Math.ceil(DC / 10))) g += '<text class="ad-num" x="' + (x0 + b * cw + cw / 2).toFixed(1) + '" y="' + (y0 + DR * ch + 12).toFixed(1) + '" text-anchor="middle">' + (A.dims[n - 1].lo + Math.floor(b * colsL / DC)) + "</text>";
+            var hgt = Math.max(120, y0 + DR * ch + 24);
+            $("ad-grid").setAttribute("viewBox", "0 0 640 " + Math.round(hgt));
+            $("ad-grid").innerHTML = g;
+          }
+
+          function drawMem(e) {
+            var W = 640, x0 = 20, bw = W - 40, T = A.R.total, g = "", x = x0, y = 40;
+            g += '<text class="ad-lab" x="' + x0 + '" y="20">memory: ' + T + " stored elements, offsets 0 … " + (T - 1) + "</text>";
+            g += '<rect class="ad-bar" x="' + x0 + '" y="' + y + '" width="' + bw + '" height="26" rx="5"/>';
+            (e.segs || []).forEach(function (s, i) {
+              var w = s.n / T * bw; if (w <= 0) return;
+              g += '<rect class="ad-seg' + (i % 3) + '" x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="26"/>';
+              if (w > 46) g += '<text class="ad-num" x="' + (x + w / 2).toFixed(1) + '" y="' + (y + 40) + '" text-anchor="middle">' + s.txt + "</text>";
+              x += w;
+            });
+            if (e.segs && e.segs.length) {
+              var mx = x0 + (e.cum + 0.5) / T * bw;
+              g += '<line class="ad-mark" x1="' + mx.toFixed(1) + '" y1="' + (y - 8) + '" x2="' + mx.toFixed(1) + '" y2="' + (y + 34) + '"/>';
+              g += '<text class="ad-lab" x="' + Math.min(W - 60, Math.max(40, mx)).toFixed(1) + '" y="' + (y - 12) + '" text-anchor="middle">offset ' + e.cum + "</text>";
+            }
+            // neighbour boxes with byte addresses
+            var y2 = 100, cwid = 100, off = e.cum;
+            for (var m = -2; m <= 2; m++) {
+              var o = off + m; if (o < 0 || o >= T) continue;
+              var X = W / 2 - cwid / 2 + m * (cwid + 4), last = e.done;
+              g += '<rect class="ad-cell ' + (m === 0 && e.segs && e.segs.length ? "target" : o < off ? "skip" : "") + '" x="' + X + '" y="' + y2 + '" width="' + cwid + '" height="30" rx="4"/>';
+              g += '<text class="ad-num" x="' + (X + cwid / 2) + '" y="' + (y2 + 19) + '" text-anchor="middle">' + (last ? "addr " + (A.base + o * A.size) : "offset " + o) + "</text>";
+            }
+            $("ad-mem").innerHTML = g;
+          }
+
+          function render(k) {
+            if (!A) { $("ad-grid").innerHTML = ""; $("ad-mem").innerHTML = ""; $("ad-log").innerHTML = "Fix the inputs, then press <b>Calculate</b>."; return; }
+            var e = A.R.ev[k];
+            drawGrid(e); drawMem(e);
+            $("ad-log").innerHTML = (k ? "<b>Step " + k + ":</b> " : "") + e.msg;
+          }
+          st = new CS.Stepper($("ad-step"), { total: function () { return A ? A.R.ev.length - 1 : 0; }, render: render, speed: 1200 });
+          function usePre(i) { var p = PRE[i]; $("ad-dims").value = p[1]; $("ad-idx").value = p[2]; $("ad-size").value = p[3]; $("ad-base").value = p[4]; $("ad-order").value = p[5]; $("ad-lay").value = p[6]; load(); }
+          $("ad-pre").addEventListener("change", function () { usePre(+this.value); });
+          $("ad-go").addEventListener("click", load);
+          usePre(0);
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+      })();
+    </script>
+  </body>
+</html>
