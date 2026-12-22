@@ -23,7 +23,8 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 - The GfG year-wise GATE quizzes already downloaded (to find + locate questions; text is reworded).
 - NOT used: GATE Overflow (blocks automated access — we don't get around it), coaching books / test-series PDFs /
   scanned books (copyrighted; an ad-supported site must not republish them).
-- Practice questions = our own, written in GATE style per topic and checked by script.
+- **Only real previous-year questions (user, 2026-12-22: "no extra questions, only PYQs").** No self-written practice
+  questions go into the bank, the topic sets or the mocks.
 
 ## 3 · The GATE pattern (what the generator follows)
 - 65 questions, 100 marks, 180 minutes. GA: 10 Q (5 × 1 mark, 5 × 2 marks) = 15. CS: 55 Q (25 × 1, 30 × 2) = 85.
@@ -40,11 +41,15 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 - Exam screen in the GATE CBT style (own design): timer, question palette (answered / not answered / marked for
   review), NAT keypad, on-screen calculator, submit → score with negative marking, per-subject + per-topic table,
   time per question, solutions.
+- Mocks are made only of real GATE PYQs (labelled with paper + year).
 - Modes: 10 full mocks · subject test (pick subject → N random questions) · topic sets (each topic's pool split
   into sets of 10: Set 1, Set 2 …) · "redo my wrong ones" · bookmarks.
 - Progress: first version keeps history in the browser (localStorage: attempts, right, wrong, unattempted, scores
   over time) with export/import. Real registration (accounts, sync across devices) needs a backend — proposal:
-  Supabase free tier later, only after the user agrees (new service + privacy policy).
+  Supabase free tier later, only after the user agrees (new service + privacy policy update).
+- Hosting: learnvisually.fun is served by **Vercel** (DNS → Vercel, response header `server: Vercel`), deployed from
+  the GitHub repo; the `CNAME` file is a GitHub Pages leftover. Vercel can also run serverless functions, so no
+  platform move is needed for accounts later.
 - Built as a self-contained `practice/` folder so it can move to its own domain later.
 
 ## 5 · Filling order
@@ -52,9 +57,9 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 2. All remaining GATE PYQs from the pool for the 98 existing topics (target: every PYQ of each topic).
 3. Question-only pages for missing subjects/topics (CN, DL, maths, GA, C, remaining DS/TOC/CD/COA topics) → this
    is what full mocks need for GA/maths/CN/DL.
-4. 10 full mocks (once every subject has enough questions).
-5. Practice questions: 30 per topic first, then grow towards 100 for the high-weight topics.
-6. ISRO and UGC NET papers (year-labelled), then other exams.
+4. 10 full PYQ mocks (once every subject has enough PYQs).
+5. ISRO and UGC NET papers (year-labelled) for topic sets and subject tests, then other exams.
+(No self-written practice questions — PYQs only.)
 
 ## 6 · Schedule (to set up only when the user says so)
 - Cron every 15 min; a run starts only if the current 5-hour window ends within 60 min (get_usage resetsIn ≤ 60)
