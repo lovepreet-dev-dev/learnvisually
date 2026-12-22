@@ -1207,6 +1207,64 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-1998-5882",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "The string 1101 does NOT belong to which of these sets? (more than one may be correct)",
+"options": [
+"110*(0 + 1)",
+"1(0 + 1)*101",
+"(10)*(01)*(00 + 11)*",
+"(00 + (11)*0)*"
+],
+"answer": [
+2,
+3
+],
+"solution": [
+"1101 fits 110*(0 + 1) as 110 · 1, and 1(0 + 1)*101 as 1 · ε · 101.",
+"(10)*(01)*(00 + 11)* produces only blocks 10…, 01…, 00/11 in that order — 1101 cannot be split that way; (00 + (11)*0)* produces only strings ending in 0 (or ε).",
+"So 1101 is not in C and not in D (also confirmed with a regex engine)."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 12,
+"verified": "each expression tested on 1101 with a regex engine (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gatecs-1998-5884",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is false?",
+"options": [
+"Every finite subset of a non-regular set is regular",
+"Every subset of a regular set is regular",
+"Every finite subset of a regular set is regular",
+"The intersection of two regular sets is regular"
+],
+"answer": 1,
+"solution": [
+"Every finite set is regular, so A and C hold; regular sets are closed under intersection (D).",
+"But Σ* is regular while its subset {0ⁿ1ⁿ} is not — B is false."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 41,
+"verified": "reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-1998-5885",
 "exam": "GATE CS",
 "label": "GATE CS 1998",
