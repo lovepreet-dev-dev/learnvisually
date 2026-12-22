@@ -1,0 +1,865 @@
+{
+ "title": "Graph theory",
+ "note": "Discrete Mathematics question-only topic. GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "q": "G is connected with distinct edge weights; e<sub>max</sub> is the heaviest and e<sub>min</sub> the lightest edge. Which statement is FALSE?",
+   "options": [
+    "Every MST contains e<sub>min</sub>",
+    "If e<sub>max</sub> is in an MST, removing it disconnects G",
+    "No MST contains e<sub>max</sub>",
+    "G has a unique MST"
+   ],
+   "answer": 2,
+   "solution": [
+    "Distinct weights → a unique MST, which contains e<sub>min</sub>.",
+    "If e<sub>max</sub> is a bridge, every spanning tree (so the MST) must contain it → 'no MST contains e<sub>max</sub>' is false."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "q": "How many undirected graphs (not necessarily connected) can be built on a fixed set of n labelled vertices?",
+   "options": [
+    "n(n − 1)/2",
+    "2<sup>n</sup>",
+    "n!",
+    "2<sup>n(n−1)/2</sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each of the n(n − 1)/2 possible edges is present or absent → 2<sup>n(n−1)/2</sup>."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "What is the minimum number of colours for the vertices of a cycle on n nodes (adjacent nodes different)?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "n − 2⌊n/2⌋ + 2"
+   ],
+   "answer": 3,
+   "solution": [
+    "2 colours if n is even, 3 if n is odd: n − 2⌊n/2⌋ + 2 gives exactly that."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "What is the maximum number of edges in an n-node undirected graph without self-loops (simple)?",
+   "options": [
+    "n²",
+    "n(n − 1)/2",
+    "n − 1",
+    "(n + 1)n/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "Every pair at most once: n(n − 1)/2."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "G has n nodes and k components. After deleting one vertex, the number of components must lie between …",
+   "options": [
+    "k and n",
+    "k − 1 and k + 1",
+    "k − 1 and n − 1",
+    "k + 1 and n − k"
+   ],
+   "answer": 2,
+   "solution": [
+    "Deleting an isolated vertex gives k − 1; deleting the centre of a star can give up to n − 1 (all others isolated)."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "How many perfect matchings does the complete graph on 6 vertices have?",
+   "options": [
+    "15",
+    "24",
+    "30",
+    "60"
+   ],
+   "answer": 0,
+   "solution": [
+    "5 × 3 × 1 = 15 (pair vertex 1, then the lowest unpaired vertex, …)."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "What is the maximum number of edges in an acyclic undirected graph with n vertices?",
+   "options": [
+    "n − 1",
+    "n",
+    "n + 1",
+    "2n − 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "An acyclic graph is a forest; the most edges is a single spanning tree: n − 1."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "A connected graph has 27 edges, 6 vertices of degree 2, 3 of degree 4 and the rest of degree 3. How many vertices?",
+   "options": [
+    "10",
+    "11",
+    "18",
+    "19"
+   ],
+   "answer": 3,
+   "solution": [
+    "Handshake: 54 = 6·2 + 3·4 + 3k → k = 10 → 6 + 3 + 10 = 19 vertices."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "G1 = (V, E1) and G2 = (V, E2) are connected on the same vertex set (|V| > 2). If G1 ∩ G2 = (V, E1 ∩ E2) is not connected, then G1 ∪ G2 …",
+   "options": [
+    "cannot have a cut vertex",
+    "must have a cycle",
+    "must have a bridge",
+    "has chromatic number larger than both"
+   ],
+   "answer": 1,
+   "solution": [
+    "If G1 ∪ G2 had no cycle it would be a tree, so G1 = G2 = that tree and their intersection would be connected — contradiction. So it must have a cycle."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "A depth-first traversal of a graph with n vertices marks k tree edges. How many connected components does the graph have?",
+   "options": [
+    "k",
+    "k + 1",
+    "n − k − 1",
+    "n − k"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each component gives a DFS tree with (vertices − 1) edges → n − (number of components) = k → components = n − k."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "Vertices 1 … 100; edge i → j when j = i + 1 or j = 3i. What is the fewest edges on a path from 1 to 100?",
+   "options": [
+    "4",
+    "7",
+    "23",
+    "99"
+   ],
+   "answer": 1,
+   "solution": [
+    "BFS gives 7, e.g. 1 → 3 → 9 → 10 → 11 → 33 → 99 → 100."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "What is the minimum number of ordered pairs of non-negative integers needed to guarantee two pairs (a, b), (c, d) with a ≡ c (mod 3) and b ≡ d (mod 5)?",
+   "options": [
+    "4",
+    "6",
+    "16",
+    "24"
+   ],
+   "answer": 2,
+   "solution": [
+    "There are 3 × 5 = 15 residue classes; by pigeonhole 16 pairs force a repeat."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "A simple connected planar graph has 13 vertices and 19 edges. How many faces does a planar embedding have?",
+   "options": [
+    "6",
+    "8",
+    "9",
+    "13"
+   ],
+   "answer": 1,
+   "solution": [
+    "Euler: f = e − v + 2 = 19 − 13 + 2 = 8."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "A simple graph has 20 vertices, 100 edges, and a minimum vertex cover of size 8. What is the size of a maximum independent set?",
+   "options": [
+    "12",
+    "8",
+    "less than 8",
+    "more than 12"
+   ],
+   "answer": 0,
+   "solution": [
+    "The complement of a minimum vertex cover is a maximum independent set → 20 − 8 = 12."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "All edge weights are positive. A subset of edges that connects all vertices with minimum total weight is a …",
+   "options": [
+    "Hamiltonian cycle",
+    "grid",
+    "hypercube",
+    "tree"
+   ],
+   "answer": 3,
+   "solution": [
+    "Any cycle could drop its heaviest edge and stay connected, so a minimum connecting set has no cycles → a tree."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "T is a DFS tree of an undirected graph G; u and n are leaves of T, each with degree ≥ 2 in G. Which is true?",
+   "options": [
+    "Some w is adjacent to both u and n",
+    "Some w separates u from n",
+    "Some cycle contains u and n",
+    "Some cycle contains u and all its neighbours"
+   ],
+   "answer": 3,
+   "solution": [
+    "In an undirected DFS every non-tree edge joins a vertex to its ancestor. A leaf's other neighbours are all its ancestors, so u, its parent and its farthest ancestor neighbour lie on a cycle containing all of u's neighbours."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "G has 2<sup>n</sup> vertices, one for each subset of an n-set (n ≥ 6); two vertices are adjacent iff their sets share exactly two elements. How many vertices have degree 0?",
+   "options": [
+    "1",
+    "n",
+    "n + 1",
+    "2<sup>n</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "Sets of size 0 or 1 can never share two elements; every larger set has a neighbour.",
+    "n + 1 isolated vertices (checked for n = 6, 7)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "Same graph (subsets of an n-set, n ≥ 6, adjacent iff they share exactly two elements). How many connected components does it have?",
+   "options": [
+    "n",
+    "n + 2",
+    "2<sup>n/2</sup>",
+    "2<sup>n</sup>/n"
+   ],
+   "answer": 1,
+   "solution": [
+    "The n + 1 isolated vertices, plus all sets of size ≥ 2, which form one connected component → n + 2."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "Same graph (subsets of an n-set, n ≥ 6, adjacent iff they share exactly two elements). What is the maximum degree?",
+   "options": [
+    "C(n/2, 2)·2<sup>n/2</sup>",
+    "2<sup>n−2</sup>",
+    "3·2<sup>n−3</sup>",
+    "2<sup>n−1</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "A set of size 3 has 3 ways to choose the shared pair and 2<sup>n−3</sup> choices outside it → 3·2<sup>n−3</sup>, the maximum (brute force for n = 6, 7: 24, 48)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "The non-planar graph with the fewest possible edges has …",
+   "options": [
+    "10 edges, 6 vertices",
+    "10 edges, 5 vertices",
+    "9 edges, 6 vertices",
+    "9 edges, 5 vertices"
+   ],
+   "answer": 2,
+   "solution": [
+    "K<sub>3,3</sub> is non-planar with 9 edges (K₅ needs 10) → 9 edges and 6 vertices."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "Which graph has an Eulerian circuit?",
+   "options": [
+    "The complement of a cycle on 25 vertices",
+    "The complete graph on 90 vertices",
+    "Any k-regular graph with k even",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "Complement of C₂₅: connected, every degree 24 − 2 = 22 (even) → Eulerian.",
+    "K₉₀ has odd degrees (89); an even-regular graph may be disconnected."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "What is the size of the smallest maximal independent set in a path of 9 nodes?",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "Choose nodes 2, 5, 8: independent, and every other node is next to one of them → maximal with 3 nodes; 2 cannot dominate 9 nodes."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "Which holds for every planar graph on n vertices?",
+   "options": [
+    "It has a vertex cover of size at most 3n/4",
+    "It is Eulerian",
+    "It is connected",
+    "It has an independent set of size at least n/3"
+   ],
+   "answer": 0,
+   "solution": [
+    "By the four-colour theorem some colour class has ≥ n/4 vertices (independent); the rest form a vertex cover of size ≤ 3n/4.",
+    "Planar graphs need not be Eulerian or connected."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "G has n vertices and 2n − 2 edges that split into two edge-disjoint spanning trees. Which is NOT true?",
+   "options": [
+    "Two edge-disjoint paths between every pair",
+    "Minimum cut has at least two edges",
+    "Every k-vertex induced subgraph has at most 2k − 2 edges",
+    "Two vertex-disjoint paths between every pair"
+   ],
+   "answer": 3,
+   "solution": [
+    "Two edge-disjoint spanning trees give 2 edge-disjoint paths between any pair and a minimum cut of at least 2; each tree contributes ≤ k − 1 edges inside any k vertices.",
+    "Vertex-disjoint paths are not guaranteed (two triangles sharing a vertex)."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "Some vertices of a simple graph G have odd degree. A new vertex v is joined to every odd-degree vertex. The result is sure to be …",
+   "options": [
+    "regular",
+    "complete",
+    "Hamiltonian",
+    "Euler"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every old odd vertex becomes even; v's degree equals the number of odd vertices, which is even. All degrees even → Eulerian (for a connected G)."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "What is the chromatic number of a simple connected graph on n ≥ 2 vertices with no odd cycle?",
+   "options": [
+    "n − 1",
+    "3",
+    "2",
+    "n"
+   ],
+   "answer": 2,
+   "solution": [
+    "No odd cycle ⇔ bipartite; with at least one edge → 2."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "Which holds for any simple connected undirected graph with more than 2 vertices?",
+   "options": [
+    "No two vertices have the same degree",
+    "At least two vertices have the same degree",
+    "At least three have the same degree",
+    "All have the same degree"
+   ],
+   "answer": 1,
+   "solution": [
+    "Degrees lie in 1 … n − 1 (connected), n vertices → by pigeonhole two share a degree."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "ξ(G) = Σ d·i<sub>d</sub>, where i<sub>d</sub> is the number of vertices of degree d. S and T are trees with ξ(S) = ξ(T). Then …",
+   "options": [
+    "|S| = 2|T|",
+    "|S| = |T| − 1",
+    "|S| = |T|",
+    "|S| = |T| + 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "ξ = sum of degrees = 2·edges; equal edges in two trees → equal vertex counts."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "A connected simple planar graph has 10 vertices and 15 edges. How many bounded faces does any planar embedding have?",
+   "options": [
+    "6",
+    "5",
+    "4",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "Faces = 15 − 10 + 2 = 7, one unbounded → 6 bounded."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "How many distinct 4-cycles does the complete graph on 6 labelled vertices have?",
+   "options": [
+    "360",
+    "45",
+    "30",
+    "15"
+   ],
+   "answer": 1,
+   "solution": [
+    "Choose 4 vertices (15 ways); each set forms 3 different 4-cycles → 45."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "q": "A random graph on 8 vertices has each edge present independently with probability 1/2. What is the expected number of triangles?",
+   "options": [
+    "7",
+    "1",
+    "1/8",
+    "8"
+   ],
+   "answer": 0,
+   "solution": [
+    "C(8, 3) = 56 triples, each a triangle with probability 1/8 → 7."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "q": "For undirected graphs: P: the number of odd-degree vertices is even. Q: the sum of all degrees is even. Which are TRUE?",
+   "options": [
+    "Neither",
+    "Both",
+    "Q only",
+    "P only"
+   ],
+   "answer": 1,
+   "solution": [
+    "Sum of degrees = 2 × edges (Q); hence the odd degrees must be even in number (P)."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "Vertices are (i, j) with 1 ≤ i, j ≤ 12; (a, b) and (c, d) are adjacent if |a − c| ≤ 1 and |b − d| ≤ 1 (no self-loops). How many edges are there?",
+   "nat": [
+    506,
+    506
+   ],
+   "solution": [
+    "Horizontal + vertical: 2 × 12 × 11 = 264; diagonals: 2 × 11 × 11 = 242 → 506 (counted by script)."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "A non-increasing n-tuple of degrees is graphic if some simple graph has those degrees. Which 6-tuple is NOT graphic?",
+   "options": [
+    "(1, 1, 1, 1, 1, 1)",
+    "(2, 2, 2, 2, 2, 2)",
+    "(3, 3, 3, 1, 0, 0)",
+    "(3, 2, 1, 1, 1, 0)"
+   ],
+   "answer": 2,
+   "solution": [
+    "(3, 3, 3, 1, 0, 0): the three degree-3 vertices need 3 neighbours each among only 4 non-isolated vertices including the degree-1 vertex → impossible (Havel–Hakimi fails)."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "What is the maximum number of edges in a bipartite graph on 12 vertices?",
+   "nat": [
+    36,
+    36
+   ],
+   "solution": [
+    "K<sub>6,6</sub> → 36."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "A cycle on n vertices is isomorphic to its complement. What is n?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "C₅'s complement is again a 5-cycle; for a cycle, n(n − 1)/2 = 2n forces n = 5."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "d is the minimum degree. For all planar graphs on n vertices with d ≥ 3, which is TRUE?",
+   "options": [
+    "Every embedding has at least n/2 + 2 faces",
+    "Every embedding has fewer than n/2 + 2 faces",
+    "Some embedding has fewer than n/2 + 2 faces",
+    "Some embedding has at most n/(d + 1) faces"
+   ],
+   "answer": 0,
+   "solution": [
+    "e ≥ 3n/2, so f = e − n + 2 ≥ n/2 + 2 in every embedding."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "A connected planar graph has 10 vertices and every face has 3 edges. How many edges?",
+   "nat": [
+    24,
+    24
+   ],
+   "solution": [
+    "3f = 2e and f = e − 10 + 2 → e = 3n − 6 = 24."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "A graph is self-complementary if it is isomorphic to its complement. For all self-complementary graphs on n vertices, n is …",
+   "options": [
+    "a multiple of 4",
+    "even",
+    "odd",
+    "≡ 0 or 1 (mod 4)"
+   ],
+   "answer": 3,
+   "solution": [
+    "It has half of the n(n − 1)/2 possible edges, so 4 divides n(n − 1) → n ≡ 0 or 1 (mod 4)."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "A bridge is an edge whose removal disconnects a connected graph. Which is true?",
+   "options": [
+    "A tree has no bridge",
+    "A bridge cannot be part of a simple cycle",
+    "Every edge of a clique of size ≥ 3 is a bridge",
+    "A graph with bridges cannot have a cycle"
+   ],
+   "answer": 1,
+   "solution": [
+    "An edge on a cycle can be removed without disconnecting, so a bridge is never on a simple cycle.",
+    "Every tree edge is a bridge; clique edges (size ≥ 3) are on triangles; a graph can have both."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "What is the minimum number of colours that always suffices to vertex-colour a planar graph?",
+   "nat": [
+    4,
+    4
+   ],
+   "solution": [
+    "The four-colour theorem."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "G has n vertices, 25 edges, and every vertex has degree ≥ 3. What is the largest possible n?",
+   "nat": [
+    16,
+    16
+   ],
+   "solution": [
+    "Sum of degrees = 50 ≥ 3n → n ≤ 16."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "How many different Hamiltonian cycles does the complete graph on n > 2 vertices have?",
+   "options": [
+    "n!",
+    "(n − 1)!",
+    "n − 1",
+    "(n − 1)!/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "Fix a start: (n − 1)! orders, each cycle counted twice (two directions) → (n − 1)!/2."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "A connected planar graph has 8 vertices and 5 faces. How many edges?",
+   "nat": [
+    11,
+    11
+   ],
+   "solution": [
+    "e = v + f − 2 = 11."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "A is the adjacency matrix of a simple undirected graph on n vertices. Which property holds?",
+   "options": [
+    "The diagonal of A² gives the degrees",
+    "If the graph is connected, A<sup>n−1</sup> + Iₙ has no zero entry",
+    "If the entries of A sum to at most 2(n − 1), the graph is acyclic",
+    "If every row and column of A has a 1, the graph is connected"
+   ],
+   "answer": 0,
+   "solution": [
+    "(A²)<sub>ii</sub> counts walks of length 2 from i back to i = degree of i.",
+    "The others fail (e.g. a bipartite graph's A<sup>n−1</sup> + I has zeros; a triangle plus isolated vertices has few edges but a cycle)."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "Vertices v1 … vn of a simple graph G are coloured greedily: each vᵢ in turn gets the smallest colour not used by its already-coloured neighbours. Δ(G) is the maximum degree. Which are TRUE?",
+   "options": [
+    "The procedure gives a proper vertex colouring",
+    "It uses at most Δ(G) + 1 colours",
+    "It uses at most Δ(G) colours",
+    "It uses exactly the chromatic number of colours"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": [
+    "Greedy always gives a proper colouring, and a vertex has at most Δ coloured neighbours, so at most Δ + 1 colours are needed.",
+    "It can use more than Δ (e.g. complete graphs) and need not be optimal."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "G has n vertices and chromatic number k. Which are always TRUE?",
+   "options": [
+    "G contains a k-vertex clique",
+    "G has an independent set of size at least n/k",
+    "G has at least k(k − 1)/2 edges",
+    "G has a vertex of degree at least k"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": [
+    "Some colour class has ≥ n/k vertices → independent set ≥ n/k.",
+    "Between any two colour classes there is an edge (else merge them) → at least k(k − 1)/2 edges.",
+    "A k-clique need not exist (Mycielski graphs) and a degree-k vertex need not exist (Kₖ has max degree k − 1)."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "The DFS forest of an undirected graph with 100 vertices has 40 edges. How many connected components does the graph have?",
+   "options": [
+    "80",
+    "40",
+    "61",
+    "60"
+   ],
+   "answer": 3,
+   "solution": [
+    "Components = vertices − forest edges = 100 − 40 = 60."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+  }
+ ]
+}
