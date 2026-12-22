@@ -1,0 +1,282 @@
+[
+{
+"id": "gatecs-2025-s2-144503",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Ethernet + IPv4 (no IP options); an Ethernet frame carries at most 1500 bytes of data. A UDP segment with 7488 bytes of payload is sent. How many fragments are sent, and how big is the last one including its IPv4 header?",
+"options": [
+"5 fragments, 1488 bytes",
+"6 fragments, 88 bytes",
+"6 fragments, 108 bytes",
+"6 fragments, 116 bytes"
+],
+"answer": 3,
+"solution": [
+"IP payload = 7488 + 8 (UDP header) = 7496 bytes; up to 1480 bytes per fragment.",
+"5 × 1480 = 7400, leaving 96 bytes → 6 fragments.",
+"Last fragment = 96 + 20 = 116 bytes."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 23,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2024-s1-13866",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 1420-byte IP datagram (20-byte header) goes sender → router → receiver. The first link has MTU 542 bytes, the second 360 bytes. How many fragments reach the receiver?",
+"options": [
+"4",
+"6",
+"8",
+"10"
+],
+"answer": 1,
+"solution": [
+"Link 1: room 522 → 520 bytes (multiple of 8). Data 1400 = 520 + 520 + 360.",
+"Link 2: room 340 → 336 bytes. 520 → 336 + 184, 520 → 336 + 184, 360 → 336 + 24.",
+"Fragments are not reassembled at the router, so 2 + 2 + 2 = 6 arrive."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 17,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2024-s2-13971",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which statements about IPv4 fragmentation are true?",
+"options": [
+"An IP datagram is fragmented only at its source.",
+"An IP datagram is fragmented only at the router that finds it larger than the outgoing MTU.",
+"Fragments are reassembled at every router on the way.",
+"Fragments are reassembled only at the destination."
+],
+"answer": [
+1,
+3
+],
+"solution": [
+"Any router whose outgoing MTU is smaller than the datagram fragments it — not only the source. (A) false, (B) true.",
+"Fragments may take different paths, so only the destination reassembles them. (C) false, (D) true."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 2,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2021-s1-6670",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Hosts P and Q are joined through router R. Link P–R has MTU 1500 bytes, link R–Q has MTU 820 bytes. P sends a 1400-byte TCP segment (IP identification 0x1234, IP header 20 bytes, DF not set). Which statements are correct?",
+"options": [
+"Two fragments are made at R and the IP datagram carrying the second fragment is 620 bytes.",
+"If the second fragment is lost, R resends it with identification 0x1234.",
+"If the second fragment is lost, P has to resend the whole TCP segment.",
+"The TCP destination port can be found by looking at the second fragment alone."
+],
+"answer": [
+0,
+2
+],
+"solution": [
+"The datagram is 1420 bytes, fine on P–R. At R: 820 − 20 = 800 bytes of data per fragment → 800 + 600 → second datagram = 620 bytes. (A) true.",
+"Routers do not keep or resend fragments; (B) false.",
+"IP reassembly fails if any fragment is lost, so TCP at P retransmits the whole segment. (C) true.",
+"Port numbers are in the TCP header, which is in the first fragment only. (D) false."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 55,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2018-6635",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A 4500-byte IP packet consists of a 20-byte IPv4 header, a 40-byte TCP header and data. It reaches a router whose MTU is 600 bytes; every fragment gets a 20-byte IP header and the first fragment has offset 0. What offset value is stored in the third fragment?",
+"nat": [
+144,
+144
+],
+"solution": [
+"The TCP header is just part of the IP payload: payload = 4500 − 20 = 4480 bytes.",
+"Room per fragment = 600 − 20 = 580, rounded down to a multiple of 8 → 576 bytes.",
+"Third fragment starts at byte 2 × 576 = 1152 → offset = 1152 / 8 = 144."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 37,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2016-s1-6630",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A 1000-byte IP datagram (20-byte header) reaches a router that must forward it over a link with MTU 100 bytes. Into how many fragments is it split?",
+"nat": [
+13,
+13
+],
+"solution": [
+"Data = 1000 − 20 = 980 bytes.",
+"Per fragment: 100 − 20 = 80 bytes of data (80 is a multiple of 8, so no rounding).",
+"⌈980 / 80⌉ = 13 fragments."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 63,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2015-s2-6733",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Host A sends a UDP datagram with 8880 bytes of user data to host B over Ethernet (MTU 1500 bytes). The UDP header is 8 bytes and the IP header 20 bytes (no options). How many IP fragments are sent, and what is the offset field of the last one?",
+"options": [
+"6 and 925",
+"6 and 7400",
+"7 and 1110",
+"7 and 8880"
+],
+"answer": 2,
+"solution": [
+"IP payload = 8880 + 8 (UDP header) = 8888 bytes; each fragment carries up to 1480 bytes.",
+"⌈8888 / 1480⌉ = 7 fragments (six full ones + 8 bytes).",
+"Last fragment starts at byte 6 × 1480 = 8880 → offset = 8880 / 8 = 1110."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 45,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2014-s3-6604",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Host A on IPv4 network A sends datagram D to host B on network B, with no transmission errors. When D arrives at B, which header fields may differ from the original: (i) TTL (ii) checksum (iii) fragment offset?",
+"options": [
+"(i) only",
+"(i) and (ii) only",
+"(ii) and (iii) only",
+"(i), (ii) and (iii)"
+],
+"answer": 3,
+"solution": [
+"TTL drops by one at every router.",
+"The header checksum is recomputed because TTL changed.",
+"If a router on the way fragments D, the fragments carry new offsets. So all three may differ."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 24,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2014-s3-6606",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A router whose outgoing link has MTU 1500 bytes receives a 4404-byte IP packet with a 20-byte header. For the third fragment it creates, what are the MF bit, the datagram length and the offset field?",
+"options": [
+"MF bit: 0, Datagram Length: 1444; Offset: 370",
+"MF bit: 1, Datagram Length: 1424; Offset: 185",
+"MF bit: 1, Datagram Length: 1500; Offset: 37",
+"MF bit: 0, Datagram Length: 1424; Offset: 2960"
+],
+"answer": 0,
+"solution": [
+"Data = 4404 − 20 = 4384 bytes; each fragment carries at most 1500 − 20 = 1480 bytes (a multiple of 8).",
+"Fragments carry 1480, 1480 and 1424 bytes of data.",
+"Third fragment: last one → MF = 0; length = 1424 + 20 = 1444; offset = 2960 / 8 = 370."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 22,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2013-4695",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "An IPv4 datagram has M (more fragments) = 0, HLEN = 10, total length = 400 and fragment offset = 300. Which fragment is it, and what are the byte numbers of the first and last bytes of its payload?",
+"options": [
+"Last fragment, 2400 and 2789",
+"First fragment, 2400 and 2759",
+"Last fragment, 2400 and 2759",
+"Middle fragment, 300 and 689"
+],
+"answer": 2,
+"solution": [
+"M = 0 → no fragment follows, so it is the last fragment (offset ≠ 0, so not the only one).",
+"Header = HLEN × 4 = 40 bytes, so payload = 400 − 40 = 360 bytes.",
+"Offset counts 8-byte units: first byte = 300 × 8 = 2400, last byte = 2400 + 360 − 1 = 2759."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 37,
+"verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+}
+]

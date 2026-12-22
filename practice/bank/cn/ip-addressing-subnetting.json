@@ -1,0 +1,408 @@
+{
+ "title": "IP addressing, subnetting & CIDR",
+ "note": "Question-only topic (no explainer page yet). GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "An ISP owns the CIDR block 245.248.128.0/20. It gives half of it to organisation A and a quarter to organisation B, keeping the rest. Which allocation (A, then B) is valid?",
+   "options": [
+    "245.248.136.0/21 and 245.248.128.0/22",
+    "245.248.128.0/21 and 245.248.128.0/22",
+    "245.248.132.0/22 and 245.248.132.0/21",
+    "245.248.136.0/24 and 245.248.132.0/21"
+   ],
+   "answer": 0,
+   "solution": [
+    "/20 = 245.248.128.0 – 245.248.143.255. Half = a /21, a quarter = a /22.",
+    "(A): A = 136.0/21 (136–143), B = 128.0/22 (128–131) — both inside the block, no overlap.",
+    "(B) overlaps (B's block lies inside A's); (C) and (D) give B a /21 (half, not a quarter) or A a /24."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "In classful IPv4 addressing, how many Class C networks are possible?",
+   "options": [
+    "2<sup>14</sup>",
+    "2<sup>7</sup>",
+    "2<sup>21</sup>",
+    "2<sup>24</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "Class C addresses start with bits 110 and use 24 bits for the network.",
+    "24 − 3 fixed bits = 21 free bits → 2<sup>21</sup> networks."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "A network uses the (non-contiguous) subnet mask 255.255.31.0. Which pair of IP addresses could be on this network?",
+   "options": [
+    "172.57.88.62 and 172.56.87.233",
+    "10.35.28.2 and 10.35.29.4",
+    "191.203.31.87 and 191.234.31.88",
+    "128.8.129.43 and 128.8.161.55"
+   ],
+   "answer": 3,
+   "solution": [
+    "Same network ⇔ equal after AND with the mask: first two octets equal and (third octet AND 31) equal.",
+    "(A) first octets differ. (B) 28 & 31 = 28, 29 & 31 = 29 — differ. (C) second octets differ.",
+    "(D) 129 & 31 = 1 and 161 & 31 = 1, first two octets equal → same network."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A router's table:<table class=\"lv-t\"><tr><th>Destination</th><th>Subnet mask</th><th>Interface</th></tr><tr><td>128.75.43.0</td><td>255.255.255.0</td><td>Eth0</td></tr><tr><td>128.75.43.0</td><td>255.255.255.128</td><td>Eth1</td></tr><tr><td>192.12.17.5</td><td>255.255.255.255</td><td>Eth3</td></tr><tr><td>default</td><td></td><td>Eth2</td></tr></table>On which interfaces are packets for 128.75.43.16 and 192.12.17.10 sent?",
+   "options": [
+    "Eth1 and Eth2",
+    "Eth0 and Eth2",
+    "Eth0 and Eth3",
+    "Eth1 and Eth3"
+   ],
+   "answer": 0,
+   "solution": [
+    "128.75.43.16 matches both the /24 (Eth0) and the /25 (Eth1, hosts 0–127); the longest match wins → Eth1.",
+    "192.12.17.10 is not the single host 192.12.17.5 → default → Eth2."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "An organisation with a class B network wants subnets for 64 departments. Which subnet mask should it use?",
+   "options": [
+    "255.255.0.0",
+    "255.255.64.0",
+    "255.255.128.0",
+    "255.255.252.0"
+   ],
+   "answer": 3,
+   "solution": [
+    "64 subnets need 6 subnet bits taken from the 16 host bits.",
+    "Mask = 16 + 6 = 22 ones → 255.255.252.0."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "C1 has IP 203.197.2.53 with netmask 255.255.128.0; C2 has IP 203.197.75.201 with netmask 255.255.192.0. Which statement is true?",
+   "options": [
+    "C1 and C2 both think they are on the same network",
+    "C2 thinks C1 is on its network, but C1 thinks C2 is on a different one",
+    "C1 thinks C2 is on its network, but C2 thinks C1 is on a different one",
+    "C1 and C2 both think they are on different networks"
+   ],
+   "answer": 2,
+   "solution": [
+    "C1 uses its own mask: C1 → 203.197.0.0, C2 → 75 & 128 = 0 → 203.197.0.0. C1 thinks C2 is local.",
+    "C2 uses its mask: C2 → 75 & 192 = 64 → 203.197.64.0, C1 → 2 & 192 = 0 → 203.197.0.0. C2 thinks C1 is on another network."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "A class B address is split into subnets using a 6-bit subnet number. What is the maximum number of subnets and of hosts per subnet?",
+   "options": [
+    "62 subnets and 262142 hosts",
+    "64 subnets and 262142 hosts",
+    "62 subnets and 1022 hosts",
+    "64 subnets and 1024 hosts"
+   ],
+   "answer": 2,
+   "solution": [
+    "Older (classful) rule used in this paper: all-0 and all-1 subnet numbers are not used → 2<sup>6</sup> − 2 = 62 subnets.",
+    "Host bits = 16 − 6 = 10 → 2<sup>10</sup> − 2 = 1022 hosts (network and broadcast addresses removed)."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "A class B network uses subnet mask 255.255.248.0. What is the most hosts a subnet can have?",
+   "options": [
+    "1022",
+    "1023",
+    "2046",
+    "2047"
+   ],
+   "answer": 2,
+   "solution": [
+    "248 = 11111000 → mask has 21 ones, leaving 11 host bits.",
+    "2<sup>11</sup> − 2 = 2046 hosts."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "Computers A (10.105.1.113) and B (10.105.1.91) use the same netmask N. Which value of N must NOT be used if A and B are to be on the same network?",
+   "options": [
+    "255.255.255.0",
+    "255.255.255.128",
+    "255.255.255.192",
+    "255.255.255.224"
+   ],
+   "answer": 3,
+   "solution": [
+    "Last octets: 113 = 0111 0001, 91 = 0101 1011. They agree only in the first 2 bits after the /24.",
+    "/24, /25, /26 keep them together (both → .0, .0, .64). /27: 113 → .96, 91 → .64 — different networks."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "A CIDR router receives a packet for 131.23.151.76. Its table:<table class=\"lv-t\"><tr><th>Prefix</th><th>Interface</th></tr><tr><td>131.16.0.0/12</td><td>3</td></tr><tr><td>131.28.0.0/14</td><td>5</td></tr><tr><td>131.19.0.0/16</td><td>2</td></tr><tr><td>131.22.0.0/15</td><td>1</td></tr></table>On which interface is it forwarded?",
+   "nat": [
+    1,
+    1
+   ],
+   "solution": [
+    "Second octet 23 = 00010111.",
+    "/12: 23 & 240 = 16 ✓. /14: 23 & 252 = 20 ≠ 28. /16: 23 ≠ 19. /15: 23 & 254 = 22 ✓.",
+    "Longest match among /12 and /15 is /15 → interface 1."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "In the network 200.10.11.144/27, what is the fourth octet (decimal) of the last address that can be given to a host?",
+   "nat": [
+    158,
+    158
+   ],
+   "solution": [
+    "/27 keeps the top 3 bits of the last octet: 144 = 100 10000 → network 200.10.11.128 (128–159).",
+    "159 is the broadcast address, so the last host address ends in 158."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "Machines M, N, P have IPs 100.10.5.2, 100.10.5.5 and 100.10.5.6, all with mask 255.255.255.252. Which is true?",
+   "options": [
+    "M, N and P are all in the same subnet",
+    "Only N and P are in the same subnet",
+    "M, N and P are in three different subnets",
+    "Only M and N are in the same subnet"
+   ],
+   "answer": 1,
+   "solution": [
+    "/30 blocks of 4: .2 → 100.10.5.0; .5 → 100.10.5.4; .6 → 100.10.5.4.",
+    "So only N and P share a subnet."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "An organisation needs one IP address for each of its 1500 computers. The ISP uses CIDR, serves from 202.61.0.0/17, and wants to keep its routing table small through route aggregation. Which blocks could the ISP give the organisation?<br>I. 202.61.84.0/21 &nbsp; II. 202.61.104.0/21 &nbsp; III. 202.61.64.0/21 &nbsp; IV. 202.61.144.0/21",
+   "options": [
+    "I and II only",
+    "II and III only",
+    "III and IV only",
+    "I and IV only"
+   ],
+   "answer": 1,
+   "solution": [
+    "1500 addresses need a block of 2048 = a /21; a /21 must start at a third octet that is a multiple of 8.",
+    "I: 84 is not a multiple of 8 → not a valid /21 start.",
+    "IV: 144 lies outside 202.61.0.0/17 (third octet 0–127).",
+    "II (104) and III (64) are valid aligned blocks inside the ISP's space."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "A packet for 145.36.109.70 reaches a router with this table:<table class=\"lv-t\"><tr><th>Subnet</th><th>Mask</th><th>Interface</th></tr><tr><td>145.36.0.0</td><td>/16</td><td>E1</td></tr><tr><td>145.36.128.0</td><td>/17</td><td>E2</td></tr><tr><td>145.36.64.0</td><td>/18</td><td>E3</td></tr><tr><td>145.36.255.0</td><td>/24</td><td>E4</td></tr><tr><td>Default</td><td>–</td><td>E5</td></tr></table>Where is it sent?",
+   "options": [
+    "E3",
+    "E1",
+    "E2",
+    "E5"
+   ],
+   "answer": 0,
+   "solution": [
+    "Third octet 109 = 01101101.",
+    "/16 ✓ (E1). /17: top bit 0 ≠ 1 ✗. /18: top two bits 01 = 64 ✓ (E3). /24: 109 ≠ 255 ✗.",
+    "Longest match is /18 → E3."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "A router's forwarding table:<table class=\"lv-t\"><tr><th>Subnet number</th><th>Subnet mask</th><th>Interface</th></tr><tr><td>200.150.0.0</td><td>255.255.0.0</td><td>1</td></tr><tr><td>200.150.64.0</td><td>255.255.224.0</td><td>2</td></tr><tr><td>200.150.68.0</td><td>255.255.255.0</td><td>3</td></tr><tr><td>200.150.68.64</td><td>255.255.255.244</td><td>4</td></tr><tr><td>Default</td><td></td><td>0</td></tr></table>A packet for 200.150.68.118 arrives. Which interface gets it?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "solution": [
+    "Entry 4: 118 AND 244 = 116 (and AND 224, if that mask was meant, = 96) — neither is 64 → no match.",
+    "Entry 3: 200.150.68.0/24 ✓. Entry 2: 68 AND 224 = 64 ✓. Entry 1 ✓.",
+    "Longest matching mask is entry 3 → interface 3."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "Which CIDR prefix covers exactly the addresses 10.12.2.0 to 10.12.3.255?",
+   "options": [
+    "10.12.2.0/24",
+    "10.12.2.0/22",
+    "10.12.0.0/22",
+    "10.12.2.0/23"
+   ],
+   "answer": 3,
+   "solution": [
+    "2 = 0000001<b>0</b>, 3 = 0000001<b>1</b>: the third octets differ only in the last bit.",
+    "So 16 + 7 = 23 bits are fixed → 10.12.2.0/23 (512 addresses, 2.0–3.255)."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "A subnet has mask 255.255.255.192. How many hosts can it have at most?",
+   "options": [
+    "14",
+    "30",
+    "62",
+    "126"
+   ],
+   "answer": 2,
+   "solution": [
+    "192 = 11000000 → 6 host bits.",
+    "2<sup>6</sup> − 2 = 62 hosts."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "A company has the class C network 204.204.204.0 and wants three subnets: one with 100 hosts and two with 50 hosts each. Which set of subnet/mask pairs works?",
+   "options": [
+    "204.204.204.128/255.255.255.192, 204.204.204.0/255.255.255.128, 204.204.204.64/255.255.255.128",
+    "204.204.204.0/255.255.255.192, 204.204.204.192/255.255.255.128, 204.204.204.64/255.255.255.128",
+    "204.204.204.128/255.255.255.128, 204.204.204.192/255.255.255.192, 204.204.204.224/255.255.255.192",
+    "204.204.204.128/255.255.255.128, 204.204.204.64/255.255.255.192, 204.204.204.0/255.255.255.192"
+   ],
+   "answer": 3,
+   "solution": [
+    "100 hosts need a /25 (126 hosts); 50 hosts need a /26 (62 hosts).",
+    "(D): 128/25 = 128–255, 64/26 = 64–127, 0/26 = 0–63 — no overlap, all sizes fit.",
+    "(A) and (B) overlap (a /25 at .0 already covers .64); (C) puts /26 blocks inside the /25 at .128."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "A subnetted class B network has broadcast address 144.16.95.255. What can be said about its subnet mask?",
+   "options": [
+    "It must be 255.255.224.0",
+    "It must be 255.255.240.0",
+    "It must be 255.255.248.0",
+    "It could be any of 255.255.224.0, 255.255.240.0, 255.255.248.0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Third octet 95 = 0101 1111. Broadcast = all host bits 1.",
+    "Mask 224 (3 subnet bits): host part 11111 ✓. 240: host part 1111 ✓. 248: host part 111 ✓.",
+    "So any of the three masks is possible."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "Host X (192.168.1.97) reaches host Y (192.168.1.80) through routers R1 and R2. R1 has addresses 192.168.1.135 and 192.168.1.110; R2 has 192.168.1.67 and 192.168.1.155. The netmask is 255.255.255.224. How many distinct subnets must already exist?",
+   "options": [
+    "6",
+    "3",
+    "2",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "/27 blocks of 32 in the last octet: 97 → 96, 80 → 64, 135 → 128, 110 → 96, 67 → 64, 155 → 128.",
+    "Blocks 64, 96 and 128 → 3 subnets."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "Host X = 192.168.1.97, Y = 192.168.1.80, R1 = 192.168.1.135 / 192.168.1.110, R2 = 192.168.1.67 / 192.168.1.155; X reaches Y through R1 and R2; mask 255.255.255.224. What should X use as its default gateway?",
+   "options": [
+    "192.168.1.67",
+    "192.168.1.110",
+    "192.168.1.135",
+    "192.168.1.155"
+   ],
+   "answer": 1,
+   "solution": [
+    "X is in the block .96–.127.",
+    "The only router interface in that block is R1's 192.168.1.110."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+  }
+ ]
+}
