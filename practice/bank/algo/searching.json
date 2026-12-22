@@ -1,0 +1,87 @@
+{
+ "title": "Searching: binary search and sorting-based tricks",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "pool": "7300",
+   "q": "This C function tries to find x in Y[0..9] by binary search, but it has a bug:<pre> 1. f(int Y[10], int x) {\n 2.   int i, j, k;\n 3.   i = 0; j = 9;\n 4.   do {\n 5.     k = (i + j) / 2;\n 6.     if (Y[k] &lt; x) i = k; else j = k;\n 7.   } while (Y[k] != x &amp;&amp; i &lt; j);\n 8.   if (Y[k] == x) printf(&quot;x is in the array&quot;);\n 9.   else printf(&quot;x is not in the array&quot;);\n10. }</pre>For which contents of Y and value of x does it fail?",
+   "options": [
+    "Y = [1 2 3 4 5 6 7 8 9 10] and x &lt; 10",
+    "Y = [1 3 5 7 9 11 13 15 17 19] and x &lt; 1",
+    "Y = [2 2 2 2 2 2 2 2 2 2] and x &gt; 2",
+    "Y = [2 4 6 8 10 12 14 16 18 20], 2 &lt; x &lt; 20 and x even"
+   ],
+   "answer": 2,
+   "solution": [
+    "With all elements 2 and x &gt; 2, every step does i = k: i goes 4, 6, 7, 8 and then stays 8 with j = 9, k = 8.",
+    "Y[8] ≠ x and i &lt; j forever — an infinite loop.",
+    "Simulating the other three cases, the function always terminates with the right answer."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "all four cases simulated with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "set": 3,
+   "pool": "4291",
+   "q": "listA holds n &gt; 0 elements in ascending order. What is this function?<pre>int ProcessArray(int *listA, int x, int n) {\n    int i = 0, j = n - 1, k;\n    do {\n        k = (i + j) / 2;\n        if (x &lt;= listA[k]) j = k - 1;\n        if (listA[k] &lt;= x) i = k + 1;\n    } while (i &lt;= j);\n    if (listA[k] == x) return k;\n    else return -1;\n}</pre>",
+   "options": [
+    "It loops forever when x is not in listA",
+    "It is an implementation of binary search",
+    "It always finds the maximum element of listA",
+    "It can return −1 even when x is in listA"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each step halves [i, j]; when listA[k] == x both ifs fire (j = k − 1, i = k + 1), the loop stops and k is returned.",
+    "Run on 500 random sorted arrays and every x: always the right index or −1, never a loop — it is binary search."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "run on 500 random sorted arrays × all x with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "pool": "8261",
+   "q": "P<sub>1</sub>, …, P<sub>n</sub> are n points in the plane, no three collinear. Among the n(n − 1)/2 lines through pairs of points, L<sub>ab</sub> is the one with the steepest gradient. What is the time of the best algorithm to find P<sub>a</sub> and P<sub>b</sub>?",
+   "options": [
+    "Θ(n)",
+    "Θ(n log n)",
+    "Θ(n log² n)",
+    "Θ(n²)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The steepest line always joins two points that are neighbours in x-order (a point between them would give one of the two halves an even steeper slope).",
+    "So sort by x (Θ(n log n)) and check the n − 1 neighbouring pairs (Θ(n)): Θ(n log n) in total."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "neighbour property checked on 2000 random point sets with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "pool": "3383",
+   "q": "Radix sort is used to sort n integers in the range (n<sup>k/2</sup>, n<sup>k</sup>], where k &gt; 0 does not depend on n. How long does it take?",
+   "options": [
+    "Θ(n)",
+    "Θ(kn)",
+    "Θ(n log n)",
+    "Θ(n²)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each key has log₂(n<sup>k</sup>) = k log n bits; with a fixed digit size (e.g. bits) radix sort does Θ(n) work per digit.",
+    "Θ(k log n) digits × Θ(n) = Θ(n log n) for constant k."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "reasoned from radix-sort cost (digits × n); compared with the GATE key"
+  }
+ ]
+}
