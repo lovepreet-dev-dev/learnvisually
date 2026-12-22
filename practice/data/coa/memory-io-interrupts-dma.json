@@ -308,6 +308,33 @@
 "verified": "reasoned from memory / I/O organisation; compared with the GATE key"
 },
 {
+"id": "gatecs-2013-4065",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A hard disk has 16 surfaces (0–15), 16384 cylinders (0–16383) and 64 sectors (0–63) per track, 512 bytes per sector. Data are laid out cylinder by cylinder, addressed as &lt;cylinder, surface, sector&gt;. A 42797 KB file is stored contiguously starting at &lt;1200, 9, 40&gt;. What is the cylinder number of its last sector?",
+"options": [
+"1281",
+"1282",
+"1283",
+"1284"
+],
+"answer": 3,
+"solution": [
+"The file needs 42797 × 1024 / 512 = 85594 sectors. One cylinder = 16 × 64 = 1024 sectors.",
+"The start is sector 9 × 64 + 40 = 616 of cylinder 1200, so the last sector is number 616 + 85593 = 86209 counted from cylinder 1200's start → cylinder 1200 + ⌊86209 / 1024⌋ = 1284."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 29,
+"verified": "computed in python; compared with the GATE key"
+},
+{
 "id": "gatecs-2013-4690",
 "exam": "GATE CS",
 "label": "GATE CS 2013",

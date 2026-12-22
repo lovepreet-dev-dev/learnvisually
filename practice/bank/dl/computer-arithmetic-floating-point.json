@@ -1,0 +1,339 @@
+{
+ "title": "Computer arithmetic & IEEE-754 floating point",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "The decimal value 0.5 in IEEE single precision has",
+   "options": [
+    "fraction bits 000…000 and exponent value 0",
+    "fraction bits 000…000 and exponent value −1",
+    "fraction bits 100…000 and exponent value 0",
+    "no exact representation"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.5 = 1.0 × 2⁻¹: the stored fraction is all zeros and the (unbiased) exponent is −1 (bit pattern 3F000000H)."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "2886"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "In IEEE floating point, the hexadecimal value 0x00000000 stands for",
+   "options": [
+    "the normalised value 2⁻¹²⁷",
+    "the normalised value 2⁻¹²⁶",
+    "the normalised value +0",
+    "the special value +0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Exponent field 0 and fraction 0 is the special encoding of +0 (it is not a normalised number)."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "7276"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "A float X (IEEE-754 single: 1 sign, 8 biased-exponent, 23 mantissa bits) is set to −14.25. What is X in hexadecimal?",
+   "options": [
+    "C1640000H",
+    "416C0000H",
+    "41640000H",
+    "C16C0000H"
+   ],
+   "answer": 0,
+   "solution": [
+    "14.25 = 1110.01₂ = 1.11001 × 2³ → exponent 3 + 127 = 130 = 10000010, fraction 1100100…",
+    "Sign 1 → 1 10000010 11001000… = C1640000H."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "7418"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "The 32-bit IEEE-754 single-precision pattern 0011 1110 0110 1101 0000 0000 0000 0000 is closest to",
+   "options": [
+    "1.45 × 10¹",
+    "1.45 × 10⁻¹",
+    "2.27 × 10⁻¹",
+    "2.27 × 10¹"
+   ],
+   "answer": 2,
+   "solution": [
+    "Sign 0, exponent 01111100 = 124 → 2⁻³; fraction .1101101 → 1.8516.",
+    "1.8516 / 8 = 0.2314 ≈ 2.27 × 10⁻¹ (closest option)."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "8586"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "IEEE-754 single precision (bias 127): S = 1, E = 10000001, F = 11110000000000000000000. What is the value (2 decimal places)?",
+   "nat": [
+    -7.75,
+    -7.75
+   ],
+   "solution": [
+    "E = 129 → 2². Mantissa 1.1111₂ = 1.9375.",
+    "−1.9375 × 4 = −7.75."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "7503"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "P = 0xC1800000 and Q = 0x3F5C2EF4 are IEEE-754 single-precision numbers. Which is P × Q in the same format?",
+   "options": [
+    "0x404C2EF4",
+    "0x405C2EF4",
+    "0xC15C2EF4",
+    "0xC14C2EF4"
+   ],
+   "answer": 2,
+   "solution": [
+    "P = −16 = −1.0 × 2⁴, so multiplying only flips the sign and adds 4 to Q's exponent; the fraction bits stay 5C2EF4.",
+    "Q's exponent field 0x7E (126) → 130 = 0x82: sign 1 + 1000 0010 + fraction → 0xC15C2EF4."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "12054"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "Which IEEE-754 single-precision number is the largest?",
+   "options": [
+    "Sign 0, exponent 0111 1111, mantissa 23 zeros",
+    "Sign 0, exponent 0111 1111, mantissa 23 ones",
+    "Sign 0, exponent 1111 1110, mantissa 23 ones",
+    "Sign 0, exponent 1111 1111, mantissa 23 ones"
+   ],
+   "answer": 2,
+   "solution": [
+    "(a) = 1, (b) ≈ 2. (d) has exponent all ones with a non-zero mantissa → NaN, not a number.",
+    "(c) is the largest finite value, about 3.4 × 10³⁸."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "13970"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "The IEEE-754 single-precision pattern 1 10000011 10100000000000000000000 has the value",
+   "options": [
+    "−10",
+    "−13",
+    "−26",
+    "none of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Exponent 131 → 2⁴; mantissa 1.101₂ = 1.625; sign negative → −1.625 × 16 = −26."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "5642"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "R1 = 0x42200000 and R2 = 0xC1200000 hold IEEE-754 single-precision values. If R3 = R1 / R2, what is in R3?",
+   "options": [
+    "0x40800000",
+    "0xC0800000",
+    "0x83400000",
+    "0xC8500000"
+   ],
+   "answer": 1,
+   "solution": [
+    "R1 = 40, R2 = −10 → R3 = −4 = −1.0 × 2² → 1 10000001 000… = 0xC0800000."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "7502"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "RA = 0xC1400000, RB = 0x42100000, RC = 0x41400000 (IEEE-754 single) hold A, B, C. Which is FALSE?",
+   "options": [
+    "A + C = 0",
+    "C = A + B",
+    "B = 3C",
+    "B − C > 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "A = −12, B = 36, C = 12. A + B = 24 ≠ 12, so (b) is false; the others hold."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "10393"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "RX = 0xC1100000, RY = 0x40C00000, RZ = 0x41400000 hold X, Y, Z in IEEE-754 single precision. Which are CORRECT?",
+   "options": [
+    "4(X + Y) + Z = 0",
+    "2Y − Z = 0",
+    "4X + 3Z = 0",
+    "X + Y + Z = 0"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": [
+    "X = −9, Y = 6, Z = 12.",
+    "(a) 4(−3) + 12 = 0 ✓ (b) 12 − 12 = 0 ✓ (c) −36 + 36 = 0 ✓ (d) 9 ≠ 0."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "144568"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "q": "A = 2.0 × 10³⁰, B = −2.0 × 10³⁰, C = 1.0 on a machine with 32-bit floating point. The program runs X := A + B; Y := A + C; X := X + C; Y := Y + B. What are X and Y?",
+   "options": [
+    "X = 1.0, Y = 1.0",
+    "X = 1.0, Y = 0.0",
+    "X = 0.0, Y = 1.0",
+    "X = 0.0, Y = 0.0"
+   ],
+   "answer": 1,
+   "solution": [
+    "A + B = 0 exactly, so X = 1.0.",
+    "A + C rounds back to A (a 24-bit mantissa cannot hold 1 next to 10³⁰), so Y = A + B = 0.0."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "7487"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "A processor's PSW has carry, overflow and sign flags. It adds the 2's complement numbers 01001101 and 11101001. What are carry, overflow and sign afterwards?",
+   "options": [
+    "1, 1, 0",
+    "1, 0, 0",
+    "0, 1, 0",
+    "1, 0, 1"
+   ],
+   "answer": 1,
+   "solution": [
+    "01001101 + 11101001 = 1 00110110: carry out 1, result 00110110 (sign 0).",
+    "77 + (−23) = 54 fits in 8 bits → no overflow."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "6462"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "Using Booth's algorithm, how is the multiplier −57 recoded (8 bits)?",
+   "options": [
+    "0 −1 0 0 1 0 0 −1",
+    "1 1 0 0 0 1 1 1",
+    "0 −1 0 0 1 0 0 0",
+    "0 1 0 0 −1 0 0 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "−57 = 11000111 in 8-bit 2's complement. Booth digit i = b<sub>i−1</sub> − b<sub>i</sub> (b<sub>−1</sub> = 0).",
+    "Result (MSB first): 0 −1 0 0 1 0 0 −1."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "6441"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "An N-bit carry-lookahead adder (N a multiple of 4) is built from 74181 4-bit ALUs and 74182 lookahead-carry generators. With the best arrangement, the minimum addition time is",
+   "options": [
+    "proportional to N",
+    "proportional to log N",
+    "constant",
+    "none of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "The 74182s can be stacked in a tree, each level handling 4 times as many bits, so the delay grows with the number of levels: O(log N)."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "reasoned from the carry-lookahead tree; compared with the GATE key",
+   "pool": "5567"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "How much ROM is needed to implement a 4-bit × 4-bit multiplier as a lookup table?",
+   "options": [
+    "64 bits",
+    "128 bits",
+    "1 Kbits",
+    "2 Kbits"
+   ],
+   "answer": 3,
+   "solution": [
+    "Inputs: 4 + 4 = 8 bits → 2⁸ rows; output: 8 bits.",
+    "2⁸ × 8 = 2048 bits = 2 Kbits."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "2882"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "What is the minimum ROM size that stores the full truth table of an 8-bit × 8-bit multiplier?",
+   "options": [
+    "32K × 16 bits",
+    "64K × 16 bits",
+    "16K × 32 bits",
+    "64K × 32 bits"
+   ],
+   "answer": 1,
+   "solution": [
+    "16 input bits → 2¹⁶ = 64K words; the product needs 16 bits → 64K × 16."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
+   "pool": "6436"
+  }
+ ]
+}

@@ -1,0 +1,662 @@
+{
+ "title": "Instruction formats, addressing modes & control unit",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "A processor has a load-store ISA; the first operand of every instruction is the destination. X, Y, Z are memory operands and R0, R1, R2 registers. Which sequence implements Z = X + Y?",
+   "options": [
+    "ADD Z, X, Y",
+    "LOAD R0, X<br>ADD Z, R0, Y",
+    "ADD R0, X, Y<br>STORE Z, R0",
+    "LOAD R0, X<br>LOAD R1, Y<br>ADD R2, R0, R1<br>STORE Z, R2"
+   ],
+   "answer": 3,
+   "solution": [
+    "In a load-store machine only LOAD/STORE touch memory; ALU instructions use registers only → (d)."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "215641"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "Match each addressing mode with the high-level data it suits:<br>P. Immediate · Q. Indirect · R. Base with index · S. Base with offset (displacement)<br>1. Array element · 2. Pointer · 3. Record (struct) field · 4. Constant",
+   "options": [
+    "P-4, Q-3, R-1, S-2",
+    "P-4, Q-2, R-1, S-3",
+    "P-1, Q-4, R-3, S-2",
+    "P-2, Q-3, R-1, S-4"
+   ],
+   "answer": 1,
+   "solution": [
+    "Immediate = constant; indirect = follow a pointer; base + index = array[i]; base + fixed offset = field of a record."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "215645"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "A processor has 16 general-purpose registers and a 2-byte format for every instruction; opcodes may vary in length. M-type: 2 registers + 6-bit immediate. R-type: 3 registers. C-type: 1 register + 6-bit offset. With 2 M-type and 7 R-type opcodes, at most how many C-type opcodes are possible?",
+   "options": [
+    "8",
+    "4",
+    "64",
+    "16"
+   ],
+   "answer": 1,
+   "solution": [
+    "Registers need 4 bits. Operand bits: M 14, R 12, C 10.",
+    "Encoding space 2¹⁶: M uses 2 × 2¹⁴ = 32768, R uses 7 × 2¹² = 28672 → 4096 left.",
+    "C-type: 4096 / 2¹⁰ = 4 opcodes."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "221475"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1996",
+   "year": 1996,
+   "q": "A microprogrammed control unit must generate 25 control signals, and at most two are active in any microinstruction. What is the minimum number of control-word bits?",
+   "options": [
+    "2",
+    "2.5",
+    "10",
+    "12"
+   ],
+   "answer": 2,
+   "solution": [
+    "Use two encoded fields, each naming one of the 25 signals or 'none' (26 values) → 5 bits each → 10 bits."
+   ],
+   "src": "gfg:gate-cs-1996",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6486"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1997",
+   "year": 1997,
+   "q": "A microinstruction must specify (a) none or one of three micro-operations of one kind and (b) none or up to six micro-operations of another kind (any subset). What is the minimum number of bits?",
+   "options": [
+    "9",
+    "5",
+    "8",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "(a) 4 choices → 2 encoded bits. (b) any subset of 6 → 6 bits, one per operation. Total 8."
+   ],
+   "src": "gfg:gate-cs-1997",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6482"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1999",
+   "year": 1999,
+   "q": "Order these control-unit designs by speed, fastest first: hardwired control, vertical microprogramming, horizontal microprogramming.",
+   "options": [
+    "Hardwired, vertical, horizontal",
+    "Hardwired, horizontal, vertical",
+    "Horizontal, vertical, hardwired",
+    "Vertical, horizontal, hardwired"
+   ],
+   "answer": 1,
+   "solution": [
+    "Hardwired logic is fastest. Horizontal microcode drives signals directly; vertical microcode needs decoding first → slowest."
+   ],
+   "src": "gfg:gate-cs-1999",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6471"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "q": "Best match:<br>X. Indirect addressing · Y. Indexed addressing · Z. Base-register addressing<br>I. Array implementation · II. Writing relocatable code · III. Passing an array as a parameter",
+   "options": [
+    "(X, III) (Y, I) (Z, II)",
+    "(X, II) (Y, III) (Z, I)",
+    "(X, III) (Y, II) (Z, I)",
+    "(X, I) (Y, III) (Z, II)"
+   ],
+   "answer": 0,
+   "solution": [
+    "An array parameter is passed as an address → indirect. Indexing walks an array. A base register lets code be relocated."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "7515"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "Horizontal microprogramming",
+   "options": [
+    "needs no signal decoders",
+    "gives larger microinstructions than vertical microprogramming",
+    "uses one bit per control signal",
+    "all of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "One bit per signal → wide words, no decoding needed. All three hold."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "7510"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "In the 8085, which instructions modify the program counter?",
+   "options": [
+    "Only PCHL",
+    "Only ADD instructions",
+    "Only JMP and CALL",
+    "All instructions"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every instruction advances the PC past itself during fetch; jumps/calls/PCHL load it with a new value."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "7507"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "In absolute addressing mode",
+   "options": [
+    "the operand is in the instruction",
+    "the address of the operand is in the instruction",
+    "the instruction names a register holding the operand's address",
+    "the operand's location is implicit"
+   ],
+   "answer": 1,
+   "solution": [
+    "Absolute (direct) mode: the instruction carries the operand's memory address. (a) is immediate, (c) register indirect, (d) implied."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "7508"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "A hypothetical processor has 8-bit registers A, B, C. Program:<pre>      MOV B, #0      ; B <- 0\n      MOV C, #8      ; C <- 8\nZ:    CMP C, #0      ; compare C with 0\n      JZ  X          ; jump to X if the zero flag is set\n      SUB C, #1      ; C <- C - 1\n      RRC A, #1      ; rotate A right through the carry by one bit:\n                     ; (a7…a0, carry c0) becomes (c0 a7…a1, carry a0)\n      JC  Y          ; jump to Y if carry is set\n      JMP Z\nY:    ADD B, #1      ; B <- B + 1\n      JMP Z\nX:</pre>After the program runs, B holds",
+   "options": [
+    "the number of 0 bits in A's initial value A0",
+    "the number of 1 bits in A0",
+    "A0",
+    "8"
+   ],
+   "answer": 1,
+   "solution": [
+    "The loop runs 8 times; each RRC moves the next bit of A into the carry, and B counts the times the carry is 1.",
+    "So B = number of 1 bits of A0 (checked for every A0 and carry by simulation)."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "program simulated in python for all 512 (A, carry) starts; compared with the GATE key",
+   "pool": "7504"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "Same program as above (8 rotations of A through the carry, counting 1 bits in B). Which instruction placed at X makes A end with its initial value?",
+   "options": [
+    "RRC A, #1",
+    "NOP",
+    "LRC A, #1 (rotate left through carry)",
+    "ADD A, #1"
+   ],
+   "answer": 0,
+   "solution": [
+    "Rotating through the carry is a 9-bit rotation (A + carry), so after 8 steps A is one step short of its start.",
+    "One more RRC A, #1 completes the 9-bit cycle and restores A (verified by simulation)."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "program simulated in python for all 512 (A, carry) starts; compared with the GATE key",
+   "pool": "7505"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "Which addressing modes are suitable for relocating a program at run time?<br>(i) Absolute (ii) Based (iii) Relative (iv) Indirect",
+   "options": [
+    "(i) and (iv)",
+    "(i) and (ii)",
+    "(ii) and (iii)",
+    "(i), (ii) and (iv)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Based and PC-relative addresses are computed from a register at run time, so moving the program only changes that register. Absolute addresses break when the program moves."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "7459"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A CPU with registers R1, R2, R3 runs:<table class=\"tbl\"><tr><th>Instruction</th><th>Operation</th><th>Size (words)</th></tr><tr><td>MOV R1, 5000</td><td>R1 ← Memory[5000]</td><td>2</td></tr><tr><td>MOV R2, (R1)</td><td>R2 ← Memory[(R1)]</td><td>1</td></tr><tr><td>ADD R2, R3</td><td>R2 ← R2 + R3</td><td>1</td></tr><tr><td>MOV 6000, R2</td><td>Memory[6000] ← R2</td><td>2</td></tr><tr><td>HALT</td><td>machine halts</td><td>1</td></tr></table>Costs: register ↔ memory transfer 3 cycles, register-only ADD 1 cycle, fetch + decode 2 cycles per word. How many cycles does the program take?",
+   "options": [
+    "29",
+    "24",
+    "23",
+    "20"
+   ],
+   "answer": 1,
+   "solution": [
+    "MOV R1, 5000: 4 + 3 = 7. MOV R2, (R1): 2 + 3 = 5. ADD: 2 + 1 = 3. MOV 6000, R2: 4 + 3 = 7. HALT: 2.",
+    "Total 24."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "7471"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "Same program, loaded from address 1000 in byte-addressable memory with 32-bit words. If an interrupt arrives while the CPU is halted after executing HALT, what return address (decimal) is saved on the stack?",
+   "options": [
+    "1007",
+    "1020",
+    "1024",
+    "1028"
+   ],
+   "answer": 3,
+   "solution": [
+    "Sizes 2 + 1 + 1 + 2 + 1 = 7 words = 28 bytes, so HALT occupies 1024–1027.",
+    "After HALT has executed the PC points past it: 1028."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "7470"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "A three-word instruction <code>ADD A[R0], @B</code>: the destination A[R0] uses indexed mode (index register R0), the source @B uses indirect mode; A and B are in words 2 and 3 of the instruction. The sum is stored in the destination. How many memory cycles does the execute phase need?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "Read destination operand at A + R0 (1). Read B to get the operand's address (1), then the operand (1). Write the result (1) → 4."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6414"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "A CPU has 24-bit instructions and a program starts at address 300 (decimal, byte addresses). Which is a legal program-counter value?",
+   "options": [
+    "400",
+    "500",
+    "600",
+    "700"
+   ],
+   "answer": 2,
+   "solution": [
+    "Instructions are 3 bytes, so the PC is 300 + 3k: only 600 fits (600 − 300 = 300 = 3 × 100)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6398"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "Which are true of auto-increment addressing?<br>I. It is useful for self-relocating code. II. An extra ALU is needed for the effective-address calculation. III. The increment depends on the size of the data item.",
+   "options": [
+    "I only",
+    "II only",
+    "III only",
+    "II and III only"
+   ],
+   "answer": 2,
+   "solution": [
+    "The pointer moves by the operand size (III). It has nothing to do with relocation, and the increment can reuse existing adders."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6383"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "A program uses six temporaries:<pre>a = 1\nb = 10\nc = 20\nd = a + b\ne = c + d\nf = c + e\nb = c + e\ne = b + f\nd = 5 + e\nreturn d + f</pre>All operations take register operands. What is the minimum number of registers needed with no spilling?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "Liveness analysis: at most 3 values are live at any point (e.g. c, e and f), so 3 registers suffice and fewer cannot."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "live variables counted backwards in python; compared with the GATE key",
+   "pool": "4873"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "The instruction <code>LW R1, 20(R2)</code> reads a 32-bit word from memory into R1; the address is 20 + contents of R2. Which addressing mode best describes it?",
+   "options": [
+    "Immediate",
+    "Register",
+    "Register indirect scaled",
+    "Base indexed (base register + displacement)"
+   ],
+   "answer": 3,
+   "solution": [
+    "A register supplies the base and the instruction a constant offset: base/displacement addressing — option (d) in the paper's wording."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "4801"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "A 32-bit machine has one-word instructions and 64 registers of 32 bits. It must support 45 instructions with two register operands and an unsigned immediate operand. What is the largest immediate value?",
+   "nat": [
+    16383,
+    16383
+   ],
+   "solution": [
+    "Opcode 6 bits (45 ≤ 64), registers 6 + 6 → immediate = 32 − 18 = 14 bits → 2¹⁴ − 1 = 16383."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "6399"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "In a three-address instruction format, each address field can specify",
+   "options": [
+    "either a memory operand or a register",
+    "either a register or an implied accumulator",
+    "only a register or an implied accumulator",
+    "a memory operand, a register or an implied accumulator"
+   ],
+   "answer": 0,
+   "solution": [
+    "Address fields name explicit operands (memory or register). An implied accumulator needs no field — that is what one-address machines use."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6427"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "Byte-addressable memory; all registers including PC and PSW are 2 bytes. A stack starts at 0100H, grows upward, and SP points to the top element; SP = 016EH now. CALL is two words (opcode, subroutine address; 1 word = 2 bytes) and works as: push PC, push PSW, load PC with the subroutine address. PC = 5FA0H just before CALL is fetched. What is SP after CALL?",
+   "options": [
+    "016AH",
+    "016CH",
+    "0170H",
+    "0172H"
+   ],
+   "answer": 3,
+   "solution": [
+    "Two 2-byte pushes on an upward stack: 016E → 0170 → 0172."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6431"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "A processor has 40 instructions and 24 general-purpose registers. A 32-bit instruction has an opcode, two register operands and an immediate operand. How many bits are left for the immediate?",
+   "nat": [
+    16,
+    16
+   ],
+   "solution": [
+    "Opcode 6 bits, each register 5 bits → 32 − 16 = 16."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "6450"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "A processor has 64 registers and 12 instructions. Each instruction has an opcode, two source registers, one destination register and a 12-bit immediate, and is stored byte-aligned. How many bytes does a 100-instruction program take?",
+   "nat": [
+    500,
+    500
+   ],
+   "solution": [
+    "4 + 3 × 6 + 12 = 34 bits → 5 bytes per instruction → 500 bytes."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "6452"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "For (a − 1) * (((b + c) / 3) + d) on a load/store machine (only loads/stores touch memory; arithmetic uses registers or immediates), what is the minimum number of registers an optimal code generator needs without spilling?",
+   "nat": [
+    2,
+    2
+   ],
+   "solution": [
+    "Evaluate the larger subtree first: R1 = b, R2 = c, R1 = R1 + R2, R1 = R1 / 3, R2 = d, R1 = R1 + R2, R2 = a, R2 = R2 − 1, R1 = R2 * R1.",
+    "Two registers (Sethi–Ullman number of the tree = 2)."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "8658"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "Which characteristics are used in RISC designs?<br>I. Register-to-register arithmetic only II. Fixed-length instructions III. Hardwired control unit",
+   "options": [
+    "I and II only",
+    "II and III only",
+    "I and III only",
+    "I, II and III"
+   ],
+   "answer": 3,
+   "solution": [
+    "RISC = load-store (I), fixed-length easy-to-decode instructions (II), and simple hardwired control (III)."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6499"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "A processor has 16 integer registers and 64 floating-point registers, and 2-byte instructions. Type-1: 4 instructions with 3 integer registers. Type-2: 8 instructions with 2 FP registers. Type-3: 14 instructions with 1 integer + 1 FP register. Type-4: N instructions with 1 FP register. What is the largest N?",
+   "nat": [
+    32,
+    32
+   ],
+   "solution": [
+    "Space 2¹⁶ = 65536. Type-1 4 × 2¹² = 16384, Type-2 8 × 2¹² = 32768, Type-3 14 × 2¹⁰ = 14336 → 2048 left.",
+    "Type-4 uses 6 operand bits: 2048 / 2⁶ = 32."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "6500"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "A processor has 64 registers and 16-bit instructions. I-type: opcode, one register, 4-bit immediate. R-type: opcode, two registers. With 8 I-type opcodes, at most how many R-type opcodes are there?",
+   "nat": [
+    14,
+    14
+   ],
+   "solution": [
+    "I-type operands = 10 bits → 8 × 2¹⁰ = 8192 encodings used; 65536 − 8192 = 57344 left.",
+    "R-type operands = 12 bits → 57344 / 4096 = 14."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "6591"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "A processor has 64 general-purpose registers and 50 instruction types; instructions are 32 bits. For <code>ADD R1, #25</code> (R1 = R1 + 25), at most how many bits can hold the immediate?",
+   "options": [
+    "16",
+    "20",
+    "22",
+    "24"
+   ],
+   "answer": 1,
+   "solution": [
+    "Opcode 6 bits (50 ≤ 64) + one register 6 bits → 32 − 12 = 20."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "144475"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "A processor with 16 registers uses 32-bit instructions: opcode, addressing-mode field, two register fields and a 16-bit scalar. With 8 addressing modes, at most how many opcodes are possible for each mode?",
+   "options": [
+    "16",
+    "32",
+    "64",
+    "36"
+   ],
+   "answer": 1,
+   "solution": [
+    "Mode 3 bits, registers 4 + 4, scalar 16 → opcode = 32 − 27 = 5 bits → 32."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "14022"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "A 32-bit instruction format, byte-addressable memory, 150 instructions split equally into R-type and I-type:<br>R-type: OPCODE | UNUSED | DST reg | SRC reg 1 | SRC reg 2<br>I-type: OPCODE | DST reg | SRC reg | immediate/address<br>One opcode bit tells R from I; the rest choose the operation. There are 50 registers and all register fields have equal size. X = UNUSED bits, Y = OPCODE bits, Z = immediate bits. What is X + 2Y + Z?",
+   "nat": [
+    34,
+    34
+   ],
+   "solution": [
+    "75 operations per type → 7 bits + 1 type bit: Y = 8. Registers: 6 bits.",
+    "R-type: 8 + X + 18 = 32 → X = 6. I-type: 8 + 12 + Z = 32 → Z = 12.",
+    "X + 2Y + Z = 6 + 16 + 12 = 34."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "field widths / opcode space counted in python; compared with the GATE key",
+   "pool": "14023"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "A control unit has 125 signals in 5 groups of mutually exclusive signals: 20, 70, 2, 10 and 23. How many control-word bits does vertical microprogramming save compared with horizontal?",
+   "options": [
+    "0",
+    "103",
+    "22",
+    "55"
+   ],
+   "answer": 1,
+   "solution": [
+    "Horizontal: 125 bits. Vertical (one encoded field per group): 5 + 7 + 1 + 4 + 5 = 22 bits.",
+    "Saving 125 − 22 = 103 (the GATE key encodes each group without a separate 'none' code)."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6445"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "Which statement about relative addressing is FALSE?",
+   "options": [
+    "It allows shorter instructions",
+    "It allows indexing array elements with the same instruction",
+    "It makes relocation easy",
+    "It gives faster address calculation than absolute addressing"
+   ],
+   "answer": 3,
+   "solution": [
+    "Relative addressing must add an offset to the PC, so it cannot be faster than absolute addressing, where the address is used as is."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6457"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "Every instruction of a CPU takes 7 cycles; there are 140 instructions and the control unit must generate 125 signals. A horizontal microprogrammed control unit uses a single address field for branching. What are the minimum sizes of the control word and of the control address register?",
+   "options": [
+    "125, 7",
+    "125, 10",
+    "135, 7",
+    "135, 10"
+   ],
+   "answer": 3,
+   "solution": [
+    "Control memory holds 140 × 7 = 980 microinstructions → 10-bit addresses.",
+    "Control word = 125 signal bits + 10-bit address field = 135."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key",
+   "pool": "6465"
+  }
+ ]
+}

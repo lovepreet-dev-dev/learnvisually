@@ -1,0 +1,864 @@
+{
+ "title": "Pipelining, hazards & CPU performance",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "Register renaming is done in pipelined processors",
+   "options": [
+    "as an alternative to compile-time register allocation",
+    "for fast access to parameters and local variables",
+    "to handle certain kinds of hazards",
+    "as part of address translation"
+   ],
+   "answer": 2,
+   "solution": [
+    "Renaming gives each new value its own physical register, removing WAR and WAW (name) dependences that would otherwise stall the pipeline."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "2920"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "Which dependence between register operands of different instructions can cause a data hazard in a pipeline (the true dependence)?",
+   "options": [
+    "Read-after-read",
+    "Read-after-write",
+    "Write-after-read",
+    "Write-after-write"
+   ],
+   "answer": 1,
+   "solution": [
+    "RAW is the true data dependence: the later instruction needs a value that is not written yet. RAR never conflicts; WAR and WAW are name dependences (removable by renaming)."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "211997"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "In a pipelined processor the EX stage does the memory read for LOAD and the work of arithmetic/logic instructions. The clock cycle is 1 ns and latch delays are negligible. For a 100-instruction program P:<table class=\"tbl\"><tr><th>Instruction</th><th>t<sub>EX</sub> (ns)</th><th>Count</th></tr><tr><td>LOAD</td><td>1.8</td><td>15</td></tr><tr><td>IMUL</td><td>1.5</td><td>10</td></tr><tr><td>IDIV</td><td>2.5</td><td>5</td></tr><tr><td>FADD</td><td>1.7</td><td>10</td></tr><tr><td>FSUB</td><td>1.7</td><td>5</td></tr><tr><td>FMUL</td><td>2.8</td><td>15</td></tr><tr><td>FDIV</td><td>3.2</td><td>5</td></tr><tr><td>all others</td><td>&lt; 1.0</td><td>35</td></tr></table>For how many clock cycles is the pipeline stalled by structural hazards in the EX stage?",
+   "nat": [
+    95,
+    95
+   ],
+   "solution": [
+    "An instruction needing ⌈t<sub>EX</sub>⌉ cycles holds EX for ⌈t<sub>EX</sub>⌉ − 1 extra cycles.",
+    "LOAD 1×15 + IMUL 1×10 + IDIV 2×5 + FADD 1×10 + FSUB 1×5 + FMUL 2×15 + FDIV 3×5 = 15 + 10 + 10 + 10 + 5 + 30 + 15 = 95."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "212000"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "A non-pipelined unit at 1.6 GHz takes 5 cycles per instruction on average. A pipelined version aimed at 1 instruction per cycle but runs only at 1.2 GHz, and 30 % of instructions stall for 2 cycles. What is the speed-up of the pipelined design (two decimals)?",
+   "nat": [
+    2.34,
+    2.34
+   ],
+   "solution": [
+    "Non-pipelined: 5 / 1.6 = 3.125 ns per instruction.",
+    "Pipelined: (1 + 0.3 × 2) / 1.2 = 1.333 ns per instruction.",
+    "Speed-up = 3.125 / 1.333 = 2.34."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "212006"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "q": "T1 is the time one instruction takes on a pipelined CPU and T2 the time on an identical non-pipelined CPU. Then",
+   "options": [
+    "T1 ≤ T2",
+    "T1 ≥ T2",
+    "T1 < T2",
+    "T1 = T2 + one fetch cycle"
+   ],
+   "answer": 1,
+   "solution": [
+    "Pipelining improves throughput, not the latency of a single instruction; latch delays and the slowest-stage clock can only make one instruction take as long or longer."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6425"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "A pipelined processor's performance suffers if",
+   "options": [
+    "the stages have different delays",
+    "consecutive instructions depend on each other",
+    "stages share hardware resources",
+    "all of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "Unequal stages waste time in the faster ones; dependences cause data hazards; shared hardware causes structural hazards."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6422"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "A pipelined CPU has a single ALU. Which situations can cause a hazard?<br>1. Instruction j+1 uses the result of instruction j.<br>2. A conditional jump executes.<br>3. Instructions j and j+1 need the ALU at the same time.",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "3 only",
+    "All three"
+   ],
+   "answer": 3,
+   "solution": [
+    "1 = data hazard, 2 = control hazard, 3 = structural hazard."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6421"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A 4-stage pipeline has stage delays 150, 120, 160 and 140 ns, and each inter-stage register adds 5 ns. With a constant clock, how long does it take to process 1000 items?",
+   "options": [
+    "120.4 µs",
+    "160.5 µs",
+    "165.5 µs",
+    "590.0 µs"
+   ],
+   "answer": 2,
+   "solution": [
+    "Clock = 160 + 5 = 165 ns.",
+    "(4 + 999) × 165 ns = 165,495 ns ≈ 165.5 µs."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6420"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "A 5-stage CPU: IF (fetch), RD (decode + register read), EX (ALU / address), MA (memory access; a store uses the value read in RD), WB (write back), one cycle each, with operand forwarding. Instructions:<pre>I1: L R0, loc1    ; R0 <= M[loc1]\nI2: A R0, R0      ; R0 <= R0 + R0\nI3: S R2, R0      ; R2 <= R2 - R0</pre>How many clock cycles does the sequence take, from the fetch of I1?",
+   "options": [
+    "8",
+    "10",
+    "12",
+    "15"
+   ],
+   "answer": 0,
+   "solution": [
+    "I1: IF 1, RD 2, EX 3, MA 4, WB 5. The loaded value is ready after MA (cycle 4), so I2's EX is cycle 5 (WB 7).",
+    "I3 gets I2's sum forwarded from EX: its EX is cycle 6, WB cycle 8 → 8 cycles."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6417"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "A 5-stage pipelined CPU runs at 1 GHz. A conditional branch computes its target and condition in stage 3, and no new instruction is fetched until the outcome is known. A program runs 10⁹ instructions, 20 % of them conditional branches, and otherwise 1 cycle per instruction. What is the total execution time?",
+   "options": [
+    "1.0 s",
+    "1.2 s",
+    "1.4 s",
+    "1.6 s"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each branch costs 2 stall cycles (stages 1 and 2 wait for stage 3).",
+    "Cycles = 10⁹ × (1 + 0.2 × 2) = 1.4 × 10⁹ → 1.4 s."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6408"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "A pipeline with stages IF, ID (decode + operand fetch), EX, WB; IF, ID and WB take 1 cycle; EX takes 1 cycle for ADD/SUB and 3 for MUL. Operand forwarding is used. How many cycles does this take?<pre>ADD R2, R1, R0    ; R2 <- R0 + R1\nMUL R4, R3, R2    ; R4 <- R3 * R2\nSUB R6, R5, R4    ; R6 <- R5 - R4</pre>",
+   "options": [
+    "7",
+    "8",
+    "10",
+    "14"
+   ],
+   "answer": 1,
+   "solution": [
+    "ADD: EX 3, WB 4. MUL gets R2 forwarded: EX 4–6, WB 7. SUB gets R4 forwarded: EX 7, WB 8 → 8 cycles."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6392"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "Which of these are NOT true for a pipelined processor?<br>I. Bypassing can handle all RAW hazards.<br>II. Register renaming can remove all register-carried WAR hazards.<br>III. Dynamic branch prediction can remove control-hazard penalties.",
+   "options": [
+    "I and II only",
+    "I and III only",
+    "II and III only",
+    "I, II and III"
+   ],
+   "answer": 1,
+   "solution": [
+    "I false: a load followed by a dependent instruction still needs a stall.",
+    "II true: renaming removes WAR/WAW on registers.",
+    "III false: mispredictions still cost cycles."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6386"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "A pipelined processor has one branch delay slot. Code:<pre>I1: ADD R2 <- R7 + R8\nI2: SUB R4 <- R5 - R6\nI3: ADD R1 <- R2 + R3\nI4: STORE Memory[R4] <- [R1]\n    BRANCH to Label if R1 == 0</pre>Which instruction can be moved into the delay slot without any other change?",
+   "options": [
+    "I1",
+    "I2",
+    "I3",
+    "I4"
+   ],
+   "answer": 3,
+   "solution": [
+    "The delay-slot instruction runs after the branch decision is made, so it must not feed the branch (R1 ← I3 ← I1) and must not be needed before a later instruction.",
+    "I2 feeds I4's address; only I4 (the store) can move after the branch."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "7295"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "A 4-stage pipeline: the cycles each instruction spends in stages S1–S4 are<table class=\"tbl\"><tr><th></th><th>S1</th><th>S2</th><th>S3</th><th>S4</th></tr><tr><th>I1</th><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><th>I2</th><td>1</td><td>3</td><td>2</td><td>2</td></tr><tr><th>I3</th><td>2</td><td>1</td><td>1</td><td>3</td></tr><tr><th>I4</th><td>1</td><td>2</td><td>2</td><td>2</td></tr></table>How many cycles does the loop <code>for (i = 1 to 2) { I1; I2; I3; I4; }</code> take?",
+   "options": [
+    "16",
+    "23",
+    "28",
+    "30"
+   ],
+   "answer": 1,
+   "solution": [
+    "An instruction enters a stage when it has left the previous stage and the previous instruction has left this stage.",
+    "Simulating the 8 instructions stage by stage, the last one leaves S4 at cycle 23."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "4965"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "A 5-stage pipeline IF, ID, OF, PO, WO; all stages take 1 cycle except PO: 1 for ADD/SUB, 3 for MUL, 6 for DIV. Operand forwarding is used. How many cycles does this take?<pre>I0: MUL R2, R0, R1   ; R2 <- R0 * R1\nI1: DIV R5, R3, R4   ; R5 <- R3 / R4\nI2: ADD R2, R5, R2   ; R2 <- R5 + R2\nI3: SUB R5, R2, R6   ; R5 <- R2 - R6</pre>",
+   "options": [
+    "13",
+    "15",
+    "17",
+    "19"
+   ],
+   "answer": 1,
+   "solution": [
+    "I0 PO 4–6; I1 PO 7–12 (PO is busy until 6); I2 needs R5 → PO 13; I3 needs R2 → PO 14, WO 15."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "4870"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "On a non-pipelined processor an interrupt service routine moves 500 bytes from a device to memory:<pre>Initialise the address register\nInitialise the count to 500\nLOOP: Load a byte from the device\n      Store it in memory at the address register\n      Increment the address register\n      Decrement the count\n      If count != 0 go to LOOP</pre>Each statement is one instruction: 1 cycle, except load/store which take 2 cycles. A DMA controller instead needs 20 cycles of set-up plus 2 cycles per byte. What is the approximate speed-up with DMA?",
+   "options": [
+    "3.4",
+    "4.4",
+    "5.1",
+    "6.7"
+   ],
+   "answer": 0,
+   "solution": [
+    "Program: 2 + 500 × (2 + 2 + 1 + 1 + 1) = 3502 cycles.",
+    "DMA: 20 + 500 × 2 = 1020 cycles. 3502 / 1020 ≈ 3.4."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "4808"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "q": "A 5-stage pipeline without branch prediction: FI 5 ns, DI 7 ns, FO 10 ns, EI 8 ns, WO 6 ns, with a 1 ns buffer after each stage. A program of 12 instructions I1 … I12 has one branch, I4, whose target is I9, and the branch is taken. How long (ns) does the program take?",
+   "options": [
+    "132",
+    "165",
+    "176",
+    "328"
+   ],
+   "answer": 1,
+   "solution": [
+    "Clock = 10 + 1 = 11 ns.",
+    "I4 decides in EI (cycle 7), so I9 is fetched in cycle 8. I9 … I12 then finish at cycle 8 + 3 + 4 = 15.",
+    "15 × 11 = 165 ns."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "4701"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "Processors P1 and P2 run the same instruction set. For the same program and input, P2 takes 25 % less time but has 20 % higher CPI than P1. P1 runs at 1 GHz. What is P2's clock frequency in GHz?",
+   "nat": [
+    1.6,
+    1.6
+   ],
+   "solution": [
+    "Time = IC × CPI / f. 0.75 = 1.2 × (1 / f₂) → f₂ = 1.2 / 0.75 = 1.6 GHz."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "2960"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "A 6-stage pipeline has perfectly balanced stages and no cycle-time overhead. If 25 % of the instructions incur 2 stall cycles, what is the speed-up over non-pipelined execution?",
+   "nat": [
+    4,
+    4
+   ],
+   "solution": [
+    "Non-pipelined: 6 cycles per instruction. Pipelined CPI = 1 + 0.25 × 2 = 1.5.",
+    "Speed-up = 6 / 1.5 = 4."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6400"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "Pipeline-register latency is zero. Which processor has the highest peak clock frequency?<br>P1: 4 stages, 1, 2, 2, 1 ns · P2: 4 stages, 1, 1.5, 1.5, 1.5 ns · P3: 5 stages, 0.5, 1, 1, 0.6, 1 ns · P4: 5 stages, 0.5, 0.5, 1, 1, 1.1 ns",
+   "options": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "answer": 2,
+   "solution": [
+    "The clock is set by the slowest stage: 2, 1.5, 1 and 1.1 ns → P3 (1 GHz) is fastest."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6405"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "A 5-stage pipeline IF, ID/RF, EX, MEM, WB has latencies 1, 2.2, 2, 1 and 0.75 ns. To raise the frequency, ID/RF is split into ID, RF1, RF2 (2.2/3 ns each) and EX into EX1, EX2 (1 ns each): 8 stages. 20 % of the instructions are branches, which produce the next instruction address at the end of EX (old design) or EX2 (new design); IF stalls after fetching a branch until then. All other instructions have CPI 1 in both designs. The program takes P ns on the old and Q ns on the new design. What is P/Q?",
+   "nat": [
+    1.53,
+    1.55
+   ],
+   "solution": [
+    "Old: clock 2.2 ns, branch resolved in stage 3 → 2 stalls: CPI = 1 + 0.2 × 2 = 1.4 → 3.08 ns per instruction.",
+    "New: clock 1 ns, resolved in stage 6 → 5 stalls: CPI = 1 + 0.2 × 5 = 2 → 2 ns per instruction.",
+    "P/Q = 3.08 / 2 = 1.54."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6406"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "A non-pipelined processor runs at 2.5 GHz with average CPI 4. It is rebuilt as a 5-stage pipeline that runs at 2 GHz with no stalls. What is the speed-up?",
+   "nat": [
+    3.2,
+    3.2
+   ],
+   "solution": [
+    "Old: 4 / 2.5 = 1.6 ns per instruction. New: 1 / 2 = 0.5 ns. Speed-up = 3.2."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6428"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "Instructions (first register = result of the other two):<pre>MUL R5, R0, R1\nDIV R6, R2, R3\nADD R7, R5, R6\nSUB R8, R7, R4</pre>run on a 4-stage pipeline IF, OF, PO, WB. IF, OF and WB take 1 cycle; PO takes 1 cycle for ADD/SUB, 3 for MUL and 5 for DIV. Results are forwarded from PO to OF. How many cycles does the sequence take?",
+   "options": [
+    "11",
+    "12",
+    "13",
+    "14"
+   ],
+   "answer": 2,
+   "solution": [
+    "MUL PO 3–5; DIV PO 6–10 (PO busy); ADD needs R5, R6 → PO 11; SUB needs R7 → PO 12, WB 13."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6432"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "Reservation table of a 3-stage pipeline (X = stage busy):<table class=\"tbl\"><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><th>S1</th><td>X</td><td></td><td></td><td></td><td>X</td></tr><tr><th>S2</th><td></td><td>X</td><td></td><td>X</td><td></td></tr><tr><th>S3</th><td></td><td></td><td>X</td><td></td><td></td></tr></table>What is the minimum average latency (MAL)?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "4"
+   ],
+   "answer": 0,
+   "solution": [
+    "Forbidden latencies: 4 (S1 at 1 and 5) and 2 (S2 at 2 and 4). Collision vector 1010.",
+    "Searching the state diagram, the best cycles ((3) or (1, 5)) average 3 → MAL = 3."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6435"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "Instructions have the form OP Ri, Rj, Rk (Ri ← Rj OP Rk):<pre>I1: ADD R1, R2, R3\nI2: MUL R7, R1, R3\nI3: SUB R4, R1, R5\nI4: ADD R3, R2, R4\nI5: MUL R7, R8, R9</pre>S1: there is an anti-dependence between I2 and I5. S2: there is an anti-dependence between I2 and I4. S3: in a pipeline an anti-dependence always causes stalls. Which are correct?",
+   "options": [
+    "Only S1",
+    "Only S2",
+    "Only S1 and S2",
+    "Only S2 and S3"
+   ],
+   "answer": 1,
+   "solution": [
+    "Anti-dependence = write after read. I2 reads R3, I4 writes R3 → S2 true.",
+    "I2 and I5 both write R7 → output dependence, not anti (S1 false). Anti-dependences in an in-order pipeline need not stall (S3 false)."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6434"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "A 4-stage pipeline has stage delays 800, 500, 400 and 300 ps. The first stage is replaced by two stages of 600 and 350 ps. By what percentage does the throughput increase?",
+   "nat": [
+    33,
+    34
+   ],
+   "solution": [
+    "Throughput = 1 / slowest stage: from 1/800 to 1/600.",
+    "Increase = 800/600 − 1 = 33.3 %."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6449"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "A 3 GHz processor has a 3-stage pipeline with latencies v1, v2, v3 where v1 = 3v2/4 = 2v3. If the longest stage is split into two equal stages, what is the new frequency in GHz (ignore register delays)?",
+   "nat": [
+    4,
+    4
+   ],
+   "solution": [
+    "v2 = 4v1/3 is the longest, v3 = v1/2. 3 GHz → v2 = 1/3 ns → v1 = 0.25 ns.",
+    "Split v2 into two of 1/6 ns: now v1 = 0.25 ns is the longest → 4 GHz."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6454"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "Stages IF, ID, OF, EX, WB take 5, 4, 20, 10 and 3 ns; each inter-stage buffer adds 2 ns. NP is the plain 5-stage pipeline; EP splits OF into OF1 (12 ns) and OF2 (8 ns). What is the speed-up of EP over NP for 20 independent instructions (two decimals)?",
+   "nat": [
+    1.5,
+    1.51
+   ],
+   "solution": [
+    "NP: clock 22 ns, time (5 + 19) × 22 = 528 ns.",
+    "EP: clock 12 + 2 = 14 ns, time (6 + 19) × 14 = 350 ns.",
+    "528 / 350 = 1.508."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "8685"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "A RISC pipeline IF, ID, OF, PO, WB: every stage takes 1 cycle except PO. Of 100 instructions, 40 need 3 PO cycles, 35 need 2 and 25 need 1. With no data or control hazards, how many cycles does the sequence take?",
+   "nat": [
+    219,
+    219
+   ],
+   "solution": [
+    "Base: 5 + 99 = 104 cycles. Every extra PO cycle delays everything behind it: 40 × 2 + 35 × 1 = 115.",
+    "104 + 115 = 219."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6502"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "A non-pipelined processor at 2.5 GHz takes 5 cycles per instruction. A 5-stage pipeline version runs at 2 GHz. In a program 30 % are memory instructions, 60 % ALU and 10 % branches; 5 % of memory instructions stall 50 cycles (cache misses) and 50 % of branches stall 2 cycles. What is the speed-up (two decimals)?",
+   "nat": [
+    2.16,
+    2.16
+   ],
+   "solution": [
+    "Non-pipelined: 5 × 0.4 = 2 ns per instruction.",
+    "Pipelined CPI = 1 + 0.3 × 0.05 × 50 + 0.1 × 0.5 × 2 = 1.85 → 0.925 ns.",
+    "2 / 0.925 = 2.16."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6590"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "A five-stage pipeline has stage delays 150, 120, 150, 160 and 140 ns plus 5 ns register delay between stages. How long (ns) do 100 independent instructions take with no stalls?",
+   "nat": [
+    17160,
+    17160
+   ],
+   "solution": [
+    "Clock = 165 ns; (5 + 99) × 165 = 17160 ns."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "9155"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "A 5-stage pipeline IF, ID, EX, MEM, WB: ID only decodes and registers are read in EX. EX takes 1 cycle for ADD and 2 for MUL; other stages 1 cycle; latch delays ignored. The 8 instructions ADD, MUL, ADD, MUL, ADD, MUL, ADD, MUL form a chain: each MUL needs the ADD before it and each ADD (except the first) needs the MUL before it. Speed-up = time without operand forwarding / time with forwarding. What is it (two decimals)?",
+   "nat": [
+    1.87,
+    1.88
+   ],
+   "solution": [
+    "With forwarding the next EX starts right after the producer's EX: ADD EX 3, MUL 4–5, ADD 6, … last MUL EX 13–14 → done at cycle 16.",
+    "Without forwarding the next EX waits until after the producer's WB: each ADD+MUL pair takes 7 cycles → last WB at cycle 30.",
+    "30 / 16 = 1.875."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "9156"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "Processor X1 at 2 GHz has a 5-stage pipeline with base CPI 1. Program P has 30 % branches, each costing 2 stall cycles. X2 (same clock) adds a branch predictor that removes the stall for correctly predicted branches (wrong predictions cost the same as before). With 80 % prediction accuracy, what is the speed-up of X2 over X1 (two decimals)?",
+   "nat": [
+    1.43,
+    1.43
+   ],
+   "solution": [
+    "CPI(X1) = 1 + 0.3 × 2 = 1.6; CPI(X2) = 1 + 0.3 × 0.2 × 2 = 1.12.",
+    "1.6 / 1.12 = 1.43."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6596"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "A program runs on a non-pipelined processor when an external device interrupts it. Steps (not in order): (i) save the program counter; (ii) load the PC with the ISR's start address; (iii) finish the current instruction. Which order is correct?",
+   "options": [
+    "(iii), (i), (ii)",
+    "(i), (iii), (ii)",
+    "(i), (ii), (iii)",
+    "(iii), (ii), (i)"
+   ],
+   "answer": 0,
+   "solution": [
+    "The current instruction completes first, then the return address is saved, then control jumps to the ISR."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "144429"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "A 5-stage pipeline has stage delays 180, 250, 150, 170 and 250 ns and a 10 ns inter-stage latch. With no stalls, how long (µs, two decimals) do 1000 instructions take?",
+   "nat": [
+    260.2,
+    261.2
+   ],
+   "solution": [
+    "Clock = 250 + 10 = 260 ns; (5 + 999) × 260 ns = 261,040 ns = 261.04 µs."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "144627"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "A 3-stage pipeline has stage delays 10, 20 and 14 ns, no other delays and no hazards; one instruction is fetched per cycle. What is the total time (ns) for 100 instructions?",
+   "nat": [
+    2040,
+    2040
+   ],
+   "solution": [
+    "Clock = 20 ns; (3 + 99) × 20 = 2040 ns."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "12042"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "A program has 25 % load/store instructions and ideal CPI 2. The instruction-cache miss rate is 2 %, the data-cache miss rate 8 %, and the miss penalty 100 cycles. What speed-up would a perfect cache (no misses) give?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "solution": [
+    "Real CPI = 2 + 0.02 × 100 + 0.25 × 0.08 × 100 = 2 + 2 + 2 = 6.",
+    "6 / 2 = 3."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "13869"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "In a 5-stage pipeline (IF, ID, EX, MEM, WB), which statements about forwarding are CORRECT?",
+   "options": [
+    "Forwarding passes a result from a source stage of an earlier instruction to the destination stage of a later one",
+    "The output of MEM can be forwarded to the input of EX of the next instruction",
+    "Forwarding cannot prevent every stall",
+    "Forwarding needs no extra hardware"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": [
+    "(a), (b) describe forwarding. (c) true — load-use still stalls. (d) false — it needs extra paths and multiplexers."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "78679"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "Format: Opcode dest, src1, src2.<pre>I1: DIV R3, R1, R2\nI2: SUB R5, R3, R4\nI3: ADD R3, R5, R6\nI4: MUL R7, R3, R8</pre>Which statements are TRUE?",
+   "options": [
+    "There is a WAW dependence on R3 between I3 and I4",
+    "There is a WAR dependence on R3 between I1 and I3",
+    "There is a RAW dependence on R3 between I1 and I2",
+    "There is a RAW dependence on R3 between I2 and I3"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": [
+    "I1 writes R3, I2 reads it → RAW (c) true.",
+    "I3 writes R3 and I4 reads it → RAW, not WAW. I1 and I3 both write R3 → WAW, not WAR. I2 reads R3 before I3 writes it → WAR, not RAW."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "13974"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "A non-pipelined unit at 2 GHz takes 6 cycles per instruction. It is redesigned as a 5-stage pipeline at 2 GHz with ideal throughput 1 per cycle; 20 % of instructions stall 2 cycles (data hazards) and 20 % stall 3 cycles (control hazards). What is the speed-up (one decimal)?",
+   "options": [
+    "3.0",
+    "3.5",
+    "2.5",
+    "4.0"
+   ],
+   "answer": 0,
+   "solution": [
+    "CPI = 1 + 0.2 × 2 + 0.2 × 3 = 2; speed-up = 6 / 2 = 3.0."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "13992"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "A CPU's floating-point unit is made 20 % faster and its fixed-point unit 10 % faster. Floating- to fixed-point operations are in the ratio 2 : 3, and a floating-point operation used to take twice as long as a fixed-point one. What is the overall speed-up?",
+   "options": [
+    "1.155",
+    "1.185",
+    "1.255",
+    "1.285"
+   ],
+   "answer": 0,
+   "solution": [
+    "Old time: 2 × 2 + 3 × 1 = 7. New: 4 / 1.2 + 3 / 1.1 = 3.333 + 2.727 = 6.061.",
+    "7 / 6.061 = 1.155."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6440"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "Design D1 is a 5-stage pipeline with stage times 3, 2, 4, 2 and 3 ns; D2 has 8 stages of 2 ns each. How much time does D2 save over D1 for 100 instructions?",
+   "options": [
+    "214 ns",
+    "202 ns",
+    "86 ns",
+    "−200 ns"
+   ],
+   "answer": 1,
+   "solution": [
+    "D1: (5 + 99) × 4 = 416 ns. D2: (8 + 99) × 2 = 214 ns. Saving = 202 ns."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6443"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "A processor takes 12 cycles per instruction. The pipelined version has 6 stages taking 3, 2, 5, 4, 6 and 2 cycles. What is the asymptotic speed-up for a very large number of instructions?",
+   "options": [
+    "1.83",
+    "2",
+    "3",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "Pipelined: one instruction per slowest stage = 6 cycles. 12 / 6 = 2."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6461"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "A non-pipelined single-cycle processor at 100 MHz is turned into a synchronous 5-stage pipeline with stages of 2.5, 1.5, 2, 1.5 and 2.5 ns and 0.5 ns latches. What is the speed-up for a large number of instructions?",
+   "options": [
+    "4.5",
+    "4.0",
+    "3.33",
+    "3.0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Old: 10 ns per instruction. New clock: 2.5 + 0.5 = 3 ns. 10 / 3 = 3.33."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "reasoned from pipeline hazard rules; compared with the GATE key",
+   "pool": "6466"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "Function F takes 5 ns on unit U<sub>F</sub> and G takes 3 ns on unit U<sub>G</sub>. With two U<sub>F</sub> and two U<sub>G</sub> units, F(G(X<sub>i</sub>)) must be computed for i = 1 … 10. Ignoring other delays, what is the minimum time in ns?",
+   "nat": [
+    28,
+    28
+   ],
+   "solution": [
+    "The two G units finish pairs at 3, 6, 9, 12, 15 ns.",
+    "The two F units are the bottleneck: each does 5 results, one every 5 ns starting at 3 → last finishes at 3 + 5 × 5 = 28 ns."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "6451"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "A program takes 100 ns on a 2 GHz single core. 90 % of its execution time can be fully parallelised, and every additional core adds 10 ns of overhead; the cores share the parallel part equally. How many cores minimise the execution time?",
+   "nat": [
+    3,
+    3
+   ],
+   "solution": [
+    "T(n) = 10 + 90/n + 10(n − 1).",
+    "T(1) = 100, T(2) = 65, T(3) = 60, T(4) = 62.5 → 3 cores."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
+   "pool": "13870"
+  }
+ ]
+}
