@@ -24,10 +24,19 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - [ ] full mocks open automatically once the bank has enough marked GATE PYQs per subject (mock.html lists what is short)
 
 ## P4 · All PYQs for topics already on the site
+- [x] (227ff48) os/disk-scheduling +14 (new bank file, page loads it)
+- [x] (c7ee5f2) os/page-replacement +13 (new bank file), os/virtual-memory-page-faults +2
+- [x] (dc0ab6a) ds/bst-counting +1; os deadlock topics checked — already complete (1 skip)
+- [ ] next: dbms (relational-algebra, indexing-bplus-trees, normal-forms…), toc (dfa-*), algo, remaining os (fork-ipc, io-dma)
+- [ ] helper used: a scratch script lists pool rows of a subject not close (token Jaccard ≥ 0.4) to any bank item — it is weak against
+      rewording, so ALWAYS grep the labels of the topic's bank before adding (IT 2005 / 1997 BST items were already there)
 - [ ] go topic by topic through the pool (index.json, subj + meta), add every missing GATE PYQ (reworded, solved, checked)
       into `cs/data/pyq/<s>/<slug>.js`, then re-run build_bank.py
 
 ## P5 · Question-only topics for subjects not on the site
+- [x] (dc0ab6a) mechanism: `practice/bank/<subject>/<topic>.json` = {"title", "questions": [same item format as cs banks]} → build_bank;
+  hub shows them as "questions only" (no page link). DS started: heaps 9, hashing 5, stacks-queues 5, linked-lists 2, avl-trees 3
+- [ ] DS image questions still open (see practice/tools/skipped.txt "todo (images)")
 - [ ] General Aptitude · Engineering + Discrete Maths · Digital Logic · Computer Networks · C programming · missing DS/TOC/CD/COA topics
       (bank files go straight into `practice/data/<subject>/<topic>.json`; topic sets list them; no explainer pages)
 
@@ -36,3 +45,4 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 
 ## Run log
 - 2026-12-22 21:42–22:10 · P1–P3 · first run (user started it by hand; asked for night windows to run from the start — SKILL.md gate updated until 2026-12-23 10:30): bank migrated (924 PYQs / 91 topics, 264 with paper marks), blueprint computed, engine + 4 pages built · checks: node --check all JS, test_core.js 10/10, JSON parse, Claude Browser: set test started/answered/marked/submitted (score 0.67 = 1 − ⅓ ✓), redo-wrong shows 1, history + trend, calculator 2^10+sqrt(16)=1028, dark + 375 px no overflow, console clean · next: P4 (more PYQs per topic) / P5 (GA, maths, DL, CN, C — mocks need them) · 5h usage 21 % · not pushed (no push-ok.txt)
+- 2026-12-22 22:00–22:20 · P4/P5 · disk-scheduling +14, page-replacement +13, virtual-memory +2, bst-counting +1, DS question-only topics +24 (heaps 9, hashing 5, stacks-queues 5, linked-lists 2, AVL 3); bank now 978 PYQs / 96 topics (306 with paper marks) · checks: every numerical simulated in /private/tmp scratch scripts (disk SSTF/LOOK, page replacement FIFO/LRU/OPT/look-ahead, heaps, hashing, BST), node --check, test_core 10/10, Claude Browser: disk + page-replacement pages render all cards (2025 frame table redrawn as HTML), hashing question-only set runs, console clean · skips in practice/tools/skipped.txt (4 disputed + image todo) · next: P4 dbms/toc/algo, then P5 GA/maths/DL/CN/C · 5h usage 26 % · not pushed (no push-ok.txt)
