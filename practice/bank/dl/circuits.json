@@ -1,0 +1,618 @@
+{
+ "title": "Logic gates, combinational & sequential circuits",
+ "note": "Question-only topic (no explainer page yet). GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "Let f(A, B) = A′ + B. Simplify f(f(x + y, y), z).",
+   "options": [
+    "x′ + z",
+    "xyz",
+    "xy′ + z",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "f(x + y, y) = (x + y)′ + y = x′y′ + y = x′ + y.",
+    "f(x′ + y, z) = (x′ + y)′ + z = xy′ + z."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A multiplexer has data inputs X, Y and control Z (Z = 0 selects X, Z = 1 selects Y). How should it be wired to give f = T + R with no extra hardware?",
+   "options": [
+    "R to X, 1 to Y, T to Z",
+    "T to X, R to Y, T to Z",
+    "T to X, R to Y, 0 to Z",
+    "R to X, 0 to Y, T to Z"
+   ],
+   "answer": 0,
+   "solution": [
+    "The mux gives Z′X + ZY. With Z = T, X = R, Y = 1: T′R + T = T + R."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "Which are the essential prime implicants of f(a, b, c) = a′c + ac′ + b′c?",
+   "options": [
+    "a′c and ac′",
+    "a′c and b′c",
+    "a′c only",
+    "ac′ and bc′"
+   ],
+   "answer": 0,
+   "solution": [
+    "f = Σ(1, 3, 4, 5, 6). Prime implicants: a′c (1, 3), ac′ (4, 6), b′c (1, 5), ab′ (4, 5).",
+    "Minterm 3 is covered only by a′c and 6 only by ac′ → essential. Minterm 5 has two choices, so b′c is not essential."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A circuit outputs a decimal digit as 4 bits (0 = 0000 … 9 = 1001). A combinational circuit must output 1 when the digit is ≥ 5. Using only AND, OR and NOT gates, what is the minimum number of gates?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "solution": [
+    "Codes 10–15 never occur (don't cares) → f = A + BD + BC = A + B(C + D).",
+    "Gates: OR(C, D), AND with B, OR with A → 3."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "In an SR latch built from two cross-coupled NAND gates, setting both S and R to 0 gives …",
+   "options": [
+    "Q = 0, Q′ = 1",
+    "Q = 1, Q′ = 0",
+    "Q = 1, Q′ = 1",
+    "Indeterminate states"
+   ],
+   "answer": 2,
+   "solution": [
+    "A NAND with a 0 input outputs 1, so both Q and Q′ are forced to 1 (the forbidden state)."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "Which switching expression equals f(A, B, C, D) = Σ(1, 4, 5, 9, 11, 12)?",
+   "options": [
+    "BC′D′ + A′C′D + AB′D",
+    "ABC′ + ACD + B′C′D",
+    "ACD′ + A′BC′ + AC′D′",
+    "A′BD + ACD′ + BCD′"
+   ],
+   "answer": 0,
+   "solution": [
+    "BC′D′ = {4, 12}, A′C′D = {1, 5}, AB′D = {9, 11} → exactly the six minterms (checked)."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "f(w, x, y, z) = Σ(1, 3, 4, 6, 9, 11, 12, 14). The function is …",
+   "options": [
+    "independent of one variable",
+    "independent of two variables",
+    "independent of three variables",
+    "dependent on all variables"
+   ],
+   "answer": 1,
+   "solution": [
+    "Flipping w or y never changes f; flipping x or z does → f = xz′ + x′z = x ⊕ z.",
+    "So it is independent of two variables."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "Using one multiplexer and one inverter only, what is the smallest multiplexer that can implement any Boolean function of n variables?",
+   "options": [
+    "2<sup>n</sup>-to-1",
+    "2<sup>n+1</sup>-to-1",
+    "2<sup>n−1</sup>-to-1",
+    "2<sup>n−2</sup>-to-1"
+   ],
+   "answer": 2,
+   "solution": [
+    "Use n − 1 variables as select lines; each data input is then 0, 1, x<sub>n</sub> or x<sub>n</sub>′ (the inverter gives x<sub>n</sub>′).",
+    "So a 2<sup>n−1</sup>-to-1 multiplexer is enough."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "How many 3-to-8 decoders with enable inputs are needed for a 6-to-64 decoder, with no other gates?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "answer": 2,
+   "solution": [
+    "8 decoders produce the 64 outputs (low 3 bits); one more decoder on the high 3 bits drives their 8 enables → 9."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "Using only 2-input NOR gates, what is the minimum number of gates for AB + C?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "solution": [
+    "AB + C = (A + C)(B + C) = NOR(NOR(A, C), NOR(B, C)) → 3 gates."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "An FSM with state bits A, B, one input and one output has this state table:<table class=\"lv-t\"><tr><th>A</th><th>B</th><th>input</th><th>next A</th><th>next B</th><th>output</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>Starting from A = 0, B = 0, what is the shortest input string that takes it to state A = 0, B = 1 with output 1?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "solution": [
+    "Breadth-first search over the table: 00 –1→ 01 (output 0) –0→ 10 –1→ 01 with output 1.",
+    "Length 3 (no shorter string works)."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "What is the minterm expansion of f(P, Q, R) = PQ + QR′ + PR′?",
+   "options": [
+    "m2 + m4 + m6 + m7",
+    "m0 + m1 + m3 + m5",
+    "m0 + m1 + m6 + m7",
+    "m2 + m3 + m4 + m5"
+   ],
+   "answer": 0,
+   "solution": [
+    "PQ → 6, 7; QR′ → 2, 6; PR′ → 4, 6 → m2 + m4 + m6 + m7."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "What is the minimum number of D flip-flops for a mod-258 counter?",
+   "options": [
+    "9",
+    "8",
+    "512",
+    "258"
+   ],
+   "answer": 0,
+   "solution": [
+    "2<sup>8</sup> = 256 < 258 ≤ 512 = 2<sup>9</sup> → 9 flip-flops."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "q": "Which expression does NOT represent the exclusive-NOR of x and y?",
+   "options": [
+    "xy + x′y′",
+    "x ⊕ y′",
+    "x′ ⊕ y",
+    "x′ ⊕ y′"
+   ],
+   "answer": 3,
+   "solution": [
+    "xy + x′y′, x ⊕ y′ and x′ ⊕ y are all XNOR.",
+    "x′ ⊕ y′ = x ⊕ y (complementing both inputs cancels) → XOR, not XNOR."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "Let k = 2<sup>n</sup>. An n-bit binary counter feeds an n-to-2<sup>n</sup> decoder. The circuit behaves like a …",
+   "options": [
+    "k-bit binary up counter",
+    "k-bit binary down counter",
+    "k-bit ring counter",
+    "k-bit Johnson counter"
+   ],
+   "answer": 2,
+   "solution": [
+    "As the counter counts, exactly one decoder output is 1 and the 1 moves one place per clock, wrapping around — a k-bit ring counter."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "With X meaning XOR, F(P, Q) = ((1 X P) X (P X Q)) X ((P X Q) X (Q X 0)). F equals …",
+   "options": [
+    "P + Q",
+    "(P + Q)′",
+    "P X Q",
+    "(P X Q)′"
+   ],
+   "answer": 3,
+   "solution": [
+    "The two (P X Q) cancel: F = (1 ⊕ P) ⊕ Q = P′ ⊕ Q = (P ⊕ Q)′."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "A positive-edge D flip-flop and a positive-edge JK flip-flop are connected: the D flip-flop's Q drives both J and K, and the JK flip-flop's Q drives D. Initially the D output is 1 and the JK output is 0. Which bit sequence (starting with the initial state) does the JK flip-flop's Q produce?",
+   "options": [
+    "0110110…",
+    "0100100…",
+    "011101110…",
+    "011001100…"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each clock: new D = old Q<sub>JK</sub>; Q<sub>JK</sub> toggles if old D = 1, else holds.",
+    "Simulated: 0, 1, 1, 0, 1, 1, 0, … → 0110110…"
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "A 4-bit Johnson counter starts at 0000. What is its counting sequence?",
+   "options": [
+    "0, 1, 3, 7, 15, 14, 12, 8, 0",
+    "0, 1, 3, 5, 7, 9, 11, 13, 15, 0",
+    "0, 2, 4, 6, 8, 10, 12, 14, 0",
+    "0, 8, 12, 14, 15, 7, 3, 1, 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "A Johnson counter shifts right and feeds back the inverted last bit: 0000 → 1000 → 1100 → 1110 → 1111 → 0111 → 0011 → 0001 → 0000.",
+    "In decimal: 0, 8, 12, 14, 15, 7, 3, 1, 0."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "What is the minimum number of JK flip-flops for a synchronous counter with count sequence 0, 0, 1, 1, 2, 2, 3, 3, 0, 0, …?",
+   "nat": [
+    3,
+    3
+   ],
+   "solution": [
+    "Each repeated value must be a different internal state: 8 states per cycle → 3 flip-flops."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "A half adder uses an XOR and an AND gate; a full adder uses two half adders and an OR gate. XOR delay is twice the AND/OR delay, which is 1.2 µs. What is the total propagation time of a 4-bit ripple-carry adder built from these full adders (µs)?",
+   "options": [
+    "12",
+    "19.2",
+    "21.9",
+    "17.6"
+   ],
+   "answer": 0,
+   "solution": [
+    "First full adder's carry: XOR (2.4) + AND (1.2) + OR (1.2) = 4.8 µs.",
+    "Each later carry needs AND + OR = 2.4 µs: carries at 7.2 and 9.6; the last stage's carry and sum are ready at 12.0 µs."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "A synchronous counter must count 0-1-0-2-0-3 and repeat. What is the minimum number of JK flip-flops?",
+   "nat": [
+    3,
+    3
+   ],
+   "solution": [
+    "The three 0s are followed by different values, so they are different states: 6 states → 3 flip-flops."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "A carry-lookahead adder for two n-bit integers is built from gates with fan-in at most 2. How long does an addition take?",
+   "options": [
+    "Θ(1)",
+    "Θ(log n)",
+    "Θ(√n)",
+    "Θ(n)"
+   ],
+   "answer": 1,
+   "solution": [
+    "With fan-in 2, the carry-lookahead (prefix) tree has depth proportional to log n → Θ(log n)."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "A Boolean operator # satisfies x # 0 = x, x # 1 = x′, x # x = 0 and x # x′ = 1. What is x # y?",
+   "options": [
+    "x′y + xy′",
+    "xy′ + (xy)",
+    "x′y + xy",
+    "xy + (xy)′"
+   ],
+   "answer": 0,
+   "solution": [
+    "These are exactly the rules of XOR → x′y + xy′."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "An 8-bit ripple-carry adder adds 2's complement integers A and B. With A = 1, which B makes the sum take longest to settle?",
+   "nat": [
+    -1,
+    -1
+   ],
+   "solution": [
+    "The longest delay is when a carry ripples through all 8 stages: 0000 0001 + 1111 1111 (B = −1)."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "8-bit 2's complement numbers A<sub>7</sub>…A<sub>0</sub> and B<sub>7</sub>…B<sub>0</sub> (A<sub>0</sub>, B<sub>0</sub> least significant) are added by a ripple-carry adder giving sum S<sub>7</sub>…S<sub>0</sub> and carries C<sub>7</sub>…C<sub>0</sub>. Overflow has happened if …",
+   "options": [
+    "the carry bit C<sub>7</sub> is 1",
+    "all carry bits C<sub>7</sub> … C<sub>0</sub> are 1",
+    "A<sub>7</sub>B<sub>7</sub>S<sub>7</sub>′ + A<sub>7</sub>′B<sub>7</sub>′S<sub>7</sub> is 1",
+    "A<sub>0</sub>B<sub>0</sub>S<sub>0</sub>′ + A<sub>0</sub>′B<sub>0</sub>′S<sub>0</sub> is 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "Overflow: two operands of the same sign give a result of the other sign.",
+    "That is A<sub>7</sub>B<sub>7</sub>S<sub>7</sub>′ + A<sub>7</sub>′B<sub>7</sub>′S<sub>7</sub> = 1."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "A multiplexer sits between 32 registers and an accumulator so that exactly one register's content moves to the accumulator at a time. How many select lines does it need?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "log<sub>2</sub> 32 = 5."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "A decoder with m inputs and n outputs uniquely addresses a byte-addressable 1 KB RAM. What is the minimum m + n?",
+   "nat": [
+    1034,
+    1034
+   ],
+   "solution": [
+    "1 KB = 1024 bytes → m = 10 inputs, n = 1024 outputs → 1034."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "In a 4-bit ripple counter the waveform at the last flip-flop has period 64 µs. What is the counter's clock frequency in kHz?",
+   "nat": [
+    250,
+    250
+   ],
+   "solution": [
+    "Each stage halves the frequency: the 4th output has period 2<sup>4</sup> × clock period → clock period = 4 µs.",
+    "Frequency = 1 / 4 µs = 250 kHz."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "F(P, Q) = (P′ + Q) ⊕ (P′Q). Which expressions are equivalent to F?",
+   "options": [
+    "(P ⊕ Q)′",
+    "P ⊕ Q",
+    "P′ ⊕ Q",
+    "P′ ⊕ Q′"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": [
+    "Truth table (P, Q = 00, 01, 10, 11): F = 1, 0, 0, 1 → XNOR.",
+    "(P ⊕ Q)′ and P′ ⊕ Q are XNOR; P ⊕ Q and P′ ⊕ Q′ are XOR."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "Which is NOT a property of Boolean algebra?",
+   "options": [
+    "a + b = b + a",
+    "a · a′ = 1",
+    "a + a′ = 1",
+    "a · b = b · a"
+   ],
+   "answer": 1,
+   "solution": [
+    "Commutativity (A, D) and a + a′ = 1 hold; a · a′ = 0, not 1."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "What is the minimum number of NAND gates (and no other gates) for a 2-input XOR?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "n = NAND(a, b); XOR = NAND(NAND(a, n), NAND(b, n)) → 4 gates."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "For a cross-coupled R-S flip-flop made of two NAND gates, which input sequence (SR pairs) may lead to oscillation?",
+   "options": [
+    "11, 00",
+    "01, 10",
+    "10, 01",
+    "00, 11"
+   ],
+   "answer": 3,
+   "solution": [
+    "SR = 00 forces Q = Q′ = 1; switching straight to 11 (hold) leaves both gates racing to 0 → may oscillate."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "(a·b)·c + (a′·c)·d + (b·c)·d + a·d was to be built from 2-input AND and OR gates, but every 2-input AND gate was replaced by a 2-input NAND gate. What function is actually realised?",
+   "options": [
+    "1",
+    "a′ + b′ + c′ + d′",
+    "a′ + b + c′ + d′",
+    "a′ + b′ + c + d′"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each (x·y)·z becomes NAND(NAND(x, y), z) and a·d becomes NAND(a, d); OR the four results.",
+    "Truth table: 0 only for a = 1, b = 0, c = 1, d = 1 → f = a′ + b + c′ + d′."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "A set of connectives is functionally complete if every Boolean function can be built from it. Which set is NOT functionally complete?",
+   "options": [
+    "EX-NOR",
+    "implication, negation",
+    "OR, negation",
+    "NAND"
+   ],
+   "answer": 0,
+   "solution": [
+    "NAND alone, {OR, NOT} and {implication, NOT} are complete.",
+    "XNOR alone is linear (it cannot make AND/OR) → not complete."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+  }
+ ]
+}
