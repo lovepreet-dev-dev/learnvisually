@@ -1,0 +1,559 @@
+{
+ "title": "C programming (pointers, recursion, scope, output tracing)",
+ "note": "Programming question-only topic. GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); outputs checked by compiling and running the code.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "How many multiplications does this pseudocode perform?<pre>D = 2\nfor i = 1 to n do\n   for j = i to n do\n      for k = j + 1 to n do\n           D = D * 3</pre>",
+   "options": [
+    "Half of the product of 3 consecutive integers",
+    "One-third of it",
+    "One-sixth of it",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Count triples i ≤ j < k ≤ n: Σ over j of j·(n − j) = (n − 1)n(n + 1)/6.",
+    "That is one-sixth of the product of three consecutive integers (checked for n = 7: 56)."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "size is the number of elements of E. What does MyX return?<pre>int MyX(int *E, unsigned int size)\n{\n    int Y = 0, Z, i, j, k;\n    for (i = 0; i &lt; size; i++)\n        Y = Y + E[i];\n    for (i = 0; i &lt; size; i++)\n        for (j = i; j &lt; size; j++) {\n            Z = 0;\n            for (k = i; k &lt;= j; k++)\n                Z = Z + E[k];\n            if (Z &gt; Y) Y = Z;\n        }\n    return Y;\n}</pre>",
+   "options": [
+    "the maximum sum of any sub-array of E",
+    "the maximum element of any sub-array",
+    "the sum of the maximum elements of all sub-arrays",
+    "the sum of all elements of E"
+   ],
+   "answer": 0,
+   "solution": [
+    "Y starts as the whole-array sum (itself a sub-array sum) and is raised to every larger sub-array sum E[i..j].",
+    "So it returns the maximum sum over all sub-arrays."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "Which statement about this program is TRUE?<pre>#include &lt;stdio.h&gt;\nmain()\n{\n    int i;\n    int *pi = &amp;i;\n    scanf(&quot;%d&quot;, pi);\n    printf(&quot;%d\\n&quot;, i + 5);\n}</pre>",
+   "options": [
+    "Compilation fails",
+    "It gives a run-time error",
+    "It prints 5 more than the address of i",
+    "It prints 5 more than the integer entered"
+   ],
+   "answer": 3,
+   "solution": [
+    "pi points to i, so scanf stores the input in i; the program prints the entered value plus 5."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "n and p are unsigned int. We want p = C(n, 3). For large n, which statement is most likely to compute it correctly?",
+   "options": [
+    "p = n * (n-1) * (n-2) / 6;",
+    "p = n * (n-1) / 2 * (n-2) / 3;",
+    "p = n * (n-1) / 3 * (n-2) / 2;",
+    "p = n * (n-1) * (n-2) / 6.0;"
+   ],
+   "answer": 1,
+   "solution": [
+    "(B) divides early, keeping intermediate values small: n(n − 1)/2 is exact, and multiplying by (n − 2) then dividing by 3 is exact (three consecutive numbers include a multiple of 3).",
+    "(A) overflows sooner; (C) divides by 3 before it is guaranteed exact; (D) mixes in floating point."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "Which is TRUE for this function?<pre>int f(int j) {\n    int i = 50;\n    int k;\n    if (i == j) {\n        printf(&quot;something&quot;);\n        k = f(i);\n        return 0;\n    }\n    else return 0;\n}</pre>",
+   "options": [
+    "It returns 0 for all j",
+    "It prints 'something' for all j",
+    "It returns 0 when j = 50",
+    "It exhausts the run-time stack (or loops forever) when j = 50"
+   ],
+   "answer": 3,
+   "solution": [
+    "For j ≠ 50 it returns 0 at once. For j = 50 it calls f(50) again and again — unbounded recursion that exhausts the stack."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "What does func(435) return?<pre>int func(int num)\n{\n    int count = 0;\n    while (num) {\n        count++;\n        num &gt;&gt;= 1;\n    }\n    return count;\n}</pre>",
+   "nat": [
+    9,
+    9
+   ],
+   "solution": [
+    "It counts the bits of num: 435 = 110110011₂ has 9 bits."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "A tree is stored in leftmost-child / right-sibling form. What does DoSomething(root) return?<pre>typedef struct treeNode* treeptr;\nstruct treeNode { treeptr leftMostChild, rightSibling; };\nint DoSomething(treeptr tree)\n{\n    int value = 0;\n    if (tree != NULL) {\n        if (tree-&gt;leftMostChild == NULL)\n            value = 1;\n        else\n            value = DoSomething(tree-&gt;leftMostChild);\n        value = value + DoSomething(tree-&gt;rightSibling);\n    }\n    return value;\n}</pre>",
+   "options": [
+    "number of internal nodes",
+    "height of the tree",
+    "number of nodes without a right sibling",
+    "number of leaf nodes"
+   ],
+   "answer": 3,
+   "solution": [
+    "A node with no child contributes 1; otherwise it contributes whatever its children's subtree returns; siblings are added.",
+    "So it counts the nodes with no children: the leaves."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "What does this program print?<pre>void f1(int a, int b) { int c; c = a; a = b; b = c; }\nvoid f2(int *a, int *b) { int c; c = *a; *a = *b; *b = c; }\nint main()\n{\n    int a = 4, b = 5, c = 6;\n    f1(a, b);\n    f2(&amp;b, &amp;c);\n    printf(&quot;%d&quot;, c - a - b);\n    return 0;\n}</pre>",
+   "nat": [
+    -5,
+    -5
+   ],
+   "solution": [
+    "f1 swaps copies only. f2 really swaps b and c → b = 6, c = 5.",
+    "c − a − b = 5 − 4 − 6 = −5."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "x and y are positive integers. Which postcondition holds when this program ends?<pre>q := 0\nr := x\nwhile r &gt;= y do\nbegin\n    r := r - y\n    q := q + 1\nend</pre>",
+   "options": [
+    "{r = qx + y ∧ r < y}",
+    "{x = qy + r ∧ r < y}",
+    "{y = qx + r ∧ 0 < r < y}",
+    "{q + 1 < r − y ∧ y > 0}"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is division by repeated subtraction: x = qy + r with 0 ≤ r < y."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "x starts at address 2000 and an int takes 4 bytes. What does this print?<pre>unsigned int x[4][3] = {{1,2,3},{4,5,6},{7,8,9},{10,11,12}};\nprintf(&quot;%u, %u, %u&quot;, x + 3, *(x + 3), *(x + 2) + 3);</pre>",
+   "options": [
+    "2036, 2036, 2036",
+    "2012, 4, 2204",
+    "2036, 10, 10",
+    "2012, 4, 6"
+   ],
+   "answer": 0,
+   "solution": [
+    "x + 3 points to row 3: 2000 + 3·12 = 2036. *(x + 3) is that row (decays to the same address) → 2036.",
+    "*(x + 2) + 3 = row 2's start (2024) + 3 ints = 2036."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "What is printed?<pre>int *A, stkTop;\nint stkFunc(int opcode, int val)\n{\n    static int size = 0, stkTop = 0;\n    switch (opcode) {\n    case -1: size = val; break;\n    case 0:  if (stkTop &lt; size) A[stkTop++] = val; break;\n    default: if (stkTop) return A[--stkTop];\n    }\n    return -1;\n}\nint main()\n{\n    int B[20];\n    A = B;\n    stkTop = -1;\n    stkFunc(-1, 10);\n    stkFunc(0, 5);\n    stkFunc(0, 10);\n    printf(&quot;%d\\n&quot;, stkFunc(1, 0) + stkFunc(1, 0));\n}</pre>",
+   "nat": [
+    15,
+    15
+   ],
+   "solution": [
+    "The function uses its own static stkTop (the global one is unrelated). It pushes 5 and 10, then two pops return 10 and 5.",
+    "10 + 5 = 15."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "What does foo print for the input \"ABCD EFGH\"?<pre>void foo(char *a)\n{\n    if (*a &amp;&amp; *a != &#x27; &#x27;) {\n        foo(a + 1);\n        putchar(*a);\n    }\n}</pre>",
+   "options": [
+    "ABCD EFGH",
+    "ABCD",
+    "HGFE DCBA",
+    "DCBA"
+   ],
+   "answer": 3,
+   "solution": [
+    "It stops at the space, printing the characters before it in reverse → DCBA."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "What does fun(5) return?<pre>int fun(int n)\n{\n    int x = 1, k;\n    if (n == 1) return x;\n    for (k = 1; k &lt; n; ++k)\n        x = x + fun(k) * fun(n - k);\n    return x;\n}</pre>",
+   "nat": [
+    51,
+    51
+   ],
+   "solution": [
+    "fun(1) = 1, fun(2) = 2, fun(3) = 5, fun(4) = 15, fun(5) = 1 + 15 + 10 + 10 + 15 = 51."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "What does this print?<pre>char s1[7] = &quot;1234&quot;, *p;\np = s1 + 2;\n*p = &#x27;0&#x27;;\nprintf(&quot;%s&quot;, s1);</pre>",
+   "options": [
+    "12",
+    "120400",
+    "1204",
+    "1034"
+   ],
+   "answer": 2,
+   "solution": [
+    "s1[2] ('3') becomes '0' → \"1204\"."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "How many times is printf executed?<pre>int i, j, k = 0;\nj = 2 * 3 / 4 + 2.0 / 5 + 8 / 5;\nk -= --j;\nfor (i = 0; i &lt; 5; i++) {\n    switch (i + k) {\n    case 1:\n    case 2: printf(&quot;\\n%d&quot;, i + k);\n    case 3: printf(&quot;\\n%d&quot;, i + k);\n    default: printf(&quot;\\n%d&quot;, i + k);\n    }\n}</pre>",
+   "nat": [
+    10,
+    10
+   ],
+   "solution": [
+    "j = 1 + 0.4 + 1 = 2.4 → 2; --j makes 1; k = −1. i + k goes −1, 0, 1, 2, 3.",
+    "Prints: 1 + 1 + 3 + 3 + 2 = 10 (fall-through)."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "For k = 4, c = ⟨1, 0, 1, 1⟩, a = 2, n = 8, what does DOSOMETHING return?<pre>DOSOMETHING(c, a, n)\nz ← 1\nfor i ← 0 to k − 1\n    do z ← z² mod n\n    if c[i] = 1\n        then z ← (z × a) mod n\nreturn z</pre>",
+   "nat": [
+    0,
+    0
+   ],
+   "solution": [
+    "z: 1 → (1, ×2) 2 → 4 → (16 mod 8 = 0, ×2) 0 → 0. It computes 2¹¹ mod 8 = 0."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "main() calls get(6). How many times is get invoked in total before control returns to main?<pre>void get(int n)\n{\n    if (n &lt; 1) return;\n    get(n - 1);\n    get(n - 3);\n    printf(&quot;%d\\n&quot;, n);\n}</pre>",
+   "nat": [
+    25,
+    25
+   ],
+   "solution": [
+    "C(n) = 1 for n < 1, else 1 + C(n − 1) + C(n − 3).",
+    "C(1) = 3, C(2) = 5, C(3) = 7, C(4) = 11, C(5) = 17, C(6) = 25."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "What does this print?<pre>static int a[] = {10, 20, 30, 40, 50};\nstatic int *p[] = {a, a + 3, a + 4, a + 1, a + 2};\nint **ptr = p;\nptr++;\nprintf(&quot;%d%d&quot;, ptr - p, **ptr);</pre>",
+   "nat": [
+    140,
+    140
+   ],
+   "solution": [
+    "ptr − p = 1; **ptr = *(a + 3) = 40 → \"140\"."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "What does this program print?<pre>int f1(void); int f2(void); int f3(void);\nint x = 10;\nint main()\n{\n    int x = 1;\n    x += f1() + f2() + f3() + f2();\n    printf(&quot;%d&quot;, x);\n    return 0;\n}\nint f1() { int x = 25; x++; return x; }\nint f2() { static int x = 50; x++; return x; }\nint f3() { x *= 10; return x; }</pre>",
+   "nat": [
+    230,
+    230
+   ],
+   "solution": [
+    "f1 → 26; f2 → 51; f3 changes the global x to 100 → 100; f2 again → 52.",
+    "main's local x: 1 + 26 + 51 + 100 + 52 = 230."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "This function finds the maximum of p[0..n−1] (n ≥ 1). What is the missing loop condition?<pre>int max(int *p, int n)\n{\n    int a = 0, b = n - 1;\n    while (__________) {\n        if (p[a] &lt;= p[b]) a = a + 1;\n        else              b = b - 1;\n    }\n    return p[a];\n}</pre>",
+   "options": [
+    "a != n",
+    "b != 0",
+    "b > (a + 1)",
+    "b != a"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each step discards the smaller end; the maximum always stays in [a, b]. Stop when one element remains: b != a."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "What does this program print?<pre>void mystery(int *ptra, int *ptrb)\n{\n    int *temp;\n    temp = ptrb;\n    ptrb = ptra;\n    ptra = temp;\n}\nint main()\n{\n    int a = 2016, b = 0, c = 4, d = 42;\n    mystery(&amp;a, &amp;b);\n    if (a &lt; c) mystery(&amp;c, &amp;a);\n    mystery(&amp;a, &amp;d);\n    printf(&quot;%d&quot;, a);\n}</pre>",
+   "nat": [
+    2016,
+    2016
+   ],
+   "solution": [
+    "mystery only swaps its local pointer copies; nothing in main changes → 2016."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "Which call, placed in the blank, does NOT cause a type-checking error?<pre>void f(int, short);\nvoid main()\n{\n    int i = 100;\n    short s = 12;\n    short *p = &amp;s;\n    __________ ;   // call to f()\n}</pre>",
+   "options": [
+    "f(s, *s)",
+    "i = f(i, s)",
+    "f(i, *s)",
+    "f(i, *p)"
+   ],
+   "answer": 3,
+   "solution": [
+    "*s dereferences a non-pointer (error); i = f(i, s) assigns a void result (error).",
+    "f(i, *p) passes an int and a short → correct."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "What does count(3) print?<pre>static int d = 1;\nvoid count(int n)\n{\n    printf(&quot;%d &quot;, n);\n    printf(&quot;%d &quot;, d);\n    d++;\n    if (n &gt; 1) count(n - 1);\n    printf(&quot;%d &quot;, d);\n}</pre>",
+   "options": [
+    "3 1 2 2 1 3 4 4 4",
+    "3 1 2 1 1 1 2 2 2",
+    "3 1 2 2 1 3 4",
+    "3 1 2 1 1 1 2"
+   ],
+   "answer": 0,
+   "solution": [
+    "Going down: 3 1, 2 2, 1 3 (d becomes 4). Coming back up each level prints d = 4 three times → 3 1 2 2 1 3 4 4 4."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "In some language + has high precedence (left-assoc.), − medium (right-assoc.), * low (left-assoc.). What is 2 − 5 + 1 − 7 * 3?",
+   "nat": [
+    9,
+    9
+   ],
+   "solution": [
+    "+ first: 5 + 1 = 6 → 2 − 6 − 7 * 3.",
+    "− is right-associative: 2 − (6 − 7) = 3; then * last: 3 * 3 = 9."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "What is printed?<pre>void f(int *p, int m)\n{\n    m = m + 5;\n    *p = *p + m;\n}\nvoid main()\n{\n    int i = 5, j = 10;\n    f(&amp;i, j);\n    printf(&quot;%d&quot;, i + j);\n}</pre>",
+   "options": [
+    "10",
+    "20",
+    "30",
+    "40"
+   ],
+   "answer": 2,
+   "solution": [
+    "m is a copy: 15; i becomes 5 + 15 = 20; j stays 10 → 30."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "max(x, y) returns the larger value. What is printed?<pre>int f(int *p, int n)\n{\n    if (n &lt;= 1) return 0;\n    else return max(f(p + 1, n - 1), p[0] - p[1]);\n}\nint main()\n{\n    int a[] = {3, 5, 2, 6, 4};\n    printf(&quot;%d&quot;, f(a, 5));\n}</pre>",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "solution": [
+    "It returns the largest difference a[i] − a[i+1]: −2, 3, −4, 2 (and 0 at the end) → 3."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "struct data { int marks[100]; char grade; int cnumber; }; struct data student; The base address of student is in register R1. How can student.grade be accessed most efficiently?",
+   "options": [
+    "Post-increment addressing (R1)+",
+    "Pre-decrement addressing −(R1)",
+    "Register direct addressing R1",
+    "Index addressing X(R1), X a 16-bit 2's complement offset"
+   ],
+   "answer": 3,
+   "solution": [
+    "grade is at a fixed offset (400 bytes) from the base → index (base + displacement) addressing X(R1)."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "Which problem does this code have?<pre>int *assignval(int *x, int val) { *x = val; return x; }\nint main()\n{\n    int *x = malloc(sizeof(int));\n    if (NULL == x) return;\n    x = assignval(x, 0);\n    if (x) {\n        x = (int *) malloc(sizeof(int));\n        if (NULL == x) return;\n        x = assignval(x, 10);\n    }\n    printf(&quot;%d\\n&quot;, *x);\n    free(x);\n}</pre>",
+   "options": [
+    "Compile error: malloc's result is not cast",
+    "Compile error: the comparison should be x == NULL",
+    "Compiles, but may leave a dangling pointer",
+    "Compiles, but may leak memory"
+   ],
+   "answer": 3,
+   "solution": [
+    "The first block is lost when x is overwritten by the second malloc and is never freed → memory leak. It compiles fine."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "m and n point to valid NULL-terminated linked lists. What does join(m, n) do?<pre>void join(node *m, node *n)\n{\n    node *p = n;\n    while (p-&gt;next != NULL)\n        p = p-&gt;next;\n    p-&gt;next = m;\n}</pre>",
+   "options": [
+    "Appends m to n for all inputs",
+    "Either dereferences a null pointer or appends m to the end of n",
+    "Dereferences a null pointer for all inputs",
+    "Appends n to the end of m for all inputs"
+   ],
+   "answer": 1,
+   "solution": [
+    "If n is an empty list (NULL), p->next dereferences NULL; otherwise list m is attached after the last node of n."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "What happens when foo(3) and bar(3) are called?<pre>int foo(int val)\n{\n    int x = 0;\n    while (val &gt; 0)\n        x = x + foo(val--);\n    return val;\n}\nint bar(int val)\n{\n    int x = 0;\n    while (val &gt; 0)\n        x = x + bar(val - 1);\n    return val;\n}</pre>",
+   "options": [
+    "Return 6 and 6",
+    "Infinite loop and abnormal termination",
+    "Abnormal termination and infinite loop",
+    "Both terminate abnormally"
+   ],
+   "answer": 2,
+   "solution": [
+    "foo(val--) passes the same value again each time → endless recursion → stack overflow (abnormal end).",
+    "bar(val − 1) returns, but bar's own val never changes, so its while loop never ends → infinite loop."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "What does fun1(5) print?<pre>void fun2(int n);\nvoid fun1(int n)\n{\n    if (n == 0) return;\n    printf(&quot;%d&quot;, n);\n    fun2(n - 2);\n    printf(&quot;%d&quot;, n);\n}\nvoid fun2(int n)\n{\n    if (n == 0) return;\n    printf(&quot;%d&quot;, n);\n    fun1(++n);\n    printf(&quot;%d&quot;, n);\n}</pre>",
+   "options": [
+    "53423122233445",
+    "53423120112233",
+    "53423122132435",
+    "53423120213243"
+   ],
+   "answer": 0,
+   "solution": [
+    "Traced (and run): 53423122233445."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "strlen returns size_t (unsigned). What does this print?<pre>void printlength(char *s, char *t)\n{\n    unsigned int c = 0;\n    int len = ((strlen(s) - strlen(t)) &gt; c) ? strlen(s) : strlen(t);\n    printf(&quot;%d\\n&quot;, len);\n}\nvoid main()\n{\n    char *x = &quot;abc&quot;;\n    char *y = &quot;defgh&quot;;\n    printlength(x, y);\n}</pre>",
+   "nat": [
+    3,
+    3
+   ],
+   "solution": [
+    "3 − 5 in unsigned arithmetic wraps to a huge positive number, which is > 0 → len = strlen(\"abc\") = 3."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  }
+ ]
+}
