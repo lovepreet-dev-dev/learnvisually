@@ -165,8 +165,8 @@
 "subject": "dbms",
 "topic": "sql-group-by-having",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "account(customer, balance): customer is the key, no NULLs. Customers are to be ranked by decreasing balance; ties share a rank and the next ranks are skipped (two richest customers both get rank 1, nobody gets rank 2).<pre class=\"sq-code\">-- Query 1\nSELECT A.customer, COUNT(B.customer)\nFROM account A, account B\nWHERE A.balance &lt;= B.balance\nGROUP BY A.customer;\n\n-- Query 2\nSELECT A.customer, 1 + COUNT(B.customer)\nFROM account A, account B\nWHERE A.balance &lt; B.balance\nGROUP BY A.customer;</pre>Statements: 1. Query 1 and Query 2 give the same row set for some databases but not all. 2. Both queries implement the specification correctly. 3. Query 1 is correct but Query 2 is not. 4. Neither query is correct. 5. A pure relational ranking query is faster than scanning in decreasing balance order and assigning ranks through ODBC. Which two statements are correct?",
 "options": [
 "2 and 5",
@@ -194,8 +194,8 @@
 "subject": "dbms",
 "topic": "sql-group-by-having",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "Employee(name, sex, salary, deptName). The query below returns the departments in which …<pre class=\"sq-code\">SELECT deptName\nFROM Employee\nWHERE sex = 'M'\nGROUP BY deptName\nHAVING AVG(salary) &gt; (SELECT AVG(salary) FROM Employee);</pre>",
 "options": [
 "the average salary is more than the company's average salary",
@@ -222,8 +222,8 @@
 "subject": "dbms",
 "topic": "sql-group-by-having",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "Student(school_id, sch_roll_no, sname, saddress), School(school_id, sch_name, sch_address, sch_phone), Enrolment(school_id, sch_roll_no, erollno, examname), ExamResult(erollno, examname, marks). What does this query output?<pre class=\"sq-code\">SELECT sch_name, COUNT(*)\nFROM School C, Enrolment E, ExamResult R\nWHERE E.school_id = C.school_id\n  AND E.examname = R.examname AND E.erollno = R.erollno\n  AND R.marks = 100\n  AND S.school_id IN (SELECT school_id FROM Student\n                      GROUP BY school_id\n                      HAVING COUNT(*) &gt; 200)\nGROUP BY school_id;</pre>",
 "options": [
 "For each school with more than 200 students appearing in exams, its name and the number of 100s scored by its students",

@@ -32,6 +32,17 @@ NUMBERED_PAPERS = {
     "gate-cs-2025-set-1", "gate-cs-2025-set-2",
 }
 GA_LAST_PAPERS = {"gate-cs-2010-gq", "gate-cs-2011-gq", "gate-2012-gq", "gate-cs-2013-gq"}
+# Pre-2010 papers (no GA section): slug → (last 1-mark question, last question). Official layouts: 2003–05 and IT 2004–05
+# 90 Q = 30 × 1 + 60 × 2; 2006–08 and IT 2006–08 85 Q = 20 × 1 + 65 × 2; 2009 60 Q = 20 × 1 + 40 × 2. GfG numbering checked
+# (run 5): common-data / linked-answer pairs sit at consecutive numbers inside the 2-mark block (e.g. 2006 76/77 … 80/81,
+# 2008 76–85), 1-mark block questions are shorter (median ~250 vs ~380 chars). Duplicate numbers still → marks unknown.
+OLD_PAPERS = {
+    "gate-cs-2003-gq": (30, 90), "gate-cs-2004-gq": (30, 90), "gate-cs-2005-gq": (30, 90),
+    "gate-it-2004-3-gq": (30, 90), "gate-it-2005-gq": (30, 90),
+    "gate-cs-2006-gq": (20, 85), "gate-cs-2007-gq": (20, 85), "gate-cs-2008-gq": (20, 85),
+    "gate-it-2006-gq": (20, 85), "gate-it-2007-2-gq": (20, 85), "gate-it-2008-gq": (20, 85),
+    "gate-cs-2009-gq": (20, 60),
+}
 
 
 def strip(s):
@@ -44,11 +55,13 @@ def tokens(s):
     return set(re.findall(r"[a-z]{3,}|\d+(?:\.\d+)?", strip(s)))
 
 
-def qno_marks(title, ga_last=False):
+def qno_marks(title, ga_last=False, old=None):
     m = re.search(r"Question\s*(\d+)", title.replace("\xa0", " "))
     if not m:
         return None, None
     n = int(m.group(1))
+    if old:
+        return n, (1 if 1 <= n <= old[0] else 2 if n <= old[1] else None)
     if ga_last:
         return n, (1 if n <= 25 or 56 <= n <= 60 else 2 if n <= 65 else None)
     if 1 <= n <= 5 or 11 <= n <= 35:
@@ -69,7 +82,7 @@ def load_pool():
         rows = []
         nums = collections.Counter()
         for q in d.get("questions", []):
-            n, mk = qno_marks(q.get("title", ""), slug in GA_LAST_PAPERS)
+            n, mk = qno_marks(q.get("title", ""), slug in GA_LAST_PAPERS, OLD_PAPERS.get(slug))
             nums[n] += 1
             opts = q.get("opts") or []
             text = q.get("q", "") + " " + " ".join(o.get("html", "") for o in opts if isinstance(o, dict))
@@ -77,7 +90,7 @@ def load_pool():
             rows.append({"id": str(q.get("id")), "title": q.get("title", ""), "n": n, "marks": mk,
                          "tmarks": int(m2.group(1)) if m2 else None, "tok": tokens(text)})
         for r in rows:  # duplicate numbers → not trustworthy
-            if slug not in NUMBERED_PAPERS | GA_LAST_PAPERS or nums[r["n"]] > 1:
+            if slug not in NUMBERED_PAPERS | GA_LAST_PAPERS | set(OLD_PAPERS) or nums[r["n"]] > 1:
                 r["marks"] = None
             if r["tmarks"]:  # the title itself states the marks (GATE 2026 quizzes)
                 r["marks"] = r["tmarks"]
