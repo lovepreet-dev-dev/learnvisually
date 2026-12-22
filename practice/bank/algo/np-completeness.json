@@ -1,0 +1,151 @@
+{
+ "title": "P, NP and NP-completeness: reductions and classes",
+ "questions": [
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "3384",
+   "q": "A problem in NP is NP-complete if",
+   "options": [
+    "it can be reduced to 3-SAT in polynomial time",
+    "3-SAT can be reduced to it in polynomial time",
+    "it can be reduced to every other problem in NP in polynomial time",
+    "some problem in NP can be reduced to it in polynomial time"
+   ],
+   "answer": 1,
+   "solution": [
+    "NP-complete = in NP and NP-hard (every NP problem reduces to it).",
+    "3-SAT is NP-complete, so 3-SAT ≤ₚ X makes every NP problem reduce to X (chain the reductions).",
+    "'X ≤ₚ 3-SAT' only shows X ∈ NP; 'some NP problem reduces to X' is too weak (even easy problems reduce)."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "reasoned from the definitions of P, NP, NP-hard and polynomial reductions; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "pool": "157681",
+   "q": "Assuming P ≠ NP, which is TRUE?",
+   "options": [
+    "NP-complete = NP",
+    "NP-complete ∩ P = ∅",
+    "NP-hard = NP",
+    "P = NP-complete"
+   ],
+   "answer": 1,
+   "solution": [
+    "If an NP-complete problem were in P, every NP problem would be in P, i.e. P = NP — so with P ≠ NP no NP-complete problem is in P.",
+    "NP-hard includes problems outside NP (e.g. the halting problem); problems in P are in NP but not NP-complete, so the other equalities fail."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "reasoned from the definitions of P, NP, NP-hard and polynomial reductions; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "4229",
+   "q": "To show that a problem Π is NP-complete, Ram gives a polynomial-time reduction from 3-SAT to Π, and Shyam gives one from Π to 3-SAT. What follows?",
+   "options": [
+    "Π is NP-hard but not NP-complete",
+    "Π is in NP but not NP-complete",
+    "Π is NP-complete",
+    "Π is neither NP-hard nor in NP"
+   ],
+   "answer": 2,
+   "solution": [
+    "3-SAT ≤ₚ Π: Π is at least as hard as an NP-complete problem — NP-hard.",
+    "Π ≤ₚ 3-SAT and 3-SAT ∈ NP: Π ∈ NP.",
+    "NP-hard and in NP = NP-complete."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "reasoned from the definitions of P, NP, NP-hard and polynomial reductions; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "set": 2,
+   "pool": "4230",
+   "q": "Decision problems Q1 and Q2: Q1 reduces in polynomial time to 3-SAT, and 3-SAT reduces in polynomial time to Q2. Which is consistent with this?",
+   "options": [
+    "Q1 is in NP, Q2 is NP-hard",
+    "Q2 is in NP, Q1 is NP-hard",
+    "Both Q1 and Q2 are in NP",
+    "Both Q1 and Q2 are NP-hard"
+   ],
+   "answer": 0,
+   "solution": [
+    "Q1 ≤ₚ 3-SAT ∈ NP, so Q1 ∈ NP (nothing says it is hard).",
+    "3-SAT ≤ₚ Q2, so Q2 is NP-hard (nothing says it is in NP)."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "reasoned from the definitions of P, NP, NP-hard and polynomial reductions; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "pool": "4232",
+   "q": "Y is NP-complete and X reduces to Y in polynomial time. Which is TRUE?",
+   "options": [
+    "If X is solvable in polynomial time, so is Y",
+    "X is NP-complete",
+    "X is NP-hard",
+    "X is in NP, but not necessarily NP-complete"
+   ],
+   "answer": 3,
+   "solution": [
+    "X ≤ₚ Y with Y ∈ NP puts X in NP.",
+    "The reduction goes the wrong way to make X hard, and an easy X tells us nothing about Y."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "reasoned from the definitions of P, NP, NP-hard and polynomial reductions; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "pool": "4225",
+   "q": "Which statements are TRUE?<br>1. Deciding whether an undirected graph has a cycle is in P.<br>2. Deciding whether an undirected graph has a cycle is in NP.<br>3. Every NP-complete problem A has a non-deterministic polynomial-time algorithm.",
+   "options": [
+    "1, 2 and 3",
+    "1 and 2 only",
+    "2 and 3 only",
+    "1 and 3 only"
+   ],
+   "answer": 0,
+   "solution": [
+    "1: DFS/BFS finds a cycle in O(V + E).",
+    "2: P ⊆ NP.",
+    "3: NP-complete problems are in NP, which is exactly 'solvable in non-deterministic polynomial time'."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "reasoned from the definitions of P, NP, NP-hard and polynomial reductions; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "set": 3,
+   "pool": "4231",
+   "q": "L1 ≤ₚ L2, L3 ≤ₚ L2, and L2 ≤ₚ L4 (≤ₚ = polynomial-time reducible). Which are TRUE?<br>I. If L4 ∈ P then L2 ∈ P.<br>II. If L1 ∈ P or L3 ∈ P then L2 ∈ P.<br>III. L1 ∈ P if and only if L3 ∈ P.<br>IV. If L4 ∈ P then L1 ∈ P and L3 ∈ P.",
+   "options": [
+    "II only",
+    "III only",
+    "I and IV only",
+    "I only"
+   ],
+   "answer": 2,
+   "solution": [
+    "Easiness flows backwards along a reduction: if B ∈ P and A ≤ₚ B then A ∈ P.",
+    "I: L2 ≤ₚ L4 ∈ P ⇒ L2 ∈ P. IV: L1, L3 ≤ₚ L2 ≤ₚ L4 ∈ P ⇒ both in P.",
+    "II goes forwards (wrong direction); III relates L1 and L3, which have no reduction between them."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "reasoned from the definitions of P, NP, NP-hard and polynomial reductions; compared with the GATE key"
+  }
+ ]
+}
