@@ -214,34 +214,6 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
-"id": "gatecs-1999-8702",
-"exam": "GATE CS",
-"label": "GATE CS 1999",
-"year": 1999,
-"set": null,
-"subject": "dbms",
-"topic": "sql-group-by-having",
-"type": "MCQ",
-"marks": null,
-"negative": null,
-"q": "EMP(Employee_no, Dept_no, Employee_name, Salary). Which query calculates, for each department number, the number of employees with a salary greater than Rs. 1,00,000? <i>(The original asked you to write the query; the options are ours. Part a of the question is on the SQL Joins page.)</i>",
-"options": [
-"<code>SELECT Dept_no, COUNT(*) FROM EMP WHERE Salary &gt; 100000 GROUP BY Dept_no</code>",
-"<code>SELECT Dept_no, COUNT(*) FROM EMP GROUP BY Dept_no HAVING Salary &gt; 100000</code>",
-"<code>SELECT Dept_no, COUNT(*) FROM EMP GROUP BY Dept_no HAVING COUNT(*) &gt; 100000</code>",
-"<code>SELECT Dept_no, COUNT(*) FROM EMP WHERE COUNT(Salary) &gt; 100000 GROUP BY Dept_no</code>"
-],
-"answer": 0,
-"solution": [
-"The salary test is about single employees, so it belongs in WHERE (before grouping); then count per department.",
-"(b) uses a non-grouped column in HAVING — invalid. (c) asks for departments with over 1,00,000 employees. (d) puts an aggregate in WHERE — invalid.",
-"Note: a department with no such employee gets no row at all; to print 0 for it you would start from a DEPT table with a LEFT JOIN."
-],
-"src": "gfg:gate-cs-1999",
-"qno": 70,
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
-},
-{
 "id": "gateit-2008-5160",
 "exam": "GATE IT",
 "label": "GATE IT 2008",

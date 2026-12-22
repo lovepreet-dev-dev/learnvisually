@@ -145,9 +145,10 @@ def main():
         seen.add((subject, topic, key))
         k = kind(item)
         src = item.get("src", origin)
-        marks, poolid, n = None, None, None
+        marks, poolid, n, score = None, None, None, 0
         if src.startswith("gfg:"):
             r, score = match(item, pool.get(src[4:], []))
+            score = score if r else 0
             if r:
                 marks, poolid, n = r["marks"], r["id"], r["n"]
             else:
@@ -158,6 +159,7 @@ def main():
             year = int(m.group(0)) if m else None
         st = parse_set(item.get("label"))
         base = re.sub(r"[^a-z]", "", ex.lower())
+        hid = f"{base}-{year or 'x'}-{hashlib.sha1(key.encode()).hexdigest()[:8]}"
         if poolid:
             qid = f"{base}-{year}{'-s%d' % st if st else ''}-{poolid}"
         else:
@@ -178,6 +180,7 @@ def main():
                                                    + ("GATE key via GfG quiz" if src.startswith("gfg:") else "notes") + ")")
         if marks is None and ex.startswith("GATE"):
             unknown.append(f"{qid} {rec['label']} {subject}/{topic}")
+        rec["_score"], rec["_hid"], rec["_tok"] = (score if poolid else 0), hid, tokens(item["q"])
         banks[(subject, topic)].append(rec)
 
     for f in sorted(glob.glob(os.path.join(ROOT, "cs", "data", "pyq", "*", "*.js"))):
@@ -196,6 +199,33 @@ def main():
                 if isinstance(it, dict) and it.get("exam") != "Practice":
                     add(subject, topic, it, "note:" + subject + "/" + topic)
 
+    # one pool row ↔ one question: the same question on two topic pages is kept once (first topic, "also" lists
+    # the others); a different question that matched the same row loses the row (hash id, marks unknown).
+    groups = collections.defaultdict(list)
+    for recs in banks.values():
+        for r in recs:
+            groups[r["id"]].append(r)
+    drop = set()
+    for qid, rs in groups.items():
+        if len(rs) < 2:
+            continue
+        rs.sort(key=lambda r: -r["_score"])
+        top = rs[0]
+        for r in rs[1:]:
+            j = len(r["_tok"] & top["_tok"]) / max(1, len(r["_tok"] | top["_tok"]))
+            if j >= 0.45:
+                top.setdefault("also", []).append(r["subject"] + "/" + r["topic"])
+                drop.add(id(r))
+            else:
+                r["id"], r["marks"], r["negative"] = r["_hid"], None, neg(r["type"], None)
+                r.pop("qno", None)
+                if r["exam"].startswith("GATE"):
+                    unknown.append(f"{r['id']} {r['label']} {r['subject']}/{r['topic']} (pool row clash)")
+    for key in list(banks):
+        banks[key] = [r for r in banks[key] if id(r) not in drop]
+        for r in banks[key]:
+            for k in ("_score", "_hid", "_tok"):
+                r.pop(k, None)
     index = []
     for (subject, topic), recs in sorted(banks.items()):
         recs.sort(key=lambda r: (r["exam"], -(r["year"] or 0), r["id"]))

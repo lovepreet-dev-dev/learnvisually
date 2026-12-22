@@ -191,7 +191,10 @@
 ],
 "src": "gfg:gate-cs-2014-set-2-gq",
 "qno": 15,
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)",
+"also": [
+"dbms/query-processing-join-cost"
+]
 },
 {
 "id": "gatecs-2014-s3-4997",
@@ -445,62 +448,6 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
-"id": "gatecs-1997-5164",
-"exam": "GATE CS",
-"label": "GATE CS 1997",
-"year": 1997,
-"set": null,
-"subject": "dbms",
-"topic": "joins-division",
-"type": "MCQ",
-"marks": null,
-"negative": null,
-"q": "EMP(<u>eno</u>, name, age), PROJ(<u>pno</u>, name), INVOLVED(<u>eno, pno</u>). What does this expression find? (Part of a longer question.)<br>π<sub>eno</sub>(INVOLVED) − π<sub>eno</sub>((π<sub>eno</sub>(INVOLVED) × π<sub>pno</sub>(PROJ)) − INVOLVED)",
-"options": [
-"Employees involved in at least one project",
-"Employees involved in every project",
-"Employees involved in no project",
-"Projects that involve every employee"
-],
-"answer": 1,
-"solution": [
-"π<sub>eno</sub>(INVOLVED) × π<sub>pno</sub>(PROJ) = every (employee, project) pair that <i>would</i> exist if each employee worked on every project.",
-"Subtracting INVOLVED leaves the missing pairs; π<sub>eno</sub> of that = employees who miss at least one project.",
-"All employees minus those = employees involved in <b>all</b> projects. This is exactly INVOLVED ÷ π<sub>pno</sub>(PROJ)."
-],
-"src": "gfg:gate-cs-1997",
-"qno": 75,
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
-},
-{
-"id": "gatecs-1996-5008",
-"exam": "GATE CS",
-"label": "GATE CS 1996",
-"year": 1996,
-"set": null,
-"subject": "dbms",
-"topic": "joins-division",
-"type": "MCQ",
-"marks": null,
-"negative": null,
-"q": "Library schema: USERS(User#, UserName, HomeTown), BOOKS(Book#, BookTitle, AuthorName), ISSUED(Book#, User#, Date). What does this query find?<br>σ<sub>User# = 6</sub>(π<sub>User#, BookTitle</sub>((USERS ⋈ ISSUED) ⋈ BOOKS))",
-"options": [
-"Titles of all books ever issued to anyone",
-"Titles of the books that have been issued to the user with User# 6",
-"Names of users who borrowed book number 6",
-"Titles of books never issued to user 6"
-],
-"answer": 1,
-"solution": [
-"USERS ⋈ ISSUED ⋈ BOOKS pairs each issue record with its user and its book.",
-"π keeps (User#, BookTitle); σ then keeps only the pairs with User# = 6.",
-"So the result lists the titles of books issued to user 6 (with the User# column alongside)."
-],
-"src": "gfg:gate-cs-1996",
-"qno": 75,
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
-},
-{
 "id": "gatecs-1996-5008",
 "exam": "GATE CS",
 "label": "GATE CS 1996",
@@ -526,7 +473,10 @@
 ],
 "src": "gfg:gate-cs-1996",
 "qno": 75,
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)",
+"also": [
+"dbms/joins-division"
+]
 },
 {
 "id": "gateit-2006-5190",

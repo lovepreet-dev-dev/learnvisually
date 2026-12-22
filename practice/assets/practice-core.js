@@ -1,0 +1,289 @@
+/* Practice engine core (no DOM): checking + scoring with GATE negative marking, seeded random, topic sets,
+   the mock-paper generator, and localStorage progress. Works in the browser (window.LVPCore) and in node
+   (module.exports) so it can be tested with plain `node`. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else root.LVPCore = api;
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  /* ---------- seeded random (mulberry32) ---------- */
+  function hashStr(s) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function rng(seed) {
+    var a = (typeof seed === "string" ? hashStr(seed) : seed) >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(arr, rand) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  /* ---------- checking + scoring ---------- */
+  function isAnswered(q, ans) {
+    if (ans == null) return false;
+    if (q.type === "MSQ") return Array.isArray(ans) && ans.length > 0;
+    if (q.type === "NAT") return String(ans).trim() !== "" && !isNaN(parseFloat(ans));
+    return typeof ans === "number";
+  }
+  function isCorrect(q, ans) {
+    if (!isAnswered(q, ans)) return false;
+    if (q.type === "NAT") {
+      var v = parseFloat(ans), lo = q.nat[0], hi = q.nat.length > 1 ? q.nat[1] : q.nat[0];
+      return v >= Math.min(lo, hi) - 1e-9 && v <= Math.max(lo, hi) + 1e-9;
+    }
+    if (q.type === "MSQ") {
+      var want = (Array.isArray(q.answer) ? q.answer : [q.answer]).slice().sort().join(",");
+      return ans.slice().sort().join(",") === want;
+    }
+    return ans === q.answer;
+  }
+  /* marks used for scoring: the paper's marks, or 1 when the paper's marks are not on record */
+  function marksOf(q) { return q.marks === 2 ? 2 : 1; }
+  function penaltyOf(q) { return q.type === "MCQ" ? marksOf(q) / 3 : 0; }
+
+  function score(questions, answers) {
+    var res = { total: 0, max: 0, right: 0, wrong: 0, skipped: 0, items: [], bySubject: {}, byTopic: {} };
+    questions.forEach(function (q, i) {
+      var a = answers[i], m = marksOf(q), st, got;
+      if (!isAnswered(q, a)) { st = "skip"; got = 0; res.skipped++; }
+      else if (isCorrect(q, a)) { st = "right"; got = m; res.right++; }
+      else { st = "wrong"; got = 0 - penaltyOf(q) || 0; res.wrong++; }
+      res.total += got; res.max += m;
+      res.items.push({ id: q.id, state: st, got: got, marks: m });
+      [["bySubject", q.subject], ["byTopic", q.subject + "/" + q.topic]].forEach(function (p) {
+        var b = res[p[0]][p[1]] || (res[p[0]][p[1]] = { right: 0, wrong: 0, skip: 0, got: 0, max: 0 });
+        b[st]++; b.got += got; b.max += m;
+      });
+    });
+    res.total = Math.round(res.total * 100) / 100;
+    return res;
+  }
+
+  /* ---------- topic sets: a topic's questions in a fixed order, cut into sets of `size` ---------- */
+  function topicSets(list, size) {
+    size = size || 10;
+    var sorted = list.slice().sort(function (a, b) { return hashStr(a.id) - hashStr(b.id); });
+    var sets = [];
+    for (var i = 0; i < sorted.length; i += size) sets.push(sorted.slice(i, i + size));
+    if (sets.length > 1 && sets[sets.length - 1].length < Math.ceil(size / 2)) {
+      var last = sets.pop(); sets[sets.length - 1] = sets[sets.length - 1].concat(last);
+    }
+    return sets;
+  }
+
+  /* ---------- mock generator ---------- */
+  var MOCK_SUBJECTS = ["ga", "maths", "dl", "coa", "prog", "ds", "algo", "toc", "cd", "os", "dbms", "cn"];
+
+  /* split each subject's target marks into (one-mark count a, two-mark count b) with Σa = 25, Σb = 30 for CS */
+  function splitMarks(target, rand) {
+    var cs = MOCK_SUBJECTS.filter(function (s) { return s !== "ga"; }), plan = {};
+    cs.forEach(function (s) {
+      var T = target[s] || 0, b = Math.round(T * 30 / 85);
+      if (2 * b > T) b = Math.floor(T / 2);
+      plan[s] = { one: T - 2 * b, two: b };
+    });
+    var guard = 0;
+    while (guard++ < 500) {
+      var sb = cs.reduce(function (n, s) { return n + plan[s].two; }, 0);
+      if (sb === 30) break;
+      var order = shuffle(cs, rand), moved = false;
+      for (var i = 0; i < order.length && !moved; i++) {
+        var p = plan[order[i]];
+        if (sb < 30 && p.one >= 2) { p.one -= 2; p.two += 1; moved = true; }
+        else if (sb > 30 && p.two >= 1) { p.two -= 1; p.one += 2; moved = true; }
+      }
+      if (!moved) break;
+    }
+    plan.ga = { one: 5, two: 5 };
+    return plan;
+  }
+
+  /* vary the subject targets a little from mock to mock (real papers do), keeping the CS total at 85 */
+  function varyTargets(base, blueprint, rand) {
+    var t = {}, cs = MOCK_SUBJECTS.filter(function (s) { return s !== "ga"; });
+    MOCK_SUBJECTS.forEach(function (s) { t[s] = base[s] || 0; });
+    var ranges = {};
+    (blueprint.subjects || []).forEach(function (s) { if (s.marks) ranges[s.id] = s.marks; });
+    for (var k = 0; k < 3; k++) {
+      var from = cs[Math.floor(rand() * cs.length)], to = cs[Math.floor(rand() * cs.length)];
+      var rf = ranges[from], rt = ranges[to];
+      if (from === to || !rf || !rt) continue;
+      if (t[from] - 1 >= rf.min && t[to] + 1 <= rt.max) { t[from]--; t[to]++; }
+    }
+    return t;
+  }
+
+  /* questions: GATE questions with known marks; returns {ready, missing, mocks:[{n, questions}]} */
+  function generateMocks(questions, blueprint, count, seed) {
+    count = count || 10;
+    seed = seed || "lv-gate-mock-v1";
+    var pool = {};
+    MOCK_SUBJECTS.forEach(function (s) { pool[s] = { 1: [], 2: [] }; });
+    questions.forEach(function (q) {
+      if (!/^GATE/.test(q.exam) || (q.marks !== 1 && q.marks !== 2)) return;
+      var s = q.mockSubject || q.subject;
+      if (pool[s]) pool[s][q.marks].push(q);
+    });
+    var used = {}, mocks = [], missing = {};
+    for (var n = 1; n <= count; n++) {
+      var rand = rng(seed + ":" + n);
+      var plan = splitMarks(varyTargets(blueprint.mockTargetMarks || {}, blueprint, rand), rand);
+      var paper = [];
+      MOCK_SUBJECTS.forEach(function (s) {
+        [1, 2].forEach(function (m) {
+          var need = m === 1 ? plan[s].one : plan[s].two;
+          var avail = pool[s][m].filter(function (q) { return !used[q.id]; });
+          var picked = pickByTopic(avail, need, rand);
+          if (picked.length < need) missing[s + "/" + m + "-mark"] = (missing[s + "/" + m + "-mark"] || 0) + need - picked.length;
+          picked.forEach(function (q) { used[q.id] = true; paper.push(q); });
+        });
+      });
+      paper.sort(function (a, b) {
+        var ga = (a.mockSubject || a.subject) === "ga" ? 0 : 1, gb = (b.mockSubject || b.subject) === "ga" ? 0 : 1;
+        return ga - gb || a.marks - b.marks || MOCK_SUBJECTS.indexOf(a.mockSubject || a.subject) - MOCK_SUBJECTS.indexOf(b.mockSubject || b.subject);
+      });
+      mocks.push({ n: n, questions: paper, plan: plan });
+    }
+    return { ready: Object.keys(missing).length === 0, missing: missing, mocks: mocks };
+  }
+
+  /* draw `need` questions: topic chosen with weight ∝ (its count)^0.7, then a random question of that topic */
+  function pickByTopic(avail, need, rand) {
+    var byT = {}, out = [];
+    avail.forEach(function (q) { (byT[q.topic] = byT[q.topic] || []).push(q); });
+    Object.keys(byT).forEach(function (t) { byT[t] = shuffle(byT[t].sort(function (a, b) { return a.id < b.id ? -1 : 1; }), rand); });
+    while (out.length < need) {
+      var topics = Object.keys(byT).filter(function (t) { return byT[t].length; }).sort();
+      if (!topics.length) break;
+      var w = topics.map(function (t) { return Math.pow(byT[t].length, 0.7); });
+      var sum = w.reduce(function (a, b) { return a + b; }, 0), r = rand() * sum, i = 0;
+      while (i < topics.length - 1 && r >= w[i]) { r -= w[i]; i++; }
+      out.push(byT[topics[i]].pop());
+    }
+    return out;
+  }
+
+  /* ---------- storage (localStorage, key prefix lv-practice-) ---------- */
+  var P = "lv-practice-";
+  function memStore() { var m = {}; return { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; }
+  var ls = null;
+  function store() {
+    if (ls) return ls;
+    try { ls = window.localStorage; ls.setItem(P + "probe", "1"); ls.removeItem(P + "probe"); }
+    catch (e) { ls = memStore(); }
+    return ls;
+  }
+  function get(k, d) { try { var v = store().getItem(P + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function put(k, v) { try { store().setItem(P + k, JSON.stringify(v)); } catch (e) { /* full or blocked */ } }
+
+  function saveAttempt(att) {
+    var list = get("attempts", []);
+    list.push(att);
+    put("attempts", list);
+    var qs = get("questions", {});
+    att.items.forEach(function (it) {
+      var r = qs[it.id] || (qs[it.id] = { right: 0, wrong: 0, skip: 0, s: it.s, t: it.t });
+      r[it.state]++; r.last = it.state; r.at = att.finished; r.s = it.s; r.t = it.t;
+    });
+    put("questions", qs);
+  }
+  function wrongIds() {
+    var qs = get("questions", {});
+    return Object.keys(qs).filter(function (id) { return qs[id].last === "wrong"; })
+      .map(function (id) { return { id: id, s: qs[id].s, t: qs[id].t }; });
+  }
+  function bookmarks() { return get("bookmarks", []); }
+  function toggleBookmark(q) {
+    var b = bookmarks(), i = -1;
+    b.forEach(function (x, k) { if (x.id === q.id) i = k; });
+    if (i >= 0) b.splice(i, 1); else b.push({ id: q.id, s: q.subject, t: q.topic });
+    put("bookmarks", b);
+    return i < 0;
+  }
+  function isBookmarked(id) { return bookmarks().some(function (x) { return x.id === id; }); }
+  function exportAll() {
+    return { app: "learnvisually-practice", version: 1, exported: new Date().toISOString(),
+      attempts: get("attempts", []), questions: get("questions", {}), bookmarks: get("bookmarks", []) };
+  }
+  function importAll(data) {
+    if (!data || data.app !== "learnvisually-practice") throw new Error("Not a Learn Visually practice export");
+    var have = get("attempts", []), ids = {};
+    have.forEach(function (a) { ids[a.id] = 1; });
+    (data.attempts || []).forEach(function (a) { if (!ids[a.id]) have.push(a); });
+    have.sort(function (a, b) { return a.finished < b.finished ? -1 : 1; });
+    put("attempts", have);
+    var qs = get("questions", {});
+    Object.keys(data.questions || {}).forEach(function (id) {
+      var x = data.questions[id], y = qs[id];
+      if (!y || (x.at || "") > (y.at || "")) qs[id] = x;
+    });
+    put("questions", qs);
+    var b = get("bookmarks", []), bid = {};
+    b.forEach(function (x) { bid[x.id] = 1; });
+    (data.bookmarks || []).forEach(function (x) { if (!bid[x.id]) b.push(x); });
+    put("bookmarks", b);
+    return have.length;
+  }
+  function clearAll() { ["attempts", "questions", "bookmarks", "inprogress"].forEach(function (k) { try { store().removeItem(P + k); } catch (e) { /* ignore */ } }); }
+
+  /* ---------- calculator: safe arithmetic evaluator (no eval) ---------- */
+  function calc(expr) {
+    var s = String(expr).replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/\s+/g, ""), i = 0;
+    function peek() { return s[i]; }
+    function num() {
+      var m = /^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s.slice(i));
+      if (!m) throw new Error("bad number");
+      i += m[0].length; return parseFloat(m[0]);
+    }
+    function factor() {
+      var c = peek(), v;
+      if (c === "-") { i++; return -factor(); }
+      if (c === "+") { i++; return factor(); }
+      if (s.slice(i, i + 4) === "sqrt") { i += 4; v = factor(); if (v < 0) throw new Error("√ of negative"); v = Math.sqrt(v); }
+      else if (s.slice(i, i + 3) === "log") { i += 3; v = Math.log10(factor()); }
+      else if (s.slice(i, i + 2) === "ln") { i += 2; v = Math.log(factor()); }
+      else if (c === "(") { i++; v = expr0(); if (peek() !== ")") throw new Error("missing )"); i++; }
+      else v = num();
+      while (peek() === "^") { i++; v = Math.pow(v, factor()); }
+      while (peek() === "!") { i++; if (v < 0 || v > 170 || v % 1) throw new Error("bad !"); var f = 1; for (var k = 2; k <= v; k++) f *= k; v = f; }
+      return v;
+    }
+    function term() {
+      var v = factor();
+      while (peek() === "*" || peek() === "/" || peek() === "%") {
+        var op = s[i++], r = factor();
+        v = op === "*" ? v * r : op === "/" ? v / r : v % r;
+      }
+      return v;
+    }
+    function expr0() {
+      var v = term();
+      while (peek() === "+" || peek() === "-") { var op = s[i++], r = term(); v = op === "+" ? v + r : v - r; }
+      return v;
+    }
+    var out = expr0();
+    if (i !== s.length) throw new Error("unexpected " + s[i]);
+    return out;
+  }
+
+  return {
+    rng: rng, hashStr: hashStr, shuffle: shuffle,
+    isAnswered: isAnswered, isCorrect: isCorrect, marksOf: marksOf, penaltyOf: penaltyOf, score: score,
+    topicSets: topicSets, splitMarks: splitMarks, generateMocks: generateMocks, MOCK_SUBJECTS: MOCK_SUBJECTS,
+    get: get, put: put, saveAttempt: saveAttempt, wrongIds: wrongIds, bookmarks: bookmarks,
+    toggleBookmark: toggleBookmark, isBookmarked: isBookmarked, exportAll: exportAll, importAll: importAll,
+    clearAll: clearAll, calc: calc
+  };
+});
