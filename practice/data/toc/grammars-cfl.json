@@ -1,0 +1,1106 @@
+[
+{
+"id": "gatecs-2026-s1-215521",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L1 ∩ L2 and L2 are regular. Which are always true?",
+"options": [
+"L1 is regular",
+"L1 ∪ L2 is regular",
+"L2′ is context-free",
+"L1 is context-free"
+],
+"answer": 2,
+"solution": [
+"L2′ is regular, hence context-free.",
+"Nothing follows for L1 itself (L1 could be any language disjoint from L2 plus L1 ∩ L2)."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2026-s2-215532",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "Which grammars are ambiguous?",
+"options": [
+"S → aSb | ε",
+"E → E + E | E * E | id",
+"S → aS | Sa | ε",
+"S → aS | ε"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"E → E + E | E * E | id is ambiguous (id + id * id has two trees). S → aS | Sa | ε is ambiguous (aa can grow from the left or right).",
+"S → aSb | ε and S → aS | ε have one derivation per string."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2026-s2-215584",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Σ = {a, b, c, d}, L = {aⁱbʲcᵏdˡ : i, j, k, l ≥ 0} with a constraint. Which constraints make L context-free?",
+"options": [
+"i + k = j + l",
+"i = k and j = l",
+"i = l and j = k",
+"i + j = k + l"
+],
+"answer": [
+0,
+2,
+3
+],
+"solution": [
+"i + k = j + l and i + j = k + l: one counter that goes up and down → CFL. i = l and j = k: nested (b/c inside a/d) → CFL.",
+"i = k and j = l: crossing → not context-free."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s1-144482",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G: S → aaB | Abb, A → a | aA, B → b | bB. What is L(G)?",
+"options": [
+"{a²bⁿ : n ≥ 1} ∪ {aⁿb² : n ≥ 1}",
+"{aⁿb<sup>2n</sup>} ∪ {a<sup>2n</sup>bⁿ}",
+"{aⁿbⁿ : n ≥ 1}",
+"{a<sup>2n</sup>b<sup>2n</sup> : n ≥ 1}"
+],
+"answer": 0,
+"solution": [
+"aaB gives a²bⁿ (n ≥ 1); Abb gives aⁿb² (n ≥ 1)."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 41,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2024-701d4e0c",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "G: S → aS, S → aSbS, S → c. For w ∈ L(G), nₐ, n_b, n_c count a, b, c. Which are TRUE?",
+"options": [
+"nₐ > n_b",
+"nₐ > n_c − 2",
+"n_c = n_b + 1",
+"n_c = 2n_b"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"Each aSbS adds one a, one b and one extra S (so one extra c); aS adds one a → n_c = n_b + 1 and nₐ ≥ n_b.",
+"Hence nₐ ≥ n_c − 1 > n_c − 2. 'nₐ > n_b' fails for w = c."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s1-78681",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "G is a CFG in Chomsky normal form with 10 variables. w = a³⁰b³⁰c³⁰ is derivable from S. How many rule applications does the derivation of w take?",
+"nat": [
+179,
+179
+],
+"solution": [
+"In CNF a string of length n needs n − 1 applications of A → BC and n of A → a: 2n − 1 = 179 for n = 90."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 62,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2023-12048",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G: S → aSb | X, X → aX | Xb | a | b. Which is correct?",
+"options": [
+"L(G) = (a + b)*",
+"L(G) = a*(a + b)b*",
+"L(G) = a*b*(a + b)",
+"L(G) is not regular"
+],
+"answer": 1,
+"solution": [
+"X generates a*(a + b)b*. S wraps it in aⁿ … bⁿ, which stays inside a*(a + b)b* → L(G) = a*(a + b)b* (regular)."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 38,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2022-10399",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "L1 = {ww : w ∈ {a,b}*}, L2 = {aⁿbⁿcᵐ}, L3 = {aᵐbⁿcⁿ} (m, n ≥ 0). Which statements are FALSE?",
+"options": [
+"L1 is not CF but L2 and L3 are deterministic CF",
+"Neither L1 nor L2 is CF",
+"L2, L3 and L2 ∩ L3 are all CF",
+"Neither L1 nor its complement is CF"
+],
+"answer": [
+1,
+2,
+3
+],
+"solution": [
+"True: L1 is not a CFL while L2 and L3 are deterministic CFLs (A).",
+"False: 'neither L1 nor L2 is CF' (L2 is), 'L2 ∩ L3 is CF' (it is aⁿbⁿcⁿ), 'neither L1 nor its complement is CF' (the complement of ww is a CFL)."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 47,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-5535a341",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which are context-free (wᴿ is w reversed)?",
+"options": [
+"{w x wᴿ xᴿ}",
+"{w wᴿ x xᴿ}",
+"{w x wᴿ}",
+"{w x xᴿ wᴿ}"
+],
+"answer": [
+1,
+2,
+3
+],
+"solution": [
+"wwᴿxxᴿ, wxwᴿ (= strings with matching first/last parts — in fact any string) and wxxᴿwᴿ (nested) are CFLs.",
+"w x wᴿ xᴿ has crossing matches → not context-free."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-5938",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "L1 is regular and L2 context-free. Which is NOT necessarily context-free?",
+"options": [
+"L1 ∩ L2",
+"L1·L2",
+"L1 − L2",
+"L1 ∪ L2"
+],
+"answer": 2,
+"solution": [
+"L1 ∩ L2, L1·L2 and L1 ∪ L2 are CFLs.",
+"L1 − L2 = L1 ∩ L2′ involves the complement of a CFL → not necessarily context-free."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 11,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s2-6031",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "L1 is regular and L2 context-free. Which are context-free?",
+"options": [
+"L1 ∩ L2′",
+"(L1′ ∪ L2′)′",
+"L1 ∪ (L2 ∪ L2′)",
+"(L1 ∩ L2) ∪ (L1′ ∩ L2)"
+],
+"answer": [
+1,
+2,
+3
+],
+"solution": [
+"(L1′ ∪ L2′)′ = L1 ∩ L2 → CFL. L1 ∪ (L2 ∪ L2′) = Σ*. (L1 ∩ L2) ∪ (L1′ ∩ L2) = L2.",
+"L1 ∩ L2′ need not be context-free."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 22,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2020-5941",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L1 = {wxyx : w, x, y ∈ (0 + 1)⁺}, L2 = {xy : x, y ∈ (a + b)*, |x| = |y|, x ≠ y}. Which is TRUE?",
+"options": [
+"L1 regular and L2 context-free",
+"L1 context-free but not regular, L2 context-free",
+"Neither is context-free",
+"L1 context-free but L2 not"
+],
+"answer": 0,
+"solution": [
+"If wxyx ∈ L1 with a longer x, its last symbol c also appears right after w, so taking x = c works too: L1 = (0+1)⁺0(0+1)⁺0 + (0+1)⁺1(0+1)⁺1 → regular.",
+"L2 (even-length strings whose two halves differ) is context-free."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 42,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2020-6029",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "L = {aⁿ : n ≥ 0} ∪ {aⁿbⁿ : n ≥ 0}. I. L is deterministic context-free. II. L is context-free but not deterministic. III. L is not LL(k) for any k.",
+"options": [
+"I only",
+"II only",
+"I and III only",
+"III only"
+],
+"answer": 2,
+"solution": [
+"A DPDA pushes a's and pops on b's, accepting at both 'only a's' and 'matched' points → DCFL (I).",
+"An LL(k) parser cannot decide from k symbols whether a long run of a's will be followed by b's → not LL(k) (III)."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 20,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2019-9226",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Σ = {a, b}, L = {x : x = a<sup>2+3k</sup> or x = b<sup>10+12k</sup>, k ≥ 0}. Which can be a pumping length for L?",
+"options": [
+"3",
+"5",
+"9",
+"24"
+],
+"answer": 3,
+"solution": [
+"The pumping length must exceed the length of strings that cannot be pumped: b¹⁰ cannot be split and pumped inside L (the next b-string is 12 longer), so p must be > 10.",
+"Of the options only 24 works."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 24,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2019-9241",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Which language over {a, b} is NOT context-free?",
+"options": [
+"{aⁿbⁱ : i ∈ {n, 3n, 5n}, n ≥ 0}",
+"{w aⁿ wᴿ bⁿ : w ∈ {a,b}*, n ≥ 0}",
+"{wwᴿ : w ∈ {a,b}*}",
+"{w aⁿ bⁿ wᴿ : w ∈ {a,b}*, n ≥ 0}"
+],
+"answer": 1,
+"solution": [
+"{w aⁿ wᴿ bⁿ}: the w/wᴿ matching and the aⁿ/bⁿ matching cross each other → not a CFL.",
+"The others are CFLs (nested matches, or a finite union of linear constraints)."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 40,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2018-5994",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Which are context-free? I. {aᵐbⁿcᵖdᵠ : m + p = n + q} II. {aᵐbⁿcᵖdᵠ : m = n and p = q} III. {aᵐbⁿcᵖdᵠ : m = n = p and p ≠ q} IV. {aᵐbⁿcᵖdᵠ : mn = p + q}",
+"options": [
+"I and IV only",
+"I and II only",
+"II and III only",
+"II and IV only"
+],
+"answer": 1,
+"solution": [
+"I: push for a's and c's, pop for b's and d's in a single counter → CFL. II: two separate stack phases → CFL.",
+"III needs m = n = p (three equal counts) and IV a product → not context-free."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 46,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8654",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "S → abScT | abcT, T → bT | b over {a, b, c}. Which language is generated?",
+"options": [
+"{(ab)ⁿ(cb)ⁿ : n ≥ 1}",
+"{(ab)ⁿ cb<sup>m₁</sup> cb<sup>m₂</sup> … cb<sup>mₙ</sup> : n, mᵢ ≥ 1}",
+"{(ab)ⁿ(cbᵐ)ⁿ : n ≥ 1}",
+"{(ab)ⁿ(cbⁿ)ᵐ : m, n ≥ 1}"
+],
+"answer": 1,
+"solution": [
+"Each S adds 'ab' on the left and a 'c b⁺' block on the right → (ab)ⁿ c b<sup>m₁</sup> c b<sup>m₂</sup> … c b<sup>mₙ</sup> with all mᵢ ≥ 1."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 34,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8663",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G: S → SaS | aSb | bSa | SS | ε. Which string is NOT generated?",
+"options": [
+"abab",
+"aaab",
+"abbaa",
+"babba"
+],
+"answer": 3,
+"solution": [
+"Every rule adds at least as many a's as b's → #a ≥ #b in every string.",
+"babba has 2 a's and 3 b's → not generated."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 43,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8672",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L1 = {aⁿbⁿcᵐ : m, n ≥ 0}, L2 = {aᵐbⁿcⁿ : m, n ≥ 0}. Which are context-free? I. L1 ∪ L2 II. L1 ∩ L2",
+"options": [
+"I only",
+"II only",
+"I and II",
+"Neither"
+],
+"answer": 0,
+"solution": [
+"CFLs are closed under union (I).",
+"L1 ∩ L2 = {aⁿbⁿcⁿ} is not context-free (II)."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 52,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8581",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "L1, L2 are any CFLs and R any regular language. Which are correct? I. L1 ∪ L2 is context-free. II. L1′ is context-free. III. L1 − R is context-free. IV. L1 ∩ L2 is context-free.",
+"options": [
+"I, II and IV only",
+"I and III only",
+"II and IV only",
+"I only"
+],
+"answer": 1,
+"solution": [
+"I: closed under union. III: L1 − R = L1 ∩ R′, a CFL ∩ regular.",
+"II and IV fail in general."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 24,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8583",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which language does S → XY, X → aX | a, Y → aYb | ε generate?",
+"options": [
+"{aᵐbⁿ : m ≥ n, n > 0}",
+"{aᵐbⁿ : m ≥ n, n ≥ 0}",
+"{aᵐbⁿ : m > n, n ≥ 0}",
+"{aᵐbⁿ : m > n, n > 0}"
+],
+"answer": 2,
+"solution": [
+"X gives a⁺ (at least one a), Y gives aⁿbⁿ → aᵐbⁿ with m > n, n ≥ 0."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 26,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-6da80641",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which language does S → aS | bS | ε generate?",
+"options": [
+"{aⁿbᵐ : m, n ≥ 0}",
+"strings with equally many a's and b's",
+"{aⁿ} ∪ {aⁿbⁿ}",
+"{a, b}*"
+],
+"answer": 3,
+"solution": [
+"Any string of a's and b's: {a, b}*."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-7931",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 is generated by S1 → aS1b | ε and L2 by S2 → abS2 | ε. P: L1 is regular. Q: L2 is regular. Which is TRUE?",
+"options": [
+"Both true",
+"P true, Q false",
+"P false, Q true",
+"Both false"
+],
+"answer": 2,
+"solution": [
+"L1 = {aⁿbⁿ} is not regular; L2 = (ab)* is regular."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 27,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-7934",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 = {aⁿbᵐcⁿ : m, n ≥ 1}, L2 = {aⁿbⁿc<sup>2n</sup> : n ≥ 1}. Which is TRUE?",
+"options": [
+"Both context-free",
+"L1 context-free, L2 not",
+"L2 context-free, L1 not",
+"Neither"
+],
+"answer": 1,
+"solution": [
+"L1: push a's, skip b's, pop on c's → CFL.",
+"L2 needs three linked counts → not context-free."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 53,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2011-4804",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "P is regular, Q context-free and Q ⊆ P (e.g. P = p*q*, Q = {pⁿqⁿ}). Which is ALWAYS regular?",
+"options": [
+"P ∩ Q",
+"P − Q",
+"Σ* − P",
+"Σ* − Q"
+],
+"answer": 2,
+"solution": [
+"Σ* − P is the complement of a regular language → regular.",
+"P ∩ Q = Q, P − Q and Σ* − Q can be non-regular (see the example)."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 24,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2010-4874",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "The grammar S → aSa | bS | c is …",
+"options": [
+"LL(1) but not LR(1)",
+"LR(1) but not LL(1)",
+"both LL(1) and LR(1)",
+"neither"
+],
+"answer": 2,
+"solution": [
+"The three alternatives start with different terminals → LL(1); every LL(1) grammar is LR(1)."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 38,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2010-4876",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L1 = {0ⁱ1ʲ : i ≠ j}, L2 = {0ⁱ1ʲ : i = j}, L3 = {0ⁱ1ʲ : i = 2j + 1}, L4 = {0ⁱ1ʲ : i ≠ 2j}. Which are context-free?",
+"options": [
+"Only L2",
+"Only L2 and L3",
+"Only L1 and L2",
+"All of them"
+],
+"answer": 3,
+"solution": [
+"Each compares one linear count of 0s with 1s — a PDA can do it (≠ by guessing which side is larger). All four are CFLs."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 40,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2006-5957",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "G: S → SS | ab | ba | ε. I. G is ambiguous. II. G generates every string with equal numbers of a's and b's. III. L(G) is accepted by a deterministic PDA. Which are true?",
+"options": [
+"I only",
+"I and III only",
+"II and III only",
+"I, II and III"
+],
+"answer": 1,
+"solution": [
+"I: S → SS can be split in several ways (e.g. abab) → ambiguous.",
+"II: aabb has equal counts but is not generated. III: L(G) = (ab + ba)* is regular → a DPDA accepts it."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 32,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2005-5960",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 = {aⁿbⁿcᵐ : n, m > 0}, L2 = {aⁿbᵐcᵐ : n, m > 0}. Which is FALSE?",
+"options": [
+"L1 ∩ L2 is context-free",
+"L1 ∪ L2 is context-free",
+"L1 and L2 are context-free",
+"L1 ∩ L2 is context-sensitive"
+],
+"answer": 0,
+"solution": [
+"Both are CFLs and so is their union.",
+"L1 ∩ L2 = {aⁿbⁿcⁿ : n > 0}, which is context-sensitive but not context-free → (A) is false."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 55,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2005-5961",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 = {wwᴿ : w ∈ {0,1}*}, L2 = {w#wᴿ : w ∈ {0,1}*}, L3 = {ww : w ∈ {0,1}*}. Which is TRUE?",
+"options": [
+"L1 is a DCFL",
+"L2 is a DCFL",
+"L3 is a CFL but not a DCFL",
+"L3 is a DCFL"
+],
+"answer": 1,
+"solution": [
+"L2 has a centre marker #, so a DPDA can push until # and then pop → deterministic CFL.",
+"L1 needs to guess the middle (CFL but not DCFL); L3 is not even context-free."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 57,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2008-5870",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 = {aⁱbʲcᵏ : i = j, k ≥ 1}, L2 = {aⁱbʲ : j = 2i, i ≥ 0}. Which is true?",
+"options": [
+"L1 is not a CFL but L2 is",
+"L1 ∩ L2 = ∅ and L1 is non-regular",
+"L1 ∪ L2 is not a CFL but L2 is",
+"A 4-state PDA accepts L1 but no DPDA does"
+],
+"answer": 1,
+"solution": [
+"Every L1 string has a c, no L2 string has → L1 ∩ L2 = ∅. L1 needs counting → non-regular.",
+"Both are CFLs (and DCFLs)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 31,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2007-5866",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "G is ambiguous and D is a disambiguated version of it. How are L(G) and L(D) related?",
+"options": [
+"L(D) ⊂ L(G)",
+"L(D) ⊃ L(G)",
+"L(D) = L(G)",
+"L(D) is empty"
+],
+"answer": 2,
+"solution": [
+"Disambiguation removes extra parse trees, not strings → L(D) = L(G)."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 9,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2007-8231",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S → xB | yA, A → x | xS | yAA, B → y | yS | yBB. Which strings are generated? (i) xxyyx (ii) xxyyxy (iii) xyxy (iv) yxxy (v) yxx (vi) xyx",
+"options": [
+"(i), (ii), (iii)",
+"(ii), (v), (vi)",
+"(ii), (iii), (iv)",
+"(i), (iii), (iv)"
+],
+"answer": 2,
+"solution": [
+"The grammar generates exactly the non-empty strings with equally many x's and y's.",
+"(ii), (iii), (iv) qualify; (i), (v), (vi) do not."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 48,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2006-5764aba9",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S → aSAb | ε, A → bA | ε. Which language does it generate?",
+"options": [
+"((a + b)*b)*",
+"{aᵐbⁿ : m ≤ n}",
+"{aᵐbⁿ : m = n}",
+"a*b*"
+],
+"answer": 1,
+"solution": [
+"Each aSAb adds one a and at least one b (A adds b* more) → aᵐbⁿ with m ≤ n."
+],
+"src": "gfg:gate-it-2006-gq",
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2006-5864",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S → aSa | bSb | a | b | ε (start S). Which string is NOT generated?",
+"options": [
+"aaaa",
+"baba",
+"abba",
+"babaaabab"
+],
+"answer": 1,
+"solution": [
+"The grammar generates exactly the palindromes over {a, b}.",
+"baba is not a palindrome."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 4,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2006-7834",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S → bS | aA | ε, A → aS | bA. What are the Myhill–Nerode equivalence classes of the generated language?",
+"options": [
+"{w : #a(w) even} and {w : #a(w) odd}",
+"{w : #a(w) even} and {w : #b(w) odd}",
+"{w : #a(w) = #b(w)} and {w : #a(w) ≠ #b(w)}",
+"{ε}, {wa}, {wb}"
+],
+"answer": 0,
+"solution": [
+"S means 'even number of a's so far' (accepting), A means 'odd'. So the classes are: even #a, odd #a."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 29,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2006-7836",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which language is accepted by a non-deterministic PDA but NOT by any deterministic PDA?",
+"options": [
+"{aⁿbⁿcⁿ : n ≥ 0}",
+"{aˡbᵐcⁿ : l ≠ m or m ≠ n}",
+"{aⁿbⁿ : n ≥ 0}",
+"{aᵐbⁿ : m, n ≥ 0}"
+],
+"answer": 1,
+"solution": [
+"{aˡbᵐcⁿ : l ≠ m or m ≠ n} needs to guess which inequality to check → CFL but not DCFL.",
+"aⁿbⁿcⁿ is not a CFL; aⁿbⁿ and aᵐbⁿ are deterministic."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 31,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2006-7837",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L is context-free and M regular. Then L ∩ M is …",
+"options": [
+"always regular",
+"never regular",
+"always a deterministic CFL",
+"always a CFL"
+],
+"answer": 3,
+"solution": [
+"CFLs are closed under intersection with regular languages → always context-free (not always regular or deterministic)."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 32,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2005-5851",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L is regular and M context-free over Σ; Lᶜ and Mᶜ are their complements. What is true of Lᶜ ∪ Mᶜ?",
+"options": [
+"It is necessarily regular but not necessarily context-free",
+"It is necessarily context-free",
+"It is necessarily non-regular",
+"None of these"
+],
+"answer": 3,
+"solution": [
+"Mᶜ can be any complement of a CFL (possibly not context-free); with L = Σ*, Lᶜ = ∅ and the union is just Mᶜ. With L = ∅ it is Σ* (regular). So nothing definite holds."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 4,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2005-5853",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The language {0ⁿ1ⁿ2ⁿ : 1 ≤ n ≤ 10⁶} is …",
+"options": [
+"regular",
+"context-free but not regular",
+"context-free but its complement is not",
+"not context-free"
+],
+"answer": 0,
+"solution": [
+"It is finite (10⁶ strings) → regular."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 6,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2005-7818",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Regular grammar: S → Xa | Ya, X → Za, Z → Sa | ε, Y → Wa, W → Sa (start S, terminal a). What is the minimum number of states of a DFA for the same language?",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 1,
+"solution": [
+"Z = ε gives X = a and S = aa; each further round S → … adds aaa (S → Za·a with Z → Sa, or via Y, W) → L = {a<sup>2+3k</sup> : k ≥ 0}.",
+"A DFA counts length mod 3 and accepts at remainder 2 → 3 states."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 39,
+"verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+}
+]
