@@ -8,7 +8,7 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 (source repo `~/Desktop/gate notes`, read-only from here).
 
 ## Five rules
-1. Run: `python3 serve.py` → http://localhost:4173. Tests: `node practice/tools/test_core.js`. Checks: `node --check` on every JS file you touched
+1. Run: `python3 serve.py` → http://localhost:4173. Tests: `node practice/tools/test_core.js`; end-to-end browser check of a mock (headless Chrome, no preview needed): `node practice/tools/browser_check.mjs`. Checks: `node --check` on every JS file you touched
    (inline scripts: extract to a temp file first) + open the page in a browser (console clean, labs step, dark theme, 375 px).
 2. Never touch: `neural/` (prototype provenance), `ad/`, `.git/`.
 3. Ask before adding a new package or dependency.
@@ -188,3 +188,6 @@ Work on `main`, one commit per finished page, never rewrite history or force-pus
   algo/np-completeness, algo/searching (question-only). GfG sometimes turns a NAT into MCQ with made-up options — write it as
   NAT when the paper had a blank (e.g. 2022 Q62/63). End of run 5: bank 2463 PYQs / 135 topics, 1521 with paper marks;
   the pool's remaining unused rows are mostly image questions and descriptive / out-of-syllabus ones (see practice/ROADMAP.md P4).
+- 2026-12-23 (gate-pyq-practice run 6): `practice/tools/browser_check.mjs` = headless-Chrome (CDP) end-to-end check — starts serve.py on
+  :4189, runs mock 1 (answer/mark/submit), compares the shown score with a hand calculation, checks history, redo-wrong, 375 px dark.
+  Use it when the Claude Browser preview "studio" is not reachable (sessions opened in the notes repo). First run: all passed.

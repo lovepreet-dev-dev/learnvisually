@@ -24,7 +24,8 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
   Practice link in all topbars; sitemap
 - [x] (a8cdc19, 22c7ed7) the 10 full mocks are open and FROZEN in practice/data/mocks.json (make_mocks.js; test_core checks they resolve)
 - [x] (cbf6437) build_bank keeps both halves of linked-answer pairs (+10 recovered); pool-row clashes listed for pinning (pin_pool.py)
-- [ ] browser check of a full mock (start → answer → submit) — needs a session opened in this repo (preview "studio")
+- [x] (this run) browser check of a full mock: `node practice/tools/browser_check.mjs [outdir]` (headless Chrome via CDP + serve.py :4189) —
+  mock 1 started, 4 right / 4 wrong / 1 marked, submitted: 1.67 / 100 = hand-computed 4 − ⅓ − 3×⅔ ✓, attempt saved, history row, redo-wrong (4), 375 px dark no overflow
 
 ## P4 · All PYQs for topics already on the site
 - [x] (227ff48) os/disk-scheduling +14 (new bank file, page loads it)
