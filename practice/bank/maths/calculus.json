@@ -1,0 +1,803 @@
+{
+ "title": "Calculus & numerical methods",
+ "note": "Engineering Mathematics question-only topic. GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "For which polynomial degrees does the trapezoidal rule integrate exactly?",
+   "options": [
+    "0 but not 1",
+    "1 but not 0",
+    "0 or 1",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "It replaces the curve by straight segments, so it is exact for constants and straight lines → degree 0 or 1."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "f(1) = 2, f(2) = 4, f(4) = 16. What is f(3) by Lagrange interpolation?",
+   "options": [
+    "8",
+    "8 1/3",
+    "8 2/3",
+    "9"
+   ],
+   "answer": 2,
+   "solution": [
+    "L(3) = 2·(1)(−1)/((−1)(−3)) + 4·(2)(−1)/((1)(−2)) + 16·(2)(1)/((3)(2)) = −2/3 + 4 + 16/3 = 8⅔."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "The trapezoidal method is used for ∫<sub>0</sub><sup>1</sup> x² dx. The value obtained …",
+   "options": [
+    "is always > 1/3",
+    "is always < 1/3",
+    "is always = 1/3",
+    "may be more or less than 1/3"
+   ],
+   "answer": 0,
+   "solution": [
+    "x² is convex, so every chord lies above the curve → the trapezoidal value is always more than 1/3."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "p(x) = a0 + a1x + a2x² + a3x³ with all aᵢ ≠ 0. What is the minimum number of multiplications to evaluate p at x?",
+   "options": [
+    "3",
+    "4",
+    "6",
+    "9"
+   ],
+   "answer": 0,
+   "solution": [
+    "Horner's rule: a0 + x(a1 + x(a2 + x·a3)) → 3 multiplications."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "For f(x) = |x|: P: f is continuous for all real x. Q: f is differentiable for all real x. Which is TRUE?",
+   "options": [
+    "P true, Q false",
+    "P false, Q true",
+    "Both true",
+    "Both false"
+   ],
+   "answer": 0,
+   "solution": [
+    "|x| is continuous everywhere but has a corner at 0 (left slope −1, right slope 1)."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "The Newton–Raphson iteration x<sub>n+1</sub> = x<sub>n</sub>/2 + 9/(8x<sub>n</sub>), x0 = 0.5, converges to …",
+   "options": [
+    "1.5",
+    "√2",
+    "1.6",
+    "1.4"
+   ],
+   "answer": 0,
+   "solution": [
+    "At the limit x = x/2 + 9/(8x) → x² = 9/4 → x = 1.5 (positive start)."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "The trapezoidal rule is used for ∫<sub>0</sub><sup>1</sup> eˣ dx with step h = (i) 10⁻² (ii) 10⁻³ (iii) 10⁻⁴ (iv) 10⁻⁵. For which h is the result guaranteed correct to seven decimal places (no round-off)?",
+   "options": [
+    "(iv) only",
+    "(iii) and (iv) only",
+    "(ii), (iii) and (iv) only",
+    "all four"
+   ],
+   "answer": 1,
+   "solution": [
+    "Error ≤ (b − a)h²·max|f″|/12 = e·h²/12; seven decimals needs < 0.5 × 10⁻⁷.",
+    "h = 10⁻³ gives 2.3 × 10⁻⁷ (not enough); h = 10⁻⁴ gives 2.3 × 10⁻⁹ ✓ → (iii) and (iv)."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "lim<sub>x→∞</sub> (x − sin x)/(x + cos x) = ?",
+   "options": [
+    "1",
+    "−1",
+    "∞",
+    "−∞"
+   ],
+   "answer": 0,
+   "solution": [
+    "Divide by x: (1 − sin x/x)/(1 + cos x/x) → 1."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "What is the minimum number of equal subintervals for the trapezoidal rule to approximate ∫<sub>1</sub><sup>2</sup> x eˣ dx with error at most (1/3) × 10⁻⁶?",
+   "options": [
+    "1000e",
+    "1000",
+    "100e",
+    "100"
+   ],
+   "answer": 0,
+   "solution": [
+    "f″ = (x + 2)eˣ ≤ 4e² on [1, 2]; error ≤ (1/12)(1/n²)(4e²) ≤ (1/3)10⁻⁶ → n² ≥ e² × 10⁶ → n ≥ 1000e."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "How many distinct extrema (local minima or maxima) does 3x⁴ − 16x³ + 24x² + 37 have?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 1,
+   "solution": [
+    "f′ = 12x³ − 48x² + 48x = 12x(x − 2)².",
+    "f′ changes sign only at x = 0 (at x = 2 it touches 0 without changing sign) → 1 extremum."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "∫<sub>0</sub><sup>π/4</sup> (1 − tan x)/(1 + tan x) dx equals …",
+   "options": [
+    "0",
+    "1",
+    "ln 2",
+    "½ ln 2"
+   ],
+   "answer": 3,
+   "solution": [
+    "The integrand is tan(π/4 − x); its integral is ln cos(π/4 − x) evaluated → ln 1 − ln(1/√2) = ½ ln 2."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "Newton–Raphson for x² − 13 = 0 starts at 3.5. What is the approximation after one step?",
+   "options": [
+    "3.607",
+    "3.667",
+    "3.676",
+    "3.575"
+   ],
+   "answer": 0,
+   "solution": [
+    "x1 = 3.5 − (12.25 − 13)/7 = 3.5 + 0.107 = 3.607."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "What is lim<sub>n→∞</sub> (1 − 1/n)<sup>2n</sup>?",
+   "options": [
+    "1",
+    "e⁻²",
+    "e<sup>−1/2</sup>",
+    "0"
+   ],
+   "answer": 1,
+   "solution": [
+    "(1 − 1/n)<sup>n</sup> → e⁻¹, so the square → e⁻²."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "With i = √−1, evaluate ∫<sub>0</sub><sup>π/2</sup> (cos x + i sin x)/(cos x − i sin x) dx.",
+   "options": [
+    "−i",
+    "2",
+    "0",
+    "i"
+   ],
+   "answer": 3,
+   "solution": [
+    "The integrand is e<sup>ix</sup>/e<sup>−ix</sup> = e<sup>2ix</sup>.",
+    "Integral = (e<sup>iπ</sup> − 1)/(2i) = −2/(2i) = i."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "How many local minima does f(x) = sin x have on [π/4, 7π/4], and where?",
+   "options": [
+    "One, at π/2",
+    "One, at 3π/2",
+    "Two, at π/2 and 3π/2",
+    "Two, at π/4 and 3π/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "Inside the interval sin x has a minimum only at 3π/2 (π/2 is a maximum)."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "f(x) = x sin x satisfies f″(x) + f(x) + t cos x = 0. What is t?",
+   "options": [
+    "−1",
+    "−2",
+    "1",
+    "2"
+   ],
+   "answer": 1,
+   "solution": [
+    "f″ = 2 cos x − x sin x, so f″ + f = 2 cos x → t = −2."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "f is continuous on [0, 2] with f(0) = f(2) = −1 and f(1) = 1. Which must be true?",
+   "options": [
+    "Some y in (0, 1) has f(y) = f(y + 1)",
+    "For every y in (0, 1), f(y) = f(2 − y)",
+    "The maximum of f on (0, 2) is 1",
+    "Some y in (0, 1) has f(y) = −f(2 − y)"
+   ],
+   "answer": 0,
+   "solution": [
+    "g(y) = f(y) − f(y + 1) on [0, 1]: g(0) = −2, g(1) = 2 → g has a zero in (0, 1) by the intermediate value theorem.",
+    "The other statements need not hold."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "A non-zero cubic f has roots 1, 2 and 3. Which must be TRUE?",
+   "options": [
+    "f(0)f(4) < 0",
+    "f(0)f(4) > 0",
+    "f(0) + f(4) < 0",
+    "f(0) + f(4) > 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "f = k(x − 1)(x − 2)(x − 3): f(0) = −6k, f(4) = 6k → f(0)f(4) = −36k² < 0."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "Newton–Raphson on 0.75x³ − 2x² − 2x + 4 = 0 starts from x0 = 2. (I) x3 = 0. (II) The method converges to a root in finitely many steps. Which is TRUE?",
+   "options": [
+    "Only I",
+    "Only II",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "solution": [
+    "f(2) = 6 − 8 − 4 + 4 = −2 and f′(2) = 9 − 8 − 2 = −1 → x1 = 2 − (−2)/(−1) = 0.",
+    "f(0) = 4 and f′(0) = −2 → x2 = 2; then x3 = 0 again: it cycles 2, 0, 2, 0 … → (I) true, (II) false."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "x is real and |x² − 2x + 3| = 11. Which values can |−x³ + x² − x| take?",
+   "options": [
+    "2, 4",
+    "2, 14",
+    "4, 52",
+    "14, 52"
+   ],
+   "answer": 3,
+   "solution": [
+    "x² − 2x + 3 is always positive, so x² − 2x − 8 = 0 → x = 4 or −2.",
+    "x = 4: |−64 + 16 − 4| = 52; x = −2: |8 + 4 + 2| = 14."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "If ∫<sub>0</sub><sup>2π</sup> |x sin x| dx = kπ, what is k?",
+   "nat": [
+    4,
+    4
+   ],
+   "solution": [
+    "On [0, π]: ∫ x sin x = π. On [π, 2π]: ∫ −x sin x = 3π. Total 4π → k = 4."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "What is ∫<sub>0</sub><sup>π</sup> x² cos x dx?",
+   "options": [
+    "−2π",
+    "π",
+    "−π",
+    "2π"
+   ],
+   "answer": 0,
+   "solution": [
+    "By parts twice: [x² sin x + 2x cos x − 2 sin x]<sub>0</sub><sup>π</sup> = −2π."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "lim<sub>x→∞</sub> x<sup>1/x</sup> is …",
+   "options": [
+    "∞",
+    "0",
+    "1",
+    "not defined"
+   ],
+   "answer": 2,
+   "solution": [
+    "ln(x<sup>1/x</sup>) = (ln x)/x → 0, so the limit is e⁰ = 1."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "f(x) = 1 − |x| on −1 ≤ x ≤ 1. Where is the maximum and what is it?",
+   "options": [
+    "0, −1",
+    "−1, 0",
+    "0, 1",
+    "−1, 2"
+   ],
+   "answer": 2,
+   "solution": [
+    "1 − |x| is largest when |x| = 0 → at x = 0, value 1."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "f(x) = x<sup>−1/3</sup>; A is the area between f and the x-axis for x from −1 to 1. Which are true? 1. f is continuous on [−1, 1]. 2. f is unbounded on [−1, 1]. 3. A is non-zero and finite.",
+   "options": [
+    "2 only",
+    "3 only",
+    "2 and 3 only",
+    "1, 2 and 3"
+   ],
+   "answer": 2,
+   "solution": [
+    "f blows up at x = 0 → not continuous there, unbounded (2 true, 1 false).",
+    "Area = 2 ∫<sub>0</sub><sup>1</sup> x<sup>−1/3</sup> dx = 2 · 3/2 = 3 → non-zero and finite (3 true)."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "lim<sub>x→∞</sub> (1 + x²)e<sup>−x</sup> = ?",
+   "options": [
+    "0",
+    "1/2",
+    "1",
+    "∞"
+   ],
+   "answer": 0,
+   "solution": [
+    "The exponential beats any polynomial → 0."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "For non-zero x, a f(x) + b f(1/x) = 1/x − 25 (a ≠ b). What is ∫<sub>1</sub><sup>2</sup> f(x) dx?",
+   "options": [
+    "[a(ln 2 − 25) + 47b/2]/(a² − b²)",
+    "[a(2 ln 2 − 25) − 47b/2]/(a² − b²)",
+    "[a(2 ln 2 − 25) + 47b/2]/(a² − b²)",
+    "[a(ln 2 − 25) − 47b/2]/(a² − b²)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Replace x by 1/x: a f(1/x) + b f(x) = x − 25. Solving: f(x) = [a(1/x − 25) − b(x − 25)]/(a² − b²).",
+    "Integrate over [1, 2]: [a(ln 2 − 25) − b(3/2 − 25)]/(a² − b²) = [a(ln 2 − 25) + 47b/2]/(a² − b²)."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "A motorbike starts from rest; its speed v (km/min) at times t (min) is: t = 2, 4, …, 20 → v = 10, 18, 25, 29, 32, 20, 11, 5, 2, 0. Using Simpson's 1/3 rule, about how far (km, 2 decimals) does it go in 20 minutes?",
+   "options": [
+    "309.33",
+    "105.33",
+    "110.00",
+    "405.6"
+   ],
+   "answer": 0,
+   "solution": [
+    "Include v(0) = 0. h = 2, 10 intervals: (2/3)[0 + 0 + 4(10 + 25 + 32 + 11 + 2) + 2(18 + 29 + 20 + 5)] = (2/3)(320 + 144) = 309.33."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "A linear function f has f(−2) = 29 and f(3) = 39. What is f(5)?",
+   "options": [
+    "59",
+    "45",
+    "43",
+    "35"
+   ],
+   "answer": 2,
+   "solution": [
+    "Slope = 10/5 = 2 → f(5) = 39 + 2·2 = 43."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "lim<sub>x→4</sub> sin(x − 4)/(x − 4) = ?",
+   "nat": [
+    1,
+    1
+   ],
+   "solution": [
+    "With u = x − 4 → 0: sin u / u → 1."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "f(x) is a polynomial and g(x) = f′(x). If f(x) + f(−x) has degree 10, what is the degree of g(x) − g(−x)?",
+   "nat": [
+    9,
+    9
+   ],
+   "solution": [
+    "f(x) + f(−x) keeps the even powers of f → f has an x¹⁰ term (and no higher even one).",
+    "g − g(−x) keeps the odd powers of g, which come from even powers of f: x¹⁰ → 10x⁹ → degree 9."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "lim<sub>x→1</sub> (x⁷ − 2x⁵ + 1)/(x³ − 3x² + 2) = ?",
+   "options": [
+    "0",
+    "−1",
+    "1",
+    "does not exist"
+   ],
+   "answer": 2,
+   "solution": [
+    "0/0 → L'Hôpital: (7x⁶ − 10x⁴)/(3x² − 6x) at 1 = (−3)/(−3) = 1."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "How many roots does eˣ + 0.5x² − 2 = 0 have in [−5, 5]?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 2,
+   "solution": [
+    "f(x) = eˣ + 0.5x² − 2 has f(0) = −1 < 0 while f(−5) and f(5) are positive.",
+    "f″ = eˣ + 1 > 0, so f is convex and crosses zero at most twice → exactly 2 roots (also checked numerically)."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "x² − 13x + 36 = 0 has coefficients written in base b, and its roots in that base are 5 and 6. What is b?",
+   "nat": [
+    8,
+    8
+   ],
+   "solution": [
+    "Sum of roots: 11 = (13)<sub>b</sub> = b + 3 → b = 8. Check the product: 30 = (36)<sub>b</sub> = 3b + 6 → b = 8."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "Taking π = 3.14, what is ∫<sub>0</sub><sup>π/4</sup> x cos(x²) dx to three decimals?",
+   "nat": [
+    0.285,
+    0.29
+   ],
+   "solution": [
+    "Substitute u = x²: ½ sin((π/4)²) = ½ sin(0.6162) ≈ 0.289."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "lim<sub>x→3</sub> (x⁴ − 81)/(2x² − 5x − 3) = ?",
+   "options": [
+    "does not exist",
+    "1",
+    "53/12",
+    "108/7"
+   ],
+   "answer": 3,
+   "solution": [
+    "0/0 → L'Hôpital: 4x³/(4x − 5) at 3 = 108/7."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "Which are increasing everywhere on [0, 1]? I. e<sup>−x</sup> II. x² − sin x III. √(x³ + 1)",
+   "options": [
+    "III only",
+    "II only",
+    "II and III only",
+    "I and III only"
+   ],
+   "answer": 0,
+   "solution": [
+    "I decreases. II: derivative 2x − cos x is negative near 0. III: derivative 3x²/(2√(x³ + 1)) ≥ 0 → increasing."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "f is continuous on [−3, 3], differentiable on (−3, 3), with f′(x) ≤ 2 there, and f(−3) = 7. At most what is f(3)?",
+   "nat": [
+    19,
+    19
+   ],
+   "solution": [
+    "Mean value theorem: f(3) − f(−3) ≤ 2 × 6 = 12 → f(3) ≤ 19."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "For matrices A (m × n), B (n × m), C and D (n × n): Statement 1: tr(AB) = tr(BA). Statement 2: tr(CD) = tr(DC). Which holds?",
+   "options": [
+    "1 correct, 2 wrong",
+    "1 wrong, 2 correct",
+    "Both correct",
+    "Both wrong"
+   ],
+   "answer": 2,
+   "solution": [
+    "tr(AB) = Σ<sub>i,j</sub> a<sub>ij</sub>b<sub>ji</sub> = tr(BA) for any compatible shapes, so both are correct."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "f(x) = x³ + 15x² − 33x − 36. Which are TRUE?",
+   "options": [
+    "f has no local maximum",
+    "f has a local maximum",
+    "f has no local minimum",
+    "f has a local minimum"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": [
+    "f′ = 3(x + 11)(x − 1): local maximum at x = −11, local minimum at x = 1."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "f(x) = max{x, x³} for real x. Where is f not differentiable?",
+   "options": [
+    "{−1, 1, 2}",
+    "{−2, −1, 1}",
+    "{0, 1}",
+    "{−1, 0, 1}"
+   ],
+   "answer": 3,
+   "solution": [
+    "x³ ≥ x on [−1, 0] and [1, ∞); the two curves cross at −1, 0, 1 with different slopes there.",
+    "So f has corners at −1, 0 and 1."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "f is continuous on ℝ with f(x) = 1 − f(2 − x). What is ∫<sub>0</sub><sup>2</sup> f(x) dx?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "−1"
+   ],
+   "answer": 1,
+   "solution": [
+    "Let J = ∫<sub>0</sub><sup>2</sup> f. Substituting x → 2 − x: J = ∫<sub>0</sub><sup>2</sup> (1 − f(x)) dx = 2 − J → J = 1."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "f(x) = ((|x|/2) − x)(x − (|x|/2)) for real x. Which are true?",
+   "options": [
+    "f has a local maximum",
+    "f has a local minimum",
+    "f′ is continuous on ℝ",
+    "f′ is not differentiable on ℝ"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ],
+   "solution": [
+    "f = −(x − |x|/2)²: for x ≥ 0 it is −x²/4, for x < 0 it is −9x²/4 → f ≤ 0 = f(0): a local maximum, no local minimum.",
+    "f′ = −x/2 (x > 0), −9x/2 (x < 0): continuous (0 at 0) but with different slopes at 0 → f′ is not differentiable there."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "For real a, I(a) = ∫<sub>−1</sub><sup>1</sup> (3x² − ax + 1) dx. Which are true?",
+   "options": [
+    "I(a) does not depend on a",
+    "I(a) can change with a",
+    "Some a makes I(a) positive",
+    "Some a makes I(a) negative"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": [
+    "The odd term −ax integrates to 0 → I(a) = 2 + 2 = 4 for every a.",
+    "So I is independent of a and always positive."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "worked by hand and checked numerically in python where possible; compared with the GATE key"
+  }
+ ]
+}
