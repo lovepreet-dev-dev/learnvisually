@@ -1,4 +1,4 @@
-# GATE CSE practice + mock-test plan (draft for the user's approval, 2026-12-22)
+# GATE CSE practice + mock-test plan (approved by the user 2026-12-22; status in practice/ROADMAP.md)
 
 Direction change (user, 2026-12-22): stop writing new explainer pages; make the site the place to PRACTISE GATE CSE.
 Order: 1 extract questions → 2 learn the paper pattern → 3 build the engine → 4 fill existing topics → 5 question-only
@@ -11,6 +11,8 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 - Not on the site at all: Computer Networks, Digital Logic, Engineering & Discrete Maths, General Aptitude, C programming.
 
 ## 1 · Question bank (one format for everything)
+- Built (run 1): marks come from the paper's question number where the paper's numbering checks out; else `marks: null`
+  (counted as 1 mark in sets/subject tests, never used in mocks).
 - `practice/data/<subject>/<topic>.json`, one record per question:
   id, exam, year, set, subject, topic, type (MCQ/MSQ/NAT), marks (1/2), negative, q, options, answer / nat range,
   solution steps, source, verified (how it was checked), origin (pyq / practice).
@@ -62,7 +64,8 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 5. ISRO and UGC NET papers (year-labelled) for topic sets and subject tests, then other exams.
 (No self-written practice questions — PYQs only.)
 
-## 6 · Schedule (to set up only when the user says so)
+## 6 · Schedule (task `gate-pyq-practice`, set up 2026-12-22)
+- Night exception (user, 2026-12-22 21:42): the night windows until 2026-12-23 10:30 IST run from the START of the window.
 - Cron every 15 min; a run starts only if the current 5-hour window ends within 60 min (get_usage resetsIn ≤ 60)
   and its usage is < 80 %; stops (commit, log) as soon as it reaches 80 %. Proposed extra guard: weekly < 85 %.
 - The old task `learnvisually-cs-pages` (new explainer pages) should be paused/replaced.
