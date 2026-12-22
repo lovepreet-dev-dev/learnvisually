@@ -1,0 +1,1130 @@
+[
+{
+"id": "gatecs-2026-s1-216911",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Real variables X, Y, Z use IEEE-754 single precision. X = 35C00000 and Y = 34A00000 (hex). Z = X + Y. What is Z in hex?",
+"options": [
+"35C80000",
+"35CD0000",
+"35E80000",
+"35EC0000"
+],
+"answer": 2,
+"solution": [
+"X = 1.1₂ × 2<sup>−20</sup>; Y = 1.01₂ × 2<sup>−22</sup> = 0.0101₂ × 2<sup>−20</sup>.",
+"Sum = 1.1101₂ × 2<sup>−20</sup> → exponent stays 0x6B, fraction 1101 000… → 35E80000 (checked with Python struct)."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2026-s1-216912",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "8-bit sign-magnitude integers: X = 10110100 and Y = 01001100. Which operations overflow?",
+"options": [
+"Z = X + Y",
+"Z = X − Y",
+"Z = −X + Y",
+"Z = −X − Y"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"X = −52, Y = +76; magnitudes must stay ≤ 127.",
+"X + Y = 24 ✓; X − Y = −128 ✗; −X + Y = 128 ✗; −X − Y = −24 ✓."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2026-s2-216913",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "4-bit 2's complement numbers N1 = 1011, N2 = 1101, N3 = 1010, N4 = 1001. Which operations overflow?",
+"options": [
+"N1 + N2",
+"N2 + N3",
+"N3 − N4",
+"N1 + N4"
+],
+"answer": [
+1,
+3
+],
+"solution": [
+"N1 = −5, N2 = −3, N3 = −6, N4 = −7; range −8 … 7.",
+"N1 + N2 = −8 ✓; N2 + N3 = −9 ✗; N3 − N4 = 1 ✓; N1 + N4 = −12 ✗."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2026-s2-216914",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "dl",
+"topic": "number-systems",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A number's IEEE-754 single-precision form is 0xC2710000. What is it in decimal (2 decimals)?",
+"nat": [
+-60.25,
+-60.25
+],
+"solution": [
+"Sign 1; exponent 1000 0100 = 132 → 2<sup>5</sup>; fraction 111 0001 → 1.1110001₂.",
+"1.1110001₂ × 32 = 111100.01₂ = 60.25 → −60.25."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2025-s1-144459",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "−6 is 1010 in 4-bit 2's complement. Which are correct 2's complement forms of −6?",
+"options": [
+"1000 1010 (8 bits)",
+"1111 1010 (8 bits)",
+"1000 0000 0000 1010 (16 bits)",
+"1111 1111 1111 1010 (16 bits)"
+],
+"answer": [
+1,
+3
+],
+"solution": [
+"Widening a 2's complement number copies the sign bit (sign extension): 1111 1010 (8 bits), 1111 1111 1111 1010 (16 bits).",
+"Padding with zeros after a leading 1 gives a different number."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 25,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144551",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "dl",
+"topic": "number-systems",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "Signed 2's complement M = 1100 1101 1110 1101 and Q = 1010 0100 1010 1010 are multiplied with Booth's algorithm (Q is the multiplier). How many additions and subtractions are done in total?",
+"nat": [
+13,
+13
+],
+"solution": [
+"Booth adds or subtracts M at every bit pair (q<sub>i</sub>, q<sub>i−1</sub>) that is 01 or 10, with q<sub>−1</sub> = 0.",
+"Count the 0↔1 changes in Q followed by an appended 0: 13 (counted by script)."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 32,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2024-s1-78672",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "5-bit 2's complement: A = 01010 and B = 11010. Which operation overflows or underflows?",
+"options": [
+"A + B",
+"A − B",
+"B − A",
+"2 × B"
+],
+"answer": 1,
+"solution": [
+"A = 10, B = −6; range −16 … 15.",
+"A + B = 4, B − A = −16 (fits), 2B = −12 (fits); A − B = 16 → overflow."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 53,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2024-s2-14018",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which are equal to 224 in base 5?",
+"options": [
+"64 in base 10",
+"100 in base 8",
+"50 in base 16",
+"121 in base 7"
+],
+"answer": [
+0,
+1,
+3
+],
+"solution": [
+"224₅ = 50 + 10 + 4 = 64.",
+"64₁₀ ✓; 100₈ = 64 ✓; 50₁₆ = 80 ✗; 121₇ = 49 + 14 + 1 = 64 ✓."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 48,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2023-12041",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A number is 132 in radix 4. What is it in radix 5?",
+"options": [
+"110",
+"010",
+"001",
+"011"
+],
+"answer": 0,
+"solution": [
+"132₄ = 16 + 12 + 2 = 30 = 1·25 + 1·5 + 0 → 110₅."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 31,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2022-5806",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "R1 and R2 are 4-bit registers holding 2's complement numbers. For R1 + R2, which pair overflows?",
+"options": [
+"R1 = 1011, R2 = 1110",
+"R1 = 1100, R2 = 1010",
+"R1 = 0011, R2 = 0100",
+"R1 = 1001, R2 = 1111"
+],
+"answer": 1,
+"solution": [
+"4-bit range: −8 … 7.",
+"1011 + 1110 = −5 + −2 = −7 ✓. 1100 + 1010 = −4 + −6 = −10 → overflow. 0011 + 0100 = 7 ✓. 1001 + 1111 = −8 ✓."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 18,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2021-s1-5799",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A number is 210 in base 3. What is it in hexadecimal?",
+"options": [
+"15",
+"21",
+"D2",
+"528"
+],
+"answer": 0,
+"solution": [
+"210₃ = 2·9 + 1·3 + 0 = 21 = 0x15."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 16,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2021-s2-5804",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "dl",
+"topic": "number-systems",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "x and y are decimal digits with (0.1101)<sub>2</sub> = (0.8xy5)<sub>10</sub>. What is x + y?",
+"nat": [
+3,
+3
+],
+"solution": [
+"0.1101₂ = 0.5 + 0.25 + 0.0625 = 0.8125 → x = 1, y = 2 → 3."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 28,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2019-9216",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What is −28 in 16-bit 2's complement?",
+"options": [
+"1111 1111 0001 1100",
+"0000 0000 1110 0100",
+"1111 1111 1110 0100",
+"1000 0000 1110 0100"
+],
+"answer": 2,
+"solution": [
+"28 = 0000 0000 0001 1100 → invert + 1 = 1111 1111 1110 0100."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 14,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2019-9217",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Z = X − Y, where X, Y and Z are in sign-magnitude form and X, Y use n bits each. What is the fewest bits Z needs to avoid overflow?",
+"options": [
+"n bits",
+"n − 1 bits",
+"n + 1 bits",
+"n + 2 bits"
+],
+"answer": 2,
+"solution": [
+"The magnitude of X − Y can be up to twice the largest n-bit magnitude, which needs one more magnitude bit → n + 1 bits."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 15,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2018-7494",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "An unsigned 8-bit fixed-point format is b7 b6 b5 b4 b3 . b2 b1 b0 (binary point between b3 and b2, b7 most significant). Which of (i) 31.500 (ii) 0.875 (iii) 12.100 (iv) 3.001 cannot be represented exactly?",
+"options": [
+"None of them can be represented exactly",
+"Only (ii) cannot",
+"Only (iii) and (iv) cannot",
+"Only (i) and (ii) cannot"
+],
+"answer": 2,
+"solution": [
+"Values must be multiples of 1/8 below 32.",
+"31.5 = 11111.100 ✓ and 0.875 = 00000.111 ✓; 12.1 and 3.001 are not multiples of 1/8."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 53,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8652",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "An n-bit unsigned fixed-point number X uses f bits for the fraction; i = n − f. What range of values can X take?",
+"options": [
+"2<sup>−f</sup> to 2<sup>i</sup>",
+"2<sup>−f</sup> to 2<sup>i</sup> − 2<sup>−f</sup>",
+"0 to 2<sup>i</sup>",
+"0 to 2<sup>i</sup> − 2<sup>−f</sup>"
+],
+"answer": 3,
+"solution": [
+"Smallest: all zeros = 0. Largest: all ones = 2<sup>i</sup> − 2<sup>−f</sup>."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 32,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8572",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A 16-bit unsigned integer X is BCA9 in hexadecimal. What is X in octal?",
+"options": [
+"571244",
+"736251",
+"571247",
+"136251"
+],
+"answer": 3,
+"solution": [
+"Binary: 1011 1100 1010 1001; regroup in 3s from the right: 1 011 110 010 101 001 → 136251."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 15,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2016-s1-7490",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "dl",
+"topic": "number-systems",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "The 16-bit 2's complement representation of an integer is 1111 1111 1111 0101. What is it in decimal?",
+"nat": [
+-11,
+-11
+],
+"solution": [
+"Negative: invert → 0000 0000 0000 1010, add 1 → 11 → value −11."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 17,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2016-s2-5636",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "dl",
+"topic": "number-systems",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "X = number of distinct 16-bit integers in 2's complement, Y = number in sign-magnitude. What is X − Y?",
+"nat": [
+1,
+1
+],
+"solution": [
+"2's complement: all 2<sup>16</sup> patterns are different numbers.",
+"Sign-magnitude has +0 and −0 → 2<sup>16</sup> − 1 numbers. X − Y = 1."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 19,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2015-s3-7488",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "dl",
+"topic": "number-systems",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "(43)<sub>x</sub> = (y3)<sub>8</sub> with unknowns x and y. How many solutions are there?",
+"nat": [
+5,
+5
+],
+"solution": [
+"4x + 3 = 8y + 3 → x = 2y, with x ≥ 5 (digit 4) and y ≤ 7 (octal digit).",
+"y = 3…7 → 5 solutions."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 58,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2014-s1-7403",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "dl",
+"topic": "number-systems",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "In which base (radix) does 312 / 20 = 13.1 hold?",
+"nat": [
+5,
+5
+],
+"solution": [
+"In base b: (3b² + b + 2) / (2b) must equal b + 3 + 1/b.",
+"Multiply out: 3b² + b + 2 = 2b² + 6b + 2 → b² = 5b → b = 5."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 55,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2014-s2-5573",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "dl",
+"topic": "number-systems",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "(123)<sub>5</sub> = (x8)<sub>y</sub> with unknowns x and y. How many solutions are there?",
+"nat": [
+3,
+3
+],
+"solution": [
+"(123)₅ = 38, so xy + 8 = 38 → xy = 30, with digit 8 valid (y ≥ 9) and x < y.",
+"(x, y) = (3, 10), (2, 15), (1, 30) → 3 solutions."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 28,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2013-4672",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What is the smallest integer an 8-bit 2's complement number can hold?",
+"options": [
+"−256",
+"−128",
+"−127",
+"0"
+],
+"answer": 1,
+"solution": [
+"1000 0000 = −2<sup>7</sup> = −128."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 4,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2009-4947",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "(1217)<sub>8</sub> equals …",
+"options": [
+"(1217)₁₆",
+"(028F)₁₆",
+"(2297)₁₀",
+"(0B17)₁₆"
+],
+"answer": 1,
+"solution": [
+"1217₈ = 512 + 128 + 8 + 7 = 655.",
+"Binary 001 010 001 111 = 0010 1000 1111 → 28F₁₆ = (028F)₁₆."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 5,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2005-5585",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is (657)<sub>8</sub> in hexadecimal?",
+"options": [
+"1AF",
+"D78",
+"D71",
+"32F"
+],
+"answer": 0,
+"solution": [
+"Octal → binary: 110 101 111 = 1 1010 1111 → 1AF."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 17,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2005-7428",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What range of integers can an n-bit 2's complement number represent?",
+"options": [
+"−2<sup>n−1</sup> to 2<sup>n−1</sup> − 1",
+"−(2<sup>n−1</sup> − 1) to 2<sup>n−1</sup> − 1",
+"−2<sup>n−1</sup> to 2<sup>n−1</sup>",
+"−(2<sup>n−1</sup> + 1) to 2<sup>n−1</sup> + 1"
+],
+"answer": 0,
+"solution": [
+"The most negative value is 1 followed by zeros = −2<sup>n−1</sup>; the largest is 0 followed by ones = 2<sup>n−1</sup> − 1."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 16,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2004-7458",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "If 73 in base x equals 54 in base y, which values of x and y are possible?",
+"options": [
+"8, 16",
+"10, 12",
+"9, 13",
+"8, 11"
+],
+"answer": 3,
+"solution": [
+"7x + 3 = 5y + 4 → 7x = 5y + 1.",
+"Only x = 8, y = 11 fits among the options (57 = 57); digits 7 and 5 are valid in those bases."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 19,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2004-7460",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Using three-significant-digit floating-point arithmetic with rounding, evaluate (113. + −111.) + 7.51 and 113. + (−111. + 7.51).",
+"options": [
+"9.51 and 10.0",
+"10.0 and 9.51",
+"9.51 and 9.51",
+"10.0 and 10.0"
+],
+"answer": 0,
+"solution": [
+"First: 113 − 111 = 2.00; 2.00 + 7.51 = 9.51.",
+"Second: −111 + 7.51 = −103.49 → rounds to −103.; 113 − 103 = 10.0.",
+"So 9.51 and 10.0 — floating-point addition is not associative."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 28,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2004-7474",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A = 1111 1010 and B = 0000 1010 are 8-bit 2's complement numbers. What is their product in 8-bit 2's complement?",
+"options": [
+"1100 0100",
+"1001 1100",
+"1010 0101",
+"1101 0101"
+],
+"answer": 0,
+"solution": [
+"A = −6, B = 10 → product −60.",
+"−60 in 8 bits: 60 = 0011 1100 → invert + 1 = 1100 0100."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 66,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2003-7479",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "All numbers are 8-bit 2's complement. Which of these is divisible by 11111011?",
+"options": [
+"11100111",
+"11100100",
+"11010111",
+"11011011"
+],
+"answer": 0,
+"solution": [
+"11111011 = −5.",
+"11100111 = −25 (divisible by −5); 11100100 = −28, 11010111 = −41, 11011011 = −37 are not."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 9,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2002-7481",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The decimal value 0.25 …",
+"options": [
+"equals binary 0.1",
+"equals binary 0.01",
+"equals binary 0.00111…",
+"cannot be represented exactly in binary"
+],
+"answer": 1,
+"solution": [
+"0.25 = 1/4 = 0 × ½ + 1 × ¼ → binary 0.01, exactly."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 14,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2002-7482",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the 2's complement representation of −15?",
+"options": [
+"1111",
+"11111",
+"111111",
+"10001"
+],
+"answer": 3,
+"solution": [
+"+15 needs 4 bits plus a sign bit: 01111.",
+"Invert → 10000, add 1 → 10001. (1111 is −1 and 11111 is −1 too.)"
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 15,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2002-7483",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Sign extension is a step in …",
+"options": [
+"floating-point multiplication",
+"signed 16-bit integer addition",
+"arithmetic left shift",
+"converting a signed integer from one size to another"
+],
+"answer": 3,
+"solution": [
+"Copying the sign bit into the new high bits keeps a signed value when it is widened (e.g. 8-bit → 16-bit)."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 16,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2002-7484",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In 2's complement addition, overflow …",
+"options": [
+"is flagged whenever the sign-bit addition produces a carry",
+"cannot happen when a positive value is added to a negative value",
+"is flagged when the carries from the sign bit and the previous bit are equal",
+"none of the above"
+],
+"answer": 1,
+"solution": [
+"Adding a positive and a negative number always gives a result between them, so it can never overflow.",
+"Overflow is flagged when the carry INTO the sign bit differs from the carry OUT of it — not on any sign carry, and not when they match."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 21,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2001-7485",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the 2's complement representation of (−539)<sub>10</sub> in hexadecimal (12 bits)?",
+"options": [
+"ABE",
+"DBC",
+"DE5",
+"9E7"
+],
+"answer": 2,
+"solution": [
+"539 = 0x21B = 0010 0001 1011.",
+"Invert → 1101 1110 0100, add 1 → 1101 1110 0101 = DE5."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 35,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gatecs-2000-7486",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is 43 in (8-bit) 2's complement?",
+"options": [
+"01010101",
+"11010101",
+"00101011",
+"10101011"
+],
+"answer": 2,
+"solution": [
+"43 is positive, so it is just its binary value: 32 + 8 + 2 + 1 = 0010 1011."
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 6,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gateit-2008-3308",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Using Booth's algorithm, multiplicand 0101 1010 1110 1110 is multiplied by multiplier 0111 0111 1011 1101. How many additions/subtractions are needed?",
+"options": [
+"6",
+"8",
+"10",
+"12"
+],
+"answer": 1,
+"solution": [
+"Each 0→1 or 1→0 change in the multiplier (with a 0 appended on the right) costs one add or subtract.",
+"The multiplier has 8 such changes (counted by script)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 40,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gateit-2007-8225",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "(C012.25)<sub>16</sub> − (10111001110.101)<sub>2</sub> = ?",
+"options": [
+"(135103.412)₈",
+"(564411.412)₈",
+"(564411.205)₈",
+"(135103.205)₈"
+],
+"answer": 0,
+"solution": [
+"C012.25₁₆ = 49170.14453…; 10111001110.101₂ = 1486.625.",
+"Difference = 47683.51953… → integer 135103₈, fraction .412₈."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 42,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gateit-2006-5639",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Adding the 4-bit 2's complement numbers 1101 and 0100 gives …",
+"options": [
+"0001 and an overflow",
+"1001 and no overflow",
+"0001 and no overflow",
+"1001 and an overflow"
+],
+"answer": 2,
+"solution": [
+"−3 + 4 = 1 → 0001; a negative plus a positive cannot overflow (the carry out is ignored)."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 7,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gateit-2005-5628",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "How many clock pulses take an 8-bit up-counter from 10101100 to 00100111 (rightmost bit = LSB)?",
+"options": [
+"134",
+"133",
+"124",
+"123"
+],
+"answer": 3,
+"solution": [
+"172 → wraps at 256 → 39: (39 − 172) mod 256 = 123 pulses."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 11,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gateit-2005-7489",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is (34.4)<sub>8</sub> × (23.4)<sub>8</sub>?",
+"options": [
+"(1053.6)₈",
+"(1053.2)₈",
+"(1024.2)₈",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"34.4₈ = 28.5 and 23.4₈ = 19.5 → product 555.75.",
+"555 = 1053₈ and 0.75 = 0.6₈ → (1053.6)₈."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 47,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gateit-2004-1d2945bd",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In 4-bit 2's complement arithmetic, which additions overflow? (i) 1100 + 1100 (ii) 0011 + 0111 (iii) 1111 + 0111",
+"options": [
+"(i) only",
+"(ii) only",
+"(iii) only",
+"(i) and (iii) only"
+],
+"answer": 1,
+"solution": [
+"(i) −4 + −4 = −8 fits. (ii) 3 + 7 = 10 > 7 → overflow. (iii) −1 + 7 = 6 fits."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+},
+{
+"id": "gateit-2004-5625",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "dl",
+"topic": "number-systems",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "(123456)<sub>8</sub> equals …",
+"options": [
+"(A72E)₁₆ and (22130232)₄",
+"(A72E)₁₆ and (22131122)₄",
+"(A73E)₁₆ and (22130232)₄",
+"(A62E)₁₆ and (22120232)₄"
+],
+"answer": 0,
+"solution": [
+"Binary 001 010 011 100 101 110 → hex A72E; base 4 (pairs of bits) → 22130232."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 43,
+"verified": "checked by script (/private/tmp/pyqcn/dl1.py) and against the GATE key"
+}
+]
