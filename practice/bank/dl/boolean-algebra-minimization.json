@@ -686,6 +686,153 @@
     "x NOR 1"
    ],
    "answer": 3
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "pool": "2885",
+   "q": "A function f(X, Y) has this truth table:<table class=\"lv-t\"><tr><th>X</th><th>Y</th><th>f</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table>Which Boolean function is it?",
+   "options": [
+    "X",
+    "X + Y",
+    "X ⊕ Y",
+    "Y"
+   ],
+   "answer": 0,
+   "solution": [
+    "The f column is exactly the X column.",
+    "Sum of products: XY′ + XY = X(Y′ + Y) = X."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "pool": "157685",
+   "q": "Find the minimal form of the function in this K-map (columns ab, rows cd; X = don’t care, blank = 0):<table class=\"lv-t\"><tr><th>cd \\ ab</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>00</th><td>1</td><td>X</td><td>X</td><td>1</td></tr><tr><th>01</th><td>X</td><td>0</td><td>0</td><td>1</td></tr><tr><th>11</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th>10</th><td>1</td><td>0</td><td>0</td><td>X</td></tr></table>",
+   "options": [
+    "b′d′",
+    "b′d′ + b′c′",
+    "b′d′ + ab′c′d",
+    "b′d′ + b′c′ + c′d′"
+   ],
+   "answer": 1,
+   "solution": [
+    "1s: m0, m2, m8, m9 (abcd). Don’t cares: m1, m4, m10, m12.",
+    "The four corners (b = 0, d = 0: m0, m2, m8, m10) give b′d′ — covers m0, m2, m8.",
+    "m9 is still left: the quad b = 0, c = 0 (m0, m1, m8, m9) gives b′c′.",
+    "Minimal: b′d′ + b′c′ (b′d′ + ab′c′d also covers every 1 but uses more literals)."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "pool": "5612",
+   "q": "Boolean variables x, y, z, w satisfy all four equations:<br>x + y + z = 1<br>xy = 0<br>xz + w = 1<br>xy + z′w′ = 0<br>Which of these assignments (x, y, z, w) is a solution?",
+   "options": [
+    "0 1 0 0",
+    "1 1 0 1",
+    "1 0 1 1",
+    "1 0 0 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Check each option against every equation.",
+    "0 1 0 0: xz + w = 0 ≠ 1 ✗.  1 1 0 1: xy = 1 ≠ 0 ✗.  1 0 0 0: xz + w = 0 ✗.",
+    "1 0 1 1: x + y + z = 1, xy = 0, xz + w = 1, xy + z′w′ = 0 ✓."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "pool": "5609",
+   "q": "Give the minimal sum of products for this K-map (columns wx, rows yz; X = don’t care):<table class=\"lv-t\"><tr><th>yz \\ wx</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>00</th><td>0</td><td>X</td><td>0</td><td>X</td></tr><tr><th>01</th><td>X</td><td>1</td><td>X</td><td>1</td></tr><tr><th>11</th><td>0</td><td>X</td><td>1</td><td>0</td></tr><tr><th>10</th><td>0</td><td>1</td><td>X</td><td>0</td></tr></table>",
+   "options": [
+    "xy + y′z",
+    "wx′y′ + xy + xz",
+    "w′x + y′z + xy",
+    "xz + y"
+   ],
+   "answer": 0,
+   "solution": [
+    "1s: wx = 01, yz = 01; wx = 10, yz = 01; wx = 11, yz = 11; wx = 01, yz = 10.",
+    "Row yz = 01 (y′z) with its don’t cares covers both 1s in that row.",
+    "The block x = 1, y = 1 (wx = 01/11, yz = 11/10) is all 1 or X → xy covers the other two.",
+    "f = xy + y′z."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "pool": "5559",
+   "q": "What is the minimal form of the function in this K-map (columns ab, rows cd; X = don’t care, blank = 0)?<table class=\"lv-t\"><tr><th>cd \\ ab</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>00</th><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><th>01</th><td>X</td><td>0</td><td>0</td><td>0</td></tr><tr><th>11</th><td>X</td><td>0</td><td>0</td><td>0</td></tr><tr><th>10</th><td>1</td><td>1</td><td>0</td><td>X</td></tr></table>",
+   "options": [
+    "b′d′ + a′d′",
+    "a′b′ + b′d′ + a′b′d′",
+    "b′d′ + a′b′d′",
+    "a′b′ + b′d′ + a′d′"
+   ],
+   "answer": 0,
+   "solution": [
+    "1s: m0, m2, m4, m6, m8 (abcd); don’t cares m1, m3, m10.",
+    "a = 0, d = 0 (m0, m2, m4, m6) → a′d′.",
+    "b = 0, d = 0 (m0, m2, m8, m10) → b′d′ covers m8.",
+    "f = b′d′ + a′d′."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "set": 1,
+   "pool": "8648",
+   "q": "A function of a, b, c, d has this K-map (columns ba, rows dc; X = don’t care, blank = 0):<table class=\"lv-t\"><tr><th>dc \\ ba</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>00</th><td>0</td><td>X</td><td>X</td><td>0</td></tr><tr><th>01</th><td>1</td><td>0</td><td>0</td><td>X</td></tr><tr><th>11</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th>10</th><td>0</td><td>X</td><td>X</td><td>0</td></tr></table>Complements of all variables are available. If it is built from 2-input NOR gates only, what is the minimum number of gates needed?",
+   "nat": [
+    1,
+    1
+   ],
+   "solution": [
+    "All 1s are in rows with c = 1 and columns with a = 0 (ba = 00, 10); the remaining cells there are X.",
+    "So f = a′c, and every 1 is covered.",
+    "a′c = (a + c′)′ = one 2-input NOR gate with inputs a and c′."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "pool": "5684",
+   "q": "Let ⊕ be XOR and ⊙ be XNOR. Which identity is NOT correct?",
+   "options": [
+    "(P ⊕ Q)′ = P ⊙ Q",
+    "P′ ⊕ Q = P ⊙ Q",
+    "P′ ⊕ Q′ = P ⊕ Q",
+    "(P ⊕ P′) ⊕ Q = (P ⊙ P′) ⊙ Q′"
+   ],
+   "answer": 3,
+   "solution": [
+    "(P ⊕ Q)′ is XNOR, and P′ ⊕ Q is XNOR, so the first two are correct.",
+    "P′ ⊕ Q′ = P ⊕ Q — correct.",
+    "Left of the last one: P ⊕ P′ = 1, so 1 ⊕ Q = Q′. Right: P ⊙ P′ = 0, so 0 ⊙ Q′ = Q. Q′ ≠ Q → not correct."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
   }
  ]
 }

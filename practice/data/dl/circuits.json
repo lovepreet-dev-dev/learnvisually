@@ -29,6 +29,32 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2026-s2-216925",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "dl",
+"topic": "circuits",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "Inputs A and B drive an active-high 2-to-4 decoder Q with outputs D0 = A′B′, D1 = A′B, D2 = AB′, D3 = AB. A 4-to-1 multiplexer M has select lines S1 S0 and data inputs: input 0 ← D0, input 1 ← constant 0, input 2 ← constant 1, input 3 ← D3. Its output is Y. Of the 16 combinations of A, B, S1, S0, how many give Y = 1?",
+"nat": [
+6,
+6
+],
+"solution": [
+"S1S0 = 00: Y = D0 = A′B′ → 1 combination.",
+"S1S0 = 01: Y = 0 → none.",
+"S1S0 = 10: Y = 1 → all 4 combinations of A, B.",
+"S1S0 = 11: Y = D3 = AB → 1 combination.",
+"Total 1 + 0 + 4 + 1 = 6."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2026-s2-216946",
 "exam": "GATE CS",
 "label": "GATE CS 2026 Set 2",
@@ -78,6 +104,62 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2021-s1-5800",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A 3-bit counter uses T flip-flops P, Q, R on a common clock with T_P = R, T_Q = P′, T_R = Q′. Starting at PQR = 000, what are the next three states?",
+"options": [
+"011, 101, 000",
+"001, 010, 111",
+"011, 101, 111",
+"001, 010, 000"
+],
+"answer": 0,
+"solution": [
+"000: T = (0, 1, 1) → 011.",
+"011: T = (1, 1, 0) → 101.",
+"101: T = (1, 0, 1) → 000."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 38,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2020-9161",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In a circuit for z(a, b, c), b goes through an inverter, an AND gate combines b′ and c, and an OR gate combines a with the AND output to give z. Which minterm list is z?",
+"options": [
+"Σ(0, 1, 3, 7)",
+"Σ(1, 4, 5, 6, 7)",
+"Σ(2, 4, 5, 6, 7)",
+"Σ(2, 3, 5)"
+],
+"answer": 1,
+"solution": [
+"z = a + b′c.",
+"a = 1 gives 4, 5, 6, 7; b′c with a = 0 gives 001 = 1.",
+"z = Σ(1, 4, 5, 6, 7)."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 1,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2020-9164",
 "exam": "GATE CS",
 "label": "GATE CS 2020",
@@ -124,6 +206,58 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2019-9240",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "f1 = Σ(0, 2, 5, 8, 14), f2 = Σ(2, 3, 6, 8, 14, 15), f3 = Σ(2, 7, 11, 14) are 4-variable functions. f1 and f2 go into an AND gate; its output and f3 go into an XOR gate whose output is f. What is f?",
+"options": [
+"Σ(7, 8, 11)",
+"Σ(2, 14)",
+"Σ(0, 2, 3, 5, 6, 7, 8, 11, 14)",
+"Σ(2, 7, 8, 11, 14)"
+],
+"answer": 0,
+"solution": [
+"AND keeps common minterms: f1f2 = Σ(2, 8, 14).",
+"XOR keeps minterms in exactly one of Σ(2, 8, 14) and Σ(2, 7, 11, 14): 7, 8, 11."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 39,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2018-5685",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "Two positive-edge D flip-flops are in series: input \"in\" → first D, first Q → second D, second Q → \"out\". In the state diagram of this circuit, how many states have a self-loop (go back to themselves for some value of in)?",
+"nat": [
+2,
+2
+],
+"solution": [
+"State (Q1, Q2) goes to (in, Q1).",
+"A self-loop needs (in, Q1) = (Q1, Q2): Q1 = Q2 and in = Q1.",
+"States 00 (in = 0) and 11 (in = 1) → 2."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 31,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2017-s1-8655",
 "exam": "GATE CS",
 "label": "GATE CS 2017 Set 1",
@@ -151,6 +285,62 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2017-s1-8680",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A T flip-flop (output Q1) and a D flip-flop (output Q0) share a clock. The D output drives the T input (T = Q0) and the T output drives the D input (D = Q1). Both start at 1. What is Q1Q0 after the 3rd clock and after the 4th clock?",
+"options": [
+"11 after the 3rd, 00 after the 4th",
+"11 after the 3rd, 01 after the 4th",
+"00 after the 3rd, 11 after the 4th",
+"01 after the 3rd, 01 after the 4th"
+],
+"answer": 1,
+"solution": [
+"Each clock: Q1 ← Q1 ⊕ Q0, Q0 ← Q1 (old values).",
+"11 → 01 → 10 → 11 → 01.",
+"After the 3rd clock 11, after the 4th 01."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 60,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8612",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A 2-bit saturating up-counter has this next-state table:<table class=\"lv-t\"><tr><th>Q1</th><th>Q0</th><th>Q1⁺</th><th>Q0⁺</th></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>It is built as a synchronous circuit with T flip-flops. What are T1 and T0?",
+"options": [
+"T1 = Q0Q1, T0 = Q0′Q1′",
+"T1 = Q1′Q0, T0 = Q1′ + Q0′",
+"T1 = Q1 + Q0, T0 = Q1′ + Q0′",
+"T1 = Q1′Q0, T0 = Q1 + Q0"
+],
+"answer": 1,
+"solution": [
+"T = Q ⊕ Q⁺.",
+"T1 column: 0, 1, 0, 0 → T1 = Q1′Q0.",
+"T0 column: 1, 1, 1, 0 → T0 = (Q1Q0)′ = Q1′ + Q0′."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 57,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2016-s1-5631",
 "exam": "GATE CS",
 "label": "GATE CS 2016 Set 1",
@@ -172,6 +362,34 @@
 "src": "gfg:gate-cs-2016-set-1-gq",
 "qno": 18,
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+},
+{
+"id": "gatecs-2016-s1-5632",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Two 2-to-1 multiplexers are cascaded. MUX 1: input 0 = 0, input 1 = R, select P. MUX 2: input 0 = R′, input 1 = output of MUX 1, select Q; its output is X. What is the minimal sum of products of X?",
+"options": [
+"P′Q′ + PQR",
+"P′Q′ + QR",
+"PQ + P′Q′R",
+"Q′R′ + PQR"
+],
+"answer": 3,
+"solution": [
+"MUX 1 = PR.",
+"X = Q′R′ + Q·PR.",
+"Q′R′ + PQR has no further simplification."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 40,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
 },
 {
 "id": "gatecs-2016-s1-5633",
@@ -378,6 +596,34 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2014-s1-5571",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 4-to-1 multiplexer has select lines S1 = P, S0 = Q and data inputs 0 → 0, 1 → 1, 2 → R, 3 → R′. What is the minimal sum of products for its output F?",
+"options": [
+"P′Q + QR′ + PQ′R",
+"P′Q + P′QR′ + PQR′ + PQ′R",
+"P′QR + P′QR′ + QR′ + PQ′R",
+"PQR′"
+],
+"answer": 0,
+"solution": [
+"F = P′Q′·0 + P′Q·1 + PQ′·R + PQ·R′ = P′Q + PQ′R + PQR′.",
+"Minterms (PQR): 2, 3, 5, 6. Groups: P′Q (2, 3), QR′ (2, 6), PQ′R (5).",
+"F = P′Q + QR′ + PQ′R."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 22,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2014-s2-5572",
 "exam": "GATE CS",
 "label": "GATE CS 2014 Set 2",
@@ -402,6 +648,62 @@
 "src": "gfg:gate-cs-2014-set-2-gq",
 "qno": 27,
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+},
+{
+"id": "gatecs-2014-s3-5576",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Three JK flip-flops share a clock: J2 = Q1′, K2 = Q0; J1 = Q2, K1 = Q2′; J0 = Q1, K0 = Q0′. Starting at Q2Q1Q0 = 000, what are the next three states?",
+"options": [
+"001, 010, 011",
+"111, 110, 101",
+"100, 110, 111",
+"100, 011, 001"
+],
+"answer": 2,
+"solution": [
+"JK: 00 hold, 10 set, 01 reset, 11 toggle.",
+"000: J2K2 = 10 → 1; J1K1 = 01 → 0; J0K0 = 01 → 0 → 100.",
+"100: Q2 set; J1K1 = 10 → 1; Q0 reset → 110.",
+"110: J2K2 = 00 → 1; Q1 set; J0K0 = 11 → toggle → 1 → 111."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 38,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2013-4673",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "In this truth table V = 1 only when the input is valid (x = don’t care):<table class=\"lv-t\"><tr><th>D0</th><th>D1</th><th>D2</th><th>D3</th><th>X0</th><th>X1</th><th>V</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>x</td><td>x</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>x</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>x</td><td>x</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>x</td><td>x</td><td>x</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>What does the table describe?",
+"options": [
+"Priority encoder",
+"Decoder",
+"Multiplexer",
+"Demultiplexer"
+],
+"answer": 0,
+"solution": [
+"4 inputs, a 2-bit code out, plus a valid bit: an encoder.",
+"Lower inputs are don’t care once a higher input is 1, so the highest active input wins → priority encoder."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 5,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
 },
 {
 "id": "gatecs-2013-4683",
@@ -431,6 +733,34 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2011-4796",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which circuit is NOT equivalent to a 2-input XNOR gate on inputs a, b?",
+"options": [
+"XOR gate followed by an inverter",
+"both inputs inverted, then XOR, then an inverter",
+"a inverted, then XOR with b",
+"NAND-style network: (ab′)′ AND (a + b′), followed by an inverter"
+],
+"answer": 3,
+"solution": [
+"(a ⊕ b)′ and (a′ ⊕ b′)′ are XNOR; a′ ⊕ b is also XNOR.",
+"Last circuit: (ab′)′ · (a + b′) = (a′ + b)(a + b′) = ab + a′b′ = XNOR, and the final inverter turns it into XOR.",
+"So that one is not an XNOR."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 13,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2011-4798",
 "exam": "GATE CS",
 "label": "GATE CS 2011",
@@ -457,6 +787,35 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2011-4825",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Three D flip-flops with outputs P, Q, R share a clock: D_P = R, D_Q = NOR(P, R), D_R = Q AND R′. Just before a clock edge P, Q, R = 0, 1, 0. What is PQR after the edge?",
+"options": [
+"000",
+"001",
+"010",
+"011"
+],
+"answer": 3,
+"solution": [
+"P⁺ = R = 0.",
+"Q⁺ = (P + R)′ = (0 + 0)′ = 1.",
+"R⁺ = Q · R′ = 1 · 1 = 1.",
+"PQR = 011."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 50,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2010-4849",
 "exam": "GATE CS",
 "label": "GATE CS 2010",
@@ -481,6 +840,89 @@
 "src": "gfg:gate-cs-2010-gq",
 "qno": 6,
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+},
+{
+"id": "gatecs-2010-4852",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 4-to-1 multiplexer has select lines P and Q and data inputs (in order 0, 1, 2, 3) R, R′, R′, R. What is its output f?",
+"options": [
+"(P ⊕ Q ⊕ R)′",
+"P ⊕ Q ⊕ R",
+"(P + Q + R)′",
+"P + Q + R"
+],
+"answer": 1,
+"solution": [
+"When P = Q (inputs 0 and 3) f = R; when P ≠ Q (inputs 1 and 2) f = R′.",
+"So f = R when P ⊕ Q = 0 and R′ when P ⊕ Q = 1: f = P ⊕ Q ⊕ R."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 31,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2010-4868",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A circuit of 2-input NOR gates: G1 = NOR(P, Q), G2 = NOR(Q, R), G3 = NOR(P, R), G4 = NOR(Q, R); G5 = NOR(G1, G2), G6 = NOR(G3, G4); f = NOR(G5, G6). What is f?",
+"options": [
+"(Q + R)′",
+"(P + Q)′",
+"P + R",
+"(P + Q + R)′"
+],
+"answer": 0,
+"solution": [
+"G5 = (G1 + G2)′ = (P + Q)(Q + R) = Q + PR.",
+"G6 = (P + R)(Q + R) = R + PQ.",
+"f = (G5 + G6)′ = (Q + R + PR + PQ)′ = (Q + R)′."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 31,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2010-4869",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Two T flip-flops (positive-edge): the first has T = 1 and the main clock, output Q0. The second has T = 1 and is clocked by Q0, output Q1. Starting from Q1Q0 = 00, what are the next four values of Q1Q0?",
+"options": [
+"11, 10, 01, 00",
+"10, 11, 01, 00",
+"10, 00, 01, 11",
+"11, 10, 00, 01"
+],
+"answer": 0,
+"solution": [
+"Q0 toggles on every clock: 1, 0, 1, 0.",
+"Q1 toggles only when Q0 rises 0 → 1 (clocks 1 and 3).",
+"Q1Q0: 11, 10, 01, 00."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 32,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
 },
 {
 "id": "gatecs-2009-4948",
@@ -534,6 +976,34 @@
 "src": "gfg:gate-cs-2009-gq",
 "qno": 27,
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+},
+{
+"id": "gatecs-2008-5560",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "f1 and f2 go into an AND gate; its output and f3 go into an OR gate whose output is f. Given f1 = Σm(4, 5, 6, 7, 8), f3 = Σm(1, 6, 15) and f = Σm(1, 6, 8, 15), what is f2?",
+"options": [
+"Σm(4, 6)",
+"Σm(4, 8)",
+"Σm(6, 8)",
+"Σm(4, 6, 8)"
+],
+"answer": 2,
+"solution": [
+"f = f1f2 + f3. f3 already gives 1, 6, 15; minterm 8 must come from f1f2.",
+"f2 must contain 8 and must not contain 4 (4 is in f1 but not in f).",
+"Of the options only Σm(6, 8) works: f1f2 = {6, 8}, plus f3 → {1, 6, 8, 15}."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 8,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
 },
 {
 "id": "gatecs-2007-5562",
@@ -616,6 +1086,118 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2007-5568",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 4-bit counter (outputs A4 A3 A2 A1, A1 = LSB) behaves as: Clear = 1 → reset to 0 at once; otherwise Load = 1 loads the inputs on a clock edge, and Load = 0, Count = 1 counts up on a clock edge. It is wired with Count = 1, Load = 0, and Clear = A3 AND A1. Gate and counter delays are negligible. Starting from 0, which values does it cycle through?",
+"options": [
+"0, 3, 4",
+"0, 3, 4, 5",
+"0, 1, 2, 3, 4",
+"0, 1, 2, 3, 4, 5"
+],
+"answer": 2,
+"solution": [
+"Clear fires as soon as A3 = 1 and A1 = 1, i.e. at 0101 = 5.",
+"So 5 appears only for an instant and the counter returns to 0.",
+"Cycle: 0, 1, 2, 3, 4."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 85,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2006-5578",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "MUX 1 (2-to-1) has input 0 = x, input 1 = y′ and select z. MUX 2 has input 0 = output of MUX 1, input 1 = x and select y; its output is f. What is f(x, y, z)?",
+"options": [
+"xz′ + xy + y′z",
+"xz′ + xy + (yz)′",
+"xz + xy + (yz)′",
+"xz + xy′ + (yz)′"
+],
+"answer": 0,
+"solution": [
+"MUX 1 = xz′ + y′z.",
+"f = y′(xz′ + y′z) + yx = xy′z′ + y′z + xy.",
+"xy′z′ + xy = x(y + z′) = xy + xz′, so f = xz′ + xy + y′z."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 35,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2006-5580",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Three D flip-flops, all cleared to 0, share a clock: q0 ← data, q1 ← q0 ⊕ q2, q2 ← q1. The bits 1 0 0 1 1 0 0 0 0 are fed to data in nine clock cycles. What is q2q1q0 afterwards?",
+"options": [
+"000",
+"001",
+"010",
+"101"
+],
+"answer": 2,
+"solution": [
+"Each clock: (q0, q1, q2) ← (data, q0 ⊕ q2, q1), using the old values.",
+"Simulating the nine bits from 000 ends with q2 = 0, q1 = 1, q0 = 0.",
+"q2q1q0 = 010."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 37,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2005-5584",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "NAND gate 1 has inputs X and Y; NAND gate 2 has inputs Y and Z; NAND gate 3 takes the outputs of gates 1 and 2 and gives f. Which statement is true?",
+"options": [
+"f does not depend on X",
+"f does not depend on Y",
+"f does not depend on Z",
+"None of X, Y, Z is redundant"
+],
+"answer": 3,
+"solution": [
+"f = ((XY)′ · (YZ)′)′ = XY + YZ = Y(X + Z).",
+"Y = 0 forces f = 0, so Y matters. With Y = 1, f = X + Z: X matters when Z = 0 and Z matters when X = 0.",
+"So f depends on all three inputs."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 15,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2005-5586",
 "exam": "GATE CS",
 "label": "GATE CS 2005",
@@ -640,6 +1222,34 @@
 "src": "gfg:gate-cs-2005-gq",
 "qno": 18,
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+},
+{
+"id": "gatecs-2005-5588",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Two positive-edge D flip-flops share a clock. D0 = Q0′, and D1 = Q0 ⊕ Q1′ (an XOR of Q0 and Q1′). A state is written Q0Q1 and starts at 00. Which cycle of states does the circuit follow?",
+"options": [
+"00 → 11 → 01 → 00",
+"00 → 11 → 00",
+"00 → 10 → 01 → 11 → 00",
+"00 → 11 → 01 → 10 → 00"
+],
+"answer": 3,
+"solution": [
+"Q0 toggles every clock. Q1⁺ = Q0 ⊕ Q1′.",
+"00 → (1, 0⊕1 = 1) = 11 → (0, 1⊕0 = 1) = 01 → (1, 0⊕0 = 0) = 10 → (0, 1⊕1 = 0) = 00.",
+"Cycle: 00 → 11 → 01 → 10 → 00."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 64,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
 },
 {
 "id": "gatecs-2004-5592",
@@ -748,6 +1358,91 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gatecs-2004-5598",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A 2-bit counter Q2Q1 (Q2 = MSB) built from T flip-flops must follow 0 → 2 → 3 → 1 → 0. The MSB flip-flop has T2 = (Q2 ⊕ Q1)′ (an XNOR of the two outputs); the LSB flip-flop has T1 = X. What must X be?",
+"options": [
+"Q2′",
+"Q2 + Q1",
+"(Q1 ⊕ Q2)′",
+"Q1 ⊕ Q2"
+],
+"answer": 3,
+"solution": [
+"States Q2Q1: 00 → 10 → 11 → 01 → 00.",
+"T2 = XNOR(Q2, Q1) gives 1, 0, 1, 0 — exactly the needed MSB toggles.",
+"LSB must toggle on 10 → 11 and 01 → 00 and hold on the other two: T1 = 1 when (Q2, Q1) = (1, 0) or (0, 1).",
+"X = Q1 ⊕ Q2."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 61,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2003-5604",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Input A feeds an XOR gate both directly and through a buffer of delay 2 ns; the XOR output C feeds a second XOR gate both directly and through a buffer of delay 4 ns; the second XOR output is B. XOR gates and wires have no delay, and everything is at 0 at time 0. A goes from 0 to 1 at t = 1 ns and stays 1. How many transitions happen at B between 0 and 10 ns?",
+"options": [
+"1",
+"2",
+"3",
+"4"
+],
+"answer": 3,
+"solution": [
+"C = A ⊕ A(t − 2): C is 1 only from 1 ns to 3 ns.",
+"B = C ⊕ C(t − 4): the delayed copy is 1 from 5 ns to 7 ns, so B is 1 during 1–3 ns and 5–7 ns.",
+"Transitions at 1, 3, 5 and 7 ns → 4."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 47,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
+"id": "gatecs-2002-5606",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In a circuit, f1(x, y, z) and f2(x, y, z) go into a NAND gate; f3(x, y, z) goes through an inverter; the NAND output and the inverter output go into a second NAND gate whose output is f. Given f1 = Σ(0, 1, 3, 5), f2 = Σ(6, 7) and f = Σ(1, 4, 5), what is f3?",
+"options": [
+"Σ(1, 4, 5)",
+"Σ(6, 7)",
+"Σ(0, 1, 3, 5)",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"f = ((f1f2)′ · f3′)′ = f1f2 + f3.",
+"f1 and f2 share no minterm, so f1f2 = 0 and f = f3.",
+"f3 = Σ(1, 4, 5)."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 26,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+},
+{
 "id": "gatecs-2002-5608",
 "exam": "GATE CS",
 "label": "GATE CS 2002",
@@ -773,6 +1468,33 @@
 "src": "gfg:gate-cs-2002-gq",
 "qno": 28,
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+},
+{
+"id": "gatecs-2001-7579",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 2:1 MUX gives ac′ + bc (a = input 0, b = input 1, c = select). MUX 1 has a = 1, b = 0, c = x1, and its output is g. MUX 2 has a = g, b = x1, c = x2, and its output is f. Which is true?",
+"options": [
+"f = x1′ + x1x2",
+"f = x1′x2 + x1x2′",
+"f = x1x2 + x1′x2′",
+"f = x1 + x2′"
+],
+"answer": 2,
+"solution": [
+"MUX 1: g = 1·x1′ + 0·x1 = x1′.",
+"MUX 2: f = g·x2′ + x1·x2 = x1′x2′ + x1x2."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 36,
+"verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
 },
 {
 "id": "gatecs-1998-5656",
