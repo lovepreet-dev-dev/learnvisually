@@ -1,0 +1,560 @@
+{
+ "title": "Application layer & layering: DNS, HTTP, e-mail, OSI",
+ "note": "Question-only topic (no explainer page yet). GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "Which transport-layer protocol carries electronic mail?",
+   "options": [
+    "SMTP",
+    "IP",
+    "TCP",
+    "UDP"
+   ],
+   "answer": 2,
+   "solution": [
+    "Mail is sent with SMTP, an application protocol that runs over TCP. (IP is not transport; SMTP is not transport.)"
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "In the Internet stack, what is the protocol data unit of the application layer called?",
+   "options": [
+    "Segment",
+    "Datagram",
+    "Message",
+    "Frame"
+   ],
+   "answer": 2,
+   "solution": [
+    "Application: message · transport: segment · network: datagram · link: frame."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "Which function MUST a transport protocol provide on top of the network protocol?",
+   "options": [
+    "Recovery from packet loss",
+    "Detection of duplicate packets",
+    "Delivery in the correct order",
+    "End-to-end connectivity"
+   ],
+   "answer": 3,
+   "solution": [
+    "Loss recovery, duplicate detection and ordering are optional (UDP has none of them).",
+    "What every transport protocol adds is end-to-end (process-to-process) delivery."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "Match the layers with their jobs. Layers: P. Data link, Q. Network, R. Transport. Jobs: 1. reliable transfer over one physical point-to-point link; 2. encodes/decodes data for physical transmission; 3. end-to-end communication between two processes; 4. routes data from one node to the next.",
+   "options": [
+    "P-1, Q-4, R-3",
+    "P-2, Q-4, R-1",
+    "P-2, Q-3, R-1",
+    "P-1, Q-3, R-2"
+   ],
+   "answer": 0,
+   "solution": [
+    "Data link: reliable delivery over a single link (1). Network: routing hop by hop (4). Transport: process-to-process (3).",
+    "Encoding for transmission (2) is the physical layer's job."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "Match each protocol to its layer: (P) SMTP (Q) BGP (R) TCP (S) PPP — (1) application (2) transport (3) data link (4) network (5) physical.",
+   "options": [
+    "P-2, Q-1, R-3, S-5",
+    "P-1, Q-4, R-2, S-3",
+    "P-1, Q-4, R-2, S-5",
+    "P-2, Q-4, R-1, S-3"
+   ],
+   "answer": 1,
+   "solution": [
+    "SMTP: application. BGP: inter-domain routing → network layer. TCP: transport. PPP: point-to-point link protocol → data link."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "Which of these is NOT a client–server application?",
+   "options": [
+    "Internet chat",
+    "Web browsing",
+    "E-mail",
+    "ping"
+   ],
+   "answer": 3,
+   "solution": [
+    "Chat, web browsing and e-mail all have a client talking to a server program.",
+    "ping just sends ICMP echo requests that the remote kernel answers — no server application is involved."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "A layer-4 firewall can see every header up to the transport layer. Which can it NOT do?",
+   "options": [
+    "Block all HTTP traffic from 9 PM to 5 AM",
+    "Block all ICMP traffic",
+    "Stop incoming traffic from one IP address while allowing outgoing traffic to it",
+    "Block TCP traffic of one particular user on a multi-user system from 9 PM to 5 AM"
+   ],
+   "answer": 3,
+   "solution": [
+    "Blocking HTTP (port 80), blocking ICMP, and filtering by source/destination IP all use layer-3/4 headers.",
+    "Which user on a multi-user machine sent a TCP packet is not in any header, so it cannot block one user's traffic."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "Which application protocol is used for each e-mail activity? m1: sending mail from a mail client to a mail server; m2: downloading mail from the mailbox server to a client; m3: reading mail in a web browser.",
+   "options": [
+    "m1 HTTP, m2 SMTP, m3 POP",
+    "m1 SMTP, m2 FTP, m3 HTTP",
+    "m1 SMTP, m2 POP, m3 HTTP",
+    "m1 POP, m2 SMTP, m3 IMAP"
+   ],
+   "answer": 2,
+   "solution": [
+    "m1: SMTP (push). m2: POP (pull to the client). m3: webmail is plain HTTP between browser and server."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "q": "Which transport protocols are used for real-time multimedia, file transfer, DNS and e-mail, in that order?",
+   "options": [
+    "TCP, UDP, UDP, TCP",
+    "UDP, TCP, TCP, UDP",
+    "UDP, TCP, UDP, TCP",
+    "TCP, UDP, TCP, UDP"
+   ],
+   "answer": 2,
+   "solution": [
+    "Real-time media: UDP (late data is useless, retransmission hurts). File transfer: TCP. DNS queries: UDP. E-mail: TCP."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "Put these browser–server steps in order: 1. the browser requests the page with HTTP; 2. the browser opens a TCP connection to the server; 3. the server sends the page with HTTP; 4. the browser resolves the domain name with DNS.",
+   "options": [
+    "4, 2, 1, 3",
+    "1, 2, 3, 4",
+    "4, 1, 2, 3",
+    "2, 4, 1, 3"
+   ],
+   "answer": 0,
+   "solution": [
+    "The name must be resolved first (4), then TCP is set up (2), then the request (1) and the reply (3)."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "A graphical browser on client Q loads a static HTML page from HTTP server S; the page embeds exactly one image, also on S. With no caching, which is correct?",
+   "options": [
+    "At least 2 HTTP requests, each necessarily on its own TCP connection",
+    "At least 2 HTTP requests, but one TCP connection is enough",
+    "One HTTP request is enough, and it needs one TCP connection",
+    "One HTTP request is enough, and no TCP connection is needed"
+   ],
+   "answer": 1,
+   "solution": [
+    "The page and the image are separate objects → at least 2 HTTP requests.",
+    "With persistent HTTP both requests can go over one TCP connection."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "Which OSI layer/sub-layer–function pair is INCORRECT?",
+   "options": [
+    "Network layer and routing",
+    "Data link layer and bit synchronisation",
+    "Transport layer and end-to-end process communication",
+    "MAC sub-layer and channel sharing"
+   ],
+   "answer": 1,
+   "solution": [
+    "Network–routing, transport–end-to-end process communication and MAC–channel sharing are right.",
+    "Bit synchronisation is done by the physical layer, not the data link layer."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "In which pair can BOTH protocols use several TCP connections between the same client and server?",
+   "options": [
+    "HTTP, FTP",
+    "HTTP, TELNET",
+    "FTP, SMTP",
+    "HTTP, SMTP"
+   ],
+   "answer": 0,
+   "solution": [
+    "HTTP (non-persistent or parallel connections) and FTP (one control connection plus a data connection per transfer).",
+    "TELNET and SMTP use a single connection per session."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "In the UNIX socket API, in what order must a server call accept, bind, listen and recv?",
+   "options": [
+    "listen, accept, bind, recv",
+    "bind, listen, accept, recv",
+    "bind, accept, listen, recv",
+    "accept, listen, bind, recv"
+   ],
+   "answer": 1,
+   "solution": [
+    "bind (attach the address) → listen (become passive) → accept (take a connection) → recv (read data)."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "Which statement about HTTP cookies is NOT correct?",
+   "options": [
+    "A cookie is a piece of code that can compromise a user's security",
+    "A cookie gets to the user's machine through an HTTP header",
+    "A cookie has an expiry date and time",
+    "Cookies can track a user's browsing pattern on a site"
+   ],
+   "answer": 0,
+   "solution": [
+    "A cookie is plain data (name = value) set via the Set-Cookie header, with an expiry time, and it can track browsing on a site.",
+    "It is not executable code."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "Which are stateful application-layer protocols? (i) HTTP (ii) FTP (iii) TCP (iv) POP3",
+   "options": [
+    "(i) and (ii) only",
+    "(ii) and (iii) only",
+    "(ii) and (iv) only",
+    "(iv) only"
+   ],
+   "answer": 2,
+   "solution": [
+    "HTTP is stateless. TCP keeps state but is a transport protocol, not application layer.",
+    "FTP (current directory, login) and POP3 (session states) keep state → (ii) and (iv)."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "A host that has just restarted opens a web page on a remote server. In what order does it send these packets?",
+   "options": [
+    "HTTP GET, DNS query, TCP SYN",
+    "DNS query, HTTP GET, TCP SYN",
+    "DNS query, TCP SYN, HTTP GET",
+    "TCP SYN, DNS query, HTTP GET"
+   ],
+   "answer": 2,
+   "solution": [
+    "Nothing is cached: first a DNS query for the IP address, then TCP SYN to the server, then the HTTP GET."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "Which protocol pair can be used to send and then retrieve e-mail?",
+   "options": [
+    "IMAP, POP3",
+    "SMTP, POP3",
+    "SMTP, MIME",
+    "IMAP, SMTP"
+   ],
+   "answer": 1,
+   "solution": [
+    "SMTP pushes mail to the server; POP3 (or IMAP) fetches it. MIME is a format, not a transfer protocol."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "Your browser (empty cache) requests a web page using non-persistent HTTP. The page has text and five very small images. What is the minimum number of TCP connections needed to show the page fully?",
+   "nat": [
+    6,
+    6
+   ],
+   "solution": [
+    "Non-persistent HTTP opens one TCP connection per object.",
+    "1 (HTML) + 5 (images) = 6."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "A DNS resolver resolves www.gate.org.in iteratively, with nothing cached anywhere. How many DNS query–response pairs are needed?",
+   "nat": [
+    4,
+    4
+   ],
+   "solution": [
+    "Ask the root (→ .in), the .in server (→ org.in), the org.in server (→ gate.org.in), and the gate.org.in server (→ address of www).",
+    "4 pairs."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "You click on www.gate-2023.in. The browser cache is empty and the address is not cached locally, so the local DNS server does an iterative lookup through the 3-level DNS hierarchy with nothing cached. RTT is the round-trip time to every DNS server and to the web server. The HTML file is tiny (negligible transmission and rendering time) and references 10 equally small objects on the same server. Which statements about the minimum time from click to full rendering are correct?",
+   "options": [
+    "7 RTTs for non-persistent HTTP with 5 parallel TCP connections",
+    "5 RTTs for persistent HTTP with pipelining",
+    "9 RTTs for non-persistent HTTP with 5 parallel TCP connections",
+    "6 RTTs for persistent HTTP with pipelining"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": [
+    "DNS: 3 servers → 3 RTT.",
+    "Non-persistent, 5 parallel connections: HTML needs 2 RTT (TCP + GET); 10 objects = 2 rounds × 2 RTT = 4 → 3 + 2 + 4 = 9 RTT.",
+    "Persistent with pipelining: HTML 2 RTT, then all 10 objects in 1 RTT → 3 + 2 + 1 = 6 RTT."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "A browser opens one TCP connection to fetch a whole web page (an index page with embedded images); every cache starts empty. These packets leave the computer: (i) HTTP GET for the index page; (ii) DNS request for the server's address; (iii) HTTP GET for an image; (iv) TCP SYN to the server. In what order?",
+   "options": [
+    "(iv), (ii), (iii), (i)",
+    "(ii), (iv), (iii), (i)",
+    "(ii), (iv), (i), (iii)",
+    "(iv), (ii), (i), (iii)"
+   ],
+   "answer": 2,
+   "solution": [
+    "DNS first (ii), then the TCP handshake (iv), then the index page (i), and only after reading it the image request (iii)."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "Match: (a) network layer, (b) transport layer, (c) data link layer with (I) packet routing, (II) framing and error handling, (III) host-to-host (end-to-end) communication.",
+   "options": [
+    "(a)-(I), (b)-(II), (c)-(III)",
+    "(a)-(I), (b)-(III), (c)-(II)",
+    "(a)-(II), (b)-(I), (c)-(III)",
+    "(a)-(III), (b)-(II), (c)-(I)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Network: routing (I). Transport: end-to-end communication (III). Data link: framing and error handling (II)."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "A host sits on a department network inside a university network, which is part of the Internet. What is the largest network in which the host's Ethernet address is unique?",
+   "options": [
+    "The host's subnet",
+    "The department network",
+    "The university network",
+    "The Internet"
+   ],
+   "answer": 3,
+   "solution": [
+    "Ethernet (MAC) addresses are assigned by the maker from globally managed blocks, so they are meant to be unique worldwide → the Internet."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "Which statement is FALSE?",
+   "options": [
+    "HTTP runs over TCP",
+    "HTTP describes the structure of web pages",
+    "HTTP lets information be stored in a URL",
+    "HTTP can be used to test whether a hypertext link is valid"
+   ],
+   "answer": 1,
+   "solution": [
+    "HTTP runs over TCP, can carry data in a URL (query string), and can check a link (e.g. HEAD request).",
+    "The structure of a web page is described by HTML, not HTTP."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "Which statement is FALSE?",
+   "options": [
+    "TCP guarantees a minimum communication rate",
+    "TCP ensures in-order delivery",
+    "TCP reacts to congestion by shrinking the sender window",
+    "TCP retransmits to make up for lost packets"
+   ],
+   "answer": 0,
+   "solution": [
+    "TCP delivers in order, cuts its window on congestion, and retransmits lost data.",
+    "It promises no minimum rate — throughput depends on the network."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "host1.mydomain.dom has IP address 145.128.16.8. Which sequence of steps fits a reverse lookup of 145.128.16.8? (NS = name server)",
+   "options": [
+    "Ask an NS for the root domain, then an NS for 'dom'",
+    "Ask an NS for 'dom' directly, then an NS for 'mydomain.dom'",
+    "Ask an NS for in-addr.arpa, then an NS for 128.145.in-addr.arpa",
+    "Ask an NS for 145.in-addr.arpa directly, then an NS for 128.145.in-addr.arpa"
+   ],
+   "answer": 2,
+   "solution": [
+    "Reverse lookups use the in-addr.arpa tree with the address written backwards: 8.16.128.145.in-addr.arpa.",
+    "So the resolver goes from the in-addr.arpa server down to 145.in-addr.arpa, then 128.145.in-addr.arpa, … — (C) is the fitting subsequence."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "Which protocols use the commands PROMPT, HEAD and RCPT, respectively?",
+   "options": [
+    "HTTP, SMTP, FTP",
+    "FTP, HTTP, SMTP",
+    "HTTP, FTP, SMTP",
+    "SMTP, HTTP, FTP"
+   ],
+   "answer": 1,
+   "solution": [
+    "PROMPT: FTP client command (toggles prompting). HEAD: HTTP method. RCPT: SMTP recipient command."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "HELO and PORT are commands of which protocols, respectively?",
+   "options": [
+    "FTP and HTTP",
+    "TELNET and POP3",
+    "HTTP and TELNET",
+    "SMTP and FTP"
+   ],
+   "answer": 3,
+   "solution": [
+    "HELO opens an SMTP session; PORT tells an FTP server where to open the data connection."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "A firewall must let hosts in a private network open TCP connections and send on them freely, while external hosts may only send on connections that are open or being opened by internal hosts — they may not open connections inward. What is the minimum computing power the firewall needs?",
+   "options": [
+    "A combinational circuit",
+    "A finite automaton",
+    "A pushdown automaton with one stack",
+    "A pushdown automaton with two stacks"
+   ],
+   "answer": 3,
+   "solution": [
+    "It must remember every connection currently open, and their number is not bounded — so finite memory (combinational circuit, finite automaton) is not enough, and one stack cannot look up arbitrary entries.",
+    "A two-stack pushdown automaton (as powerful as a Turing machine) can keep and search this table."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "answer argued from the protocol standards and compared with the GATE key"
+  }
+ ]
+}
