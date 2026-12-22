@@ -1,0 +1,213 @@
+[
+{
+"id": "gatecs-2017-s1-8633",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "cn",
+"topic": "network-security",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Sender S signs message m with its private key and sends it to R. Which attacks are possible? (I) S uses a birthday attack to swap m for a fraudulent message. (II) A third party does so. (III) R does so.",
+"options": [
+"(I) and (II) only",
+"(I) only",
+"(II) only",
+"(II) and (III) only"
+],
+"answer": 1,
+"solution": [
+"A birthday attack needs to choose BOTH colliding messages before signing.",
+"Only the signer S can prepare a pair (m, m′) with equal hashes and sign m, later claiming m′ — so only (I)."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 13,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8664",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "cn",
+"topic": "network-security",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "In RSA, user A picks primes p = 13 and q = 17 and public key e = 35. What is A's private key d?",
+"nat": [
+11,
+11
+],
+"solution": [
+"φ(n) = 12 × 16 = 192.",
+"d = 35<sup>−1</sup> mod 192: 35 × 11 = 385 = 2 × 192 + 1 → d = 11."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 44,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-7241",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "cn",
+"topic": "network-security",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Anarkali digitally signs a message and sends it to Salim. What does Salim need to verify the signature?",
+"options": [
+"Anarkali's public key",
+"Salim's public key",
+"Salim's private key",
+"Anarkali's private key"
+],
+"answer": 0,
+"solution": [
+"A signature made with the signer's private key is checked with the signer's public key → Anarkali's public key."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 33,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2015-s1-7242",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "cn",
+"topic": "network-security",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Each of N people wants to talk secretly with each of the other N − 1 using symmetric-key cryptography, so that no one else in the group can read a pair's messages. How many keys does the whole system need?",
+"options": [
+"2N",
+"N(N − 1)",
+"N(N − 1)/2",
+"(N − 1)<sup>2</sup>"
+],
+"answer": 2,
+"solution": [
+"Each pair needs its own shared key: C(N, 2) = N(N − 1)/2."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 65,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s1-7207",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "cn",
+"topic": "network-security",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these produce message digests in network security protocols? (P) RSA (Q) SHA-1 (R) DES (S) MD5",
+"options": [
+"P and R only",
+"Q and R only",
+"Q and S only",
+"R and S only"
+],
+"answer": 2,
+"solution": [
+"SHA-1 and MD5 are hash functions → digests.",
+"RSA (public-key) and DES (symmetric cipher) encrypt; they are not digest functions."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 52,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2013-157631",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "cn",
+"topic": "network-security",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "With public-key cryptography, X signs message M (signature σ), encrypts the result and sends it to Y, who decrypts it. Which keys are used, in order?",
+"options": [
+"Encrypt: X's private, then Y's private; Decrypt: X's public, then Y's public",
+"Encrypt: X's private, then Y's public; Decrypt: X's public, then Y's private",
+"Encrypt: X's public, then Y's private; Decrypt: Y's public, then X's private",
+"Encrypt: X's private, then Y's public; Decrypt: Y's private, then X's public"
+],
+"answer": 3,
+"solution": [
+"Sign with X's private key, then encrypt for Y with Y's public key.",
+"Y decrypts with Y's private key, then checks the signature with X's public key."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 13,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2009-4978",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "cn",
+"topic": "network-security",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In RSA (as written in this question) the private key is (e, n) and the public key (d, n), with n = p·q for large secret primes p, q; 0 < M < n and φ(n) = (p − 1)(q − 1). Which equations describe RSA? I. M′ = M<sup>e</sup> mod n and M = (M′)<sup>d</sup> mod n. II. ed ≡ 1 (mod n). III. ed ≡ 1 (mod φ(n)). IV. M′ = M<sup>e</sup> mod φ(n) and M = (M′)<sup>d</sup> mod φ(n).",
+"options": [
+"I and II",
+"I and III",
+"II and IV",
+"III and IV"
+],
+"answer": 1,
+"solution": [
+"RSA exponentiates modulo n (I) and the exponents are inverses modulo φ(n) (III).",
+"II and IV use the wrong modulus."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 46,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gateit-2008-7212",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "cn",
+"topic": "network-security",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "How many keys do n people need in total to communicate with each other using (a) secret-key and (b) public-key cryptography?",
+"options": [
+"n(n − 1) and 2n",
+"2n and n(n − 1)/2",
+"n(n − 1)/2 and 2n",
+"n(n − 1)/2 and n"
+],
+"answer": 2,
+"solution": [
+"Secret key: one per pair → n(n − 1)/2.",
+"Public key: one key pair per person → 2n keys."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 68,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+}
+]

@@ -1,0 +1,292 @@
+[
+{
+"id": "gatecs-2025-s1-144501",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A 5-bit message crosses a noisy channel where each bit flips independently with probability 0.01. What is the probability (3 decimals) that it arrives error-free?",
+"nat": [
+0.951,
+0.951
+],
+"solution": [
+"All 5 bits must survive: 0.99<sup>5</sup> ≈ 0.95099 → 0.951."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 56,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s1-13885",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Node P sends a 10<sup>6</sup>-byte file to R through router Q as back-to-back 10<sup>3</sup>-byte chunks (headers negligible, chunks below the MTU). Both links run at 10<sup>6</sup> bits/s with negligible propagation; Q forwards each packet immediately and can receive and send at the same time. P starts at t = 0. When (seconds, 3 decimals) has R received everything?",
+"options": [
+"8.000",
+"8.008",
+"15.992",
+"16.000"
+],
+"answer": 1,
+"solution": [
+"One chunk = 8000 bits = 8 ms per link; P needs 1000 × 8 ms = 8 s.",
+"The last chunk then needs one more 8 ms hop → 8.008 s."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 35,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2022-10411",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A 100 Mbps link joins an earth station (sender) to a satellite (receiver) 2100 km up; signals travel at 3 × 10<sup>8</sup> m/s. How long (ms, 2 decimals) until the satellite has fully received a 1000-byte packet?",
+"nat": [
+7.08,
+7.08
+],
+"solution": [
+"Transmission = 8000 / 10<sup>8</sup> s = 0.08 ms.",
+"Propagation = 2.1×10<sup>6</sup> / 3×10<sup>8</sup> s = 7 ms.",
+"Total 7.08 ms."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 59,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2015-s3-6734",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "Two hosts are joined through a packet switch by 10<sup>7</sup> bits/s links, each with 20 µs propagation delay. The switch starts forwarding a packet 35 µs after it has fully received it. 10,000 bits are sent as 5000-bit packets. How many µs pass between sending the first bit and receiving the last bit?",
+"nat": [
+1575,
+1575
+],
+"solution": [
+"Each packet takes 500 µs to transmit.",
+"Packet 1: at the switch by 520, forwarded from 555 to 1055, arrives 1075.",
+"Packet 2: sent 500–1000, at the switch by 1020, forwarded from 1055 to 1555, last bit arrives 1575 µs."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 38,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2938",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Source S sends a 10<sup>6</sup>-bit file to D over links L1 (S–R1), L2 (R1–R2), L3 (R2–D). Each link is 100 km long, signals travel at 10<sup>8</sup> m/s, and every link runs at 1 Mbps. The file is cut into 1000 packets of 1000 bits. What is the total of transmission and propagation delays to get the file from S to D?",
+"options": [
+"1005 ms",
+"1010 ms",
+"3000 ms",
+"3003 ms"
+],
+"answer": 0,
+"solution": [
+"One packet takes 1 ms to transmit; propagation is 1 ms per link.",
+"Pipelined: S needs 1000 ms for all packets; the last packet then needs 2 more transmissions (2 ms) and 3 propagations (3 ms).",
+"1000 + 2 + 3 = 1005 ms."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 42,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2008-7286",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A computer on a 10 Mbps network is shaped by a token bucket filled at 2 Mbps and initially full with 16 megabits. For how long at most can it send at the full 10 Mbps?",
+"options": [
+"1.6 s",
+"2 s",
+"5 s",
+"8 s"
+],
+"answer": 1,
+"solution": [
+"While sending at 10 Mbps the bucket drains at 10 − 2 = 8 Mbps.",
+"16 / 8 = 2 seconds."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 58,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gatecs-2002-3077",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In asynchronous serial transmission each byte gets a '0' in front and one or two '1's after it. Why?",
+"options": [
+"So the receiver can synchronise for each byte",
+"So the receiver can recover lost 0s and 1s",
+"The padding bits help compute parity",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"The 0 (start bit) marks where a byte begins and the 1s (stop bits) return the line to idle, so the receiver can synchronise on each byte."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 11,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gateit-2007-8226",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An error-correcting code has codewords 00000000, 00001111, 01010101, 10101010, 11110000. How many bit errors can it correct at most?",
+"options": [
+"0",
+"1",
+"2",
+"3"
+],
+"answer": 1,
+"solution": [
+"Minimum Hamming distance between the codewords = 4 (checked for all pairs).",
+"Correctable errors = ⌊(4 − 1)/2⌋ = 1."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 43,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gateit-2007-8243",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Statistical TDM with 10 sources: in a time unit each active source sends one 1000-bit packet. Active sources in the first 20 units: 6, 9, 3, 7, 2, 2, 2, 3, 4, 6, 1, 10, 7, 5, 8, 3, 6, 2, 9, 5. The multiplexer sends 5000 bits per unit. What is the average number of backlogged packets per time unit over this period?",
+"options": [
+"5",
+"4.45",
+"3.45",
+"0"
+],
+"answer": 1,
+"solution": [
+"The output takes 5 packets per unit; backlog<sub>t</sub> = max(0, backlog<sub>t−1</sub> + arrivals − 5).",
+"Backlogs: 1, 5, 3, 5, 2, 0, 0, 0, 0, 1, 0, 5, 7, 7, 10, 8, 9, 6, 10, 10 → sum 89.",
+"89 / 20 = 4.45."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 62,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gateit-2005-6627",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An L-bit packet takes link L1 with probability p<sub>1</sub> or link L2 with probability p<sub>2</sub>; their bit-error probabilities are b<sub>1</sub> and b<sub>2</sub>. What is the probability that it arrives without error?",
+"options": [
+"(1 − b<sub>1</sub>)<sup>L</sup>p<sub>1</sub> + (1 − b<sub>2</sub>)<sup>L</sup>p<sub>2</sub>",
+"[1 − (b<sub>1</sub> + b<sub>2</sub>)<sup>L</sup>]p<sub>1</sub>p<sub>2</sub>",
+"(1 − b<sub>1</sub>)<sup>L</sup>(1 − b<sub>2</sub>)<sup>L</sup>p<sub>1</sub>p<sub>2</sub>",
+"1 − (b<sub>1</sub><sup>L</sup>p<sub>1</sub> + b<sub>2</sub><sup>L</sup>p<sub>2</sub>)"
+],
+"answer": 0,
+"solution": [
+"Over L1 all L bits survive with probability (1 − b<sub>1</sub>)<sup>L</sup>; similarly for L2.",
+"Total = p<sub>1</sub>(1 − b<sub>1</sub>)<sup>L</sup> + p<sub>2</sub>(1 − b<sub>2</sub>)<sup>L</sup>."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 74,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+},
+{
+"id": "gateit-2004-7761",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "cn",
+"topic": "delays-switching",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A video terminal shows 80 characters per line at 8 bits per character, with a horizontal sweep time of 100 µs (including 20 µs retrace). What is its bit rate?",
+"options": [
+"8 Mbps",
+"6.4 Mbps",
+"0.8 Mbps",
+"0.64 Mbps"
+],
+"answer": 1,
+"solution": [
+"One line = 80 × 8 = 640 bits per sweep of 100 µs.",
+"640 / 100 µs = 6.4 Mbps."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 11,
+"verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+}
+]
