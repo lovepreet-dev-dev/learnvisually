@@ -8,7 +8,8 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
   `practice/data/<subject>/<topic>.json` (924 PYQs, 91 topics; Practice items stay on the pages only).
   Marks from the paper's question number on papers whose numbering checks out (2010–13 GA-last, 2016-1, 2017–23, 2025);
   264 known, rest `marks: null` (list in `practice/tools/marks-unknown.txt`).
-- [ ] marks for 2014–2015, 2024 and pre-2010 papers (now THE blocker for the 10 mocks) (official keys on IIT sites give question numbers + marks) → fewer nulls
+- [x] (0fc1bbb) marks for 2003–2009 CS + IT 2004–08 from the official paper layouts (numbering checked) → marks known 806 → 1389
+- [ ] marks for 2014–2015 and 2024 papers (GfG numbering does not follow the paper there; needs official question papers) and 1996–2002
 - [ ] 31 bank items not matched to a pool row (`practice/tools/pool-unmatched.txt`): check by hand
 - [ ] topic pages read `practice/data` instead of `cs/data/pyq` (today both exist; build_bank regenerates practice/data — re-run it after editing a cs bank)
 
@@ -21,13 +22,18 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - [x] (554d9eb) `practice/assets/practice-core.js` (scoring, generator, sets, storage, calculator) + `node practice/tools/test_core.js` (10 tests)
 - [x] (c042d4a) pages: index (hub, topic sets, subject test, redo wrong, bookmarks, export/import), test (runner), mock, history;
   Practice link in all topbars; sitemap
-- [ ] full mocks open automatically once the bank has enough marked GATE PYQs per subject (mock.html lists what is short)
+- [x] (a8cdc19, 22c7ed7) the 10 full mocks are open and FROZEN in practice/data/mocks.json (make_mocks.js; test_core checks they resolve)
+- [x] (cbf6437) build_bank keeps both halves of linked-answer pairs (+10 recovered); pool-row clashes listed for pinning (pin_pool.py)
+- [ ] browser check of a full mock (start → answer → submit) — needs a session opened in this repo (preview "studio")
 
 ## P4 · All PYQs for topics already on the site
 - [x] (227ff48) os/disk-scheduling +14 (new bank file, page loads it)
 - [x] (c7ee5f2) os/page-replacement +13 (new bank file), os/virtual-memory-page-faults +2
 - [x] (dc0ab6a) ds/bst-counting +1; os deadlock topics checked — already complete (1 skip)
-- [ ] next: dbms (relational-algebra, indexing-bplus-trees, normal-forms…), toc (dfa-*), algo, remaining os (fork-ipc, io-dma)
+- [x] (d72820e, 8e7efdd) OS +14 (new file-systems bank 10, page-replacement, disk-scheduling, io-dma); DBMS +4 (normal forms, lossless)
+- [x] (7eccadf, 4e89a1b) TOC +25 (dfa-basics 9, dfa-design 4, grammars-cfl 12)
+- [x] (3cc4234) algo/DS +10 (new algo/searching topic, sorts, arrays, DP, asymptotic); (7dbd383) new algo/np-completeness 7
+- [ ] next: DS stacks-queues / linked-lists / hashing / trees rows still unused (see unused list method below), algo greedy/graph rows, image rows
 - [ ] helper used: a scratch script lists pool rows of a subject not close (token Jaccard ≥ 0.4) to any bank item — it is weak against
       rewording, so ALWAYS grep the labels of the topic's bank before adding (IT 2005 / 1997 BST items were already there)
 - [ ] go topic by topic through the pool (index.json, subj + meta), add every missing GATE PYQ (reworded, solved, checked)
@@ -36,6 +42,7 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 ## P5 · Question-only topics for subjects not on the site
 - [x] (dc0ab6a) mechanism: `practice/bank/<subject>/<topic>.json` = {"title", "questions": [same item format as cs banks]} → build_bank;
   hub shows them as "questions only" (no page link). DS started: heaps 9, hashing 5, stacks-queues 5, linked-lists 2, avl-trees 3
+- [x] (6bf9f7d, 2dabcf2) DS heaps +23 (→ 32), hashing +4 (→ 9)
 - [ ] DS image questions still open (see practice/tools/skipped.txt "todo (images)")
 - [x] (f7750a7 … ec9f9b1) Computer Networks: 11 question-only topics, 192 GATE PYQs — ip-addressing-subnetting 21, ip-fragmentation 10,
   flow-control-sliding-window 20, tcp-congestion-control 10, tcp-udp 19, mac-ethernet 24, framing-error-detection 14,
@@ -77,3 +84,4 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - 2026-12-22 23:10–23:30 · P5 · maths graph-theory 48 (10 merged into algo pages) + group-theory 18; C programming 64 (8 merged into ds/algo pages) → bank 1818 PYQs / 121 topics (653 with paper marks) · checks: clang compile+run of every C output (/private/tmp/pyqcn/c), brute-force graph counts, test_core 10/10, JSON parse · next: C pre-2014, then COA/CD/TOC 2-mark gaps (existing topic pages, P4) so the 10 mocks can open · 5h usage 58 % · not pushed (no push-ok.txt)
 - 2026-12-22 23:30–23:45 · P5 · C +20 (2008–2013) → 83; TOC decidability 46 + grammars-cfl 42 → bank 1920 PYQs / 123 topics (699 with paper marks); run 3 total: +~860 PYQs (CN 192, DL 108, GA 181, maths ~320, C 83, TOC 88) · checks: clang compile+run, closure/Rice/pumping arguments, test_core 10/10, JSON parse, Claude Browser: C set renders <pre> code with no overflow (1009 px < 1024), console clean, earlier this run: set start/answer/submit/score, redo-wrong, history, dark + 375 px · ~45 rows skipped as disputed/truncated/mislabelled (practice/tools/skipped.txt) · next: CD + COA question-only topics so the 10 fixed mocks can open · 5h usage 62 % · not pushed (no push-ok.txt)
 - 2026-12-22 23:40 – 12-23 00:40 · P5 · Compiler Design 5 question-only topics / 97 PYQs; COA 4 topics / 168 (cache 61, memory-io 26, pipelining 46, instructions 35); DL computer-arithmetic-floating-point 17 → bank 2202 PYQs / 133 topics (806 with paper marks); build_bank honours a pinned "pool" row id (two look-alike rows had merged) · checks: LR(0)/SLR/LR(1)/LALR item-set builder, LL(1) tables, parse-tree counter (ambiguity), regex lexers, cache/LRU simulator, pipeline timing simulator, IEEE-754 via struct, test_core 10/10, JSON parse, HTML balance + answer-index check on all 282 new records; Claude Browser NOT used (no server on :4173 and this session's launch.json is the notes repo's — nothing rendered/clicked this run) · ~25 rows skipped (key mismatch / figure / garbled, practice/tools/skipped.txt) · mocks short only ~32 marked items in 8 subject/mark cells · next: fill those cells or get 2014/15/2024 marks, then open mocks · 5h usage ~15 % · not pushed (no push-ok.txt)
+- 2026-12-23 00:25–01:20 · P1/P3/P4/P5 · marks for 2003–09 + IT papers (806 → 1458 known); **10 full mocks open + frozen** (mocks.json); build_bank fixes (linked pairs kept, +10 recovered; clash list + pin_pool.py); +104 PYQs: OS 14 (file-systems bank 10), DBMS 4, TOC 25, algo 21 (np-completeness 7, searching 4), DS heaps 23 + hashing 4, C 5, GA 2 → 2306 PYQs / 135 topics · checks: test_core 11/11 (incl. frozen mocks 10 × 65 Q / 100 marks, no repeats, deterministic), node --check, JSON parse, every numerical by script (LRU, B+ splits, Myhill–Nerode, heaps, probing, binary search runs, clang); ~30 rows skipped as disputed/garbled (skipped.txt); Claude Browser NOT used (no studio server from this session) · next: DS stacks/queues/linked lists/trees rows, algo greedy/graph rows, image rows; browser check of a mock · 5h usage ~40 % · not pushed (no push-ok.txt)

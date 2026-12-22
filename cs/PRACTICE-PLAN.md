@@ -12,7 +12,9 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 
 ## 1 · Question bank (one format for everything)
 - Built (run 1): marks come from the paper's question number where the paper's numbering checks out; else `marks: null`
-  (counted as 1 mark in sets/subject tests, never used in mocks).
+  (counted as 1 mark in sets/subject tests, never used in mocks). Run 5: pre-2010 papers (2003–2009, IT 2004–08) added from
+  their official layouts (90 Q = 30 × 1 + 60 × 2; 85 Q = 20 × 1 + 65 × 2; 2009 = 20 × 1 + 40 × 2). In mocks these old
+  2-mark questions count as today's 2-mark questions (today's negative marking applies).
 - `practice/data/<subject>/<topic>.json`, one record per question:
   id, exam, year, set, subject, topic, type (MCQ/MSQ/NAT), marks (1/2), negative, q, options, answer / nat range,
   solution steps, source, verified (how it was checked), origin (pyq / practice).
@@ -41,6 +43,8 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 - Paper generator: seeded random → same mock for everyone. Fills each subject's marks from the blueprint, draws
   topics by their historical frequency (so some mocks have topic 1, some topic 2, some both — as in real years),
   keeps the MCQ/MSQ/NAT mix and 1/2-mark split of recent papers, no question twice across the 10 fixed mocks.
+  The 10 mocks are FROZEN (run 5) in `practice/data/mocks.json`, so growing the bank never changes a mock someone has taken;
+  a new mock series = new seed + re-run `practice/tools/make_mocks.js`, logged in the roadmap.
 - Exam screen in the GATE CBT style (own design): timer, question palette (answered / not answered / marked for
   review), NAT keypad, on-screen calculator, submit → score with negative marking, per-subject + per-topic table,
   time per question, solutions.
