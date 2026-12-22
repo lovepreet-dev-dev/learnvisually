@@ -30,6 +30,56 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2023-12067",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "a = 1, 5, 7, 8, 9, 2. Stack S and queue Q start empty.<br>I. Push a₀ … a₅ into S in order. II. Enqueue a₀ … a₅ into Q in order. III. Pop S. IV. Dequeue Q. V. Pop S. VI. Dequeue Q. VII. Dequeue one element from Q and push it into S. VIII. Repeat VII three times. IX. Pop S. X. Pop S.<br>What is the top element of S at the end?",
+"nat": [
+8,
+8
+],
+"solution": [
+"After III–VI: S = 1 5 7 8 (top 8), Q = 7 8 9 2.",
+"VII + VIII move 7, 8, 9, 2 onto S: 1 5 7 8 7 8 9 2.",
+"Two pops remove 2 and 9: top = 8."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 57,
+"verified": "simulated with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-3236",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "On an empty stack: push(54); push(52); pop(); push(55); push(62); s = pop().<br>On an empty queue: enqueue(21); enqueue(24); dequeue(); enqueue(28); enqueue(32); q = dequeue().<br>What is s + q?",
+"nat": [
+86,
+86
+],
+"solution": [
+"Stack: 54, 52 → pop 52 → 54, 55, 62 → s = 62.",
+"Queue: 21, 24 → remove 21 → 24, 28, 32 → q = 24.",
+"s + q = 86."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 31,
+"verified": "simulated with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
 "id": "gatecs-2018-3193",
 "exam": "GATE CS",
 "label": "GATE CS 2018",
@@ -84,6 +134,85 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2016-s1-3254",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A queue is implemented in an array so that ENQUEUE and DEQUEUE are efficient. Which is CORRECT (n = number of items)?",
+"options": [
+"Both can be done in O(1) time",
+"At most one can be O(1); the other needs Ω(n) in the worst case",
+"Both need Ω(n) in the worst case",
+"Both need Ω(log n) in the worst case"
+],
+"answer": 0,
+"solution": [
+"Use a circular array with front and rear indices taken mod the array size.",
+"Enqueue writes at rear and advances it; dequeue reads at front and advances it — both O(1)."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 20,
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s1-3255",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "Queue Q holds sixteen numbers and stack S is empty; Head(Q) and Top(S) read without removing.<pre>while Q is not empty do\n    if S is empty or Top(S) ≤ Head(Q) then\n        x := Dequeue(Q); Push(S, x)\n    else\n        x := Pop(S); Enqueue(Q, x)\n    end\nend</pre>What is the largest possible number of iterations of the while loop?",
+"nat": [
+256,
+256
+],
+"solution": [
+"The loop ends with S holding everything in sorted order; the worst input (decreasing order) makes elements cycle back to Q again and again.",
+"Trying every order for n = 1 … 7 gives a maximum of exactly n² iterations, so for 16 numbers: 16² = 256."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 51,
+"verified": "maximum over all permutations for n ≤ 7 computed with a script (/private/tmp scratch) = n²; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-3253",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A stack supports PUSH, POP and REVERSE (reverses the whole stack). Which is TRUE?",
+"options": [
+"A queue cannot be implemented with this stack",
+"A queue can be implemented with ENQUEUE = 1 instruction and DEQUEUE = 2 instructions",
+"A queue can be implemented with ENQUEUE = 3 instructions and DEQUEUE = 1 instruction",
+"A queue can be implemented with both ENQUEUE and DEQUEUE as 1 instruction each"
+],
+"answer": 2,
+"solution": [
+"Keep the oldest element on top: DEQUEUE = POP.",
+"ENQUEUE = REVERSE, PUSH, REVERSE puts the new element at the bottom — 3 instructions.",
+"With single instructions both ends cannot be reached, so D is impossible."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 4,
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
 "id": "gatecs-2012-2907",
 "exam": "GATE CS",
 "label": "GATE CS 2012",
@@ -111,6 +240,142 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2004-7453",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "One array A[1..MAXSIZE] holds two stacks growing from opposite ends; top1 &lt; top2 are the indices of their top elements. To use the space fully, when is the structure 'full'?",
+"options": [
+"top1 = MAXSIZE/2 and top2 = MAXSIZE/2 + 1",
+"top1 + top2 = MAXSIZE",
+"top1 = MAXSIZE/2 or top2 = MAXSIZE",
+"top1 = top2 − 1"
+],
+"answer": 3,
+"solution": [
+"Either stack may use any free cell, so it is full only when no cell is left between the two tops.",
+"That is when they are neighbours: top1 = top2 − 1."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 3,
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2004-7455",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What is the best data structure for checking whether an arithmetic expression has balanced parentheses?",
+"options": [
+"queue",
+"stack",
+"tree",
+"list"
+],
+"answer": 1,
+"solution": [
+"Push on '(' and pop on ')': the most recent unmatched '(' must match first — last in, first out.",
+"Balanced iff no pop happens on an empty stack and the stack is empty at the end."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 5,
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2003-7563",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "The numbers 1 … n are pushed onto an empty stack (size n ≥ 1) in order, then n pops are done. Each push or pop takes X seconds, and Y seconds pass between the end of one operation and the start of the next. The stack-life of m is the time from the end of push(m) to the start of the pop that removes m. What is the average stack-life of an element?",
+"options": [
+"n(X + Y)",
+"3Y + 2X",
+"n(X + Y) − X",
+"Y + 2X"
+],
+"answer": 2,
+"solution": [
+"n is popped right away: life Y. Each element deeper lives 2X + 2Y longer: life of n − k is Y + k(2X + 2Y).",
+"Average over k = 0 … n − 1: Y + (n − 1)(X + Y) = n(X + Y) − X (checked numerically for n = 1, 2, 3, 6)."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 64,
+"verified": "timeline simulated with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gatecs-2001-7580",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the minimum number of stacks of size n needed to implement a queue of size n?",
+"options": [
+"One",
+"Two",
+"Three",
+"Four"
+],
+"answer": 1,
+"solution": [
+"One stack can only give LIFO order.",
+"With two: push into stack 1; to dequeue, if stack 2 is empty move everything from stack 1 to stack 2 (reversing it) and pop stack 2."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 41,
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
+"id": "gatecs-1996-3210",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which is correct?<br>i. First-in-first-out computations are efficiently supported by STACKS.<br>ii. Implementing LISTS on linked lists is more efficient than on arrays for almost all basic LIST operations.<br>iii. Implementing QUEUES on a circular array is more efficient than on a linear array with two indices.<br>iv. Last-in-first-out computations are efficiently supported by QUEUES.",
+"options": [
+"(ii) is true",
+"(i) and (ii) are true",
+"(iii) is true",
+"(ii) and (iv) are true"
+],
+"answer": 2,
+"solution": [
+"i and iv swap the roles of stacks (LIFO) and queues (FIFO) — false.",
+"ii is false: arrays win for indexing/access, so 'almost all operations' is too strong.",
+"iii: a circular array reuses freed cells, while a linear array must shift or waste space — true."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 12,
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
 "id": "gateit-2007-3256",
 "exam": "GATE IT",
 "label": "GATE IT 2007",
@@ -136,5 +401,32 @@
 "src": "gfg:gate-it-2007-2-gq",
 "qno": 30,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-7721",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "The characters a, b, c, d are pushed onto a stack in this order, and a pop (which prints the character) may happen at any time. Which output can NOT be produced?",
+"options": [
+"abcd",
+"dcba",
+"cbad",
+"cabd"
+],
+"answer": 3,
+"solution": [
+"c first means a and b are below it with b on top, so after c the next of a/b to come out must be b.",
+"'cabd' pops a while b is still above it — impossible; the other three are reachable (all stack orders enumerated)."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 52,
+"verified": "all stack permutations of abcd enumerated with a script (/private/tmp scratch); compared with the GATE key"
 }
 ]

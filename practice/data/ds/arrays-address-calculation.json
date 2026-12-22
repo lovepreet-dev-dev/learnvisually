@@ -452,5 +452,32 @@
 "src": "gfg:gate-cs-1998",
 "qno": 49,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2005-3660",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "ds",
+"topic": "arrays-address-calculation",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "a[0..n−1] holds n integers in increasing order. This code decides whether two distinct elements differ by exactly S &gt; 0:<pre>i = 0; j = 1;\nwhile (j &lt; n) {\n    if (E) j++;\n    else if (a[j] - a[i] == S) break;\n    else i++;\n}\nif (j &lt; n) printf(&quot;yes&quot;); else printf(&quot;no&quot;);</pre>Which expression is E?",
+"options": [
+"a[j] − a[i] &gt; S",
+"a[j] − a[i] &lt; S",
+"a[i] − a[j] &lt; S",
+"a[i] − a[j] &gt; S"
+],
+"answer": 1,
+"solution": [
+"Two-pointer scan: if the gap is too small, move j right to widen it; if too big, move i right to shrink it.",
+"So E = a[j] − a[i] &lt; S (tested on 3000 random sorted arrays: always the right yes/no)."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 58,
+"verified": "run on 3000 random sorted arrays with a script (/private/tmp scratch); compared with the GATE key"
 }
 ]

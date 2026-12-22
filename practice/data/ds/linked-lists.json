@@ -1,5 +1,31 @@
 [
 {
+"id": "gatecs-2026-s1-215784",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "ds",
+"topic": "linked-lists",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "getListSize should return the number of nodes of a <b>non-empty</b> singly linked list:<pre>int getListSize(struct node *head) {\n    if (E1) return 1;\n    return E2;\n}</pre>Which E1 and E2 are correct?",
+"options": [
+"E1: head == NULL; E2: 1 + getListSize(head)",
+"E1: head-&gt;next == NULL; E2: 1 + getListSize(head-&gt;next)",
+"E1: head == NULL; E2: 1 + getListSize(head-&gt;next)",
+"E1: head-&gt;next == NULL; E2: 1 + getListSize(head)"
+],
+"answer": 1,
+"solution": [
+"The last node (head-&gt;next == NULL) is a list of size 1 — the base case.",
+"Otherwise size = 1 + size of the rest (head-&gt;next). A and D recurse on the same head forever; C returns 1 for an empty list and so counts one too many."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
 "id": "gatecs-2023-12023",
 "exam": "GATE CS",
 "label": "GATE CS 2023",
@@ -25,6 +51,60 @@
 "src": "gfg:gate-cse-2023-6",
 "qno": 13,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2010-4872",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "ds",
+"topic": "linked-lists",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "move_to_front should move the last node of a singly linked list to the front and return the new head. Fill the blank:<pre>Node *move_to_front(Node *head) {\n    Node *p, *q;\n    if (head == NULL || head-&gt;next == NULL) return head;\n    q = NULL; p = head;\n    while (p-&gt;next != NULL) { q = p; p = p-&gt;next; }\n    ______________\n    return head;\n}</pre>",
+"options": [
+"q = NULL; p-&gt;next = head; head = p;",
+"q-&gt;next = NULL; head = p; p-&gt;next = head;",
+"head = p; p-&gt;next = q; q-&gt;next = NULL;",
+"q-&gt;next = NULL; p-&gt;next = head; head = p;"
+],
+"answer": 3,
+"solution": [
+"After the loop p is the last node and q the one before it.",
+"Cut the list before p (q-&gt;next = NULL), link p to the old head (p-&gt;next = head), then make p the head — in this order, or the old head is lost (B makes p point to itself)."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 36,
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
+"id": "gatecs-1997-3189",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "ds",
+"topic": "linked-lists",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Two lists must be concatenated in O(1) time. Which list implementation should be used?",
+"options": [
+"singly linked list",
+"doubly linked list",
+"circular doubly linked list",
+"array"
+],
+"answer": 2,
+"solution": [
+"Concatenation needs the last node of the first list; in a plain singly or doubly linked list (head pointer only) that takes a walk of O(n).",
+"In a circular doubly linked list head-&gt;prev is the last node, so the two rings can be spliced with a few pointer changes: O(1)."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 4,
+"verified": "reasoned from the data-structure operations; compared with the GATE key"
 },
 {
 "id": "gateit-2004-3207",
