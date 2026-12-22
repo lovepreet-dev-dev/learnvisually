@@ -107,6 +107,19 @@ t("real bank records are valid (" + all.length + ")", function () {
     assert.ok(q.label && q.exam && q.subject && q.topic);
   });
 });
+t("frozen mocks.json resolves against the bank: 10 × 65 Q / 100 marks, no repeats", function () {
+  var f = JSON.parse(fs.readFileSync(path.join(ROOT, "practice/data/mocks.json"), "utf8"));
+  var g = C.mocksFromFile(f, all), seen = {};
+  assert.ok(g.ready, "missing ids " + Object.keys(g.missing).slice(0, 5));
+  assert.strictEqual(g.mocks.length, 10);
+  g.mocks.forEach(function (m) {
+    assert.strictEqual(m.questions.length, 65);
+    assert.strictEqual(m.questions.reduce(function (a, q) { return a + q.marks; }, 0), 100);
+    m.questions.forEach(function (q) { assert.ok(!seen[q.id]); seen[q.id] = 1; });
+  });
+  var g2 = C.mocksFromFile({ mocks: [{ n: 1, ids: [{ id: "nope" }] }] }, all);
+  assert.ok(!g2.ready && g2.missing.nope);
+});
 var real = C.generateMocks(all, bp, 10);
 console.log("real bank → mocks ready: " + real.ready + "; short by: " + JSON.stringify(real.missing));
 console.log(ok + " tests passed");

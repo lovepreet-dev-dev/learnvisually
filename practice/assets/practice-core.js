@@ -159,6 +159,19 @@
     return { ready: Object.keys(missing).length === 0, missing: missing, mocks: mocks };
   }
 
+  /* frozen mocks (practice/data/mocks.json, written by practice/tools/make_mocks.js) → same shape as generateMocks.
+     ready only if every listed id is still in the bank, so a renamed id never yields a short paper. */
+  function mocksFromFile(file, questions) {
+    var byId = {}, missing = {};
+    questions.forEach(function (q) { byId[q.id] = q; });
+    var mocks = ((file && file.mocks) || []).map(function (m) {
+      var qs = [];
+      m.ids.forEach(function (r) { var q = byId[r.id || r]; if (q) qs.push(q); else missing[r.id || r] = 1; });
+      return { n: m.n, questions: qs };
+    });
+    return { ready: mocks.length > 0 && Object.keys(missing).length === 0, missing: missing, mocks: mocks, frozen: true };
+  }
+
   /* draw `need` questions: topic chosen with weight ∝ (its count)^0.7, then a random question of that topic */
   function pickByTopic(avail, need, rand) {
     var byT = {}, out = [];
@@ -281,7 +294,7 @@
   return {
     rng: rng, hashStr: hashStr, shuffle: shuffle,
     isAnswered: isAnswered, isCorrect: isCorrect, marksOf: marksOf, penaltyOf: penaltyOf, score: score,
-    topicSets: topicSets, splitMarks: splitMarks, generateMocks: generateMocks, MOCK_SUBJECTS: MOCK_SUBJECTS,
+    topicSets: topicSets, splitMarks: splitMarks, generateMocks: generateMocks, mocksFromFile: mocksFromFile, MOCK_SUBJECTS: MOCK_SUBJECTS,
     get: get, put: put, saveAttempt: saveAttempt, wrongIds: wrongIds, bookmarks: bookmarks,
     toggleBookmark: toggleBookmark, isBookmarked: isBookmarked, exportAll: exportAll, importAll: importAll,
     clearAll: clearAll, calc: calc

@@ -62,6 +62,13 @@
       .then(function (lists) { return flat(lists).filter(function (q) { return want[q.id]; }); });
   }
   function flat(lists) { return [].concat.apply([], lists); }
+  /* the 10 fixed mocks: frozen list in data/mocks.json; if it is missing or stale, fall back to the seeded generator */
+  function getMocks(bp, all) {
+    return getJSON("data/mocks.json").then(function (f) {
+      var g = C.mocksFromFile(f, all);
+      return g.ready ? g : C.generateMocks(all, bp, 10);
+    }, function () { return C.generateMocks(all, bp, 10); });
+  }
 
   function bestFor(key) {
     var best = null;
@@ -150,7 +157,9 @@
   /* =============== MOCKS =============== */
   function mockPage() {
     Promise.all([getJSON("data/blueprint.json"), loadAll()]).then(function (r) {
-      var bp = r[0], all = r[1], g = C.generateMocks(all, bp, 10);
+      return getMocks(r[0], r[1]).then(function (g) { return [r[0], r[1], g]; });
+    }).then(function (r) {
+      var bp = r[0], all = r[1], g = r[2];
       var rows = bp.subjects.map(function (s) {
         var have = all.filter(function (q) { return q.subject === s.id && /^GATE/.test(q.exam); }).length;
         return "<tr><td>" + esc(s.title) + "</td><td>" + (s.marks ? s.marks.mean + " <span class=\"lvp-muted\">(" + s.marks.min + "–" + s.marks.max + ")</span>" : "–") +
@@ -236,7 +245,8 @@
     } else if (mode === "mock") {
       var m = +p.get("m") || 1;
       job = Promise.all([getJSON("data/blueprint.json"), loadAll()]).then(function (r) {
-        var g = C.generateMocks(r[1], r[0], 10);
+        return getMocks(r[0], r[1]);
+      }).then(function (g) {
         if (!g.ready) throw new Error("The full mocks are not open yet — see the mocks page.");
         return { key: "mock:" + m, title: "GATE CSE full mock " + m, questions: g.mocks[m - 1].questions, minutes: 180, mock: true };
       });
