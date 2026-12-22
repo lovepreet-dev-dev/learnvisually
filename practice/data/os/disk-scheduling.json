@@ -52,6 +52,34 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2024-s2-14021",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "os",
+"topic": "disk-scheduling",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A disk spins at 6000 rpm, has an average seek time of 5 ms and 500 sectors of 512 bytes on each track. A file takes up 3000 sectors scattered at random over the disk. Taking the average rotational latency for every sector, how long (in seconds, to 2 decimal places) does it take to read the whole file?",
+"options": [
+"28.06",
+"29.0",
+"31.0",
+"30.06"
+],
+"answer": 3,
+"solution": [
+"One rotation = 60 / 6000 s = 10 ms, so the average rotational latency is 5 ms and reading one sector takes 10 / 500 = 0.02 ms.",
+"The sectors are random, so every sector costs seek + latency + transfer = 5 + 5 + 0.02 = 10.02 ms.",
+"3000 × 10.02 ms = 30 060 ms = 30.06 s."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 51,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
 "id": "gatecs-2020-4130",
 "exam": "GATE CS",
 "label": "GATE CS 2020",
@@ -179,6 +207,31 @@
 ],
 "src": "gfg:gate-cs-2015-set-1-gq",
 "qno": 65,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s2-157401",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "os",
+"topic": "disk-scheduling",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A disk rotates at 15000 rpm and transfers data at 50 × 10<sup>6</sup> bytes/s. Its average seek time is twice its average rotational delay, and the controller's time is 10 times the disk's transfer time. What is the average time (in ms) to read or write one 512-byte sector?",
+"nat": [
+6.1,
+6.12
+],
+"solution": [
+"One rotation = 60000 / 15000 = 4 ms, so the average rotational delay is 2 ms and the average seek time is 2 × 2 = 4 ms.",
+"Transfer of 512 B = 512 / (50 × 10<sup>6</sup>) s = 0.01024 ms; controller time = 10 × 0.01024 = 0.1024 ms.",
+"Total = 4 + 2 + 0.01024 + 0.1024 ≈ 6.11 ms (the key gives 6.1)."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 11,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
@@ -314,6 +367,33 @@
 "verified": "solved and checked when the topic page was built (notes)"
 },
 {
+"id": "gatecs-2008-4072",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "os",
+"topic": "disk-scheduling",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "On a magnetic disk with concentric circular tracks, why is the seek time not simply proportional to the distance the arm moves?",
+"options": [
+"Requests are not spread evenly over the disk",
+"The arm needs time to start moving and to stop (inertia)",
+"Outer tracks hold more data than inner ones",
+"Arm scheduling policies are unfair"
+],
+"answer": 1,
+"solution": [
+"The arm must speed up, move, slow down and settle on the track. Starting and stopping take a fixed time whatever the distance, so a short seek costs relatively more.",
+"The other options are about the request pattern or the track capacity; they do not change how long one move of a given distance takes."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 32,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
 "id": "gatecs-2007-4074",
 "exam": "GATE CS",
 "label": "GATE CS 2007",
@@ -392,6 +472,35 @@
 ],
 "src": "gfg:gate-cs-1999",
 "qno": 10,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-8227",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "os",
+"topic": "disk-scheduling",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A hard disk has 500 tracks, 100 sectors per track and 500 bytes per sector. Moving the head to the adjacent track takes 1 ms and the disk spins at 600 rpm. What is the average time to transfer 250 bytes?",
+"options": [
+"300.5 ms",
+"255.5 ms",
+"255.0 ms",
+"300.0 ms"
+],
+"answer": 3,
+"solution": [
+"Average seek (the key's convention): the head moves 0, 1, 2, …, 499 tracks with equal chance → (0 + 1 + … + 499) / 500 = 249.5 ms.",
+"One rotation = 60 / 600 s = 100 ms, so the average rotational delay is 50 ms.",
+"One track (100 × 500 = 50 000 B) passes in 100 ms, so 250 B take 0.5 ms.",
+"Total = 249.5 + 50 + 0.5 = 300.0 ms."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 44,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
