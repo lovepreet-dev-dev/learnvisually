@@ -1,0 +1,266 @@
+[
+{
+"id": "gatecs-2024-s2-13990",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A TCP connection has a congestion window of 12 MSS when a timeout caused by a packet loss occurs. If everything sent in the next two RTTs is acknowledged, what is the congestion window (in MSS) during the third RTT?",
+"options": [
+"3",
+"4",
+"5",
+"2"
+],
+"answer": 1,
+"solution": [
+"Timeout → threshold = 6 MSS, window = 1 MSS.",
+"RTT 1: 1, RTT 2: 2, RTT 3: 4 (still below 6, so doubling)."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 21,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gatecs-2020-6721",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A TCP connection has RTT 6 ms, receiver window 50 KB, slow-start threshold 32 KB and MSS 2 KB. It is set up at t = 0 and there are no timeouts or errors. What is the congestion window (in KB) at t = 60 ms, after all ACKs are processed?",
+"nat": [
+44,
+44
+],
+"solution": [
+"Every 6 ms: 2 → 4 → 8 → 16 → 32 KB (reached at 24 ms; slow start stops at the threshold).",
+"Then +2 KB (1 MSS) per RTT: 34, 36, 38, 40, 42, 44 at 30…60 ms.",
+"Window at 60 ms = 44 KB (below the 50 KB receiver window)."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 65,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gatecs-2018-6698",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Statements about TCP slow start (cwnd = congestion window, MSS = maximum segment size): (i) cwnd grows by 2 MSS per successful ACK. (ii) cwnd roughly doubles per successful ACK. (iii) cwnd grows by 1 MSS per RTT. (iv) cwnd roughly doubles per RTT. Which is correct?",
+"options": [
+"Only (ii) and (iii)",
+"Only (i) and (iii)",
+"Only (iv)",
+"Only (i) and (iv)"
+],
+"answer": 2,
+"solution": [
+"In slow start each ACK adds 1 MSS, so a full window of ACKs doubles cwnd every RTT.",
+"(i), (ii), (iii) are false; only (iv) is true."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 22,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gatecs-2016-s1-6693",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A host shapes traffic with a token bucket: capacity 1 MB, maximum output rate 20 MB/s, tokens arriving fast enough to sustain 10 MB/s. The bucket is full and 12 MB must be sent. What is the minimum time in seconds?",
+"nat": [
+1.1,
+1.1
+],
+"solution": [
+"Full speed lasts while the bucket drains: 1 MB / (20 − 10) MB/s = 0.1 s, sending 2 MB.",
+"The other 10 MB go at the token rate: 10 / 10 = 1 s.",
+"Total 1.1 s."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 64,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gatecs-2014-s1-6680",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A TCP connection has a 32 KB congestion window when a timeout occurs. RTT = 100 ms and MSS = 2 KB. How long (in ms) does it take to get back to a 32 KB window?",
+"nat": [
+1100,
+1300
+],
+"solution": [
+"32 KB = 16 MSS → threshold becomes 8 MSS and the window restarts at 1 MSS.",
+"Slow start 1 → 2 → 4 → 8: 3 RTTs. Then +1 per RTT from 8 to 16: 8 RTTs.",
+"11 RTTs × 100 ms = 1100 ms (accepted range 1100–1300)."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 38,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gatecs-2012-2917",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "In TCP's AIMD congestion control, the window at the start of slow start is 2 MSS and the threshold before the first transmission is 8 MSS. A timeout happens during the 5th transmission. What is the congestion window at the end of the 10th transmission?",
+"options": [
+"8 MSS",
+"14 MSS",
+"7 MSS",
+"12 MSS"
+],
+"answer": 2,
+"solution": [
+"Transmissions 1–5 use 2, 4, 8, 9, 10 MSS (doubling up to the threshold, then +1).",
+"Timeout at 10 MSS → threshold = 5, window back to 2.",
+"Transmissions 6–10: 2, 4, 5, 6, 7 → 7 MSS."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 45,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gatecs-2008-6678",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "During TCP's slow start phase, how does the congestion window grow?",
+"options": [
+"It does not grow",
+"Linearly",
+"Quadratically",
+"Exponentially"
+],
+"answer": 3,
+"solution": [
+"Each ACK adds one MSS, so the window doubles every round trip — exponential growth."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 56,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gateit-2006-7861",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 100 Mbps link carries on-off sources: each sends at 10 Mbps when on and 0 when off, with on : off time = 1 : 2. With no buffer, S<sub>1</sub> is the most sources that can share the link with no data loss (and no wasted capacity). With a large buffer and synchronised sources, S<sub>2</sub> is the most sources with no data loss. What are S<sub>1</sub> and S<sub>2</sub>?",
+"options": [
+"10 and 30",
+"12 and 25",
+"5 and 33",
+"15 and 22"
+],
+"answer": 0,
+"solution": [
+"No buffer: all sources may be on at once → 10 × 10 Mbps = 100 Mbps → S<sub>1</sub> = 10.",
+"Large buffer: only the average rate matters: 10 × 1/3 Mbps per source → 100 / (10/3) = 30 → S<sub>2</sub> = 30."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 67,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gateit-2005-6692",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "On a TCP connection the congestion window is 4 KB and the receiver advertises 6 KB. LastByteSent = 10240 and LastByteAcked = 8192. What is the sender's current window size?",
+"options": [
+"2048 bytes",
+"4096 bytes",
+"6144 bytes",
+"8192 bytes"
+],
+"answer": 1,
+"solution": [
+"Sender window = min(congestion window, advertised window) = min(4 KB, 6 KB) = 4096 bytes.",
+"(Of this, 10240 − 8192 = 2048 bytes are already in flight; the window size itself is 4096.)"
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 73,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+},
+{
+"id": "gateit-2004-6624",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "cn",
+"topic": "tcp-congestion-control",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A TCP connection may use a send window of at most 12000 bytes; each packet is 2000 bytes. During slow start the current window is 4000 bytes, and then two ACKs arrive (no losses or timeouts). What is the largest the window can now be?",
+"options": [
+"4000 bytes",
+"8000 bytes",
+"10000 bytes",
+"12000 bytes"
+],
+"answer": 1,
+"solution": [
+"In slow start every ACK grows the window by one segment (2000 bytes).",
+"4000 + 2 × 2000 = 8000 bytes (below the 12000 limit)."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 88,
+"verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+}
+]

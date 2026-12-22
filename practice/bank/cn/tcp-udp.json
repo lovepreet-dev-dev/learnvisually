@@ -1,0 +1,374 @@
+{
+ "title": "TCP & UDP: connections, sequence numbers, sockets",
+ "note": "Question-only topic (no explainer page yet). GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "A TCP connection has bandwidth 1048560 bits/s. Let α be the RTT (ms, rounded) beyond which the window scale option is needed, and β the largest window possible with window scaling. What are α and β?",
+   "options": [
+    "63 ms, 65535 × 2<sup>14</sup>",
+    "63 ms, 65535 × 2<sup>16</sup>",
+    "500 ms, 65535 × 2<sup>14</sup>",
+    "500 ms, 65535 × 2<sup>16</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "Without scaling the window is at most 65535 bytes = 524280 bits.",
+    "Pipe = bandwidth × RTT exceeds that when RTT > 524280 / 1048560 s = 0.5 s → α = 500 ms.",
+    "The scale shift is at most 14 → β = 65535 × 2<sup>14</sup>."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "A long-lived TCP session runs at 1 Gbps end to end and starts with sequence number 1234. At least how many seconds (rounded to the nearest integer) pass before the same sequence number can come up again?",
+   "nat": [
+    34,
+    34
+   ],
+   "solution": [
+    "TCP numbers bytes with 32 bits → 2<sup>32</sup> bytes before wrap-around.",
+    "1 Gbps = 1.25 × 10<sup>8</sup> bytes/s → 2<sup>32</sup> / 1.25×10<sup>8</sup> ≈ 34.36 s → 34."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "TCP runs over a 1 Gbps link with maximum segment lifetime (MSL) 60 s. What is the minimum number of sequence-number bits so that the sequence space does not wrap around within one MSL?",
+   "nat": [
+    33,
+    33
+   ],
+   "solution": [
+    "Bytes sent in 60 s = 60 × 10<sup>9</sup> / 8 = 7.5 × 10<sup>9</sup>.",
+    "log<sub>2</sub>(7.5 × 10<sup>9</sup>) ≈ 32.8 → 33 bits."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "You design a reliable byte-stream protocol 'myTCP' for a 100 Mbps network with 150 ms RTT and a maximum segment lifetime of 2 minutes. Which sequence-number field length is NOT valid?",
+   "options": [
+    "30 bits",
+    "32 bits",
+    "34 bits",
+    "36 bits"
+   ],
+   "answer": 0,
+   "solution": [
+    "Bytes that can be sent in 120 s = 120 × 10<sup>8</sup> / 8 = 1.5 × 10<sup>9</sup>.",
+    "log<sub>2</sub>(1.5 × 10<sup>9</sup>) ≈ 30.5 → at least 31 bits are needed, so 30 bits is too few."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "Each host on an IPv4 network has a battery-backed clock with 1-second resolution and must create up to 1000 unique IDs per second. Every host has a globally unique IPv4 address. A 50-bit globally unique ID is designed. After how many seconds do a host's IDs wrap around?",
+   "options": [
+    "128",
+    "64",
+    "256",
+    "512"
+   ],
+   "answer": 2,
+   "solution": [
+    "32 of the 50 bits hold the host's IPv4 address; 18 bits are left.",
+    "1000 IDs per second need 10 bits (2<sup>10</sup> = 1024).",
+    "8 bits remain for the time → 2<sup>8</sup> = 256 s."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "About the TCP retransmission timeout: (i) it is fixed for the whole connection to the RTT measured during connection set-up; (ii) it is set by a suitable RTT-estimation algorithm; (iii) it is set to twice the one-way propagation delay. Which holds?",
+   "options": [
+    "(i) false, (ii) and (iii) true",
+    "(i) and (iii) false, (ii) true",
+    "(i) and (ii) false, (iii) true",
+    "(i), (ii) and (iii) false"
+   ],
+   "answer": 1,
+   "solution": [
+    "RTT changes with load and route, so TCP keeps estimating it (smoothed RTT + variance) and sets the timeout from that: (ii) true.",
+    "A fixed value from set-up, or 2 × propagation delay (queuing ignored), would not work: (i) and (iii) false."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "A TCP sender with no outstanding ACKs sends two segments back to back with sequence numbers 230 and 290. The first is lost and the second arrives. X = bytes of data in the first segment, Y = the ACK number the receiver sends. What are X and Y?",
+   "options": [
+    "60 and 290",
+    "230 and 291",
+    "60 and 231",
+    "60 and 230"
+   ],
+   "answer": 3,
+   "solution": [
+    "The first segment holds bytes 230…289 → X = 60.",
+    "The receiver still waits for byte 230, so its (duplicate) ACK carries Y = 230."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "Which system call causes a SYN segment to be sent?",
+   "options": [
+    "socket",
+    "bind",
+    "listen",
+    "connect"
+   ],
+   "answer": 3,
+   "solution": [
+    "socket, bind and listen only set up local state; connect starts the three-way handshake by sending SYN."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "Which socket API call turns an unconnected active TCP socket into a passive (listening) socket?",
+   "options": [
+    "connect",
+    "bind",
+    "listen",
+    "accept"
+   ],
+   "answer": 2,
+   "solution": [
+    "listen() marks the socket as passive, ready to accept incoming connections."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "Two hosts transfer a large file over TCP. Which statements are FALSE?<br>1. If a segment has sequence number m, the next segment always has m + 1.<br>2. If the estimated RTT is t s, the retransmission timeout is always ≥ t s.<br>3. The advertised window never changes during the connection.<br>4. Unacknowledged bytes at the sender never exceed the advertised window.",
+   "options": [
+    "3 only",
+    "1 and 3 only",
+    "1 and 4 only",
+    "2 and 4 only"
+   ],
+   "answer": 1,
+   "solution": [
+    "1 is false: sequence numbers count bytes, so the next segment is m + (bytes in the segment).",
+    "3 is false: the receiver advertises a new window as its buffer fills and empties.",
+    "2 and 4 are true (RTO is set above the RTT estimate; the sender stays within the window)."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "Statements: I. TCP connections are full duplex. II. TCP has no selective-acknowledgement option. III. TCP connections are message streams. Which are correct?",
+   "options": [
+    "Only I",
+    "Only I and II",
+    "Only II and III",
+    "All of I, II and III"
+   ],
+   "answer": 0,
+   "solution": [
+    "I: true — both sides send at the same time.",
+    "II: false — TCP has the SACK option.",
+    "III: false — TCP is a byte stream; message boundaries are not kept."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "A TCP client finishes sending and calls close: a FIN goes to the server, the server's TCP replies with an ACK, and the client receives it. In which state (RFC 793) does the client now wait for the server's FIN?",
+   "options": [
+    "LAST-ACK",
+    "TIME-WAIT",
+    "FIN-WAIT-1",
+    "FIN-WAIT-2"
+   ],
+   "answer": 3,
+   "solution": [
+    "After sending FIN the client is in FIN-WAIT-1; when its FIN is ACKed it moves to FIN-WAIT-2 and waits there for the server's FIN."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "A TCP server listens on port P on host S and a client is connected to it. While the connection is open, S crashes and reboots. The client does not use keepalive. Which behaviours are possible?",
+   "options": [
+    "A client waiting to receive a packet may wait forever",
+    "The server application on S can listen on P again after the reboot",
+    "If the client sends a packet after the reboot, it gets a RST segment",
+    "If the client sends a packet after the reboot, it gets a FIN segment"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": [
+    "(A) A client only waiting to receive gets nothing, and without keepalive it may wait forever.",
+    "(B) After reboot the server program can listen on P again.",
+    "(C) A segment for the old connection reaches a TCP that has no record of it → it answers with RST.",
+    "(D) FIN is only sent on an orderly close, not after a crash → not possible."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "In TCP's three-way handshake between P and Q, X and Y are the random 32-bit initial sequence numbers of P and Q. P sends a segment with SYN = 1, SEQ = X, ACK bit = 0, and Q accepts. What does Q's reply header contain?",
+   "options": [
+    "SYN = 1, SEQ = X+1, ACK bit = 0, ACK number = Y, FIN = 0",
+    "SYN = 0, SEQ = X+1, ACK bit = 0, ACK number = Y, FIN = 1",
+    "SYN = 1, SEQ = Y, ACK bit = 1, ACK number = X+1, FIN = 0",
+    "SYN = 1, SEQ = Y, ACK bit = 1, ACK number = X, FIN = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Q's reply is the SYN-ACK: SYN = 1 with Q's own number SEQ = Y.",
+    "It acknowledges P's SYN (which uses one sequence number): ACK bit = 1, ACK number = X + 1; FIN = 0."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "In TCP's three-way handshake the three segments are P1, P2, P3 in order. Which statements about their header flags are true?",
+   "options": [
+    "P3: SYN = 1, ACK = 1",
+    "P2: SYN = 1, ACK = 1",
+    "P2: SYN = 0, ACK = 1",
+    "P1: SYN = 1"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": [
+    "P1 is the SYN (SYN = 1).",
+    "P2 is the SYN-ACK (SYN = 1, ACK = 1).",
+    "P3 is the plain ACK (SYN = 0, ACK = 1)."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "TCP client P connects to server Q. N<sub>P</sub> is the sequence number in P's SYN; N<sub>Q</sub> is the ACK number in Q's SYN-ACK. Which statements are correct?",
+   "options": [
+    "N<sub>P</sub> is always 0 for a new connection",
+    "N<sub>Q</sub> = N<sub>P</sub> + 1",
+    "N<sub>P</sub> is chosen randomly by P",
+    "N<sub>Q</sub> = N<sub>P</sub>"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": [
+    "The initial sequence number is chosen (pseudo-)randomly, not always 0.",
+    "The SYN consumes one sequence number, so Q acknowledges N<sub>P</sub> + 1."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "Node X has a TCP connection to Y; packets go through IP router R, and Ethernet switch S is the first switch between X and R. For a packet from X to Y, what is true about its destination addresses as it leaves X?",
+   "options": [
+    "The destination MAC address is Y's",
+    "The destination IP address is R's",
+    "The destination IP address is Y's",
+    "The destination MAC address is S's"
+   ],
+   "answer": 2,
+   "solution": [
+    "The IP destination stays Y end to end.",
+    "The MAC destination is the next IP hop, router R (a switch has no MAC address as a frame destination) — so neither Y's nor S's MAC."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "In TCP, a unique sequence number is given to each …",
+   "options": [
+    "byte",
+    "word",
+    "segment",
+    "message"
+   ],
+   "answer": 0,
+   "solution": [
+    "TCP numbers every byte of the stream; a segment's sequence number is that of its first byte."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "Which statements are TRUE? (S1) TCP does both congestion control and flow control. (S2) UDP does congestion control but not flow control. (S3) Fast retransmit deals with congestion but not flow control. (S4) Slow start deals with both congestion and flow control.",
+   "options": [
+    "S1, S2 and S3 only",
+    "S1 and S3 only",
+    "S3 and S4 only",
+    "S1, S3 and S4 only"
+   ],
+   "answer": 1,
+   "solution": [
+    "S1 true (congestion window + advertised window). S2 false — UDP does neither.",
+    "S3 true — it reacts to loss signals (3 duplicate ACKs). S4 false — slow start is purely congestion control."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check3.py) or by reasoning, and against the GATE key"
+  }
+ ]
+}
