@@ -833,6 +833,52 @@
    ],
    "src": "gfg:gate-cs-2018",
    "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "set": 2,
+   "pool": "144562",
+   "q": "F(w, x, y, z) has this K-map (rows wx, columns yz):<table class=\"lv-t\"><tr><th>wx \\ yz</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>00</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th>01</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th>11</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th>10</th><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>Which expressions represent F?",
+   "options": [
+    "w′x′y′z′ + wx′y′z′ + w′x′yz′ + wx′yz′ + xz",
+    "w′x′y′z′ + w′x′yz′ + wx′yz + xz",
+    "w′x′y′z′ + wx′y′z′ + wx′y′z + xz",
+    "x′z′ + xz"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": [
+    "Rows wx = 00 and 10 (x = 0) have 1s in the corner columns z = 0 → x′z′.",
+    "Rows wx = 01 and 11 (x = 1) have 1s in the middle columns z = 1 → xz.",
+    "F = x′z′ + xz. Writing x′z′ as its four minterms w′x′y′z′ + wx′y′z′ + w′x′yz′ + wx′yz′ gives the same function; the other two lists miss or add cells."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "7839",
+   "q": "A 4-input function has this K-map (columns PQ, rows RS):<table class=\"lv-t\"><tr><th>RS \\ PQ</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>00</th><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><th>01</th><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><th>11</th><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><th>10</th><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>Which product term is an essential prime implicant?",
+   "options": [
+    "QRS",
+    "PQS",
+    "PQ′S′",
+    "Q′S′"
+   ],
+   "answer": 3,
+   "solution": [
+    "1s (PQRS): 0, 2, 3, 7, 8, 9, 10, 13, 15.",
+    "Prime implicants: Q′S′, P′Q′R, P′RS, QRS, PQS, PR′S, PQ′R′.",
+    "Q′S′ (the four corners 0, 2, 8, 10) is the only prime covering minterm 10 → essential. QRS, PQS and PQ′R′ are primes but not essential."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
   }
  ]
 }

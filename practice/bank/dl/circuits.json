@@ -1180,6 +1180,229 @@
    ],
    "src": "gfg:gate-cs-2021-set-1-2",
    "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "pool": "10392",
+   "q": "A display system shows the contents of register X. A 16-bit code word has a mode bit M, an S-address field and an R-address field. S is a 1024-word memory segment and R is a 32-word register file. Block P takes the S-address field and picks the addressed word of S; block Q takes the R-address field and picks the addressed word of R; block T, controlled by M, passes either the S word or the R word into X. What are P, Q and T?",
+   "options": [
+    "P is a 10:1 multiplexer; Q is a 5:1 multiplexer; T is a 2:1 multiplexer",
+    "P is a 10:2¹⁰ decoder; Q is a 5:2⁵ decoder; T is a 2:1 encoder",
+    "P is a 10:2¹⁰ decoder; Q is a 5:2⁵ decoder; T is a 2:1 multiplexer",
+    "P is a 1:10 demultiplexer; Q is a 1:5 demultiplexer; T is a 2:1 multiplexer"
+   ],
+   "answer": 2,
+   "solution": [
+    "Picking one of 1024 = 2¹⁰ words from a 10-bit address is a 10-to-2¹⁰ decoder (P).",
+    "One of 32 = 2⁵ registers from a 5-bit address → 5-to-2⁵ decoder (Q).",
+    "Choosing one of two words with one control bit is a 2:1 multiplexer (T)."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "set": 2,
+   "pool": "144550",
+   "q": "A circuit has inputs X and Y. Gate 1 is a NAND of Y and X; gate 2 is an inverter on X; gate 3 is an AND of X and Y′ (Y through an inverter). An OR gate combines the three gate outputs into F. Which expressions are correct for F?",
+   "options": [
+    "(XY)′",
+    "X′ + Y′ + XY′",
+    "(XY)′ + X′ + XY′",
+    "X + Y′"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "solution": [
+    "F = (XY)′ + X′ + XY′.",
+    "X′ and XY′ are both already inside (XY)′ (they are 1 only when XY = 0), so F = (XY)′ = X′ + Y′.",
+    "X′ + Y′ + XY′ = X′ + Y′ as well. X + Y′ is wrong (X = 0, Y = 1 gives F = 1 but X + Y′ = 0)."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "pool": "12051",
+   "q": "A 4 KB byte-addressable memory is made of four 1 KB blocks X1–X4. Address lines IA4 and IA3 go into a 2-to-4 decoder (IA4 → A1, IA3 → A0) whose outputs Q0–Q3 drive the active-high chip selects of X1, X2, X3, X4. The other ten lines, IA11–IA5 and IA2–IA0, go to every block’s address port. In decimal, what are the input addresses (IA11–IA0) of the first location (Addr = 0) of X1, X2, X3, X4?",
+   "options": [
+    "(0, 1, 2, 3)",
+    "(0, 1024, 2048, 3072)",
+    "(0, 8, 16, 24)",
+    "(0, 0, 0, 0)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Addr = 0 means all ten address-port lines are 0; only IA4 IA3 vary.",
+    "IA4IA3 = 00, 01, 10, 11 → 0, 8, 16, 24 (IA3 has weight 8, IA4 weight 16)."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "pool": "12052",
+   "q": "Three flip-flops share clock CLKIN: a T flip-flop Q1 with T = Q3′, a D flip-flop Q2 with D = Q1, and a T flip-flop Q3 with T = Q2. They start at (Q1, Q2, Q3) = (0, 1, 1). Which value of (Q1, Q2, Q3) can NEVER occur?",
+   "options": [
+    "(0, 0, 1)",
+    "(1, 0, 0)",
+    "(1, 0, 1)",
+    "(1, 1, 1)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each clock: Q1 ← Q1 ⊕ Q3′, Q2 ← Q1, Q3 ← Q3 ⊕ Q2.",
+    "From 011: 000 → 100 → 010 → 101 → 111 → 110 → back to 011.",
+    "001 never appears."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "pool": "12074",
+   "q": "The output Q of a 2-input multiplexer is fed back into its input 0. Input 1 is an external signal, and the select line S is another external signal. Which element does this circuit act as?",
+   "options": [
+    "D flip-flop",
+    "D latch",
+    "Half adder",
+    "Demultiplexer"
+   ],
+   "answer": 1,
+   "solution": [
+    "S = 1: Q follows input 1 (transparent).",
+    "S = 0: Q = input 0 = Q itself, so the last value is held.",
+    "Level-controlled transparent/hold behaviour = a D latch (not edge-triggered, so not a flip-flop)."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "set": 1,
+   "pool": "13886",
+   "q": "Signal X goes to an AND gate directly and also through a NOT gate; the AND output is Y. Gates may have propagation delay; transitions are instant and wires have no delay. Which statements are correct?",
+   "options": [
+    "With no propagation delays, Y is always 0.",
+    "With no propagation delays, Y is always 1.",
+    "With delays, Y can show a short 0 after X goes from 1 to 0.",
+    "With delays, Y can show a short 1 after X goes from 0 to 1."
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": [
+    "With no delays Y = X·X′ = 0 always, so the first statement is true and the second is false.",
+    "When X rises 0 → 1, the NOT output stays 1 for its delay, so for that moment both AND inputs are 1 → a short 1-glitch on Y.",
+    "When X falls 1 → 0 the direct input is already 0, so Y stays 0: no transient zero is possible (Y is 0 anyway)."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "set": 1,
+   "pool": "13865",
+   "q": "Three 2-to-1 multiplexers: M1 has inputs X1 (0) and X2 (1) with select A; M2 has inputs X3 (0) and X4 (1) with select B; M3 takes M1’s output on input 0 and M2’s output on input 1, with select C, and gives Y. With X1 = 1, X2 = 1, X3 = 0, X4 = 0, how many combinations of A, B, C give Y = 1?",
+   "options": [
+    "4",
+    "2",
+    "8",
+    "10"
+   ],
+   "answer": 0,
+   "solution": [
+    "M1 = 1 for any A; M2 = 0 for any B.",
+    "Y = C′·1 + C·0 = C′, so Y = 1 exactly when C = 0.",
+    "A and B are free: 2 × 2 = 4 combinations."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "set": 2,
+   "pool": "13989",
+   "q": "f1 = Σ(0, 2, 3, 5, 7, 8, 11, 13), f2 = Σ(1, 3, 5, 7, 11, 13, 15), f3 = Σ(0, 1, 4, 11), f4 = Σ(0, 2, 6, 13). f1 and f2 go into an AND gate, f3 and f4 into an OR gate, and the two outputs into an XOR gate giving Y. Which are correct?",
+   "options": [
+    "Y = Σ(0, 1, 2, 3, 4, 5, 6, 7)",
+    "Y = Σ(0, 1, 2, 11, 13)",
+    "Y = Π(8, 9, 10, 11, 12, 13, 14, 15)",
+    "Y = Π(3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15)"
+   ],
+   "answer": [
+    0,
+    2
+   ],
+   "solution": [
+    "f1·f2 = Σ(3, 5, 7, 11, 13).",
+    "f3 + f4 = Σ(0, 1, 2, 4, 6, 11, 13).",
+    "XOR keeps minterms in exactly one of them: Y = Σ(0, 1, 2, 3, 4, 5, 6, 7).",
+    "Its zeros are 8–15, so Y = Π(8, 9, 10, 11, 12, 13, 14, 15) too."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "pool": "5630",
+   "q": "A 2-input NOR gate C = (A + B)′ is built from two 2-to-1 multiplexers (select 1 picks the upper input). MUX 1: upper input A, lower input B, select z; its output g is the select of MUX 2. MUX 2: upper input x, lower input y; its output is C. What are x, y and z?",
+   "options": [
+    "1, 0, B",
+    "1, 0, A",
+    "0, 1, B",
+    "0, 1, A"
+   ],
+   "answer": 3,
+   "solution": [
+    "g = Az + Bz′ and C = xg + yg′.",
+    "Try z = A: g = A + A′B = A + B.",
+    "With x = 0, y = 1: C = g′ = (A + B)′ ✓ (checked for all four A, B; the other options fail)."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "7840",
+   "q": "The majority function f(x, y, z) is 1 when at least two of x, y, z are 1. It is built with a 2-to-1 multiplexer selected by x: input 1 is the output of a gate P(y, z), input 0 is the output of a gate Q(y, z). Which gates are P and Q?",
+   "options": [
+    "XOR, AND",
+    "XOR, XOR",
+    "OR, OR",
+    "OR, AND"
+   ],
+   "answer": 3,
+   "solution": [
+    "x = 1: one more 1 is enough → f = y + z, so P = OR.",
+    "x = 0: both y and z must be 1 → f = yz, so Q = AND."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
   }
  ]
 }
