@@ -168,3 +168,7 @@ Work on `main`, one commit per finished page, never rewrite history or force-pus
   Digital Logic 3 topics / 108 PYQs in `practice/bank/cn|dl/` → bank 1278 PYQs / 110 topics. Gotchas: two items with the same
   first 160 chars of `q` in one topic are merged by build_bank (make each question text specific); GfG rows carrying a
   "(GATE 20xx | MCQ)" tag inside another year's quiz are mislabelled — skipped (practice/tools/skipped.txt).
+  Later in run 3: General Aptitude (ga/ 3 topics, 181), Engineering + Discrete Maths (maths/ 7 topics, ~320), C programming
+  (prog/c-programming, 64) → bank 1818 PYQs / 121 topics. Mocks still blocked by COA, CD, TOC (and a few 2-mark gaps):
+  those subjects have topic pages already → add their remaining PYQs to cs/data/pyq/<s>/<slug>.js (P4).
+  Verification scratch scripts live in /private/tmp/pyqcn (not kept); numpy is available via "gate notes/youtube/.venv/bin/python".
