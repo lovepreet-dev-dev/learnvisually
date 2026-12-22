@@ -360,6 +360,27 @@
    "src": "gfg:gate-cse-2024-set-2",
    "verified": "reasoned from the compiler phases / definitions and compared with the GATE key",
    "pool": "14013"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "pool": "6174",
+   "q": "<pre>for (i = 0; i &lt; n; i++) {\n    for (j = 0; j &lt; n; j++) {\n        if (i % 2) {\n            x += (4*j + 5*i);\n            y += (7 + 4*j);\n        }\n    }\n}</pre>Which statement is FALSE?",
+   "options": [
+    "The code contains loop-invariant computation",
+    "There is scope for common sub-expression elimination",
+    "There is scope for strength reduction",
+    "There is scope for dead-code elimination"
+   ],
+   "answer": 3,
+   "solution": [
+    "i % 2 and 5*i do not change inside the j loop — loop invariant (A true).",
+    "4*j is computed twice — common sub-expression (B true); 4*j and 5*i can become repeated additions — strength reduction (C true).",
+    "Every statement affects x or y, so there is no dead code: D is false."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "reasoned; compared with the GATE key"
   }
  ]
 }
