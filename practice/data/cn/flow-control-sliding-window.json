@@ -308,6 +308,34 @@
 "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
 },
 {
+"id": "gatecs-2007-3063",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "cn",
+"topic": "flow-control-sliding-window",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Stations M and N are L km apart. Every frame is K bits long, the propagation delay is t seconds per km and the channel carries R bits per second. Processing delay is negligible. With a sliding-window protocol, what is the minimum number of bits needed in the sequence-number field for maximum utilisation?",
+"options": [
+"⌈log<sub>2</sub>((2LtR + 2K) / K)⌉",
+"⌈log<sub>2</sub>(2LtR / K)⌉",
+"⌈log<sub>2</sub>((2LtR + K) / K)⌉",
+"⌈log<sub>2</sub>((2LtR + K) / 2K)⌉"
+],
+"answer": 2,
+"solution": [
+"Propagation delay T<sub>p</sub> = Lt; transmission time T<sub>t</sub> = K / R.",
+"For full utilisation the window must cover one round trip: W = (T<sub>t</sub> + 2T<sub>p</sub>) / T<sub>t</sub> = 1 + 2LtR / K = (2LtR + K) / K frames.",
+"Distinct sequence numbers needed = W, so bits = ⌈log<sub>2</sub>((2LtR + K) / K)⌉."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 69,
+"verified": "figure downloaded, viewed and redrawn; solved by script (/private/tmp/claude-501/s/082272539359/scratchpad/cnchk/check.py) and matches the GATE key"
+},
+{
 "id": "gatecs-2006-3069",
 "exam": "GATE CS",
 "label": "GATE CS 2006",
@@ -388,6 +416,34 @@
 "src": "gfg:gate-cs-2005-gq",
 "qno": 25,
 "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+},
+{
+"id": "gatecs-2003-3076",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "cn",
+"topic": "flow-control-sliding-window",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Host A sends data to host B over a full-duplex link using a sliding-window protocol; both the send and receive windows hold 5 packets. Every data packet (A → B only) is 1000 bytes and takes 50 µs to transmit. Acknowledgements (B → A only) are tiny, so their transmission time is negligible. The one-way propagation delay is 200 µs. What is the highest throughput A can achieve?",
+"options": [
+"7.69 × 10<sup>6</sup> bytes per second",
+"11.11 × 10<sup>6</sup> bytes per second",
+"12.33 × 10<sup>6</sup> bytes per second",
+"15.00 × 10<sup>6</sup> bytes per second"
+],
+"answer": 1,
+"solution": [
+"One cycle = transmit the first packet + the packet travels + its ACK comes back = 50 + 200 + 200 = 450 µs.",
+"The window (5 × 50 = 250 µs of sending) is used up before the first ACK returns, so A sends 5 packets per 450 µs.",
+"Throughput = 5 × 1000 B / 450 µs ≈ 11.11 × 10<sup>6</sup> bytes per second."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 84,
+"verified": "figure downloaded, viewed and redrawn; solved by script (/private/tmp/claude-501/s/082272539359/scratchpad/cnchk/check.py) and matches the GATE key"
 },
 {
 "id": "gateit-2008-3093",

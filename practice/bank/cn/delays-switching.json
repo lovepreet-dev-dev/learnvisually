@@ -203,6 +203,30 @@
    ],
    "src": "gfg:gate-it-2007-2-gq",
    "verified": "computed (inline python in /private/tmp/pyqcn) or argued, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "set": 2,
+   "pool": "3067",
+   "q": "In a store-and-forward packet-switched network, host A reaches host B through routers R1 and R2 (A — R1 — R2 — B). Every link carries 10<sup>6</sup> bytes per second. A sends a 10<sup>3</sup>-byte file to B in three ways: (1) one packet with the whole file, (2) 10 equal parts, (3) 20 equal parts. Every packet also carries 100 bytes of header. Ignore propagation, queuing and processing delays. If T1, T2 and T3 are the times for B to receive the whole file in the three cases, which is true?",
+   "options": [
+    "T1 &lt; T2 &lt; T3",
+    "T1 &gt; T2 &gt; T3",
+    "T2 = T3, T3 &lt; T1",
+    "T1 = T3, T3 &gt; T2"
+   ],
+   "answer": 3,
+   "solution": [
+    "With n packets over 3 store-and-forward links, time = (n + 2) × (time of one packet on one link).",
+    "Case 1: packet 1100 B → 1.1 ms; T1 = 3 × 1.1 = 3.3 ms.",
+    "Case 2: packet 100 + 100 = 200 B → 0.2 ms; T2 = 12 × 0.2 = 2.4 ms.",
+    "Case 3: packet 50 + 100 = 150 B → 0.15 ms; T3 = 22 × 0.15 = 3.3 ms.",
+    "So T1 = T3 and T3 &gt; T2."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "figure downloaded, viewed and redrawn; solved by script (/private/tmp/claude-501/s/082272539359/scratchpad/cnchk/check.py) and matches the GATE key"
   }
  ]
 }

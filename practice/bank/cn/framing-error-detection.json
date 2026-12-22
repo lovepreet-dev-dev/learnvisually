@@ -286,6 +286,29 @@
    ],
    "verified": "modulo-2 division run with a script (/private/tmp scratch); compared with the GATE key",
    "src": "gfg:gate-2026-pyqs-technical-question-set-2"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "set": 1,
+   "pool": "3163",
+   "q": "A 12-bit Hamming codeword carries 8 data bits and 4 check bits in the order d<sub>8</sub> d<sub>7</sub> d<sub>6</sub> d<sub>5</sub> c<sub>8</sub> d<sub>4</sub> d<sub>3</sub> d<sub>2</sub> c<sub>4</sub> d<sub>1</sub> c<sub>2</sub> c<sub>1</sub> (bit positions 12 down to 1). The bits are:<table class=\"lv-t\"><tr><th>d<sub>8</sub></th><th>d<sub>7</sub></th><th>d<sub>6</sub></th><th>d<sub>5</sub></th><th>d<sub>4</sub></th><th>d<sub>3</sub></th><th>d<sub>2</sub></th><th>d<sub>1</sub></th></tr><tr><td>1</td><td>1</td><td>0</td><td>x</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></table><table class=\"lv-t\"><tr><th>c<sub>8</sub></th><th>c<sub>4</sub></th><th>c<sub>2</sub></th><th>c<sub>1</sub></th></tr><tr><td>y</td><td>0</td><td>1</td><td>0</td></tr></table>Using even parity, what are x and y?",
+   "options": [
+    "x is 0 and y is 0",
+    "x is 0 and y is 1",
+    "x is 1 and y is 0",
+    "x is 1 and y is 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "Positions: c1 = 1, c2 = 2, d1 = 3, c4 = 4, d2 = 5, d3 = 6, d4 = 7, c8 = 8, d5 = 9, d6 = 10, d7 = 11, d8 = 12.",
+    "c1 checks positions 1, 3, 5, 7, 9, 11: 0 ⊕ 1 ⊕ 0 ⊕ 0 ⊕ x ⊕ 1 = x must be 0 → x = 0.",
+    "c8 checks positions 8–12: y ⊕ x ⊕ 0 ⊕ 1 ⊕ 1 = y (with x = 0) must be 0 → y = 0.",
+    "c2 (2, 3, 6, 7, 10, 11) and c4 (4–7, 12) are already even, which confirms the reading."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "figure downloaded, viewed and redrawn; solved by script (/private/tmp/claude-501/s/082272539359/scratchpad/cnchk/check.py) and matches the GATE key"
   }
  ]
 }

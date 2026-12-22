@@ -54,7 +54,9 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - [x] (f7750a7 … ec9f9b1) Computer Networks: 11 question-only topics, 192 GATE PYQs — ip-addressing-subnetting 21, ip-fragmentation 10,
   flow-control-sliding-window 20, tcp-congestion-control 10, tcp-udp 19, mac-ethernet 24, framing-error-detection 14,
   network-layer-routing 25, application-layer 30, delays-switching 11, network-security 8 (all numericals by script in /private/tmp/pyqcn)
-- [ ] CN image questions (~15: routing tables/DV figures 7600 10407 13868 7857 8241 4888 4839 6671 10409 3615/3616, bridges 3070/3071,
+- [x] (this run) CN image rows +9: 2003 3076, 2004 6612/6613, 2007 3063, 2013 157654, 2014 3067, 2021 3163, 2022 9937, 2025 144479 (figures viewed,
+      redrawn as tables/words; numericals in check.py); skipped 3066, 144502 (disputed), 3070/3071 (figure) — see skipped.txt
+- [ ] CN image questions left (~10: routing tables/DV figures 7600 10407 13868 7857 8241 4888 4839 6671 10409 3615/3616, bridges 3070/3071,
       2003 3076, 2004 6612/6613, 2007 3063, 2013 157654, 2014 3066/3067, 2021 3163 Hamming, 2022 9937, 2025 144502/144479, IT 2008 3095/6697/6741)
 - [x] (4082f43, 2b988d1, 911237e) Digital Logic: number-systems 43, boolean-algebra-minimization 31, circuits 34 (108 PYQs; truth tables /
   Quine–McCluskey / simulation by script)

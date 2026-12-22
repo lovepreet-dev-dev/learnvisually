@@ -278,5 +278,61 @@
 "src": "gfg:gate-cs-2013-gq",
 "qno": 37,
 "verified": "checked by script (/private/tmp/pyqcn/check.py) and against the GATE key"
+},
+{
+"id": "gatecs-2004-6612",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Three IP networks are connected in a chain: <b>A</b> —(1 Mbps)— <b>B</b> —(512 Kbps)— <b>C</b>. Host H<sub>A</sub> in A sends messages with 180 bytes of application data each to host H<sub>C</sub> in C. TCP adds a 20-byte header, and every IP packet carries a 20-byte IP header. The largest packet allowed (IP header included) is 1000 bytes in A, 100 bytes in B and 1000 bytes in C. If all packets are delivered correctly, how many bytes (headers included) reach H<sub>C</sub> for each message?",
+"options": [
+"200",
+"220",
+"240",
+"260"
+],
+"answer": 3,
+"solution": [
+"IP payload = 180 + 20 (TCP) = 200 bytes; in A it fits in one 220-byte packet.",
+"Network B allows 100 − 20 = 80 data bytes per fragment (a multiple of 8): 200 → 80 + 80 + 40, i.e. 3 fragments.",
+"Fragments are only put back together at the destination, so C carries all three: (80+20) + (80+20) + (40+20) = 260 bytes."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 90,
+"verified": "figure downloaded, viewed and redrawn; solved by script (/private/tmp/claude-501/s/082272539359/scratchpad/cnchk/check.py) and matches the GATE key"
+},
+{
+"id": "gatecs-2004-6613",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Same set-up as the previous question: A —(1 Mbps)— B —(512 Kbps)— C, 180 bytes of application data per message, 20-byte TCP and 20-byte IP headers, maximum packet size 1000 / 100 / 1000 bytes in A / B / C. Ignoring errors and acknowledgements, at what rate is application data delivered to H<sub>C</sub>?",
+"options": [
+"325.5 Kbps",
+"354.5 Kbps",
+"409.6 Kbps",
+"512.0 Kbps"
+],
+"answer": 1,
+"solution": [
+"Each message becomes 260 bytes on the B–C link (3 fragments, see the previous question).",
+"The 512 Kbps B–C link is the bottleneck; only 180 of every 260 bytes are application data.",
+"Rate = 512 × 180 / 260 ≈ 354.5 Kbps."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 57,
+"verified": "figure downloaded, viewed and redrawn; solved by script (/private/tmp/claude-501/s/082272539359/scratchpad/cnchk/check.py) and matches the GATE key"
 }
 ]
