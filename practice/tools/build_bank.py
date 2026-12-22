@@ -8,6 +8,8 @@ Inputs (all inside this repo, plus the private GfG pool for metadata only):
   - POOL (optional, private): ~/.claude/scheduled-tasks/learnvisually-cs-pages/pyq/raw/<quiz>.json
     used only to find the paper's question number → marks. No pool text is copied.
 
+Bank items may carry "pool": "<GfG row id>" to pin the pool row (used when two rows of a paper look alike).
+
 Marks rules (from the paper's question number):
   GA first (GATE 2016+): Q1–5 = 1, Q6–10 = 2 (GA), Q11–35 = 1, Q36–65 = 2.
   GA last (GATE 2010–2013): Q1–25 = 1, Q26–55 = 2, Q56–60 = 1, Q61–65 = 2 (GA).
@@ -147,7 +149,8 @@ def main():
         src = item.get("src", origin)
         marks, poolid, n, score = None, None, None, 0
         if src.startswith("gfg:"):
-            r, score = match(item, pool.get(src[4:], []))
+            hint = [x for x in pool.get(src[4:], []) if item.get("pool") and x["id"] == str(item["pool"])]
+            r, score = (hint[0], 1.0) if hint else match(item, pool.get(src[4:], []))
             score = score if r else 0
             if r:
                 marks, poolid, n = r["marks"], r["id"], r["n"]

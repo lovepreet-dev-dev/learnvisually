@@ -1,0 +1,1598 @@
+[
+{
+"id": "gatecs-2026-s1-212099",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Physical address space 2³² bytes, cache 2²³ bytes, block 128 bytes. The cache can be direct mapped (tag M bits) or K-way set associative with K = 2<sup>L</sup>, L ∈ {1, 2, 3} (tag N bits). Which is true?",
+"options": [
+"N = M + L",
+"N = M − L",
+"N = M + K",
+"N = M − K"
+],
+"answer": 0,
+"solution": [
+"Going from direct mapped to K-way divides the number of sets by K = 2<sup>L</sup>: the index loses L bits.",
+"Those L bits move into the tag: N = M + L."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2026-s2-212100",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "A 4 KB direct-mapped cache has 16-byte blocks; physical memory is 16 MB (1 word = 1 byte). Words P, Q, R, S are accessed in the order P, Q, R, S, P, Q, R, S, … 10 times (40 references), starting with an empty cache. Addresses: P = 0x845B32, Q = 0x845B26, R = 0x845B36, S = 0x846B32. Which statements are true?",
+"options": [
+"Every access to P is a miss",
+"Every access to R is a hit",
+"Every access to Q is a miss",
+"After its first access, every access to S is a hit"
+],
+"answer": [
+0,
+1
+],
+"solution": [
+"24-bit address = tag 12 | line 8 | offset 4. P and R are in the same block (tag 845, line B3); Q is line B2; S is line B3 with tag 846.",
+"P misses (S evicted it), R then hits in P's block, S misses and evicts it again — every time. Q misses once, then always hits.",
+"So (a) and (b) are true."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2026-s2-212102",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A system has 1 MB of physical memory, word = 1 byte, and a direct-mapped cache with blocks numbered from 0. The word at physical address 0xA2C28 maps to cache block number 176 (decimal). What is the largest possible cache size in KB?",
+"nat": [
+128,
+128
+],
+"solution": [
+"The cache block number is the address bits just above the offset, taken over (index bits). 176 = 000 1011 0000 needs its bits to match the address bits.",
+"0xA2C28 = 1010 0010 1100 0010 1000. With a 6-bit offset, the next 11 bits are 000 1011 0000 = 176; that is the largest split that works.",
+"Cache = 2<sup>11 + 6</sup> = 2¹⁷ bytes = 128 KB (checked by trying every offset/index split)."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s1-144474",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "1 MB of main memory, 16 KB cache, 20-bit byte addresses, 16-byte blocks, direct mapping. How many bits are needed to store all the tags?",
+"options": [
+"6 × 2¹⁰",
+"8 × 2¹⁰",
+"2¹²",
+"2¹⁴"
+],
+"answer": 0,
+"solution": [
+"Lines = 16 K / 16 = 2¹⁰; tag = 20 − 14 = 6 bits.",
+"Total = 6 × 2¹⁰ bits."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 36,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144546",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which of these is part of a processor's instruction set architecture?",
+"options": [
+"The size of the cache",
+"The clock frequency",
+"The number of cache levels",
+"The total number of registers"
+],
+"answer": 3,
+"solution": [
+"The ISA is what a programmer/compiler sees: instructions, registers, addressing modes. Cache sizes and clock speed are implementation details."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 28,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144558",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A direct-mapped cache uses 4 tag bits and 12 index bits; each block is one byte and nothing else is stored per block. What are the sizes of main memory and of the cache (byte addressable)?",
+"options": [
+"64 KB and 4 KB",
+"128 KB and 16 KB",
+"64 KB and 8 KB",
+"128 KB and 6 KB"
+],
+"answer": 0,
+"solution": [
+"Address = 4 + 12 + 0 = 16 bits → 64 KB of memory.",
+"Cache = 2¹² blocks × 1 byte = 4 KB."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 39,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144626",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A system has L1 and L2 caches and main memory. L1 access time 1 ns with 90 % hit rate; L2 hit rate 80 %, miss penalty from L2 to L1 is 10 ns, and from main memory to L2 is 100 ns. What is the average memory access time in ns (1 decimal place)?",
+"nat": [
+4.0,
+4.0
+],
+"solution": [
+"AMAT = 1 + 0.1 × (10 + 0.2 × 100) = 1 + 0.1 × 30 = 4.0 ns."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 55,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s1-13872",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "WBC is a write-back and WTC a write-through set-associative cache, both with LRU, connected to main memory. Which statements are TRUE?",
+"options": [
+"A read miss in WBC never evicts a dirty block",
+"A read miss in WTC never triggers a write-back of a block to main memory",
+"A write hit in WBC can change a block's dirty bit",
+"A write miss in WTC always writes the victim block to memory before loading the missed block"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"(a) false — the victim can be dirty. (b) true — WTC blocks are never dirty.",
+"(c) true — the first write to a clean block sets its dirty bit. (d) false — WTC victims need no write-back."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 22,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2023-12071",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "An 8-way set-associative 64 KB cache is used with 32-bit addresses split into TAG, INDEX and BLOCK OFFSET. How many TAG bits are there?",
+"nat": [
+19,
+19
+],
+"solution": [
+"Index + offset = log₂(64 K / 8) = 13 bits whatever the block size.",
+"Tag = 32 − 13 = 19."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 61,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2022-10385",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A cache has hit rate 0.8, access latency 10 ns and miss penalty 100 ns. An optimisation raises the access latency to 15 ns (miss penalty unchanged). What is the minimum hit rate (two decimals) after it, so that the average access time does not grow?",
+"nat": [
+0.85,
+0.85
+],
+"solution": [
+"Before: 0.8·10 + 0.2·100 = 28 ns.",
+"After: 15h + 100(1 − h) ≤ 28 → h ≥ 72/85 = 0.847 → 0.85."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 33,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2022-10406",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "A 2 KB direct-mapped data cache has 64-byte blocks; physical address space 64 KB; word = 16 bits. Words P, Q, R, S are read in the order PQRSPQRS… 10 times (40 accesses), starting with an empty cache. Their first bytes are at 0xA248, 0xC28A, 0xCA8A and 0xA262. Which statements are TRUE?",
+"options": [
+"Every access to S is a hit",
+"Once P is in the cache it is never evicted",
+"At the end only R and S are in the cache",
+"Every access to R evicts Q"
+],
+"answer": [
+0,
+1,
+3
+],
+"solution": [
+"16-bit address = tag 5 | line 5 | offset 6. P and S are in the same block (line 9), so S always hits and P is never evicted.",
+"Q and R both map to line 2 with different tags: each R evicts Q (and each Q evicts R).",
+"At the end the cache holds the P/S block and R → (c) is false."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 54,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2022-6597",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "WB and WT are set-associative LRU caches; WB is write-back and WT is write-through. Which statements are FALSE?",
+"options": [
+"Every block in WB and WT has a dirty bit",
+"Every write hit in WB transfers data from the cache to main memory",
+"Evicting a block from WT never transfers data from the cache to main memory",
+"A read miss in WB never evicts a dirty block"
+],
+"answer": [
+0,
+1,
+3
+],
+"solution": [
+"(a) false — WT needs no dirty bit. (b) false — WB writes memory only on eviction.",
+"(c) true — WT memory is always up to date. (d) false — the victim of a read miss can be dirty."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 25,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-3870",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "Byte-addressable memory of 2³² bytes and a 32 KB direct-mapped cache with 64-byte blocks. How many bits is the tag?",
+"nat": [
+17,
+17
+],
+"solution": [
+"Index + offset = log₂(32 K) = 15 → tag = 32 − 15 = 17."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 32,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s2-6594",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A two-level inclusive hierarchy L1, L2 (L2 larger). S1: read misses in a write-through L1 never cause write-backs of dirty lines to L2. S2: write-allocate must be used with write-through caches and no-write-allocate with write-back caches. Which is correct?",
+"options": [
+"S1 true, S2 false",
+"S1 false, S2 true",
+"Both true",
+"Both false"
+],
+"answer": 0,
+"solution": [
+"A write-through L1 never holds dirty lines, so S1 is true.",
+"Any pairing of allocate policy and write policy is possible (the usual pairing is the opposite of S2) → S2 false."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 37,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s2-9153",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A set-associative cache of 2 KB has 64-byte blocks and 32-bit byte addresses. The tag is 22 bits. What is the associativity?",
+"nat": [
+2,
+2
+],
+"solution": [
+"Offset 6, tag 22 → index 4 bits → 16 sets.",
+"Lines = 2 K / 64 = 32 → 32 / 16 = 2-way."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 29,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2020-6588",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A 1 MB direct-mapped cache has 256-byte blocks, 3 ns access time and 94 % hit rate. On a miss the first word of the block takes 20 ns to arrive and each further word 5 ns; words are 64 bits. What is the average memory access time in ns (1 decimal place)?",
+"nat": [
+13.5,
+13.5
+],
+"solution": [
+"A block has 256 / 8 = 32 words → miss penalty 20 + 31 × 5 = 175 ns.",
+"AMAT = 3 + 0.06 × 175 = 13.5 ns."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 31,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2020-6589",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A 32-bit-word computer has 16 MB of byte-addressable memory and a 64 KB, 4-way set-associative cache with 256-byte blocks. Addresses: A1 = 0x42C8A4, A2 = 0x546888, A3 = 0x6A289C, A4 = 0x5E4880. Which is TRUE?",
+"options": [
+"A1 and A4 map to different sets",
+"A2 and A3 map to the same set",
+"A3 and A4 map to the same set",
+"A1 and A3 map to the same set"
+],
+"answer": 1,
+"solution": [
+"Sets = 64 K / (4 × 256) = 64 → 6 index bits above an 8-bit offset.",
+"Sets: A1 = 8, A2 = 40, A3 = 40, A4 = 8 → only (b) is true."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 40,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2019-9213",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A fully associative cache of 16 KB has 16-byte blocks; memory is byte addressable with 32-bit addresses. How many bits are needed for the tag and the index?",
+"options": [
+"24 and 0",
+"28 and 4",
+"24 and 4",
+"28 and 0"
+],
+"answer": 3,
+"solution": [
+"Fully associative: no index. Offset 4 bits → tag 28."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 11,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2019-9254",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A single-level cache has 8-word blocks with 4-byte words, and memory runs on a 60 MHz clock. On a miss the controller takes 1 cycle to accept the address, 3 cycles to fetch all 8 words, then sends them at 1 word per cycle. For a stream of reads, what is the maximum memory bandwidth in 10⁶ bytes/s?",
+"nat": [
+160,
+160
+],
+"solution": [
+"One block = 1 + 3 + 8 = 12 cycles for 32 bytes.",
+"32 / 12 × 60 × 10⁶ = 160 × 10⁶ bytes/s."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 54,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2018-6501",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Physical address space = 2<sup>P</sup> bytes, word = 2<sup>W</sup> bytes, cache capacity = 2<sup>N</sup> bytes, block = 2<sup>M</sup> words. For a K-way set-associative cache, how long is the tag field (bits)?",
+"options": [
+"P − N − log₂K",
+"P − N + log₂K",
+"P − N − M − W − log₂K",
+"P − N − M − W + log₂K"
+],
+"answer": 1,
+"solution": [
+"Index + offset together address one way of the cache: N − log₂K bits.",
+"Tag = P − (N − log₂K) = P − N + log₂K."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 45,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8644",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "In a two-level cache hierarchy an application makes 1.4 memory accesses per instruction. The L1 miss rate is 0.1 and L2 has 7 misses per 1000 instructions. What is the L2 miss rate (two decimal places)?",
+"nat": [
+0.05,
+0.05
+],
+"solution": [
+"Per 1000 instructions: 1400 accesses, 140 reach L2, 7 miss there.",
+"L2 (local) miss rate = 7 / 140 = 0.05."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 24,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8670",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A 2-way set-associative LRU cache has 256 blocks, initially empty. Conflict misses are misses caused by blocks competing for the same set; compulsory misses are first-time accesses. The block sequence (0, 128, 256, 128, 0, 128, 256, 128, 1, 129, 257, 129, 1, 129, 257, 129) is repeated 10 times. How many conflict misses are there?",
+"nat": [
+76,
+76
+],
+"solution": [
+"128 sets; 0, 128, 256 share set 0 and 1, 129, 257 share set 1.",
+"First round: 6 compulsory + 4 conflict misses; every later round 8 conflict misses.",
+"4 + 9 × 8 = 76 (simulated)."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 50,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8676",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A cache of N words with B-word blocks has a 10-bit tag when direct mapped. How many tag bits does it have as a 16-way set-associative cache?",
+"nat": [
+14,
+14
+],
+"solution": [
+"16-way divides the number of sets by 16 = 2⁴: the index loses 4 bits and the tag gains them → 14."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 56,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8597",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "In a two-level cache, L1 and L2 access times are 1 and 8 cycles; the L2 miss penalty to main memory is 18 cycles. The L1 miss rate is twice the L2 miss rate, and the average memory access time is 2 cycles. What are the L1 and L2 miss rates?",
+"options": [
+"0.111 and 0.056",
+"0.056 and 0.111",
+"0.0892 and 0.1784",
+"0.1784 and 0.0892"
+],
+"answer": 0,
+"solution": [
+"AMAT = 1 + m1(8 + 18·m2) = 2 with m1 = 2m2 → 36m2² + 16m2 − 1 = 0.",
+"m2 = (−16 + 20)/72 = 0.056, m1 = 0.111."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 41,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8609",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "Byte-addressable memory of 2³² bytes, 32-byte blocks, and a direct-mapped cache with 512 lines. How many bits is the tag?",
+"nat": [
+18,
+18
+],
+"solution": [
+"Offset 5, index 9 → tag = 32 − 14 = 18."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 54,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-6453",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "Physical addresses are 40 bits. How many bits is the tag field of a 512 KB 8-way set-associative cache?",
+"nat": [
+24,
+24
+],
+"solution": [
+"Index + offset bits = log₂(512 K / 8) = 16, whatever the block size.",
+"Tag = 40 − 16 = 24."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 42,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2015-s2-6430",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A read takes 50 ns on a cache miss and 5 ns on a hit, and 80 % of reads hit. What is the average read access time in ns?",
+"nat": [
+14,
+14
+],
+"solution": [
+"0.8 × 5 + 0.2 × 50 = 4 + 10 = 14 ns."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 39,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2015-s3-6433",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Byte-addressable memory of 2²⁰ bytes, 16-byte blocks and a direct-mapped cache with 2¹² lines. Two consecutive bytes have addresses E201F and E2020 (hex). What are the tag and line number (hex) for E201F?",
+"options": [
+"E, 201",
+"F, 201",
+"E, E20",
+"2, 01F"
+],
+"answer": 0,
+"solution": [
+"20 bits = tag 4 | line 12 | offset 4 → E201F splits as E | 201 | F."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 33,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s1-7409",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A sequence of N block accesses contains n distinct blocks. Between two consecutive accesses to the same block there are at most k distinct other blocks. What is the miss ratio with an LRU cache of associativity A ≥ k?",
+"options": [
+"n/N",
+"1/N",
+"1/A",
+"k/n"
+],
+"answer": 0,
+"solution": [
+"With A ≥ k, a block is never evicted before it is used again, so only the n first-time (compulsory) misses happen → n/N."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 61,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-6401",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A 4-way set-associative cache of 16 KB uses 8-word blocks; a word is 32 bits and the physical address space is 4 GB. How many bits are in the TAG field?",
+"nat": [
+20,
+20
+],
+"solution": [
+"Block = 32 bytes; lines = 512; sets = 128 → 7 index bits; offset 5 bits.",
+"Tag = 32 − 12 = 20."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 38,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-6402",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "About the cache block (line) size, which statement is correct?",
+"options": [
+"A smaller block gives better spatial locality",
+"A smaller block gives a smaller tag and lower tag overhead",
+"A smaller block gives a larger tag and a lower hit time",
+"A smaller block has a lower miss penalty"
+],
+"answer": 3,
+"solution": [
+"Less data has to be brought in on a miss, so the miss penalty drops.",
+"Smaller blocks mean more lines and more tag storage; they exploit spatial locality less."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 39,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-6403",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "If a cache's associativity is doubled while its capacity and block size stay the same, which is guaranteed NOT to change?",
+"options": [
+"Width of the tag comparator",
+"Width of the set-index decoder",
+"Width of the way-selection multiplexer",
+"Width of the processor-to-memory data bus"
+],
+"answer": 3,
+"solution": [
+"Sets halve: the index loses a bit, the tag gains one, the way mux doubles. The memory data bus has nothing to do with associativity."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 40,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s3-3743",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "Access times: read hit 1 ns, read miss 5 ns, write hit 2 ns, write miss 10 ns. A run makes 100 instruction fetches, 60 operand reads and 40 operand writes, with hit ratio 0.9. What is the average memory access time in ns?",
+"nat": [
+1.68,
+1.68
+],
+"solution": [
+"Reads (160): 0.9·1 + 0.1·5 = 1.4 ns each → 224 ns. Writes (40): 0.9·2 + 0.1·10 = 2.8 ns each → 112 ns.",
+"336 / 200 = 1.68 ns."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 60,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2013-4682",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A k-way set-associative cache has v sets of k lines; the lines of set s come before those of set s + 1. Main-memory block j can go into which cache lines?",
+"options": [
+"(j mod v)·k to (j mod v)·k + (k − 1)",
+"(j mod v) to (j mod v) + (k − 1)",
+"(j mod k) to (j mod k) + (v − 1)",
+"(j mod k)·v to (j mod k)·v + (v − 1)"
+],
+"answer": 0,
+"solution": [
+"Block j belongs to set j mod v, whose k lines are numbered from (j mod v)·k."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 20,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2013-4709",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A computer has 46-bit virtual and 32-bit physical addresses with a three-level page table in which each table occupies exactly one page and PTEs are 32 bits (so pages are 8 KB). Its 1 MB, 16-way set-associative cache is virtually indexed and physically tagged, with 64-byte blocks. What is the minimum number of page colours needed so that no two synonyms map to different cache sets?",
+"options": [
+"2",
+"4",
+"8",
+"16"
+],
+"answer": 2,
+"solution": [
+"Sets = 1 MB / (16 × 64) = 1024 → index + offset = 10 + 6 = 16 bits.",
+"The page offset covers only 13 bits, so 3 index bits come from the virtual page number → 2³ = 8 colours."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 53,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2909",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A 256 KB, 4-way set-associative, write-back data cache has 32-byte blocks. Addresses are 32 bits. Each tag-directory entry holds the tag plus 2 valid bits, 1 modified bit and 1 replacement bit. How many bits does the tag field of an address have?",
+"options": [
+"11",
+"14",
+"16",
+"27"
+],
+"answer": 2,
+"solution": [
+"Lines = 256 K / 32 = 8192; sets = 8192 / 4 = 2048 → 11 index bits. Offset = 5 bits.",
+"Tag = 32 − 11 − 5 = 16."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 54,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2927",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Same cache: 256 KB, 4-way set-associative, write-back, 32-byte blocks, 32-bit addresses; each directory entry = tag + 2 valid + 1 modified + 1 replacement bit. What is the size of the cache tag directory?",
+"options": [
+"160 Kbits",
+"136 bits",
+"40 Kbits",
+"32 bits"
+],
+"answer": 0,
+"solution": [
+"Tag = 16 bits (previous question), so one entry = 16 + 4 = 20 bits.",
+"8192 lines × 20 bits = 160 Kbits."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 55,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2011-4822",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "An 8 KB direct-mapped write-back cache has 32-byte blocks; addresses are 32 bits. For each block the controller keeps 1 valid bit, 1 modified bit and the minimum number of tag bits. How much memory does this metadata need in total?",
+"options": [
+"4864 bits",
+"6144 bits",
+"6656 bits",
+"5376 bits"
+],
+"answer": 3,
+"solution": [
+"Lines = 8 K / 32 = 256 → 8 index bits; offset 5; tag = 19.",
+"(19 + 2) × 256 = 5376 bits."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 43,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2009-4966",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 4-way set-associative cache (initially empty) has 16 blocks; main memory has 256 blocks. Requests: 0, 255, 1, 4, 3, 8, 133, 159, 216, 129, 63, 8, 48, 32, 73, 92, 155. With LRU, which block is NOT in the cache at the end?",
+"options": [
+"3",
+"8",
+"129",
+"216"
+],
+"answer": 3,
+"solution": [
+"4 sets; set = block mod 4.",
+"Set 0 gets 0, 4, 8, 216, 48, 32, 92 — LRU throws out 0, 4 and 216 (8 was re-used).",
+"3, 8 and 129 are still present; 216 is not."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 29,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-6385",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For inclusion (L1 contents ⊆ L2) to hold in a two-level cache hierarchy, which are necessary?<br>I. L1 is write-through. II. L2 is write-through. III. L2 has higher associativity than L1. IV. L2 is at least as large as L1.",
+"options": [
+"IV only",
+"I and IV only",
+"I, III and IV only",
+"I, II, III and IV"
+],
+"answer": 0,
+"solution": [
+"Only size is essential: L2 must be able to hold everything L1 holds.",
+"Write policies and associativity can be anything if the controller evicts from L1 whatever leaves L2."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 35,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-6389",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A machine has a 2-way set-associative data cache of 64 KB with 16-byte blocks, 32-bit (virtual) addresses and 4 KB pages. A program runs<pre>double ARR[1024][1024];   /* 8-byte doubles, row-major */\nfor (i = 0; i < 1024; i++)\n    for (j = 0; j < 1024; j++)\n        ARR[i][j] = 0.0;</pre>ARR starts at the beginning of virtual page 0xFF000; the cache starts empty, no prefetching, and only ARR is referenced. What is the total size of the tags in the cache directory?",
+"options": [
+"32 Kbits",
+"34 Kbits",
+"64 Kbits",
+"68 Kbits"
+],
+"answer": 3,
+"solution": [
+"Lines = 64 K / 16 = 4096; sets = 2048 → 11 index bits; offset 4 → tag = 32 − 15 = 17 bits.",
+"4096 × 17 = 68 Kbits."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 71,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-6390",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Same cache and program (2-way, 64 KB, 16-byte blocks; ARR[1024][1024] of doubles set to 0 row by row). What is the cache hit ratio of the initialisation loop?",
+"options": [
+"0%",
+"25%",
+"50%",
+"75%"
+],
+"answer": 2,
+"solution": [
+"A 16-byte block holds 2 doubles: the first write to each block misses, the second hits → 50%."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 73,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-7291",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Same cache and array as above. Which element has the same cache index (set) as ARR[0][0]?",
+"options": [
+"ARR[0][4]",
+"ARR[4][0]",
+"ARR[0][5]",
+"ARR[5][0]"
+],
+"answer": 1,
+"solution": [
+"The set index is address bits 4 … 14, so addresses 2¹⁵ = 32 KB apart share a set.",
+"One row is 1024 × 8 = 8 KB, so ARR[4][0] is exactly 32 KB after ARR[0][0]."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 72,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2007-6391",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 4-way set-associative cache has 128 lines of 64 words each. The CPU makes 20-bit word addresses. How many bits are in the TAG, SET and WORD fields?",
+"options": [
+"9, 6, 5",
+"7, 7, 6",
+"7, 5, 8",
+"9, 5, 6"
+],
+"answer": 3,
+"solution": [
+"Sets = 128 / 4 = 32 → 5 bits; word = 6 bits; tag = 20 − 11 = 9."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 10,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2007-6396",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Byte-addressable memory of 2¹⁶ bytes; a direct-mapped data cache of 32 lines × 64 bytes, initially empty. A 50 × 50 array of bytes starts at address 1100H and the whole array is read twice (nothing else touches the cache in between). How many data-cache misses happen in total?",
+"options": [
+"40",
+"50",
+"56",
+"59"
+],
+"answer": 2,
+"solution": [
+"The array occupies bytes 1100H … 1100H + 2499 = memory blocks 68 … 107 (40 blocks) → 40 misses on the first pass.",
+"Blocks map to line (block mod 32): 100 … 107 land on lines 4 … 11 and push out 68 … 75.",
+"Second pass: 68 … 75 miss again (8) and then 100 … 107 miss again (8). Total 40 + 16 = 56."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 80,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2007-6397",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Same machine and array as above (direct-mapped, 32 lines × 64 bytes, 50 × 50 bytes from 1100H, read twice). Which cache lines get new blocks during the second pass?",
+"options": [
+"Lines 4 to 11",
+"Lines 4 to 12",
+"Lines 0 to 7",
+"Lines 0 to 8"
+],
+"answer": 0,
+"solution": [
+"Only blocks 68 … 75 and 100 … 107 are reloaded in the second pass; both groups map to lines 4 … 11."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 81,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2006-6407",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A cache has 64-byte blocks. Main memory has k banks, each c bytes wide; consecutive c-byte chunks go to consecutive banks (wrapping round). All k banks can be read in parallel, but two reads of the same bank are serialised. Each round of parallel access first decodes the bank numbers, taking k/2 ns, and one bank access takes 80 ns. With c = 2 and k = 24, how long does it take to fetch the cache block that starts at address 0?",
+"options": [
+"92 ns",
+"104 ns",
+"172 ns",
+"184 ns"
+],
+"answer": 3,
+"solution": [
+"One round brings 24 × 2 = 48 bytes, so a 64-byte block needs 2 rounds.",
+"Each round = 24/2 + 80 = 92 ns → 184 ns."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 41,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2006-6409",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Two caches of 32 KB with 32-byte blocks and 32-bit addresses: one 2-way set associative, one direct mapped. A 2-to-1 multiplexer takes 0.6 ns and a k-bit comparator k/10 ns. h1 is the hit latency of the set-associative cache. What is h1?",
+"options": [
+"2.4 ns",
+"2.3 ns",
+"1.8 ns",
+"1.7 ns"
+],
+"answer": 0,
+"solution": [
+"2-way: 1024 lines / 2 = 512 sets → 9 index bits, 5 offset bits → tag 18 bits.",
+"Compare 18 bits (1.8 ns), then choose the way with the 2-to-1 mux (0.6 ns) → 2.4 ns."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 74,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2006-6411",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A CPU has a 32 KB direct-mapped cache with 128-byte blocks. A is a 512 × 512 array of 8-byte elements (row-major). Two loops:<pre>P1: for (i = 0; i < 512; i++)\n      for (j = 0; j < 512; j++)\n        x += A[i][j];\n\nP2: for (i = 0; i < 512; i++)\n      for (j = 0; j < 512; j++)\n        x += A[j][i];</pre>Each starts with A not in the cache (i, j, x in registers). M1 and M2 are their miss counts. What is M1?",
+"options": [
+"0",
+"2048",
+"16384",
+"262144"
+],
+"answer": 2,
+"solution": [
+"P1 walks the array in memory order. A block holds 128 / 8 = 16 elements, so only the first element of each block misses.",
+"M1 = 512 × 512 / 16 = 16384."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 80,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2006-6412",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Same cache, array and loops P1 (A[i][j]) and P2 (A[j][i]) as above. What is M1 / M2?",
+"options": [
+"0",
+"1/16",
+"1/8",
+"16"
+],
+"answer": 1,
+"solution": [
+"P2 jumps a whole row (4 KB) each step, and 512 rows map onto only 8 different lines per column chunk, so every access misses: M2 = 262144.",
+"M1 / M2 = 16384 / 262144 = 1/16."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 81,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2005-6416",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 32 KB direct-mapped cache has 32-byte blocks and the CPU produces 32-bit addresses. How many bits are needed for the cache index and for the tag?",
+"options": [
+"10, 17",
+"10, 22",
+"15, 17",
+"5, 17"
+],
+"answer": 0,
+"solution": [
+"Lines = 32 K / 32 = 1024 → 10 index bits; offset 5 bits.",
+"Tag = 32 − 10 − 5 = 17."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 67,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2004-7472",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A small 2-way set-associative cache has 4 blocks and uses LRU. How many misses does the block-address sequence 8, 12, 0, 12, 8 cause?",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 2,
+"solution": [
+"2 sets; 8, 12, 0 are all even → all in set 0.",
+"8 miss, 12 miss, 0 miss (evicts 8), 12 hit, 8 miss → 4 misses."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 65,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2001-6423",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Several words are put into one cache block to",
+"options": [
+"exploit temporal locality",
+"exploit spatial locality",
+"reduce the miss penalty",
+"none of these"
+],
+"answer": 1,
+"solution": [
+"A multi-word block brings the neighbours of the word that was asked for — useful because programs soon use nearby addresses (spatial locality)."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 7,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gatecs-1999-6470",
+"exam": "GATE CS",
+"label": "GATE CS 1999",
+"year": 1999,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Main memory has 2cm blocks and the cache has 2c blocks. With 2-way set-associative mapping, block k of main memory maps to which set?",
+"options": [
+"(k mod m)",
+"(k mod c)",
+"(k mod 2c)",
+"(k mod 2cm)"
+],
+"answer": 1,
+"solution": [
+"2c blocks in sets of 2 → c sets, so block k goes to set k mod c."
+],
+"src": "gfg:gate-cs-1999",
+"qno": 22,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gateit-2008-6467",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 4-way set-associative cache: 1 MB of main memory, 1-byte words, 128-word blocks, 8 KB cache. How many bits are in the TAG, SET and WORD fields?",
+"options": [
+"7, 6, 7",
+"8, 5, 7",
+"8, 6, 6",
+"9, 4, 7"
+],
+"answer": 3,
+"solution": [
+"Lines = 8 K / 128 = 64; sets = 16 → 4 bits; word = 7 bits; tag = 20 − 11 = 9."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 77,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gateit-2008-6468",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Same cache (1 MB memory, 1-byte words, 128-word blocks, 8 KB, 4-way). When the CPU reads location 0C795H, what is in the TAG field of the cache line used?",
+"options": [
+"000011000",
+"110001111",
+"00011000",
+"110010101"
+],
+"answer": 0,
+"solution": [
+"0C795H = 0000 1100 0111 1001 0101; the tag is the top 9 bits: 000011000."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 78,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gateit-2007-8220",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A direct-mapped cache has 8 blocks (0–7). Requests: 3, 5, 2, 8, 0, 63, 9, 16, 20, 17, 25, 18, 30, 24, 2, 63, 5, 82, 17, 24. Which block is NOT in the cache at the end?",
+"options": [
+"3",
+"18",
+"20",
+"30"
+],
+"answer": 1,
+"solution": [
+"Line = block mod 8. Line 2 ends with 82 (18 → 2 → 82), so 18 is gone.",
+"3 (line 3), 20 (line 4) and 30 (line 6) are never replaced afterwards."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 37,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gateit-2006-6458",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A cache line is 64 bytes. Main memory has 32 ns latency and 1 GB/s bandwidth. How long does it take to fetch a whole line?",
+"options": [
+"32 ns",
+"64 ns",
+"96 ns",
+"128 ns"
+],
+"answer": 2,
+"solution": [
+"Transfer = 64 bytes / 10⁹ B/s = 64 ns, plus 32 ns latency = 96 ns."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 42,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+},
+{
+"id": "gateit-2005-3771",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 2-way set-associative cache has 4 sets (8 blocks); main memory has 128 blocks. Starting with none of the job's blocks cached, the references are 0 5 3 9 7 0 16 55 with LRU. Which blocks are in the cache at the end?",
+"options": [
+"0 3 5 7 16 55",
+"0 3 5 7 9 16 55",
+"0 5 7 9 16 55",
+"3 5 7 9 16 55"
+],
+"answer": 2,
+"solution": [
+"Set = block mod 4: set 0 {0, 16}, set 1 {5, 9}, set 3 {3, 7} → 55 (set 3) evicts 3, the LRU one.",
+"Final: 0 5 7 9 16 55."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 61,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gateit-2004-3765",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A fully associative cache has 8 blocks (numbered 0–7). Requests: 4, 3, 25, 8, 19, 6, 25, 8, 16, 35, 45, 22, 8, 3, 16, 25, 7. With LRU, which cache block holds memory block 7 at the end?",
+"options": [
+"4",
+"5",
+"6",
+"7"
+],
+"answer": 1,
+"solution": [
+"Fill blocks 0–7 in order: 4 3 25 8 19 6 16 35 (25 and 8 were hits).",
+"45 replaces 4 (block 0), 22 replaces 3 (block 1), 8 hits, 3 replaces 19 (block 4), 16 hits, 25 hits, 7 replaces 6 → block 5."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 48,
+"verified": "address split / hit-miss sequence simulated in python; compared with the GATE key"
+},
+{
+"id": "gateit-2004-6437",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "coa",
+"topic": "cache-memory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Access times: L1 1 ns, L2 10 ns, main memory 500 ns; L1 and L2 hit rates 0.8 and 0.9. Ignoring search time within the caches, what is the average access time?",
+"options": [
+"13.0 ns",
+"12.8 ns",
+"12.6 ns",
+"12.4 ns"
+],
+"answer": 2,
+"solution": [
+"0.8 × 1 + 0.2 × 0.9 × 10 + 0.2 × 0.1 × 500 = 0.8 + 1.8 + 10 = 12.6 ns."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 12,
+"verified": "reasoned from cache organisation rules; compared with the GATE key"
+}
+]

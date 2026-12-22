@@ -1,0 +1,652 @@
+[
+{
+"id": "gatecs-2026-s2-215638",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S1: with a non-vectored interrupt mechanism it usually takes longer to start the interrupt service routine than with a vectored one. S2: in a daisy-chain interrupt mechanism the CPU polls every input device to find the source. Which is correct?",
+"options": [
+"Both true",
+"Both false",
+"S1 true, S2 false",
+"S1 false, S2 true"
+],
+"answer": 2,
+"solution": [
+"S1: without a vector the CPU must first find the source (polling or a fixed address + software checks) → slower. True.",
+"S2: in a daisy chain the acknowledge signal passes device to device in hardware; the CPU does not poll. False."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s1-78674",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is FALSE?",
+"options": [
+"In cycle-stealing DMA one word moves between the device and memory in each stolen cycle",
+"For bulk transfers, burst-mode DMA has higher throughput than cycle stealing",
+"Programmed I/O gives better CPU utilisation than interrupt-driven I/O",
+"The CPU starts an ISR faster with vectored than with non-vectored interrupts"
+],
+"answer": 2,
+"solution": [
+"Programmed I/O keeps the CPU busy-waiting, so its CPU utilisation is worse, not better."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 55,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s2-13972",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 4 MHz processor; a DMA controller moves 8 bytes per cycle from a device to memory by cycle stealing at regular intervals, using 1 % of the processor cycles. What is the data rate in bits per second?",
+"options": [
+"2560000",
+"256000",
+"3200",
+"32000"
+],
+"answer": 0,
+"solution": [
+"0.01 × 4 × 10⁶ = 40000 cycles/s × 64 bits = 2,560,000 bits/s."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 3,
+"verified": "computed in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2023-12043",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A keyboard is used at 1 keystroke per second. With polling, the system checks every 10 ms, each poll costs 100 µs, and a detected key costs another 200 µs to process; T1 is the fraction of a second spent on this. With interrupts, each keystroke costs 1 ms in total; T2 is that fraction. What is T1/T2 (one decimal place)?",
+"nat": [
+10.2,
+10.2
+],
+"solution": [
+"Polling: 100 polls × 100 µs + 200 µs = 10.2 ms per second → T1 = 0.0102.",
+"Interrupts: T2 = 0.001. T1/T2 = 10.2."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 33,
+"verified": "computed in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2022-6595",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which gives the highest throughput for moving bulk data from a hard disk to main memory?",
+"options": [
+"DMA-based transfer",
+"Interrupt-driven transfer",
+"Polling-based transfer",
+"Programmed I/O"
+],
+"answer": 0,
+"solution": [
+"DMA moves whole blocks without the CPU copying each word."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 17,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s2-9154",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A DMA module moves one 8-bit character per CPU cycle from a device to memory by cycle stealing at regular intervals. The processor runs at 2 MHz and 0.5 % of its cycles are used for DMA. What is the device's data rate in bits per second?",
+"options": [
+"80000",
+"10000",
+"8000",
+"1000"
+],
+"answer": 0,
+"solution": [
+"0.005 × 2 × 10⁶ = 10⁴ stolen cycles per second, 8 bits each → 80000 bits/s."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 30,
+"verified": "computed in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s2-9159",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "On a little-endian computer the value of a 2-byte unsigned integer is 255 more than the value of the same two bytes read on a big-endian computer. Which values (as read on the little-endian computer) are possible?",
+"options": [
+"0x6665",
+"0x0001",
+"0x4243",
+"0x0100"
+],
+"answer": [
+0,
+3
+],
+"solution": [
+"Swapping the bytes of 0xHHLL gives 0xLLHH; the difference is 255 × (HH − LL), so HH − LL = 1.",
+"0x6665 (66 − 65 = 1) and 0x0100 (01 − 00 = 1) work; 0x0001 and 0x4243 give −1."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 54,
+"verified": "every option checked by swapping bytes in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2020-9157",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which statements are TRUE?<br>I. Daisy chaining assigns priorities for servicing interrupts.<br>II. With a vectored interrupt the CPU polls to find the source.<br>III. In polling the CPU periodically checks status bits to see if a device needs attention.<br>IV. During DMA, the CPU and the DMA controller can both be bus masters at the same time.",
+"options": [
+"I and II only",
+"I and IV only",
+"I and III only",
+"III only"
+],
+"answer": 2,
+"solution": [
+"I true (position in the chain = priority). II false (the vector identifies the source). III true. IV false (only one bus master at a time)."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 13,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2018-6498",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A 32-bit-wide, 1 GB main memory is built from 256M × 4-bit DRAM chips; each chip has 2¹⁴ rows. One refresh operation takes 50 ns and the refresh period is 2 ms. What percentage of the time (nearest integer) is left for reads and writes?",
+"nat": [
+59,
+59
+],
+"solution": [
+"Refreshing all 2¹⁴ rows takes 2¹⁴ × 50 ns = 0.8192 ms of every 2 ms (chips refresh in parallel).",
+"Free time = 1 − 0.8192/2 = 59.04 % → 59."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 15,
+"verified": "computed in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s1-6447",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A processor supports at most 4 GB of word-addressable memory, with 2-byte words. At least how many bits must its address bus have?",
+"nat": [
+31,
+31
+],
+"solution": [
+"4 GB / 2 B = 2³¹ words → 31 address bits."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 19,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s1-6448",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "The data-count register of a DMA controller is 16 bits. A 29,154 KB file is moved from disk to byte-addressable main memory. At least how many times must the DMA controller take the bus from the processor?",
+"nat": [
+456,
+456
+],
+"solution": [
+"One grant moves at most 2¹⁶ bytes = 64 KB.",
+"⌈29154 / 64⌉ = ⌈455.5⌉ = 456."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 41,
+"verified": "computed in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-6404",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "8 memory modules share a one-word system bus. A write keeps the bus busy for 100 ns (data, address, control); during those 100 ns and for 500 ns after, the addressed module completes its cycle. Modules can work in parallel, but only one request can use the bus at a time. At most how many one-word stores can be started in 1 ms?",
+"options": [
+"1000",
+"10000",
+"100000",
+"100"
+],
+"answer": 1,
+"solution": [
+"With 8 modules the 600 ns module cycles overlap, so the bus (100 ns per request) is the bottleneck.",
+"1 ms / 100 ns = 10000 stores."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 41,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2013-4690",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Micro-operations:<pre>MBR ← PC\nMAR ← X\nPC  ← Y\nMemory ← MBR</pre>Which operation could this sequence be?",
+"options": [
+"Instruction fetch",
+"Operand fetch",
+"Conditional branch",
+"Starting an interrupt service"
+],
+"answer": 3,
+"solution": [
+"The old PC is saved into memory at address X (e.g. the stack), and PC gets Y (the ISR address) — exactly what happens when an interrupt is accepted."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 28,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2013-4702",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A RAM chip holds 1024 words of 8 bits (1K × 8). How many 2 × 4 decoders with an enable line are needed to build a 16K × 16 RAM from such chips?",
+"options": [
+"4",
+"5",
+"6",
+"7"
+],
+"answer": 1,
+"solution": [
+"16K × 16 needs 16 rows of chips (2 chips side by side per row), so 16 chip-select lines → a 4-to-16 decoder.",
+"A 4-to-16 decoder from 2 × 4 decoders: one decoder enables four others → 5."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 46,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2010-4850",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 4 MB main memory is built from 1M × 1-bit DRAM chips. Each chip has 1K rows of 1K cells, and one refresh operation takes 100 ns. How long does it take to refresh every cell of the memory once?",
+"options": [
+"100 ns",
+"100 × 2¹⁰ ns",
+"100 × 2²⁰ ns",
+"3200 × 2²⁰ ns"
+],
+"answer": 1,
+"solution": [
+"A refresh operation refreshes one whole row, and all 32 chips refresh in parallel.",
+"1K rows × 100 ns = 100 × 2¹⁰ ns."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 7,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2009-4954",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "How many 32K × 1 RAM chips are needed for a memory of 256 K bytes?",
+"options": [
+"8",
+"32",
+"64",
+"128"
+],
+"answer": 2,
+"solution": [
+"256 K × 8 bits / (32 K × 1 bit) = 64 chips."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 7,
+"verified": "computed in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-4073",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement about synchronous and asynchronous I/O is NOT true?",
+"options": [
+"An ISR is invoked on completion of I/O in synchronous I/O but not in asynchronous I/O",
+"In both, an ISR is invoked after the I/O completes",
+"A process doing synchronous I/O waits for completion; one doing asynchronous I/O does not",
+"In synchronous I/O, the waiting process is woken up by the ISR run after the I/O completes"
+],
+"answer": 0,
+"solution": [
+"The device raises a completion interrupt in both cases; the difference is only whether the process waits. So (a) is false."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 64,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-6384",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which must be true for an RFE (return from exception) instruction on a general-purpose processor?<br>I. It must be a trap instruction. II. It must be a privileged instruction. III. No exception may occur while it executes.",
+"options": [
+"I only",
+"II only",
+"I and II only",
+"I, II and III"
+],
+"answer": 3,
+"solution": [
+"The GATE key is (d): RFE switches back to user mode, so it is privileged and trap-like, and an exception in the middle of it would leave the saved state inconsistent."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 34,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2005-2632",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "User programs are normally kept from doing I/O directly. With explicit I/O instructions this is done by making them privileged. For a CPU with memory-mapped I/O (no I/O instructions), which is true?",
+"options": [
+"Protection is ensured by operating-system routines",
+"Protection is ensured by a hardware trap",
+"Protection is ensured during system configuration",
+"Protection is not possible"
+],
+"answer": 0,
+"solution": [
+"Device registers are ordinary addresses; the OS simply never maps them into a user process's address space (memory protection), so only OS routines can touch them."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 20,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2005-4077",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A disk has 16 surfaces, 512 tracks per surface, 512 sectors per track, 1 KB per sector and spins at 3000 rpm. It works in cycle-stealing mode: when a byte is ready it goes to memory; for writing, the interface reads a 4-byte word from memory per DMA cycle. The memory cycle is 40 ns. What is the largest percentage of time the CPU is blocked during DMA?",
+"options": [
+"10",
+"25",
+"40",
+"50"
+],
+"answer": 1,
+"solution": [
+"One rotation (20 ms) passes 512 KB → about 38 ns per byte, so a 4-byte word every ≈ 153 ns (≈ 4 memory cycles).",
+"One 40-ns cycle is stolen per 4 cycles → 25 %."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 70,
+"verified": "computed in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2001-7512",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A processor has no stack-pointer register. Which is true?",
+"options": [
+"It cannot have a subroutine-call instruction",
+"It can have subroutine calls but not nested ones",
+"Nested subroutine calls are possible, but interrupts are not",
+"All sequences of subroutine calls and interrupts are possible"
+],
+"answer": 0,
+"solution": [
+"The GATE key is (a): without a stack pointer there is no place the hardware can push the return address, so no call instruction can be provided.",
+"(A call could store the return address in a fixed register, but that is not what the key accepts.)"
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 10,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-2001-7513",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A processor needs a software interrupt to",
+"options": [
+"test its interrupt system",
+"implement co-routines",
+"obtain system services that need privileged instructions",
+"return from a subroutine"
+],
+"answer": 2,
+"solution": [
+"A software interrupt (trap) switches to kernel mode so the OS can do privileged work for the program — that is how system calls are made."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 12,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gatecs-1996-6483",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Relative addressing is most useful for writing",
+"options": [
+"co-routines",
+"position-independent code",
+"shareable code",
+"interrupt handlers"
+],
+"answer": 1,
+"solution": [
+"PC-relative addresses stay correct wherever the code is loaded."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 16,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gateit-2006-4134",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which DMA mode and interrupt mechanism together give the highest I/O bandwidth?",
+"options": [
+"Transparent DMA and polling",
+"Cycle stealing and vectored interrupts",
+"Block transfer and vectored interrupts",
+"Block transfer and polling"
+],
+"answer": 2,
+"solution": [
+"Block (burst) transfer keeps the bus for a whole block, and vectored interrupts reach the handler fastest."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 8,
+"verified": "reasoned from memory / I/O organisation; compared with the GATE key"
+},
+{
+"id": "gateit-2005-6442",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "coa",
+"topic": "memory-io-interrupts-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A DRAM has a 64 ns memory cycle. It must be refreshed 100 times per millisecond and each refresh takes 100 ns. What percentage of the time is spent refreshing?",
+"options": [
+"10",
+"6.4",
+"1",
+"0.64"
+],
+"answer": 2,
+"solution": [
+"100 × 100 ns = 10 µs of every 1 ms = 1 %."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 9,
+"verified": "computed in python; compared with the GATE key"
+}
+]
