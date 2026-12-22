@@ -170,5 +170,6 @@ Work on `main`, one commit per finished page, never rewrite history or force-pus
   "(GATE 20xx | MCQ)" tag inside another year's quiz are mislabelled — skipped (practice/tools/skipped.txt).
   Later in run 3: General Aptitude (ga/ 3 topics, 181), Engineering + Discrete Maths (maths/ 7 topics, ~320), C programming
   (prog/c-programming, 64) → bank 1818 PYQs / 121 topics. Mocks still blocked by COA, CD, TOC (and a few 2-mark gaps):
-  those subjects have topic pages already → add their remaining PYQs to cs/data/pyq/<s>/<slug>.js (P4).
+  CD and COA have NO topic pages (cs/cd, cs/coa only have index.html) → their PYQs go into practice/bank/cd|coa/ as
+  question-only topics; TOC got question-only topics decidability + grammars-cfl. End of run 3: 1920 PYQs / 123 topics.
   Verification scratch scripts live in /private/tmp/pyqcn (not kept); numpy is available via "gate notes/youtube/.venv/bin/python".
