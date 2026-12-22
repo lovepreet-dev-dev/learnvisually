@@ -18,6 +18,5 @@ for it in new:
     if it["q"] in have:
         sys.exit("duplicate: " + it["q"][:60])
 items += new
-items.sort(key=lambda it: (-(it.get("year") or 0), it.get("label", "")))
 open(f, "w").write(head + "[\n" + ",\n".join(" " + json.dumps(it, ensure_ascii=False, separators=sep) for it in items) + "\n]" + tail)
 print(f"{f}: +{len(new)} → {len(items)}")

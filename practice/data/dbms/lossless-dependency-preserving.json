@@ -167,6 +167,34 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2005-5064",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "r is an instance of R(A, B, C, D). Let r<sub>1</sub> = π<sub>A,B,C</sub>(r), r<sub>2</sub> = π<sub>A,D</sub>(r) and s = r<sub>1</sub> ⋈ r<sub>2</sub> (natural join). The decomposition of r into r<sub>1</sub>, r<sub>2</sub> is lossy. Which is TRUE?",
+"options": [
+"s ⊂ r",
+"r ∪ s = r",
+"r ⊂ s",
+"r ⋈ s = s"
+],
+"answer": 2,
+"solution": [
+"Joining projections always gives back every tuple of r, so r ⊆ s.",
+"'Lossy' means extra (spurious) tuples appear, so s has more: r ⊂ s.",
+"Example: r = {(1,10,100,1000), (1,20,200,1000), (1,20,200,1001)} gives s with 4 tuples, including the spurious (1,10,100,1001)."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 30,
+"verified": "lossy join example computed with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
 "id": "gatecs-2002-5070",
 "exam": "GATE CS",
 "label": "GATE CS 2002",
