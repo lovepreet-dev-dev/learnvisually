@@ -852,6 +852,31 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
 },
 {
+"id": "gatecs-2017-s1-8684",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "prog",
+"topic": "c-programming",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "What does this program print?<pre>int total(int v) {\n    static int count = 0;\n    while (v) { count += v &amp; 1; v &gt;&gt;= 1; }\n    return count;\n}\nvoid main() {\n    static int x = 0;\n    int i = 5;\n    for (; i &gt; 0; i--) x = x + total(i);\n    printf(&quot;%d\\n&quot;, x);\n}</pre>",
+"nat": [
+23,
+23
+],
+"solution": [
+"count is static, so it keeps adding the 1-bits of 5, 4, 3, 2, 1 (2, 1, 2, 1, 1).",
+"total returns the running count: 2, 3, 5, 6, 7.",
+"x = 2 + 3 + 5 + 6 + 7 = 23."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 64,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
+},
+{
 "id": "gatecs-2017-s2-3701",
 "exam": "GATE CS",
 "label": "GATE CS 2017 Set 2",
@@ -878,6 +903,58 @@
 "src": "gfg:gate-cs-2017-set-2-gq",
 "qno": 35,
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8594",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "x, y, q, r are unsigned int. This fragment should divide x by y by repeated subtraction:<pre>while (r &gt;= y) {\n    r = r - y;\n    q = q + 1;\n}</pre>Which condition, true before the fragment, guarantees that the loop terminates with x == y*q + r?",
+"options": [
+"(q == r) &amp;&amp; (r == 0)",
+"(x &gt; 0) &amp;&amp; (r == x) &amp;&amp; (y &gt; 0)",
+"(q == 0) &amp;&amp; (r == x) &amp;&amp; (y &gt; 0)",
+"(q == 0) &amp;&amp; (y &gt; 0)"
+],
+"answer": 2,
+"solution": [
+"The loop keeps y*q + r unchanged (r drops by y, q rises by 1), so it must already equal x at the start: q = 0 and r = x works.",
+"y &gt; 0 is needed to terminate (y = 0 loops forever when r ≥ 0).",
+"A has no y &gt; 0; B leaves q arbitrary; D leaves r arbitrary — all checked by brute force on small values."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 38,
+"verified": "all small x, y, q, r tried with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8598",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "prog",
+"topic": "c-programming",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "What does this program print?<pre>int m = 10;\nint n, n1;\nn = ++m;\nn1 = m++;\nn--;\n--n1;\nn -= n1;\nprintf(&quot;%d&quot;, n);</pre>",
+"nat": [
+0,
+0
+],
+"solution": [
+"n = ++m: m = 11, n = 11. n1 = m++: n1 = 11, m = 12.",
+"n-- → 10, --n1 → 10, n -= n1 → 0."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 42,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
 },
 {
 "id": "gatecs-2017-s2-8608",
@@ -1002,6 +1079,33 @@
 "src": "gfg:gate-cs-2016-set-1-gq",
 "qno": 22,
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s1-4419",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does this program print?<pre>static int d = 1;\nvoid count(int n) {\n    printf(&quot;%d &quot;, n);\n    printf(&quot;%d &quot;, d);\n    d++;\n    if (n &gt; 1) count(n - 1);\n    printf(&quot;%d &quot;, d);\n}\nint main() { count(3); }</pre>",
+"options": [
+"3 1 2 2 1 3 4 4 4",
+"3 1 2 1 1 1 2 2 2",
+"3 1 2 2 1 3 4",
+"3 1 2 1 1 1 2"
+],
+"answer": 0,
+"solution": [
+"On the way down each call prints n and the shared d, then increments d: 3 1, 2 2, 1 3 (d becomes 4).",
+"On the way back each of the three calls prints d, now 4: 4 4 4."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 45,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
 },
 {
 "id": "gatecs-2016-s1-7258",
@@ -1858,6 +1962,34 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
 },
 {
+"id": "gatecs-2007-3978",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does this print?<pre>int f(int n) {\n    static int r = 0;\n    if (n &lt;= 0) return 1;\n    if (n &gt; 3) {\n        r = n;\n        return f(n - 2) + 2;\n    }\n    return f(n - 1) + r;\n}\nint main() { printf(&quot;%d&quot;, f(5)); }</pre>",
+"options": [
+"5",
+"7",
+"9",
+"18"
+],
+"answer": 3,
+"solution": [
+"f(5) sets r = 5 (static) and returns f(3) + 2.",
+"f(3) = f(2) + 5, f(2) = f(1) + 5, f(1) = f(0) + 5, f(0) = 1.",
+"f(5) = 1 + 5 + 5 + 5 + 2 = 18."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 85,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
+},
+{
 "id": "gatecs-2005-3693",
 "exam": "GATE CS",
 "label": "GATE CS 2005",
@@ -1886,6 +2018,33 @@
 "verified": "read by the right-left rule; clang accepts it as a pointer (sizeof f = 8) — compared with the GATE key"
 },
 {
+"id": "gatecs-2005-3900",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does this program print?<pre>void foo(int n, int sum) {\n    int k = 0, j = 0;\n    if (n == 0) return;\n    k = n % 10; j = n / 10;\n    sum = sum + k;\n    foo(j, sum);\n    printf(&quot;%d,&quot;, k);\n}\nint main() {\n    int a = 2048, sum = 0;\n    foo(a, sum);\n    printf(&quot;%d\\n&quot;, sum);\n}</pre>",
+"options": [
+"8, 4, 0, 2, 14",
+"8, 4, 0, 2, 0",
+"2, 0, 4, 8, 14",
+"2, 0, 4, 8, 0"
+],
+"answer": 3,
+"solution": [
+"foo prints the last digit after the recursive call, so the digits come out most-significant first: 2, 0, 4, 8.",
+"sum is passed by value; main's sum stays 0."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 31,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
+},
+{
 "id": "gatecs-2004-3902",
 "exam": "GATE CS",
 "label": "GATE CS 2004",
@@ -1912,6 +2071,33 @@
 "src": "gfg:gate-cs-2004-gq",
 "qno": 2,
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
+},
+{
+"id": "gatecs-2000-3903",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is j at the end?<pre>int incr(int i) {\n    static int count = 0;\n    count = count + i;\n    return count;\n}\nmain() {\n    int i, j;\n    for (i = 0; i &lt;= 4; i++) j = incr(i);\n}</pre>",
+"options": [
+"10",
+"4",
+"6",
+"7"
+],
+"answer": 0,
+"solution": [
+"count is static, so it accumulates 0 + 1 + 2 + 3 + 4.",
+"The last call returns 10."
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 43,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
 },
 {
 "id": "gatecs-2000-7587",
@@ -2073,6 +2259,33 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
 },
 {
+"id": "gateit-2005-3910",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does this print?<pre>int f(int n, int k) {\n    if (n == 0) return 0;\n    else if (n % 2) return f(n / 2, 2 * k) + k;\n    else return f(n / 2, 2 * k) - k;\n}\nint main() { printf(&quot;%d&quot;, f(20, 1)); }</pre>",
+"options": [
+"5",
+"8",
+"9",
+"20"
+],
+"answer": 2,
+"solution": [
+"20 = 10100₂; bit i adds +2ⁱ if it is 1 and −2ⁱ if it is 0.",
+"Bits from the right: 0, 0, 1, 0, 1 → −1 − 2 + 4 − 8 + 16 = 9."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 57,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
+},
+{
 "id": "gateit-2005-7821",
 "exam": "GATE IT",
 "label": "GATE IT 2005",
@@ -2099,6 +2312,33 @@
 "src": "gfg:gate-it-2005-gq",
 "qno": 53,
 "verified": "checked with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gateit-2004-3909",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does this program print?<pre>int funcf(int x);\nint funcg(int y);\nmain() {\n    int x = 5, y = 10, count;\n    for (count = 1; count &lt;= 2; ++count) {\n        y += funcf(x) + funcg(x);\n        printf(&quot;%d &quot;, y);\n    }\n}\nfuncf(int x) { int y; y = funcg(x); return y; }\nfuncg(int x) { static int y = 10; y += 1; return y + x; }</pre>",
+"options": [
+"43 80",
+"42 74",
+"33 37",
+"32 32"
+],
+"answer": 0,
+"solution": [
+"funcg's static y goes 11, 12, 13, 14 over the four calls, returning 16, 17, 18, 19.",
+"Round 1: y = 10 + 16 + 17 = 43; round 2: y = 43 + 18 + 19 = 80."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 60,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
 },
 {
 "id": "gateit-2004-7720",
