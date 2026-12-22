@@ -463,33 +463,6 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
-"id": "gatecs-2008-7292",
-"exam": "GATE CS",
-"label": "GATE CS 2008",
-"year": 2008,
-"set": null,
-"subject": "algo",
-"topic": "recurrences-master-theorem",
-"type": "MCQ",
-"marks": null,
-"negative": null,
-"q": "<pre>int f1(int n) {\n  if (n == 0 || n == 1) return n;\n  return 2*f1(n-1) + 3*f1(n-2);\n}\nint f2(int n) {\n  int i; int X[N], Y[N], Z[N];\n  X[0] = Y[0] = Z[0] = 0; X[1] = 1; Y[1] = 2; Z[1] = 3;\n  for (i = 2; i &lt;= n; i++) {\n    X[i] = Y[i-1] + Z[i-2]; Y[i] = 2*X[i]; Z[i] = 3*X[i];\n  }\n  return X[n];\n}</pre>What are the running times of f1(n) and f2(n)?",
-"options": [
-"Θ(n) and Θ(n)",
-"Θ(2ⁿ) and Θ(n)",
-"Θ(n) and Θ(2ⁿ)",
-"Θ(2ⁿ) and Θ(2ⁿ)"
-],
-"answer": 1,
-"solution": [
-"f1 calls itself twice: T(n) = T(n − 1) + T(n − 2) + c — Fibonacci-like, exponential (Θ(φⁿ), and the option list writes this as Θ(2ⁿ)).",
-"f2 fills arrays with one loop of n − 1 passes → Θ(n). Same values, very different cost: that is the idea behind dynamic programming."
-],
-"src": "gfg:gate-cs-2008-gq",
-"qno": 74,
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
-},
-{
 "id": "gatecs-2007-7362",
 "exam": "GATE CS",
 "label": "GATE CS 2007",

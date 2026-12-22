@@ -1459,5 +1459,481 @@
 "also": [
 "ds/tree-terminology"
 ]
+},
+{
+"id": "gatecs-2013-4699",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "p is 5 before the call f(p, p). The first parameter is passed by reference, the second by value. What does it return?<pre>int f(int &amp;x, int c) {\n    c = c - 1;\n    if (c == 0) return 1;\n    x = x + 1;\n    return f(x, c) * x;\n}</pre>",
+"options": [
+"3024",
+"6561",
+"55440",
+"161051"
+],
+"answer": 1,
+"solution": [
+"x is incremented 4 times (to 9) before the multiplications happen; every multiplication reads the final x = 9.",
+"Result 9⁴ = 6561."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 42,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2890",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What is the output?<pre>char inchar = &#x27;A&#x27;;\nswitch (inchar) {\ncase &#x27;A&#x27;: printf(&quot;choice A \\n&quot;);\ncase &#x27;B&#x27;: printf(&quot;choice B &quot;);\ncase &#x27;C&#x27;:\ncase &#x27;D&#x27;:\ncase &#x27;E&#x27;:\ndefault:  printf(&quot;No Choice&quot;);\n}</pre>",
+"options": [
+"No choice",
+"Choice A",
+"Choice A / Choice B No choice",
+"No output (the program is erroneous)"
+],
+"answer": 2,
+"solution": [
+"No break statements: execution falls through from case 'A' to the end → choice A, choice B, No Choice."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 3,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2922",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What is printed?<pre>int a, b, c = 0;\nvoid prtFun(void);\nint main()\n{\n    static int a = 1;   /* line 1 */\n    prtFun();\n    a += 1;\n    prtFun();\n    printf(&quot;\\n %d %d &quot;, a, b);\n}\nvoid prtFun(void)\n{\n    static int a = 2;   /* line 2 */\n    int b = 1;\n    a += ++b;\n    printf(&quot;\\n %d %d &quot;, a, b);\n}</pre>",
+"options": [
+"3 1 / 4 1 / 4 2",
+"4 2 / 6 1 / 6 1",
+"4 2 / 6 2 / 2 0",
+"3 1 / 5 2 / 5 2"
+],
+"answer": 2,
+"solution": [
+"prtFun's static a: 2 → 4 (b = 2), then 6 (b = 2). main's static a: 1 → 2; global b = 0.",
+"Output lines: 4 2 / 6 2 / 2 0."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 48,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2011-4411",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does foo(345, 10) return?<pre>unsigned int foo(unsigned int n, unsigned int r) {\n    if (n &gt; 0) return (n % r + foo(n / r, r));\n    else return 0;\n}</pre>",
+"options": [
+"345",
+"12",
+"5",
+"3"
+],
+"answer": 1,
+"solution": [
+"It adds the base-r digits of n: 3 + 4 + 5 = 12."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 48,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2011-4412",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "With the same function foo (sum of the base-r digits of n), what does foo(513, 2) return?<pre>unsigned int foo(unsigned int n, unsigned int r) {\n    if (n &gt; 0) return (n % r + foo(n / r, r));\n    else return 0;\n}</pre>",
+"options": [
+"9",
+"8",
+"5",
+"2"
+],
+"answer": 3,
+"solution": [
+"513 = 1000000001₂ → two 1-bits → 2."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 49,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2010-3715",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does this print?<pre>void f(int *p, int *q)\n{\n    p = q;\n    *p = 2;\n}\nint i = 0, j = 1;\nint main()\n{\n    f(&amp;i, &amp;j);\n    printf(&quot;%d %d\\n&quot;, i, j);\n    return 0;\n}</pre>",
+"options": [
+"2 2",
+"2 1",
+"0 1",
+"0 2"
+],
+"answer": 3,
+"solution": [
+"p is redirected to j, so the 2 is written into j → 0 2."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 11,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2010-4413",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What is printed?<pre>int f(int a[], int i, int n) {\n    if (n &lt;= 0) return 0;\n    else if (a[i] % 2 == 0) return a[i] + f(a, i + 1, n - 1);\n    else return a[i] - f(a, i + 1, n - 1);\n}\nint main() {\n    int a[] = {12, 7, 13, 4, 11, 6};\n    printf(&quot;%d&quot;, f(a, 0, 6));\n    return 0;\n}</pre>",
+"options": [
+"−9",
+"5",
+"15",
+"19"
+],
+"answer": 2,
+"solution": [
+"From the end: f = 6; 11 − 6 = 5; 4 + 5 = 9; 13 − 9 = 4; 7 − 4 = 3; 12 + 3 = 15."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 35,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2009-4414",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is printed?<pre>int fun(int n, int *f_p)\n{\n    int t, f;\n    if (n &lt;= 1) { *f_p = 1; return 1; }\n    t = fun(n - 1, f_p);\n    f = t + *f_p;\n    *f_p = t;\n    return f;\n}\nint main()\n{\n    int x = 15;\n    printf(&quot;%d\\n&quot;, fun(5, &amp;x));\n    return 0;\n}</pre>",
+"options": [
+"6",
+"8",
+"14",
+"15"
+],
+"answer": 1,
+"solution": [
+"It computes Fibonacci numbers (keeping the previous one in *f_p): 1, 2, 3, 5, 8 → 8."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 60,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-2747",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which values of the integers x, y, z make a equal to 4?<pre>a = (x &gt; y) ? ((x &gt; z) ? x : z) : ((y &gt; z) ? y : z);</pre>",
+"options": [
+"x = 3, y = 4, z = 2",
+"x = 6, y = 5, z = 3",
+"x = 6, y = 3, z = 5",
+"x = 5, y = 4, z = 5"
+],
+"answer": 0,
+"solution": [
+"The expression is max(x, y, z). Only (A) has maximum 4."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 18,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-4540",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is printed?<pre>int f(int x, int *py, int **ppz)\n{\n    int y, z;\n    **ppz += 1;  z = **ppz;\n    *py += 2;    y = *py;\n    x += 3;\n    return x + y + z;\n}\nvoid main()\n{\n    int c, *b, **a;\n    c = 4; b = &amp;c; a = &amp;b;\n    printf(&quot;%d&quot;, f(c, b, a));\n}</pre>",
+"options": [
+"18",
+"19",
+"21",
+"22"
+],
+"answer": 1,
+"solution": [
+"x is a copy (4 → 7). Through ppz, c becomes 5 → z = 5; through py, c becomes 7 → y = 7.",
+"7 + 7 + 5 = 19."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 60,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-7288",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Choose ?1 and ?2 so that the program prints an input line (ended by newline) in reverse.<pre>void reverse(void)\n{\n    int c;\n    if (?1) reverse();\n    ?2\n}\nint main()\n{\n    printf(&quot;Enter Text &quot;);\n    printf(&quot;\\n&quot;);\n    reverse();\n    printf(&quot;\\n&quot;);\n}</pre>",
+"options": [
+"?1: (getchar() != '\\n'), ?2: getchar(c);",
+"?1: (c = getchar()) != '\\n', ?2: getchar(c);",
+"?1: (c != '\\n'), ?2: putchar(c);",
+"?1: ((c = getchar()) != '\\n'), ?2: putchar(c);"
+],
+"answer": 3,
+"solution": [
+"Each call reads one character into c, recurses while it is not a newline, and prints c on the way back → reversed."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 61,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-7292",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What are the running times of f1(n) and f2(n)?<pre>int f1(int n)\n{\n    if (n == 0 || n == 1) return n;\n    else return (2*f1(n-1) + 3*f1(n-2));\n}\nint f2(int n)\n{\n    int i;\n    int X[N], Y[N], Z[N];\n    X[0] = Y[0] = Z[0] = 0;\n    X[1] = 1; Y[1] = 2; Z[1] = 3;\n    for (i = 2; i &lt;= n; i++) {\n        X[i] = Y[i-1] + Z[i-2];\n        Y[i] = 2*X[i];\n        Z[i] = 3*X[i];\n    }\n    return X[n];\n}</pre>",
+"options": [
+"Θ(n) and Θ(n)",
+"Θ(2ⁿ) and Θ(n)",
+"Θ(n) and Θ(2ⁿ)",
+"Θ(2ⁿ) and Θ(2ⁿ)"
+],
+"answer": 1,
+"solution": [
+"f1 makes two recursive calls with no memoisation → exponential, Θ(2ⁿ).",
+"f2 is one loop → Θ(n)."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 74,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key",
+"also": [
+"algo/recurrences-master-theorem"
+]
+},
+{
+"id": "gatecs-2008-7293",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For the functions f1 and f2 of the previous question (f1(n) = 2f1(n−1) + 3f1(n−2) with f1(0) = 0, f1(1) = 1; f2 computes the same sequence with arrays), what do f1(8) and f2(8) return?",
+"options": [
+"1661 and 1640",
+"59 and 59",
+"1640 and 1640",
+"1640 and 1661"
+],
+"answer": 2,
+"solution": [
+"Both compute aₙ = 2aₙ₋₁ + 3aₙ₋₂, a₀ = 0, a₁ = 1: aₙ = (3ⁿ − (−1)ⁿ)/4 → a₈ = (6561 − 1)/4 = 1640."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 75,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2008-3668",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does this print?<pre>char a[6] = &quot;world&quot;;\nint i, j;\nfor (i = 0, j = 5; i &lt; j; a[i++] = a[j--]);\nprintf(&quot;%s\\n&quot;, a);</pre>",
+"options": [
+"dlrow",
+"an empty (null) string",
+"dlrld",
+"worow"
+],
+"answer": 1,
+"solution": [
+"The first assignment is a[0] = a[5] = '\\0', so the string is empty when printed."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 47,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2008-3669",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does this print?<pre>int i, j;\nint a[8] = {1, 2, 3, 4, 5, 6, 7, 8};\nfor (i = 0; i &lt; 3; i++) {\n    a[i] = a[i] + 1;\n    i++;\n}\ni--;\nfor (j = 7; j &gt; 4; j--) {\n    int i = j / 2;\n    a[i] = a[i] - 1;\n}\nprintf(&quot;%d, %d&quot;, i, a[i]);</pre>",
+"options": [
+"2, 3",
+"2, 4",
+"3, 2",
+"3, 3"
+],
+"answer": 2,
+"solution": [
+"The first loop touches a[0], a[2] and ends with i = 4; i-- makes 3.",
+"The inner i (j/2 = 3, 3, 2) is a different variable: a[3] drops 4 → 2, a[2] 4 → 3. Printed: 3, 2."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 49,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2008-3670",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does b contain at the end?<pre>int i, j;\nchar a[2][3] = {{&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;}, {&#x27;d&#x27;, &#x27;e&#x27;, &#x27;f&#x27;}};\nchar b[3][2];\nchar *p = *b;\nfor (i = 0; i &lt; 2; i++)\n    for (j = 0; j &lt; 3; j++)\n        *(p + 2*j + i) = a[i][j];</pre>",
+"options": [
+"a b / c d / e f",
+"a d / b e / c f",
+"a c / e b / d f",
+"a e / d c / b f"
+],
+"answer": 1,
+"solution": [
+"*(p + 2j + i) is b[j][i] → b is the transpose of a: rows 'a d', 'b e', 'c f'."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 50,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2008-3712",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does this print?<pre>#define swap1(a, b) tmp = a; a = b; b = tmp\nvoid swap2(int a, int b) { int tmp; tmp = a; a = b; b = tmp; }\nvoid swap3(int *a, int *b) { int tmp; tmp = *a; *a = *b; *b = tmp; }\nint main()\n{\n    int num1 = 5, num2 = 4, tmp;\n    if (num1 &lt; num2) { swap1(num1, num2); }\n    if (num1 &lt; num2) { swap2(num1 + 1, num2); }\n    if (num1 &gt;= num2) { swap3(&amp;num1, &amp;num2); }\n    printf(&quot;%d, %d&quot;, num1, num2);\n}</pre>",
+"options": [
+"5, 5",
+"5, 4",
+"4, 5",
+"4, 4"
+],
+"answer": 2,
+"solution": [
+"5 < 4 is false twice; 5 ≥ 4 → swap3 really swaps → 4, 5."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 48,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2008-4424",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does f(173) print?<pre>void f(int n) {\n    if (n &lt;= 1) {\n        printf(&quot;%d&quot;, n);\n    } else {\n        f(n / 2);\n        printf(&quot;%d&quot;, n % 2);\n    }\n}</pre>",
+"options": [
+"010110101",
+"010101101",
+"10110101",
+"10101101"
+],
+"answer": 3,
+"solution": [
+"It prints n in binary (most significant bit first): 173 = 10101101."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 79,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
 }
 ]
