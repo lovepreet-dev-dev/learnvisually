@@ -1,5 +1,34 @@
 [
 {
+"id": "gatecs-2026-s1-215511",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "M is an NFA with 6 states over a finite alphabet. Which numbers can <b>NOT</b> be the number of states of the minimal DFA equivalent to M? (more than one may be correct)",
+"options": [
+"32",
+"65",
+"1",
+"128"
+],
+"answer": [
+1,
+3
+],
+"solution": [
+"The subset construction gives at most 2<sup>6</sup> = 64 states, and minimising only shrinks it.",
+"So 65 and 128 are impossible; 1 (e.g. M accepts nothing) and 32 are possible."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "reasoned from the closure / automata results; compared with the GATE key"
+},
+{
 "id": "gatecs-2025-s1-144485",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 1",
@@ -362,6 +391,33 @@
 "src": "gfg:gate-cs-2020",
 "qno": 18,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2018-5903",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "N is an NFA with n states and k is the number of states of a minimal DFA equivalent to N. Which is necessarily true?",
+"options": [
+"k ≥ 2<sup>n</sup>",
+"k ≥ n",
+"k ≤ n²",
+"k ≤ 2<sup>n</sup>"
+],
+"answer": 3,
+"solution": [
+"The subset construction never needs more than 2<sup>n</sup> states, so k ≤ 2<sup>n</sup>.",
+"k can be as small as 1 (e.g. N accepts nothing), so k ≥ n and k ≥ 2<sup>n</sup> fail; k ≤ n² fails for the worst-case NFAs that need 2<sup>n</sup>."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 26,
+"verified": "reasoned from the closure / automata results; compared with the GATE key"
 },
 {
 "id": "gatecs-2017-s2-8595",
@@ -934,6 +990,33 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2001-5836",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An arbitrary NFA has N states. In the worst case, the minimal equivalent DFA has at least how many states (i.e. what is the largest number that can be needed)?",
+"options": [
+"N²",
+"2<sup>N</sup>",
+"2N",
+"N!"
+],
+"answer": 1,
+"solution": [
+"Subset construction gives at most 2<sup>N</sup> DFA states, one per subset of NFA states.",
+"There are N-state NFAs (e.g. 'the N-th symbol from the end is 1') whose minimal DFA really needs 2<sup>N</sup> states — so the bound 2<sup>N</sup> is reached."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 6,
+"verified": "reasoned from the closure / automata results; compared with the GATE key"
+},
+{
 "id": "gatecs-2001-5838",
 "exam": "GATE CS",
 "label": "GATE CS 2001",
@@ -1150,6 +1233,33 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gateit-2008-5868",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "N is an NFA with n states and M the minimised DFA (m states) for the same language. Which is <b>necessarily</b> true?",
+"options": [
+"m ≤ 2<sup>n</sup>",
+"n ≤ m",
+"M has one accept state",
+"m = 2<sup>n</sup>"
+],
+"answer": 0,
+"solution": [
+"Each DFA state from the subset construction is a set of NFA states, so m ≤ 2<sup>n</sup>; minimising can only reduce it.",
+"n ≤ m fails (an NFA can be bigger than the minimal DFA), M may need several accept states, and m = 2<sup>n</sup> holds only in the worst case."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 6,
+"verified": "reasoned from the closure / automata results; compared with the GATE key"
+},
+{
 "id": "gateit-2008-5871",
 "exam": "GATE IT",
 "label": "GATE IT 2008",
@@ -1284,6 +1394,61 @@
 "src": "gfg:gate-it-2006-gq",
 "qno": 30,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2006-7875",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L is a regular language. Define<br>I. repeat(L) = {ww : w ∈ L}<br>II. prefix(L) = {u : uv ∈ L for some v}<br>III. suffix(L) = {v : uv ∈ L for some u}<br>IV. half(L) = {u : uv ∈ L for some v with |v| = |u|}<br>Which constructions can give a non-regular language?",
+"options": [
+"Both I and IV",
+"Only I",
+"Only IV",
+"Both II and III"
+],
+"answer": 1,
+"solution": [
+"prefix and suffix of a regular language are regular (make states final / reverse the argument).",
+"half(L) is regular too: a finite automaton can guess v while reading u, running the DFA forward on u and a reachable-set computation for |v| = |u| in parallel.",
+"repeat((a + b)*) = {ww} is not even context-free, so only I can break regularity."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 80,
+"verified": "reasoned from the closure / automata results; compared with the GATE key"
+},
+{
+"id": "gateit-2006-7876",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "(Same four constructions repeat, prefix, suffix and half as above.) Which choice of L best supports the answer to the previous question (that only repeat can give a non-regular language)?",
+"options": [
+"(a + b)*",
+"{ε, a, ab, bab}",
+"(ab)*",
+"{aⁿbⁿ : n ≥ 0}"
+],
+"answer": 0,
+"solution": [
+"We need a regular L for which repeat(L) is clearly non-regular: repeat((a + b)*) = {ww : w ∈ {a,b}*}, which is not regular.",
+"A finite L keeps every construction finite (regular); repeat((ab)*) = (abab)*… stays regular; {aⁿbⁿ} is not regular, so it cannot be used."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 81,
+"verified": "reasoned from the closure / automata results; compared with the GATE key"
 },
 {
 "id": "gateit-2005-5854",

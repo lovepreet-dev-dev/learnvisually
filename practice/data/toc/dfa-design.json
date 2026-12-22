@@ -130,6 +130,30 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2020-5942",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "toc",
+"topic": "dfa-design",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "L = {x ∈ {a, b}* : the number of a's in x is divisible by 2 but not by 3}. What is the minimum number of states of a DFA for L?",
+"nat": [
+6,
+6
+],
+"solution": [
+"Count a's mod 6 (b's do nothing): accept residues 2 and 4 (even, not a multiple of 3).",
+"Residues 0…5 are pairwise distinguishable (adding a's cycles through accepting and rejecting residues differently), so 6 states."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 61,
+"verified": "Myhill–Nerode classes counted by a script (/private/tmp scratch); compared with the GATE key"
+},
+{
 "id": "gatecs-2019-9257",
 "exam": "GATE CS",
 "label": "GATE CS 2019",
@@ -248,6 +272,33 @@
 "src": "gfg:gate-cs-2015-set-2-gq",
 "qno": 30,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s3-78966",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "toc",
+"topic": "dfa-design",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L is given by Σ*0011Σ* over Σ = {0, 1}. What is the minimum number of states of a DFA for the complement of L?",
+"options": [
+"4",
+"5",
+"6",
+"8"
+],
+"answer": 1,
+"solution": [
+"A DFA for L tracks the longest suffix that is a prefix of 0011: ε, 0, 00, 001, plus one 'found' state — 5 states.",
+"Complementing a DFA just swaps final and non-final states, so the complement also needs 5."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 65,
+"verified": "Myhill–Nerode classes counted by a script (/private/tmp scratch); compared with the GATE key"
 },
 {
 "id": "gatecs-2012-2918",
@@ -491,6 +542,33 @@
 "src": "gfg:gate-cs-2002-gq",
 "qno": 38,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-5837",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "toc",
+"topic": "dfa-design",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A DFA over {a, b} accepts the strings whose number of a's is divisible by 6 and whose number of b's is divisible by 8. What is the minimum number of states?",
+"options": [
+"8",
+"14",
+"15",
+"48"
+],
+"answer": 3,
+"solution": [
+"Track (number of a's mod 6, number of b's mod 8): 6 × 8 = 48 combinations.",
+"Any two different pairs can be told apart by adding the right number of a's and b's, so all 48 states are needed."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 30,
+"verified": "Myhill–Nerode classes counted by a script (/private/tmp scratch); compared with the GATE key"
 },
 {
 "id": "gatecs-2000-5841",
