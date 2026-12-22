@@ -1,0 +1,1188 @@
+[
+{
+"id": "gatecs-2026-s1-215531",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "Grammar: S → aSbS | bS | ε (a, b terminals). Which are true?",
+"options": [
+"The grammar is ambiguous",
+"'abb' has two distinct derivations",
+"'abab' has only one rightmost derivation",
+"The language is undecidable"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"'abb' = a S₁ b S₂ in two ways: S₁ = ε, S₂ ⇒ bS ⇒ b; or S₁ ⇒ bS ⇒ b, S₂ = ε → two parse trees, so the grammar is ambiguous.",
+"'abab' has a single rightmost derivation (official key); the language is context-free, hence decidable."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "key-based for (C); ambiguity of 'abb' checked by enumerating parse trees by hand"
+},
+{
+"id": "gatecs-2026-s2-215591",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which statement means the same as 'Turing machine M decides L ⊆ {0, 1}*'?",
+"options": [
+"M halts on every string in {0,1}*",
+"M accepts every string in L",
+"M rejects every string in {0,1}* − L",
+"M accepts every string in L and rejects every string in {0,1}* − L"
+],
+"answer": 3,
+"solution": [
+"Deciding means halting on every input with the right answer: accept every string of L and reject every string outside L."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144504",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which languages are accepted by a deterministic pushdown automaton?",
+"options": [
+"Any regular language",
+"Any context-free language",
+"Any language accepted by an NPDA",
+"Any decidable language"
+],
+"answer": 0,
+"solution": [
+"Every regular language (a DFA is a DPDA that never uses its stack). Not every CFL, NPDA language or decidable language."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 24,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144543",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "G1, G2 are CFGs and R a regular expression. Which question is decidable?",
+"options": [
+"Is L(G1) = L(G2)?",
+"Is L(G1) ∩ L(G2) = ∅?",
+"Is L(G1) = L(R)?",
+"Is L(G1) = ∅?"
+],
+"answer": 3,
+"solution": [
+"CFG emptiness is decidable (check whether S derives a terminal string).",
+"Equivalence with another CFG or with a regular expression, and disjointness of two CFGs, are undecidable."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 25,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2023-12033",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "Which statements are correct?",
+"options": [
+"The intersection of two regular languages is regular",
+"The intersection of two CFLs is context-free",
+"The intersection of two recursive languages is recursive",
+"The intersection of two RE languages is RE"
+],
+"answer": [
+0,
+2,
+3
+],
+"solution": [
+"Regular, recursive and RE languages are closed under intersection.",
+"CFLs are not ({aⁿbⁿcᵐ} ∩ {aᵐbⁿcⁿ} = {aⁿbⁿcⁿ})."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 23,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2022-10398",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Which are undecidable?",
+"options": [
+"Whether L(M1) = L(M2) for TMs M1, M2",
+"Whether L(M) is regular for a TM M",
+"Whether a TM accepts all strings",
+"Whether a TM takes more than 1073 steps on every string"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"TM equivalence, regularity of L(M) and 'accepts all strings' are undecidable (Rice).",
+"'Takes more than 1073 steps on every string' depends only on inputs of length ≤ 1073 → decidable."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 46,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2022-6058",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "Which are TRUE?",
+"options": [
+"Every subset of an RE language is recursive",
+"If L and its complement are both RE, then L is recursive",
+"The complement of a CFL is recursive",
+"If L1 and L2 are regular, L1 ∩ L2 is a deterministic CFL"
+],
+"answer": [
+1,
+2,
+3
+],
+"solution": [
+"Not every subset of an RE language is recursive (A false).",
+"L and L′ both RE ⇒ L recursive (B). CFLs are recursive, so their complements are recursive (C). Regular ∩ regular is regular, hence a DCFL (D)."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 24,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-6079",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Σ = {0, 1}. Which language is NOT recursive?",
+"options": [
+"{⟨M⟩ : M is a DFA with L(M) = ∅}",
+"{⟨M⟩ : M is a DFA with L(M) = Σ*}",
+"{⟨M⟩ : M is a PDA with L(M) = ∅}",
+"{⟨M⟩ : M is a PDA with L(M) = Σ*}"
+],
+"answer": 3,
+"solution": [
+"DFA emptiness and universality, and PDA emptiness, are decidable.",
+"PDA universality (L(M) = Σ*) is undecidable."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 22,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-6080",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L1 = {⟨M⟩ : M takes more than 2021 steps on all inputs}, L2 = {⟨M⟩ : M takes more than 2021 steps on some input}. Which is correct?",
+"options": [
+"Both decidable",
+"L1 decidable, L2 undecidable",
+"L1 undecidable, L2 decidable",
+"Both undecidable"
+],
+"answer": 0,
+"solution": [
+"Only inputs of length ≤ 2021 can be told apart within 2021 steps, so both are decided by finite simulation."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 49,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s2-6082",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "S1: every infinite regular language has an undecidable subset. S2: every finite language is regular. Which is correct?",
+"options": [
+"Only S1",
+"Only S2",
+"Both",
+"Neither"
+],
+"answer": 2,
+"solution": [
+"S1: an infinite language has uncountably many subsets but only countably many are decidable → some subset is undecidable.",
+"S2: a finite set of strings is a union of single strings → regular."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 46,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2020-6078",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Which are undecidable? L1 = {⟨M⟩ : L(M) = ∅}, L2 = {⟨M, w, q⟩ : M on w reaches state q in exactly 100 steps}, L3 = {⟨M⟩ : L(M) is not recursive}, L4 = {⟨M⟩ : L(M) has at least 21 members}.",
+"options": [
+"L1, L3 and L4 only",
+"L1 and L3 only",
+"L2 and L3 only",
+"L2, L3 and L4 only"
+],
+"answer": 0,
+"solution": [
+"L2 is decidable (simulate 100 steps).",
+"L1, L3, L4 are non-trivial properties of L(M) → undecidable (Rice)."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 36,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2018-6048",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "The set of all recursively enumerable languages is …",
+"options": [
+"closed under complementation",
+"closed under intersection",
+"a subset of the recursive languages",
+"an uncountable set"
+],
+"answer": 1,
+"solution": [
+"RE languages are closed under intersection (run both recognisers), not under complement; there are countably many TMs, and RE ⊋ recursive."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 28,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8662",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G1: S → aSb | T, T → cT | ε. G2: S → bSa | T, T → cT | ε. What is L(G1) ∩ L(G2)?",
+"options": [
+"finite",
+"infinite but regular",
+"context-free but not regular",
+"recursive but not context-free"
+],
+"answer": 1,
+"solution": [
+"L(G1) = {aⁿc*bⁿ}, L(G2) = {bⁿc*aⁿ}; a common string must have n = 0 in both → c*.",
+"Infinite but regular."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 42,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8682",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "f : A* → B* is a total function; f is computable if some TM, given x, always halts with f(x) on its tape. L_f = {x#f(x) : x ∈ A*}. Which is true?",
+"options": [
+"f is computable iff L_f is recursive",
+"f is computable iff L_f is RE",
+"f computable ⇒ L_f recursive, not conversely",
+"f computable ⇒ L_f RE, not conversely"
+],
+"answer": 0,
+"solution": [
+"If f is computable, check x#y by computing f(x) → L_f recursive.",
+"If L_f is recursive, compute f(x) by trying candidate y's in order until x#y ∈ L_f (f is total, so this halts) → iff."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 62,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s1-6045",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "X is recursive; Y is RE but not recursive. W and Z are languages with Y′ ≤ₘ W and Z ≤ₘ X′. Which is TRUE?",
+"options": [
+"W can be RE and Z is recursive",
+"W can be recursive and Z is RE",
+"W is not RE and Z is recursive",
+"W is not RE and Z is not recursive"
+],
+"answer": 2,
+"solution": [
+"Y′ is not RE, and it reduces to W → W is not RE.",
+"Z reduces to X′, which is recursive → Z is recursive."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 54,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-6046",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 regular, L2 context-free, L3 recursive, L4 RE. Which are TRUE? I. L3′ ∪ L4 is RE. II. L2 ∪ L3 is recursive. III. L1* ∪ L2 is context-free. IV. L1 ∪ L2′ is context-free.",
+"options": [
+"I only",
+"I and III only",
+"I and IV only",
+"I, II and III only"
+],
+"answer": 3,
+"solution": [
+"I: L3′ recursive ⇒ RE, union of RE is RE. II: L2 is recursive. III: L1* regular ⇒ CFL ∪ CFL.",
+"IV fails: L2′ need not be context-free."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 28,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-7935",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 = {⟨M⟩ : M takes at least 2016 steps on some input}, L2 = {⟨M⟩ : M takes at least 2016 steps on all inputs}, L3 = {⟨M⟩ : M accepts ε}. Which is TRUE?",
+"options": [
+"L1 recursive, L2 and L3 not",
+"L2 recursive, L1 and L3 not",
+"L1 and L2 recursive, L3 not",
+"All three recursive"
+],
+"answer": 2,
+"solution": [
+"Within 2016 steps M can read at most the first 2016 symbols, so only inputs of length ≤ 2016 matter → L1 and L2 are decidable by finite simulation.",
+"L3 is undecidable (Rice / halting)."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 54,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2015-s1-6044",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 is context-free; L2 is RE but not recursive. Which are necessarily true? 1. L1′ is recursive. 2. L2′ is recursive. 3. L1′ is context-free. 4. L1′ ∪ L2 is RE.",
+"options": [
+"1 only",
+"3 only",
+"3 and 4 only",
+"1 and 4 only"
+],
+"answer": 3,
+"solution": [
+"CFLs are recursive, so L1′ is recursive (1) and RE, hence L1′ ∪ L2 is RE (4).",
+"L2′ is not even RE; CFLs are not closed under complement (3 fails)."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 65,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2015-s2-6067",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "1. The complement of every Turing-decidable language is Turing-decidable. 2. Some language in NP is not Turing-decidable. 3. Every language in NP is Turing-decidable. Which are true?",
+"options": [
+"Only 2",
+"Only 3",
+"Only 1 and 2",
+"Only 1 and 3"
+],
+"answer": 3,
+"solution": [
+"1 true. NP problems are solvable by brute force → decidable: 3 true, 2 false."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 31,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s1-6035",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L is a language and L′ its complement. Which is NOT possible?",
+"options": [
+"Neither L nor L′ is RE",
+"One is RE but not recursive, the other not RE",
+"Both are RE but not recursive",
+"Both are recursive"
+],
+"answer": 2,
+"solution": [
+"If both L and L′ are RE, then L is recursive — so 'both RE but not recursive' cannot happen."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 30,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-6036",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A ≤ₘ B means A is many-one reducible to B. Which is FALSE?",
+"options": [
+"A ≤ₘ B and B recursive ⇒ A recursive",
+"A ≤ₘ B and A undecidable ⇒ B undecidable",
+"A ≤ₘ B and B RE ⇒ A RE",
+"A ≤ₘ B and B not RE ⇒ A not RE"
+],
+"answer": 3,
+"solution": [
+"Reductions carry decidability and recognisability from B down to A, and undecidability from A up to B.",
+"B not RE says nothing about A (A could be trivial) → (D) is false."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 31,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-6061",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L = {⟨M⟩ : M is a TM that accepts some string of length 2014}. L is …",
+"options": [
+"decidable and RE",
+"undecidable but RE",
+"undecidable and not RE",
+"decidable but not RE"
+],
+"answer": 1,
+"solution": [
+"Recognisable: dovetail M on all strings of length 2014.",
+"Undecidable by Rice's theorem (a non-trivial property of L(M))."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 32,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2013-4680",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which are FALSE? 1. Every non-deterministic TM has an equivalent deterministic TM. 2. Turing-recognisable languages are closed under union and complementation. 3. Turing-decidable languages are closed under intersection and complementation. 4. Turing-recognisable languages are closed under union and intersection.",
+"options": [
+"1 and 4 only",
+"1 and 3 only",
+"2 only",
+"3 only"
+],
+"answer": 2,
+"solution": [
+"1, 3, 4 are true. 2 is false: recognisable languages are not closed under complement."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 17,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2011-4793",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which pair has DIFFERENT expressive power?",
+"options": [
+"DFA and NFA",
+"DPDA and NPDA",
+"Deterministic and non-deterministic single-tape TMs",
+"Single-tape and multi-tape TMs"
+],
+"answer": 1,
+"solution": [
+"DFA = NFA; deterministic = non-deterministic and single = multi-tape TMs.",
+"DPDAs accept only deterministic CFLs, a strict subset of what NPDAs accept."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 8,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2011-4806",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L1 = {0ᵖ1ᵠ : p, q ∈ N}, L2 = {0ᵖ1ᵠ : p = q}, L3 = {0ᵖ1ᵠ0ʳ : p = q = r}. Which is NOT TRUE?",
+"options": [
+"A PDA can recognise L1 and L2",
+"L1 is regular",
+"All three are context-free",
+"A TM can recognise all three"
+],
+"answer": 2,
+"solution": [
+"L1 is regular, L2 context-free, L3 is not context-free (needs two counts).",
+"So 'all three are context-free' is false."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 26,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2010-4857",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "L1 is recursive; L2 and L3 are RE but not recursive. Which is NOT necessarily true?",
+"options": [
+"L2 − L1 is RE",
+"L1 − L3 is RE",
+"L2 ∩ L1 is RE",
+"L2 ∪ L1 is RE"
+],
+"answer": 1,
+"solution": [
+"L2 − L1 = L2 ∩ L1′, L2 ∩ L1, L2 ∪ L1 are RE.",
+"L1 − L3 = L1 ∩ L3′ needs L3′, which is not RE → not necessarily RE."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 17,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2009-4972",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L = L1 ∩ L2 with L1 = {aᵐbᵐ c aⁿbⁿ : m, n ≥ 0} and L2 = {aⁱbʲcᵏ : i, j, k ≥ 0}. Then L is …",
+"options": [
+"not recursive",
+"regular",
+"context-free but not regular",
+"RE but not context-free"
+],
+"answer": 2,
+"solution": [
+"Strings of L2 have nothing after the c's, so n = 0: L = {aᵐbᵐc : m ≥ 0} → context-free, not regular."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 40,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-6034",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "If L and L′ are both RE, then L is …",
+"options": [
+"regular",
+"context-free",
+"context-sensitive",
+"recursive"
+],
+"answer": 3,
+"solution": [
+"Run both recognisers in parallel; one must accept → L is recursive."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 13,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-6059",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which are decidable? I. Whether the intersection of two regular languages is infinite. II. Whether a given CFL is regular. III. Whether two PDAs accept the same language. IV. Whether a given grammar is context-free.",
+"options": [
+"I and II",
+"I and IV",
+"II and III",
+"II and IV"
+],
+"answer": 1,
+"solution": [
+"I: build the product DFA and check for a useful cycle. IV: just inspect the rules' shape.",
+"II and III are undecidable."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 10,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2007-5952",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L = {0ⁱ2 1ⁱ : i ≥ 0} over {0, 1, 2} is …",
+"options": [
+"not recursive",
+"recursive and a deterministic CFL",
+"regular",
+"a CFL but not deterministic"
+],
+"answer": 1,
+"solution": [
+"A DPDA pushes the 0s, sees the 2 (a clear middle marker) and pops for each 1 → deterministic CFL (hence recursive), not regular."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 30,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2007-6060",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which problem is undecidable?",
+"options": [
+"Membership for CFGs",
+"Ambiguity of CFGs",
+"Finiteness for FSAs",
+"Equivalence of FSAs"
+],
+"answer": 1,
+"solution": [
+"CFG membership (CYK), FSA finiteness and FSA equivalence are decidable; CFG ambiguity is not."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 6,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2006-7383",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 is regular, L2 deterministic context-free, L3 RE but not recursive. Which is FALSE?",
+"options": [
+"L1 ∩ L2 is a DCFL",
+"L3 ∩ L1 is recursive",
+"L1 ∪ L2 is context-free",
+"L1 ∩ L2 ∩ L3 is RE"
+],
+"answer": 1,
+"solution": [
+"L1 ∩ L2 is a DCFL; L1 ∪ L2 is a CFL; L1 ∩ L2 ∩ L3 is RE.",
+"L3 ∩ L1 need not be recursive (take L1 = Σ*)."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 33,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2005-6038",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 is recursive; L2 is RE but not recursive. Which is TRUE?",
+"options": [
+"L1′ recursive, L2′ RE",
+"L1′ recursive, L2′ not RE",
+"L1′ and L2′ RE",
+"L1′ RE, L2′ recursive"
+],
+"answer": 1,
+"solution": [
+"L1′ is recursive. If L2′ were RE, L2 would be recursive → L2′ is not RE."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 56,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2005-6063",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "P1 is decidable and P2 undecidable. Which is TRUE?",
+"options": [
+"P3 is decidable if P1 reduces to P3",
+"P3 is undecidable if P3 reduces to P2",
+"P3 is undecidable if P2 reduces to P3",
+"P3 is decidable if P3 reduces to P2's complement"
+],
+"answer": 2,
+"solution": [
+"Reductions transfer hardness forward: if P2 reduces to P3, a decider for P3 would decide P2 → P3 is undecidable."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 45,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2003-5963",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The strings of a language L can be effectively enumerated in lexicographic (shortlex) order. Which is true?",
+"options": [
+"L is finite",
+"L is regular but not necessarily finite",
+"L is context-free but not necessarily regular",
+"L is recursive but not necessarily context-free"
+],
+"answer": 3,
+"solution": [
+"To decide w, enumerate until w appears or a string after w appears → L is recursive.",
+"It need not be context-free (e.g. {aⁿbⁿcⁿ})."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 15,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2003-6042",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L0 = {⟨M, w, 0⟩ : M halts on w}, L1 = {⟨M, w, 1⟩ : M does not halt on w}, L = L0 ∪ L1. Which is true?",
+"options": [
+"L is RE, but L′ is not",
+"L′ is RE, but L is not",
+"Both are recursive",
+"Neither L nor L′ is RE"
+],
+"answer": 3,
+"solution": [
+"Map ⟨M, w⟩ to ⟨M, w, 1⟩: it is in L exactly when M does not halt on w, so the non-halting problem (not RE) reduces to L → L is not RE.",
+"Map ⟨M, w⟩ to ⟨M, w, 0⟩: it is in L′ exactly when M does not halt → the same reduction shows L′ is not RE."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 54,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2003-6064",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "f : Σ* → Σ* is a polynomial-time bijection with polynomial-time inverse, and x ∈ L1 ⇔ f(x) ∈ L2. Which CANNOT be true?",
+"options": [
+"L1 ∈ P and L2 finite",
+"L1 ∈ NP and L2 ∈ P",
+"L1 undecidable and L2 decidable",
+"L1 RE and L2 recursive"
+],
+"answer": 2,
+"solution": [
+"f is a computable reduction from L1 to L2, so a decider for L2 would decide L1 → L1 undecidable with L2 decidable is impossible."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 52,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2002-4027",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The C language (the set of valid C programs) is …",
+"options": [
+"a context-free language",
+"a context-sensitive language",
+"a regular language",
+"parsable fully only by a Turing machine"
+],
+"answer": 1,
+"solution": [
+"Rules like 'declare before use' need context → context-sensitive, not context-free."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 43,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2002-6043",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which is true?",
+"options": [
+"The complement of a recursive language is recursive",
+"The complement of an RE language is RE",
+"The complement of a recursive language is recursive or RE",
+"The complement of a CFL is a CFL"
+],
+"answer": 0,
+"solution": [
+"Recursive languages are closed under complement (swap accept/reject of a total decider).",
+"RE and CFLs are not closed under complement."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 39,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2001-6065",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Problem X: given a TM M, a state q of M and a word w, does M's computation on w ever visit q? Which is correct?",
+"options": [
+"X is decidable",
+"X is undecidable but partially decidable",
+"X is undecidable and not even partially decidable",
+"X is not a decision problem"
+],
+"answer": 1,
+"solution": [
+"Simulate M on w and say yes if q is reached → semi-decidable.",
+"Deciding it in general would solve the halting problem (make q the halt state) → undecidable."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 32,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2000-6066",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "(P1) Does a given finite state machine accept a given string? (P2) Does a given context-free grammar generate infinitely many strings? Which is true?",
+"options": [
+"Both decidable",
+"Neither decidable",
+"Only P1 decidable",
+"Only P2 decidable"
+],
+"answer": 0,
+"solution": [
+"Both are decidable: simulate the FSM; check the CFG (after cleaning) for a cycle among useful variables."
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 32,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-1997-6070",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For Σ = {a, b}, which set is NOT countable?",
+"options": [
+"All strings over Σ",
+"All languages over Σ",
+"All regular languages over Σ",
+"All languages accepted by Turing machines"
+],
+"answer": 1,
+"solution": [
+"Strings, regular languages and TM languages are countable (finite descriptions).",
+"All languages = all subsets of Σ* → uncountable (Cantor)."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 19,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-1997-6071",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which is NOT decidable?",
+"options": [
+"Whether TM M accepts s within k steps",
+"Whether two TMs are equivalent",
+"Whether an FSM's language is non-empty",
+"Whether a CFG's language is non-empty"
+],
+"answer": 1,
+"solution": [
+"Running M for k steps, emptiness of an FSM and non-emptiness of a CFG are decidable.",
+"Equivalence of two Turing machines is undecidable."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 45,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-1996-6072",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is FALSE?",
+"options": [
+"The halting problem of Turing machines is undecidable",
+"Whether a CFG is ambiguous is undecidable",
+"Whether two arbitrary CFGs generate the same language is undecidable",
+"Whether two regular grammars generate the same language is undecidable"
+],
+"answer": 3,
+"solution": [
+"Halting, CFG ambiguity and CFG equivalence are undecidable.",
+"Equivalence of regular grammars is decidable (convert to minimal DFAs and compare)."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 9,
+"verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+}
+]
