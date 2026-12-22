@@ -1,0 +1,864 @@
+{
+ "title": "Linear algebra",
+ "note": "Engineering Mathematics question-only topic. GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "q": "S1: the sum of two singular n × n matrices may be non-singular. S2: the sum of two non-singular n × n matrices may be singular. Which is correct?",
+   "options": [
+    "Both true",
+    "S1 true, S2 false",
+    "S1 false, S2 true",
+    "Both false"
+   ],
+   "answer": 0,
+   "solution": [
+    "S1: diag(1, 0) + diag(0, 1) = I. S2: I + (−I) = 0. Both true."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "What is the rank of the matrix<table class=\"lv-t\"><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>0</td></tr></table>?",
+   "options": [
+    "1",
+    "0",
+    "2",
+    "4"
+   ],
+   "answer": 0,
+   "solution": [
+    "One non-zero row (and the zero row adds nothing) → rank 1."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "The system<table class=\"lv-t\"><tr><td>2</td><td>1</td><td>-4</td><td>| α</td></tr><tr><td>4</td><td>3</td><td>-12</td><td>| 5</td></tr><tr><td>1</td><td>2</td><td>-8</td><td>| 7</td></tr></table>(coefficients of x, y, z | right-hand side) has dependent second and third coefficient columns. For how many values of α does it have infinitely many solutions?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "infinitely many"
+   ],
+   "answer": 1,
+   "solution": [
+    "The coefficient matrix has rank 2. Infinitely many solutions need the augmented matrix to have rank 2 too, which fixes α to one value (equation 1 must be a fixed combination of equations 2 and 3).",
+    "So exactly 1 value of α."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "How many different n × n symmetric matrices with entries 0 or 1 are there?",
+   "options": [
+    "2<sup>n</sup>",
+    "2<sup>n²</sup>",
+    "2<sup>(n² + n)/2</sup>",
+    "2<sup>(n² − n)/2</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "A symmetric matrix is fixed by its diagonal and upper triangle: n(n + 1)/2 free entries → 2<sup>(n² + n)/2</sup>."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A, B, C, D are n × n matrices with non-zero determinants and ABCD = I. What is B<sup>−1</sup>?",
+   "options": [
+    "D<sup>−1</sup>C<sup>−1</sup>A<sup>−1</sup>",
+    "CDA",
+    "ADC",
+    "need not exist"
+   ],
+   "answer": 1,
+   "solution": [
+    "ABCD = I ⇒ BCD = A<sup>−1</sup> ⇒ BCDA = I ⇒ B<sup>−1</sup> = CDA."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "How many solutions has −x + 5y = −1, x − y = 2, x + 3y = 3?",
+   "options": [
+    "unique",
+    "two distinct solutions",
+    "infinitely many",
+    "none of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "From the last two: 4y = 1 → y = 1/4, x = 9/4; this also satisfies the first (−9/4 + 5/4 = −1) → unique solution."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "The real system 2x1 − x2 + 3x3 = 1, 3x1 − 2x2 + 5x3 = 2, −x1 + 4x2 + x3 = 3 has …",
+   "options": [
+    "no solution",
+    "a unique solution",
+    "more than one but finitely many solutions",
+    "infinitely many solutions"
+   ],
+   "answer": 1,
+   "solution": [
+    "The coefficient determinant is −6 ≠ 0 → exactly one solution."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "What are the eigenvalues of<table class=\"lv-t\"><tr><td>2</td><td>-1</td></tr><tr><td>-4</td><td>5</td></tr></table>?",
+   "options": [
+    "−1 and 1",
+    "1 and 6",
+    "2 and 5",
+    "4 and −1"
+   ],
+   "answer": 1,
+   "solution": [
+    "Trace 7, determinant 10 − 4 = 6 → λ² − 7λ + 6 = 0 → 1 and 6."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "F is a real n × n matrix and b a real n × 1 vector. There are vectors u ≠ v with Fu = b and Fv = b. Which statement is FALSE?",
+   "options": [
+    "det F = 0",
+    "Fx = b has infinitely many solutions",
+    "There is x ≠ 0 with Fx = 0",
+    "F must have two identical rows"
+   ],
+   "answer": 3,
+   "solution": [
+    "F(u − v) = 0 with u − v ≠ 0, so F is singular (det 0), Fx = 0 has a non-zero solution, and u + t(u − v) are infinitely many solutions.",
+    "Singular does not mean two identical rows → (D) is false."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "What are the eigenvalues of<table class=\"lv-t\"><tr><td>a</td><td>1</td><td>0</td></tr><tr><td>1</td><td>a</td><td>1</td></tr><tr><td>0</td><td>1</td><td>a</td></tr></table>?",
+   "options": [
+    "a, a − √2, a + √2",
+    "a, a, a",
+    "0, a, 2a",
+    "−a, 2a, 2a"
+   ],
+   "answer": 0,
+   "solution": [
+    "The matrix is aI + T where T (1s next to the diagonal) has eigenvalues 0, ±√2.",
+    "So a, a − √2, a + √2."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "X = {x ∈ ℝ³ : x1 + x2 + x3 = 0}. Which is TRUE?",
+   "options": [
+    "{[1, −1, 0]ᵀ, [1, 0, −1]ᵀ} is a basis of X",
+    "That set is independent but does not span X",
+    "X is not a subspace of ℝ³",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "X is a plane through the origin (a 2-dimensional subspace).",
+    "[1, −1, 0]ᵀ and [1, 0, −1]ᵀ lie in X and are independent → a basis of X."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "A is 4 × 4 with eigenvalues −5, −2, 1, 4. Which is an eigenvalue of the 8 × 8 block matrix [A I; I A]?",
+   "options": [
+    "−5",
+    "−7",
+    "2",
+    "1"
+   ],
+   "answer": 2,
+   "solution": [
+    "The block matrix has eigenvalues λ ± 1 for each eigenvalue λ of A: −6, −4, −3, −1, 0, 2, 3, 5.",
+    "Of the options, 2."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "A = <table class=\"lv-t\"><tr><td>3</td><td>1</td></tr><tr><td>1</td><td>2</td></tr></table>. What is the largest value of xᵀAx over unit eigenvectors x of A?",
+   "options": [
+    "5",
+    "(5 + √5)/2",
+    "3",
+    "(5 − √5)/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "For a unit eigenvector, xᵀAx = λ. Eigenvalues: λ² − 5λ + 5 = 0 → (5 ± √5)/2.",
+    "Largest = (5 + √5)/2."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "How many of these matrices have eigenvalue 1?<table class=\"lv-t\"><tr><td>[1 0; 0 0]</td><td>[0 1; 0 0]</td><td>[1 −1; 1 1]</td><td>[−1 0; 1 −1]</td></tr></table>",
+   "options": [
+    "Four",
+    "Three",
+    "Two",
+    "One"
+   ],
+   "answer": 3,
+   "solution": [
+    "Eigenvalues: {1, 0}, {0, 0}, {1 ± i}, {−1, −1} → only the first has 1."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "A = <table class=\"lv-t\"><tr><td>2</td><td>3</td></tr><tr><td>x</td><td>y</td></tr></table> has eigenvalues 4 and 8. Then …",
+   "options": [
+    "x = −3, y = 9",
+    "x = −4, y = 10",
+    "x = 5, y = 8",
+    "x = 4, y = 10"
+   ],
+   "answer": 1,
+   "solution": [
+    "Trace: 2 + y = 12 → y = 10. Determinant: 2y − 3x = 32 → x = −4."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "A is 2 × 2 with a11 = a12 = a21 = 1 and a22 = −1. What are the eigenvalues of A<sup>19</sup>?",
+   "options": [
+    "1024 and −1024",
+    "1024√2 and −1024√2",
+    "4√2 and −4√2",
+    "512√2 and −512√2"
+   ],
+   "answer": 3,
+   "solution": [
+    "A² = 2I, so A<sup>19</sup> = 2<sup>9</sup>A.",
+    "A has eigenvalues ±√2 → A<sup>19</sup> has ±512√2."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "How many solutions does this system have? 3x + 2y = 1, 4x + 7z = 1, x + y + z = 3, x − 2y + 7z = 0",
+   "nat": [
+    1,
+    1
+   ],
+   "solution": [
+    "The coefficient matrix has rank 3 and the system is consistent (least squares gives zero residual) → exactly one solution (x, y, z) = (−2.2, 3.8, 1.4)."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "For a 4 × 4 symmetric positive-definite matrix, what is the dot product of eigenvectors belonging to two different eigenvalues?",
+   "nat": [
+    0,
+    0
+   ],
+   "solution": [
+    "Eigenvectors of a symmetric matrix for different eigenvalues are orthogonal → 0."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "A = [2, −4, 7]ᵀ [1, 9, 5] (a column times a row). What is det A?",
+   "nat": [
+    0,
+    0
+   ],
+   "solution": [
+    "A is 3 × 3 of rank 1 → determinant 0."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "What is the product of the non-zero eigenvalues of<table class=\"lv-t\"><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table>?",
+   "nat": [
+    6,
+    6
+   ],
+   "solution": [
+    "Eigenvalues: 2, 3, 0, 0, 0 (rows 1/5 form a block with eigenvalue 2, rows 2–4 a block with eigenvalue 3).",
+    "Product = 6."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "V1 and V2 are 4-dimensional subspaces of a 6-dimensional space V. What is the smallest possible dimension of V1 ∩ V2?",
+   "nat": [
+    2,
+    2
+   ],
+   "solution": [
+    "dim(V1 ∩ V2) = dim V1 + dim V2 − dim(V1 + V2) ≥ 4 + 4 − 6 = 2."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "Which is TRUE for every n × n matrix with only real eigenvalues?",
+   "options": [
+    "If trace × determinant > 0, all eigenvalues are positive",
+    "If the trace is positive, all eigenvalues are positive",
+    "If the determinant is positive, all eigenvalues are positive",
+    "If the trace is positive and the determinant negative, at least one eigenvalue is negative"
+   ],
+   "answer": 3,
+   "solution": [
+    "Trace = sum and determinant = product of the eigenvalues.",
+    "A negative determinant means an odd number of negative eigenvalues → at least one is negative. The other statements have counterexamples (e.g. eigenvalues −1, −1, 3)."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "In the LU decomposition of [2 2; 4 9] where both diagonal entries of U are 1, what is l22?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "U = [1 u; 0 1]: l11 = 2, l11·u = 2 → u = 1; l21 = 4; l21·u + l22 = 9 → l22 = 5."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "A = [1 4; b a] has eigenvalues −1 and 7. What are a and b?",
+   "options": [
+    "a = 3, b = 5",
+    "a = 5, b = 3",
+    "a = 4, b = 6",
+    "a = 6, b = 4"
+   ],
+   "answer": 1,
+   "solution": [
+    "Trace: 1 + a = 6 → a = 5. Determinant: a − 4b = −7 → b = 3."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "What is the larger eigenvalue of [4 5; 2 1]?",
+   "nat": [
+    6,
+    6
+   ],
+   "solution": [
+    "λ² − 5λ − 6 = 0 → 6 and −1."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "Take<table class=\"lv-t\"><tr><td>3</td><td>4</td><td>45</td></tr><tr><td>7</td><td>9</td><td>105</td></tr><tr><td>13</td><td>2</td><td>195</td></tr></table>(i) add the third row to the second; (ii) subtract the third column from the first. What is the determinant of the result?",
+   "nat": [
+    0,
+    0
+   ],
+   "solution": [
+    "Neither operation changes the determinant.",
+    "Column 3 = 15 × column 1, so the original determinant is 0."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "px + qy + rz = 0, qx + ry + pz = 0, rx + py + qz = 0 has a non-trivial solution. Which is true?",
+   "options": [
+    "p − q + r = 0 or p = q = −r",
+    "p + q − r = 0 or p = −q = r",
+    "p + q + r = 0 or p = q = r",
+    "p − q + r = 0 or p = −q = −r"
+   ],
+   "answer": 2,
+   "solution": [
+    "The determinant must be 0: it equals −(p³ + q³ + r³ − 3pqr) = −(p + q + r)·½[(p − q)² + (q − r)² + (r − p)²].",
+    "So p + q + r = 0 or p = q = r."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "Two eigenvalues of a real 3 × 3 matrix P are 2 + √−1 and 3. What is det P?",
+   "nat": [
+    15,
+    15
+   ],
+   "solution": [
+    "Complex eigenvalues of a real matrix come in conjugate pairs → 2 − i too.",
+    "det = (2 + i)(2 − i)(3) = 15."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "Systems of m linear equations in n variables. I. If m < n, every such system has a solution. II. If m > n, no such system has a solution. III. If m = n, some such system has a solution. Which is correct?",
+   "options": [
+    "I, II and III",
+    "Only II and III",
+    "Only III",
+    "None"
+   ],
+   "answer": 2,
+   "solution": [
+    "I fails (e.g. x + y = 0 and x + y = 1 with a third variable). II fails (redundant equations). III is true (e.g. all-zero right-hand side)."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "A has eigenvalues 1, 2, 4. What is det((A<sup>−1</sup>)ᵀ)?",
+   "options": [
+    "1/8",
+    "1",
+    "1/4",
+    "2"
+   ],
+   "answer": 0,
+   "solution": [
+    "det A = 8; transposing keeps it and inverting gives 1/8."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "Scalars c1 … cn, not all zero, satisfy Σ cᵢaᵢ = 0 for columns aᵢ ∈ ℝⁿ. Let A = [a1 … an] and b = Σ aᵢ. The system Ax = b has …",
+   "options": [
+    "a unique solution x = (1, …, 1)",
+    "no solution",
+    "infinitely many solutions",
+    "finitely many solutions"
+   ],
+   "answer": 2,
+   "solution": [
+    "The columns are dependent, so A is singular.",
+    "x = (1, 1, …, 1) solves it, and adding any multiple of (c1, …, cn) gives another solution → infinitely many."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "A is a real n × n symmetric matrix of rank 2 with Σᵢ Σⱼ A<sub>ij</sub>² = 50. (i) One eigenvalue lies in [−5, 5]. (ii) The eigenvalue of largest magnitude is strictly greater than 5 in magnitude. Which are necessarily correct?",
+   "options": [
+    "Both",
+    "(i) only",
+    "(ii) only",
+    "Neither"
+   ],
+   "answer": 1,
+   "solution": [
+    "For symmetric A, Σ A<sub>ij</sub>² = Σ λ² = 50 with only two non-zero eigenvalues.",
+    "(i): rank 2 < n gives an eigenvalue 0 (and in any case λ1² + λ2² = 50 forces one of them to be ≤ 5 in magnitude). (ii) fails for λ1 = λ2 = 5."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "A real 3 × 3 matrix M has characteristic polynomial λ³ − 4λ² + aλ + 30, and 2 is an eigenvalue. What is the largest absolute value among its eigenvalues?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "Put λ = 2: 8 − 16 + 2a + 30 = 0 → a = −11.",
+    "λ³ − 4λ² − 11λ + 30 = (λ − 2)(λ − 5)(λ + 3) → largest |λ| = 5."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "A 2 × 2 matrix P has as its only eigenvectors the multiples of [1, 4]ᵀ. Which statements are necessarily true? (I) P has no inverse. (II) P has a repeated eigenvalue. (III) P cannot be diagonalised.",
+   "options": [
+    "Only I and III",
+    "Only II",
+    "Only I and II",
+    "Only II and III"
+   ],
+   "answer": 3,
+   "solution": [
+    "One independent eigenvector for a 2 × 2 matrix → a repeated eigenvalue with a one-dimensional eigenspace → not diagonalisable (II, III).",
+    "The eigenvalue may be non-zero, so P may be invertible (I not necessary)."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "X is a square matrix. I: X is invertible. II: det X ≠ 0. Which is TRUE?",
+   "options": [
+    "I implies II, not conversely",
+    "II implies I, not conversely",
+    "Neither implies the other",
+    "I and II are equivalent"
+   ],
+   "answer": 3,
+   "solution": [
+    "A square matrix is invertible exactly when its determinant is non-zero → equivalent."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "A, B are real n × n matrices. I. rank(AB) = rank(A) × rank(B). II. det(AB) = det(A) × det(B). III. rank(A + B) ≤ rank(A) + rank(B). IV. det(A + B) ≤ det(A) + det(B). Which are TRUE?",
+   "options": [
+    "I and II only",
+    "I and IV only",
+    "II and III only",
+    "III and IV only"
+   ],
+   "answer": 2,
+   "solution": [
+    "II and III always hold.",
+    "I fails (I × I has rank n, not n²); IV fails (A = B = I with n = 2: det 2I = 4 > 2)."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "What is the largest eigenvalue of the 4 × 4 matrix with 0 on the diagonal and 1 everywhere else?",
+   "nat": [
+    3,
+    3
+   ],
+   "solution": [
+    "It is J − I (J = all-ones): eigenvalues 4 − 1 = 3 and −1 (three times) → 3."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "P is a 4 × 5 matrix and every solution of Px = 0 is a multiple of [2 5 4 3 1]ᵀ. What is the rank of P?",
+   "nat": [
+    4,
+    4
+   ],
+   "solution": [
+    "Nullity = 1, so rank = 5 − 1 = 4."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "x1 + x2 − 2x3 = 4, x1 + 3x2 − x3 = 7, 2x1 + x2 − 5x3 = 7 is solved by LU decomposition with L unit lower-triangular (Doolittle). Which is correct?",
+   "options": [
+    "L32 = 2, U33 = −1/2, x1 = −1",
+    "L32 = 2, U33 = 2, x1 = −1",
+    "L32 = −1/2, U33 = 2, x1 = 0",
+    "L32 = −1/2, U33 = −1/2, x1 = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "U row 1 = [1, 1, −2]; l21 = 1, l31 = 2; U row 2 = [0, 2, 1]; l32 = (1 − 2)/2 = −1/2; u33 = −5 + 4 + 1/2 = −1/2.",
+    "Solving gives x = (0, 2, −1) → x1 = 0."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "A is any n × m real matrix with m > n. Which is TRUE about Ax = 0?",
+   "options": [
+    "There are at least m − n linearly independent solutions",
+    "There are m − n independent vectors spanning every solution",
+    "There is a non-zero solution with at least m − n zero variables",
+    "There is a solution with at least n non-zero variables"
+   ],
+   "answer": 0,
+   "solution": [
+    "rank A ≤ n, so the null space has dimension ≥ m − n → at least m − n independent solutions.",
+    "(B) fails when the rank is below n (more solutions are needed); (C), (D) are not guaranteed."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "A is a real n × n matrix and B is A with two rows swapped. Which are TRUE?",
+   "options": [
+    "If A is invertible, so is B",
+    "det B = −det A",
+    "If trace A = 0, then trace B = 0",
+    "If A is symmetric, so is B"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": [
+    "A row swap flips the sign of the determinant, so invertibility is kept (A, B true).",
+    "The trace and symmetry can change (swap rows of [[0,1],[1,0]] → I has trace 2)."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "A is the adjacency matrix of a simple undirected graph G and A is its own inverse. Which is always TRUE?",
+   "options": [
+    "G is a cycle",
+    "G is a perfect matching",
+    "G is a complete graph",
+    "No such G exists"
+   ],
+   "answer": 1,
+   "solution": [
+    "A² = I: the diagonal of A² counts each vertex's degree → every degree is 1; off-diagonal 0 → no paths of length 2.",
+    "So G is a perfect matching."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "For real k: x + ky = 1 and kx + y = −1. Which are correct?",
+   "options": [
+    "Exactly one k gives no solution",
+    "Infinitely many k give no solution",
+    "Exactly one k gives exactly one solution",
+    "Exactly one k gives infinitely many solutions"
+   ],
+   "answer": [
+    0,
+    3
+   ],
+   "solution": [
+    "det = 1 − k² = 0 only for k = ±1.",
+    "k = 1: x + y = 1 and x + y = −1 → no solution. k = −1: both equations are x − y = 1 → infinitely many. Every other k → unique solution."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "L, M, N are non-singular 3 × 3 matrices with L² = L<sup>−1</sup>, M = L<sup>8</sup>, N = L². What is det(M − N)?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 0,
+   "solution": [
+    "L³ = I, so L<sup>8</sup> = L<sup>6</sup>L² = L² → M = N → det(M − N) = 0."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "How many 4 × 4 matrices with entries in {0, 1} have an even number of 1s in every row and every column?",
+   "options": [
+    "512",
+    "1025",
+    "1023",
+    "255"
+   ],
+   "answer": 0,
+   "solution": [
+    "Choose the top-left 3 × 3 block freely (2⁹ ways); the last column and row are then forced, and the corner is consistent.",
+    "2⁹ = 512."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "For n > 1, what is the largest possible multiplicity of an eigenvalue of a real n × n matrix?",
+   "options": [
+    "n",
+    "n − 1",
+    "1",
+    "n + 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "The identity matrix has eigenvalue 1 with multiplicity n, and no eigenvalue can exceed n."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "n > 1 and M is a real n × n matrix whose null space contains (0, 1, 0, …, 0). Which are always correct?",
+   "options": [
+    "det M = 1",
+    "det M = 0",
+    "rank M = 1",
+    "The null space has at least two non-zero vectors"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": [
+    "A non-zero null vector makes M singular → det M = 0.",
+    "Any multiple of that vector is also in the null space → at least two non-zero null vectors. The rank need not be 1."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "ax + y = b and 16x + ay = 24 have multiple solutions for suitable a and b. What is ab?",
+   "nat": [
+    24,
+    24
+   ],
+   "solution": [
+    "Need a/16 = 1/a = b/24 → a² = 16 and b = 24/a → ab = 24."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+  }
+ ]
+}
