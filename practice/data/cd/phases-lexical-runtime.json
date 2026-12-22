@@ -638,5 +638,32 @@
 "src": "gfg:gate-cs-1997",
 "qno": 8,
 "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-1997-8705",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "cd",
+"topic": "phases-lexical-runtime",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "With static (lexical) scoping, which variables can be used in S1 and in S2?<pre>procedure A;\n    x, y: integer;\n    procedure B;\n        x, z: real;\n        S1\n    end B;\n    procedure C;\n        i: integer;\n        S2\n    end C;\nend A;</pre>",
+"options": [
+"S1: A's x, y, B's x and z; S2: B's x, y and i",
+"S1: B's x, y and z; S2: B's x, i and z",
+"S1: B's x, z and y; S2: A's x, i and y",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"S1 is inside B: B's own x and z, plus A's y (A's x is hidden by B's x).",
+"S2 is inside C: C's i plus A's x and y (B's variables are not visible from C)."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 33,
+"verified": "reasoned; compared with the GATE key"
 }
 ]
