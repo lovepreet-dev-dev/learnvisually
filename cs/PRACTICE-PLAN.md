@@ -1,0 +1,63 @@
+# GATE CSE practice + mock-test plan (draft for the user's approval, 2026-12-22)
+
+Direction change (user, 2026-12-22): stop writing new explainer pages; make the site the place to PRACTISE GATE CSE.
+Order: 1 extract questions → 2 learn the paper pattern → 3 build the engine → 4 fill existing topics → 5 question-only
+pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
+
+## Where we start
+- Site: 98 topic pages; on them 508 GATE, 25 UGC NET, 2 ISRO and 477 practice questions.
+- Private pool (TASK FOLDER/pyq): ~3,200 GATE CS 1996–2026 + GATE IT 2004–08 questions, already tagged by subject;
+  only the ~500 above are reworded, solved and checked so far.
+- Not on the site at all: Computer Networks, Digital Logic, Engineering & Discrete Maths, General Aptitude, C programming.
+
+## 1 · Question bank (one format for everything)
+- `practice/data/<subject>/<topic>.json`, one record per question:
+  id, exam, year, set, subject, topic, type (MCQ/MSQ/NAT), marks (1/2), negative, q, options, answer / nat range,
+  solution steps, source, verified (how it was checked), origin (pyq / practice).
+- Migrate the 97 existing `cs/data/pyq/*.js` banks + inline blocks into it (pages keep working: they read the new files).
+- Rules stay: reword (never copy), solve ourselves, check numericals with a script, never invent an exam or year.
+
+## 2 · Sources (what is allowed)
+- Official papers with answer keys: GATE (IIT organising sites), ISRO Scientist/Engineer CS (isro.gov.in),
+  UGC NET (NTA papers + final keys). Year labels come only from these papers.
+- The GfG year-wise GATE quizzes already downloaded (to find + locate questions; text is reworded).
+- NOT used: GATE Overflow (blocks automated access — we don't get around it), coaching books / test-series PDFs /
+  scanned books (copyrighted; an ad-supported site must not republish them).
+- Practice questions = our own, written in GATE style per topic and checked by script.
+
+## 3 · The GATE pattern (what the generator follows)
+- 65 questions, 100 marks, 180 minutes. GA: 10 Q (5 × 1 mark, 5 × 2 marks) = 15. CS: 55 Q (25 × 1, 30 × 2) = 85.
+- MCQ: −1/3 (1-mark), −2/3 (2-mark). MSQ and NAT: no negative marks; MSQ all-or-nothing.
+- Subject weights computed from the tagged 2014–2026 papers (marks per subject per paper, mean and range); topic
+  weights inside a subject from how often each topic appeared. Stored as `practice/data/blueprint.json`.
+- First estimate (to be replaced by the computed one): GA 15 · Eng + Discrete Maths ~13 · Digital Logic ~6 ·
+  COA ~9 · Programming + DS ~10 · Algorithms ~8 · TOC ~9 · Compiler ~6 · OS ~9 · DBMS ~8 · CN ~9.
+
+## 4 · Engine (`practice/`, plain JS, no packages, works on GitHub Pages)
+- Paper generator: seeded random → same mock for everyone. Fills each subject's marks from the blueprint, draws
+  topics by their historical frequency (so some mocks have topic 1, some topic 2, some both — as in real years),
+  keeps the MCQ/MSQ/NAT mix and 1/2-mark split of recent papers, no question twice across the 10 fixed mocks.
+- Exam screen in the GATE CBT style (own design): timer, question palette (answered / not answered / marked for
+  review), NAT keypad, on-screen calculator, submit → score with negative marking, per-subject + per-topic table,
+  time per question, solutions.
+- Modes: 10 full mocks · subject test (pick subject → N random questions) · topic sets (each topic's pool split
+  into sets of 10: Set 1, Set 2 …) · "redo my wrong ones" · bookmarks.
+- Progress: first version keeps history in the browser (localStorage: attempts, right, wrong, unattempted, scores
+  over time) with export/import. Real registration (accounts, sync across devices) needs a backend — proposal:
+  Supabase free tier later, only after the user agrees (new service + privacy policy).
+- Built as a self-contained `practice/` folder so it can move to its own domain later.
+
+## 5 · Filling order
+1. Engine + blueprint + migration (uses the 1,000 questions we already have).
+2. All remaining GATE PYQs from the pool for the 98 existing topics (target: every PYQ of each topic).
+3. Question-only pages for missing subjects/topics (CN, DL, maths, GA, C, remaining DS/TOC/CD/COA topics) → this
+   is what full mocks need for GA/maths/CN/DL.
+4. 10 full mocks (once every subject has enough questions).
+5. Practice questions: 30 per topic first, then grow towards 100 for the high-weight topics.
+6. ISRO and UGC NET papers (year-labelled), then other exams.
+
+## 6 · Schedule (to set up only when the user says so)
+- Cron every 15 min; a run starts only if the current 5-hour window ends within 60 min (get_usage resetsIn ≤ 60)
+  and its usage is < 80 %; stops (commit, log) as soon as it reaches 80 %. Proposed extra guard: weekly < 85 %.
+- The old task `learnvisually-cs-pages` (new explainer pages) should be paused/replaced.
+- Push live only with push-ok.txt (as now).
