@@ -81,6 +81,33 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2006-2964",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "os",
+"topic": "classic-sync-problems",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Three processes synchronise with this barrier (S is a binary semaphore = 1; process_arrived and process_left are shared and start at 0). Each process calls barrier() whenever it needs to wait for the other two:<pre>void barrier(void) {\n 1: P(S);\n 2: process_arrived++;\n 3: V(S);\n 4: while (process_arrived != 3);\n 5: P(S);\n 6: process_left++;\n 7: if (process_left == 3) {\n 8:    process_arrived = 0;\n 9:    process_left = 0;\n10: }\n11: V(S);\n}</pre>Which change fixes the problem that appears when the barrier is called twice in a row?",
+"options": [
+"Replace lines 6 to 10 by just process_arrived--",
+"At the start, a process entering the barrier first waits until process_arrived has been reset to zero, and only then does P(S)",
+"Disable context switches at the start of the barrier and enable them at the end",
+"Make process_left private instead of shared"
+],
+"answer": 1,
+"solution": [
+"The bug is a new arrival being counted before the previous round has reset the counters. Waiting at the entry until the reset has happened keeps the rounds apart.",
+"Checked: with that entry wait, two back-to-back calls never deadlock; with option A they still can. C would hang the system while a process spins on line 4; D breaks the count of leavers."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 79,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
 "id": "gatecs-1999-8700",
 "exam": "GATE CS",
 "label": "GATE CS 1999",

@@ -148,16 +148,18 @@ def main():
     pool = load_pool()
     banks = collections.defaultdict(list)
     unknown, unmatched = [], []
-    seen = set()
+    seen, hids = set(), set()
 
     def add(subject, topic, item, origin):
         ex = exam_of(item)
         if not ex:
             return
-        key = strip(item["q"])[:160]
-        if (subject, topic, key) in seen:
+        key = strip(item["q"])[:160]  # kept for stable hash ids
+        # full stem + options: linked-answer pairs share a long stem and differ only after 160 chars / in options
+        full = strip(item["q"]) + " || " + " | ".join(strip(str(o)) for o in item.get("options", [])) + " || " + json.dumps(item.get("nat"))
+        if (subject, topic, full) in seen:
             return
-        seen.add((subject, topic, key))
+        seen.add((subject, topic, full))
         k = kind(item)
         src = item.get("src", origin)
         marks, poolid, n, score = None, None, None, 0
@@ -176,10 +178,13 @@ def main():
         st = parse_set(item.get("label"))
         base = re.sub(r"[^a-z]", "", ex.lower())
         hid = f"{base}-{year or 'x'}-{hashlib.sha1(key.encode()).hexdigest()[:8]}"
+        if hid in hids:  # two different questions with the same first 160 chars
+            hid = f"{base}-{year or 'x'}-{hashlib.sha1(full.encode()).hexdigest()[:8]}"
+        hids.add(hid)
         if poolid:
             qid = f"{base}-{year}{'-s%d' % st if st else ''}-{poolid}"
         else:
-            qid = f"{base}-{year or 'x'}-{hashlib.sha1(key.encode()).hexdigest()[:8]}"
+            qid = hid
         rec = {"id": qid, "exam": ex, "label": item.get("label") or ex, "year": year, "set": st,
                "subject": subject, "topic": topic, "type": k, "marks": marks, "negative": neg(k, marks),
                "q": item["q"]}
@@ -197,6 +202,7 @@ def main():
         if marks is None and ex.startswith("GATE"):
             unknown.append(f"{qid} {rec['label']} {subject}/{topic}")
         rec["_score"], rec["_hid"], rec["_tok"] = (score if poolid else 0), hid, tokens(item["q"])
+        rec["_item"], rec["_slug"], rec["_base"] = item, (src[4:] if src.startswith("gfg:") else None), base
         banks[(subject, topic)].append(rec)
 
     for f in sorted(glob.glob(os.path.join(ROOT, "cs", "data", "pyq", "*", "*.js"))):
@@ -230,26 +236,33 @@ def main():
     for recs in banks.values():
         for r in recs:
             groups[r["id"]].append(r)
-    drop = set()
-    for qid, rs in groups.items():
+    drop, rematched = set(), []
+    for qid, rs in list(groups.items()):
         if len(rs) < 2:
             continue
         rs.sort(key=lambda r: -r["_score"])
         top = rs[0]
         for r in rs[1:]:
             j = len(r["_tok"] & top["_tok"]) / max(1, len(r["_tok"] | top["_tok"]))
-            if j >= 0.45:
+            same_page = (r["subject"], r["topic"]) == (top["subject"], top["topic"])
+            if j >= 0.45 and not same_page:  # the same question on two topic pages
                 top.setdefault("also", []).append(r["subject"] + "/" + r["topic"])
                 drop.add(id(r))
-            else:
-                r["id"], r["marks"], r["negative"] = r["_hid"], None, neg(r["type"], None)
-                r.pop("qno", None)
-                if r["exam"].startswith("GATE"):
-                    unknown.append(f"{r['id']} {r['label']} {r['subject']}/{r['topic']} (pool row clash)")
+                continue
+            # a different question (often the other half of a linked-answer pair): try the paper's other rows
+            claimed = {g.rsplit("-", 1)[-1] for g in groups}
+            rows = [x for x in pool.get(r["_slug"] or "", []) if x["id"] not in claimed]
+            alt, sc = match(r["_item"], rows) if rows else (None, 0)
+            if alt:  # suggestion only — score alone picked wrong rows (run 5); verify, then pin with "pool" in the source item
+                rematched.append(f"{r['label']} {r['subject']}/{r['topic']} → maybe row {alt['id']} (score {sc:.2f}) | {strip(r['q'])[:90]}")
+            r["id"], r["marks"], r["negative"] = r["_hid"], None, neg(r["type"], None)
+            r.pop("qno", None)
+            if r["exam"].startswith("GATE"):
+                unknown.append(f"{r['id']} {r['label']} {r['subject']}/{r['topic']} (pool row clash)")
     for key in list(banks):
         banks[key] = [r for r in banks[key] if id(r) not in drop]
         for r in banks[key]:
-            for k in ("_score", "_hid", "_tok"):
+            for k in ("_score", "_hid", "_tok", "_item", "_slug", "_base"):
                 r.pop(k, None)
     index = []
     for (subject, topic), recs in sorted(banks.items()):
@@ -273,6 +286,7 @@ def main():
     with open(os.path.join(ROOT, "practice", "tools", "pool-unmatched.txt"), "w") as fh:
         fh.write("# bank items not matched to a pool row (no qno/marks)\n" + "\n".join(unmatched) + "\n")
     tot = sum(i["count"] for i in index)
+    print("pool-row clashes (check by hand, pin with \"pool\"):\n  " + "\n  ".join(rematched) if rematched else "no pool-row clashes")
     print(f"{len(index)} topics, {tot} questions; marks known {sum(i['marks1']+i['marks2'] for i in index)}; "
           f"marks unknown (GATE) {len(unknown)}; unmatched {len(unmatched)}")
 

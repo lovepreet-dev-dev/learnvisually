@@ -448,6 +448,33 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-1996-16f1516c",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "dbms",
+"topic": "joins-division",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Library schema: USERS(User#, UserName, HomeTown), BOOKS(Book#, BookTitle, AuthorName), ISSUED(Book#, User#, Date). What does this query find?<br>σ<sub>User# = 6</sub>(π<sub>User#, BookTitle</sub>((USERS ⋈ ISSUED) ⋈ BOOKS))",
+"options": [
+"Titles of all books ever issued to anyone",
+"Titles of the books that have been issued to the user with User# 6",
+"Names of users who borrowed book number 6",
+"Titles of books never issued to user 6"
+],
+"answer": 1,
+"solution": [
+"USERS ⋈ ISSUED ⋈ BOOKS pairs each issue record with its user and its book.",
+"π keeps (User#, BookTitle); σ then keeps only the pairs with User# = 6.",
+"So the result lists the titles of books issued to user 6 (with the User# column alongside)."
+],
+"src": "gfg:gate-cs-1996",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
 "id": "gatecs-1996-5008",
 "exam": "GATE CS",
 "label": "GATE CS 1996",
@@ -473,10 +500,7 @@
 ],
 "src": "gfg:gate-cs-1996",
 "qno": 75,
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)",
-"also": [
-"dbms/joins-division"
-]
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
 "id": "gateit-2006-5190",
