@@ -189,6 +189,15 @@ def main():
         m = re.search(r"\]\s*=\s*(\[.*\])\s*;?\s*$", open(f).read(), re.S)
         for it in json.loads(m.group(1)):
             add(subject, topic, it, "site-bank")
+    # question-only topics (no explainer page): practice/bank/<subject>/<topic>.json = {"title": ..., "questions": [...]}
+    titles = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "practice", "bank", "*", "*.json"))):
+        subject = os.path.basename(os.path.dirname(f))
+        topic = os.path.basename(f)[:-5]
+        d = json.load(open(f))
+        titles[(subject, topic)] = d.get("title")
+        for it in d.get("questions", []):
+            add(subject, topic, it, "practice-bank")
     for f in sorted(glob.glob(os.path.join(ROOT, "cs", "*", "*.html"))):
         subject = os.path.basename(os.path.dirname(f))
         topic = os.path.basename(f)[:-5]
@@ -232,9 +241,15 @@ def main():
         os.makedirs(os.path.join(OUT, subject), exist_ok=True)
         with open(os.path.join(OUT, subject, topic + ".json"), "w") as fh:
             json.dump(recs, fh, ensure_ascii=False, indent=0)
-        index.append({"subject": subject, "topic": topic, "count": len(recs),
+        entry = {"subject": subject, "topic": topic}
+        if titles.get((subject, topic)):
+            entry["title"] = titles[(subject, topic)]
+            entry["page"] = False
+        else:
+            entry["page"] = os.path.exists(os.path.join(ROOT, "cs", subject, topic + ".html"))
+        index.append(dict(entry, **{"count": len(recs),
                       "gate": sum(r["exam"].startswith("GATE") for r in recs),
-                      "marks1": sum(r["marks"] == 1 for r in recs), "marks2": sum(r["marks"] == 2 for r in recs)})
+                      "marks1": sum(r["marks"] == 1 for r in recs), "marks2": sum(r["marks"] == 2 for r in recs)}))
     with open(os.path.join(OUT, "index.json"), "w") as fh:
         json.dump(index, fh, indent=1)
     with open(os.path.join(ROOT, "practice", "tools", "marks-unknown.txt"), "w") as fh:

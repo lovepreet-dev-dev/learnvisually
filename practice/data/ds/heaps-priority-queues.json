@@ -1,0 +1,248 @@
+[
+{
+"id": "gatecs-2023-12055",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A priority queue A with n elements is a max-heap. EXTRACT-MAX(A) removes and returns the largest element; INSERT(A, key) adds a key; both keep the heap property. What are their worst-case running times?",
+"options": [
+"Both O(1)",
+"Both O(log n)",
+"EXTRACT-MAX O(1), INSERT O(n)",
+"EXTRACT-MAX O(1), INSERT O(log n)"
+],
+"answer": 1,
+"solution": [
+"EXTRACT-MAX moves the last leaf to the root and sifts it down: up to the height, O(log n).",
+"INSERT adds a leaf and sifts it up: also O(log n)."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 45,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s1-4270",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The array 40, 30, 20, 10, 15, 16, 17, 8, 4 is a max-heap. 35 is inserted. What is the new array?",
+"options": [
+"40, 30, 20, 10, 15, 16, 17, 8, 4, 35",
+"40, 35, 20, 10, 30, 16, 17, 8, 4, 15",
+"40, 30, 20, 10, 35, 16, 17, 8, 4, 15",
+"40, 35, 20, 10, 15, 16, 17, 8, 4, 30"
+],
+"answer": 1,
+"solution": [
+"35 goes to index 9 (0-based); its parent is index 4 (15) → swap.",
+"Now at index 4, parent index 1 (30) → swap. Parent index 0 is 40 → stop.",
+"Result 40, 35, 20, 10, 30, 16, 17, 8, 4, 15."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 42,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s2-4268",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A max-heap priority queue has level order 10, 8, 5, 3, 2. Then 1 and 7 are inserted, in that order. What is the level order now?",
+"options": [
+"10, 8, 7, 3, 2, 1, 5",
+"10, 8, 7, 2, 3, 1, 5",
+"10, 8, 7, 1, 2, 3, 5",
+"10, 8, 7, 5, 3, 2, 1"
+],
+"answer": 0,
+"solution": [
+"1 goes in as the left child of 5 — no swap: 10, 8, 5, 3, 2, 1.",
+"7 goes in as the right child of 5 → swap with 5; its new parent is 10 → stop.",
+"Level order 10, 8, 7, 3, 2, 1, 5 (the same question also appeared in GATE 2005)."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 10,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4984",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which array is a binary max-heap?",
+"options": [
+"25, 12, 16, 13, 10, 8, 14",
+"25, 14, 13, 16, 10, 8, 12",
+"25, 14, 16, 13, 10, 8, 12",
+"25, 14, 12, 13, 10, 8, 16"
+],
+"answer": 2,
+"solution": [
+"Check every parent ≥ its children (children of index i are 2i+1, 2i+2).",
+"A: 12 has child 13 ✗. B: 13 has child 16 ✗. D: 12 has child 16 ✗. C: 25 ≥ 14, 16; 14 ≥ 13, 10; 16 ≥ 8, 12 ✓."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 59,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-a8bf17f7",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The max-heap 25, 14, 16, 13, 10, 8, 12 has its maximum deleted twice. What is the array afterwards?",
+"options": [
+"14, 13, 12, 10, 8",
+"14, 12, 13, 8, 10",
+"14, 13, 8, 12, 10",
+"14, 13, 12, 8, 10"
+],
+"answer": 3,
+"solution": [
+"Delete 25: move 12 to the root and sift down → 16, 14, 12, 13, 10, 8.",
+"Delete 16: move 8 to the root → 8 swaps with 14, then with 13 → 14, 13, 12, 8, 10."
+],
+"src": "gfg:gate-cs-2009-gq",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-7398",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 3-ary max-heap is stored in an array: root at a[0], its three children at a[1..3], the next level from a[4] on (children of a[i] are a[3i+1..3i+3]). Which array is a valid 3-ary max-heap?",
+"options": [
+"1, 3, 5, 6, 8, 9",
+"9, 6, 3, 1, 8, 5",
+"9, 3, 6, 8, 5, 1",
+"9, 5, 6, 8, 3, 1"
+],
+"answer": 3,
+"solution": [
+"The children of a[0] are a[1..3]; the children of a[1] are a[4..6].",
+"B: a[1] = 6 but its child a[5] = 8 ✗. C: a[1] = 3 has children 5, 1 — 5 > 3 ✗. A is not even rooted at the max.",
+"D: 9 ≥ 5, 6, 8 and 5 ≥ 3, 1 ✓."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 76,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-7399",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Into the 3-ary max-heap 9, 5, 6, 8, 3, 1 (same layout: children of a[i] at a[3i+1..3i+3]) the keys 7, 2, 10, 4 are inserted in that order, each placed at a[n] and moved up. What is the final array?",
+"options": [
+"10, 7, 9, 8, 3, 1, 5, 2, 6, 4",
+"10, 9, 8, 7, 6, 5, 4, 3, 2, 1",
+"10, 9, 4, 5, 7, 6, 8, 2, 1, 3",
+"10, 8, 6, 9, 7, 2, 3, 4, 1, 5"
+],
+"answer": 0,
+"solution": [
+"7 at a[6], parent a[1] = 5 → swap: 9, 7, 6, 8, 3, 1, 5.",
+"2 at a[7], parent a[2] = 6 → stays. 10 at a[8], parent a[2] = 6 → swap, then parent a[0] = 9 → swap: 10, 7, 9, 8, 3, 1, 5, 2, 6.",
+"4 at a[9], parent a[3] = 8 → stays. Final 10, 7, 9, 8, 3, 1, 5, 2, 6, 4 (checked by simulation)."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 77,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-4195",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A set of integers must support, each in O(log n): deleting the smallest element, and inserting an element only if it is not already present. Which structure works?",
+"options": [
+"A heap, but not a balanced BST",
+"A balanced BST, but not a heap",
+"Both",
+"Neither"
+],
+"answer": 1,
+"solution": [
+"'Insert only if absent' needs a membership test. A heap cannot search in O(log n) (it may need O(n)).",
+"A balanced BST searches, inserts and deletes the minimum in O(log n) each."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 63,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-3227",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A stack of characters is built on a priority queue Q: PUSH(c) does INSERT(Q, c, K) with a key K chosen by the implementation, and POP does DELETEMIN(Q). In what order must the chosen keys be?",
+"options": [
+"Non-increasing",
+"Non-decreasing",
+"Strictly increasing",
+"Strictly decreasing"
+],
+"answer": 3,
+"solution": [
+"POP must return the most recently pushed item, so each new item must get the smallest key so far.",
+"Ties would let an older item come out first, so the keys must be strictly decreasing."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 32,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

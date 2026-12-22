@@ -1,0 +1,140 @@
+[
+{
+"id": "gatecs-2025-s2-144564",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Records with distinct positive keys are pushed onto and popped from a stack. We want an O(1) MIN operation that returns (without removing) the record with the smallest key, without making PUSH or POP slower. Which approach(es) work?",
+"options": [
+"Store with every record a pointer to the smallest-key record below it (or itself)",
+"Keep one pointer to the smallest-key record in the stack",
+"Keep an auxiliary array of the keys in sorted order",
+"Keep a min-heap of the keys"
+],
+"answer": [
+0
+],
+"solution": [
+"A: each record remembers the minimum of the stack up to it; PUSH computes it from the record below in O(1), POP needs nothing, MIN reads the top record — works.",
+"B: after the minimum is popped there is no way to find the next minimum in O(1).",
+"C and D make PUSH/POP cost O(n) or O(log n) to keep the extra structure updated."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 45,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2018-3193",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A queue is a non-circular singly linked list with a head pointer and a tail pointer (links run from head towards tail). Enqueue inserts a new node at the head; dequeue deletes the node at the tail. With the best implementation, what are their costs?",
+"options": [
+"Θ(1), Θ(1)",
+"Θ(1), Θ(n)",
+"Θ(n), Θ(1)",
+"Θ(n), Θ(n)"
+],
+"answer": 1,
+"solution": [
+"Inserting before the head is O(1).",
+"Deleting the tail needs the node before it (to update its link and the tail pointer); with only forward links that means walking from the head: Θ(n)."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 11,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s2-8587",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A circular queue is a singly linked list (each node: value, next) with exactly two pointers, FRONT and REAR. For O(1) insertion and deletion, which must hold? I. The front node's next points to the rear node. II. The rear node's next points to the front node.",
+"options": [
+"I only",
+"II only",
+"Both",
+"Neither"
+],
+"answer": 1,
+"solution": [
+"Insertion after REAR and deletion at FRONT are O(1) when the list is circular: REAR.next = FRONT closes the loop (II).",
+"I would break the order of the queue; it is not needed."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2012-2907",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A circular queue holding up to n − 1 elements uses an array of n cells; insertion uses index REAR and deletion uses FRONT, both starting at 0. What are the full and empty tests?",
+"options": [
+"Full: (REAR + 1) mod n == FRONT; empty: REAR == FRONT",
+"Full: (REAR + 1) mod n == FRONT; empty: (FRONT + 1) mod n == REAR",
+"Full: REAR == FRONT; empty: (REAR + 1) mod n == FRONT",
+"Full: (FRONT + 1) mod n == REAR; empty: REAR == FRONT"
+],
+"answer": 0,
+"solution": [
+"Empty when both indices are equal (the starting state).",
+"One cell is always left unused, so the queue is full when advancing REAR would make it equal FRONT."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 35,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-3256",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "ds",
+"topic": "stacks-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does this function do to a queue Q?<pre>void f(queue Q) {\n  int i;\n  if (!isEmpty(Q)) {\n    i = delete(Q);\n    f(Q);\n    insert(Q, i);\n  }\n}</pre>",
+"options": [
+"Leaves Q unchanged",
+"Reverses the order of Q",
+"Moves the front element to the rear, others unchanged",
+"Empties Q"
+],
+"answer": 1,
+"solution": [
+"The front element is removed, the rest of the queue is (recursively) handled first, and only then is the element appended at the rear.",
+"For 1, 2, 3, 4 this gives 4, 3, 2, 1: the queue is reversed."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

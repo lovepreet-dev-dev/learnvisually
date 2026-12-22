@@ -14,9 +14,15 @@
     var s = cat.subjects.filter(function (x) { return x.id === id; })[0];
     return s ? s.title : (EXTRA[id] || id);
   }
+  var idxTitles = {}, idxPage = {};
   function topicTitle(s, t) {
+    if (idxTitles[s + "/" + t]) return idxTitles[s + "/" + t];
     var x = cat.topics.filter(function (y) { return y.subject === s && y.slug === t; })[0];
-    return x ? x.title : t.replace(/-/g, " ");
+    return x ? x.title : t.charAt(0).toUpperCase() + t.slice(1).replace(/-/g, " ");
+  }
+  function topicLink(s, t) {
+    var name = esc(topicTitle(s, t));
+    return idxPage[s + "/" + t] === false ? name : '<a href="../cs/' + s + "/" + t + '.html">' + name + "</a>";
   }
   function fmtTime(sec) {
     sec = Math.max(0, Math.round(sec));
@@ -32,7 +38,12 @@
     if (!cache[url]) cache[url] = fetch(url).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); });
     return cache[url];
   }
-  function loadIndex() { return getJSON("data/index.json"); }
+  function loadIndex() {
+    return getJSON("data/index.json").then(function (idx) {
+      idx.forEach(function (e) { if (e.title) idxTitles[e.subject + "/" + e.topic] = e.title; idxPage[e.subject + "/" + e.topic] = e.page; });
+      return idx;
+    });
+  }
   function loadTopic(s, t) { return getJSON("data/" + s + "/" + t + ".json"); }
   function loadSubject(s) {
     return loadIndex().then(function (idx) {
@@ -125,8 +136,9 @@
             btns += '<a class="lvp-set' + (b ? " done" : "") + '" href="test.html?mode=set&s=' + s + "&t=" + e.topic + "&n=" + k + '">Set ' + k +
               (b ? ' <span class="lvp-setpct">' + pct(Math.max(0, b.total), b.max) + "%</span>" : "") + "</a>";
           }
-          html += '<li><div class="lvp-topic-name"><a href="../cs/' + s + "/" + e.topic + '.html">' + esc(topicTitle(s, e.topic)) +
-            '</a><span class="lvp-muted">' + e.count + " PYQs</span></div><div class=\"lvp-setrow\">" + btns + "</div></li>";
+          var name = esc(e.title || topicTitle(s, e.topic));
+          html += '<li><div class="lvp-topic-name">' + (e.page ? '<a href="../cs/' + s + "/" + e.topic + '.html">' + name + "</a>" : "<b>" + name + "</b>") +
+            '<span class="lvp-muted">' + e.count + " PYQs" + (e.page ? "" : " · questions only") + "</span></div><div class=\"lvp-setrow\">" + btns + "</div></li>";
         });
         html += "</ul></details>";
       });
@@ -413,7 +425,7 @@
           }).join("") + "</ol>" : "") +
           '<p><b>Your answer:</b> ' + answerText(q, st.answers[i]) + " · <b>Correct:</b> " + correctText(q) + "</p>" +
           '<details class="lvp-sol"><summary>Solution</summary><ol>' + (q.solution || []).map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>" +
-          '<p class="lvp-muted">Topic: <a href="../cs/' + q.subject + "/" + q.topic + '.html">' + esc(topicTitle(q.subject, q.topic)) + "</a></p></details></li>";
+          '<p class="lvp-muted">Topic: ' + topicLink(q.subject, q.topic) + "</p></details></li>";
       }).join("") + "</ol></div>";
     host.querySelector(".lvp-filter").addEventListener("click", function (e) {
       var f = e.target.getAttribute("data-f"); if (!f) return;
@@ -447,7 +459,7 @@
   function init() {
     var page = document.body.getAttribute("data-lvp-page");
     if (page === "hub") hub();
-    else if (page === "test") testPage();
+    else if (page === "test") loadIndex().catch(function () { return []; }).then(testPage);
     else if (page === "mock") mockPage();
     else if (page === "history") historyPage();
   }
