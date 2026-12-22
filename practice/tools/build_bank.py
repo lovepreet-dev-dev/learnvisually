@@ -71,7 +71,7 @@ def load_pool():
             nums[n] += 1
             opts = q.get("opts") or []
             text = q.get("q", "") + " " + " ".join(o.get("html", "") for o in opts if isinstance(o, dict))
-            m2 = re.search(r"\b([12])-mark", q.get("title", ""))
+            m2 = re.search(r"\b([12])[- ]?mark", q.get("title", ""), re.I)
             rows.append({"id": str(q.get("id")), "title": q.get("title", ""), "n": n, "marks": mk,
                          "tmarks": int(m2.group(1)) if m2 else None, "tok": tokens(text)})
         for r in rows:  # duplicate numbers → not trustworthy
