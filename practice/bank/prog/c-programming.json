@@ -554,6 +554,533 @@
    ],
    "src": "gfg:gate-cs-2017-set-1-gq",
    "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "What does this print?<pre>char *c = &quot;GATECSIT2017&quot;;\nchar *p = c;\nprintf(&quot;%d&quot;, (int) strlen(c + 2[p] - 6[p] - 1));</pre>",
+   "nat": [
+    2,
+    2
+   ],
+   "solution": [
+    "2[p] = p[2] = 'T' (84), 6[p] = 'I' (73) → c + 84 − 73 − 1 = c + 10, which is \"17\" → length 2."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "unsigned long int is 64 bits. What does fun(2⁴⁰) return?<pre>unsigned long int fun(unsigned long int n) {\n    unsigned long int i, j = 0, sum = 0;\n    for (i = n; i &gt; 1; i = i / 2) j++;\n    for ( ; j &gt; 1; j = j / 2) sum++;\n    return sum;\n}</pre>",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "40"
+   ],
+   "answer": 1,
+   "solution": [
+    "The first loop gives j = 40; the second halves 40 → 20 → 10 → 5 → 2 → 1: 5 steps."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "What is the output?<pre>void fun1(char *s1, char *s2) {\n  char *temp; temp = s1; s1 = s2; s2 = temp;\n}\nvoid fun2(char **s1, char **s2) {\n  char *temp; temp = *s1; *s1 = *s2; *s2 = temp;\n}\nint main() {\n  char *str1 = &quot;Hi&quot;, *str2 = &quot;Bye&quot;;\n  fun1(str1, str2);  printf(&quot;%s %s &quot;, str1, str2);\n  fun2(&amp;str1, &amp;str2); printf(&quot;%s %s&quot;, str1, str2);\n  return 0;\n}</pre>",
+   "options": [
+    "Hi Bye Bye Hi",
+    "Hi Bye Hi Bye",
+    "Bye Hi Hi Bye",
+    "Bye Hi Bye Hi"
+   ],
+   "answer": 0,
+   "solution": [
+    "fun1 swaps copies (no effect) → Hi Bye. fun2 swaps the caller's pointers → Bye Hi."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "What does this print?<pre>struct Ournode { char x, y, z; };\nint main() {\n  struct Ournode p = {&#x27;1&#x27;, &#x27;0&#x27;, &#x27;a&#x27; + 2};\n  struct Ournode *q = &amp;p;\n  printf(&quot;%c, %c&quot;, *((char *)q + 1), *((char *)q + 2));\n  return 0;\n}</pre>",
+   "options": [
+    "0, c",
+    "0, a+2",
+    "'0', 'a+2'",
+    "'0', 'c'"
+   ],
+   "answer": 0,
+   "solution": [
+    "Bytes 1 and 2 of the struct are y = '0' and z = 'a' + 2 = 'c' → 0, c."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "x and y are integers. How many times does Count(1024, 1024) print?<pre>Count(x, y) {\n    if (y != 1) {\n        if (x != 1) {\n            print(&quot;*&quot;);\n            Count(x / 2, y);\n        } else {\n            y = y - 1;\n            Count(1024, y);\n        }\n    }\n}</pre>",
+   "nat": [
+    10230,
+    10230
+   ],
+   "solution": [
+    "For each y from 1024 down to 2 (1023 values), x halves 1024 → 1: 10 prints.",
+    "1023 × 10 = 10230."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "What does this print?<pre>int counter = 0;\nint calc(int a, int b) {\n  int c;\n  counter++;\n  if (b == 3) return (a * a * a);\n  else {\n    c = calc(a, b / 3);\n    return (c * c * c);\n  }\n}\nint main() {\n  calc(4, 81);\n  printf(&quot;%d&quot;, counter);\n}</pre>",
+   "nat": [
+    4,
+    4
+   ],
+   "solution": [
+    "Calls with b = 81, 27, 9, 3 → 4."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "What value is printed?<pre>int jumble(int x, int y) {\n  x = 2 * x + y;\n  return x;\n}\nint main() {\n  int x = 2, y = 5;\n  y = jumble(y, x);\n  x = jumble(y, x);\n  printf(&quot;%d\\n&quot;, x);\n  return 0;\n}</pre>",
+   "nat": [
+    26,
+    26
+   ],
+   "solution": [
+    "y = 2·5 + 2 = 12; x = 2·12 + 2 = 26."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "What is displayed?<pre>int arr[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 5}, *ip = arr + 4;\nprintf(&quot;%d\\n&quot;, ip[1]);</pre>",
+   "nat": [
+    6,
+    6
+   ],
+   "solution": [
+    "ip points to arr[4]; ip[1] = arr[5] = 6."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "What happens when convert is called with a positive integer n?<pre>void convert(int n) {\n  if (n &lt; 0)\n    printf(&quot;%d&quot;, n);\n  else {\n    convert(n / 2);\n    printf(&quot;%d&quot;, n % 2);\n  }\n}</pre>",
+   "options": [
+    "It prints n in binary in reverse order and terminates",
+    "It prints n in binary but does not terminate",
+    "It prints nothing and does not terminate",
+    "It prints n in binary and terminates"
+   ],
+   "answer": 2,
+   "solution": [
+    "n / 2 eventually reaches 0, and convert(0) calls convert(0) again forever (0 is never < 0) — nothing is printed and it never terminates (until the stack overflows)."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "What is displayed?<pre>int r() {\n  int static num = 7;\n  return num--;\n}\nint main() {\n  for (r(); r(); r()) {\n    printf(&quot;%d &quot;, r());\n  }\n  return 0;\n}</pre>",
+   "options": [
+    "41",
+    "52",
+    "63",
+    "630"
+   ],
+   "answer": 1,
+   "solution": [
+    "Init uses 7; test 6 (true) → print 5; step 4; test 3 → print 2; step 1; test 0 → stop.",
+    "Output: 5 2 → '52'."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "How many times is sum printed?<pre>float sum = 0.0, j = 1.0, i = 2.0;\nwhile (i / j &gt; 0.0625) {\n    j = j + j;\n    printf(&quot;%f\\n&quot;, sum);\n}</pre>",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "i/j = 2, 1, 0.5, 0.25, 0.125 pass the test (j doubles each time); at 0.0625 it stops → 5 prints."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "What is the output?<pre>int a[] = {2, 4, 6, 8, 10};\nint i, sum = 0, *b = a + 4;\nfor (i = 0; i &lt; 5; i++)\n    sum = sum + (*b - i) - *(b - i);\nprintf(&quot;%d\\n&quot;, sum);</pre>",
+   "nat": [
+    10,
+    10
+   ],
+   "solution": [
+    "*b = 10. Terms: (10 − 0) − 10, (10 − 1) − 8, (10 − 2) − 6, (10 − 3) − 4, (10 − 4) − 2 = 0 + 1 + 2 + 3 + 4 = 10."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "What does pp(3, 4) return?<pre>int tob(int b, int *arr) {\n    int i;\n    for (i = 0; b &gt; 0; i++) {\n        if (b % 2) arr[i] = 1;\n        else       arr[i] = 0;\n        b = b / 2;\n    }\n    return i;\n}\nint pp(int a, int b) {\n    int arr[20];\n    int i, tot = 1, ex, len;\n    ex = a;\n    len = tob(b, arr);\n    for (i = 0; i &lt; len; i++) {\n        if (arr[i] == 1) tot = tot * ex;\n        ex = ex * ex;\n    }\n    return tot;\n}</pre>",
+   "nat": [
+    81,
+    81
+   ],
+   "solution": [
+    "pp is fast exponentiation: a<sup>b</sup> → 3⁴ = 81."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "What does fun2(5) return?<pre>int fun1(int n) {\n    static int i = 0;\n    if (n &gt; 0) { ++i; fun1(n - 1); }\n    return i;\n}\nint fun2(int n) {\n    static int i = 0;\n    if (n &gt; 0) { i = i + fun1(n); fun2(n - 1); }\n    return i;\n}</pre>",
+   "nat": [
+    55,
+    55
+   ],
+   "solution": [
+    "fun1's static i keeps growing: fun1(5) → 5, fun1(4) → 9, fun1(3) → 12, fun1(2) → 14, fun1(1) → 15.",
+    "fun2's i = 5 + 9 + 12 + 14 + 15 = 55."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "Which option is correct?<pre>int i, j, count;\ncount = 0;\ni = 0;\nfor (j = -3; j &lt;= 3; j++) {\n    if ((j &gt;= 0) &amp;&amp; (i++))\n        count = count + j;\n}\ncount = count + i;\nprintf(&quot;%d&quot;, count);</pre>",
+   "options": [
+    "It does not compile",
+    "It compiles and prints 10",
+    "It compiles and prints 8",
+    "It compiles and prints 13"
+   ],
+   "answer": 1,
+   "solution": [
+    "For j = 0 … 3, i++ is evaluated (old values 0, 1, 2, 3): adds j for j = 1, 2, 3 → 6; i ends at 4.",
+    "count = 6 + 4 = 10."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "Z has 10 elements, all equal to 1. What does SimpleFunction(Z, 10, 2) return?<pre>int SimpleFunction(int Y[], int n, int x)\n{\n    int total = Y[0], loopIndex;\n    for (loopIndex = 1; loopIndex &lt;= n - 1; loopIndex++)\n        total = x * total + Y[loopIndex];\n    return total;\n}</pre>",
+   "nat": [
+    1023,
+    1023
+   ],
+   "solution": [
+    "Horner evaluation of 1 + 2 + … + 2⁹ = 2¹⁰ − 1 = 1023."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "What is the output?<pre>int arr[4][5];\nint i, j;\nfor (i = 0; i &lt; 4; i++)\n    for (j = 0; j &lt; 5; j++)\n        arr[i][j] = 10 * i + j;\nprintf(&quot;%d&quot;, *(arr[1] + 9));</pre>",
+   "options": [
+    "14",
+    "20",
+    "24",
+    "30"
+   ],
+   "answer": 2,
+   "solution": [
+    "arr[1] + 9 walks 9 ints past the start of row 1 (row-major): row 2, column 4 → 24."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "What does SomeFunction(15, 255) return?<pre>int SomeFunction(int x, int y)\n{\n    if ((x == 1) || (y == 1)) return 1;\n    if (x == y) return x;\n    if (x &gt; y) return SomeFunction(x - y, y);\n    if (y &gt; x) return SomeFunction(x, y - x);\n}</pre>",
+   "nat": [
+    15,
+    15
+   ],
+   "solution": [
+    "It is subtraction-based gcd: gcd(15, 255) = 15."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "What is printed?<pre>int foo(int x, int y, int q)\n{\n    if ((x &lt;= 0) &amp;&amp; (y &lt;= 0)) return q;\n    if (x &lt;= 0) return foo(x, y - q, q);\n    if (y &lt;= 0) return foo(x - q, y, q);\n    return foo(x, y - q, q) + foo(x - q, y, q);\n}\nint main()\n{\n    int r = foo(15, 15, 10);\n    printf(&quot;%d&quot;, r);\n    return 0;\n}</pre>",
+   "nat": [
+    60,
+    60
+   ],
+   "solution": [
+    "Each of x and y needs two steps of 10 to reach ≤ 0; the recursion counts the interleavings C(4, 2) = 6, each returning 10 → 60."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "Which statement about this program is correct?<pre>struct Node { int value; struct Node *next; };\nint main()\n{\n    struct Node *boxE, *head, *boxN;\n    int index = 0;\n    boxE = head = (struct Node *) malloc(sizeof(struct Node));\n    head-&gt;value = index;\n    for (index = 1; index &lt;= 3; index++) {\n        boxN = (struct Node *) malloc(sizeof(struct Node));\n        boxE-&gt;next = boxN;\n        boxN-&gt;value = index;\n        boxE = boxN;\n    }\n    for (index = 0; index &lt;= 3; index++) {\n        printf(&quot;Value at index %d is %d\\n&quot;, index, head-&gt;value);\n        head = head-&gt;next;\n        printf(&quot;Value at index %d is %d\\n&quot;, index + 1, head-&gt;value);\n    }\n}</pre>",
+   "options": [
+    "It creates a linked list of five nodes",
+    "It goes into an infinite loop",
+    "The missing return is reported as a compile error",
+    "It dereferences an uninitialised pointer, which may cause a run-time error"
+   ],
+   "answer": 3,
+   "solution": [
+    "Four nodes are made and the last node's next is never set.",
+    "In the last iteration head becomes that garbage pointer and head->value dereferences it → undefined behaviour / possible crash."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "What is printed?<pre>int x = 1, z[2] = {10, 11};\nint *p = NULL;\np = &amp;x;\n*p = 10;\np = &amp;z[1];\n*(&amp;z[0] + 1) += 3;\nprintf(&quot;%d, %d, %d\\n&quot;, x, z[0], z[1]);</pre>",
+   "options": [
+    "1, 10, 11",
+    "1, 10, 14",
+    "10, 14, 11",
+    "10, 10, 14"
+   ],
+   "answer": 3,
+   "solution": [
+    "x becomes 10 through p; &z[0] + 1 is z[1], which becomes 14 → 10, 10, 14."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "What is printed?<pre>int a[3][3][3] = {{1, 2, 3, 4, 5, 6, 7, 8, 9},\n                  {10, 11, 12, 13, 14, 15, 16, 17, 18},\n                  {19, 20, 21, 22, 23, 24, 25, 26, 27}};\nint i = 0, j = 0, k = 0;\nfor (i = 0; i &lt; 3; i++) {\n    for (k = 0; k &lt; 3; k++)\n        printf(&quot;%d &quot;, a[i][j][k]);\n    printf(&quot;\\n&quot;);\n}</pre>",
+   "options": [
+    "1 2 3 / 10 11 12 / 19 20 21",
+    "1 4 7 / 10 13 16 / 19 22 25",
+    "1 2 3 / 4 5 6 / 7 8 9",
+    "1 2 3 / 13 14 15 / 25 26 27"
+   ],
+   "answer": 0,
+   "solution": [
+    "j stays 0: each line prints a[i][0][0..2] → 1 2 3 / 10 11 12 / 19 20 21."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "What integer is printed?<pre>int funcp() {\n    static int x = 1; x++;\n    return x;\n}\nint main() {\n    int x, y;\n    x = funcp();\n    y = funcp() + x;\n    printf(&quot;%d\\n&quot;, (x + y));\n    return 0;\n}</pre>",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "7"
+   ],
+   "answer": 3,
+   "solution": [
+    "x = 2; second call returns 3 → y = 5 → x + y = 7."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "What is the output?<pre>double a[2] = {20.0, 25.0}, *p, *q;\np = a;\nq = p + 1;\nprintf(&quot;%d,%d&quot;, (int)(q - p), (int)(*q - *p));</pre>",
+   "options": [
+    "4,8",
+    "8,5",
+    "1,5",
+    "1,8"
+   ],
+   "answer": 2,
+   "solution": [
+    "Pointer difference counts elements → 1; values differ by 5 → 1,5."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "Arguments are evaluated right to left. What is printed?<pre>int g(int p) { printf(&quot;%d&quot;, p); return p; }\nint h(int q) { printf(&quot;%d&quot;, q); return q; }\nvoid f(int x, int y) { g(x); h(y); }\nint main() { f(g(10), h(20)); }</pre>",
+   "options": [
+    "20101020",
+    "10202010",
+    "20102010",
+    "10201020"
+   ],
+   "answer": 0,
+   "solution": [
+    "Right to left: h(20) prints 20, then g(10) prints 10; inside f: g(10) prints 10, h(20) prints 20 → 20101020."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "What does this print?<pre>void foo(int *p, int x) { *p = x; }\nint main() {\n    int *z;\n    int a = 20, b = 25;\n    z = &amp;a;\n    foo(z, b);\n    printf(&quot;%d&quot;, a);\n    return 0;\n}</pre>",
+   "nat": [
+    25,
+    25
+   ],
+   "solution": [
+    "foo writes 25 into a through the pointer."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "What does this print?<pre>int foo(int S[], int size) {\n    if (size == 0) return 0;\n    if (size == 1) return 1;\n    if (S[0] != S[1]) return 1 + foo(S + 1, size - 1);\n    return foo(S + 1, size - 1);\n}\nint main() {\n    int A[] = {0, 1, 2, 2, 2, 0, 0, 1, 1};\n    printf(&quot;%d&quot;, foo(A, 9));\n    return 0;\n}</pre>",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "It counts runs of equal neighbours: 0 | 1 | 2 2 2 | 0 0 | 1 1 → 5."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "What does this print?<pre>int gate(int n) {\n    int d, t, newnum, turn;\n    newnum = turn = 0; t = 1;\n    while (n &gt;= t) t *= 10;\n    t /= 10;\n    while (t &gt; 0) {\n        d = n / t;\n        n = n % t;\n        t /= 10;\n        if (turn) newnum = 10 * newnum + d;\n        turn = (turn + 1) % 2;\n    }\n    return newnum;\n}\nint main() { printf(&quot;%d&quot;, gate(14362)); return 0; }</pre>",
+   "nat": [
+    46,
+    46
+   ],
+   "solution": [
+    "It keeps every second digit from the left (2nd, 4th, …): 1 4 3 6 2 → 4, 6 → 46."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "What is printed?<pre>void stringcopy(char *, char *);\nint main() {\n    char a[30] = &quot;@#Hello World!&quot;;\n    stringcopy(a, a + 2);\n    printf(&quot;%s\\n&quot;, a);\n    return 0;\n}\nvoid stringcopy(char *s, char *t) {\n    while (*t)\n        *s++ = *t++;\n}</pre>",
+   "options": [
+    "@#Hello World!",
+    "Hello World!",
+    "ello World!",
+    "Hello World!d!"
+   ],
+   "answer": 3,
+   "solution": [
+    "The 12 characters of \"Hello World!\" move 2 places left, but the terminating '\\0' is not copied, so the old last two characters \"d!\" remain → Hello World!d!"
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "What is printed?<pre>int x = 126, y = 105;\ndo {\n    if (x &gt; y) x = x - y;\n    else       y = y - x;\n} while (x != y);\nprintf(&quot;%d&quot;, x);</pre>",
+   "nat": [
+    21,
+    21
+   ],
+   "solution": [
+    "Subtraction gcd: gcd(126, 105) = 21."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "What is printed?<pre>int a;\nint arr[5] = {30, 50, 10};\nint *ptr;\nptr = &amp;arr[0] + 1;\na = *ptr; (*ptr)++; ptr++;\nprintf(&quot;%d&quot;, a + (*ptr) + arr[1]);</pre>",
+   "nat": [
+    111,
+    111
+   ],
+   "solution": [
+    "a = 50; arr[1] becomes 51; ptr now at arr[2] = 10 → 50 + 10 + 51 = 111."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "What is printed?<pre>int g(int n) { return (n + 10); }\nint f(int n) { return g(n * 2); }\nint main() {\n    int sum, n;\n    sum = 0;\n    for (n = 1; n &lt; 3; n++)\n        sum += g(f(n));\n    printf(&quot;%d&quot;, sum);\n    return 0;\n}</pre>",
+   "nat": [
+    46,
+    46
+   ],
+   "solution": [
+    "n = 1: f = 12, g = 22. n = 2: f = 14, g = 24 → 46."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
   }
  ]
 }
