@@ -1897,6 +1897,292 @@
    ],
    "src": "gfg:gate-it-2007-2-gq",
    "verified": "orbits of n ≤ 200 traced with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "7251",
+   "q": "A language has global variables and no nested functions:<pre>global int i = 100, j = 5;\nvoid P(x) {\n    int i = 10;\n    print(x + 10);\n    i = 200;\n    j = 20;\n    print(x);\n}\nmain() { P(i + j); }</pre>With <b>static scoping</b> and <b>call-by-need</b> parameter passing, what is printed?",
+   "options": [
+    "115, 220",
+    "25, 220",
+    "25, 15",
+    "115, 105"
+   ],
+   "answer": 3,
+   "solution": [
+    "Call-by-need evaluates the argument i + j the first time x is used and then reuses that value.",
+    "Static scoping: the argument belongs to main, so i and j are the globals: 100 + 5 = 105. First print: 115.",
+    "The later assignments do not re-evaluate x: second print 105."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "pool": "7254",
+   "q": "Parameters are passed by reference. What does P1 print?<pre>P1() {\n    x = 10; y = 3;\n    func1(y, x, x);\n    print x;\n    print y;\n}\nfunc1(x, y, z) {\n    y = y + 4;\n    z = x + y + z;\n}</pre>",
+   "options": [
+    "10, 3",
+    "31, 3",
+    "27, 7",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Inside func1: x is P1's y (3); y and z are both P1's x (10).",
+    "y = y + 4 makes P1's x = 14; z = x + y + z = 3 + 14 + 14 = 31 is stored in P1's x again.",
+    "Prints 31 and 3."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "pool": "7255",
+   "q": "Dynamic scoping, parameters by reference:<pre>program P2;\n  var n: int;\n  procedure W(var x: int);\n  begin x := x + 1; print x end;\n  procedure D;\n  begin var n: int; n := 3; W(n) end;\nbegin n := 10; D end.</pre>What is printed?",
+   "options": [
+    "10",
+    "11",
+    "3",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "D's local n = 3 is passed by reference to W.",
+    "W adds 1 and prints 4 — not among 10, 11, 3."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "pool": "7391",
+   "q": "<pre>int work1(int *a, int i, int j) {\n    int x = a[i + 2];\n    a[j] = x + 1;\n    return a[i + 2] - 3;\n}\nint work2(int *a, int i, int j) {\n    int t1 = i + 2;\n    int t2 = a[t1];\n    a[j] = t2 + 1;\n    return t2 - 3;\n}</pre>S1: turning work1 into work2 is valid (same result and same effect for every input). S2: every transformation used always makes work2 faster. Which is right?",
+   "options": [
+    "S1 false, S2 false",
+    "S1 false, S2 true",
+    "S1 true, S2 false",
+    "S1 true, S2 true"
+   ],
+   "answer": 0,
+   "solution": [
+    "If j = i + 2, work1 re-reads a[i + 2] after the store and returns (x + 1) − 3, while work2 returns x − 3: different — S1 false.",
+    "Keeping t2 in a register is not always faster (e.g. register pressure); S2 is not guaranteed — false."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "pool": "7392",
+   "q": "<pre>void swap(int *px, int *py) {\n    *px = *px - *py;\n    *py = *px + *py;\n    *px = *py - *px;\n}</pre>S1: compilation error. S2: may give a segmentation fault depending on the arguments. S3: swaps correctly for all pointers to accessible ints. S4: swaps correctly for some but not all valid pointers. S5: may add or subtract integers and pointers. Which statements are correct?",
+   "options": [
+    "S1",
+    "S2 and S3",
+    "S2 and S4",
+    "S2 and S5"
+   ],
+   "answer": 2,
+   "solution": [
+    "Bad pointers make the dereferences fault (S2).",
+    "It fails for some valid inputs: px == py turns the value into 0, and *px − *py can overflow (S4, not S3).",
+    "It compiles and only does int arithmetic (S1, S5 false)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "pool": "7463",
+   "q": "What does this print?<pre>char p[20];\nchar *s = &quot;string&quot;;\nint length = strlen(s);\nint i;\nfor (i = 0; i &lt; length; i++)\n    p[i] = s[length - i];\nprintf(&quot;%s&quot;, p);</pre>",
+   "options": [
+    "gnirts",
+    "gnirt",
+    "string",
+    "nothing is printed"
+   ],
+   "answer": 3,
+   "solution": [
+    "For i = 0 it copies s[6], the terminating '\\0', into p[0].",
+    "printf stops at p[0], so an empty string is printed."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/c.c); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "7556",
+   "q": "For large y, what does f(x, y) best approximate?<pre>float f(float x, int y) {\n    float p, s; int i;\n    for (s = 1, p = 1, i = 1; i &lt; y; i++) {\n        p *= x / i;\n        s += p;\n    }\n    return s;\n}</pre>",
+   "options": [
+    "x<sup>y</sup>",
+    "e<sup>x</sup>",
+    "ln(1 + x)",
+    "x<sup>x</sup>"
+   ],
+   "answer": 1,
+   "solution": [
+    "After step i, p = x<sup>i</sup>/i!, so s = 1 + x + x²/2! + … — the Taylor series of e<sup>x</sup>.",
+    "Run: f(2, 30) = 7.389057 ≈ e² = 7.389056."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/c.c); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "7566",
+   "q": "<pre>struct item { int data; struct item *next; };\nint f(struct item *p) {\n    return ((p == NULL) || (p-&gt;next == NULL) ||\n            ((p-&gt;data &lt;= p-&gt;next-&gt;data) &amp;&amp; f(p-&gt;next)));\n}</pre>f(p) returns 1 if and only if",
+   "options": [
+    "the list is empty or has exactly one element",
+    "the list is sorted in non-decreasing order of data",
+    "the list is sorted in non-increasing order of data",
+    "not all elements have the same data"
+   ],
+   "answer": 1,
+   "solution": [
+    "Empty and one-element lists return 1; otherwise each node must be ≤ its successor and the rest must satisfy f.",
+    "That is exactly 'non-decreasing order' (run on 0, 1, 2, 3 → 1 and 0, 1, 2, 0 → 0)."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/c.c); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "pool": "7581",
+   "q": "Which of these functions are likely to cause pointer problems?<pre>P1: int *g(void) { int x = 10; return (&amp;x); }\nP2: int *g(void) { int *px; *px = 10; return px; }\nP3: int *g(void) { int *px; px = (int *) malloc(sizeof(int)); *px = 10; return px; }</pre>",
+   "options": [
+    "Only P3",
+    "Only P1 and P3",
+    "Only P1 and P2",
+    "P1, P2 and P3"
+   ],
+   "answer": 2,
+   "solution": [
+    "P1 returns the address of a local that dies when g returns (dangling pointer).",
+    "P2 writes through an uninitialised pointer.",
+    "P3 allocates on the heap — the returned pointer stays valid."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "pool": "7583",
+   "q": "Match each fragment with its problem:<br>X: m = malloc(5); m = NULL; &nbsp; Y: free(n); n-&gt;value = 5; &nbsp; Z: char *p; *p = 'a';<br>1: using a dangling pointer &nbsp; 2: using an uninitialised pointer &nbsp; 3: lost memory",
+   "options": [
+    "X-1, Y-3, Z-2",
+    "X-2, Y-1, Z-3",
+    "X-3, Y-2, Z-1",
+    "X-3, Y-1, Z-2"
+   ],
+   "answer": 3,
+   "solution": [
+    "X overwrites the only pointer to the block — the memory is lost (3).",
+    "Y uses n after freeing it — dangling (1).",
+    "Z writes through p before giving it a value — uninitialised (2)."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "pool": "7745",
+   "q": "wrt_it should print a line typed by the user (ended by a newline) in reverse. Fill ?1 and ?2:<pre>void wrt_it(void) {\n    int c;\n    if (?1)\n        wrt_it();\n    ?2\n}</pre>",
+   "options": [
+    "?1: getchar() != '\\n' &nbsp; ?2: getchar(c);",
+    "?1: (c = getchar()); != '\\n' &nbsp; ?2: getchar(c);",
+    "?1: c != '\\n' &nbsp; ?2: putchar(c);",
+    "?1: (c = getchar()) != '\\n' &nbsp; ?2: putchar(c);"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each call must read one character into c, recurse while it is not the newline, and print c after the recursive call returns.",
+    "So ?1 = (c = getchar()) != '\\n' and ?2 = putchar(c); the prints come out last-read first."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "traced by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "7758",
+   "q": "What does this program print?<pre>void swap(int *x, int *y) {\n    static int *temp;\n    temp = x; x = y; y = temp;\n}\nvoid printab() {\n    static int i, a = -3, b = -6;\n    i = 0;\n    while (i &lt;= 4) {\n        if ((i++) % 2 == 1) continue;\n        a = a + i;\n        b = b + i;\n    }\n    swap(&amp;a, &amp;b);\n    printf(&quot;a = %d, b = %d\\n&quot;, a, b);\n}\nmain() { printab(); printab(); }</pre>",
+   "options": [
+    "a = 0, b = 3 / a = 0, b = 3",
+    "a = 3, b = 0 / a = 12, b = 9",
+    "a = 3, b = 6 / a = 3, b = 6",
+    "a = 6, b = 3 / a = 15, b = 12"
+   ],
+   "answer": 3,
+   "solution": [
+    "swap only swaps its local pointer copies — a and b are unchanged.",
+    "The loop adds i after the increment for i = 0, 2, 4, i.e. adds 1 + 3 + 5 = 9 each call; a, b are static.",
+    "Call 1: 6, 3. Call 2: 15, 12."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/c.c); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "7759",
+   "q": "func(m, n) should compute C(m, n) for all legal m ≥ 1, n ≥ 0, m &gt; n:<pre>int func(int m, int n) {\n    if (E) return 1;\n    else return (func(m - 1, n) + func(m - 1, n - 1));\n}</pre>Which is E?",
+   "options": [
+    "(n == 0) || (m == 1)",
+    "(n == 0) &amp;&amp; (m == 1)",
+    "(n == 0) || (m == n)",
+    "(n == 0) &amp;&amp; (m == n)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Pascal's rule needs the two edge cases C(m, 0) = 1 and C(m, m) = 1; either one ends the recursion.",
+    "With E = (n == 0) || (m == n): C(5, 2) = 10, C(6, 3) = 20 (run)."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/c.c); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "pool": "7760",
+   "q": "What does this program print?<pre>typedef struct { char *a; char *b; } t;\nvoid f1(t s) { s.a = &quot;U&quot;; s.b = &quot;V&quot;; printf(&quot;%s %s\\n&quot;, s.a, s.b); }\nvoid f2(t *p) { p-&gt;a = &quot;V&quot;; p-&gt;b = &quot;W&quot;; printf(&quot;%s %s\\n&quot;, p-&gt;a, p-&gt;b); }\nmain() {\n    static t s = {&quot;A&quot;, &quot;B&quot;};\n    printf(&quot;%s %s\\n&quot;, s.a, s.b);\n    f1(s);\n    printf(&quot;%s %s\\n&quot;, s.a, s.b);\n    f2(&amp;s);\n}</pre>",
+   "options": [
+    "A B U V V W V W",
+    "A B U V A B V W",
+    "A B U V U V V W",
+    "A B U V V W U V"
+   ],
+   "answer": 1,
+   "solution": [
+    "f1 gets a copy of s: it prints U V but main's s is still A B.",
+    "f2 gets s's address and changes it: V W."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/c.c); compared with the GATE key"
   }
  ]
 }
