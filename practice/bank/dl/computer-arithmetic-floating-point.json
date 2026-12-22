@@ -334,6 +334,66 @@
    "src": "gfg:gate-it-2004-3-gq",
    "verified": "bit patterns decoded / computed with python struct (IEEE-754 single) or integer arithmetic; compared with the GATE key",
    "pool": "6436"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1996",
+   "year": 1996,
+   "pool": "5672",
+   "q": "For which multiplier bit pattern does Booth's multiplication algorithm perform worst?",
+   "options": [
+    "1010…1010",
+    "1000…0001",
+    "1111…1111",
+    "0111…1110"
+   ],
+   "answer": 0,
+   "solution": [
+    "Booth adds or subtracts only at each 0→1 or 1→0 change between neighbouring bits; runs of equal bits cost nothing.",
+    "Alternating bits change at every position, so every step needs an add or subtract — the worst case."
+   ],
+   "src": "gfg:gate-cs-1996",
+   "verified": "Booth recoding reasoned bit by bit; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1999",
+   "year": 1999,
+   "pool": "5650",
+   "q": "In an array multiplier for two n-bit numbers, what is the maximum gate delay before every output is ready?",
+   "options": [
+    "O(n²)",
+    "O(n)",
+    "O(log n)",
+    "O(1)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The array has n rows of adders; a carry/sum signal ripples down the rows and then along the last row.",
+    "The longest path crosses about 2n cells, so the delay is O(n) (it has O(n²) gates, but they work in parallel)."
+   ],
+   "src": "gfg:gate-cs-1999",
+   "verified": "critical path counted on the array structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "5600",
+   "q": "An array multiplier multiplies two n-bit numbers; each gate has unit delay. What is the total delay of the multiplier?",
+   "options": [
+    "Θ(1)",
+    "Θ(log n)",
+    "Θ(n)",
+    "Θ(n²)"
+   ],
+   "answer": 2,
+   "solution": [
+    "All partial-product AND gates work at once (delay 1).",
+    "The adder array then has a longest path of about 2n − 1 adder cells, so the total delay grows linearly: Θ(n)."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "critical path counted on the array structure; compared with the GATE key"
   }
  ]
 }
