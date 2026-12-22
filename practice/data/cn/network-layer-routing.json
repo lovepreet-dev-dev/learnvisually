@@ -1,0 +1,676 @@
+[
+{
+"id": "gatecs-2025-s2-144476",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "(i) ARP maps an IP address to the matching hardware (link-layer) address. (ii) One TCP segment from S to R cannot carry both data for R and an ACK for a segment from R. Which is correct?",
+"options": [
+"Both true",
+"(i) true, (ii) false",
+"(i) false, (ii) true",
+"Both false"
+],
+"answer": 1,
+"solution": [
+"(i) true.",
+"(ii) false: piggybacking — a data segment can carry an ACK in its acknowledgement field."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 16,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144480",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A machine receives an IPv4 datagram whose protocol field holds the number of protocol X. Which can NOT be X?",
+"options": [
+"ICMP",
+"IGMP",
+"OSPF",
+"RIP"
+],
+"answer": 3,
+"solution": [
+"ICMP (1), IGMP (2) and OSPF (89) ride directly on IP and have protocol numbers.",
+"RIP runs over UDP (port 520), so the IP protocol field would say UDP, not RIP."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 18,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s1-13859",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "A packet leaves a NAT device from the internal network to the outside. Which IP header fields are changed?",
+"options": [
+"Header checksum",
+"Source IP",
+"Destination IP",
+"Total length"
+],
+"answer": [
+0,
+1
+],
+"solution": [
+"NAT replaces the private source IP with its public IP, so the header checksum must be recomputed.",
+"Destination IP and total length stay the same."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 10,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s2-13975",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which IP header fields does every router ALWAYS change before forwarding a packet?",
+"options": [
+"Source IP address",
+"Header checksum",
+"Time to Live (TTL)",
+"Protocol"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"Every router decrements TTL, so the header checksum must be recomputed too.",
+"Source address and protocol are not touched."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 6,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-3162",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "S1: the destination MAC address of an ARP reply is a broadcast address. S2: the destination MAC address of an ARP request is a broadcast address. Which is correct?",
+"options": [
+"Both true",
+"S1 true, S2 false",
+"S1 false, S2 true",
+"Both false"
+],
+"answer": 2,
+"solution": [
+"The request is broadcast because the sender does not know the target's MAC → S2 true.",
+"The reply goes straight back (unicast) to the asker, whose MAC is in the request → S1 false."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 18,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2020-7696",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "About an IP router: I. It does not change IP packets while forwarding. II. It does not have to run any routing protocol. III. It should reassemble IP fragments if the outgoing link's MTU is larger than the incoming packet. Which are TRUE?",
+"options": [
+"I and II only",
+"I only",
+"II and III only",
+"II only"
+],
+"answer": 3,
+"solution": [
+"I false: TTL and checksum change.",
+"II true: routes can be configured statically.",
+"III false: only the destination reassembles fragments."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 25,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2019-9239",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "On IP over Ethernet, machine X wants the MAC address of machine Y in its own subnet. How can it find it?",
+"options": [
+"X sends an ARP request with the broadcast IP address of its subnet",
+"X sends an ARP request to the gateway's MAC address, and the gateway finds Y's MAC for X",
+"X sends an ARP request with the broadcast MAC address in its subnet",
+"X sends an ARP request to the gateway's IP address, and the gateway finds Y's MAC for X"
+],
+"answer": 2,
+"solution": [
+"X broadcasts an ARP request (destination MAC FF:FF:FF:FF:FF:FF) on the local subnet; Y answers with its MAC."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 38,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8575",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "About RIP and OSPF in IPv4: I. RIP uses distance-vector routing. II. RIP packets travel over UDP. III. OSPF packets travel over TCP. IV. OSPF is based on link-state routing. Which are correct?",
+"options": [
+"I and IV only",
+"I, II and III only",
+"I, II and IV only",
+"II, III and IV only"
+],
+"answer": 2,
+"solution": [
+"I, II, IV true (RIP: DV over UDP port 520; OSPF: link state).",
+"III false: OSPF runs directly on IP (protocol 89), not on TCP."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 18,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8577",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "At most how many IPv4 router addresses can the Record Route (RR) option hold?",
+"nat": [
+9,
+9
+],
+"solution": [
+"IPv4 options take at most 40 bytes; RR uses 3 bytes for type, length and pointer.",
+"(40 − 3) / 4 = 9 addresses."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 20,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s1-6739",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which protocol is NOT used to translate one kind of address into another?",
+"options": [
+"DNS",
+"ARP",
+"DHCP",
+"RARP"
+],
+"answer": 2,
+"solution": [
+"DNS: name → IP. ARP: IP → MAC. RARP: MAC → IP.",
+"DHCP hands out IP configuration; it does not translate addresses."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 34,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2015-s1-6617",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which IP header field does a typical router NOT change?",
+"options": [
+"Checksum",
+"Source address",
+"Time to Live (TTL)",
+"Length"
+],
+"answer": 1,
+"solution": [
+"TTL drops at each hop and the checksum is recomputed; length changes if the router fragments.",
+"The source address is left alone (NAT boxes aside)."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 65,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s1-6601",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For a large network (500 nodes, 4000 links): S1: link-state routing needs more computation than distance-vector. S2: distance-vector (with split horizon) avoids persistent routing loops, but link-state does not. S3: after a topology change, link-state converges faster than distance-vector. Which is correct?",
+"options": [
+"S1, S2 and S3 are all true",
+"S1, S2 and S3 are all false",
+"S1 and S2 true, S3 false",
+"S1 and S3 true, S2 false"
+],
+"answer": 3,
+"solution": [
+"S1 true: every LS node runs Dijkstra on the whole map.",
+"S2 false: split horizon does not stop all DV loops (count to infinity can still happen); LS avoids them.",
+"S3 true: LS floods the change and recomputes at once."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 37,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-6602",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which is true about the interior gateway protocols RIP and OSPF?",
+"options": [
+"RIP uses distance vector and OSPF uses link state",
+"OSPF uses distance vector and RIP uses link state",
+"Both use link state",
+"Both use distance vector"
+],
+"answer": 0,
+"solution": [
+"RIP is a distance-vector protocol (hop count); OSPF is a link-state protocol (Dijkstra)."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 42,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2006-6600",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Why does IP use the time-to-live (TTL) field?",
+"options": [
+"To make packets reach the destination within that time",
+"To drop packets that arrive after that time",
+"To stop packets from looping for ever",
+"To limit how long a packet waits in router queues"
+],
+"answer": 2,
+"solution": [
+"Each router lowers TTL by one and drops the packet at 0, so a packet caught in a routing loop cannot circulate for ever."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 5,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2005-6608",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is ARP used for?",
+"options": [
+"Finding the IP address from DNS",
+"Finding the IP address of the default gateway",
+"Finding the IP address for a MAC address",
+"Finding the MAC address for an IP address"
+],
+"answer": 3,
+"solution": [
+"ARP finds the link-layer (MAC) address that belongs to a given IP address on the local network."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 24,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2005-6609",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In a packet-switched network a message travels along one path with two intermediate nodes (3 links, store-and-forward). The message is 24 bytes and every packet carries a 3-byte header. What is the best packet size (bytes)?",
+"options": [
+"4",
+"6",
+"7",
+"9"
+],
+"answer": 3,
+"solution": [
+"With packet size p there are 24/(p − 3) packets, and the total time is proportional to (packets + 2) × p.",
+"p = 4: 26 × 4 = 104; p = 6: 10 × 6 = 60; p = 7: 8 × 7 = 56; p = 9: 6 × 9 = 54 → 9 bytes is best."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 73,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2005-7431",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "LANs are joined by bridges and more than one path may exist between two LANs. Why is the spanning tree algorithm used?",
+"options": [
+"For shortest-path routing between LANs",
+"To avoid loops in the forwarding paths",
+"For fault tolerance",
+"To reduce collisions"
+],
+"answer": 1,
+"solution": [
+"Bridges flood unknown frames; with loops, frames would circulate for ever. A spanning tree keeps exactly one active path → no loops."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 26,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2004-6732",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement about a transparent bridge and a router is NOT true?",
+"options": [
+"Both a bridge and a router forward packets selectively",
+"A bridge uses IP addresses while a router uses MAC addresses",
+"A bridge builds its table by looking at incoming packets",
+"A router can connect a LAN to a WAN"
+],
+"answer": 1,
+"solution": [
+"Bridges work at layer 2 with MAC addresses; routers work at layer 3 with IP addresses — (B) has them swapped.",
+"Both forward selectively, a bridge learns its table from incoming frames, and routers join LANs to WANs."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 16,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2003-6614",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement about IP is FALSE?",
+"options": [
+"A computer can have more than one IP address",
+"Packets from one source to one destination can take different routes",
+"IP makes sure a packet is dropped if it cannot reach its destination within a set number of hops",
+"The source cannot choose the route of its packets; only the routers' tables decide it"
+],
+"answer": 3,
+"solution": [
+"A host can have several IP addresses (several interfaces or aliases) — true.",
+"Packets of one flow may take different routes — true. TTL makes routers drop packets after too many hops — true.",
+"The source CAN set the route (IP source-routing options), so (D) is false."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 27,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gateit-2008-6632",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "About distance-vector (DV) and link-state (LS) routing: (S1) count-to-infinity affects only DV, not LS; (S2) in LS the shortest-path algorithm runs at only one node; (S3) in DV the shortest-path algorithm runs at only one node; (S4) DV needs fewer network messages than LS. Which are true?",
+"options": [
+"S1, S2 and S4 only",
+"S1, S3 and S4 only",
+"S2 and S3 only",
+"S1 and S4 only"
+],
+"answer": 3,
+"solution": [
+"S1 true. S2 and S3 false — both are distributed: every node computes its own routes.",
+"S4 true — DV only talks to neighbours, LS floods link states to everyone."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 65,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gateit-2006-6631",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is TRUE?",
+"options": [
+"Both Ethernet frames and IP packets have checksum fields",
+"Ethernet frames have a checksum field and IP packets a CRC field",
+"Ethernet frames have a CRC field and IP packets a checksum field",
+"Both have CRC fields"
+],
+"answer": 2,
+"solution": [
+"The Ethernet frame ends with a 32-bit CRC (frame check sequence).",
+"The IP header has a 16-bit ones'-complement checksum, not a CRC."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 19,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gateit-2005-3084",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement about a bridge is FALSE?",
+"options": [
+"A bridge is a layer 2 device",
+"A bridge reduces the collision domain",
+"A bridge connects two or more LAN segments",
+"A bridge reduces the broadcast domain"
+],
+"answer": 3,
+"solution": [
+"A bridge is a layer-2 device that joins LAN segments and splits collision domains.",
+"It forwards broadcasts to all ports, so it does NOT reduce the broadcast domain."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 31,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gateit-2005-6626",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Count-to-infinity is a problem of …",
+"options": [
+"link-state routing",
+"distance-vector routing",
+"DNS name resolution",
+"TCP congestion control"
+],
+"answer": 1,
+"solution": [
+"Distance-vector routing: after a link failure, neighbours keep advertising stale routes to each other and the cost slowly counts up."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 28,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gateit-2004-3081",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is FALSE?",
+"options": [
+"Packet switching uses bandwidth better than circuit switching",
+"Packet switching has less delay variation than circuit switching",
+"Packet switching needs more per-packet processing than circuit switching",
+"Packet switching can reorder packets, unlike circuit switching"
+],
+"answer": 1,
+"solution": [
+"Packet switching shares links better, needs per-packet processing, and can reorder packets.",
+"Because of queuing, packet switching has MORE delay variation (jitter) than circuit switching, not less."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 22,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gateit-2004-6623",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In TCP/IP, which is NOT a field of the IP header?",
+"options": [
+"Fragment offset",
+"Source IP address",
+"Destination IP address",
+"Destination port number"
+],
+"answer": 3,
+"solution": [
+"Port numbers belong to the TCP/UDP header; fragment offset and the two IP addresses are in the IP header."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 86,
+"verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+}
+]
