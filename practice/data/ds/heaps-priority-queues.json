@@ -27,6 +27,117 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2021-s2-4173",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "H is a binary min-heap of n elements stored in an array. What is the worst-case time of an optimal algorithm to find the maximum element of H?",
+"options": [
+"Θ(1)",
+"Θ(log n)",
+"Θ(n)",
+"Θ(n log n)"
+],
+"answer": 2,
+"solution": [
+"The maximum must be a leaf, and the ~n/2 leaves are in no particular order.",
+"Any algorithm must look at every leaf (an unchecked leaf could be the maximum): Θ(n)."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 12,
+"verified": "reasoned from heap operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2019-9249",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Which statements are TRUE?<br>I. The smallest element of a max-heap is always at a leaf.<br>II. The second largest element of a max-heap is always a child of the root.<br>III. A max-heap can be built from a binary search tree in Θ(n) time.<br>IV. A binary search tree can be built from a max-heap in Θ(n) time.",
+"options": [
+"II, III and IV",
+"I, II and III",
+"I, III and IV",
+"I, II and IV"
+],
+"answer": 1,
+"solution": [
+"I: an internal node is larger than its children, so the minimum has no children — a leaf.",
+"II: the second largest is larger than everything below it, so its parent must be the root.",
+"III: list the BST's keys (any order) and run build-heap: Θ(n).",
+"IV: a BST from arbitrary keys would give sorting in O(n) (heap → BST → inorder), impossible for comparisons — false."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 49,
+"verified": "reasoned from heap operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s1-4272",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "An operation delete(i) removes the item at array index i of a binary heap. If the heap has depth d (edges on the longest root-to-leaf path), how long does it take to repair the heap after the removal?",
+"options": [
+"O(1)",
+"O(d) but not O(1)",
+"O(2<sup>d</sup>) but not O(d)",
+"O(d·2<sup>d</sup>) but not O(2<sup>d</sup>)"
+],
+"answer": 1,
+"solution": [
+"Move the last element into slot i, then sift it up or down as needed.",
+"Either direction walks one root-to-leaf path at most: O(d) — and it can really need d steps, so not O(1)."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 47,
+"verified": "reasoned from heap operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2015-s1-4042",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An algorithm does √(log N) find operations, N inserts, √(log N) deletes and √(log N) decrease-key operations on items with ordered keys. Delete and decrease-key are given a pointer to the record. Which structure gives the best total time?",
+"options": [
+"Unsorted array",
+"Min-heap",
+"Sorted array",
+"Sorted doubly linked list"
+],
+"answer": 0,
+"solution": [
+"Unsorted array: insert O(1) × N, find O(N) × √log N, delete/decrease-key O(1) with the pointer — total O(N√log N).",
+"Min-heap: N inserts already cost Θ(N log N); sorted array / sorted list: inserts cost O(N) each.",
+"N√log N is the smallest, so the unsorted array wins."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 50,
+"verified": "operation costs summed by hand; compared with the GATE key"
+},
+{
 "id": "gatecs-2015-s1-4270",
 "exam": "GATE CS",
 "label": "GATE CS 2015 Set 1",
@@ -135,6 +246,87 @@
 "src": "gfg:gate-cs-2009-gq",
 "qno": 60,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-7282",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A binary heap holds n elements and we want to add n more (not necessarily one at a time). What is the total time needed?",
+"options": [
+"Θ(log n)",
+"Θ(n)",
+"Θ(n log n)",
+"Θ(n²)"
+],
+"answer": 1,
+"solution": [
+"Append all n new elements to the array, then run build-heap on the 2n elements.",
+"Build-heap is linear: Θ(2n) = Θ(n)."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 47,
+"verified": "reasoned from heap operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2007-7365",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "An element is inserted into an array max-heap. Instead of sifting up step by step, we binary-search the path from the new leaf to the root for its position. How many comparisons does that take?",
+"options": [
+"Θ(log n)",
+"Θ(log log n)",
+"Θ(n)",
+"Θ(n log n)"
+],
+"answer": 1,
+"solution": [
+"The leaf-to-root path is sorted and has Θ(log n) nodes.",
+"Binary search on Θ(log n) items takes Θ(log log n) comparisons (moving the elements is a separate cost)."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 47,
+"verified": "reasoned from heap operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2006-7375",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "ds",
+"topic": "heaps-priority-queues",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "In a binary max-heap of n numbers, how fast can the smallest element be found?",
+"options": [
+"O(n)",
+"O(log n)",
+"O(log log n)",
+"O(1)"
+],
+"answer": 0,
+"solution": [
+"The minimum is always a leaf, but it can be any of the ⌈n/2⌉ leaves — the heap order says nothing about leaves among themselves.",
+"So all leaves must be checked: O(n)."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 10,
+"verified": "reasoned from heap operations; compared with the GATE key"
 },
 {
 "id": "gatecs-2006-7398",

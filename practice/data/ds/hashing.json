@@ -1,5 +1,34 @@
 [
 {
+"id": "gatecs-2026-s1-215800",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "ds",
+"topic": "hashing",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "P[0 … 10] is an empty hash table with open addressing, linear probing and h(x) = (x + 7) mod 11. The keys 1, 13, 22, 15, 11, 24 are inserted in this order. Which of these positions are empty afterwards? (more than one may be correct)",
+"options": [
+"0",
+"10",
+"2",
+"1"
+],
+"answer": [
+2
+],
+"solution": [
+"1 → 8, 13 → 9, 22 → 7, 15 → 0.",
+"11 → 7 taken, 8, 9 taken → 10; 24 → 9 taken, 10 taken → 0 taken → 1.",
+"Filled: 0, 1, 7, 8, 9, 10 — of the options only position 2 is empty."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "linear probing simulated with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
 "id": "gatecs-2025-s1-144515",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 1",
@@ -104,6 +133,89 @@
 "src": "gfg:gate-cs-2007-gq",
 "qno": 40,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-3938",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "ds",
+"topic": "hashing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A hash table has m slots and holds n keys; the hash function spreads keys uniformly at random. Roughly what is the probability that a newly inserted key collides with an existing key?",
+"options": [
+"1/m",
+"n/m",
+"m/n",
+"1/n"
+],
+"answer": 1,
+"solution": [
+"At most n of the m slots are occupied, and the new key lands in each slot with probability 1/m.",
+"So the chance of hitting an occupied slot is about n/m."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 56,
+"verified": "probability argument; compared with the GATE key"
+},
+{
+"id": "gatecs-1996-3939",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "ds",
+"topic": "hashing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The characters K R P C S N Y T J M are inserted in this order into a hash table of size 10 with h(x) = (ord(x) − ord('A') + 1) mod 10 and linear probing. Which of these insertions causes a collision?",
+"options": [
+"Y",
+"C",
+"M",
+"P"
+],
+"answer": 2,
+"solution": [
+"Home slots: K 1, R 8, P 6, C 3, S 9, N 4, Y 5, T 0 — all free.",
+"J (10 mod 10 = 0) collides with T and goes to 2; M (13 mod 10 = 3) collides with C and goes to 7.",
+"Of the options only M collides."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 63,
+"verified": "linear probing simulated with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gatecs-1996-3951",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "ds",
+"topic": "hashing",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An advantage of a chained hash table (external hashing) over open addressing is that",
+"options": [
+"the worst-case search time is lower",
+"it uses less space",
+"deletion is easier",
+"none of these"
+],
+"answer": 2,
+"solution": [
+"In open addressing a deleted slot cannot simply be emptied — later keys of the same probe sequence would be lost, so 'deleted' markers are needed.",
+"With chaining you just unlink the node from its list.",
+"Worst-case search is O(n) in both, and chaining needs extra pointer space."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 13,
+"verified": "reasoned from the two schemes; compared with the GATE key"
 },
 {
 "id": "gateit-2005-7814",
