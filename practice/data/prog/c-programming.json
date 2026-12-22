@@ -2100,6 +2100,33 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
 },
 {
+"id": "gatecs-2005-7247",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What do logic programming languages and functional languages have in common?",
+"options": [
+"both are procedural",
+"both are based on λ-calculus",
+"both are declarative",
+"both use Horn clauses"
+],
+"answer": 2,
+"solution": [
+"Both describe what is to be computed (relations / functions) rather than step-by-step commands: declarative.",
+"Only functional languages come from λ-calculus, and only logic languages (Prolog) use Horn clauses."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 3,
+"verified": "traced by hand; compared with the GATE key"
+},
+{
 "id": "gatecs-2004-3902",
 "exam": "GATE CS",
 "label": "GATE CS 2004",
@@ -2698,6 +2725,32 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
 },
 {
+"id": "gateit-2007-3224",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A program reads characters: a digit is pushed on a stack; for '+' or '*' it pops m, then n, and pushes n + m or n * m; at the end it prints the top. What is printed for the input <code>52*332+*+</code>?",
+"options": [
+"15",
+"25",
+"30",
+"150"
+],
+"answer": 1,
+"solution": [
+"This is postfix evaluation: 5 2 * → 10; 3 3 2 + → 3, 5; * → 15; + → 10 + 15 = 25."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 32,
+"verified": "postfix evaluation run in C (/private/tmp/pyqcn/c6/d.c); compared with the GATE key"
+},
+{
 "id": "gateit-2007-4423",
 "exam": "GATE IT",
 "label": "GATE IT 2007",
@@ -2723,6 +2776,87 @@
 "src": "gfg:gate-it-2007-2-gq",
 "qno": 27,
 "verified": "orbits of n ≤ 200 traced with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gateit-2007-4669",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A language has globals and allows call by value or call by reference:<pre>int i;\nprogram main() {\n    int j = 60;\n    i = 50;\n    call f(i, j);\n    print i, j;\n}\nprocedure f(x, y) {\n    i = 100;\n    x = 10;\n    y = y + i;\n}</pre>What is printed under each mechanism?",
+"options": [
+"value: i = 70, j = 10; reference: i = 60, j = 70",
+"value: i = 50, j = 60; reference: i = 50, j = 70",
+"value: i = 10, j = 70; reference: i = 100, j = 60",
+"value: i = 100, j = 60; reference: i = 10, j = 70"
+],
+"answer": 3,
+"solution": [
+"By value: x, y are copies; only i = 100 (the global) sticks → i = 100, j = 60.",
+"By reference: x is i and y is j. i = 100, then x = 10 makes i = 10, then y = 60 + 10 = 70 → i = 10, j = 70."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 33,
+"verified": "traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2007-8217",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "<pre>int i;\nprogram main() { i = 10; call f(); }\nprocedure f() { int i = 20; call g(); }\nprocedure g() { print i; }</pre>x is printed under static scoping and y under dynamic scoping. What are x and y?",
+"options": [
+"x = 10, y = 10",
+"x = 20, y = 10",
+"x = 10, y = 20",
+"x = 20, y = 20"
+],
+"answer": 2,
+"solution": [
+"Static: g's free i is the global (g is not inside f) → 10.",
+"Dynamic: the most recent active binding of i is f's local → 20."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 34,
+"verified": "traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2007-8218",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Early binding happens at compile time, late binding at run time. Fill in: (i) static scope allows w1 bindings; (ii) dynamic scope requires w2 bindings; (iii) early bindings w3 execution efficiency; (iv) late bindings w4 execution efficiency.",
+"options": [
+"early, late, decrease, increase",
+"late, early, increase, decrease",
+"late, early, decrease, increase",
+"early, late, increase, decrease"
+],
+"answer": 3,
+"solution": [
+"Static scope is known from the program text → early binding; dynamic scope depends on the call chain → late binding.",
+"Work done at compile time speeds up execution (early ↑), work left for run time slows it (late ↓)."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 35,
+"verified": "traced by hand; compared with the GATE key"
 },
 {
 "id": "gateit-2006-7758",
@@ -2778,6 +2912,61 @@
 "src": "gfg:gate-it-2006-gq",
 "qno": 52,
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/c.c); compared with the GATE key"
+},
+{
+"id": "gateit-2006-7846",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does this program print?<pre>struct test { int i; char *c; } st[] =\n    { 5, &quot;become&quot;, 4, &quot;better&quot;, 6, &quot;jungle&quot;, 8, &quot;ancestor&quot;, 7, &quot;brother&quot; };\nmain() {\n    struct test *p = st;\n    p += 1;\n    ++p-&gt;c;\n    printf(&quot;%s,&quot;, p++-&gt;c);\n    printf(&quot;%c,&quot;, *++p-&gt;c);\n    printf(&quot;%d,&quot;, p[0].i);\n    printf(&quot;%s\\n&quot;, p-&gt;c);\n}</pre>",
+"options": [
+"jungle, n, 8, nclastor",
+"etter, u, 6, ungle",
+"cetter, k, 6, jungle",
+"etter, u, 8, ncestor"
+],
+"answer": 1,
+"solution": [
+"p → st[1]; ++p-&gt;c moves its string to 'etter'. p++-&gt;c prints etter, then p → st[2].",
+"*++p-&gt;c advances 'jungle' to 'ungle' and prints 'u'; p[0].i = 6; p-&gt;c is now 'ungle'."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 49,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/d.c); compared with the GATE key"
+},
+{
+"id": "gateit-2006-7847",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does this program print?<pre>int a1[] = {6, 7, 8, 18, 34, 67};\nint a2[] = {23, 56, 28, 29};\nint a3[] = {-12, 27, -31};\nint *x[] = {a1, a2, a3};\nvoid print(int *a[]) {\n    printf(&quot;%d,&quot;, a[0][2]);\n    printf(&quot;%d,&quot;, *a[2]);\n    printf(&quot;%d,&quot;, *++a[0]);\n    printf(&quot;%d,&quot;, *(++a)[0]);\n    printf(&quot;%d\\n&quot;, a[-1][+1]);\n}\nmain() { print(x); }</pre>",
+"options": [
+"8, −12, 7, 23, 8",
+"8, 8, 7, 23, 7",
+"−12, −12, 27, −31, 23",
+"−12, −12, 27, −31, 56"
+],
+"answer": 0,
+"solution": [
+"a[0][2] = a1[2] = 8; *a[2] = a3[0] = −12.",
+"*++a[0] moves x[0] to &amp;a1[1] and prints 7.",
+"*(++a)[0]: a now points at x[1], prints a2[0] = 23; a[-1] is x[0] (= &amp;a1[1]), so a[-1][1] = a1[2] = 8."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 7,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/d.c); compared with the GATE key"
 },
 {
 "id": "gateit-2005-3910",
