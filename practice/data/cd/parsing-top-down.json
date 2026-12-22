@@ -1,0 +1,550 @@
+[
+{
+"id": "gatecs-2026-s1-215611",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "Which statement(s) are true?",
+"options": [
+"An LL(1) parser uses backtracking",
+"An LL(1) grammar must be left recursive",
+"An LL(1) grammar must be left factored",
+"LL(1) parsers are more powerful than SLR parsers"
+],
+"answer": [
+2
+],
+"solution": [
+"LL(1) is predictive: one lookahead picks the production, no backtracking (a false).",
+"Left recursion makes a grammar non-LL(1) (b false). Two alternatives with a common prefix give the same FIRST entry, so an LL(1) grammar is left factored (c true).",
+"Every LL(1) grammar is LR(1) but not every LL(1) grammar is SLR, and there are SLR grammars that are not LL(1); LL(1) is not 'more powerful' (d false)."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s1-144487",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "While computing FIRST and FOLLOW for top-down parsing, which statement(s) are TRUE?",
+"options": [
+"For a production A → ε, ε is added to FIRST(A)",
+"The end marker $ is added to FIRST(S), S the start symbol",
+"For a production A → ε, ε is added to FOLLOW(A)",
+"The end marker $ is added to FOLLOW(S), S the start symbol"
+],
+"answer": [
+0,
+3
+],
+"solution": [
+"ε ∈ FIRST(A) when A ⇒ ε (a true). $ goes into FOLLOW(start) (d true).",
+"FOLLOW sets never contain ε, and $ is never in a FIRST set (b, c false)."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 46,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144610",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Two grammars (terminals if, then, else, a, b, c):<pre>G1: S → if E then S | if E then S else S | a\n    E → b\nG2: S → if E then S | M\n    M → if E then M else S | c\n    E → b</pre>Which option(s) are CORRECT?",
+"options": [
+"G1 is not LL(1) and G2 is LL(1)",
+"G1 is LL(1) and G2 is not LL(1)",
+"G1 and G2 are both not LL(1)",
+"G1 and G2 are both ambiguous"
+],
+"answer": [
+2,
+3
+],
+"solution": [
+"Both have two S-alternatives starting with <code>if</code> → FIRST clash → neither is LL(1).",
+"G1 is the dangling-else grammar: <code>if b then if b then a else a</code> has 2 trees.",
+"G2 is still ambiguous: <code>if b then if b then c else if b then c else c</code> has 2 parse trees (found by counting parse trees for all short strings)."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 51,
+"verified": "parse trees counted by a CYK-style counter in python for every short string; compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s1-13884",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A grammar (start S, terminals a, b, c, d, f) has three missing productions (1), (2), (3):<pre>S → d a T | (1)\nT → a S | b T | (2)\nR → (3) | ε</pre>Known: FIRST(S) = {c, d, f}, FIRST(T) = {a, b, ε}, FIRST(R) = {c, ε}, FOLLOW(S) = FOLLOW(T) = {c, f, $}, FOLLOW(R) = {f}. Which option fills them correctly?",
+"options": [
+"(1) S → R f  (2) T → ε  (3) R → c T R",
+"(1) S → f R  (2) T → ε  (3) R → c T R",
+"(1) S → f R  (2) T → c T  (3) R → c R",
+"(1) S → R f  (2) T → c T  (3) R → c R"
+],
+"answer": 0,
+"solution": [
+"c ∉ FIRST(T) but ε is → (2) must be T → ε (rules out c, d).",
+"FOLLOW(R) = {f} needs R to be followed by f: S → R f. Then FIRST(S) = {d} ∪ {c, f} ✓.",
+"With R → c T R: c and f can follow T, and FOLLOW(T) = FOLLOW(S) = {c, f, $} ✓."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 34,
+"verified": "checked with a FIRST/FOLLOW + LL(1)-table builder in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s2-14010",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Grammar (start S, terminals a, b, c, d):<pre>S → A a A b | B b B a\nA → c S | ε\nB → d S | ε</pre>Partly filled LL(1) table:<table class=\"tbl\"><tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>$</th></tr><tr><th>S</th><td>S → AaAb</td><td>S → BbBa</td><td>(1)</td><td>(2)</td><td></td></tr><tr><th>A</th><td>A → ε</td><td>(3)</td><td>A → cS</td><td></td><td></td></tr><tr><th>B</th><td>(4)</td><td>B → ε</td><td></td><td>B → dS</td><td></td></tr></table>Which option fills cells (1)–(4) correctly ('blank' = empty)?",
+"options": [
+"(1) S → AaAb (2) S → BbBa (3) A → ε (4) B → ε",
+"(1) S → BbBa (2) S → AaAb (3) A → ε (4) B → ε",
+"(1) S → AaAb (2) S → BbBa (3) blank (4) blank",
+"(1) S → BbBa (2) S → AaAb (3) blank (4) blank"
+],
+"answer": 0,
+"solution": [
+"FIRST(AaAb) = {c, a}, FIRST(BbBa) = {d, b} → (1) = S → AaAb, (2) = S → BbBa.",
+"FOLLOW(A) = {a, b} (A is followed by a and by b) → (3) = A → ε. FOLLOW(B) = {b, a} → (4) = B → ε."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 40,
+"verified": "checked with a FIRST/FOLLOW + LL(1)-table builder in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8643",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "For the grammar<pre>P → x Q R S\nQ → y z | z\nR → w | ε\nS → y</pre>what is FOLLOW(Q)?",
+"options": [
+"{R}",
+"{w}",
+"{w, y}",
+"{w, $}"
+],
+"answer": 2,
+"solution": [
+"Q is followed by R S. FIRST(R) = {w, ε}; because R can vanish, FIRST(S) = {y} is added.",
+"FOLLOW(Q) = {w, y}."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 23,
+"verified": "checked with a FIRST/FOLLOW + LL(1)-table builder in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8596",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Grammar G:<pre>E → E - T | T\nT → T + F | F\nF → ( E ) | id</pre>Which grammar is NOT left recursive but equivalent to G?",
+"options": [
+"<pre>E → E - T | T\nT → T + F | F\nF → ( E ) | id</pre>",
+"<pre>E → T E'\nE' → - T E' | ε\nT → T + F | F\nF → ( E ) | id</pre>",
+"<pre>E → T X\nX → - T X | ε\nT → F Y\nY → + F Y | ε\nF → ( E ) | id</pre>",
+"<pre>E → T X | ( T X )\nX → - T X | + T X | ε\nT → id</pre>"
+],
+"answer": 2,
+"solution": [
+"Remove left recursion from both E and T: A → Aα | β becomes A → βA', A' → αA' | ε.",
+"(c) does exactly that. (a) is G itself, (b) still has T → T + F, (d) changes the language (e.g. it loses nested brackets like ((id)))."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 40,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-7936",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Two grammars are meant to generate one C-style array declaration with at least one dimension, e.g. <code>int a[10][3];</code> Start symbol D; terminals int ; id [ ] num.<pre>G1: D → int L ;\n    L → id [ E\n    E → num ]\n    E → num ] [ E\n\nG2: D → int L ;\n    L → id E\n    E → E [ num ]\n    E → [ num ]</pre>Which grammars generate such declarations correctly?",
+"options": [
+"Both G1 and G2",
+"Only G1",
+"Only G2",
+"Neither"
+],
+"answer": 0,
+"solution": [
+"G1: id [ num ] [ num ] … — each E closes one bracket and may open the next. ✓",
+"G2: E → E [num] | [num] gives one or more [num]. ✓ Both give exactly id followed by ≥ 1 [num]."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 56,
+"verified": "expanded both grammars in python for up to 4 dimensions; compared with the GATE key"
+},
+{
+"id": "gatecs-2014-s2-6103",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Grammar with operators * and +:<pre>S → T * P\nT → U | T * U\nP → Q + P | Q\nQ → id\nU → id</pre>Which is TRUE?",
+"options": [
+"+ is left associative, * is right associative",
+"+ is right associative, * is left associative",
+"Both are right associative",
+"Both are left associative"
+],
+"answer": 1,
+"solution": [
+"T → T * U is left recursive → * groups to the left.",
+"P → Q + P is right recursive → + groups to the right."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 33,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2007-6098",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which one of these is a top-down parser?",
+"options": [
+"Recursive-descent parser",
+"Operator-precedence parser",
+"LR(k) parser",
+"LALR(k) parser"
+],
+"answer": 0,
+"solution": [
+"Recursive descent expands from the start symbol downward (leftmost derivation). The other three are bottom-up shift-reduce parsers."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 18,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2007-6099",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Grammar (terminals a, b, i, t, e):<pre>S  → i C t S S1 | a\nS1 → e S | ε\nC  → b</pre>Why is it NOT LL(1)?",
+"options": [
+"It is left recursive",
+"It is right recursive",
+"It is ambiguous",
+"It is not context-free"
+],
+"answer": 2,
+"solution": [
+"This is the dangling-else grammar: <code>i b t i b t a e a</code> has two parse trees (the e can belong to either i).",
+"Its LL(1) table gets two entries in M[S1, e]; an ambiguous grammar is never LL(1). Right recursion by itself is no problem."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 52,
+"verified": "checked with a FIRST/FOLLOW + LL(1)-table builder in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2007-6100",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "P: every regular grammar is LL(1). Q: every regular set has an LR(1) grammar. Which is TRUE?",
+"options": [
+"Both P and Q are true",
+"P is true and Q is false",
+"P is false and Q is true",
+"Both P and Q are false"
+],
+"answer": 2,
+"solution": [
+"P false: a regular grammar can be ambiguous or have a FIRST clash, e.g. S → aS | a.",
+"Q true: every regular language has a DFA, and a DFA gives an LL(1) (hence LR(1)) grammar."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 85,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2006-6104",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For the grammar S → F R, R → S | ε, F → id, what are the predictive-table entries M[S, id] and M[R, $]?",
+"options": [
+"{S → FR} and {R → ε}",
+"{S → FR} and {}",
+"{S → FR} and {R → *S}",
+"{F → id} and {R → ε}"
+],
+"answer": 0,
+"solution": [
+"FIRST(FR) = {id} → M[S, id] = S → FR.",
+"FOLLOW(R) = FOLLOW(S) = {$} → M[R, $] = R → ε."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 58,
+"verified": "checked with a FIRST/FOLLOW + LL(1)-table builder in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2005-6106",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Why is the grammar A → AA | (A) | ε not suitable for predictive parsing?",
+"options": [
+"It is ambiguous",
+"It is left-recursive",
+"It is right-recursive",
+"It is an operator grammar"
+],
+"answer": 0,
+"solution": [
+"A → AA with A → ε lets even the empty string have infinitely many parse trees, so the grammar is ambiguous — no predictive parser can work for it, even after removing left recursion.",
+"(It is also left recursive, but ambiguity is the fundamental reason; the GATE key is (a).)"
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 14,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2003-6116",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For the grammar<pre>S  → i E t S S' | a\nS' → e S | ε\nE  → b</pre>what are the predictive-parse-table entries M[S', e] and M[S', $]?",
+"options": [
+"{S' → e S} and {S' → ε}",
+"{S' → e S} and {}",
+"{S' → ε} and {S' → ε}",
+"{S' → e S, S' → ε} and {S' → ε}"
+],
+"answer": 3,
+"solution": [
+"FIRST(eS) = {e} → S' → eS goes into M[S', e].",
+"FOLLOW(S') = FOLLOW(S) = {e, $}, so S' → ε goes into M[S', e] and M[S', $].",
+"M[S', e] has two entries (the dangling-else conflict), M[S', $] = {S' → ε}."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 56,
+"verified": "checked with a FIRST/FOLLOW + LL(1)-table builder in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2003-6117",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For the grammar S → C C, C → c C | d, which is true?",
+"options": [
+"It is LL(1)",
+"It is SLR(1) but not LL(1)",
+"It is LALR(1) but not SLR(1)",
+"It is LR(1) but not LALR(1)"
+],
+"answer": 0,
+"solution": [
+"C's two alternatives start with c and d — disjoint FIRST sets, no ε → LL(1) table has no clash.",
+"(It is also LR(0), SLR, LALR and LR(1).)"
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 57,
+"verified": "checked with a FIRST/FOLLOW + LL(1)-table builder in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2001-6120",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is FALSE?",
+"options": [
+"An unambiguous grammar has the same leftmost and rightmost derivation",
+"An LL(1) parser is a top-down parser",
+"LALR is more powerful than SLR",
+"An ambiguous grammar can never be LR(k) for any k"
+],
+"answer": 0,
+"solution": [
+"Unambiguous means one parse tree per string; that tree still has a different leftmost and rightmost derivation (unless the string is trivial). So (a) is false.",
+"(b), (c), (d) are true."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 18,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2000-6121",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A top-down parser reads the input left to right. Which derivation does it trace?",
+"options": [
+"Leftmost derivation",
+"Leftmost derivation in reverse",
+"Rightmost derivation",
+"Rightmost derivation in reverse"
+],
+"answer": 0,
+"solution": [
+"Top-down parsers always expand the leftmost non-terminal first → leftmost derivation (bottom-up parsers trace a rightmost derivation in reverse)."
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 19,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gateit-2005-5856",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Grammar E → E + E | ( E * E ) | id (terminals id, (, +, ), *). Which string has more than one parse tree?",
+"options": [
+"id + id + id + id",
+"id + (id * (id * id))",
+"(id * (id * id)) + id",
+"((id * id + id) * id)"
+],
+"answer": 0,
+"solution": [
+"E → E + E has no rule for grouping, so a chain of + can be bracketed in several ways — (a) is ambiguous.",
+"* always comes with its own brackets, so (b), (c) have one tree; (d) also has one tree: the inner part is ( id * E ) with E = id + id, and that is wrapped in ( E * id )."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 86,
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gateit-2005-5857",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Same grammar E → E + E | ( E * E ) | id. How many parse trees does id + id + id + id have?",
+"options": [
+"5",
+"4",
+"3",
+"2"
+],
+"answer": 0,
+"solution": [
+"Three + operators, any bracketing: the number of binary trees with 4 leaves = Catalan(3) = 5."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 87,
+"verified": "counted by a parse-tree counter in python; compared with the GATE key"
+}
+]

@@ -1,0 +1,223 @@
+{
+ "title": "Syntax-directed translation & attributes",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "Translation scheme (num is an integer token):<pre>S → T R\nR → + T { print('+'); } R | ε\nT → num { print(num.val); }</pre>What does it print for the input <code>9 + 5 + 2</code>?",
+   "options": [
+    "9 + 5 + 2",
+    "9 5 + 2 +",
+    "9 5 2 + +",
+    "+ + 9 5 2"
+   ],
+   "answer": 1,
+   "solution": [
+    "Walk the tree left to right, doing each action where it sits: T prints 9; R sees + T → prints 5, then '+'; the next R prints 2, then '+'.",
+    "Output: 9 5 + 2 + (infix → postfix)."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "translation evaluated by hand on the parse tree and re-run in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "Translation scheme (id is an integer token):<pre>S → E R\nR → * E { print('*'); } R | ε\nE → F + E { print('+'); } | F\nF → ( S ) | id { print(id.value); }</pre>What does it print for <code>2 * 3 + 4</code>?",
+   "options": [
+    "2 * 3 + 4",
+    "2 * + 3 4",
+    "2 3 * 4 +",
+    "2 3 4 + *"
+   ],
+   "answer": 3,
+   "solution": [
+    "S → E R: E → F prints 2.",
+    "R → * E {*} R: here E → F + E prints 3, then 4, then '+'; after that '*' is printed.",
+    "Output 2 3 4 + * — + binds tighter than * in this grammar."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "translation evaluated by hand on the parse tree and re-run in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "Syntax-directed definition (gen emits code, newtemp returns a fresh temporary t1, t2, …):<pre>S → id := E      { gen(id.place = E.place;) }\nE → E1 + E2      { t = newtemp(); gen(t = E1.place + E2.place;); E.place = t }\nE → id           { E.place = id.place }</pre>What three-address code does it produce for <code>X := Y + Z</code>?",
+   "options": [
+    "X = Y + Z",
+    "t1 = Y + Z; X = t1",
+    "t1 = Y; t2 = t1 + Z; X = t2",
+    "t1 = Y; t2 = Z; t3 = t1 + t2; X = t3"
+   ],
+   "answer": 1,
+   "solution": [
+    "E → id makes no code (just passes the name). The single E1 + E2 creates t1 = Y + Z; then S emits X = t1."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "In bottom-up evaluation of a syntax-directed definition, inherited attributes can",
+   "options": [
+    "always be evaluated",
+    "be evaluated only if the definition is L-attributed",
+    "be evaluated only if the definition has synthesized attributes",
+    "never be evaluated"
+   ],
+   "answer": 1,
+   "solution": [
+    "A bottom-up parser can only handle inherited attributes that depend on things to the left (kept on the stack, using marker non-terminals) — i.e. L-attributed definitions."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "Grammar with translation rules (start E):<pre>E → E1 # T   { E.value = E1.value * T.value }\n  | T        { E.value = T.value }\nT → T1 & F   { T.value = T1.value + F.value }\n  | F        { T.value = F.value }\nF → num      { F.value = num.value }</pre>What is E.value at the root for <code>2 # 3 & 5 # 6 & 4</code>?",
+   "options": [
+    "200",
+    "180",
+    "160",
+    "40"
+   ],
+   "answer": 2,
+   "solution": [
+    "& sits lower in the grammar, so it binds tighter; # means multiply and & means add.",
+    "2 # (3 & 5) # (6 & 4) = 2 × 8 × 10 = 160."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "translation evaluated by hand on the parse tree and re-run in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "Syntax-directed translation (N start; tokens #, 0, 1 with 0.val = 0, 1.val = 1):<pre>N → I # F     N.val = I.val + F.val\nI → I1 B      I.val = 2·I1.val + B.val\nI → B         I.val = B.val\nF → B F1      F.val = (B.val + F1.val) / 2\nF → B         F.val = B.val / 2\nB → 0         B.val = 0\nB → 1         B.val = 1</pre>What value is computed for <code>10#011</code>? (three decimal places)",
+   "nat": [
+    2.375,
+    2.375
+   ],
+   "solution": [
+    "I = binary 10 = 2.",
+    "F reads 011 from the right: F(1) = 0.5, F(11) = (1 + 0.5)/2 = 0.75, F(011) = (0 + 0.75)/2 = 0.375.",
+    "N = 2 + 0.375 = 2.375 (binary 10.011)."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "translation evaluated by hand on the parse tree and re-run in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "Productions A → P Q and A → X Y; every non-terminal has a synthesized attribute s and an inherited attribute i.<br>Rule 1: P.i = A.i + 2, Q.i = P.i + A.i, A.s = P.s + Q.s<br>Rule 2: X.i = A.i + Y.s, Y.i = X.s + A.i<br>Which is TRUE?",
+   "options": [
+    "Both rules are L-attributed",
+    "Only Rule 1 is L-attributed",
+    "Only Rule 2 is L-attributed",
+    "Neither is L-attributed"
+   ],
+   "answer": 1,
+   "solution": [
+    "L-attributed: an inherited attribute may use only the parent's inherited attributes and attributes of siblings to its LEFT.",
+    "Rule 1 obeys this. Rule 2: X.i uses Y.s, a sibling on the right → not L-attributed."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "SDT rules:<br>Rule 1: R → A B { B.i = R.i − 1; A.i = B.i; R.i = A.i + 1 }<br>Rule 2: P → C D { P.i = C.i + D.i; D.i = C.i + 2 }<br>Rule 3: Q → E F { Q.i = E.i + F.i }<br>Which option is CORRECT?",
+   "options": [
+    "Rule 1 S- and L-attributed; Rule 2 S-attributed, not L-attributed; Rule 3 neither",
+    "Rule 1 neither; Rule 2 S- and L-attributed; Rule 3 S- and L-attributed",
+    "Rule 1 neither; Rule 2 not S-attributed but L-attributed; Rule 3 S- and L-attributed",
+    "Rule 1 S-attributed, not L-attributed; Rule 2 not S-attributed but L-attributed; Rule 3 S- and L-attributed"
+   ],
+   "answer": 2,
+   "solution": [
+    "Rule 1: A.i = B.i takes a value from the right sibling → not L; it has inherited attributes → not S. Neither.",
+    "Rule 2: D.i comes from the left sibling C (allowed) → L-attributed; but D.i is inherited → not S.",
+    "Rule 3: only the parent is computed from children → S-attributed (and therefore L-attributed)."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "Which statements are FALSE?",
+   "options": [
+    "An attribute grammar is an SDD whose semantic rules have no side effects",
+    "The attributes of an L-attributed definition cannot always be evaluated in depth-first order",
+    "Synthesized attributes can be evaluated by a bottom-up parser while the input is parsed",
+    "Every L-attributed definition on an LR(1) grammar can be evaluated during bottom-up parsing"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": [
+    "(a) true (that is the definition). (c) true.",
+    "(b) false: a left-to-right depth-first walk always evaluates an L-attributed definition.",
+    "(d) false: bottom-up evaluation of L-attributed definitions is guaranteed for LL grammars (via markers); on a general LR(1) grammar the markers can create conflicts."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "Two SDDs for type declarations (D start; terminals int, float, id; put(id.entry, type) writes the symbol table):<pre>SDD1 (grammar G1)\nD → T V        D.type = T.type ; V.type = T.type\nT → int        T.type = int\nT → float      T.type = float\nV → V1 id      V1.type = V.type ; put(id.entry, V.type)\nV → id         put(id.entry, V.type)\n\nSDD2 (grammar G2)\nD → D1 id      D.type = D1.type ; put(id.entry, D1.type)\nD → T id       D.type = T.type ; put(id.entry, T.type)\nT → int        T.type = int\nT → float      T.type = float</pre>P and Q are the languages of G1 and G2. Which statements are true?",
+   "options": [
+    "P and Q are the same language",
+    "SDD2 is S-attributed and has only synthesized attributes",
+    "SDD1 is L-attributed and has only inherited attributes",
+    "Both SDDs put the same entries into the symbol table"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ],
+   "solution": [
+    "Both grammars generate a type followed by one or more ids → same language (a).",
+    "SDD2 computes D.type and T.type from children only → S-attributed (b).",
+    "SDD1 has V.type inherited but also D.type and T.type synthesized → (c) false.",
+    "Each id gets the declared type in both → same table entries (d)."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "Operator precedence and associativity rules:<table class=\"tbl\"><tr><th>Operator</th><th>Precedence</th><th>Associativity</th></tr><tr><td>+</td><td>highest</td><td>left</td></tr><tr><td>−</td><td>high</td><td>right</td></tr><tr><td>*</td><td>medium</td><td>right</td></tr><tr><td>/</td><td>low</td><td>right</td></tr></table>With integer arithmetic, what is the value of <code>3 + 1 + 5 * 2 / 7 + 2 − 4 − 7 − 6 / 2</code>?",
+   "options": [
+    "6",
+    "7",
+    "23",
+    "12"
+   ],
+   "answer": 0,
+   "solution": [
+    "/ is lowest and right associative, so split at the slashes: (3+1+5*2) / ((7+2−4−7−6) / 2).",
+    "3+1+5 = 9, times 2 = 18. Right-associative −: 9 − (4 − (7 − 6)) = 9 − 3 = 6, then 6 / 2 = 3.",
+    "18 / 3 = 6."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "evaluated by a shunting-yard evaluator in python with these rules; compared with the GATE key"
+  }
+ ]
+}

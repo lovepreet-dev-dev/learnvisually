@@ -1,0 +1,477 @@
+{
+ "title": "Bottom-up (LR) parsing, conflicts & yacc",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1999",
+   "year": 1999,
+   "q": "Which is the most powerful of these parsing methods?",
+   "options": [
+    "LL(1)",
+    "Canonical LR",
+    "SLR",
+    "LALR"
+   ],
+   "answer": 1,
+   "solution": [
+    "Power: LR(0) < SLR(1) < LALR(1) < canonical LR(1); LL(1) is weaker than LR(1)."
+   ],
+   "src": "gfg:gate-cs-1999",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "Among SLR, canonical LR and LALR, which pair names the easiest method to implement and the most powerful method, in that order?",
+   "options": [
+    "SLR, LALR",
+    "Canonical LR, LALR",
+    "SLR, canonical LR",
+    "LALR, canonical LR"
+   ],
+   "answer": 2,
+   "solution": [
+    "SLR uses the small LR(0) automaton plus FOLLOW sets — the simplest. Canonical LR(1) accepts the most grammars."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "Which statements are correct?<br>I. Canonical LR is more powerful than SLR.<br>II. SLR is more powerful than LALR.<br>III. SLR is more powerful than canonical LR.",
+   "options": [
+    "I only",
+    "II only",
+    "III only",
+    "II and III only"
+   ],
+   "answer": 0,
+   "solution": [
+    "CLR > LALR > SLR > LR(0), so only I holds."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "Which derivation do LR parsers use?",
+   "options": [
+    "Leftmost",
+    "Leftmost in reverse",
+    "Rightmost",
+    "Rightmost in reverse"
+   ],
+   "answer": 3,
+   "solution": [
+    "An LR parser reduces handles from left to right, which traces a rightmost derivation backwards."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "Which of these are bottom-up parsers?",
+   "options": [
+    "LL(1) parser",
+    "Predictive parser",
+    "Shift-reduce parser",
+    "LR parser"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": [
+    "Shift-reduce parsing builds the tree from the leaves up, and LR parsers are shift-reduce parsers.",
+    "LL(1) and predictive parsers are top-down."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "Which describes a handle (in LR parsing) best?",
+   "options": [
+    "The position in a sentential form where the next shift or reduce happens",
+    "The non-terminal whose production is used in the next reduction",
+    "A production that may be used for a reduction in some future step, with the position of the next shift/reduce",
+    "The production p used for the next reduction, together with the position in the sentential form where p's right side is found"
+   ],
+   "answer": 3,
+   "solution": [
+    "A handle is a right side that matches a substring AND whose reduction is one step of the reverse rightmost derivation — so it is the production plus its position."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "In shift-reduce parsing, which is true in every valid state?",
+   "options": [
+    "Viable prefixes appear only at the bottom of the stack",
+    "Viable prefixes appear only at the top of the stack",
+    "The stack contents are always a viable prefix",
+    "The stack never holds a viable prefix"
+   ],
+   "answer": 2,
+   "solution": [
+    "By definition a viable prefix is a prefix of a right-sentential form that can sit on the stack; a correct shift-reduce parser keeps the stack a viable prefix at all times."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "q": "A grammar has no ε-productions and no unit productions (A → ε, A → B). At most how many reduce moves does a bottom-up parser make on a string of n tokens?",
+   "options": [
+    "n/2",
+    "n − 1",
+    "2n − 1",
+    "2ⁿ"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each reduction shortens the sentential form by at least one symbol; going from n symbols down to the single start symbol takes at most n − 1 reductions.",
+    "The question counts A → a as a unit production too, so every reduction replaces at least two symbols by one (GATE key: n − 1)."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "Grammar S → a S B | d, B → b. How many reductions does a bottom-up parser make while accepting <code>aaadbbb</code>?",
+   "nat": [
+    7,
+    7
+   ],
+   "solution": [
+    "d → S (1); then three times b → B and a S B → S (3 + 3).",
+    "Total 7."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "reductions counted by an LR parse in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "Grammar<pre>S → S * E\nS → E\nE → F + E\nE → F\nF → id</pre>LR(0) items: (i) S → S * .E   (ii) E → F . + E   (iii) E → F + .E<br>Which two of them are in the same canonical item set?",
+   "options": [
+    "(i) and (ii)",
+    "(ii) and (iii)",
+    "(i) and (iii)",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "(i) is a kernel item of goto(·, *), (ii) of goto(·, F), (iii) of goto(·, +) — three different states, and none of them is added by closure of the others (closure adds only items with the dot at the start)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "LR(0)/SLR/LR(1)/LALR automata built by a python item-set builder; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "Augmented grammar<pre>S' → S\nS  → < L > | id\nL  → L , S | S</pre>I<sub>0</sub> = CLOSURE({S' → .S}). How many items are in GOTO(I<sub>0</sub>, &lt;)?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "Kernel: S → &lt; . L &gt;. Closure adds L → .L , S, L → .S, S → .&lt; L &gt;, S → .id.",
+    "5 items."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "LR(0)/SLR/LR(1)/LALR automata built by a python item-set builder; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "Augmented grammar with terminals {#, @, &lt;, &gt;, a, b, c}:<pre>S' → S\nS  → S # c S | S S | S @ | < S > | a | b | c</pre>I<sub>0</sub> = CLOSURE({S' → .S}). How many items are in GOTO(GOTO(I<sub>0</sub>, &lt;), &lt;)?",
+   "nat": [
+    8,
+    8
+   ],
+   "solution": [
+    "GOTO(I<sub>0</sub>, &lt;) has kernel S → &lt; . S &gt;; GOTO of that on &lt; has the same kernel again.",
+    "Closure adds all 7 S-productions with the dot at the start → 1 + 7 = 8 items."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "LR(0)/SLR/LR(1)/LALR automata built by a python item-set builder; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "Augmented grammar with terminals {+, *, (, ), id}:<pre>S' → S\nS  → S + R | R\nR  → R * P | P\nP  → ( S ) | id</pre>I<sub>0</sub> is the set {S' → S., S → S. + R}. How many items does goto(closure(I<sub>0</sub>), +) contain?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "Kernel S → S + . R; closure adds R → .R * P, R → .P, P → .( S ), P → .id → 5 items."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "LR(0)/SLR/LR(1)/LALR automata built by a python item-set builder; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "SLR parser for the augmented grammar (terminals a, b, c, d, #, @):<pre>S' → S\nS  → S S | A a | b A c | B c | b B a\nA  → d #\nB  → @</pre>I<sub>0</sub> = CLOSURE({S' → .S}). How many items are in GOTO(I<sub>0</sub>, S)?",
+   "options": [
+    "6",
+    "8",
+    "7",
+    "9"
+   ],
+   "answer": 3,
+   "solution": [
+    "Kernel: S' → S. and S → S . S.",
+    "Closure of S → S . S adds the 5 S-productions, then A → .d# and B → .@ → 2 + 5 + 2 = 9."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "LR(0)/SLR/LR(1)/LALR automata built by a python item-set builder; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "Canonical LR(0) parsing of (terminals a, b, c; start S)<pre>S → A C B\nA → a A | ε\nC → c C | ε\nB → b B | b</pre>How many shift-reduce conflicts are there in the LR(0) ACTION table?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "solution": [
+    "LR(0) puts a reduce in every column of a state with a complete item, so every state that has both A → . (or C → .) and a shift item clashes.",
+    "Building the automaton gives 5 such states: I<sub>0</sub> (A → . vs shift a), the state after A (C → . vs shift c), after a (A → . vs shift a), after c (C → . vs shift c), and after b (B → b. vs shift b) → 5."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "LR(0)/SLR/LR(1)/LALR automata built by a python item-set builder; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "A canonical item set contains S → L . &gt; R and Q → R . . On input symbol &lt; the set has",
+   "options": [
+    "a shift-reduce and a reduce-reduce conflict",
+    "a shift-reduce conflict but no reduce-reduce conflict",
+    "a reduce-reduce conflict but no shift-reduce conflict",
+    "neither conflict"
+   ],
+   "answer": 3,
+   "solution": [
+    "The only shift is on &gt; and there is only one reduce item, so on &lt; there is at most one action — no conflict."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "q": "Two LR(1) item sets:<pre>X → c.X, c/d        X → c.X, $\nX → .cX, c/d        X → .cX, $\nX → .d,  c/d        X → .d,  $</pre>Which statements about merging them in the LALR parser are FALSE?<br>1. They cannot be merged since the lookaheads differ.<br>2. They can be merged but give an S-R conflict.<br>3. They can be merged but give an R-R conflict.<br>4. They cannot be merged since goto on c leads to two different sets.",
+   "options": [
+    "1 only",
+    "2 only",
+    "1 and 4 only",
+    "1, 2, 3 and 4"
+   ],
+   "answer": 3,
+   "solution": [
+    "Same core → LALR merges them (1 false); their goto-targets also have equal cores and are merged too (4 false).",
+    "The merged set has no complete item, so no reduce at all — no S-R or R-R conflict (2, 3 false). All four are false."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "LR(0)/SLR/LR(1)/LALR automata built by a python item-set builder; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "An LALR(1) parser for G can have shift-reduce conflicts if and only if",
+   "options": [
+    "the SLR(1) parser for G has S-R conflicts",
+    "the LR(1) parser for G has S-R conflicts",
+    "the LR(0) parser for G has S-R conflicts",
+    "the LALR(1) parser for G has R-R conflicts"
+   ],
+   "answer": 1,
+   "solution": [
+    "Merging states with the same core unions only lookaheads of reduce items; shift actions depend on the core alone. So a merged state has an S-R conflict exactly when one of the LR(1) states had it."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "For the grammar S → ( S ) | a, let n1, n2, n3 be the numbers of states of the SLR(1), LR(1) and LALR(1) parsers. Which holds?",
+   "options": [
+    "n1 < n2 < n3",
+    "n1 = n3 < n2",
+    "n1 = n2 = n3",
+    "n1 ≥ n3 ≥ n2"
+   ],
+   "answer": 1,
+   "solution": [
+    "SLR and LALR both have one state per LR(0) core: 6.",
+    "LR(1) splits states by lookahead (inside and outside brackets): 10. So n1 = n3 < n2."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "LR(0)/SLR/LR(1)/LALR automata built by a python item-set builder; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "The SLR parser for G has n1 states and the LALR parser for G has n2 states. Then",
+   "options": [
+    "n1 is necessarily less than n2",
+    "n1 is necessarily equal to n2",
+    "n1 is necessarily greater than n2",
+    "none of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "LALR merges LR(1) states with equal cores, which gives exactly the LR(0) collection that SLR uses → n1 = n2 always."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "Grammar G: S → F | H, F → p | c, H → d | c (S, F, H non-terminals). S1: an LL(1) parser can parse every string of G. S2: an LR(1) parser can parse every string of G. Which is correct?",
+   "options": [
+    "Only S1",
+    "Only S2",
+    "Both",
+    "Neither"
+   ],
+   "answer": 3,
+   "solution": [
+    "The string c has two parse trees (S → F → c and S → H → c): G is ambiguous.",
+    "No ambiguous grammar is LL(1) or LR(1)."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "S1: every SLR(1) grammar is unambiguous, but some unambiguous grammars are not SLR(1). S2: for every context-free grammar there is a parser taking at most O(n³) time on a string of length n. Which is correct?",
+   "options": [
+    "S1 true, S2 false",
+    "S1 false, S2 true",
+    "Both true",
+    "Both false"
+   ],
+   "answer": 2,
+   "solution": [
+    "S1: a conflict-free LR table gives one derivation per string; and e.g. the classic L = R grammar is unambiguous but not SLR. True.",
+    "S2: CYK (after CNF) or Earley parse any CFG in O(n³). True."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "Grammar E → E + n | E × n | n. For the sentence n + n × n, which are the handles of the right-sentential forms in the reduction?",
+   "options": [
+    "n, E + n and E + n × n",
+    "n, E + n and E + E × n",
+    "n, n + n and n + n × n",
+    "n, E + n and E × n"
+   ],
+   "answer": 3,
+   "solution": [
+    "n + n × n → (handle n) E + n × n → (handle E + n) E × n → (handle E × n) E."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "This grammar with value rules is given to yacc (an LALR(1) generator):<pre>E → number        E.val = number.val\n  | E '+' E       E(1).val = E(2).val + E(3).val\n  | E '×' E       E(1).val = E(2).val × E(3).val</pre>What does yacc do with it?",
+   "options": [
+    "Detects and removes the recursion",
+    "Detects a reduce-reduce conflict and resolves it",
+    "Detects a shift-reduce conflict and resolves it in favour of shift",
+    "Detects a shift-reduce conflict and resolves it in favour of reduce"
+   ],
+   "answer": 2,
+   "solution": [
+    "The grammar is ambiguous: after E + E with + or × next, the parser can shift or reduce → S-R conflicts.",
+    "yacc's default (without %left/%right) is to shift."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "Same grammar as above (E → number | E '+' E | E '×' E, value rules), with yacc's default conflict resolution, so an LALR(1) parser is generated. For 3 × 2 + 1, which precedence/associativity does the parser realise?",
+   "options": [
+    "Equal precedence, left associative; value 7",
+    "Equal precedence, right associative; value 9",
+    "× higher than +, both left associative; value 7",
+    "+ higher than ×, both left associative; value 9"
+   ],
+   "answer": 1,
+   "solution": [
+    "Always shifting means the parser never reduces early: everything groups to the right with no precedence → 3 × (2 + 1) = 9."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "Which rules violate the requirements of an operator grammar? (P, Q, R non-terminals; r, s, t terminals)<br>1. P → Q R  2. P → Q s R  3. P → ε  4. P → Q t R r",
+   "options": [
+    "1 only",
+    "1 and 3 only",
+    "2 and 3 only",
+    "3 and 4 only"
+   ],
+   "answer": 1,
+   "solution": [
+    "An operator grammar has no ε-productions and no two adjacent non-terminals.",
+    "Rule 1 has Q R side by side, rule 3 is ε. Rules 2 and 4 are fine."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  }
+ ]
+}

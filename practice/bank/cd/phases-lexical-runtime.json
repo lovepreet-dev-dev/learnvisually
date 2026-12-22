@@ -1,0 +1,400 @@
+{
+ "title": "Compiler phases, lexical analysis & run-time environment",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A program is split into two source files M1 and M2. M1 calls a function whose definition is in M2. When is that reference resolved?",
+   "options": [
+    "Edit time",
+    "Compile time",
+    "Link time",
+    "Load time"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each file is compiled separately, so while compiling M1 the address of the function in M2 is unknown — the object file keeps an unresolved symbol.",
+    "The linker joins the object files and fills in the address: link time."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "In which phase of a compiler are the keywords of the language recognised?",
+   "options": [
+    "Parsing",
+    "Code generation",
+    "Lexical analysis",
+    "Data-flow analysis"
+   ],
+   "answer": 2,
+   "solution": [
+    "The lexer groups characters into tokens; a keyword such as <code>while</code> is recognised there (usually by looking the lexeme up in a keyword table)."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "q": "How many tokens does this C statement contain?<pre>printf ( \"i = %d, &i = %x\" , i , & i ) ;</pre>",
+   "options": [
+    "3",
+    "26",
+    "10",
+    "21"
+   ],
+   "answer": 2,
+   "solution": [
+    "printf · ( · the whole string literal · , · i · , · & · i · ) · ; → 10 tokens.",
+    "A string literal is ONE token, whatever is inside it."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "counted by a regex tokenizer in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "A lexer over {a, b, c} has three token patterns (x? means zero or one x) and always takes the longest matching prefix:<pre>T1 : a?(b|c)*a\nT2 : b?(a|c)*b\nT3 : c?(b|a)*c</pre>Which token sequence does it output for the input <code>bbaacabc</code>?",
+   "options": [
+    "T1 T2 T3",
+    "T1 T1 T3",
+    "T2 T1 T3",
+    "T3 T3"
+   ],
+   "answer": 3,
+   "solution": [
+    "Longest prefix: <code>bbaac</code> fits T3 (no leading c, then b b a a, then the closing c). T1 can reach only <code>bba</code>/<code>bbaa</code>, T2 only <code>bb</code>.",
+    "Rest <code>abc</code>: T3 again (a b, then c). Output T3 T3."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "longest-match lexer simulated in python with the three regexes; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "A lexer has these definitions:<pre>letter → [A–Z a–z]\ndigit  → [0–9]\nid     → letter (letter | digit)*\nnumber → digit+\nws     → (blank | tab | newline)+</pre>How many tokens, not counting ws, does it produce for<pre>x1 23mm 78 y 7z zz5 14A 8H AaYcD</pre>",
+   "nat": [
+    13,
+    13
+   ],
+   "solution": [
+    "An id must start with a letter, so a run like <code>23mm</code> splits into number 23 + id mm.",
+    "x1 · 23 · mm · 78 · y · 7 · z · zz5 · 14 · A · 8 · H · AaYcD = 13 tokens."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "tokenised in python with the same regular definitions; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "Which machine model is necessary and sufficient for the lexical analysis of a modern language such as Java?",
+   "options": [
+    "Finite automaton",
+    "Deterministic pushdown automaton",
+    "Non-deterministic pushdown automaton",
+    "Turing machine"
+   ],
+   "answer": 0,
+   "solution": [
+    "Tokens (identifiers, numbers, operators, keywords) are regular languages, so a DFA is enough; nothing weaker can do it."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "About the front end and back end of a compiler:<br>S1: the front end holds the phases that do not depend on the target hardware.<br>S2: the back end holds the phases that depend on the target hardware.<br>S3: the back end holds the phases that depend on the source programming language.<br>Which is correct?",
+   "options": [
+    "Only S1 is true",
+    "Only S1 and S2 are true",
+    "S1, S2 and S3 are all true",
+    "Only S1 and S3 are true"
+   ],
+   "answer": 1,
+   "solution": [
+    "Front end = lexing, parsing, semantic analysis, IR generation: depends on the source language, not the machine.",
+    "Back end = machine-dependent optimisation and code generation: depends on the target, not the source language. S3 is false."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "Which statement about the symbol table is FALSE?",
+   "options": [
+    "It keeps track of the scope of variables",
+    "It can be implemented as a binary search tree",
+    "It is not needed after the parsing phase",
+    "It is created during lexical analysis"
+   ],
+   "answer": 2,
+   "solution": [
+    "Semantic analysis (types, scopes), intermediate-code generation and code generation (addresses, sizes) all read the symbol table, so it is still needed after parsing."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "Which of these is NOT done at compile time?",
+   "options": [
+    "Dynamic memory allocation",
+    "Type checking",
+    "Symbol table management",
+    "Inline expansion"
+   ],
+   "answer": 0,
+   "solution": [
+    "The compiler only emits the call to malloc/new; the memory is actually allocated when the program runs.",
+    "Type checking, symbol-table work and inlining all happen inside the compiler."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "Which compiler data structure manages the information about variables and their attributes (type, scope, address…)?",
+   "options": [
+    "Abstract syntax tree",
+    "Symbol table",
+    "Semantic stack",
+    "Parse table"
+   ],
+   "answer": 1,
+   "solution": [
+    "That is exactly the job of the symbol table."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "Which statement is FALSE?",
+   "options": [
+    "A context-free grammar can describe both the lexical and the syntax rules",
+    "Type checking is done before parsing",
+    "A high-level program can be translated into different intermediate representations",
+    "Function arguments can be passed on the program stack"
+   ],
+   "answer": 1,
+   "solution": [
+    "Type checking belongs to semantic analysis, which works on the parse/syntax tree — so it comes after parsing.",
+    "(a) is true: every regular language is also context-free."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "Look at three C statements:<pre>char *str1 = \"Hello;      /* S1 */\nchar *str2 = \"Hello;\";    /* S2 */\nint  *str3 = \"Hello\";     /* S3 */</pre>Which option(s) are correct?",
+   "options": [
+    "S1 and S2 have syntax errors",
+    "S2 has a lexical error and S3 has a syntax error",
+    "S1 has a lexical error and S3 has a semantic error",
+    "S1 has a syntax error and S3 has a semantic error"
+   ],
+   "answer": [
+    2
+   ],
+   "solution": [
+    "S1: the string literal never closes — the lexer cannot form the token → lexical error.",
+    "S2 is fine (the ; is inside the string, and the statement ends with another ;).",
+    "S3 is well-formed syntax but assigns a char* to an int* → type (semantic) error. Only (c) is right."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "Match each item with the compiler phase it is used in:<br>P. Regular expressions · Q. Pushdown automata · R. Data-flow analysis · S. Register allocation<br>1. Syntax analysis · 2. Code generation · 3. Lexical analysis · 4. Code optimisation",
+   "options": [
+    "P-4, Q-1, R-2, S-3",
+    "P-3, Q-1, R-4, S-2",
+    "P-3, Q-4, R-1, S-2",
+    "P-2, Q-1, R-4, S-3"
+   ],
+   "answer": 1,
+   "solution": [
+    "Regex → lexer (3); PDA → parser (1); data-flow analysis → optimiser (4); register allocation → code generator (2)."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "Match List-I with List-II:<br>A. Lexical analysis · B. Parsing · C. Register allocation · D. Expression evaluation<br>1. Graph colouring · 2. DFA minimisation · 3. Post-order traversal · 4. Production tree<br>(codes give A B C D)",
+   "options": [
+    "2 3 1 4",
+    "2 1 4 3",
+    "2 4 1 3",
+    "2 3 4 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "Lexer ↔ DFA minimisation (2); parser builds the production (parse) tree (4); register allocation ↔ graph colouring (1); expression evaluation ↔ post-order walk (3) → 2 4 1 3."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "Match each compiler part with what it produces or does:<br>P. Lexical analyser · Q. Syntax analyser · R. Intermediate code generator · S. Code optimiser<br>1. Abstract syntax tree · 2. Token · 3. Parse tree · 4. Constant folding",
+   "options": [
+    "P–4, Q–1, R–3, S–2",
+    "P–2, Q–3, R–1, S–4",
+    "P–2, Q–1, R–3, S–4",
+    "P–4, Q–3, R–2, S–1"
+   ],
+   "answer": 1,
+   "solution": [
+    "Lexer → tokens; parser → parse tree; IR generator works with/produces the AST form; constant folding is an optimisation → P-2, Q-3, R-1, S-4."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1997",
+   "year": 1997,
+   "q": "A language L lets a program declare arrays whose size is not known at compile time, and memory must be used efficiently. Which is true?",
+   "options": [
+    "A compiler with static memory allocation can be written for L",
+    "No compiler can be written for L; an interpreter is needed",
+    "A compiler with dynamic memory allocation can be written for L",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Static allocation fixes every size at compile time, so it cannot handle run-time array sizes.",
+    "A compiler that allocates such arrays at run time (stack or heap) works fine — no interpreter is needed."
+   ],
+   "src": "gfg:gate-cs-1997",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "Which statements are TRUE?<br>I. Some programming languages have parsing algorithms faster than O(n³).<br>II. A language with recursion can be implemented with only static storage allocation.<br>III. No L-attributed definition can be evaluated during bottom-up parsing.<br>IV. Code-improving transformations can be done both on the source language and on intermediate code.",
+   "options": [
+    "I and II",
+    "I and IV",
+    "III and IV",
+    "I, III and IV"
+   ],
+   "answer": 1,
+   "solution": [
+    "I: true — LL/LR parsers are linear.",
+    "II: false — each recursive call needs its own activation record, created at run time.",
+    "III: false — many L-attributed definitions (e.g. those on LL grammars) can be evaluated bottom-up with marker non-terminals.",
+    "IV: true."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "Which statements are CORRECT?<br>1) If a compiler allocates all data areas statically, recursion cannot be implemented.<br>2) Automatic garbage collection is essential for recursion.<br>3) Dynamic allocation of activation records is essential for recursion.<br>4) Both a heap and a stack are essential for recursion.",
+   "options": [
+    "1 and 2 only",
+    "2 and 3 only",
+    "3 and 4 only",
+    "1 and 3 only"
+   ],
+   "answer": 3,
+   "solution": [
+    "Recursion needs a fresh activation record per call, created at run time (1 and 3 true).",
+    "A stack alone is enough; no heap and no garbage collector is needed (2 and 4 false)."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "Which statements are TRUE?<br>I. The symbol table is used only during lexical and syntax analysis.<br>II. A compiler for a language with recursion must use heap storage in the run-time environment.<br>III. 'Every variable must be declared before use' violations are caught in syntax analysis.",
+   "options": [
+    "I only",
+    "I and III only",
+    "II only",
+    "None of I, II and III"
+   ],
+   "answer": 3,
+   "solution": [
+    "I: false — semantic analysis and code generation use it too.",
+    "II: false — a stack is enough for recursion.",
+    "III: false — declare-before-use is not context-free; it is a semantic check."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "Which statement is TRUE?",
+   "options": [
+    "If the LR(1) parser of G has no reduce-reduce conflict, the LALR(1) parser of G cannot have one either",
+    "The symbol table is used only in the lexical analysis phase",
+    "Data-flow analysis is necessary for run-time memory management",
+    "LR(1) parsing is sufficient for deterministic context-free languages"
+   ],
+   "answer": 3,
+   "solution": [
+    "(a) false: merging LR(1) states with the same core can create a new reduce-reduce conflict.",
+    "(b) false; (c) false — data-flow analysis is a compile-time optimisation tool.",
+    "(d) true: every DCFL has an LR(1) grammar."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "Which code-optimisation task uses live-variable analysis?",
+   "options": [
+    "Run-time function call management",
+    "Assigning registers to variables",
+    "Strength reduction",
+    "Constant folding"
+   ],
+   "answer": 1,
+   "solution": [
+    "A register can be reused once the variable in it is dead; liveness tells the allocator exactly that (it builds the interference graph from live ranges)."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+  }
+ ]
+}
