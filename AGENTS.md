@@ -173,3 +173,8 @@ Work on `main`, one commit per finished page, never rewrite history or force-pus
   CD and COA have NO topic pages (cs/cd, cs/coa only have index.html) → their PYQs go into practice/bank/cd|coa/ as
   question-only topics; TOC got question-only topics decidability + grammars-cfl. End of run 3: 1920 PYQs / 123 topics.
   Verification scratch scripts live in /private/tmp/pyqcn (not kept); numpy is available via "gate notes/youtube/.venv/bin/python".
+- 2026-12-23 (gate-pyq-practice run 4): CD question-only topics (practice/bank/cd/, 5 topics, 97) and COA (practice/bank/coa/, 4 topics,
+  168) + dl/computer-arithmetic-floating-point (17) → 2202 PYQs / 133 topics. Bank items may carry `"pool": "<GfG row id>"` to pin
+  the pool row (look-alike rows of one paper otherwise match the wrong row and get merged/dropped). Mocks are now blocked mainly by
+  missing paper marks (only 12 papers have trusted question numbers) — short ~32 marked items. Browser check needs the site
+  server: start preview "studio" from a session whose folder is this repo (a session in the notes repo cannot).

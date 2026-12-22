@@ -8,7 +8,7 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
   `practice/data/<subject>/<topic>.json` (924 PYQs, 91 topics; Practice items stay on the pages only).
   Marks from the paper's question number on papers whose numbering checks out (2010–13 GA-last, 2016-1, 2017–23, 2025);
   264 known, rest `marks: null` (list in `practice/tools/marks-unknown.txt`).
-- [ ] marks for 2014–2015, 2024 and pre-2010 papers (official keys on IIT sites give question numbers + marks) → fewer nulls
+- [ ] marks for 2014–2015, 2024 and pre-2010 papers (now THE blocker for the 10 mocks) (official keys on IIT sites give question numbers + marks) → fewer nulls
 - [ ] 31 bank items not matched to a pool row (`practice/tools/pool-unmatched.txt`): check by hand
 - [ ] topic pages read `practice/data` instead of `cs/data/pyq` (today both exist; build_bank regenerates practice/data — re-run it after editing a cs bank)
 
@@ -55,8 +55,14 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - [~] (77be083, 02668b3) C programming: c-programming 64 PYQs (2014–2025; every output compiled + run with clang); pre-2014 C rows (~90) still to add
 - [x] (af163d4) C programming +20 (2008–2013) → c-programming 83
 - [x] (6b3045b, 4da78e0) TOC question-only topics: decidability 46, grammars-cfl 42 (TOC now short only 3 two-mark items)
-- [ ] NEXT: Compiler Design + COA question-only topics (no CD/COA topic pages exist; pool has ~112 CD and ~206 COA text rows unused) —
-      mocks short: COA 26 one-mark / 33 two-mark, CD 15 / 19, DL 2-mark 10, C 4/2, DS 2-mark 4, TOC 2-mark 3, GA 2-mark 2, maths 2-mark 1
+- [x] (ee0e2d3) Compiler Design question-only topics: phases-lexical-runtime 21, parsing-top-down 20, parsing-bottom-up 26,
+  syntax-directed-translation 11, intermediate-code-optimization 19 (97 PYQs; LR/LL tables, lexers, SDTs by script)
+- [x] (99b6eea, 5171f3c) COA question-only topics: cache-memory 61, memory-io-interrupts-dma 26, pipelining-performance 46,
+  instructions-addressing-control 35 (168 PYQs; cache/pipeline simulated) + DL computer-arithmetic-floating-point 17 (IEEE-754 via struct)
+- [ ] mocks still short (marked GATE PYQs only): dl 2-mark 6, coa 1-mark 7, prog 1-mark 4 / 2-mark 2, ds 2-mark 4, cd 2-mark 3,
+      toc 2-mark 3, ga 2-mark 2, maths 2-mark 1 → either add PYQs from the numbered papers (2016–2023, 2025, 2026) for these, or
+      get paper question numbers for 2014–2015 / 2024 so more existing items get marks (1400 GATE items still "marks": null)
+- [ ] CD (21) and COA (33) image rows; COA disk-timing rows 157401 14021 8227 4072 → os/disk-scheduling bank
 - [ ] TOC remaining rows: dfa-product-minimization 12, dfa-basics 6, dfa-design 3 (belong on existing toc pages → cs/data/pyq/toc/*.js), CYK
       (bank files go straight into `practice/data/<subject>/<topic>.json`; topic sets list them; no explainer pages)
 
@@ -70,3 +76,4 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - 2026-12-22 22:55–23:10 · P5 · maths: linear-algebra 48, probability 70, calculus 44, sets-relations-combinatorics 64, logic 33 → bank 1715 PYQs / 118 topics · checks: numpy (det/eig/rank/LU), exact fractions + enumeration, truth tables, test_core 10/10 · 4 more disputed rows skipped · 5h usage 52 % · not pushed
 - 2026-12-22 23:10–23:30 · P5 · maths graph-theory 48 (10 merged into algo pages) + group-theory 18; C programming 64 (8 merged into ds/algo pages) → bank 1818 PYQs / 121 topics (653 with paper marks) · checks: clang compile+run of every C output (/private/tmp/pyqcn/c), brute-force graph counts, test_core 10/10, JSON parse · next: C pre-2014, then COA/CD/TOC 2-mark gaps (existing topic pages, P4) so the 10 mocks can open · 5h usage 58 % · not pushed (no push-ok.txt)
 - 2026-12-22 23:30–23:45 · P5 · C +20 (2008–2013) → 83; TOC decidability 46 + grammars-cfl 42 → bank 1920 PYQs / 123 topics (699 with paper marks); run 3 total: +~860 PYQs (CN 192, DL 108, GA 181, maths ~320, C 83, TOC 88) · checks: clang compile+run, closure/Rice/pumping arguments, test_core 10/10, JSON parse, Claude Browser: C set renders <pre> code with no overflow (1009 px < 1024), console clean, earlier this run: set start/answer/submit/score, redo-wrong, history, dark + 375 px · ~45 rows skipped as disputed/truncated/mislabelled (practice/tools/skipped.txt) · next: CD + COA question-only topics so the 10 fixed mocks can open · 5h usage 62 % · not pushed (no push-ok.txt)
+- 2026-12-22 23:40 – 12-23 00:40 · P5 · Compiler Design 5 question-only topics / 97 PYQs; COA 4 topics / 168 (cache 61, memory-io 26, pipelining 46, instructions 35); DL computer-arithmetic-floating-point 17 → bank 2202 PYQs / 133 topics (806 with paper marks); build_bank honours a pinned "pool" row id (two look-alike rows had merged) · checks: LR(0)/SLR/LR(1)/LALR item-set builder, LL(1) tables, parse-tree counter (ambiguity), regex lexers, cache/LRU simulator, pipeline timing simulator, IEEE-754 via struct, test_core 10/10, JSON parse, HTML balance + answer-index check on all 282 new records; Claude Browser NOT used (no server on :4173 and this session's launch.json is the notes repo's — nothing rendered/clicked this run) · ~25 rows skipped (key mismatch / figure / garbled, practice/tools/skipped.txt) · mocks short only ~32 marked items in 8 subject/mark cells · next: fill those cells or get 2014/15/2024 marks, then open mocks · 5h usage ~15 % · not pushed (no push-ok.txt)
