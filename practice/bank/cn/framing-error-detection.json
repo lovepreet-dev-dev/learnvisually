@@ -1,0 +1,270 @@
+{
+ "title": "Framing, encoding & error detection (CRC, Hamming)",
+ "note": "Question-only topic (no explainer page yet). GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "How many 8-bit characters per second can be sent over a 9600 baud asynchronous serial link using 1 start bit, 8 data bits, 2 stop bits and 1 parity bit?",
+   "options": [
+    "600",
+    "800",
+    "876",
+    "1200"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each character uses 1 + 8 + 2 + 1 = 12 bits.",
+    "9600 / 12 = 800 characters per second."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "How many bytes of data can be sent in 15 s over a 9600 baud asynchronous serial link using odd parity and two stop bits?",
+   "options": [
+    "10,000 bytes",
+    "12,000 bytes",
+    "15,000 bytes",
+    "27,000 bytes"
+   ],
+   "answer": 1,
+   "solution": [
+    "Frame per byte: 1 start + 8 data + 1 parity + 2 stop = 12 bits → 800 bytes/s.",
+    "15 × 800 = 12,000 bytes."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "Serial transmission T1 uses 8 information bits, 2 start bits, 1 stop bit and 1 parity bit per character. Synchronous transmission T2 sends 3 eight-bit sync characters followed by 30 eight-bit information characters. Both run at 1200 bits/s. What are their transfer rates?",
+   "options": [
+    "100 and 153 characters/s",
+    "80 and 136 characters/s",
+    "100 and 136 characters/s",
+    "80 and 153 characters/s"
+   ],
+   "answer": 2,
+   "solution": [
+    "T1: 12 bits per character → 1200 / 12 = 100 characters/s.",
+    "T2: 33 × 8 = 264 bits carry 30 characters → 1200 × 30 / 264 ≈ 136 characters/s."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "With Manchester encoding in Ethernet, how does the bit rate compare with the baud rate?",
+   "options": [
+    "Half the baud rate",
+    "Twice the baud rate",
+    "Equal to the baud rate",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "Manchester puts a transition in the middle of every bit, so there are 2 signal elements per bit → bit rate = half the baud rate."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "4B/5B encoding maps every 4 data bits to a 5-bit codeword. Codewords may have at most one leading zero and at most one trailing zero. How many such codewords exist?",
+   "options": [
+    "14",
+    "16",
+    "18",
+    "20"
+   ],
+   "answer": 2,
+   "solution": [
+    "Count 5-bit words not starting with 00 and not ending with 00: 32 − 8 − 8 + 2 (00x00 counted twice) = 18 (checked by enumeration)."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "A bit-stuffing framing protocol uses the 8-bit flag 01111110. If the bit string after stuffing is 01111100101, what was the input string?",
+   "options": [
+    "0111110100",
+    "0111110101",
+    "0111111101",
+    "0111111111"
+   ],
+   "answer": 1,
+   "solution": [
+    "The sender adds a 0 after every five consecutive 1s.",
+    "01111100101 → 011111<s>0</s>0101 → remove that stuffed 0 → 0111110101."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "A data link protocol uses the flag 0111 and bit stuffing. How does the transmitter send the data 01110110?",
+   "options": [
+    "01101011",
+    "011010110",
+    "011101100",
+    "0110101100"
+   ],
+   "answer": 3,
+   "solution": [
+    "To keep 0111 out of the data, a 0 is stuffed after every '011'.",
+    "0 1 1 <b>0</b> 1 0 1 1 <b>0</b> 0 → 0110101100."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "The message 11001001 is protected with the CRC polynomial x<sup>3</sup> + 1. What bit string is transmitted?",
+   "options": [
+    "11001001000",
+    "11001001011",
+    "11001010",
+    "110010010011"
+   ],
+   "answer": 1,
+   "solution": [
+    "Divisor 1001; append 3 zeros and divide (mod-2) → remainder 011.",
+    "Send 11001001 followed by 011 = 11001001011."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "A network checks errors with polynomials over GF(2): 8 information bits and generator x<sup>3</sup> + x + 1. How is the message 01011011 sent?",
+   "options": [
+    "01011011010",
+    "01011011011",
+    "01011011101",
+    "01011011100"
+   ],
+   "answer": 2,
+   "solution": [
+    "Divisor 1011; 01011011 000 divided mod-2 leaves remainder 101.",
+    "Transmitted: 01011011101."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "A CRC uses generator X<sup>3</sup> + X + 1. The message m<sub>4</sub>…m<sub>0</sub> = 11000 gets check bits c<sub>2</sub>c<sub>1</sub>c<sub>0</sub> appended. What are the check bits?",
+   "options": [
+    "101",
+    "110",
+    "100",
+    "111"
+   ],
+   "answer": 2,
+   "solution": [
+    "Divide 11000 000 by 1011 (mod-2).",
+    "Remainder = 100."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "What is the CRC of the message M = 1010001101 with divisor polynomial x<sup>5</sup> + x<sup>4</sup> + x<sup>2</sup> + 1?",
+   "options": [
+    "01110",
+    "01011",
+    "10101",
+    "10110"
+   ],
+   "answer": 0,
+   "solution": [
+    "Divisor 110101; append 5 zeros and divide mod-2.",
+    "Remainder = 01110."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "For a CRC with generator G(x), what condition on G(x) guarantees detection of any odd number of bit errors?",
+   "options": [
+    "G(x) has more than two terms",
+    "G(x) does not divide 1 + x<sup>k</sup> for any k up to the frame length",
+    "1 + x is a factor of G(x)",
+    "G(x) has an odd number of terms"
+   ],
+   "answer": 2,
+   "solution": [
+    "An odd-weight error polynomial E(x) has E(1) = 1, so it is never divisible by (1 + x).",
+    "If (1 + x) divides G(x), every multiple of G has value 0 at x = 1, so odd errors always leave a remainder."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "A binary code has exactly four codewords: 00000, 01011, 10101, 11110. Let p be its minimum Hamming distance and q the most bit errors it can correct. What are p and q?",
+   "options": [
+    "p = 3, q = 1",
+    "p = 3, q = 2",
+    "p = 4, q = 1",
+    "p = 4, q = 2"
+   ],
+   "answer": 0,
+   "solution": [
+    "Pairwise distances: 3, 3, 4, 4, 3, 3 → p = 3.",
+    "It corrects ⌊(p − 1)/2⌋ = 1 error → q = 1."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "A (linear) parity-check code has 3 data bits and 4 check bits. Three codewords are 0101011, 1001101 and 1110001. Which of these are also codewords? I. 0010111 II. 0110110 III. 1011010 IV. 0111010",
+   "options": [
+    "I and III",
+    "I, II and III",
+    "II and IV",
+    "I, II, III and IV"
+   ],
+   "answer": 0,
+   "solution": [
+    "In a linear code the XOR of codewords is a codeword; the 3 given words span all 8 codewords.",
+    "0101011 ⊕ 1110001 = 1011010 (III); 1001101 ⊕ 1011010 = 0010111 (I). II and IV are not in the span (checked by enumeration)."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
+  }
+ ]
+}
