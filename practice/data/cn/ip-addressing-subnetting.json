@@ -1,5 +1,58 @@
 [
 {
+"id": "gatecs-2026-s1-221520",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "cn",
+"topic": "ip-addressing-subnetting",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "An ISP owns 202.16.0.0/15 and gives a client a block for 6000 addresses using CIDR. Which blocks can it assign? (more than one may be correct)",
+"options": [
+"202.16.0.0/19",
+"202.17.64.0/19",
+"202.16.32.0/19",
+"202.17.24.0/19"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"6000 addresses need 2<sup>13</sup> = 8192, i.e. a /19, which must start where the third octet is a multiple of 32 (and the fourth is 0).",
+"All candidates lie inside 202.16.0.0 – 202.17.255.255; 0, 64 and 32 are multiples of 32, but 24 is not, so 202.17.24.0/19 is not a valid block."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "checked with Python's ipaddress module (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gatecs-2026-s2-221472",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "cn",
+"topic": "ip-addressing-subnetting",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A network uses the subnet mask 255.255.240.0. How many addresses can be assigned to interfaces at most?",
+"nat": [
+4094,
+4094
+],
+"solution": [
+"240 = 11110000, so the mask has 16 + 4 = 20 one-bits and 12 host bits: 4096 addresses.",
+"Minus the network and broadcast addresses: 4094."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "checked with Python's ipaddress module (/private/tmp scratch); compared with the GATE key"
+},
+{
 "id": "gatecs-2025-s1-144481",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 1",

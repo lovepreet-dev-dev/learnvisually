@@ -24,6 +24,79 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
 },
 {
+"id": "gatecs-2026-s2-215628",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these ANSI C programs compile without error?<pre>P1: int a = 5;  int main() { int a = 7; return 0; }\nP2: int main() { int a = 5; int a = 7; return 0; }\nP3: int main() { int a = 5; float a = 7; return 0; }</pre>",
+"options": [
+"Only P1",
+"Only P2",
+"Only P3",
+"All three"
+],
+"answer": 0,
+"solution": [
+"P1: the local a in main hides the global a — legal.",
+"P2 and P3 declare a twice in the same block — a redefinition error, whatever the type."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "compiled with clang (/private/tmp/pyqcn/c6/p1–p3.c); compared with the GATE key"
+},
+{
+"id": "gatecs-2026-s2-215631",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "prog",
+"topic": "c-programming",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "What is the largest value this function can return?<pre>int func(int start, int end) {\n    int length = end + 1 - start;\n    if ((length &lt; 1) || (start &lt; 0) || (end &lt; 0)) return 0;\n    if (length % 3 == 0) return func(start + 1, end);\n    else if (length % 3 == 1) return 1 + func(start, end - 1);\n    else return func(start + 2, end);\n}</pre>",
+"nat": [
+1,
+1
+],
+"solution": [
+"Length ≡ 0 → length − 1 (≡ 2); ≡ 2 → length − 2 (≡ 0); ≡ 1 → adds 1 and goes to length − 1 (≡ 0).",
+"Only the ≡ 1 case adds 1, and from then on the lengths stay in the 0 → 2 → 0 cycle until they run out, so at most one +1 happens.",
+"All start, end in 0 … 59 tried: the maximum is 1."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "computed with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gatecs-2026-s2-215780",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "prog",
+"topic": "c-programming",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "What does this program print?<pre>int *ptr, a, b, c;\na = 5; b = 11; c = 20;\nptr = &amp;a;\n*ptr = c;\nptr = &amp;c;\na = *(&amp;b);\nc = *ptr - a;\nprintf(&quot;%d&quot;, c);</pre>",
+"nat": [
+9,
+9
+],
+"solution": [
+"*ptr = c sets a = 20; then ptr → c, and a = *(&amp;b) = 11.",
+"c = *ptr − a = 20 − 11 = 9."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c6/e.c); compared with the GATE key"
+},
+{
 "id": "gatecs-2025-s1-144472",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 1",
