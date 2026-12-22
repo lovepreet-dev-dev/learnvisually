@@ -1,0 +1,375 @@
+{
+ "title": "Flow control: stop-and-wait & sliding window",
+ "note": "Question-only topic (no explainer page yet). GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "With n-bit sequence numbers, what is the largest window that the selective reject (selective repeat) protocol can use?",
+   "options": [
+    "2<sup>n</sup>",
+    "2<sup>n−1</sup>",
+    "2<sup>n</sup> − 1",
+    "2<sup>n−2</sup>"
+   ],
+   "answer": 1,
+   "solution": [
+    "Sender and receiver windows must not overlap in sequence space, so the window can be at most half of the 2<sup>n</sup> numbers.",
+    "Max window = 2<sup>n−1</sup>."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "Station A sends 32-byte packets to station B with a sliding window protocol. The round-trip delay is 80 ms and the bottleneck bandwidth is 128 kbps. What is the best window size for A?",
+   "options": [
+    "20",
+    "40",
+    "160",
+    "320"
+   ],
+   "answer": 1,
+   "solution": [
+    "Transmission time of one packet = 256 bits / 128 kbps = 2 ms.",
+    "To keep the pipe full, the window must cover a whole round trip: 80 / 2 = 40 packets (41 if the packet's own 2 ms is added — the nearest option is 40)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "Station A must send 9 packets to B using a sliding window of size 3 with go-back-N. All packets are ready at once. Every 5th packet that A transmits is lost (ACKs are never lost). How many packet transmissions does A make in total?",
+   "options": [
+    "12",
+    "14",
+    "16",
+    "18"
+   ],
+   "answer": 2,
+   "solution": [
+    "Send 1–7 (the 5th transmission, packet 5, is lost; 6 and 7 still go out). Time-out → resend 5, 6, 7 (the 10th transmission, packet 7, is lost).",
+    "Window slides after 5, 6: send 8, 9. Time-out → resend 7, 8, 9 (the 15th transmission, packet 9, is lost). Resend 9.",
+    "7 + 3 + 2 + 3 + 1 = 16 transmissions (simulated)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "1000-bit frames are sent over a 10<sup>6</sup> bps duplex link with 25 ms propagation time. Frames are sent back to back so that the link is packed as full as possible. What is the minimum number of bits i needed to number the frames distinctly?",
+   "options": [
+    "i = 2",
+    "i = 3",
+    "i = 4",
+    "i = 5"
+   ],
+   "answer": 3,
+   "solution": [
+    "One frame takes 1000 / 10<sup>6</sup> = 1 ms to transmit.",
+    "In 25 ms of propagation, 25 frames are on the link at once.",
+    "⌈log<sub>2</sub> 25⌉ = 5 bits."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "Same link as before: 1000-bit frames, 10<sup>6</sup> bps duplex, 25 ms propagation, sequence numbers of i = 5 bits. A sliding window with sender window 2<sup>i</sup> is used and ACKs are always piggybacked on data frames. After sending 2<sup>i</sup> frames, at least how long must the sender wait before sending the next frame? (Closest choice, ignore processing time.)",
+   "options": [
+    "16 ms",
+    "18 ms",
+    "20 ms",
+    "22 ms"
+   ],
+   "answer": 2,
+   "solution": [
+    "Window = 32 frames → sending them takes 32 ms.",
+    "First ACK: frame 1 ends at 1 ms, arrives at 26 ms; the piggybacking frame takes 1 ms to send and 25 ms to come back → 52 ms.",
+    "Wait = 52 − 32 = 20 ms."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "Selective repeat is used with 1 KB frames on a 1.5 Mbps link with one-way latency 50 ms. For 60% link utilisation, what is the minimum number of bits in the sequence number field?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "T<sub>t</sub> = 8192 / 1.5×10<sup>6</sup> ≈ 5.46 ms; cycle = T<sub>t</sub> + 100 ms.",
+    "Window W with W·T<sub>t</sub> / (T<sub>t</sub> + 100) ≥ 0.6 → W ≥ 11.59 → 12 frames.",
+    "Selective repeat needs 2W = 24 sequence numbers → 5 bits."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "A 10<sup>6</sup> bits/s link carries 1000-byte packets. ACK transmission time is negligible, ACK propagation equals data propagation and processing is negligible. Stop-and-wait efficiency is exactly 25%. What is the one-way propagation delay in ms?",
+   "nat": [
+    12,
+    12
+   ],
+   "solution": [
+    "T<sub>t</sub> = 8000 bits / 10<sup>6</sup> = 8 ms.",
+    "8 / (8 + 2T<sub>p</sub>) = 0.25 → 8 + 2T<sub>p</sub> = 32 → T<sub>p</sub> = 12 ms."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "Two systems 8000 km apart are linked at 500 × 10<sup>6</sup> bits/s; signals travel at 4 × 10<sup>6</sup> m/s. A go-back-N protocol must use the full capacity; packets average 10<sup>7</sup> bits and processing is negligible. What is the minimum size, in bits, of the sequence number field?",
+   "nat": [
+    8,
+    8
+   ],
+   "solution": [
+    "T<sub>p</sub> = 8×10<sup>6</sup> / 4×10<sup>6</sup> = 2 s; T<sub>t</sub> = 10<sup>7</sup> / 5×10<sup>8</sup> = 0.02 s.",
+    "Window for full use = 1 + 2T<sub>p</sub>/T<sub>t</sub> = 201 packets.",
+    "Go-back-N needs window + 1 = 202 numbers → ⌈log<sub>2</sub> 202⌉ = 8 bits."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "Stop-and-wait ARQ: frames of 1000 bytes sent at 80 kbps; ACKs of 100 bytes sent back at 8 kbps; one-way propagation delay 100 ms (1 kbps = 1000 bits/s). With no losses, what is the sender's throughput in bytes/second?",
+   "nat": [
+    2500,
+    2500
+   ],
+   "solution": [
+    "Frame: 8000 / 80000 = 0.1 s. ACK: 800 / 8000 = 0.1 s. Propagation both ways: 0.2 s.",
+    "One frame per 0.4 s → 1000 / 0.4 = 2500 bytes/s."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "A 128 × 10<sup>3</sup> bits/s satellite link has one-way propagation delay 150 ms. Selective repeat sends 1 KB frames; ACK transmission time is ignored. What is the minimum number of sequence-number bits for 100% utilisation?",
+   "nat": [
+    4,
+    4
+   ],
+   "solution": [
+    "T<sub>t</sub> = 8192 / 128000 = 64 ms.",
+    "Frames per cycle = 1 + 2·150/64 ≈ 5.69 → window of 6.",
+    "Selective repeat needs 2 × 6 = 12 numbers → 4 bits."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "Hosts X and Y are 10,000 km apart on a single 10<sup>6</sup> bits/s link; signals travel at 2 × 10<sup>8</sup> m/s. X sends a 50,000-byte file as one message. If the transmission delay is p ms and the propagation delay q ms, what are p and q?",
+   "options": [
+    "p = 50 and q = 100",
+    "p = 50 and q = 400",
+    "p = 100 and q = 50",
+    "p = 400 and q = 50"
+   ],
+   "answer": 3,
+   "solution": [
+    "p = 400,000 bits / 10<sup>6</sup> bits/s = 0.4 s = 400 ms.",
+    "q = 10<sup>7</sup> m / 2×10<sup>8</sup> m/s = 0.05 s = 50 ms."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "A sliding window protocol runs over a full-duplex, error-free link: processing times are negligible, the sender always has frames, data frames are 2000 bits, ACK frames 10 bits, the link runs at 10<sup>6</sup> bits/s each way and one-way propagation delay is 100 ms. What is the smallest sender window (in frames, rounded to the nearest integer) that gives 50% link utilisation?",
+   "nat": [
+    51,
+    51
+   ],
+   "solution": [
+    "Data frame: 2 ms. ACK: 0.01 ms. One cycle = 2 + 100 + 0.01 + 100 = 202.01 ms.",
+    "W × 2 / 202.01 = 0.5 → W = 50.50 → 51 frames."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "Two hosts on a point-to-point link use stop-and-wait. In which case is the link utilisation lowest?",
+   "options": [
+    "Lower link length and lower transmission rate",
+    "Longer link length and higher transmission rate",
+    "Shorter link length and higher transmission rate",
+    "Shorter link length and lower transmission rate"
+   ],
+   "answer": 1,
+   "solution": [
+    "Utilisation = 1 / (1 + 2a) with a = T<sub>p</sub> / T<sub>t</sub>.",
+    "A longer link raises T<sub>p</sub>; a higher rate lowers T<sub>t</sub>. Both make a larger, so utilisation is lowest for a long, fast link."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "Stop-and-wait between two nodes: 3000-bit frames, 2000 bps channel, 100 ms propagation delay, negligible processing and ACK size. Which value is closest to the channel utilisation (%)?",
+   "options": [
+    "88.23",
+    "93.75",
+    "85.44",
+    "66.67"
+   ],
+   "answer": 0,
+   "solution": [
+    "T<sub>t</sub> = 3000 / 2000 = 1.5 s; round-trip propagation = 0.2 s.",
+    "Utilisation = 1.5 / 1.7 ≈ 88.24%."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "In a sliding window ARQ scheme the sender window is N and the receiver window is M. What is the minimum number of distinct sequence numbers needed for correct operation?",
+   "options": [
+    "min(M, N)",
+    "max(M, N)",
+    "M + N",
+    "MN"
+   ],
+   "answer": 2,
+   "solution": [
+    "After the receiver accepts a window and its ACKs are lost, the sender may resend old frames while the receiver expects new ones.",
+    "Old (N) and new (M) frames must never share a number → at least M + N numbers."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "A 20 kbps satellite link has 400 ms propagation delay. Go-back-N with n = 10 is used and frames are 100 bytes. What is the highest data rate possible?",
+   "options": [
+    "5 kbps",
+    "10 kbps",
+    "15 kbps",
+    "20 kbps"
+   ],
+   "answer": 1,
+   "solution": [
+    "T<sub>t</sub> = 800 bits / 20 kbps = 40 ms; one cycle ≈ 40 + 2 × 400 = 840 ms.",
+    "10 frames (8000 bits) per 840 ms ≈ 9.5 kbps → about 10 kbps."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "A channel runs at 4 kbps with 20 ms one-way propagation delay and uses stop-and-wait; ACK transmission time is negligible. For at least 50% efficiency, what is the smallest frame size?",
+   "options": [
+    "80 bytes",
+    "80 bits",
+    "160 bytes",
+    "160 bits"
+   ],
+   "answer": 3,
+   "solution": [
+    "T<sub>t</sub> / (T<sub>t</sub> + 40 ms) ≥ 0.5 → T<sub>t</sub> ≥ 40 ms.",
+    "Frame ≥ 4000 bits/s × 0.04 s = 160 bits."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "On a wireless link each packet is in error with probability 0.2, independently. Stop-and-wait is used. On average, how many transmissions are needed to deliver 100 packets?",
+   "options": [
+    "100",
+    "125",
+    "150",
+    "200"
+   ],
+   "answer": 1,
+   "solution": [
+    "Attempts per packet follow a geometric distribution with success 0.8 → mean 1 / 0.8 = 1.25.",
+    "100 × 1.25 = 125."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "Sending one fixed-size packet takes 1 time unit. A window flow-control protocol with window N packets is used; each packet produces an ACK or NAK whose transmission time is negligible, and the round-trip time is N units. At a time i > N, if only ACKs have arrived so far, what is the goodput seen at the sender (packets per unit time)?",
+   "options": [
+    "1 − N/i",
+    "i/(N + i)",
+    "1",
+    "1 − e<sup>i/N</sup>"
+   ],
+   "answer": 0,
+   "solution": [
+    "By time i the sender has sent i packets, but those sent in the last N units are not yet acknowledged.",
+    "Acknowledged = i − N, so goodput = (i − N) / i = 1 − N/i."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "Two ground stations are connected by a 1 Mbps satellite link; the satellite is at 36,504 km altitude and signals travel at 3 × 10<sup>8</sup> m/s. Using go-back-127 with negligible ACKs and no errors, what packet size gives 25% channel utilisation?",
+   "options": [
+    "120 bytes",
+    "60 bytes",
+    "240 bytes",
+    "90 bytes"
+   ],
+   "answer": 0,
+   "solution": [
+    "Station → satellite → station = 73,008 km → T<sub>p</sub> = 0.24336 s.",
+    "127·T<sub>t</sub> / (T<sub>t</sub> + 2T<sub>p</sub>) = 0.25 → T<sub>t</sub> = 0.12168 / 126.75 ≈ 0.96 ms.",
+    "Packet = 0.96 ms × 1 Mbps = 960 bits = 120 bytes."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "checked by script (/private/tmp/pyqcn/check2.py, gbn.py) and against the GATE key"
+  }
+ ]
+}
