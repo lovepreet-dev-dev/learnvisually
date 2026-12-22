@@ -186,4 +186,5 @@ Work on `main`, one commit per finished page, never rewrite history or force-pus
   (`python3 practice/tools/pin_pool.py FILE "text" ROWID`). Helpers: `practice/tools/append_js.py` (add items to a cs page bank,
   creates it with the header) and `append_bank.py` (question-only topics). New topics: os/file-systems bank (page now loads it),
   algo/np-completeness, algo/searching (question-only). GfG sometimes turns a NAT into MCQ with made-up options — write it as
-  NAT when the paper had a blank (e.g. 2022 Q62/63). Bank 2306 PYQs / 135 topics, 1458 with paper marks.
+  NAT when the paper had a blank (e.g. 2022 Q62/63). End of run 5: bank 2463 PYQs / 135 topics, 1521 with paper marks;
+  the pool's remaining unused rows are mostly image questions and descriptive / out-of-syllabus ones (see practice/ROADMAP.md P4).
