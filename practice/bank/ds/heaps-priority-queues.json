@@ -314,6 +314,327 @@
    ],
    "src": "gfg:gate-cs-2015-set-1-gq",
    "verified": "operation costs summed by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "set": 1,
+   "pool": "13879",
+   "q": "A binary min-heap holds 105 distinct elements. k is the array index of the maximum element. How many values can k possibly take?",
+   "options": [
+    "52",
+    "1",
+    "53",
+    "27"
+   ],
+   "answer": 2,
+   "solution": [
+    "The maximum has no larger child, so it must be a leaf — and any leaf is possible.",
+    "A heap of 105 nodes has ⌊105/2⌋ = 52 internal nodes, so 105 − 52 = 53 leaves."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "pool": "4280",
+   "q": "A binary min-heap of 1023 elements is stored in an array. What is the minimum number of comparisons needed to find the maximum element?",
+   "nat": [
+    511,
+    511
+   ],
+   "solution": [
+    "The maximum is one of the leaves: 1023 − 511 = 512 leaves, in no particular order.",
+    "Finding the largest of 512 values needs 512 − 1 = 511 comparisons."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "set": 1,
+   "pool": "13881",
+   "q": "The array [82, 101, 90, 11, 111, 75, 33, 131, 44, 93] is heapified into a max-heap (bottom-up build-heap). What are the first three elements of the result?",
+   "options": [
+    "82, 90, 101",
+    "82, 11, 93",
+    "131, 11, 93",
+    "131, 111, 90"
+   ],
+   "answer": 3,
+   "solution": [
+    "Sift down from the last internal node up to the root: 111 vs 93 stays; 11 ↔ 131; 90 stays; 101 ↔ 131 then 101 ↔ 11 path…; finally 82 sinks.",
+    "Result starts 131, 111, 90 (simulated)."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "build-max-heap simulated with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "set": 1,
+   "pool": "221511",
+   "q": "n is odd and greater than 100. A binary min-heap of n elements is stored in P[1..n]. Which indices are <b>NOT</b> leaves? (more than one may be correct)",
+   "options": [
+    "(n + 1)/2",
+    "(n − 1)/2",
+    "(n − 3)/2",
+    "n"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": [
+    "Node i is a leaf exactly when its left child 2i is beyond n, i.e. i &gt; n/2.",
+    "For odd n the internal nodes are 1 … (n − 1)/2 and the leaves (n + 1)/2 … n.",
+    "So (n − 1)/2 and (n − 3)/2 are internal; (n + 1)/2 and n are leaves."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "pool": "4269",
+   "q": "A binary heap of n elements is stored in an array from index 1 to n. For the element at index i, what is the index of its parent?",
+   "options": [
+    "i − 1",
+    "⌊i/2⌋",
+    "⌈i/2⌉",
+    "(i + 1)/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "Children of j are 2j and 2j + 1; both give back j under ⌊·/2⌋.",
+    "So parent(i) = ⌊i/2⌋."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "7561",
+   "q": "In a heap of n elements with the smallest at the root, how fast can the 7th smallest element be found?",
+   "options": [
+    "Θ(n log n)",
+    "Θ(n)",
+    "Θ(log n)",
+    "Θ(1)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The k-th smallest is at depth at most k − 1, so the 7th smallest is among the first 2⁷ − 1 = 127 array slots.",
+    "Searching a constant number of slots (or a small auxiliary heap) takes constant time: Θ(1)."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1996",
+   "year": 1996,
+   "pool": "4275",
+   "q": "What is the minimum number of interchanges needed to turn the array 89, 19, 40, 17, 12, 10, 2, 5, 7, 11, 6, 9, 70 into a max-heap?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only 70 (last position, parent 10) breaks the heap order.",
+    "Swap 70 ↔ 10, then 70 ↔ 40; 70 &lt; 89 so it stops: 2 interchanges, and a search over all swap sequences confirms 1 is not enough."
+   ],
+   "src": "gfg:gate-cs-1996",
+   "verified": "breadth-first search over swaps with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "set": 2,
+   "pool": "4273",
+   "q": "A complete binary min-heap contains each integer 1 … 1023 exactly once (root at depth 0). What is the largest depth at which 9 can appear?",
+   "nat": [
+    8,
+    8
+   ],
+   "solution": [
+    "Every ancestor of 9 must be smaller than 9, so at most 8 values (1 … 8) can sit above it.",
+    "Put 1, 2, …, 8 on one root-to-leaf path and 9 below 8: depth 8 (the heap has depth 9, so there is room)."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "set": 1,
+   "pool": "144473",
+   "q": "Height = largest number of edges from the root to a leaf. A min-heap T stores 32 keys. What is the height of T?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "A heap is a complete binary tree: 31 keys fill depths 0–4 exactly.",
+    "The 32nd key starts depth 5, so the height is ⌊log₂ 32⌋ = 5."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "set": 2,
+   "pool": "3545",
+   "q": "In a complete binary tree the left and right subtrees of the root are both max-heaps. What is the lower bound on the number of operations to make the whole tree a heap?",
+   "options": [
+    "Ω(log n)",
+    "Ω(n)",
+    "Ω(n log n)",
+    "Ω(n²)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only the root may be out of place: one sift-down (max-heapify) fixes it.",
+    "That walks at most one root-to-leaf path, Θ(log n) — and it may really need that many swaps."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "pool": "12022",
+   "q": "Which sequence, stored in A[1] … A[10], forms a max-heap?",
+   "options": [
+    "23, 17, 10, 6, 13, 14, 1, 5, 7, 12",
+    "23, 17, 14, 7, 13, 10, 1, 5, 6, 12",
+    "23, 17, 14, 6, 13, 10, 1, 5, 7, 15",
+    "23, 14, 17, 1, 10, 13, 16, 12, 7, 15"
+   ],
+   "answer": 1,
+   "solution": [
+    "Check parent ≥ children for i = 1 … 5 (children 2i, 2i + 1).",
+    "A: 10 &lt; 14 (child of A[3]). C: 13 &lt; 15 (A[5]'s child). D: 1 &lt; 12 (A[4]'s child).",
+    "B passes every check."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "heap property checked with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "pool": "3513",
+   "q": "An array of n integers is turned into a heap by adjusting (sifting down) the sub-heaps rooted at the internal nodes in the order ⌊(n − 1)/2⌋, ⌊(n − 3)/2⌋, …, 0 (root at index 0). How long does this take?",
+   "options": [
+    "O(log n)",
+    "O(n)",
+    "O(n log log n)",
+    "O(n log n)"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is bottom-up build-heap.",
+    "A node at height h costs O(h), and there are about n/2<sup>h+1</sup> such nodes: Σ h·n/2<sup>h+1</sup> = O(n)."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "reasoned from heap structure; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "4274",
+   "q": "Which array forms a (max-)heap?",
+   "options": [
+    "{23, 17, 14, 6, 13, 10, 1, 12, 7, 5}",
+    "{23, 17, 14, 6, 13, 10, 1, 5, 7, 12}",
+    "{23, 17, 14, 7, 13, 10, 1, 5, 6, 12}",
+    "{23, 17, 14, 7, 13, 10, 1, 12, 5, 7}"
+   ],
+   "answer": 2,
+   "solution": [
+    "A: 6 has child 12. B: 6 has child 7. D: 7 has child 12.",
+    "C satisfies parent ≥ child everywhere."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "heap property checked with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "pool": "4219",
+   "q": "How many different min-heaps contain each of 1, 2, 3, 4, 5, 6, 7 exactly once?",
+   "nat": [
+    80,
+    80
+   ],
+   "solution": [
+    "1 must be the root; choose which 3 of the other 6 go into the left subtree: C(6, 3) = 20.",
+    "Each 3-node subtree has its smallest at the top and the other two in either order: 2 × 2.",
+    "20 × 2 × 2 = 80 (all 5040 orders checked by a script)."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "all permutations counted with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "set": 3,
+   "pool": "4271",
+   "q": "What is the minimum number of interchanges needed to turn ⟨89, 19, 50, 17, 12, 15, 2, 5, 7, 11, 6, 9, 100⟩ into a max-heap?",
+   "options": [
+    "4",
+    "5",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "100 sits at the last position; its ancestors are 15, 50 and 89.",
+    "Swap 100 with 15, then 50, then 89: 3 interchanges, and a search over all swap sequences shows 2 are not enough."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "breadth-first search over swaps with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "7866",
+   "q": "An array X of n distinct integers (first index 0) is seen as a complete binary tree. Only the root violates the heap property. What is the best time to turn it into a heap?",
+   "options": [
+    "O(n)",
+    "O(log n)",
+    "O(n log n)",
+    "O(n log log n)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Both subtrees are already heaps, so one sift-down of the root is enough.",
+    "That follows one path of length ≤ log n: O(log n)."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "reasoned from heap structure; compared with the GATE key"
   }
  ]
 }
