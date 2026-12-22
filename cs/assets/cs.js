@@ -46,10 +46,12 @@
     var bar = el("header", { "class": "topbar" });
     bar.appendChild(el("div", { "class": "brand" }, "Learn Visually"));
     var nav = el("nav", { "class": "nav-links", "aria-label": "Main navigation" });
+    var inPractice = /\/practice\//.test(location.pathname);
     nav.innerHTML =
       '<a href="' + r + 'index.html">Home</a>' +
       '<a href="' + r + 'pages/introduction.html">Machine Learning</a>' +
-      '<a href="' + r + 'cs/index.html" aria-current="page">Computer Science</a>';
+      '<a href="' + r + 'cs/index.html"' + (inPractice ? "" : ' aria-current="page"') + '>Computer Science</a>' +
+      '<a href="' + r + 'practice/index.html"' + (inPractice ? ' aria-current="page"' : "") + '>Practice</a>';
     bar.appendChild(nav);
     var t = el("button", { "class": "theme-toggle", id: "theme-toggle", type: "button" });
     t.addEventListener("click", function () {
@@ -61,6 +63,10 @@
 
   function buildCrumbs(subject, topic) {
     var c = el("nav", { "class": "cs-crumbs", "aria-label": "Breadcrumbs" });
+    if (/\/practice\//.test(location.pathname)) {
+      c.innerHTML = '<a href="' + rootPath() + 'practice/index.html">GATE practice</a>';
+      return c;
+    }
     var parts = ['<a href="' + csPath() + 'index.html">Computer Science</a>'];
     if (subject) {
       var s = subjectById(subject);
