@@ -1,5 +1,29 @@
 [
 {
+"id": "gatecs-2026-s1-221513",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "prog",
+"topic": "c-programming",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "What does this program print? (It compiles and runs.)<pre>void func(int i, int j) {\n    if (i &lt; j) {\n        int i = 0;\n        while (i &lt; 10) { j += 2; i++; }\n    }\n    printf(&quot;%d&quot;, i);\n}\nint main() { int i = 9, j = 10; func(i, j); return 0; }</pre>",
+"nat": [
+9,
+9
+],
+"solution": [
+"func(9, 10): 9 &lt; 10, so the if block runs.",
+"Inside the block <code>int i = 0</code> is a NEW variable that hides the parameter only inside that block; the loop changes this inner i and j.",
+"printf is outside the block, so it sees the parameter i, still 9."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
+},
+{
 "id": "gatecs-2025-s1-144472",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 1",
@@ -826,6 +850,34 @@
 "src": "gfg:gate-cs-2017-set-1-gq",
 "qno": 55,
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-3701",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What does the call <code>printxy(1, 1)</code> print?<pre>void printxy(int x, int y) {\n    int *ptr;\n    x = 0;\n    ptr = &amp;x;\n    y = *ptr;\n    *ptr = 1;\n    printf(&quot;%d,%d&quot;, x, y);\n}</pre>",
+"options": [
+"0,0",
+"0,1",
+"1,0",
+"1,1"
+],
+"answer": 2,
+"solution": [
+"x is set to 0 and ptr points at x, so y = *ptr copies 0 into y.",
+"*ptr = 1 writes 1 into x (y keeps its copy 0).",
+"Printed: 1,0."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 35,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
 },
 {
 "id": "gatecs-2017-s2-8608",
@@ -1806,6 +1858,62 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
 },
 {
+"id": "gatecs-2005-3693",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What does the C declaration <code>int (*f)(int *);</code> declare?",
+"options": [
+"A function taking an int pointer and returning an int",
+"A function taking an int and returning an int pointer",
+"A pointer to a function that takes an int pointer and returns an int",
+"A function taking an int pointer and returning a function pointer"
+],
+"answer": 2,
+"solution": [
+"Start at the name: (*f) — f is a pointer.",
+"Then (int *) on the right — to a function taking an int pointer.",
+"Then int on the left — that returns int."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 1,
+"verified": "read by the right-left rule; clang accepts it as a pointer (sizeof f = 8) — compared with the GATE key"
+},
+{
+"id": "gatecs-2004-3902",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "We want to exchange the values of two int variables x and y using this function:<pre>void swap(int a, int b) {\n    int temp;\n    temp = a;\n    a = b;\n    b = temp;\n}</pre>Which statement is right?",
+"options": [
+"Call swap(x, y)",
+"Call swap(&amp;x, &amp;y)",
+"swap(x, y) cannot be used because it returns no value",
+"swap(x, y) cannot be used because the arguments are passed by value"
+],
+"answer": 3,
+"solution": [
+"C passes arguments by value: a and b are copies, so swapping them leaves x and y unchanged (run: x = 3, y = 4 stay 3, 4).",
+"swap(&amp;x, &amp;y) would not even match the int parameters.",
+"A return value is not the issue — pass-by-value is."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 2,
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
+},
+{
 "id": "gateit-2008-3668",
 "exam": "GATE IT",
 "label": "GATE IT 2008",
@@ -1935,5 +2043,33 @@
 "src": "gfg:gate-it-2008-gq",
 "qno": 79,
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2004-7720",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "x is an int that is always 0 or 1. Which statement does the same as <code>if (x == 0) x = 1; else x = 0;</code>?",
+"options": [
+"x = 1 + x;",
+"x = 1 - x;",
+"x = x - 1;",
+"x = 1 % x;"
+],
+"answer": 1,
+"solution": [
+"The statement flips 0 ↔ 1.",
+"1 − x: x = 0 gives 1, x = 1 gives 0 ✓.",
+"1 + x and x − 1 give 2 / −1; 1 % x divides by zero when x = 0."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 15,
+"verified": "all four options run for x = 0 and 1 with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
 }
 ]
