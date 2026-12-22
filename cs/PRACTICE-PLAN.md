@@ -24,7 +24,8 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 - NOT used: GATE Overflow (blocks automated access — we don't get around it), coaching books / test-series PDFs /
   scanned books (copyrighted; an ad-supported site must not republish them).
 - **Only real previous-year questions (user, 2026-12-22: "no extra questions, only PYQs").** No self-written practice
-  questions go into the bank, the topic sets or the mocks.
+  questions go into the bank, the topic sets or the mocks. The ~477 older self-written "Practice" items stay on the
+  topic pages as they are (user, 2026-12-22: "Keep on topic pages"), never in the bank, sets or mocks.
 
 ## 3 · The GATE pattern (what the generator follows)
 - 65 questions, 100 marks, 180 minutes. GA: 10 Q (5 × 1 mark, 5 × 2 marks) = 15. CS: 55 Q (25 × 1, 30 × 2) = 85.
