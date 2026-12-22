@@ -1,0 +1,1223 @@
+{
+ "title": "Probability & statistics",
+ "note": "Engineering Mathematics question-only topic. GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "q": "Events E1, E2 satisfy P(E1) = P(E2), P(E1 ∪ E2) = 1 and E1, E2 independent. What is P(E1)?",
+   "options": [
+    "0",
+    "1/4",
+    "1/2",
+    "1"
+   ],
+   "answer": 3,
+   "solution": [
+    "With p = P(E1) = P(E2): p + p − p² = 1 → (1 − p)² = 0 → p = 1."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "q": "Seven distinct car accidents happened in a week. What is the probability they all happened on the same day?",
+   "options": [
+    "1/7<sup>7</sup>",
+    "1/7<sup>6</sup>",
+    "1/2<sup>7</sup>",
+    "7/2<sup>7</sup>"
+   ],
+   "answer": 1,
+   "solution": [
+    "7 ways to choose the day, each with probability (1/7)<sup>7</sup> → 7/7<sup>7</sup> = 1/7<sup>6</sup>."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "Four fair coins are tossed. What is the probability of at least one head and at least one tail?",
+   "options": [
+    "1/16",
+    "1/8",
+    "7/8",
+    "15/16"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only HHHH and TTTT fail: 1 − 2/16 = 7/8."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "An inversion in a permutation a1 … an is a pair i < j with ai > aj. For a uniformly random permutation of 1 … n, what is the expected number of inversions?",
+   "options": [
+    "n(n − 1)/2",
+    "n(n − 1)/4",
+    "n(n + 1)/4",
+    "2n⌈log₂ n⌉"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each of the C(n, 2) pairs is inverted with probability 1/2 → n(n − 1)/4."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "q": "P(A) = 1 and P(B) = 1/2. What are P(A | B) and P(B | A)?",
+   "options": [
+    "1/4, 1/2",
+    "1/2, 1/14",
+    "1/2, 1",
+    "1, 1/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "P(A) = 1 → P(A ∩ B) = P(B) = 1/2.",
+    "P(A | B) = 1, P(B | A) = 1/2."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A fair coin is tossed four times. What is the probability of exactly two heads?",
+   "options": [
+    "3/8",
+    "1/2",
+    "5/8",
+    "2/4"
+   ],
+   "answer": 0,
+   "solution": [
+    "C(4, 2)/16 = 6/16 = 3/8."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A paper has 150 one-mark MCQs with four choices each; a wrong answer costs 0.25. 1000 students answer every question at random. What is the total of their expected marks?",
+   "options": [
+    "0",
+    "2550",
+    "7525",
+    "9375"
+   ],
+   "answer": 3,
+   "solution": [
+    "Per question: 1/4 × 1 − 3/4 × 0.25 = 1/16.",
+    "1000 × 150 / 16 = 9375."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "A point is chosen uniformly in the rectangle with corners (0,0), (1,0), (1,2), (0,2). If p is its distance from the origin, what is E[p²]?",
+   "options": [
+    "2/3",
+    "1",
+    "4/3",
+    "5/3"
+   ],
+   "answer": 3,
+   "solution": [
+    "E[x²] = 1/3 (x uniform on [0, 1]); E[y²] = 4/3 (y uniform on [0, 2]).",
+    "E[p²] = 1/3 + 4/3 = 5/3."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "In how many ways can 5 distinct balls B1…B5 go into 5 distinct cells C1…C5, one per cell, with ball Bi never in cell Ci?",
+   "options": [
+    "44",
+    "96",
+    "120",
+    "3125"
+   ],
+   "answer": 0,
+   "solution": [
+    "These are derangements of 5: D5 = 44."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "In N families, 50% have three children, 30% two and 20% one. A child is picked at random. What is the probability that the child comes from a two-child family?",
+   "options": [
+    "3/23",
+    "6/23",
+    "3/10",
+    "3/5"
+   ],
+   "answer": 1,
+   "solution": [
+    "Children per 10 families: 5·3 + 3·2 + 2·1 = 23; in two-child families: 6.",
+    "P = 6/23."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "Box P has 2 red and 3 blue balls; box Q has 3 red and 1 blue. A box is chosen (P with probability 1/3, Q with 2/3) and a ball drawn from it. Given that the ball is red, what is the probability it came from P?",
+   "options": [
+    "4/19",
+    "5/19",
+    "2/9",
+    "19/30"
+   ],
+   "answer": 0,
+   "solution": [
+    "P(red) = 1/3 · 2/5 + 2/3 · 3/4 = 2/15 + 1/2 = 19/30.",
+    "P(P | red) = (2/15)/(19/30) = 4/19."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "q": "A random n-bit string is made with n fair coin tosses. What is the probability that two such strings are different?",
+   "options": [
+    "1/2<sup>n</sup>",
+    "1 − 1/n",
+    "1/n!",
+    "1 − 1/2<sup>n</sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "They agree with probability (1/2)<sup>n</sup> → differ with 1 − 1/2<sup>n</sup>."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "A bag has 10 blue, 20 green and 30 red marbles. Three draws are made with replacement. What is the probability that all three colours are different?",
+   "options": [
+    "1/36",
+    "1/6",
+    "1/4",
+    "1/3"
+   ],
+   "answer": 1,
+   "solution": [
+    "3! orders × (1/6)(2/6)(3/6) = 6 × 6/216 = 1/6."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "A fair coin is tossed until two successive tosses agree. What is the expected number of tosses?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "solution": [
+    "After the first toss, each new toss matches the previous one with probability 1/2 → geometric with mean 2 more tosses.",
+    "Expected total = 1 + 2 = 3."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "n = p²q for distinct primes p, q. How many m with 1 ≤ m ≤ n have gcd(m, n) = 1?",
+   "options": [
+    "p(q − 1)",
+    "pq",
+    "(p² − 1)(q − 1)",
+    "p(p − 1)(q − 1)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Euler's φ(p²q) = p(p − 1)(q − 1)."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "24 students sit at random in a room with 4 rows of 7 seats. What is the probability that seat 5 of row 4 is empty?",
+   "options": [
+    "1/7",
+    "1/6",
+    "1/2",
+    "1/5"
+   ],
+   "answer": 0,
+   "solution": [
+    "4 of the 28 seats stay empty, each seat equally likely → 4/28 = 1/7."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "X = {x1, …, xn} with xi = 2<sup>i</sup>. A sample S ⊆ X takes each xi independently with probability 1/2. What is the expected value of the smallest number in S?",
+   "options": [
+    "1/n",
+    "2",
+    "√n",
+    "n"
+   ],
+   "answer": 3,
+   "solution": [
+    "The smallest is 2<sup>i</sup> with probability (1/2)<sup>i</sup> → each term contributes 1 → expected value n (ignoring the tiny chance that S is empty)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "q": "Each of 2n elements is chosen if an independent fair coin shows head. What is the probability that exactly n are chosen?",
+   "options": [
+    "C(2n, n)/4<sup>n</sup>",
+    "C(2n, n)/2<sup>n</sup>",
+    "1/C(2n, n)",
+    "1/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "C(2n, n)/2<sup>2n</sup> = C(2n, n)/4<sup>n</sup>."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "In a town the chance of afternoon rain is 0.6. If the noon temperature is ≤ 25 °C, the chance of rain is 0.4. Noon is equally likely to be above or at/below 25 °C. What is the chance of rain on a day when noon is above 25 °C?",
+   "options": [
+    "0.4",
+    "0.6",
+    "0.8",
+    "0.9"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.6 = 0.5 × 0.4 + 0.5 × x → x = 0.8."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "A permutation of 1, 2, …, 20 is chosen uniformly. What is the probability that 2 comes before every other even number?",
+   "options": [
+    "1/2",
+    "1/10",
+    "9!/20!",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Among the 10 even numbers, each is equally likely to come first → 1/10."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "Coin 1 shows heads with probability 5/8, coin 2 with probability 1/4. One coin is picked at random and tossed. What is the probability of heads?",
+   "options": [
+    "7/8",
+    "1/2",
+    "7/16",
+    "5/32"
+   ],
+   "answer": 2,
+   "solution": [
+    "½(5/8 + 1/4) = ½ · 7/8 = 7/16."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "Requests for a resource arrive as a Poisson process averaging 20 per hour. What is the probability that 1, 3 or 5 requests arrive in 45 minutes?",
+   "options": [
+    "6.9 × 10⁶ e<sup>−20</sup>",
+    "1.02 × 10⁶ e<sup>−20</sup>",
+    "6.9 × 10³ e<sup>−20</sup>",
+    "1.02 × 10³ e<sup>−20</sup>"
+   ],
+   "answer": 1,
+   "solution": [
+    "In 45 min the mean is λ = 15: P = e<sup>−15</sup>(15 + 15³/3! + 15⁵/5!) ≈ 6905.6 e<sup>−15</sup>.",
+    "= 6905.6 e<sup>5</sup> · e<sup>−20</sup> ≈ 1.02 × 10⁶ e<sup>−20</sup>."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "Every day Aishwarya studies either CS or maths. After a CS day she switches to maths with probability 0.6; after a maths day she switches to CS with probability 0.4. She studies CS on Monday. What is the probability she studies CS on Wednesday?",
+   "options": [
+    "0.24",
+    "0.36",
+    "0.4",
+    "0.6"
+   ],
+   "answer": 2,
+   "solution": [
+    "Tuesday CS (0.4) then CS (0.4): 0.16; Tuesday maths (0.6) then CS (0.4): 0.24.",
+    "Total 0.4."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "P(A ∩ B) = 1/2, P(A′) = 1/3, P(B′) = 1/3. What is P(A ∪ B)?",
+   "options": [
+    "11/12",
+    "10/12",
+    "9/12",
+    "8/12"
+   ],
+   "answer": 1,
+   "solution": [
+    "P(A) = P(B) = 2/3 → P(A ∪ B) = 2/3 + 2/3 − 1/2 = 5/6 = 10/12."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "X is normal with mean 1 and variance 4; Y is normal with mean −1 and unknown variance. If P(X ≤ −1) = P(Y ≥ 2), what is the standard deviation of Y?",
+   "options": [
+    "3",
+    "2",
+    "√2",
+    "1"
+   ],
+   "answer": 0,
+   "solution": [
+    "P(X ≤ −1) = P(Z ≤ −1). P(Y ≥ 2) = P(Z ≥ 3/σ) = P(Z ≤ −3/σ).",
+    "3/σ = 1 → σ = 3."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "A biased die: P(odd face) is 90% of P(even face), all even faces are equally likely, and P(even | face > 3) = 0.75. Which is closest to P(face > 3)?",
+   "options": [
+    "0.453",
+    "0.468",
+    "0.485",
+    "0.492"
+   ],
+   "answer": 1,
+   "solution": [
+    "P(even) = 1/1.9 → each even face ≈ 0.1754.",
+    "Faces > 3: 4, 6 (even) and 5: 2(0.1754)/(2(0.1754) + P(5)) = 0.75 → P(5) ≈ 0.117 → P(> 3) ≈ 0.468."
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "A computer is assembled faultily with probability p. A test gives the correct verdict with probability q. What is the probability that a computer is declared faulty?",
+   "options": [
+    "pq + (1 − p)(1 − q)",
+    "(1 − q)p",
+    "(1 − p)q",
+    "pq"
+   ],
+   "answer": 0,
+   "solution": [
+    "Faulty and test right: pq. Good and test wrong: (1 − p)(1 − q)."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "A divisor of 10<sup>99</sup> is chosen at random. What is the probability that it is a multiple of 10<sup>96</sup>?",
+   "options": [
+    "1/625",
+    "4/625",
+    "12/625",
+    "16/625"
+   ],
+   "answer": 0,
+   "solution": [
+    "Divisors 2<sup>a</sup>5<sup>b</sup>, 0 ≤ a, b ≤ 99: 100² of them.",
+    "Multiples of 10<sup>96</sup> need a, b ≥ 96: 4² = 16 → 16/10000 = 1/625."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "Two fair coins are flipped and at least one shows head. What is the probability that both are heads?",
+   "options": [
+    "1/3",
+    "1/4",
+    "1/2",
+    "2/3"
+   ],
+   "answer": 0,
+   "solution": [
+    "Outcomes HH, HT, TH equally likely → 1/3."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "Y is made from X = {x1, …, xn} by yi = a·xi + b with a, b > 0; μ and σ are means and standard deviations. Which is INCORRECT?",
+   "options": [
+    "The mode of Y is at the same index as the mode of X",
+    "The median of Y is at the same index as the median of X",
+    "μ<sub>y</sub> = aμ<sub>x</sub> + b",
+    "σ<sub>y</sub> = aσ<sub>x</sub> + b"
+   ],
+   "answer": 3,
+   "solution": [
+    "A positive linear map keeps the positions of the mode and the median, and μ<sub>y</sub> = aμ<sub>x</sub> + b.",
+    "But σ<sub>y</sub> = aσ<sub>x</sub> — adding b does not change the spread."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "R = E[X²] − (E[X])². Then …",
+   "options": [
+    "R = 0",
+    "R < 0",
+    "R ≥ 0",
+    "R > 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "R is the variance, which is never negative (zero for a constant X)."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "Five cards numbered 1–5 are shuffled and two are drawn one after the other. What is the probability that the first card is exactly one more than the second?",
+   "options": [
+    "1/5",
+    "4/25",
+    "1/4",
+    "2/5"
+   ],
+   "answer": 0,
+   "solution": [
+    "Ordered pairs: 5 × 4 = 20; favourable (2,1), (3,2), (4,3), (5,4) → 4/20 = 1/5."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "A fair die is rolled; if it shows 1, 2 or 3 it is rolled once more. What is the probability that the total is at least 6?",
+   "options": [
+    "10/21",
+    "5/12",
+    "2/3",
+    "1/6"
+   ],
+   "answer": 1,
+   "solution": [
+    "First roll 6: 1/6 (5 and 4 stop below 6 → do not count). First roll 1–3 then second roll making ≥ 6: (2 + 3 + 4)/36 = 9/36.",
+    "Total = 6/36 + 9/36 = 15/36 = 5/12."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "q": "X is +1 or −1 with probability 0.5 each. What are F(−1) and F(+1) of its cumulative distribution function?",
+   "options": [
+    "0 and 0.5",
+    "0 and 1",
+    "0.5 and 1",
+    "0.25 and 0.75"
+   ],
+   "answer": 2,
+   "solution": [
+    "F(−1) = P(X ≤ −1) = 0.5; F(1) = 1."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "q": "Cars passing a junction per minute (5–6 PM) are Poisson with mean 3. What is the probability of fewer than 3 cars in a given minute?",
+   "options": [
+    "8/(2e³)",
+    "9/(2e³)",
+    "17/(2e³)",
+    "26/(2e³)"
+   ],
+   "answer": 2,
+   "solution": [
+    "e<sup>−3</sup>(1 + 3 + 9/2) = 17/(2e³)."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "A stick of length 1 is broken at a uniformly random point. What is the expected length of the shorter piece?",
+   "nat": [
+    0.24,
+    0.27
+   ],
+   "solution": [
+    "The shorter piece is uniform on [0, 1/2] → mean 1/4 = 0.25."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "Four fair dice are rolled. The probability that the sum is 22 is X/1296. What is X?",
+   "nat": [
+    10,
+    10
+   ],
+   "solution": [
+    "Counting outcomes: 6+6+6+4 (4 arrangements) and 6+6+5+5 (6 arrangements) → 10."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "10 computers, exactly 4 working. Inspectors pick 4 at random (without replacement); the system passes if at least 3 of them work. With p = probability of passing, what is 100p?",
+   "nat": [
+    11.85,
+    11.95
+   ],
+   "solution": [
+    "p = [C(4,3)C(6,1) + C(4,4)] / C(10,4) = 25/210 ≈ 0.1190 → 100p ≈ 11.9."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "Each of the nine words of 'The quick brown fox jumps over the lazy dog' is on a slip; one slip is drawn at random. What is the expected word length (one decimal)?",
+   "nat": [
+    3.8,
+    3.9
+   ],
+   "solution": [
+    "Lengths 3, 5, 5, 3, 5, 4, 3, 4, 3 → 35/9 ≈ 3.9."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "What is the probability that an integer from 1 to 100 (inclusive) is NOT divisible by 2, 3 or 5?",
+   "nat": [
+    0.259,
+    0.261
+   ],
+   "solution": [
+    "Inclusion–exclusion: 100 − (50 + 33 + 20) + (16 + 10 + 6) − 3 = 26 → 0.26."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "A and B are mutually exclusive with A ∪ B = S. What is the largest possible P(A)·P(B)?",
+   "nat": [
+    0.25,
+    0.25
+   ],
+   "solution": [
+    "P(B) = 1 − P(A); p(1 − p) is largest at p = 1/2 → 0.25."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "One number is picked from {2, 3, 4, 5} and one from {11, 12, 13, 14, 15}. What is the probability that they add up to 16?",
+   "nat": [
+    0.2,
+    0.2
+   ],
+   "solution": [
+    "Pairs (2,14), (3,13), (4,12), (5,11): 4 of 20 → 0.2."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "A student passes maths, physics, chemistry with probabilities m, p, c. P(at least one) = 75%, P(at least two) = 50%, P(exactly two) = 40%. Which relations hold? 1. p + m + c = 27/20. 2. p + m + c = 13/20. 3. pmc = 1/10.",
+   "options": [
+    "Only 1",
+    "Only 2",
+    "2 and 3",
+    "1 and 3"
+   ],
+   "answer": 3,
+   "solution": [
+    "P(all three) = 0.5 − 0.4 = 0.1 (this is pmc for independent subjects); P(exactly one) = 0.75 − 0.5 = 0.25.",
+    "m + p + c = expected number passed = 0.25 + 2(0.4) + 3(0.1) = 1.35 = 27/20."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "X has 2 and Y has 20 distinct elements; f is a random function from X to Y. What is the probability that f is one-to-one?",
+   "nat": [
+    0.95,
+    0.95
+   ],
+   "solution": [
+    "20 × 19 / 20² = 0.95."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "X1, X2, X3 are independent fair bits and Y = X1X2 ⊕ X3. What is P(Y = 0 | X3 = 0)?",
+   "nat": [
+    0.75,
+    0.75
+   ],
+   "solution": [
+    "With X3 = 0, Y = X1X2, which is 0 unless both are 1 → 3/4."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "A probability density is 1/x² on [a, 1] and 0 elsewhere. What is a?",
+   "nat": [
+    0.5,
+    0.5
+   ],
+   "solution": [
+    "∫<sub>a</sub><sup>1</sup> dx/x² = 1/a − 1 = 1 → a = 0.5."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "q": "Flip a fair coin twice. (T, H) → output Y; (H, H) or (H, T) → output N; (T, T) → start again. What is the probability of output Y (two decimals)?",
+   "nat": [
+    0.33,
+    0.34
+   ],
+   "solution": [
+    "Each round ends with Y w.p. 1/4, N w.p. 1/2, repeats w.p. 1/4 → P(Y) = (1/4)/(3/4) = 1/3 ≈ 0.33."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "A shop has equal numbers of two LED bulb types. Type 1 lasts over 100 hours with probability 0.7, type 2 with 0.4. What is the probability a random bulb lasts over 100 hours?",
+   "nat": [
+    0.55,
+    0.55
+   ],
+   "solution": [
+    "½(0.7 + 0.4) = 0.55."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 1",
+   "year": 2017,
+   "q": "X is Gaussian with mean 0 and variance σ²; Y = max(X, 0). What is the median of Y?",
+   "nat": [
+    0,
+    0
+   ],
+   "solution": [
+    "P(Y = 0) = P(X ≤ 0) = 1/2, so half the mass sits at 0 → median 0."
+   ],
+   "src": "gfg:gate-cs-2017-set-1-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "P(P applies) = 1/4, P(P applies | Q applies) = 1/2, P(Q applies | P applies) = 1/3. What is P(P does not apply | Q does not apply)?",
+   "options": [
+    "4/5",
+    "5/6",
+    "7/8",
+    "11/12"
+   ],
+   "answer": 0,
+   "solution": [
+    "P(both) = 1/4 · 1/3 = 1/12 → P(Q) = (1/12)/(1/2) = 1/6.",
+    "P(neither) = 1 − 1/4 − 1/6 + 1/12 = 2/3 → divided by P(not Q) = 5/6 gives 4/5."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "X is Poisson with mean 5. What is E[(X + 2)²]?",
+   "nat": [
+    54,
+    54
+   ],
+   "solution": [
+    "E[(X + 2)²] = Var X + (E X + 2)² = 5 + 49 = 54."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "P and Q each roll a fair die; the lower number wins and ties are rolled again (a trial = one throw by both). What is the probability (3 decimals) that someone wins in the third trial?",
+   "nat": [
+    0.023,
+    0.023
+   ],
+   "solution": [
+    "A trial is a tie with probability 1/6. Third-trial win: (1/6)² × 5/6 ≈ 0.023."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "A fair die with 4 green and 2 red faces is rolled seven times. Which outcome is most likely?",
+   "options": [
+    "3 green, 4 red",
+    "4 green, 3 red",
+    "5 green, 2 red",
+    "6 green, 1 red"
+   ],
+   "answer": 2,
+   "solution": [
+    "P(k green) = C(7, k)(2/3)<sup>k</sup>(1/3)<sup>7−k</sup>: largest at k = 5 (mode of Binomial(7, 2/3) = ⌊8 · 2/3⌋ = 5)."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "Two numbers are chosen independently and uniformly from {1, …, 13}. What is the probability (3 decimals) that their 4-bit binary forms have the same most significant bit?",
+   "nat": [
+    0.502,
+    0.504
+   ],
+   "solution": [
+    "MSB 0: 1–7 (7 numbers); MSB 1: 8–13 (6 numbers).",
+    "(7² + 6²)/13² = 85/169 ≈ 0.503."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "Y is uniform on (1, 6). What is the probability (1 decimal) that 3x² + 6xY + 3Y + 6 has only real roots?",
+   "nat": [
+    0.8,
+    0.8
+   ],
+   "solution": [
+    "Discriminant 36Y² − 12(3Y + 6) ≥ 0 → Y² − Y − 2 ≥ 0 → Y ≥ 2 (in the interval).",
+    "P = (6 − 2)/5 = 0.8."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2020",
+   "year": 2020,
+   "q": "For n > 2, a ∈ {0,1}<sup>n</sup> is a non-zero vector and x is uniform in {0,1}<sup>n</sup>. What is the probability that Σ aᵢxᵢ is odd?",
+   "nat": [
+    0.5,
+    0.5
+   ],
+   "solution": [
+    "Pick an i with aᵢ = 1; flipping xᵢ flips the parity, pairing up odd and even outcomes → 1/2."
+   ],
+   "src": "gfg:gate-cs-2020",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "A component's lifetime is exponential with parameter 2. What is the probability (2 decimals) that it outlives its expected lifetime?",
+   "nat": [
+    0.36,
+    0.38
+   ],
+   "solution": [
+    "Mean 1/2; P(T > 1/2) = e<sup>−2·½</sup> = e<sup>−1</sup> ≈ 0.37."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "A coin shows heads with probability 0.4 and is tossed 1000 times; X = number of heads. What is the standard deviation of X (2 decimals)?",
+   "nat": [
+    15.4,
+    15.5
+   ],
+   "solution": [
+    "√(1000 × 0.4 × 0.6) = √240 ≈ 15.49."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "q": "Two fair coins are tossed. A: both heads; B: first is head; C: second is head. Which are TRUE?",
+   "options": [
+    "A and B are independent",
+    "A and C are independent",
+    "B and C are independent",
+    "P(B | C) = P(B)"
+   ],
+   "answer": [
+    2,
+    3
+   ],
+   "solution": [
+    "P(A) = 1/4, P(B) = P(C) = 1/2, P(A ∩ B) = 1/4 ≠ 1/8 → A, B dependent (same for A, C).",
+    "B and C are independent, so P(B | C) = P(B)."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "A uniformly random permutation of {1, …, n}, n ≥ 4. X: 1 comes before 2. Y: 3 comes before 4. Which is TRUE?",
+   "options": [
+    "X and Y are mutually exclusive",
+    "X and Y are independent",
+    "Either X or Y must occur",
+    "X is more likely than Y"
+   ],
+   "answer": 1,
+   "solution": [
+    "P(X) = P(Y) = 1/2 and P(X ∩ Y) = 1/4 (the two pairs are disjoint) → independent; they can both happen or both fail."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "P(A) = 0.3, P(B) = 0.5, P(A ∩ B) = 0.1. Which are TRUE?",
+   "options": [
+    "A and B are independent",
+    "P(A ∪ B) = 0.7",
+    "P(A ∩ Bᶜ) = 0.2",
+    "P(Aᶜ ∩ Bᶜ) = 0.4"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": [
+    "0.3 × 0.5 = 0.15 ≠ 0.1 → not independent.",
+    "P(A ∪ B) = 0.7; P(A ∩ Bᶜ) = 0.3 − 0.1 = 0.2; P(Aᶜ ∩ Bᶜ) = 1 − 0.7 = 0.3 (not 0.4)."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "A bag has 10 red and 15 blue balls; two are drawn without replacement. Given the first is red, what is the probability (3 decimals) that both are red?",
+   "options": [
+    "0.333",
+    "0.375",
+    "0.350",
+    "0.400"
+   ],
+   "answer": 1,
+   "solution": [
+    "After a red, 9 red of 24 remain → 9/24 = 0.375."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "Six fair dice are rolled. What is the probability that all six numbers are different?",
+   "options": [
+    "11/324",
+    "7/324",
+    "1/324",
+    "5/324"
+   ],
+   "answer": 3,
+   "solution": [
+    "6!/6⁶ = 720/46656 = 5/324."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "x and y are random variables (not necessarily independent) with values in [0, 1]; z = xy, and x̄, ȳ, z̄ are their means. Which is TRUE?",
+   "options": [
+    "z̄ = x̄ȳ",
+    "z̄ ≤ x̄ȳ",
+    "z̄ ≥ x̄ȳ",
+    "z̄ ≤ x̄"
+   ],
+   "answer": 3,
+   "solution": [
+    "Since 0 ≤ y ≤ 1, z = xy ≤ x always → z̄ ≤ x̄.",
+    "The other relations depend on how x and y are correlated."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "A box has 4 normal coins and 1 fake coin that always shows heads. A random coin is tossed twice and shows two heads. What is the probability (2 decimals) that it is the fake?",
+   "nat": [
+    0.5,
+    0.5
+   ],
+   "solution": [
+    "(1/5 · 1) / (1/5 · 1 + 4/5 · 1/4) = (1/5)/(2/5) = 0.5."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "A complex quadratic (x − α)(x − β) is 'square invariant' if it equals (x − α²)(x − β²). One square-invariant quadratic is chosen at random. What is the probability (1 decimal) that its roots are equal?",
+   "nat": [
+    0.5,
+    0.5
+   ],
+   "solution": [
+    "Either α² = α and β² = β (roots in {0, 1}), or α² = β and β² = α (α = ω, β = ω², the non-real cube roots of 1).",
+    "Distinct polynomials: roots {0,0}, {1,1}, {0,1}, {ω, ω²} → 2 of 4 have equal roots → 0.5."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "X takes values 1–8 with P(1) = P(2) = P(5) = P(7) = 1/6 and P(3) = P(4) = P(6) = P(8) = 1/12. What is E[X] (2 decimals)?",
+   "nat": [
+    4.25,
+    4.25
+   ],
+   "solution": [
+    "(1 + 2 + 5 + 7)/6 + (3 + 4 + 6 + 8)/12 = 15/6 + 21/12 = 4.25."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "An urn starts with one red and one blue ball. At each step a ball is drawn at random and returned together with another ball of the same colour. What is the probability that after two steps the numbers of red and blue balls are equal?",
+   "options": [
+    "1/4",
+    "1/3",
+    "1/2",
+    "2/3"
+   ],
+   "answer": 1,
+   "solution": [
+    "Equal after two steps means one red and one blue were drawn. Red then blue: ½ × ⅓; blue then red: ½ × ⅓.",
+    "Total = 1/3."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "X has density f(x) = (1/(3√(2π))) e<sup>−x²/18</sup> for all real x. Which is correct?",
+   "options": [
+    "X is exponential",
+    "X is normal",
+    "X is Poisson",
+    "X is uniform"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is the normal density with mean 0 and standard deviation 3."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "A fair coin is tossed 6 times. E1: at least two heads among tosses 2, 4, 6. E2: tosses 1, 2, 3, 5 have equally many heads and tails. What is P(E1 | E2) (1 decimal)?",
+   "nat": [
+    0.5,
+    0.5
+   ],
+   "solution": [
+    "Given E2, toss 2 is head in exactly half of the cases (3 of 6 ways put a head on toss 2), and tosses 4 and 6 are untouched fair tosses.",
+    "Counting all 64 outcomes: |E2| = 24 (6 ways × 4), |E1 ∩ E2| = 12 → P = 0.5."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "computed exactly in python (fractions / enumeration) and compared with the GATE key"
+  }
+ ]
+}
