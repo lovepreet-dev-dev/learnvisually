@@ -1,0 +1,591 @@
+{
+ "title": "Boolean algebra & minimization (K-maps)",
+ "note": "Question-only topic (no explainer page yet). GATE PYQs reworded from the official papers (found via the GfG year-wise GATE quizzes); answers checked here.",
+ "questions": [
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2002",
+   "year": 2002,
+   "q": "What is the minimum sum-of-products for f(w, x, y, z) given by this K-map (X = don't care)?<table class=\"lv-t\"><tr><th>yz \\ wx</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><td>00</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>01</td><td>X</td><td>0</td><td>0</td><td>1</td></tr><tr><td>11</td><td>X</td><td>0</td><td>0</td><td>1</td></tr><tr><td>10</td><td>0</td><td>1</td><td>1</td><td>X</td></tr></table>",
+   "options": [
+    "xz + y′z",
+    "xz′ + zx′",
+    "x′y + zx′",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "The 1s with x = 1 (columns 01, 11) are in rows 00 and 10, i.e. z = 0 → xz′.",
+    "The 1s with x = 0 (column 10, plus don't cares in column 00) are in rows 01 and 11, i.e. z = 1 → x′z.",
+    "f = xz′ + x′z."
+   ],
+   "src": "gfg:gate-cs-2002-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "q": "x′y′ + xy + x′y is equivalent to …",
+   "options": [
+    "x′ + y′",
+    "x + y",
+    "x + y′",
+    "x′ + y"
+   ],
+   "answer": 3,
+   "solution": [
+    "x′y′ + x′y = x′, so f = x′ + xy = x′ + y."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "Define X ⋆ Y = XY + X′Y′ (XNOR) and let Z = X ⋆ Y. Which hold? P: X = Y ⋆ Z. Q: Y = X ⋆ Z. R: X ⋆ Y ⋆ Z = 1.",
+   "options": [
+    "Only P and Q",
+    "Only Q and R",
+    "Only P and R",
+    "All of P, Q, R"
+   ],
+   "answer": 3,
+   "solution": [
+    "XNOR is associative and commutative, and Z = X ⋆ Y.",
+    "Y ⋆ Z = Y ⋆ Y ⋆ X = 1 ⋆ X = X (P), similarly Q; X ⋆ Y ⋆ Z = Z ⋆ Z = 1 (R). All three hold (checked on all inputs)."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "q": "How many different Boolean functions of n variables are there?",
+   "options": [
+    "n<sup>2</sup>",
+    "2<sup>n</sup>",
+    "2<sup>2<sup>n</sup></sup>",
+    "2<sup>n<sup>2</sup></sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "A truth table has 2<sup>n</sup> rows, each 0 or 1 → 2<sup>2<sup>n</sup></sup> functions."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "q": "For Boolean P, Q, R, (P + Q′)(PQ′ + PR)(P′R′ + Q′) simplifies to …",
+   "options": [
+    "PQ′",
+    "PR′",
+    "PQ′ + R",
+    "PR′ + Q"
+   ],
+   "answer": 0,
+   "solution": [
+    "(P + Q′)·P(Q′ + R) = P(Q′ + R).",
+    "Times (P′R′ + Q′): P·P′ = 0, so P(Q′ + R)Q′ = PQ′."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "q": "F(P, Q, R, S) = PQ + P′QR + P′QR′S. What is the minimal sum-of-products of F?",
+   "options": [
+    "PQ + QR + QS",
+    "P + Q + R + S",
+    "P′ + Q′ + R′ + S′",
+    "P′R + P′R′S + P"
+   ],
+   "answer": 0,
+   "solution": [
+    "F = Q(P + P′R + P′R′S) = Q(P + R + S) = PQ + QR + QS."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "q": "The dual F<sup>D</sup> of a Boolean function is the same expression with + and · swapped; F is self-dual if F = F<sup>D</sup>. How many self-dual functions of n variables are there?",
+   "options": [
+    "2<sup>n</sup>",
+    "2<sup>n−1</sup>",
+    "2<sup>2<sup>n</sup></sup>",
+    "2<sup>2<sup>n−1</sup></sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "Self-dual ⇔ f(x′) = f(x)′ for every input: the value on an input fixes the value on its complement.",
+    "The 2<sup>n</sup> inputs form 2<sup>n−1</sup> complementary pairs, each free → 2<sup>2<sup>n−1</sup></sup> (checked for n = 2, 3)."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "F(P, Q, R, S) = Σ(0, 2, 5, 7, 8, 10, 13, 15), where 2, 7, 8 and 13 are don't cares. What is the minimal sum-of-products?",
+   "options": [
+    "QS′ + Q′S",
+    "Q′S′ + QS",
+    "Q′R′S′ + Q′RS′ + QR′S + QRS",
+    "P′Q′S′ + P′QS + PQS + PQ′S′"
+   ],
+   "answer": 1,
+   "solution": [
+    "Required 1s: 0, 5, 10, 15. Q′S′ covers 0, 2, 8, 10; QS covers 5, 7, 13, 15.",
+    "F = Q′S′ + QS."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "q": "A block has inputs x, a, b and output y: if x = 1 then y = a, else y = b. Which logic block fits best?",
+   "options": [
+    "Full adder",
+    "Priority encoder",
+    "Multiplexer",
+    "Flip-flop"
+   ],
+   "answer": 2,
+   "solution": [
+    "Choosing one of two data inputs with a select line is exactly a 2-to-1 multiplexer."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "q": "f(X, Y, Z) = X′YZ + XY′ + Y′Z′ and g(X, Y, Z) = X′YZ + X′YZ′ + XY. Which is correct?",
+   "options": [
+    "Both {f} and {g} are functionally complete",
+    "Only {f} is functionally complete",
+    "Only {g} is functionally complete",
+    "Neither is functionally complete"
+   ],
+   "answer": 1,
+   "solution": [
+    "g(0,0,0) = 0, so g preserves 0 and cannot build NOT → {g} is not complete.",
+    "f(x, x, x) = x′ gives NOT, f is not monotone, not linear, not self-dual and preserves neither constant → {f} is complete (Post's criteria)."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "q": "After minimising [D′ + AB′ + A′C + AC′D + A′C′D]′, how many minterms remain?",
+   "nat": [
+    1,
+    1
+   ],
+   "solution": [
+    "The complement is 1 only when every term is 0: D = 1, and A, B, C must make AB′, A′C, AC′D, A′C′D all 0 → A = B = C = 1.",
+    "Only ABCD (minterm 15) → 1."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "How many prime implicants does f(w, x, y, z) = Σ(0, 2, 4, 5, 6, 10) have?",
+   "nat": [
+    3,
+    3
+   ],
+   "solution": [
+    "Prime implicants: w′z′ (0, 2, 4, 6), w′xy′ (4, 5), x′yz′ (2, 10) → 3 (Quine–McCluskey by script)."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 3",
+   "year": 2015,
+   "q": "F = P′ + QR is a function of P, Q, R. S1: F = Σ(4, 5, 6). S2: F = Σ(0, 1, 2, 3, 7). S3: F = Π(4, 5, 6). S4: F = Π(0, 1, 2, 3, 7). Which is right?",
+   "options": [
+    "S1 F, S2 T, S3 T, S4 F",
+    "S1 T, S2 F, S3 F, S4 T",
+    "S1 F, S2 F, S3 T, S4 T",
+    "S1 T, S2 T, S3 F, S4 F"
+   ],
+   "answer": 0,
+   "solution": [
+    "F = 1 for P = 0 (minterms 0–3) and for PQR (7) → S2 true, S1 false.",
+    "The zeros are 4, 5, 6 → F = Π(4, 5, 6): S3 true, S4 false."
+   ],
+   "src": "gfg:gate-cs-2015-set-3-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "q": "x1 ⊕ x2 ⊕ x3 ⊕ x4 = 0. Which must always be TRUE?",
+   "options": [
+    "x1x2x3x4 = 0",
+    "x1x3 + x2 = 0",
+    "x1′ ⊕ x3′ = x2′ ⊕ x4′",
+    "x1 + x2 + x3 + x4 = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "x1 ⊕ x3 = x2 ⊕ x4. Complementing both inputs of an XOR does not change it, so x1′ ⊕ x3′ = x2′ ⊕ x4′.",
+    "The others fail, e.g. all four = 1."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "For Boolean w, x, y, z, which identity is INCORRECT?",
+   "options": [
+    "wx + w(x + y) + x(x + y) = x + wy",
+    "(wx′(y + z′))′ + w′x = w′ + x + y′z",
+    "(wx′(y + xz′) + w′x′)y = xy′",
+    "(w + y)(wxy + wyz) = wxy + wyz"
+   ],
+   "answer": 2,
+   "solution": [
+    "Checked on all 16 inputs: (A), (B), (D) hold.",
+    "(C): the left side is x′y(w + w′) = x′y, not xy′."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "q": "f(w, x, y, z) = Σm(0, 1, 2, 3, 7, 8, 10) + Σd(5, 6, 11, 15). Which is a minimum product-of-sums form?",
+   "options": [
+    "(w′ + z′)(x′ + z)",
+    "(w′ + z)(x + z)",
+    "(w + z)(x′ + z)",
+    "(w + z′)(x′ + z)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Zeros: 4, 9, 12, 13, 14. Group them using don't cares: (w′ + z′) covers 9, 13 (with 11, 15); (x′ + z) covers 4, 12, 14 (with 6).",
+    "f = (w′ + z′)(x′ + z) — checked against every required 0 and 1."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "q": "F(P, Q, R, S) = Σm(0, 2, 5, 7, 9, 11) + d(3, 8, 10, 12, 14). How many essential prime implicants does F have?",
+   "nat": [
+    3,
+    3
+   ],
+   "solution": [
+    "Prime implicants (with don't cares) found by Quine–McCluskey; a prime implicant is essential if it alone covers some required minterm.",
+    "Q′S′ (for 0), P′QS (for 5), PQ′S (for 9) are essential → 3."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "With all inputs and their complements available, what is the minimum number of 2-input NOR gates for f = Σ(0, 2, 5, 7, 8, 10, 13, 15) of 4 variables?",
+   "nat": [
+    3,
+    3
+   ],
+   "solution": [
+    "f = 1 exactly when the 2nd and 4th variables are equal → f = XNOR(x2, x4) = (x2 + x4′)(x2′ + x4).",
+    "Two NOR gates make (x2 + x4′)′ and (x2′ + x4)′; a third NOR of those gives the product → 3."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "q": "Which is NOT a valid identity?",
+   "options": [
+    "(x ⊕ y) ⊕ z = x ⊕ (y ⊕ z)",
+    "(x + y) ⊕ z = x ⊕ (y + z)",
+    "x ⊕ y = x + y if xy = 0",
+    "x ⊕ y = (xy + x′y′)′"
+   ],
+   "answer": 1,
+   "solution": [
+    "XOR is associative (A); x ⊕ y = x + y when xy = 0 (C); x ⊕ y = (xy + x′y′)′ (D).",
+    "(B) fails: x = 0, y = 1, z = 1 gives (0 + 1) ⊕ 1 = 0 but 0 ⊕ (1 + 1) = 1."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "F = (X + Y + Z)(X′ + Y)(Y′ + Z). Which expressions equal F′?",
+   "options": [
+    "(X′ + Y′ + Z′)(X + Y′)(Y + Z′)",
+    "XY′ + Z′",
+    "(X + Z′)(Y′ + Z′)",
+    "XY′ + YZ′ + X′Y′Z′"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": [
+    "F′ = X′Y′Z′ + XY′ + YZ′ (De Morgan), which is (D).",
+    "It simplifies to XY′ + Z′ (B) and to (X + Z′)(Y′ + Z′) (C) — all checked on the 8 inputs. (A) is the dual, not the complement."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "f(w, x, y, z) satisfies f(w, 0, 0, z) = 1, f(1, x, 1, z) = x + z and f(w, 1, y, z) = wz + y. How many literals does the minimal sum-of-products of f have?",
+   "nat": [
+    6,
+    6
+   ],
+   "solution": [
+    "The three rules fix f everywhere except w = 0, x = 0, y = 1 (don't cares).",
+    "f = x′y′ + xy + wz satisfies all three rules; no cover with fewer literals exists → 6 literals."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "F(X, Y, Z) = Σ(3, 5, 6, 7). Which statements are correct?",
+   "options": [
+    "F = Π(0, 1, 2, 4)",
+    "F = XY + YZ + XZ",
+    "F does not depend on Y",
+    "F does not depend on X"
+   ],
+   "answer": [
+    0,
+    1
+   ],
+   "solution": [
+    "F is the majority function: zeros 0, 1, 2, 4 → F = Π(0, 1, 2, 4).",
+    "F = XY + YZ + XZ, which depends on all three inputs."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "q": "For a Boolean variable x, which statements are FALSE?",
+   "options": [
+    "x · 1 = x",
+    "x + 1 = x",
+    "x · x = 0",
+    "x + x′ = 1"
+   ],
+   "answer": [
+    1,
+    2
+   ],
+   "solution": [
+    "x · 1 = x and x + x′ = 1 are true.",
+    "x + 1 = 1 (not x) and x · x = x (not 0) → these two are false."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "X(a, b, c) is the 3-input majority function (1 when at least two inputs are 1). Which identities hold for Boolean a, b, c, d, e?",
+   "options": [
+    "X(a, b, X(c, d, e)) = X(X(a, b, c), d, e)",
+    "X(a, b, X(a, b, c)) = X(a, b, c)",
+    "X(a, b, X(a, c, d)) = X(a, b, a) AND X(c, d, c)",
+    "X(a, b, c) = X(a, X(a, b, c), X(a, c, c))"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": [
+    "Checked over all 32 assignments.",
+    "(B) X(a, b, X(a, b, c)) = X(a, b, c) and (D) X(a, b, c) = X(a, X(a, b, c), X(a, c, c)) hold; (A) and (C) fail for some inputs."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "q": "F(P, Q, R, S) = Σm(1, 2, 3, 4, 5, 7, 10, 12, 13, 14). Which are minimal sum-of-products expressions of F?",
+   "options": [
+    "P′S + QR′ + P′Q′R + Q′RS′",
+    "P′S + QR′ + P′Q′R + PRS′",
+    "P′S + QR′ + PQS′ + PRS′",
+    "P′S + QR′ + PQS′ + Q′RS′"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": [
+    "P′S and QR′ are essential; minterms 2, 10, 14 remain and need two more 3-literal terms.",
+    "(B) P′S + QR′ + P′Q′R + PRS′ and (D) P′S + QR′ + PQS′ + Q′RS′ both give exactly F (checked); (A) and (C) miss or add minterms."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "q": "F(A, B, C, D) = Σm(0, 1, 2, 3, 8, 9, 10, 11), A the MSB and D the LSB. What is the minimal sum-of-products?",
+   "options": [
+    "A′ + B′ + C′ + D′",
+    "B′",
+    "A′B′ + AB",
+    "A′"
+   ],
+   "answer": 1,
+   "solution": [
+    "The listed minterms are exactly those with B = 0 → F = B′."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "AB′C + A′BC + ABC′ + A′B′C + AB′C′ is equivalent to …",
+   "options": [
+    "AC′ + AB + A′C",
+    "AB′ + AC′ + A′C",
+    "A′B + AC′ + AB′",
+    "A′B + AC + AB′"
+   ],
+   "answer": 1,
+   "solution": [
+    "Minterms 5, 3, 6, 1, 4 (A = MSB).",
+    "AB′ (4, 5) + AC′ (4, 6) + A′C (1, 3) covers exactly these (checked)."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "Which expression equals (A ⊕ B) ⊕ C?",
+   "options": [
+    "(A + B + C)(A′ + B′ + C′)",
+    "(A + B + C)(A′ + B′ + C)",
+    "ABC + A′(B ⊕ C) + B′(A ⊕ C)",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "A ⊕ B ⊕ C is 1 when an odd number of inputs is 1.",
+    "ABC + A′(B ⊕ C) + B′(A ⊕ C) gives exactly that (checked on 8 rows); the product-of-sums options do not."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "q": "For a Boolean function f(x1, x2, …, xn), which equation is NOT true?",
+   "options": [
+    "f = x1′·f(x1, …, xn) + x1·f(x1, …, xn)",
+    "f = x2·f(x1, …, xn) + x2′·f(x1, …, xn)",
+    "f = xn′·f(x1, …, 0) + xn·f(x1, …, 1)",
+    "f = f(0, x2, …, xn) + f(1, x2, …, xn)"
+   ],
+   "answer": 3,
+   "solution": [
+    "(A), (B): f = x′f + xf for any variable. (C) is Shannon expansion on x<sub>n</sub>.",
+    "(D) drops the x1′ / x1 factors: f(0, …) + f(1, …) is not f in general."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "Take the expression ad′ + (ac)′ + bc′d. Which expression does NOT have the same K-map?",
+   "options": [
+    "c′d′ + ad′ + abc′ + (ac)′d",
+    "(ac)′ + c′d′ + ad′ + abc′d",
+    "(ac)′ + ad′ + abc′ + c′d",
+    "b′c′d′ + acd′ + (ac)′ + abc′"
+   ],
+   "answer": 0,
+   "solution": [
+    "Compare each option with the original on all 16 inputs: (B), (C), (D) match.",
+    "(A) differs: for a = 0, b = 0, c = 1, d = 0 the original gives 1 (because (ac)′ = 1) but (A) gives 0 — it keeps only (ac)′d."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "f(A, B, C, D) = Σ(2, 3, 6, 7, 8, 9, 10, 11, 12, 13). The function is …",
+   "options": [
+    "independent of one variable",
+    "independent of two variables",
+    "independent of three variables",
+    "dependent on all variables"
+   ],
+   "answer": 0,
+   "solution": [
+    "Flipping D never changes f (minterms come in pairs 2/3, 6/7, 8/9, 10/11, 12/13), while A, B, C each matter.",
+    "So f is independent of exactly one variable: f = A′C + AB′ + AC′ (no D)."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "checked by truth tables / Quine–McCluskey in /private/tmp/pyqcn/dl2.py and against the GATE key"
+  }
+ ]
+}
