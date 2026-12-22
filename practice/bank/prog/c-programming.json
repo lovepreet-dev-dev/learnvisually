@@ -1532,6 +1532,48 @@
    ],
    "src": "gfg:gate-it-2004-3-gq",
    "verified": "all four options run for x = 0 and 1 with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "pool": "7821",
+   "q": "anagram(a, b) should return 1 when the ASCII strings a and b are anagrams (same letters, any order):<pre>int anagram(char *a, char *b) {\n    int count[128], j;\n    for (j = 0; j &lt; 128; j++) count[j] = 0;\n    j = 0;\n    while (a[j] &amp;&amp; b[j]) {\n        A;\n        B;\n    }\n    for (j = 0; j &lt; 128; j++) if (count[j]) return 0;\n    return 1;\n}</pre>Which A and B are correct?",
+   "options": [
+    "A: count[a[j]]++ and B: count[b[j]]--",
+    "A: count[a[j]]++ and B: count[b[j]]++",
+    "A: count[a[j++]]++ and B: count[b[j]]--",
+    "A: count[a[j]]++ and B: count[b[j++]]--"
+   ],
+   "answer": 3,
+   "solution": [
+    "Add 1 for each letter of a and subtract 1 for the same position of b, then move j on — once per iteration.",
+    "A never advances j (infinite loop); B never subtracts; C advances j between the two updates, so a[j] and b[j+1] are paired.",
+    "D was checked on 2000 random equal-length string pairs: always right. (The code assumes equal lengths.)"
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "checked with a script (/private/tmp scratch); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "pool": "7587",
+   "q": "short, float and long take 2, 4 and 8 bytes. Ignoring alignment, how much memory does t need?<pre>struct {\n    short s[5];\n    union { float y; long z; } u;\n} t;</pre>",
+   "options": [
+    "22 bytes",
+    "14 bytes",
+    "18 bytes",
+    "10 bytes"
+   ],
+   "answer": 2,
+   "solution": [
+    "s[5] takes 5 × 2 = 10 bytes.",
+    "A union is as big as its largest member: max(4, 8) = 8 bytes.",
+    "10 + 8 = 18 bytes."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "reasoned; compared with the GATE key"
   }
  ]
 }

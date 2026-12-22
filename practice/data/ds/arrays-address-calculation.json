@@ -28,6 +28,33 @@
 ]
 },
 {
+"id": "gatecs-2024-s2-13983",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "ds",
+"topic": "arrays-address-calculation",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The distance of an integer array is the least number of elements that must be replaced (by any integers) to make it non-decreasing. What is the distance of [2, 5, 3, 1, 4, 2, 6]?",
+"options": [
+"4",
+"3",
+"2",
+"5"
+],
+"answer": 1,
+"solution": [
+"Elements we keep must already form a non-decreasing subsequence; everything else is replaced.",
+"Longest non-decreasing subsequence: 2, 3, 4, 6 (length 4), so 7 − 4 = 3 replacements."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 14,
+"verified": "longest non-decreasing subsequence computed with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
 "id": "gatecs-2024-s2-14012",
 "exam": "GATE CS",
 "label": "GATE CS 2024 Set 2",
@@ -479,5 +506,33 @@
 "src": "gfg:gate-it-2005-gq",
 "qno": 58,
 "verified": "run on 3000 random sorted arrays with a script (/private/tmp scratch); compared with the GATE key"
+},
+{
+"id": "gateit-2004-4753",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "ds",
+"topic": "arrays-address-calculation",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "This program should transpose the 4 × 4 matrix M = 1 … 16 (row-major) in place. Which code replaces X?<pre>for (i = 0; i &lt; 4; ++i) {\n    X\n}</pre>A) for (j = 0; j &lt; 4; ++j) { t = M[i][j]; M[i][j] = M[j][i]; M[j][i] = t; }<br>B) for (j = 0; j &lt; 4; ++j) { M[i][j] = t; t = M[j][i]; M[j][i] = M[i][j]; }<br>C) for (j = i; j &lt; 4; ++j) { t = M[i][j]; M[i][j] = M[j][i]; M[j][i] = t; }<br>D) for (j = i; j &lt; 4; ++j) { M[i][j] = t; t = M[j][i]; M[j][i] = M[i][j]; }",
+"options": [
+"A",
+"B",
+"C",
+"D"
+],
+"answer": 2,
+"solution": [
+"Each pair (i, j), (j, i) must be swapped exactly once: only j ≥ i.",
+"A swaps every pair twice (back to the original). B and D write t before giving it a value.",
+"C is a correct in-place transpose (simulated)."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 59,
+"verified": "checked with a script (/private/tmp scratch); compared with the GATE key"
 }
 ]
