@@ -42,7 +42,10 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
   network-layer-routing 25, application-layer 30, delays-switching 11, network-security 8 (all numericals by script in /private/tmp/pyqcn)
 - [ ] CN image questions (~15: routing tables/DV figures 7600 10407 13868 7857 8241 4888 4839 6671 10409 3615/3616, bridges 3070/3071,
       2003 3076, 2004 6612/6613, 2007 3063, 2013 157654, 2014 3066/3067, 2021 3163 Hamming, 2022 9937, 2025 144502/144479, IT 2008 3095/6697/6741)
-- [ ] General Aptitude · Engineering + Discrete Maths · Digital Logic · C programming · missing DS/TOC/CD/COA topics
+- [x] (4082f43, 2b988d1, 911237e) Digital Logic: number-systems 43, boolean-algebra-minimization 31, circuits 34 (108 PYQs; truth tables /
+  Quine–McCluskey / simulation by script)
+- [ ] DL image questions (64) + 5 whose circuit figure is missing from the text (see skipped.txt)
+- [ ] General Aptitude · Engineering + Discrete Maths · C programming · missing DS/TOC/CD/COA topics
       (bank files go straight into `practice/data/<subject>/<topic>.json`; topic sets list them; no explainer pages)
 
 ## P6 · Later

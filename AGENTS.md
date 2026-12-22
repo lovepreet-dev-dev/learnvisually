@@ -164,3 +164,7 @@ Work on `main`, one commit per finished page, never rewrite history or force-pus
   Same run, later: +54 PYQs (os disk-scheduling/page-replacement/virtual-memory, DS question-only topics) → 978 PYQs.
   Next: more PYQs per topic (P4), then GA / maths / DL / CN / C question-only topics (P5) so the full mocks can open.
   After editing any cs/data/pyq bank or practice/bank file: `python3 practice/tools/build_bank.py` (then the tests).
+- 2026-12-22 (gate-pyq-practice run 3, 22:25–): question-only subjects started (P5): Computer Networks 11 topics / 192 PYQs and
+  Digital Logic 3 topics / 108 PYQs in `practice/bank/cn|dl/` → bank 1278 PYQs / 110 topics. Gotchas: two items with the same
+  first 160 chars of `q` in one topic are merged by build_bank (make each question text specific); GfG rows carrying a
+  "(GATE 20xx | MCQ)" tag inside another year's quiz are mislabelled — skipped (practice/tools/skipped.txt).
