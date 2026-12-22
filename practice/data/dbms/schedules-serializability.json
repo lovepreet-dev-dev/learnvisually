@@ -1,0 +1,471 @@
+[
+{
+"id": "gatecs-2026-s2-215486",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Two transactions T1 and T2 run concurrently and both access data item A. For them <b>not</b> to conflict on A, which must be true?",
+"options": [
+"Both T1 and T2 only read A",
+"T1 reads A and T2 writes A",
+"T1 writes A and T2 reads A",
+"Both T1 and T2 write A"
+],
+"answer": 0,
+"solution": [
+"Two operations conflict when they are from different transactions, touch the same item, and <b>at least one is a write</b>.",
+"Read–read is the only pair with no write, so only (A) is conflict-free."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s2-144624",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "T1 = R1(X), W1(Y), R1(X), W1(X), COMMIT(T1) and T2 = W2(X), W2(Y), COMMIT(T2). Which schedule is conflict serializable?",
+"options": [
+"R1(X), W2(X), W1(Y), W2(Y), R1(X), W1(X), C(T2), C(T1)",
+"W2(X), R1(X), W2(Y), W1(Y), R1(X), C(T2), W1(X), C(T1)",
+"R1(X), W1(Y), W2(X), W2(Y), R1(X), W1(X), C(T1), C(T2)",
+"W2(X), R1(X), W1(Y), W2(Y), R1(X), C(T2), W1(X), C(T1)"
+],
+"answer": 1,
+"solution": [
+"(A) R1(X) before W2(X) gives T1 → T2, W2(X) before the second R1(X) gives T2 → T1: cycle.",
+"(C) R1(X) … W2(X) gives T1 → T2, W2(X) … R1(X) gives T2 → T1: cycle. (D) W1(Y) before W2(Y) gives T1 → T2, W2(X) … R1(X) gives T2 → T1: cycle.",
+"(B) every conflict (W2(X) before R1(X)/W1(X), W2(Y) before W1(Y)) points T2 → T1 — no cycle, equivalent to T2, T1. Answer <b>(B)</b>."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 53,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s1-13876",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "S: r1(z), w1(z), r2(x), r3(y), w3(y), r2(y), w2(x), w2(y). Which serial schedules are conflict equivalent to S? (more than one may be correct)",
+"options": [
+"T1 T2 T3",
+"T1 T3 T2",
+"T3 T2 T1",
+"T3 T1 T2"
+],
+"answer": [
+1,
+2,
+3
+],
+"solution": [
+"T1 only touches z, which nobody else uses — T1 has no edges at all.",
+"On y: w3(y) before r2(y) and w3(y) before w2(y) give T3 → T2. Nothing else conflicts.",
+"So any order with T3 before T2 works: T1T3T2, T3T2T1, T3T1T2. Only T1T2T3 fails."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 26,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-10391",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "S: R4(x) R2(x) R3(x) R1(y) W1(y) W2(x) W3(y) R4(y). Which serial schedule is conflict equivalent to S?",
+"options": [
+"T1 → T3 → T4 → T2",
+"T1 → T4 → T3 → T2",
+"T4 → T1 → T3 → T2",
+"T3 → T1 → T4 → T2"
+],
+"answer": 0,
+"solution": [
+"On x: R4(x), R3(x) before W2(x) → T4 → T2, T3 → T2.",
+"On y: R1(y)/W1(y) before W3(y) → T1 → T3; W1(y) before R4(y) → T1 → T4; W3(y) before R4(y) → T3 → T4.",
+"Topological order: T1, T3, T4, T2 — option (A)."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 39,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s1-9910",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "S1: r1(x) r1(y) r2(x) r2(y) w2(y) w1(x)<br>S2: r1(x) r2(x) r2(y) w2(y) r1(y) w1(x)<br>Which is correct?",
+"options": [
+"S1 is conflict serializable, S2 is not",
+"S1 is not conflict serializable, S2 is",
+"Both are conflict serializable",
+"Neither is conflict serializable"
+],
+"answer": 1,
+"solution": [
+"S1: r1(y) before w2(y) → T1 → T2; r2(x) before w1(x) → T2 → T1. Cycle → not CSR.",
+"S2: w2(y) before r1(y) → T2 → T1; r2(x) before w1(x) → T2 → T1. No cycle → CSR as T2, T1.",
+"The same pair of schedules was asked in GATE 2007."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 42,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-fc2c953b",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Schedule (time order): r1(A), r2(B), w2(B), r1(C), r2(D), w1(D), w2(C), w1(B), then T1 commits, then T2 commits. Which schedule is conflict equivalent to it?",
+"options": [
+"r2(B) w2(B) r2(D) r1(A) r1(C) w1(D) w1(B) w2(C), commit T1, commit T2",
+"r1(A) r1(C) w1(D) w1(B) r2(B) w2(B) r2(D) w2(C) (T1 fully, then T2)",
+"r1(A) r1(C) w1(D) r2(B) w2(B) r2(D) w1(B) w2(C)",
+"r2(B) w2(B) r2(D) w2(C) r1(A) r1(C) w1(D) w1(B) (T2 fully, then T1)"
+],
+"answer": 0,
+"solution": [
+"Conflicting pairs in the given schedule, in their order: r2(D) before w1(D), r1(C) before w2(C), r2(B) before w1(B), w2(B) before w1(B).",
+"(A) keeps all four in the same order → conflict equivalent.",
+"(B) flips the D and both B pairs; (C) puts w1(D) before r2(D); (D) puts w2(C) before r1(C). So only <b>(A)</b>.",
+"(The given schedule has T2 → T1 on B and D but T1 → T2 on C — a cycle — so no serial schedule could be equivalent; (A) is itself non-serial.)"
+],
+"src": "gfg:gate-cs-2020",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s2-8619",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "T1: r1(X) w1(X) r1(Y) w1(Y) and T2: r2(Y) w2(Y) r2(Z) w2(Z). How many conflict serializable schedules can be formed from T1 and T2? (numerical answer)",
+"nat": [
+54,
+54
+],
+"solution": [
+"Total interleavings = 8! / (4! · 4!) = 70.",
+"The only shared item is Y. A schedule is CSR unless T1 and T2 cross on Y in both directions.",
+"Counting all 70 (the lab's counter does this): 54 are conflict serializable, 16 have a cycle."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 64,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s2-5215",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Build the precedence graph of a schedule S over T1 … Tn (one node per transaction, one edge per conflict). If S is serializable, which ordering of the nodes always gives an equivalent serial schedule?",
+"options": [
+"Topological order",
+"Depth-first order",
+"Breadth-first order",
+"Ascending order of transaction numbers"
+],
+"answer": 0,
+"solution": [
+"Every edge Ti → Tj means Ti must come before Tj. An order that respects every edge is exactly a <b>topological order</b> (it exists because the graph has no cycle)."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 32,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-5201",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Four schedules of three transactions on item x. Which one is conflict serializable?",
+"options": [
+"r1(x); r2(x); w1(x); r3(x); w2(x)",
+"r2(x); r1(x); w2(x); r3(x); w1(x)",
+"r3(x); r2(x); r1(x); w2(x); w1(x)",
+"r2(x); w2(x); r3(x); r1(x); w1(x)"
+],
+"answer": 3,
+"solution": [
+"In (A), (B) and (C) two transactions both read x before the other one writes it, giving T1 → T2 and T2 → T1 — a cycle.",
+"(D): T2 reads and writes x first, then T3 reads, then T1: edges T2 → T3, T2 → T1, T3 → T1. No cycle → CSR as T2, T3, T1."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 17,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s3-5203",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "T1: r1(X); r1(Z); w1(X); w1(Z) · T2: r2(Y); r2(Z); w2(Z) · T3: r3(Y); r3(X); w3(Y).<br>S1: r1(X); r3(Y); r3(X); r2(Y); r2(Z); w3(Y); w2(Z); r1(Z); w1(X); w1(Z)<br>S2: r1(X); r3(Y); r2(Y); r3(X); r1(Z); r2(Z); w3(Y); w1(X); w2(Z); w1(Z)<br>Which is true?",
+"options": [
+"Only S1 is conflict serializable",
+"Only S2 is conflict serializable",
+"Both are conflict serializable",
+"Neither is conflict serializable"
+],
+"answer": 0,
+"solution": [
+"S1: edges T2 → T3 (r2(Y) before w3(Y)), T3 → T1 (r3(X) before w1(X)), T2 → T1 (w2(Z) before r1(Z)). No cycle → CSR as T2, T3, T1.",
+"S2: r1(Z) before w2(Z) gives T1 → T2 and r2(Z) before w1(Z) gives T2 → T1 — a cycle. Only <b>S1</b>."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 48,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2012-2939",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "P and Q start at 0.<br>T1: read(P); read(Q); if P = 0 then Q := Q + 1; write(Q)<br>T2: read(Q); read(P); if Q = 0 then P := P + 1; write(P)<br>Any non-serial interleaving of T1 and T2 gives",
+"options": [
+"a serializable schedule",
+"a schedule that is not conflict serializable",
+"a conflict serializable schedule",
+"a schedule whose precedence graph cannot be drawn"
+],
+"answer": 1,
+"solution": [
+"For conflicts only reads and writes count: T1 = r(P) r(Q) w(Q), T2 = r(Q) r(P) w(P).",
+"In any interleaving where neither runs entirely first, r1(P) comes before w2(P) (T1 → T2) and r2(Q) before w1(Q) (T2 → T1).",
+"All 18 non-serial interleavings have this cycle (the counter finds only the 2 serial ones CSR)."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 27,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2010-4878",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Schedule (time order): T1 Read(X), T2 Read(Y), T3 Read(Y), T2 Write(Y), T1 Write(X), T3 Write(X), T2 Read(X), T2 Write(X). Which serial order is the correct serialization?",
+"options": [
+"T1 → T3 → T2",
+"T2 → T1 → T3",
+"T2 → T3 → T1",
+"T3 → T1 → T2"
+],
+"answer": 0,
+"solution": [
+"X: r1/w1(X) before w3(X) and r2/w2(X) → T1 → T3, T1 → T2; w3(X) before r2(X) → T3 → T2.",
+"Y: r3(Y) before w2(Y) → T3 → T2.",
+"Indegrees T1 = 0, T3 = 1, T2 = 2 → T1, T3, T2."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 42,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4975",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "T1 = R1[X] W1[X] W1[Y], T2 = R2[X] R2[Y] W2[Y].<br>S1 = R1[X] R2[X] R2[Y] W1[X] W1[Y] W2[Y]<br>S2 = R1[X] R2[X] R2[Y] W1[X] W2[Y] W1[Y]<br>S3 = R1[X] W1[X] R2[X] W1[Y] R2[Y] W2[Y]<br>S4 = R2[X] R2[Y] R1[X] W1[X] W1[Y] W2[Y]<br>Which are conflict serializable?",
+"options": [
+"S1 and S2",
+"S2 and S3",
+"S3 only",
+"S4 only"
+],
+"answer": 1,
+"solution": [
+"S1, S4: R2[X] before W1[X] gives T2 → T1, but W1[Y] before W2[Y] gives T1 → T2 — cycle.",
+"S2: every conflict points T2 → T1. S3: every conflict points T1 → T2. Both CSR → <b>S2 and S3</b>."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 43,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-7372",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S1: r1(X); r1(Y); r2(X); r2(Y); w2(Y); w1(X)<br>S2: r1(X); r2(X); r2(Y); w2(Y); r1(Y); w1(X)<br>Which is true?",
+"options": [
+"Both are conflict serializable",
+"S1 is conflict serializable, S2 is not",
+"S1 is not conflict serializable, S2 is",
+"Neither is conflict serializable"
+],
+"answer": 2,
+"solution": [
+"S1: r1(Y) before w2(Y) (T1 → T2) and r2(X) before w1(X) (T2 → T1) — cycle.",
+"S2: both conflicts point T2 → T1 — CSR as T2, T1. (Asked again in GATE 2021.)"
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 64,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-5207",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Schedule (time order): T2: R(D3), R(D2), W(D2); T3: R(D2), R(D3); T1: R(D1), W(D1); T3: W(D2), W(D3); T2: R(D1); T1: R(D2), W(D2); T2: W(D1). Which is correct?",
+"options": [
+"Serializable as T2; T3; T1",
+"Serializable as T2; T1; T3",
+"Serializable as T3; T2; T1",
+"Not serializable"
+],
+"answer": 3,
+"solution": [
+"D1: W1(D1) before R2(D1) → T1 → T2. D2: W2(D2) before R3(D2) → T2 → T3; W3(D2) before R1(D2) → T3 → T1.",
+"T1 → T2 → T3 → T1 is a cycle; there are no blind writes, so it is not view serializable either → <b>not serializable</b>."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 87,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-5217",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Notation NYO = transaction N does action Y (R/W) on object O.<br>S1: 2RA 2WA 3RC 2WB 3WA 3WC 1RA 1RB 1WA 1WB<br>S2: 3RC 2RA 2WA 2WB 3WA 1RA 1RB 1WA 1WB 3WC<br>S3: 2RA 3RC 3WA 2WA 2WB 3WC 1RA 1RB 1WA 1WB<br>Which is true?",
+"options": [
+"All three are conflict equivalent to each other",
+"No two are conflict equivalent",
+"S2 is conflict equivalent to S3 but not to S1",
+"S1 is conflict equivalent to S2 but not to S3"
+],
+"answer": 3,
+"solution": [
+"Compare the order of every conflicting pair. In S1 and S2, 2WA comes before 3WA; in S3, 3WA comes before 2WA (and before 2RA's partner 2WA).",
+"All other conflicting pairs (on A with T1, on B, on C) keep the same order in S1 and S2.",
+"So S1 ≡ S2, and S3 differs from both → (D)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 61,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-5212",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "schedules-serializability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Schedule S (time order): T1: Read(A), A = A − 10; T2: Read(A), Temp = 0.2·A, Write(A), Read(B); T1: Write(A), Read(B), B = B + 10, Write(B); T2: B = B + Temp, Write(B). Which is true?",
+"options": [
+"S is serializable only as T1, T2",
+"S is serializable only as T2, T1",
+"S is serializable both as T1, T2 and T2, T1",
+"S is serializable either as T1 or as T2",
+"None of these"
+],
+"answer": 4,
+"solution": [
+"A: Read1(A) before Write2(A) → T1 → T2; Write2(A) before Write1(A) → T2 → T1. Cycle.",
+"No blind writes either, so S is not serializable at all → <b>none of these</b>.",
+"(T1's write(A) overwrites T2's — a lost update.)"
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 77,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

@@ -1,0 +1,56 @@
+[
+{
+"id": "gatecs-2018-7dfd961b",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "dbms",
+"topic": "relationships-cardinality",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "E1 and E2 are entity sets with a many-to-one relationship R from E1 to E2, and |E1| &gt; |E2|. Every entity of E1 takes part in R. Which is TRUE?",
+"options": [
+"Each entity in E1 is related to at most one entity in E2, but some may be related to none",
+"Each entity in E1 is related to exactly one entity in E2",
+"Each entity in E2 is related to exactly one entity in E1",
+"Each entity in E2 is related to at least one entity in E1"
+],
+"answer": 1,
+"solution": [
+"Many-to-one from E1 to E2 ⇒ each E1 has <b>at most</b> one E2. Total participation of E1 ⇒ <b>at least</b> one. Together: exactly one.",
+"Nothing forces every E2 to take part. (Lab: GATE 2018 example — every E1 row has exactly one link, one E2 has none.)"
+],
+"src": "note:dbms/relationships-cardinality",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "gateit-2005-5086",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "dbms",
+"topic": "relationships-cardinality",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Entities <b>Hotel Room</b> and <b>Person</b> are linked by a many-to-many relationship <b>Lodging</b>. We want to store the rent paid by the person(s) staying in each room. The rent should be an attribute of",
+"options": [
+"Person",
+"Hotel Room",
+"Lodging",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"Rent depends on <i>which</i> person stays in <i>which</i> room — on the pair, not on either entity alone.",
+"A person may stay in many rooms (different rents) and a room has many guests, so the value belongs to the relationship: a <b>descriptive attribute of Lodging</b>.",
+"In tables, Lodging(room_no, person_id, rent) — the M:N junction table carries it."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 21,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

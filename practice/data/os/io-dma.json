@@ -1,0 +1,270 @@
+[
+{
+"id": "gatecs-2018-2989",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A device controller raises an interrupt while process L is running. Events:<br>(P) the processor pushes L's status onto the control stack;<br>(Q) the processor finishes the current instruction;<br>(R) the processor runs the interrupt service routine;<br>(S) the processor pops L's status from the control stack;<br>(T) the processor loads the new PC for the interrupt.<br>In what order do they happen?",
+"options": [
+"Q P T R S",
+"P T R S Q",
+"T R P Q S",
+"Q T P R S"
+],
+"answer": 0,
+"solution": [
+"Finish the current instruction (Q), save L's status (P), jump to the handler by loading the new PC (T), run the ISR (R), and finally restore L's status (S) to resume it."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 23,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-4066",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A computer has these interrupt sources: a CPU temperature sensor (CPU too hot), the mouse (moved or clicked), the keyboard (key pressed/released) and the hard disk (read completed). Which is handled at the HIGHEST priority?",
+"options": [
+"Hard disk",
+"Mouse",
+"Keyboard",
+"CPU temperature sensor"
+],
+"answer": 3,
+"solution": [
+"Priority goes to the event whose delay does the most damage. An overheating CPU can damage the hardware or crash everything, so it comes first.",
+"Among the others, the fast disk outranks the slow keyboard and mouse."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 11,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4068",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A CPU usually handles an interrupt by running the interrupt service routine",
+"options": [
+"as soon as the interrupt is raised",
+"after checking the interrupt register at the end of the fetch cycle",
+"after checking the interrupt register when the current instruction has finished executing",
+"after checking the interrupt register at fixed time intervals"
+],
+"answer": 2,
+"solution": [
+"The CPU checks for pending interrupts between instructions, so the interrupted program's state is clean (no half-done instruction to save)."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 60,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-4076",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A device with a data rate of 10 KB/s is connected to a CPU and transfers one byte at a time. Interrupt overhead is 4 µs; the time to move a byte between the device register and CPU/memory is negligible. What is the minimum performance gain of interrupt mode over program-controlled (polling) mode?",
+"options": [
+"15",
+"25",
+"35",
+"45"
+],
+"answer": 1,
+"solution": [
+"Polling: the CPU is busy for the whole gap between bytes, 1 / 10 KB/s = 100 µs per byte.",
+"Interrupts: only the 4 µs overhead per byte. Gain = 100 / 4 = <b>25</b>."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 69,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-6413",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A CPU has a single interrupt-request line and a single interrupt-grant line. Which is true?",
+"options": [
+"Neither vectored interrupts nor multiple interrupting devices are possible",
+"Vectored interrupts are not possible, but multiple interrupting devices are",
+"Both vectored interrupts and multiple interrupting devices are possible",
+"Vectored interrupts are possible, but multiple interrupting devices are not"
+],
+"answer": 2,
+"solution": [
+"Several devices can share the one request line (wired-OR) and the grant can be passed along a daisy chain, so multiple devices work.",
+"The device that receives the grant can put its own vector (ISR address/number) on the data bus, so vectored interrupts work too."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-4080",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A hard disk with a transfer rate of 10 MB/s constantly moves data to memory using DMA. The processor runs at 600 MHz and spends 300 clock cycles to start and 900 cycles to finish each DMA transfer. Each transfer is 20 KB. What percentage of processor time goes to these transfers?",
+"options": [
+"5.0%",
+"1.0%",
+"0.5%",
+"0.1%"
+],
+"answer": 3,
+"solution": [
+"One transfer: 20 KB / 10 MB/s ≈ 2 ms.",
+"CPU work per transfer: 300 + 900 = 1200 cycles / 600 MHz = 2 µs.",
+"2 µs / 2 ms = <b>0.1%</b> (the same with 1 K = 1000 or 1024)."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 68,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-6480",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Match each item with what it goes with:<br>(A) DMA I/O &nbsp; (B) Cache &nbsp; (C) Interrupt I/O &nbsp; (D) Condition code register<br>(1) High-speed RAM &nbsp; (2) Disk &nbsp; (3) Printer &nbsp; (4) ALU",
+"options": [
+"A-4, B-3, C-1, D-2",
+"A-2, B-1, C-3, D-4",
+"A-4, B-3, C-2, D-1",
+"A-2, B-3, C-4, D-1"
+],
+"answer": 1,
+"solution": [
+"DMA suits fast block devices like the disk (A-2); cache is high-speed RAM (B-1); a slow printer works well with interrupt-driven I/O (C-3); the condition-code (flags) register is set by the ALU (D-4)."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-4098",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which is an example of a spooled device?",
+"options": [
+"A line printer printing the output of several jobs",
+"A terminal used to type input to a running program",
+"A secondary storage device in a virtual memory system",
+"A graphics display"
+],
+"answer": 0,
+"solution": [
+"Spooling puts each job's output in a disk queue so a slow, non-shareable device can serve many jobs one after another — the classic case is the printer."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-6485",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For the daisy-chain scheme of connecting I/O devices, which statement is true?",
+"options": [
+"It gives non-uniform priority to the devices",
+"It gives the same priority to all devices",
+"It is useful only for connecting slow devices",
+"It needs a separate interrupt pin on the processor for each device"
+],
+"answer": 0,
+"solution": [
+"The interrupt-acknowledge signal passes from device to device along the chain; the device nearest the CPU gets it first and can keep it.",
+"So priority is fixed by position — non-uniform. All devices share one request line, so no extra pins are needed."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 24,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-6488",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "os",
+"topic": "io-dma",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A hard disk is connected to a 50 MHz processor through a DMA controller. Setting up a DMA transfer costs the processor 1000 clock cycles, and handling the completion interrupt costs 500 cycles. The disk transfers 2000 KB/s and the average block is 4 KB. If the disk is transferring all the time, what fraction of processor time does it consume?",
+"options": [
+"1.5%",
+"1%",
+"2.5%",
+"10%"
+],
+"answer": 0,
+"solution": [
+"One 4 KB block takes 4 / 2000 s = 2 ms.",
+"Per block the CPU spends 1000 + 500 = 1500 cycles = 1500 / 50 MHz = 30 µs.",
+"Fraction = 30 µs / 2 ms = <b>1.5%</b>."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 73,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

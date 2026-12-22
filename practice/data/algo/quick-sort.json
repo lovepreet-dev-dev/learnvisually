@@ -1,0 +1,346 @@
+[
+{
+"id": "gatecs-2021-s1-3429",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "The array is 23, 32, 45, 69, 72, 73, 89, 97. Which algorithm sorts it into ascending order with the fewest comparisons between array elements?",
+"options": [
+"Selection sort",
+"Merge sort",
+"Insertion sort",
+"Quicksort with the last element as pivot"
+],
+"answer": 2,
+"solution": [
+"The array is already sorted. Insertion sort compares each new element once with its left neighbour: 7 comparisons.",
+"Selection sort always does 28; quicksort with last-element pivot hits its worst case: 28 (the lab confirms); merge sort needs at least 12. <b>Insertion sort</b>."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-9231",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "Quicksort sorts 25 distinct elements, choosing the pivot uniformly at random. What is the probability that the pivot lands in the worst possible place in the first partitioning round? (round to 2 decimals)",
+"nat": [
+0.08,
+0.08
+],
+"solution": [
+"The worst places are the two ends — the pivot is the smallest or the largest element, leaving 24 elements on one side.",
+"2 of the 25 equally likely choices: 2/25 = <b>0.08</b>."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-9246",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "There are n unsorted arrays A1 … An (n odd), each with n distinct elements, and no element is shared. What is the worst-case time to compute the median of the n medians?",
+"options": [
+"O(n log n)",
+"O(n²)",
+"O(n)",
+"Ω(n² log n)"
+],
+"answer": 1,
+"solution": [
+"Median of one array of n elements: O(n) with linear-time selection. Doing it for n arrays: O(n²).",
+"Then the median of the n medians: O(n). Total <b>O(n²)</b> — you can't avoid reading all n² elements."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 46,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-3361",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "The worst-case running times of insertion sort, merge sort and quicksort are, respectively,",
+"options": [
+"Θ(n log n), Θ(n log n), Θ(n²)",
+"Θ(n²), Θ(n²), Θ(n log n)",
+"Θ(n²), Θ(n log n), Θ(n log n)",
+"Θ(n²), Θ(n log n), Θ(n²)"
+],
+"answer": 3,
+"solution": [
+"Insertion sort: reverse order → Θ(n²). Merge sort: always Θ(n log n). Quicksort: worst pivots every time → Θ(n²)."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 23,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s1-3376",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which recurrence gives quicksort's worst-case time for n ≥ 2 numbers (c a constant)?",
+"options": [
+"T(n) = 2T(n/2) + cn",
+"T(n) = T(n − 1) + T(0) + cn",
+"T(n) = 2T(n − 2) + cn",
+"T(n) = T(n/2) + cn"
+],
+"answer": 1,
+"solution": [
+"Worst case: the pivot is the smallest or largest, so one side is empty and the other has n − 1 elements; partitioning costs cn.",
+"T(n) = T(n − 1) + T(0) + cn → Θ(n²)."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 12,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s2-3431",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "partition(a, n) uses a[0] as pivot, moves all elements ≤ pivot to the left part and the rest to the right, places the pivot as the last element of the left part, and returns left_end. kth_smallest(a, n, k): left_end = partition(a, n); if left_end + 1 == k return a[left_end]; if left_end + 1 &gt; k return kth_smallest(<u>&nbsp;&nbsp;1&nbsp;&nbsp;</u>); else return kth_smallest(<u>&nbsp;&nbsp;2&nbsp;&nbsp;</u>). Fill the blanks.",
+"options": [
+"(a, left_end, k) and (a + left_end + 1, n − left_end − 1, k − left_end − 1)",
+"(a, left_end, k) and (a, n − left_end − 1, k − left_end − 1)",
+"(a, left_end + 1, n − left_end − 1, k − left_end − 1) and (a, left_end, k)",
+"(a, n − left_end − 1, k − left_end − 1) and (a, left_end, k)"
+],
+"answer": 0,
+"solution": [
+"The pivot is the (left_end + 1)-th smallest. If that is bigger than k, the answer is among the left_end elements before it: kth_smallest(a, left_end, k).",
+"Otherwise it is in the right part, which starts at a + left_end + 1 and has n − left_end − 1 elements; we have skipped left_end + 1 smaller ones, so look for the (k − left_end − 1)-th there. This is quickselect."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 4,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-3397",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A quicksort program P uses the first element as pivot. t1 and t2 are its comparisons on {1, 2, 3, 4, 5} and {4, 1, 5, 3, 2}. Which holds?",
+"options": [
+"t1 = 5",
+"t1 &lt; t2",
+"t1 &gt; t2",
+"t1 = t2"
+],
+"answer": 2,
+"solution": [
+"Sorted input with first-element pivot is the worst case: 4 + 3 + 2 + 1 = 10 comparisons.",
+"{4, 1, 5, 3, 2}: pivot 4 splits 3 | 1 — far fewer (6 with the lab's partition). So <b>t1 &gt; t2</b>."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 7,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s3-3373",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Quicksort always picks the <b>central</b> element of the array as pivot. What is the tightest upper bound on its worst-case running time?",
+"options": [
+"O(n²)",
+"O(n log n)",
+"Θ(n log n)",
+"O(n³)"
+],
+"answer": 0,
+"solution": [
+"The middle <i>position</i> can still hold the smallest or largest <i>value</i> every time (an adversary can arrange the input so). Then each partition removes just one element → <b>O(n²)</b>.",
+"Only a pivot that is guaranteed to be near the median <i>value</i> (e.g. found by linear-time selection) gives O(n log n)."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 64,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-3371",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In quicksort for n elements, the (n/4)-th smallest element is chosen as pivot by an O(n) algorithm. What is the worst-case time?",
+"options": [
+"Θ(n)",
+"Θ(n log n)",
+"Θ(n²)",
+"Θ(n² log n)"
+],
+"answer": 1,
+"solution": [
+"Every partition splits n/4 : 3n/4 — a constant fraction on both sides.",
+"T(n) = T(n/4) + T(3n/4) + Θ(n) = <b>Θ(n log n)</b> (each recursion level costs ≤ n, depth log<sub>4/3</sub> n)."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 39,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-3372",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A pivot procedure always splits the list into two parts, each with at least one-fifth of the elements. If T(n) is the number of comparisons to sort n elements, then",
+"options": [
+"T(n) ≤ 2T(n/5) + n",
+"T(n) ≤ T(n/5) + T(4n/5) + n",
+"T(n) ≤ 2T(4n/5) + n",
+"T(n) ≤ 2T(n/2) + n"
+],
+"answer": 1,
+"solution": [
+"The worst allowed split is n/5 : 4n/5, plus about n comparisons to partition: T(n) ≤ T(n/5) + T(4n/5) + n — still Θ(n log n)."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 43,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-7389",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An O(n) algorithm finds the median of an unsorted array. Quicksort uses it to choose the median as pivot every time. What is the worst-case time?",
+"options": [
+"O(n² log n)",
+"O(n²)",
+"O(n log n log n)",
+"O(n log n)"
+],
+"answer": 3,
+"solution": [
+"Each partition splits exactly in half, and finding the median + partitioning costs O(n): T(n) = 2T(n/2) + O(n) = <b>O(n log n)</b>."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 52,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-3375",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Randomized quicksort picks the pivot at random. What is its worst-case time for n numbers?",
+"options": [
+"O(n)",
+"O(n log n)",
+"O(n²)",
+"O(n!)"
+],
+"answer": 2,
+"solution": [
+"Randomness makes the <i>expected</i> time O(n log n) for every input, but an unlucky sequence of pivots (always the smallest) is still possible: worst case <b>O(n²)</b>."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-3366",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "algo",
+"topic": "quick-sort",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Quicksort with the first element as pivot sorts (i) 1, 2, …, n and (ii) n, n − 1, …, 1 into ascending order, making C1 and C2 comparisons. Then",
+"options": [
+"C1 &lt; C2",
+"C1 &gt; C2",
+"C1 = C2",
+"nothing can be said for general n"
+],
+"answer": 2,
+"solution": [
+"In both inputs the first element is the smallest (i) or largest (ii), so every partition peels off just the pivot.",
+"Both cost (n − 1) + (n − 2) + … + 1 = n(n − 1)/2 → <b>C1 = C2</b> (the lab gives 45 and 45 for n = 10)."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 40,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

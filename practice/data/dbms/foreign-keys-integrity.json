@@ -1,0 +1,295 @@
+[
+{
+"id": "gatecs-2021-s2-5133",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "About the relational model — S1: a relation scheme can have at most one foreign key. S2: a foreign key in relation scheme R cannot be used to refer to tuples of R itself. Which is correct?",
+"options": [
+"Both S1 and S2 are true",
+"S1 is true and S2 is false",
+"S1 is false and S2 is true",
+"Both S1 and S2 are false"
+],
+"answer": 3,
+"solution": [
+"A table may have several foreign keys (an order points to a customer and to a shop).",
+"A foreign key may point to its own table (employee → manager). Both statements are false. (Lab: Self-reference example.)"
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s2-8578",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "T1(P, Q): P is the key; Q references T2.R with ON DELETE CASCADE and ON UPDATE CASCADE. T2(R, S): R is the key; S references T1.P with ON DELETE SET NULL and ON UPDATE CASCADE.<br>T1 rows: (2,2) (3,8) (7,3) (5,8) (6,9) (8,5) (9,8). T2 rows: (2,2) (8,3) (3,2) (9,7) (5,7) (7,2).<br>To delete (3, 8) from T1, how many <b>additional</b> rows must be deleted from T1?",
+"nat": [
+0,
+0
+],
+"solution": [
+"Deleting T1 row with P = 3 affects T2 rows whose S = 3: only (8, 3). That FK is SET NULL, so it becomes (8, NULL) — nothing is deleted in T2.",
+"T1 rows are deleted only when a T2 row they point to is deleted. None is, so the answer is <b>0</b>. (Lab: GATE 2017 example, delete (3, 8).)"
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 21,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-5191",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S1: a foreign key declaration can always be replaced by an equivalent CHECK assertion in SQL. S2: if R(a, b, c) has primary key (a, b), then <code>CREATE TABLE S (a INTEGER, d INTEGER, e INTEGER, PRIMARY KEY (d), FOREIGN KEY (a) REFERENCES R)</code> is a valid definition. Which is correct?",
+"options": [
+"S1 true, S2 false",
+"Both true",
+"S1 false, S2 true",
+"Both false"
+],
+"answer": 3,
+"solution": [
+"S2: a foreign key must reference a whole key of R. R's key is (a, b), so a lone column a can't reference it → invalid.",
+"S1: a CHECK constraint looks at one row of one table; it can't reach into another table or react to deletes there the way a foreign key (with its referential actions) does. So it can't always replace an FK. Both false."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2012-2916",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "r1(A, B) and r2(C, D) have keys A and C. B is a foreign key referring to C in r2, and the data satisfy referential integrity. Which is ALWAYS true?",
+"options": [
+"π<sub>B</sub>(r1) − π<sub>C</sub>(r2) = ∅",
+"π<sub>C</sub>(r2) − π<sub>B</sub>(r1) = ∅",
+"π<sub>B</sub>(r1) = π<sub>C</sub>(r2)",
+"π<sub>B</sub>(r1) − π<sub>C</sub>(r2) ≠ ∅"
+],
+"answer": 0,
+"solution": [
+"Every B value used in r1 must exist among r2's C values: π<sub>B</sub>(r1) ⊆ π<sub>C</sub>(r2).",
+"So removing all C values leaves nothing: π<sub>B</sub>(r1) − π<sub>C</sub>(r2) = ∅. The other direction can fail — some C may be unused."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 43,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-5146",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(A, C): A is the primary key, C is a foreign key referencing A with ON DELETE CASCADE. Rows: (2,4) (3,4) (4,3) (5,2) (7,2) (9,5) (6,4). When (2, 4) is deleted, which tuples must <b>also</b> be deleted?",
+"options": [
+"(3,4) and (6,4)",
+"(5,2) and (7,2)",
+"(5,2), (7,2) and (9,5)",
+"(3,4), (4,3) and (6,4)"
+],
+"answer": 2,
+"solution": [
+"A = 2 is gone → rows with C = 2 go: (5,2), (7,2).",
+"A = 5 is gone → rows with C = 5 go: (9,5). A = 7 and A = 9 are referenced by nobody.",
+"Extra: (5,2), (7,2), (9,5). (Lab: GATE 2005 example.)"
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 76,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-5066",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R1(A, B, C) has key A and R2(D, E) has key D; C is a foreign key in R1 referring to R2, and the instances r1, r2 satisfy it. Which expression is <b>necessarily</b> empty?",
+"options": [
+"π<sub>D</sub>(r2) − π<sub>C</sub>(r1)",
+"π<sub>C</sub>(r1) − π<sub>D</sub>(r2)",
+"π<sub>D</sub>(r1 ⋈<sub>C ≠ D</sub> r2)",
+"π<sub>C</sub>(r1 ⋈<sub>C = D</sub> r2)"
+],
+"answer": 1,
+"solution": [
+"Referential integrity: every C value of r1 appears as some D in r2, so π<sub>C</sub>(r1) ⊆ π<sub>D</sub>(r2) and their difference is empty.",
+"The others can be non-empty: unused D values, pairs with different C and D, and matching pairs."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 13,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-5079",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Table geq(lb, ub) stores pairs with ub ≥ lb; lb is the primary key and ub is a foreign key referencing geq (lb) ON DELETE CASCADE. If the tuple (x, y) is deleted, which of these is possible?",
+"options": [
+"A tuple (z, w) with z > y is deleted",
+"A tuple (z, w) with z > x is deleted",
+"A tuple (z, w) with w < x is deleted",
+"The deletion of (x, y) is prohibited"
+],
+"answer": 2,
+"solution": [
+"Deleting lb = x cascades to rows whose ub = x, i.e. (z, x) with z ≤ x. Those delete lb = z, which cascades to rows with ub = z ≤ x, and so on.",
+"So every cascaded row has lb ≤ x and ub ≤ x; a row with w &lt; x can go (second level of the chain), but never one with z &gt; x or z &gt; y. CASCADE never prohibits the delete."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-5220",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(a, b, c) and S(d, e, f): d is a foreign key of S referring to the primary key of R. Which operations can violate this constraint? (1) insert into R (2) insert into S (3) delete from R (4) delete from S",
+"options": [
+"None of them",
+"All four",
+"(1) and (4)",
+"(2) and (3)"
+],
+"answer": 3,
+"solution": [
+"Insert into the referencing table S may bring a d that R lacks → (2).",
+"Delete from the referenced table R may leave S rows pointing to nothing → (3).",
+"Inserting into R or deleting from S never breaks a reference."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-7772",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Student(Roll_no PK, Name, Dept_id) has rows (1, ABC, 1) (2, DEF, 1) (3, GHI, 2) (4, JKL, 3); Department(Dept_id PK, Dept_name) has rows (1, A) (2, B) (3, C). Student.Dept_id is a foreign key to Department. What happens with (i) <code>UPDATE Student SET Dept_id = NULL WHERE Roll_no = 1</code> and (ii) <code>UPDATE Department SET Dept_id = NULL WHERE Dept_id = 1</code>?",
+"options": [
+"Both fail",
+"(i) fails, (ii) succeeds",
+"(i) succeeds, (ii) fails",
+"Both succeed"
+],
+"answer": 2,
+"solution": [
+"(i) A foreign key may be NULL → allowed.",
+"(ii) Dept_id is Department's primary key, which can never be NULL (and students still point to 1) → fails."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 78,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2018-4c1aa1bf",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2018",
+"year": 2018,
+"set": null,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "FK(R1) refers to PK(R2). Which operations may violate referential integrity?",
+"options": [
+"Insert into R2 and delete from R1",
+"Insert into R1 and delete from R2",
+"Insert into both",
+"Delete from both"
+],
+"answer": 1,
+"solution": [
+"Inserting into the referencing table R1 can bring a value R2 doesn't have.",
+"Deleting from the referenced table R2 can leave R1 rows pointing to nothing."
+],
+"src": "note:dbms/foreign-keys-integrity",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2012-c1990325",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2012",
+"year": 2012,
+"set": null,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Referential integrity is directly related to",
+"options": [
+"Primary key",
+"Foreign key",
+"Candidate key",
+"Super key"
+],
+"answer": 1,
+"solution": [
+"Referential integrity is the rule that every <b>foreign key</b> value must exist in the referenced key."
+],
+"src": "note:dbms/foreign-keys-integrity",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

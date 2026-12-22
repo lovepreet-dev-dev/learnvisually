@@ -1,0 +1,247 @@
+[
+{
+"id": "gatecs-2024-s1-13863",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "os",
+"topic": "threads",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement about threads is TRUE?",
+"options": [
+"Threads of a process are, by default, not protected from each other",
+"Each thread has its own file descriptor table",
+"Threads can be implemented only in kernel space",
+"All threads of a process share one common stack"
+],
+"answer": 0,
+"solution": [
+"Threads share one address space, so any thread can read or overwrite another's data — there is no protection between them by default (A).",
+"B false (descriptor table is per process), C false (user-level thread libraries exist), D false (each thread has its own stack)."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s2-9913",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "os",
+"topic": "threads",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Each of two processes P1 and P2 runs this program (so each creates its own threads T1 and T2):<pre>int x = 0;     // global\nLock L1;       // global\nmain() {\n  create thread T1 running foo();\n  create thread T2 running foo();\n  wait for both threads; print(x);\n}\nfoo() {\n  int y = 0;\n  acquire L1; x = x + 1; y = y + 1; release L1;\n  print(y);\n}</pre>Which statements are correct? (More than one may be correct.)",
+"options": [
+"Both P1 and P2 print x as 2",
+"At least one of P1 and P2 prints x as 4",
+"At least one thread prints y as 2",
+"Both T1 and T2, in both processes, print y as 1"
+],
+"answer": [
+0,
+3
+],
+"solution": [
+"x is global inside one process, but two processes don't share memory: each has its own x, incremented once by each of its two threads (under the lock) → each prints 2.",
+"y is a local variable on each thread's own stack, so every thread prints 1."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 52,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s1-8640",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "os",
+"topic": "threads",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Threads of a process share",
+"options": [
+"global variables but not the heap",
+"the heap but not global variables",
+"neither global variables nor the heap",
+"both the heap and global variables"
+],
+"answer": 3,
+"solution": [
+"Global variables (data segment) and the heap are part of the process's address space, which all its threads share. Only stack, registers and PC are per thread."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s2-8591",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "os",
+"topic": "threads",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which of these are shared by all threads in a process?<br>I. Program counter &nbsp; II. Stack &nbsp; III. Address space &nbsp; IV. Registers",
+"options": [
+"I and II only",
+"III only",
+"IV only",
+"III and IV only"
+],
+"answer": 1,
+"solution": [
+"Program counter, stack and registers are each thread's own execution state.",
+"Only the address space (III) is shared."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 34,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-2959",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "os",
+"topic": "threads",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which one is FALSE?",
+"options": [
+"User-level threads are not scheduled by the kernel",
+"When a user-level thread blocks, all other threads of its process are blocked",
+"Context switching between user-level threads is faster than between kernel-level threads",
+"Kernel-level threads cannot share the code segment"
+],
+"answer": 3,
+"solution": [
+"Threads of one process — kernel-level or not — share the code segment. D is false.",
+"A, B and C are the standard properties of user-level threads (many-to-one model)."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 1,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-2951",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "os",
+"topic": "threads",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A thread is called a 'light-weight process' because the OS keeps smaller data structures for a thread than for a process. Which is TRUE?",
+"options": [
+"Per thread, the OS keeps only the CPU register state",
+"The OS does not keep a separate stack for each thread",
+"Per thread, the OS does not keep virtual-memory state",
+"Per thread, the OS keeps only scheduling and accounting information"
+],
+"answer": 2,
+"solution": [
+"Virtual memory (page tables, address space) is per process and shared by its threads — that's what makes threads light.",
+"Per thread the OS still keeps registers, a stack and scheduling info, so A, B and D are wrong."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-2957",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "os",
+"topic": "threads",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement about user-level and kernel-level threads is FALSE?",
+"options": [
+"Context switch time is longer for kernel-level threads than for user-level threads",
+"User-level threads need no hardware support",
+"Related kernel-level threads can be scheduled on different processors of a multiprocessor",
+"Blocking one kernel-level thread blocks all related threads"
+],
+"answer": 3,
+"solution": [
+"The kernel knows each kernel-level thread separately, so when one blocks the others keep running. D is false.",
+"A, B, C are true (user threads are switched by a library without the kernel)."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 17,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-7457",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "os",
+"topic": "threads",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Statements about user-level threads and kernel-supported threads:<br>i. Context switching is faster with kernel-supported threads.<br>ii. With user-level threads, one system call can block the whole process.<br>iii. Kernel-supported threads can be scheduled independently.<br>iv. User-level threads are invisible (transparent) to the kernel.<br>Which are true?",
+"options": [
+"ii, iii and iv only",
+"ii and iii only",
+"i and iii only",
+"i and ii only"
+],
+"answer": 0,
+"solution": [
+"i is false: switching user-level threads needs no trip into the kernel, so it is the faster one.",
+"ii, iii, iv are true: the kernel sees only the process, so a blocking call stops all its user threads; kernel threads are separate scheduling units."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 11,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-3764",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "os",
+"topic": "threads",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which one is NOT shared by the threads of the same process?",
+"options": [
+"Stack",
+"Address space",
+"File descriptor table",
+"Message queue"
+],
+"answer": 0,
+"solution": [
+"Each thread runs its own sequence of function calls, so each needs its own stack (and its own registers and program counter).",
+"The address space, open files and IPC objects belong to the process and are shared."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

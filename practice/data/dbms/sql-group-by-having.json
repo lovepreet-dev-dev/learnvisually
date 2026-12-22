@@ -1,0 +1,272 @@
+[
+{
+"id": "gatecs-2021-s2-5189",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "emp(empId, name, gender, salary, deptId); empId is the key and every employee is in exactly one department. For each department, the query below gives the number of female employees whose salary is greater than the average salary of …<pre class=\"sq-code\">SELECT deptId, COUNT(*)\nFROM emp\nWHERE gender = 'female'\n  AND salary &gt; (SELECT AVG(salary) FROM emp)\nGROUP BY deptId;</pre>",
+"options": [
+"employees in the same department",
+"employees in the company",
+"female employees in the same department",
+"female employees in the company"
+],
+"answer": 1,
+"solution": [
+"The subquery is not correlated (it never mentions the outer row) and has no WHERE, so it is the average over the whole emp table.",
+"The outer WHERE about gender filters the outer rows only. So it is the average of all employees in the company."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 41,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-9261",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "Student(Roll_no, Student_name) = (1, Amit), (2, Priya), (3, Vinit), (4, Rohan), (5, Smita). Performance(Roll_no, Subject_code, Marks), key (Roll_no, Subject_code) = (1, A, 86), (1, B, 95), (1, C, 90), (2, A, 89), (2, C, 92), (3, C, 80). How many rows does this query return?<pre class=\"sq-code\">SELECT S.Student_name, SUM(P.Marks)\nFROM Student S, Performance P\nWHERE P.Marks &gt; 84\nGROUP BY S.Student_name;</pre>",
+"nat": [
+5,
+5
+],
+"solution": [
+"There is no condition linking S and P, so FROM gives the full cross product (5 × 6 = 30 rows).",
+"WHERE keeps the 5 marks above 84 — for EVERY student: 5 × 5 = 25 rows.",
+"Grouping by name gives 5 buckets (all names differ), each summing 86 + 95 + 90 + 89 + 92 = 452. Answer: 5 rows."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 61,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s1-8639",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "EMP(EmpId, EmpName, DeptName) has 13 employees: 4 in department AA, 3 in AB, 3 in AC, 2 in AD and 1 in AE. A query builds EC(DeptName, Num) = <code>SELECT DeptName, COUNT(EmpId) FROM EMP GROUP BY DeptName</code> and then outputs <code>AVG(EC.Num)</code>. What is the output? <i>(The paper wrote this as one nested query; this is its meaning.)</i>",
+"nat": [
+2.6,
+2.6
+],
+"solution": [
+"EC has one row per department: 4, 3, 3, 2, 1.",
+"AVG over those 5 rows = 13 / 5 = 2.6 — the average number of employees per department."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s2-5159",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "water_schemes(scheme_no, district_name, capacity) holds: (1, Ajmer, 20), (1, Bikaner, 10), (2, Bikaner, 10), (3, Bikaner, 20), (1, Churu, 10), (2, Churu, 20), (1, Dungargarh, 10). How many rows does this query return?<pre class=\"sq-code\">WITH total(name, capacity) AS\n  (SELECT district_name, SUM(capacity)\n   FROM water_schemes GROUP BY district_name),\n total_avg(capacity) AS\n  (SELECT AVG(capacity) FROM total)\nSELECT name\nFROM total, total_avg\nWHERE total.capacity &gt;= total_avg.capacity;</pre>",
+"options": [
+"1",
+"2",
+"3",
+"4"
+],
+"answer": 1,
+"solution": [
+"total: Ajmer 20, Bikaner 40, Churu 30, Dungargarh 10.",
+"total_avg: (20 + 40 + 30 + 10) / 4 = 25.",
+"Totals ≥ 25: Bikaner and Churu → 2 rows."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 62,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s1-5154",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "Student(Roll_No, Student_Name) = (1, Raj), (2, Rohit), (3, Raj). Performance(Roll_No, Course, Marks) = (1, Math, 80), (1, English, 70), (2, Math, 75), (3, English, 80), (2, Physics, 65), (3, Math, 80). How many rows does this query return?<pre class=\"sq-code\">SELECT S.Student_Name, SUM(P.Marks)\nFROM Student S, Performance P\nWHERE S.Roll_No = P.Roll_No\nGROUP BY S.Student_Name;</pre>",
+"nat": [
+2,
+2
+],
+"solution": [
+"The join gives each mark with its student's name.",
+"Grouping is by NAME, and rolls 1 and 3 are both called Raj, so they share a bucket: Raj = 80 + 70 + 80 + 80 = 310, Rohit = 75 + 65 = 140.",
+"2 rows (checked in sqlite3 and the lab)."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 65,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2012-157669",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which statements about an SQL query are TRUE?<br>P: A query may have a HAVING clause even without a GROUP BY clause.<br>Q: A query may have a HAVING clause only if it has a GROUP BY clause.<br>R: Every attribute in the GROUP BY clause must appear in the SELECT clause.<br>S: Not every attribute in the GROUP BY clause needs to appear in the SELECT clause.",
+"options": [
+"P and R",
+"P and S",
+"Q and R",
+"Q and S"
+],
+"answer": 1,
+"solution": [
+"Without GROUP BY, the whole table is treated as one group and HAVING tests that group — so P is true and Q is false. (Lab example \"GATE 2012\".)",
+"The rule runs the other way: SELECT columns must be grouped or aggregated, but a grouped column need not be printed (<code>SELECT COUNT(*) FROM emp GROUP BY dept</code> is fine). So S is true, R false.",
+"Answer: P and S."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 15,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-5145",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "account(customer, balance): customer is the key, no NULLs. Customers are to be ranked by decreasing balance; ties share a rank and the next ranks are skipped (two richest customers both get rank 1, nobody gets rank 2).<pre class=\"sq-code\">-- Query 1\nSELECT A.customer, COUNT(B.customer)\nFROM account A, account B\nWHERE A.balance &lt;= B.balance\nGROUP BY A.customer;\n\n-- Query 2\nSELECT A.customer, 1 + COUNT(B.customer)\nFROM account A, account B\nWHERE A.balance &lt; B.balance\nGROUP BY A.customer;</pre>Statements: 1. Query 1 and Query 2 give the same row set for some databases but not all. 2. Both queries implement the specification correctly. 3. Query 1 is correct but Query 2 is not. 4. Neither query is correct. 5. A pure relational ranking query is faster than scanning in decreasing balance order and assigning ranks through ODBC. Which two statements are correct?",
+"options": [
+"2 and 5",
+"1 and 3",
+"1 and 4",
+"3 and 5"
+],
+"answer": 2,
+"solution": [
+"Query 1 counts customers with balance ≥ mine, including tied ones: two customers tied at the top both get 2 instead of 1. Wrong.",
+"Query 2 counts strictly richer customers + 1 — the right number — but the richest customers have NO row with a richer partner, so WHERE removes all their pairs and they vanish from the result. Wrong too. So 4 is true, 2 and 3 false.",
+"The two can agree, e.g. on an empty table (both empty), yet differ on most data (balances 500, 500, 300, 100: Query 1 → A 2, B 2, C 3, D 4; Query 2 → only C 3, D 4). So 1 is true.",
+"5 is false: the self-join is quadratic; a single sorted scan is O(n log n). Answer: 1 and 4."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 67,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-5198",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Employee(name, sex, salary, deptName). The query below returns the departments in which …<pre class=\"sq-code\">SELECT deptName\nFROM Employee\nWHERE sex = 'M'\nGROUP BY deptName\nHAVING AVG(salary) &gt; (SELECT AVG(salary) FROM Employee);</pre>",
+"options": [
+"the average salary is more than the company's average salary",
+"the average salary of male employees is more than the average salary of all male employees in the company",
+"the average salary of male employees is more than the average salary of employees in the same department",
+"the average salary of male employees is more than the company's average salary"
+],
+"answer": 3,
+"solution": [
+"WHERE runs before grouping, so each bucket holds only that department's men: HAVING's AVG(salary) is the men's average in that department.",
+"The subquery has no WHERE and no correlation: it is the average over ALL employees of the company.",
+"So: departments whose male average beats the company average. (Lab example \"GATE 2004\": only Y, although Z has the higher overall department average.)"
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 53,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1999-8702",
+"exam": "GATE CS",
+"label": "GATE CS 1999",
+"year": 1999,
+"set": null,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "EMP(Employee_no, Dept_no, Employee_name, Salary). Which query calculates, for each department number, the number of employees with a salary greater than Rs. 1,00,000? <i>(The original asked you to write the query; the options are ours. Part a of the question is on the SQL Joins page.)</i>",
+"options": [
+"<code>SELECT Dept_no, COUNT(*) FROM EMP WHERE Salary &gt; 100000 GROUP BY Dept_no</code>",
+"<code>SELECT Dept_no, COUNT(*) FROM EMP GROUP BY Dept_no HAVING Salary &gt; 100000</code>",
+"<code>SELECT Dept_no, COUNT(*) FROM EMP GROUP BY Dept_no HAVING COUNT(*) &gt; 100000</code>",
+"<code>SELECT Dept_no, COUNT(*) FROM EMP WHERE COUNT(Salary) &gt; 100000 GROUP BY Dept_no</code>"
+],
+"answer": 0,
+"solution": [
+"The salary test is about single employees, so it belongs in WHERE (before grouping); then count per department.",
+"(b) uses a non-grouped column in HAVING — invalid. (c) asks for departments with over 1,00,000 employees. (d) puts an aggregate in WHERE — invalid.",
+"Note: a department with no such employee gets no row at all; to print 0 for it you would start from a DEPT table with a LEFT JOIN."
+],
+"src": "gfg:gate-cs-1999",
+"qno": 70,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-5160",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Student(school_id, sch_roll_no, sname, saddress), School(school_id, sch_name, sch_address, sch_phone), Enrolment(school_id, sch_roll_no, erollno, examname), ExamResult(erollno, examname, marks). What does this query output?<pre class=\"sq-code\">SELECT sch_name, COUNT(*)\nFROM School C, Enrolment E, ExamResult R\nWHERE E.school_id = C.school_id\n  AND E.examname = R.examname AND E.erollno = R.erollno\n  AND R.marks = 100\n  AND S.school_id IN (SELECT school_id FROM Student\n                      GROUP BY school_id\n                      HAVING COUNT(*) &gt; 200)\nGROUP BY school_id;</pre>",
+"options": [
+"For each school with more than 200 students appearing in exams, its name and the number of 100s scored by its students",
+"For each school with more than 200 students, its name and the number of 100s scored by its students",
+"For each school with more than 200 students, its name and the number of its students who scored 100 in at least one exam",
+"Nothing — the query has an error"
+],
+"answer": 3,
+"solution": [
+"sch_name is in SELECT but the groups are formed by school_id only, and it is not inside an aggregate — standard SQL rejects this.",
+"Also the alias S is used (S.school_id) but no table in FROM is named S, and school_id in GROUP BY is ambiguous (C and E both have it).",
+"So the query does not run: it has an error."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 72,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

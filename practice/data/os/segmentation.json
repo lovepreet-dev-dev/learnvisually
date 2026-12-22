@@ -1,0 +1,55 @@
+[
+{
+"id": "gatecs-1999-8699",
+"exam": "GATE CS",
+"label": "GATE CS 1999",
+"year": 1999,
+"set": null,
+"subject": "os",
+"topic": "segmentation",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A computer uses segmented paging. Memory is byte-addressable; virtual and physical address spaces are both 2<sup>16</sup> bytes. The virtual space is split into 8 equal segments. A hardware segment table holds, for each segment, the physical address of that segment's page table; page tables live in main memory and have 2-byte entries. What is the smallest page size (a power of 2) for which the page table of one segment fits in at most one page?",
+"nat": [
+128,
+128
+],
+"solution": [
+"Each segment is 2<sup>16</sup> / 8 = 8 KB. With page size p it has 8192 / p pages, so its page table takes 2 × 8192 / p bytes.",
+"Need 16384 / p ≤ p → p² ≥ 16384 → p ≥ 128. Answer <b>128 bytes</b>. (Part a of an old 5-mark question.)"
+],
+"src": "gfg:gate-cs-1999",
+"qno": 67,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2006-7849",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "os",
+"topic": "segmentation",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Four processes run together:<div class=\"cs-scroll\"><table><tr><th>Process</th><th>Total size (KB)</th><th>Segments</th></tr><tr><td>P1</td><td>195</td><td>4</td></tr><tr><td>P2</td><td>254</td><td>5</td></tr><tr><td>P3</td><td>45</td><td>3</td></tr><tr><td>P4</td><td>364</td><td>8</td></tr></table></div>Page size 1 KB; page-table entry 4 bytes; segment-table entry 8 bytes; largest segment 256 KB. Let P be the table storage overhead with two-level paging, S with pure segmentation, and T with segmentation + paging. How do they compare?",
+"options": [
+"P &lt; S &lt; T",
+"S &lt; P &lt; T",
+"S &lt; T &lt; P",
+"T &lt; S &lt; P"
+],
+"answer": 2,
+"solution": [
+"S: only segment tables, 20 segments × 8 B = 160 B.",
+"T: segment tables plus one page-table entry per page actually used: 160 + (195 + 254 + 45 + 364) × 4 ≈ 3.6 KB.",
+"P: two-level paging allocates inner page tables a whole 1 KB page at a time (256 entries): 1 + 1 + 1 + 2 = 5 pages ≈ 5 KB plus outer tables.",
+"So S &lt; T &lt; P (computed in a script; the per-segment rounding in T adds only a few entries)."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 57,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

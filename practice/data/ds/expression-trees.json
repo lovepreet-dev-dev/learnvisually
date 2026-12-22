@@ -1,0 +1,246 @@
+[
+{
+"id": "gatecs-2021-s1-6176",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "S1: the sequence of procedure calls is a preorder traversal of the activation tree. S2: the sequence of procedure returns is a postorder traversal of the activation tree. Which is correct?",
+"options": [
+"S1 true, S2 false",
+"S1 false, S2 true",
+"Both true",
+"Both false"
+],
+"answer": 2,
+"solution": [
+"A procedure is called before any procedure it calls → calls list parents before children: preorder.",
+"It returns only after all its callees have returned → returns list children before parents: postorder. <b>Both true.</b>"
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s3-3222",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does the postfix expression <code>10 5 + 60 6 / * 8 −</code> evaluate to?",
+"options": [
+"284",
+"213",
+"142",
+"71"
+],
+"answer": 2,
+"solution": [
+"10 + 5 = 15; 60 / 6 = 10; 15 × 10 = 150; 150 − 8 = <b>142</b>."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 3,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s2-4150",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Every leaf of this expression tree is 0 or 1. Over all choices, what is the largest value of the expression?<br><span class=\"pyq-edges\">Tree: +( −( +(x1, x2), −(x3, x4) ), +( −(x5, x6), +(x7, x8) ) )</span>",
+"options": [
+"4",
+"6",
+"8",
+"10"
+],
+"answer": 1,
+"solution": [
+"Maximise the left part: (x1 + x2) − (x3 − x4) ≤ 2 − (0 − 1) = 3.",
+"Maximise the right part: (x5 − x6) + (x7 + x8) ≤ 1 + 2 = 3.",
+"Total <b>6</b> (all 256 choices tried)."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 9,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-4815",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A load-store machine can do arithmetic only on registers and results go to registers; a, b, c, d, e start in memory and intermediate results may not be stored back. What is the minimum number of registers needed to evaluate the expression tree +( −(a, b), −(e, +(c, d)) )?",
+"options": [
+"2",
+"9",
+"5",
+"3"
+],
+"answer": 3,
+"solution": [
+"Sethi–Ullman labels: each leaf needs 1 register; an operator needs max(L, R) if L ≠ R, else L + 1.",
+"−(a, b): 1, 1 → 2. +(c, d) → 2. −(e, +(c, d)): 1 and 2 → 2. Root: 2 and 2 → <b>3</b>.",
+"E.g. R1 ← c, R2 ← d, R1 ← R1 + R2, R2 ← e, R2 ← R2 − R1, R1 ← a, R3 ← b, R1 ← R1 − R3, R1 ← R1 + R2."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 36,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-7357",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The postfix expression <code>8 2 3 ^ / 2 3 * + 5 1 * −</code> (single-digit operands, ^ = power) is evaluated with a stack. What are the top two stack elements just after the first * is evaluated?",
+"options": [
+"6, 1",
+"5, 7",
+"3, 2",
+"1, 5"
+],
+"answer": 0,
+"solution": [
+"Push 8 2 3; ^ → 2³ = 8, stack 8 8; / → 8 / 8 = 1, stack 1.",
+"Push 2 3; * → 6, stack 1 6.",
+"Top two: <b>6, 1</b> (top first)."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 38,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-3220",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "+, − and × are left associative, ^ is right associative, and the precedence from highest to lowest is ^, ×, +, − (so + binds tighter than −). What is the postfix form of <code>a + b × c − d ^ e ^ f</code>?",
+"options": [
+"a b c × + d e f ^ ^ −",
+"a b c × + d e ^ f ^ −",
+"a b + c × d − e ^ f ^",
+"− + a × b c ^ ^ d e f"
+],
+"answer": 0,
+"solution": [
+"× first: b × c. Then + (higher than −): a + (b × c). ^ is right associative: d ^ (e ^ f). − is lowest: (a + b × c) − (d ^ (e ^ f)).",
+"Postfix <b>a b c × + d e f ^ ^ −</b> (lab: choose the 'GATE 2004 precedence' rule)."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 38,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2002-3221",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "To evaluate an expression that has no embedded function calls:",
+"options": [
+"As many stacks as the height of the expression tree are needed",
+"One stack is enough",
+"Two stacks are needed",
+"A Turing machine is needed in general"
+],
+"answer": 1,
+"solution": [
+"Convert to postfix (or read the tree in postorder) and evaluate with a single operand stack: push operands, pop two for each operator, push the result. <b>One stack is enough.</b>"
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 44,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1998-8703",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the postfix form of the infix expression <code>3 * log(x + 1) − a / 2</code>? (Asked as a written answer; options added here.)",
+"options": [
+"3 x 1 + log * a 2 / −",
+"3 x 1 + * log a 2 / −",
+"3 log x 1 + * a 2 / −",
+"x 1 + log 3 * a / 2 −"
+],
+"answer": 0,
+"solution": [
+"log(x + 1) is a unary operator applied to x 1 + → x 1 + log.",
+"3 * that → 3 x 1 + log *; a / 2 → a 2 /; subtract last.",
+"<b>3 x 1 + log * a 2 / −</b> (type it into the lab)."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 76,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-6138",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "ds",
+"topic": "expression-trees",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is essential for converting an infix expression to postfix efficiently?",
+"options": [
+"An operator stack",
+"An operand stack",
+"An operand stack and an operator stack",
+"A parse tree"
+],
+"answer": 0,
+"solution": [
+"Operands go straight to the output; only operators (and brackets) wait — in an <b>operator stack</b> — until an operator of lower precedence or a ')' arrives (the shunting-yard method in the lab)."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 7,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

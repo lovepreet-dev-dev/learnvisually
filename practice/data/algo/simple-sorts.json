@@ -1,0 +1,319 @@
+[
+{
+"id": "gatecs-2025-s1-144471",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "fun(A[0 … n−1]): for i = 0 to n−2: for j = 0 to n−i−2: if A[j] &gt; A[j+1] then swap A[j], A[j+1].<br>A[0 … 29] holds 30 distinct integers in <b>descending</b> order. How many swaps does fun(A) perform? (numerical)",
+"nat": [
+435,
+435
+],
+"solution": [
+"fun is bubble sort. Every swap of neighbours removes exactly one inversion, so swaps = number of inversions.",
+"A descending array of 30 has every pair inverted: 30 × 29 / 2 = <b>435</b>. (Run the lab's \"descending\" preset to count them.)"
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-3208",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What is the worst-case time to insert n elements, one by one, into an initially empty linked list that must stay sorted?",
+"options": [
+"Θ(n)",
+"Θ(n log n)",
+"Θ(n²)",
+"Θ(1)"
+],
+"answer": 2,
+"solution": [
+"Each insertion must walk the list to find the right place (no binary search on a linked list): the i-th insert can cost i steps.",
+"1 + 2 + … + n = <b>Θ(n²)</b> — the same work as insertion sort."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 26,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s2-3362",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Input already in ascending order. Which are TRUE?<br>I. Quicksort runs in Θ(n²).<br>II. Bubble sort runs in Θ(n²).<br>III. Merge sort runs in Θ(n).<br>IV. Insertion sort runs in Θ(n).",
+"options": [
+"I and II only",
+"I and III only",
+"II and IV only",
+"I and IV only"
+],
+"answer": 3,
+"solution": [
+"I: with the first or last element as pivot, sorted input gives the worst split every time → Θ(n²). True.",
+"IV: insertion sort compares each new element once and moves nothing → Θ(n). True.",
+"II: bubble sort with the usual \"no swap → stop\" flag needs one pass → Θ(n). III: merge sort always does Θ(n log n). Answer: <b>I and IV</b>."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 23,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2013-4674",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What is the tightest upper bound on the number of swaps selection sort makes to sort n numbers?",
+"options": [
+"O(log n)",
+"O(n)",
+"O(n log n)",
+"O(n²)"
+],
+"answer": 1,
+"solution": [
+"Each pass swaps at most once (the minimum into place), and there are n − 1 passes → at most n − 1 swaps = <b>O(n)</b>."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 6,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4949",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "How many swaps does selection sort need to sort n elements in the worst case?",
+"options": [
+"Θ(n)",
+"Θ(n log n)",
+"Θ(n²)",
+"Θ(n² log n)"
+],
+"answer": 0,
+"solution": [
+"At most one swap per pass, n − 1 passes, and inputs exist that need a swap in almost every pass → <b>Θ(n)</b>."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 11,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-7354",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which sorting algorithm has the lowest worst-case time complexity?",
+"options": [
+"Merge sort",
+"Bubble sort",
+"Quick sort",
+"Selection sort"
+],
+"answer": 0,
+"solution": [
+"Worst cases: merge sort Θ(n log n); bubble, selection and quick sort Θ(n²). <b>Merge sort</b>."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-7379",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which in-place sorting algorithm needs the fewest swaps?",
+"options": [
+"Quick sort",
+"Insertion sort",
+"Selection sort",
+"Heap sort"
+],
+"answer": 2,
+"solution": [
+"Selection sort swaps at most once per pass: O(n) swaps. Insertion sort moves an element once per inversion (up to n²/2); quick and heap sort do Θ(n log n) swaps on typical inputs. <b>Selection sort</b>."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-7461",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The tightest lower bound on the number of comparisons, in the worst case, for any comparison-based sort is of the order of",
+"options": [
+"n",
+"n²",
+"n log n",
+"n log² n"
+],
+"answer": 2,
+"solution": [
+"A comparison sort must tell apart all n! orderings; each comparison has 2 outcomes, so it needs at least log₂(n!) = Θ(<b>n log n</b>) comparisons in the worst case (decision-tree argument)."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 29,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-3374",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An inversion in a<sub>1</sub> … a<sub>n</sub> is a pair (a<sub>i</sub>, a<sub>j</sub>) with i &lt; j and a<sub>i</sub> &gt; a<sub>j</sub>. If inputs are permutations of 1 … n with <b>at most n inversions</b>, what is insertion sort's worst-case time?",
+"options": [
+"Θ(n²)",
+"Θ(n log n)",
+"Θ(n^1.5)",
+"Θ(n)"
+],
+"answer": 3,
+"solution": [
+"Insertion sort's work = n − 1 (one final comparison per element) + number of shifts, and each shift removes exactly one inversion.",
+"At most n inversions → at most n shifts → <b>Θ(n)</b>."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 62,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-4158",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "With inversions defined as above and all permutations of 1 … n equally likely, what is the expected number of inversions?",
+"options": [
+"n(n − 1)/2",
+"n(n − 1)/4",
+"n(n + 1)/4",
+"2n⌈log₂ n⌉"
+],
+"answer": 1,
+"solution": [
+"There are n(n − 1)/2 pairs; for each pair, the larger number comes first in exactly half of all permutations.",
+"Expected inversions = ½ · n(n − 1)/2 = <b>n(n − 1)/4</b> — which is why insertion and bubble sort are Θ(n²) on average too."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 61,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-7560",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Insertion sort normally finds each element's place by linear search in the sorted part (Θ(n²) overall). If binary search is used to find the place instead, the worst-case running time will",
+"options": [
+"remain Θ(n²)",
+"become Θ(n (log n)²)",
+"become Θ(n log n)",
+"become Θ(n)"
+],
+"answer": 0,
+"solution": [
+"Binary search cuts the <i>comparisons</i> to O(log n) per element, but the larger elements still have to be <b>shifted</b> one place each to make room — up to i moves for the i-th element.",
+"Shifts dominate: the worst case stays <b>Θ(n²)</b>."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 22,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1998-3313",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "algo",
+"topic": "simple-sorts",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Match the complexities with the algorithms.<br>A. O(log n) &nbsp; B. O(n) &nbsp; C. O(n log n) &nbsp; D. O(n²)<br>1. Selection sort &nbsp; 2. Insertion sort &nbsp; 3. Binary search &nbsp; 4. Merge sort",
+"options": [
+"A-3, B-1, C-2, D-4",
+"A-3, B-1, C-4, D-2",
+"A-1, B-3, C-4, D-2",
+"A-1, B-4, C-3, D-2"
+],
+"answer": 1,
+"solution": [
+"Binary search is O(log n) → A-3; merge sort O(n log n) → C-4; insertion sort's worst case O(n²) → D-2.",
+"That leaves B-1: selection sort matched with O(n) — true of its number of <i>swaps</i> (its comparisons are Θ(n²)). Only option (b) fits."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 22,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

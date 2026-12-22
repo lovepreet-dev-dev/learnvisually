@@ -1,0 +1,56 @@
+[
+{
+"id": "gatecs-2017-s1-8635",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "dbms",
+"topic": "minimal-cover-equivalence",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "R(V, W, X, Y, Z) satisfies V → W, VW → X, Y → VX, Y → Z. Which set is an <b>irreducible</b> (minimal) equivalent of these FDs?",
+"options": [
+"V → W, V → X, Y → V, Y → Z",
+"V → W, W → X, Y → V, Y → Z",
+"V → W, V → X, Y → V, Y → X, Y → Z",
+"V → W, W → X, Y → V, Y → X, Y → Z"
+],
+"answer": 0,
+"solution": [
+"Split: Y → V, Y → X. In VW → X, V⁺ = VWX already contains W, so W is extraneous: V → X.",
+"Y → X is redundant: without it, Y⁺ = Y → V → W → X still has X. Delete it. Cover: V → W, V → X, Y → V, Y → Z.",
+"(C) is equivalent but still has the redundant Y → X; (B) and (D) use W → X, which F does not imply (W⁺ = W). (Both checks are presets in the labs.)"
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 15,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-x-2e91f797",
+"exam": "UGC NET",
+"label": "UGC NET CS (notes p.65, year not given)",
+"year": null,
+"set": null,
+"subject": "dbms",
+"topic": "minimal-cover-equivalence",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(A, B, C, D, E) has F = { A → BC, D → E, BC → D, A → D }. Which FD of F is redundant?",
+"options": [
+"A → BC",
+"D → E",
+"BC → D",
+"A → D"
+],
+"answer": 3,
+"solution": [
+"Without A → D: A⁺ = A → BC → D → E = ABCDE, which still contains D.",
+"So A → D is redundant. Minimal cover: A → B, A → C, BC → D, D → E (lab preset 'Notes p.65')."
+],
+"src": "note:dbms/minimal-cover-equivalence",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

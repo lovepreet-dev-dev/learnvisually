@@ -1,0 +1,265 @@
+[
+{
+"id": "gatecs-2022-10383",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "R(A, B, C, D, E) has the functional dependencies AB → C, BC → D, C → E. How many super keys does R have?",
+"options": [
+"8",
+"10",
+"6",
+"5"
+],
+"answer": 0,
+"solution": [
+"A and B never appear on a right-hand side, so every key must contain both. (AB)⁺ = ABCDE, so AB is the only candidate key.",
+"Any superset of AB is a super key: AB plus any subset of {C, D, E} → 2³ = <b>8</b>. (Checked by trying all 31 subsets.)"
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 31,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-5088",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A relation has attributes V, W, X, Y, Z and primary key VY. Which of these is NOT a superkey?",
+"options": [
+"VXYZ",
+"VWXZ",
+"VWXY",
+"VWXYZ"
+],
+"answer": 1,
+"solution": [
+"A set containing the key VY determines everything, so it is a superkey.",
+"VWXZ has no Y, so (taking VY as the only key) it can't identify a row → <b>not</b> a superkey."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 31,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s2-5061",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For R(E, F, G, H) with E as the key, what is the maximum number of superkeys?",
+"options": [
+"5",
+"6",
+"7",
+"8"
+],
+"answer": 3,
+"solution": [
+"Every superkey must contain E; each of F, G, H can be in or out → 2³ = <b>8</b>: E, EF, EG, EH, EFG, EFH, EGH, EFGH."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s2-5062",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "STUDENTS has rows (ID, Name, Email, Age, CPI): (2345, Shankar, shankar@math, <b>X</b>, 9.4), (1287, Swati, swati@ee, 19, 9.5), (7853, Shankar, shankar@cse, 19, 9.4), (9876, Swati, swati@mech, 18, 9.3), (8765, Ganesh, ganesh@civil, 19, 8.7). For (StudentName, StudentAge) to be a key <i>for this instance</i>, X must not be",
+"options": [
+"18",
+"19",
+"17",
+"20"
+],
+"answer": 1,
+"solution": [
+"A key can't have two rows with the same value. (Shankar, 19) is already taken by ID 7853.",
+"So X ≠ <b>19</b>; 17, 18 or 20 keep every (name, age) pair distinct."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 17,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s3-7419",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A prime attribute of a relation scheme R is an attribute that appears",
+"options": [
+"in all candidate keys of R",
+"in some candidate key of R",
+"in a foreign key of R",
+"only in the primary key of R"
+],
+"answer": 1,
+"solution": [
+"Prime = part of <b>at least one</b> candidate key. With keys AB and BC, all of A, B, C are prime."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 5,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-4795",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A student table has one row per student: Registration_Num (unique per student), UID (unique national ID), BankAccount_Num (the student's primary account; students may have several or <i>joint</i> accounts), Name, Hostel_Room. Which statement is INCORRECT?",
+"options": [
+"BankAccount_Num is a candidate key",
+"Registration_Num can be a primary key",
+"UID is a candidate key if all students are from the same country",
+"If S is a superkey with S ∩ UID = ∅, then S ∪ UID is also a superkey"
+],
+"answer": 0,
+"solution": [
+"Two students sharing a joint account can have the same BankAccount_Num, so it can't identify a row → not a candidate key.",
+"Registration_Num is unique → fine as primary key. UID is unique nationally → candidate key. Adding attributes to a superkey keeps it a superkey."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 12,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2017-301f93df",
+"exam": "UGC NET",
+"label": "UGC NET CS Jan 2017",
+"year": 2017,
+"set": null,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of the following is correct in an RDBMS?",
+"options": [
+"Super key ⊆ candidate key ⊆ primary key",
+"Primary key ⊆ candidate key ⊆ super key",
+"Candidate key ⊆ primary key ⊆ super key",
+"Primary key ⊆ super key ⊆ candidate key"
+],
+"answer": 1,
+"solution": [
+"The primary key is one chosen candidate key; every candidate key is a (minimal) super key.",
+"So primary key ⊆ candidate keys ⊆ super keys."
+],
+"src": "note:dbms/relational-model-keys",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2016-452fc5c7",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016",
+"year": 2016,
+"set": null,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A relation has rows (a1, b1, c1, d1), (a2, b3, c3, d1), (a1, b2, c1, d2) over attributes A, B, C, D. Which of these can NOT be a candidate key?",
+"options": [
+"{B}",
+"{B, C}",
+"{A, D}",
+"{C, D}"
+],
+"answer": 1,
+"solution": [
+"B has no repeats, so {B} is a super key — and as a single column, a candidate key for this data.",
+"{B, C} contains B, so it is not minimal → not a candidate key.",
+"{A, D} and {C, D} have no repeated pairs and no single column of theirs works alone. (Lab: UGC NET July 2016 example.)"
+],
+"src": "note:dbms/relational-model-keys",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2016-60e07b41",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016",
+"year": 2016,
+"set": null,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The rule that no attribute of the primary key may be NULL is called",
+"options": [
+"Referential integrity",
+"Entity integrity",
+"Domain integrity",
+"Key integrity"
+],
+"answer": 1,
+"solution": [
+"<b>Entity integrity</b>: the primary key identifies each entity, so it must be unique and never NULL."
+],
+"src": "note:dbms/relational-model-keys",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2008-f0321870",
+"exam": "UGC NET",
+"label": "UGC NET CS 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "relational-model-keys",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A super key for an entity consists of",
+"options": [
+"exactly one attribute",
+"at least two attributes",
+"one or more attributes",
+"none of these"
+],
+"answer": 2,
+"solution": [
+"A super key is any set of one or more attributes that identifies an entity uniquely."
+],
+"src": "note:dbms/relational-model-keys",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

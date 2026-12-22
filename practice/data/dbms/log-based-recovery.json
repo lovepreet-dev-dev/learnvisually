@@ -1,0 +1,85 @@
+[
+{
+"id": "gatecs-2021-s1-5242",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "dbms",
+"topic": "log-based-recovery",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A database system crashes again while it is recovering from an earlier crash. No checkpoints are taken, either during normal work or during recovery. Which statement is correct?",
+"options": [
+"The same undo and redo lists are used when recovering again",
+"The system cannot recover any more",
+"Transactions already undone or redone will not be recovered again",
+"The database becomes inconsistent"
+],
+"answer": 0,
+"solution": [
+"The undo and redo lists are built from the log on stable storage, and the log is unchanged by the crash — so the second recovery builds the <b>same lists</b>.",
+"Undo (write the old value) and redo (write the new value) are idempotent: repeating them gives the same result, so recovering twice is safe."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 23,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s2-5209",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "dbms",
+"topic": "log-based-recovery",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Simple checkpointing; log (write records are (write, T, item, old, new)):<br>(start, T4); (write, T4, y, 2, 3); (start, T1); (commit, T4); (write, T1, z, 5, 7); (checkpoint); (start, T2); (write, T2, x, 1, 9); (commit, T2); (start, T3); (write, T3, z, 7, 2).<br>The system crashes now and recovers with undo and redo. What are the undo and redo lists?",
+"options": [
+"Undo: T3, T1; Redo: T2",
+"Undo: T3, T1; Redo: T2, T4",
+"Undo: none; Redo: T2, T4, T3, T1",
+"Undo: T3, T1, T4; Redo: T2"
+],
+"answer": 0,
+"solution": [
+"T4 committed before the checkpoint → already on disk → nothing to do.",
+"T2 committed after the checkpoint → <b>redo</b> (x = 9).",
+"T1 and T3 never committed → <b>undo</b> (z back to 7, then to 5). Answer (A)."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 17,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-5204",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "dbms",
+"topic": "log-based-recovery",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Initial balance B = 12000. Log: 1. T1 start · 2. T1 B old 12000 new 10000 · 3. T1 M old 0 new 2000 · 4. T1 commit · 5. T2 start · 6. T2 B old 10000 new 10500 · 7. T2 commit. The system crashes just before record 7 is written. On restart, which is true of recovery?",
+"options": [
+"Redo record 6 to set B to 10500",
+"Undo record 6 to set B to 10000, then redo records 2 and 3",
+"No need to redo records 2 and 3 because T1 has committed",
+"Redo and undo may be applied in any order because they are idempotent"
+],
+"answer": 1,
+"solution": [
+"Record 7 never reached the log, so T2 has not committed → undo record 6 (B = 10000).",
+"T1 committed, but with no checkpoint we can't be sure its writes reached disk → redo records 2 and 3.",
+"Idempotence lets an operation be repeated, not reordered: undo and redo must follow the log's order rules. Answer (B)."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

@@ -1,0 +1,29 @@
+[
+{
+"id": "gatecs-2011-4818",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "dbms",
+"topic": "hashing",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Table r(A1 … An) has many records; 1 ≤ p ≤ n.<br>Q1: π<sub>A1…An</sub>(σ<sub>Ap = c</sub>(r)), c a constant.<br>Q2: π<sub>A1…An</sub>(σ<sub>c1 ≤ Ap ≤ c2</sub>(r)), c1, c2 constants.<br>The database can use either ordered indexing or hashing on Ap. Which is TRUE?",
+"options": [
+"Ordered indexing always beats hashing for both queries",
+"Hashing always beats ordered indexing for both queries",
+"Hashing beats ordered indexing on Q1, but not on Q2",
+"Hashing beats ordered indexing on Q2, but not on Q1"
+],
+"answer": 2,
+"solution": [
+"Q1 is an equality lookup: hashing jumps straight to the one bucket (about 1 block read), better than walking down a tree.",
+"Q2 is a range: hashing scatters neighbouring values over unrelated buckets, so it can't find \"everything between c1 and c2\"; an ordered index finds c1 and scans forward. So <b>hashing wins Q1, not Q2</b>."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 39,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

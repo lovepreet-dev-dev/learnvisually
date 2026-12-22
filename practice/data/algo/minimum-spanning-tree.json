@@ -1,0 +1,1120 @@
+[
+{
+"id": "gatecs-2026-s1-221518",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "G is simple, undirected, with all edge weights distinct. Which statements about its MSTs are TRUE? (More than one may be correct.)",
+"options": [
+"In every cycle, the heaviest edge of the cycle is in no MST",
+"In every cycle, the lightest edge of the cycle is in every MST",
+"For every vertex v, the heaviest edge at v is in no MST",
+"For every vertex v, the lightest edge at v is in every MST"
+],
+"answer": [
+0,
+3
+],
+"solution": [
+"A: the heaviest edge of any cycle is in no MST — the cycle property. True.",
+"B: false — a cycle's lightest edge can be skipped when an even lighter path joins its ends.",
+"C: false — a vertex of degree 1 must keep its only (also heaviest) edge.",
+"D: the lightest edge at v is the lightest edge across the cut {v} | rest — cut property. True. Answer <b>A and D</b>."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2026-s2-217364",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "K<sub>n</sub> (n &gt; 4) has many spanning trees, each viewed as a set of edges. The Jaccard coefficient of two sets is |intersection| / |union|. What is the smallest possible Jaccard coefficient between two spanning trees of K<sub>n</sub>?",
+"options": [
+"1/n",
+"1/(2n − 3)",
+"0",
+"1/(n − 1)"
+],
+"answer": 2,
+"solution": [
+"Two spanning trees with no common edge give intersection 0, so the coefficient is 0 if such a pair exists.",
+"K<sub>n</sub> has n(n−1)/2 ≥ 2(n−1) edges for n ≥ 4, and in fact contains ⌊n/2⌋ edge-disjoint spanning trees (e.g. two different Hamiltonian paths that share no edge). Smallest value: <b>0</b>."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-57de76c9",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "What is the largest integer x for which edge B–C is in <b>every</b> MST of this graph? (Figure as an edge list; A–C and B–D are the two diagonals.)<br><span class=\"pyq-edges\">Edges (weight): B–D 1, A–C 3, A–D 6, A–B 7, C–D 8, B–C x</span>",
+"nat": [
+5,
+5
+],
+"solution": [
+"B–C is in every MST exactly when it is strictly the lightest edge across some cut — equivalently, lighter than the heaviest edge on every other B–C path.",
+"Other paths: B–D–A–C (max 6), B–A–C (max 7), B–D–C (max 8). The best alternative has bottleneck 6, so we need x &lt; 6: largest integer <b>5</b> (x = 6 ties, and an MST without B–C appears)."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s1-144438",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "G has positive edge weights and T is an MST of G. d<sub>1</sub>(u, v) and d<sub>2</sub>(u, v) are the shortest distances between u and v in G and in T. Which is always correct?",
+"options": [
+"d<sub>1</sub> = d<sub>2</sub>",
+"d<sub>1</sub> ≤ d<sub>2</sub>",
+"d<sub>1</sub> ≥ d<sub>2</sub>",
+"d<sub>1</sub> ≠ d<sub>2</sub>"
+],
+"answer": 1,
+"solution": [
+"Every u–v path in T is also a path in G, so G's shortest distance can only be smaller or equal: <b>d<sub>1</sub> ≤ d<sub>2</sub></b>.",
+"Equality can fail (a triangle 1, 1, 1.5: the MST drops the 1.5 edge, so in T the distance is 2)."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 18,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s2-144556",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G has positive edge weights. A positive constant α is added to every edge weight. Which is TRUE about minimum spanning trees (MSTs) and shortest paths (SPs)?",
+"options": [
+"Every MST stays an MST and every SP stays an SP",
+"MSTs may change; every SP stays an SP",
+"Every MST stays an MST; SPs may change",
+"Both may change"
+],
+"answer": 2,
+"solution": [
+"Every spanning tree has exactly n − 1 edges, so each tree's weight grows by the same (n − 1)α: MSTs stay MSTs.",
+"Paths have different numbers of edges: a 3-edge path 1 + 1 + 1 = 3 beats a 1-edge path 4, but with α = 2 it becomes 9 vs 6. So <b>SPs need not remain SPs</b>."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 37,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s1-13858",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "How many spanning trees does the complete graph on 4 labelled vertices A, B, C, D have?",
+"options": [
+"8",
+"12",
+"16",
+"20"
+],
+"answer": 2,
+"solution": [
+"Cayley's formula: n<sup>n−2</sup> = 4² = <b>16</b>.",
+"(Check: C(6, 3) = 20 three-edge subsets, minus the 4 triangles = 16.)"
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 9,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-13979",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "How many distinct minimum-weight spanning trees does this graph have? (Figure as an edge list.)<br><span class=\"pyq-edges\">Edges (weight): a–b 1, a–f 1, c–d 1, d–e 1, a–g 2, b–g 2, c–g 2, d–g 2, e–g 2, f–g 2, b–c 3, f–e 3</span>",
+"nat": [
+9,
+9
+],
+"solution": [
+"Weight-1 edges give pieces {a, b, f}, {c, d, e} and {g} alone. Two weight-2 edges (all touch g) must join g to both pieces.",
+"g–{a, b, f}: 3 choices; g–{c, d, e}: 3 choices → <b>9</b> MSTs of weight 8. The weight-3 edges are never needed. Brute force agrees."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 10,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-14019",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "G is connected and undirected with positive integer weights, and every spanning tree of G has even total weight. Which is TRUE for every such G?",
+"options": [
+"All edges have even weight",
+"All edges are even, or all are odd",
+"In every cycle, all edges are even",
+"In every cycle, all edges are even or all are odd"
+],
+"answer": 3,
+"solution": [
+"If a cycle had an even and an odd edge, take a tree with the odd edge, add the even one and drop the odd one: the parity of the total flips — impossible. So <b>within each cycle all edges have the same parity</b> (D).",
+"A, B, C fail: a tree with edges 1, 1, 2 has even total but mixed parities (no cycles at all)."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 49,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-10401",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "G is simple, undirected, with distinct edge weights. Which statements about its MSTs are TRUE? (More than one may be correct.)",
+"options": [
+"The second-lightest edge is in every MST",
+"At least one of the third- and fourth-lightest edges is in every MST",
+"For any proper non-empty S ⊂ V, the lightest edge between S and V∖S is in every MST",
+"G can have several MSTs"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"A: the two lightest edges cannot form a cycle, so Kruskal takes both — true.",
+"B: edges 1, 2, 3 can close a triangle, but then edge 4 cannot form a cycle with lighter edges in a simple graph — so at least one of the 3rd/4th lightest is taken. True.",
+"C: cut property — true. D: distinct weights ⇒ unique MST, so D is false. Answer <b>A, B, C</b>."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 49,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-10410",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A directed graph on {1, 2, 3, 4, 5} has an edge i → j exactly when j ≤ i (A[i][j] = 1 for 1 ≤ j ≤ i ≤ 5). A directed spanning tree rooted at r is a subgraph whose undirected version is a tree and which has a directed path from r to every vertex. How many directed spanning trees are rooted at vertex 5?",
+"nat": [
+24,
+24
+],
+"solution": [
+"In such a tree every vertex except the root has exactly one incoming tree edge (its parent), and edges only go from a larger to a smaller number, so there are no cycles.",
+"Parent choices: vertex 4 → {5}: 1; vertex 3 → {4, 5}: 2; vertex 2 → {3, 4, 5}: 3; vertex 1 → {2, 3, 4, 5}: 4. Total 1 × 2 × 3 × 4 = <b>24</b>."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 58,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s1-3628",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "How many minimum-weight spanning trees does this 3 × 3 grid graph have? (Figure redrawn; every line is an edge with its weight.)<br><pre class=\"pyq-pre\">TL —0.1— TM —0.1— TR\n|0.9     |0.9     |0.9\nML —0.1— MM —0.9— MR\n|0.1     |0.1     |0.1\nBL —0.9— BM —0.1— BR</pre>",
+"nat": [
+3,
+3
+],
+"solution": [
+"Take every 0.1 edge: TL–TM–TR, ML–MM, ML–BL, MM–BM, BM–BR, MR–BR. That is 7 edges with no cycle, joining {TL, TM, TR} and {ML, MM, BL, BM, BR, MR} — two pieces.",
+"One 0.9 edge must join the top row to the rest: TL–ML, TM–MM or TR–MR (MM–MR and BL–BM would close cycles). <b>3</b> MSTs, each of weight 1.6."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 27,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s2-7089",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "G is connected, undirected and weighted. S1: some minimum-weight edge of G is in every MST. S2: if all edge weights are distinct, G has a unique MST. Which is correct?",
+"options": [
+"Both true",
+"S1 true, S2 false",
+"S1 false, S2 true",
+"Both false"
+],
+"answer": 2,
+"solution": [
+"S1 is false: a triangle with three weight-1 edges — each edge is missing from some MST.",
+"S2 is true. Answer <b>S1 false, S2 true</b>."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 11,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-3448",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "G has vertices v<sub>1</sub>, …, v<sub>100</sub>, an edge between every pair, and edge (v<sub>i</sub>, v<sub>j</sub>) weighs |i − j|. What is the weight of its MST?",
+"nat": [
+99,
+99
+],
+"solution": [
+"Every edge weighs at least 1, and the 99 edges (v<sub>i</sub>, v<sub>i+1</sub>) of weight 1 already form a spanning path.",
+"MST weight = <b>99</b>."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 59,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-4575",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "T is an MST of a weighted undirected graph G, kept as adjacency lists. A new weighted edge (u, v) is added to G. What is the worst-case time to decide whether T is still an MST?",
+"options": [
+"Θ(|E| + |V|)",
+"Θ(|E|·|V|)",
+"Θ(|E| log |V|)",
+"Θ(|V|)"
+],
+"answer": 3,
+"solution": [
+"Find the path from u to v in T (DFS/BFS on a tree: O(V)), and its heaviest edge f.",
+"T stays an MST unless the new edge is lighter than f (then swap them). Total <b>Θ(|V|)</b>."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 41,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-9247",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G is connected, weighted and undirected. I: G has a unique MST if no two edges have the same weight. II: G has a unique MST if every cut of G has a unique lightest crossing edge. Which are true?",
+"options": [
+"Neither",
+"I only",
+"II only",
+"Both"
+],
+"answer": 3,
+"solution": [
+"I: distinct weights ⇒ unique MST — true.",
+"II: if two MSTs differed, some edge of one would cross the cut made by removing it, and the other MST's replacement edge would cross the same cut with equal weight — contradicting a unique lightest edge. True. Answer <b>both</b>."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 47,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2018-6324",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "In this graph, choose x to make the number of minimum-weight spanning trees as large as possible. How many MWSTs are there then? (Figure as an edge list; the 5 vertices are top T, left L, bottom-left B, bottom-right C, right R.)<br><span class=\"pyq-edges\">Edges (weight): T–B 1, T–C 3, T–L 4, L–B 4, B–C 4, T–R x, R–C 5</span>",
+"nat": [
+4,
+4
+],
+"solution": [
+"T–B (1) and T–C (3) are always taken. L joins by T–L or L–B (both 4): 2 ways, since B–C (4) closes a cycle with T–B, T–C.",
+"R joins by T–R (x) or R–C (5). With x = 5 both work: 2 × 2 = <b>4</b> MSTs (x ≠ 5 gives only 2). Brute force over x = 0…11 agrees."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 49,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s1-8657",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G is connected and undirected with positive, distinct edge weights. I: its MST is always unique. II: the shortest path between any two vertices is always unique. Which must be true?",
+"options": [
+"I only",
+"II only",
+"Both",
+"Neither"
+],
+"answer": 0,
+"solution": [
+"I is true: distinct weights give a unique MST.",
+"II is false: with weights 1, 2, 3, path a–b–c (1 + 2) and edge a–c (3) tie at 3. Answer <b>I only</b>."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 37,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-4626",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A complete graph on 4 vertices has 6 edges with weights 1, 2, 3, 4, 5, 6 (placed in some way). What is the largest possible weight of its minimum spanning tree?",
+"nat": [
+7,
+7
+],
+"solution": [
+"Edges 1 and 2 are always in the MST. Edge 3 is excluded only if 1, 2, 3 form a triangle — then the 4th vertex joins by its cheapest edge among 4, 5, 6, i.e. 4: total 1 + 2 + 4 = <b>7</b>.",
+"Otherwise the MST is 1 + 2 + 3 = 6. Trying all 720 placements confirms the maximum 7."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 49,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-4627",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G is simple and undirected with distinct edge weights; e is one edge. I: if e is the lightest edge of some cycle, every MST includes e. II: if e is the heaviest edge of some cycle, every MST excludes e. Which are true?",
+"options": [
+"I only",
+"II only",
+"Both",
+"Neither"
+],
+"answer": 1,
+"solution": [
+"II is the <b>cycle property</b>: true.",
+"I is false: a cycle's lightest edge can still be skipped if a path of even lighter edges joins its ends (e.g. a–b 5 on a big cycle, but a–x 1, x–b 2). Answer <b>II only</b>."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s3-4624",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A connected undirected graph has 100 vertices and 300 edges; its MST weighs 500. If every edge weight is increased by 5, what does the MST weigh?",
+"nat": [
+995,
+995
+],
+"solution": [
+"Adding the same amount to every edge keeps their order, so the same tree stays minimum.",
+"It has 100 − 1 = 99 edges, each 5 heavier: 500 + 99 × 5 = <b>995</b>."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 17,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s2-4619",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "How many distinct minimum spanning trees does this graph have? (Figure given as an edge list; 9 vertices.)<br><span class=\"pyq-edges\">Edges (weight): P–S 1, Q–T 1, R–U 1, S–U 1, W–X 1, P–Q 2, P–R 2, Q–S 2, R–S 2, S–T 2, U–V 2, V–W 2, V–X 2</span>",
+"nat": [
+6,
+6
+],
+"solution": [
+"All five weight-1 edges can be taken (no cycle): they make the pieces {P, S, U, R}, {Q, T}, {W, X} and {V}.",
+"Still needed with weight 2: one edge joining {Q, T} to {P, R, S, U} — P–Q, Q–S or S–T (3 choices; P–R and R–S would close cycles) — the bridge U–V (forced), and one of V–W, V–X (2 choices).",
+"3 × 2 = <b>6</b> MSTs of weight 11 (brute force agrees)."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2012-2902",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G has edge weights greater than 1; G′ is G with every weight squared. T and T′ are minimum spanning trees of G and G′, with weights t and t′. Which is TRUE?",
+"options": [
+"T′ = T with t′ = t²",
+"T′ = T with t′ &lt; t²",
+"T′ ≠ T but t′ = t²",
+"None of the above"
+],
+"answer": 3,
+"solution": [
+"Squaring keeps the order of weights (all &gt; 1), so Kruskal could pick the same edges — but when G has equal weights there can be several MSTs, so T′ need not be the same tree as T.",
+"And t′ = Σw² is &lt; (Σw)² = t² only when T has at least two edges; for a single-edge graph t′ = t². So none of A, B, C holds in every case: <b>None of the above</b> (the official key)."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 29,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-4828",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G has nodes v<sub>1</sub>, …, v<sub>n</sub> (n &gt; 2); v<sub>i</sub> and v<sub>j</sub> are joined exactly when 0 &lt; |i − j| ≤ 2, and edge (v<sub>i</sub>, v<sub>j</sub>) weighs i + j. What is the cost of its MST?",
+"options": [
+"(11n² − 5n)/12",
+"n² − n + 1",
+"6n − 11",
+"2n + 1"
+],
+"answer": 1,
+"solution": [
+"Kruskal: v1–v2 (3), v1–v3 (4); then each v<sub>k</sub> (k ≥ 4) is cheapest joined by v<sub>k−2</sub>–v<sub>k</sub> (2k − 2), cheaper than v<sub>k−1</sub>–v<sub>k</sub> (2k − 1).",
+"Cost = 7 + Σ<sub>k=4..n</sub> (2k − 2) = <b>n² − n + 1</b> (n = 4: 13, n = 10: 91, matching brute force)."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 54,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-4829",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "(Same graph, n = 10.) What is the length of the path from v<sub>5</sub> to v<sub>6</sub> inside the MST?",
+"options": [
+"11",
+"25",
+"31",
+"41"
+],
+"answer": 2,
+"solution": [
+"MST edges: v1–v2, v1–v3, and v<sub>k−2</sub>–v<sub>k</sub> for k ≥ 4. Odd vertices hang on v1 via v3, v5, …; even ones on v2 via v4, v6, ….",
+"Path v5–v3–v1–v2–v4–v6 = 8 + 4 + 3 + 6 + 10 = <b>31</b>."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 55,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2010-4884",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A complete graph on {0, 1, 2, 3, 4} has edge weights W<sub>ij</sub>:<br><pre class=\"pyq-pre\">    0   1   2   3   4\n0   0   1   8   1   4\n1   1   0  12   4   9\n2   8  12   0   7   3\n3   1   4   7   0   2\n4   4   9   3   2   0</pre>What is the minimum weight of a spanning tree in which vertex 0 is a <b>leaf</b>?",
+"options": [
+"7",
+"8",
+"9",
+"10"
+],
+"answer": 3,
+"solution": [
+"Vertex 0 has exactly one tree edge. Build the cheapest tree on {1, 2, 3, 4}: 3–4 (2), 4–2 (3), 1–3 (4) = 9.",
+"Attach 0 by its cheapest edge: 0–1 or 0–3 (1). Total <b>10</b> (brute force over all spanning trees agrees)."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2010-4885",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "(Same weights.) What is the minimum weight of a path from vertex 1 to vertex 2 that uses at most 3 edges?",
+"options": [
+"7",
+"8",
+"9",
+"10"
+],
+"answer": 1,
+"solution": [
+"Direct 1–2 = 12. Two edges: 1–3–2 = 11, 1–4–2 = 12, 1–0–2 = 9.",
+"Three edges: 1–0–4–2 = 1 + 4 + 3 = <b>8</b>, 1–3–4–2 = 4 + 2 + 3 = 9. (1–0–3–4–2 costs only 7 but has 4 edges — not allowed; that is the trap option.)"
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 51,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4618",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which sequence is NOT a possible order of edges added by Kruskal's algorithm?<br><span class=\"pyq-edges\">Edges (weight): b–e 2, a–c 3, e–f 3, b–c 4, f–g 4, a–b 5, c–d 5, e–g 5, b–d 6, c–f 6, d–e 6, d–f 6</span>",
+"options": [
+"(b,e) (e,f) (a,c) (b,c) (f,g) (c,d)",
+"(b,e) (e,f) (a,c) (f,g) (b,c) (c,d)",
+"(b,e) (a,c) (e,f) (b,c) (f,g) (c,d)",
+"(b,e) (e,f) (b,c) (a,c) (f,g) (c,d)"
+],
+"answer": 3,
+"solution": [
+"Weight 2: b–e. Weight 3: a–c and e–f (any order). Weight 4: b–c and f–g (any order). Weight 5: c–d (a–b and e–g close cycles).",
+"Option D adds b–c (4) before a–c (3) — <b>not Kruskal</b>. A, B and C respect the weight order (MST weight 21)."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 38,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-6291",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "G has n vertices and 2n − 2 edges, and its edges can be split into two edge-disjoint spanning trees. Which is NOT necessarily true?",
+"options": [
+"Every pair of vertices has two edge-disjoint paths",
+"The minimum cut has at least two edges",
+"Every set of k vertices induces at most 2k − 2 edges",
+"Every pair of vertices has two vertex-disjoint paths"
+],
+"answer": 3,
+"solution": [
+"A true: each tree gives one path between any pair, and the trees share no edge. B true: cutting one edge leaves the other tree connected. C true: k vertices hold at most k − 1 edges of each tree.",
+"D is not guaranteed: the two paths may pass through a common vertex (a cut vertex can exist). Answer <b>D</b>."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 42,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-7366",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "w is the smallest edge weight in a connected undirected graph and e is one particular edge of weight w. Which is FALSE?",
+"options": [
+"Some MST contains e",
+"If e is not in an MST T, every edge of the cycle formed by adding e to T has weight w",
+"Every MST has an edge of weight w",
+"e is in every MST"
+],
+"answer": 3,
+"solution": [
+"A true: Kruskal can take e first. B true: if e ∉ T, adding e makes a cycle whose other edges are ≥ w but ≤ w (T is minimum), so all equal w. C true: every MST contains some weight-w edge.",
+"D is FALSE: if several edges have weight w (say a triangle of three weight-w edges), some MST leaves e out."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 49,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-7376",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A complete weighted graph on v<sub>1</sub>, …, v<sub>n</sub> gives edge (v<sub>i</sub>, v<sub>j</sub>) the weight 2|i − j|. What is the weight of its MST?",
+"options": [
+"n − 1",
+"2n − 2",
+"nC2",
+"2"
+],
+"answer": 1,
+"solution": [
+"The smallest possible weight is 2 (neighbours i, i+1). The n − 1 edges (v<sub>i</sub>, v<sub>i+1</sub>) form a spanning path using only weight-2 edges.",
+"MST weight = 2(n − 1) = <b>2n − 2</b>."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 11,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-7385",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which sequence can NOT be the order in which Kruskal's algorithm adds edges to the MST of this graph?<br><span class=\"pyq-edges\">Edges (weight): a–b 1, d–f 1, c–d 2, b–f 2, b–c 3, d–e 3, b–d 4, c–e 4, e–f 5, a–c 6, c–f 7</span>",
+"options": [
+"(a–b), (d–f), (b–f), (d–c), (d–e)",
+"(a–b), (d–f), (d–c), (b–f), (d–e)",
+"(d–f), (a–b), (d–c), (b–f), (d–e)",
+"(d–f), (a–b), (b–f), (d–e), (d–c)"
+],
+"answer": 3,
+"solution": [
+"Kruskal must add every weight-1 edge before any weight-2 edge, and so on. Weight 1: a–b, d–f (either order). Weight 2: c–d, b–f (either order). Weight 3: b–c now closes a cycle, so d–e is added.",
+"A, B and C follow that rule. Option D adds d–e (weight 3) before d–c (weight 2) — <b>impossible</b>."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 47,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-4620",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An undirected graph has distinct positive edge weights; s and t are two of its vertices. V is split into X and Y with s ∈ X and t ∈ Y, and e is the lightest edge with one end in X and the other in Y. Edge e must belong to:",
+"options": [
+"the minimum spanning tree of G",
+"the shortest s–t path",
+"every path from s to t",
+"the longest s–t path"
+],
+"answer": 0,
+"solution": [
+"This is the <b>cut property</b>: the lightest edge crossing any cut is in every MST (with distinct weights, the MST).",
+"It need not be on the shortest s–t path, nor on every s–t path (another crossing edge may give a path), nor on a longest path."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 82,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-6306",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "(Same graph, distinct positive weights.) Call an edge's weight its <i>congestion</i>, and a path's congestion the largest congestion on it. Which s–t path always has the minimum possible congestion?",
+"options": [
+"the s–t path in the minimum spanning tree",
+"a weighted shortest s–t path",
+"an Euler walk from s to t",
+"a Hamiltonian path from s to t"
+],
+"answer": 0,
+"solution": [
+"Take the s–t path inside the MST and its heaviest edge f. Removing f splits the tree into two sides; any s–t path must cross that cut, and f is the lightest crossing edge (otherwise a lighter crossing edge would replace f in the MST).",
+"So no path can have a smaller maximum: <b>the path in the MST</b> is a minimum-bottleneck path. A shortest (sum) path can contain one very heavy edge."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 82,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-7426",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An undirected graph on n nodes has the adjacency matrix with 0 on the diagonal and 1 everywhere else. Which is TRUE?",
+"options": [
+"G has no MST",
+"G has a unique MST of cost n − 1",
+"G has many distinct MSTs, each of cost n − 1",
+"G has spanning trees of different costs"
+],
+"answer": 2,
+"solution": [
+"That is the complete graph K<sub>n</sub> with every edge weight 1.",
+"Every spanning tree has n − 1 edges of weight 1, so all of them are minimum — and K<sub>n</sub> has n<sup>n−2</sup> spanning trees (Cayley). So there are <b>many distinct MSTs, each of cost n − 1</b> (for n ≥ 3)."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 6,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-4621",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the weight of a minimum spanning tree of this graph? (Figure given as an edge list.)<br><span class=\"pyq-edges\">Edges (weight): A–B 2, A–D 5, B–C 3, B–D 5, B–E 7, C–G 4, D–E 6, E–G 4, D–F 5, F–G 6</span>",
+"options": [
+"22",
+"23",
+"24",
+"25"
+],
+"answer": 1,
+"solution": [
+"Kruskal, lightest first: A–B 2, B–C 3, C–G 4, E–G 4 (all join new vertices).",
+"Weight 5: A–D joins D ✓, B–D now makes a cycle ✗, D–F joins F ✓. All 7 vertices are connected with 6 edges.",
+"Total 2 + 3 + 4 + 4 + 5 + 5 = <b>23</b>. (The figure is as given by the source; brute force confirms 23.)"
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 68,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2000-7591",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "G is connected and undirected with distinct edge weights; e<sub>max</sub> is the heaviest edge and e<sub>min</sub> the lightest. Which statement is FALSE?",
+"options": [
+"Every MST of G contains e<sub>min</sub>",
+"If e<sub>max</sub> is in an MST, removing it disconnects G",
+"No MST contains e<sub>max</sub>",
+"G has a unique MST"
+],
+"answer": 2,
+"solution": [
+"A: true — e<sub>min</sub> is the lightest edge across any cut it crosses. D: true — distinct weights give a unique MST.",
+"B: true — if e<sub>max</sub> were on a cycle it would be that cycle's heaviest edge and could not be in the MST; so if it is in an MST it is a bridge.",
+"C is FALSE: if e<sub>max</sub> is a bridge (e.g. the only edge to a leaf), every spanning tree, so the MST too, must contain it."
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 41,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-3317",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The vertices are the integer points (x, y) with 1 ≤ x, y ≤ n (n ≥ 2). Two points are adjacent when |x1 − x2| ≤ 1 and |y1 − y2| ≤ 1 (the 8 king-move neighbours); an edge weighs the straight-line distance, so 1 or √2. What are the weights of a minimum and of a maximum spanning tree? (The paper asked for both values.)",
+"options": [
+"n² − 1 and (n² − 2)√2 + 1",
+"n² − 1 and (n² − 1)√2",
+"2n(n − 1) and (n² − 1)√2",
+"n − 1 and n√2"
+],
+"answer": 0,
+"solution": [
+"Minimum: n² vertices need n² − 1 edges; the weight-1 edges alone (the ordinary grid) already connect everything, so the MST weighs <b>n² − 1</b>.",
+"Maximum: use as many √2 diagonals as possible. Diagonals only join points with the same colour (x + y parity), so they form two connected pieces — exactly one weight-1 edge is needed to join them: <b>(n² − 2)√2 + 1</b>.",
+"Brute force for n = 3: 8 and 7√2 + 1 ≈ 10.90."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 53,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-3368",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A complete undirected weighted graph has vertices 0, 1, …, n−1. Which pair correctly describes its minimum spanning tree (a) when edge (u, v) weighs |u − v|, and (b) when it weighs u + v?",
+"options": [
+"(a) the path 0–1–…–(n−1); (b) the star centred at 0",
+"(a) the star centred at 0; (b) the path 0–1–…–(n−1)",
+"Both are the path 0–1–…–(n−1)",
+"Both are the star centred at 0"
+],
+"answer": 0,
+"solution": [
+"Using small edges only: in (a) every edge |u − v| ≥ 1, and the n − 1 edges (i, i+1) all weigh 1 — the path 0–1–2–…–(n−1), total n − 1, the cheapest possible.",
+"In (b) vertex 0 joins every vertex v with weight v, the smallest edge v can have at all. The star centred at 0 costs 1 + 2 + … + (n−1) = n(n−1)/2. (Checked by brute force for n = 5: 4 and 10, each the unique MST.)"
+],
+"src": "gfg:gate-cs-1996",
+"qno": 64,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-a33a5fbf",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which sequence is a correct run of Prim's algorithm on this graph? (Figure as an edge list.)<br><span class=\"pyq-edges\">Edges (weight): a–b 1, d–f 2, c–f 3, g–i 3, a–d 5, a–c 6, b–c 6, c–e 7, g–h 7, f–h 8, h–i 8, d–g 10, e–h 12</span>",
+"options": [
+"(a,b), (d,f), (f,c), (g,i), (d,a), (g,h), (c,e), (f,h)",
+"(c,e), (c,f), (f,d), (d,a), (a,b), (g,h), (h,f), (g,i)",
+"(d,f), (f,c), (d,a), (a,b), (c,e), (f,h), (g,h), (g,i)",
+"(h,g), (g,i), (h,f), (f,c), (f,d), (d,a), (a,b), (c,e)"
+],
+"answer": 2,
+"solution": [
+"Prim keeps one connected tree. C: start at d: d–f 2, f–c 3, d–a 5, a–b 1, c–e 7, f–h 8, h–g 7, g–i 3 — each is the lightest edge leaving the tree. ✓",
+"A jumps to d–f, which is not attached to the tree {a, b} (that is Kruskal-like). B starts with c–e (7) although c–f (3) is lighter. D, after h–g, g–i, h–f, adds f–c (3) although f–d (2) is lighter. Answer <b>C</b> (MST weight 36)."
+],
+"src": "gfg:gate-it-2008-gq",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-3630",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the largest integer m such that every simple connected graph with n vertices and n edges has at least m different spanning trees?",
+"options": [
+"1",
+"2",
+"3",
+"n"
+],
+"answer": 2,
+"solution": [
+"A connected graph with n vertices and n edges is a tree plus one edge: exactly one cycle, of length k ≥ 3 (simple graph).",
+"Removing any one cycle edge gives a spanning tree, so there are exactly k ≥ 3 of them. The worst case is a triangle: <b>3</b>."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 25,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2005-3634",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "e is a maximum-weight edge of a weighted undirected graph G, and some minimum spanning tree contains e. Which is always TRUE?",
+"options": [
+"Some cutset of G has all its edges of maximum weight",
+"Some cycle of G has all its edges of maximum weight",
+"e cannot lie on a cycle",
+"All edges of G have the same weight"
+],
+"answer": 0,
+"solution": [
+"Remove e from that MST: the two sides form a cut, and e must be a lightest edge across it (cut/swap argument).",
+"Every crossing edge is ≥ w(e) and ≤ the maximum weight = w(e). So <b>that cutset has all edges of maximum weight</b>."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 52,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-3442",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "algo",
+"topic": "minimum-spanning-tree",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Prim's algorithm starts at A on this graph. Which sequence of added edges is possible? (Figure as an edge list.)<br><span class=\"pyq-edges\">Edges (weight): E–G 2, C–F 4, F–G 5, A–D 7, A–B 10, C–E 10, A–C 22, D–F 22, C–D 26, B–C 30, B–E 49</span>",
+"options": [
+"(E,G), (C,F), (F,G), (A,D), (A,B), (A,C)",
+"(A,D), (A,B), (A,C), (C,F), (G,E), (F,G)",
+"(A,B), (A,D), (D,F), (F,G), (G,E), (F,C)",
+"(A,D), (A,B), (D,F), (F,C), (F,G), (G,E)"
+],
+"answer": 3,
+"solution": [
+"Prim grows one tree from A, always taking the lightest edge leaving it. From {A}: A–D 7. From {A, D}: A–B 10. From {A, B, D}: A–C 22 and D–F 22 tie.",
+"Taking D–F: then F–C 4, F–G 5, G–E 2 → (A,D), (A,B), (D,F), (F,C), (F,G), (G,E) = option <b>D</b>.",
+"A starts with E–G (not at A); B takes A–C then C–F but must then take F–G 5 before G–E; C takes A–B before A–D."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 57,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

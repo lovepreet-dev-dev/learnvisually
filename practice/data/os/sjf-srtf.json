@@ -1,0 +1,435 @@
+[
+{
+"id": "gatecs-2025-s2-144544",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "P1, P2, P3, P4 arrive at 0, 1, 2 and 8 ms with execution times 10, 13, 6 and 9 ms. With SRTF (no switch cost), what is the average turnaround time (ms)?",
+"options": [
+"22",
+"15",
+"37",
+"19"
+],
+"answer": 3,
+"solution": [
+"P1 0–2, P3 2–8, P1 8–16, P4 16–25, P2 25–38.",
+"TATs: P1 16, P2 37, P3 6, P4 17 → 76/4 = <b>19</b>."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 26,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-14008",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Processes (arrival, burst): A (0, 10), B (2, 6), C (4, 3), D (6, 7). What are the average waiting times under preemptive SRTF and under non-preemptive SJF?",
+"options": [
+"SRTF = 6, NP-SJF = 7",
+"SRTF = 6, NP-SJF = 7.5",
+"SRTF = 7, NP-SJF = 7.5",
+"SRTF = 7, NP-SJF = 8.5"
+],
+"answer": 1,
+"solution": [
+"SRTF: A 0–2, B 2–4, C 4–7, B 7–11, D 11–18, A 18–26 → waits 16, 3, 0, 5 → 24/4 = 6.",
+"NP-SJF: A 0–10, C 10–13, B 13–19, D 19–26 → waits 0, 11, 6, 13 → 30/4 = 7.5."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 38,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s1-3050",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Three processes arrive at time 0 with CPU bursts of 16, 20 and 10 ms. If the scheduler knows the burst lengths in advance, what is the minimum achievable average waiting time (ms, nearest integer) with a <b>non-preemptive</b> scheduler?",
+"options": [
+"12",
+"36",
+"46",
+"10"
+],
+"answer": 0,
+"solution": [
+"Shortest job first is optimal for average waiting time: order 10, 16, 20.",
+"Waits: 0, 10, 26 → total 36 → average <b>12</b>."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 35,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-9250",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Four processes run with preemptive SRTF. If the average waiting time is 1 ms, what is Z?<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>P1</td><td>0</td><td>3</td></tr><tr><td>P2</td><td>1</td><td>1</td></tr><tr><td>P3</td><td>3</td><td>3</td></tr><tr><td>P4</td><td>4</td><td>Z</td></tr></table>",
+"options": [
+"2",
+"3",
+"1",
+"4"
+],
+"answer": 0,
+"solution": [
+"P1 0–1, P2 1–2, P1 2–4 (at t = 3 P1 has 1 left, less than P3's 3). So P1 waits 1, P2 waits 0.",
+"At t = 4, P3 (3) and P4 (Z) remain. If Z &lt; 3: P4 runs first and P3 waits 1 + Z → average (1 + 0 + (1 + Z) + 0)/4 = 1 gives Z = 2.",
+"If Z ≥ 3, P3 goes first and P4 waits 3 → average 5/4 ≠ 1. So Z = <b>2</b> (engine check: Z = 2 → 1.0)."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s1-8636",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Using preemptive shortest remaining time first, what is the average waiting time (ms) across all processes?<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>P1</td><td>0</td><td>7</td></tr><tr><td>P2</td><td>3</td><td>3</td></tr><tr><td>P3</td><td>5</td><td>5</td></tr><tr><td>P4</td><td>6</td><td>2</td></tr></table>",
+"options": [
+"1",
+"2",
+"3",
+"4"
+],
+"answer": 2,
+"solution": [
+"P1 0–3; P2 (3) beats P1 (4 left) → P2 3–6; at 6, P4 (2) beats P1 (4) and P3 (5) → P4 6–8; then P1 8–12, P3 12–17.",
+"Waits: P1 = 12 − 7 = 5, P2 = 0, P3 = 17 − 5 − 5 = 7, P4 = 0 → 12/4 = <b>3</b>."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-7615",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "CPU-bound processes with unequal burst lengths are all submitted at the same time. Which algorithm minimises the average waiting time in the ready queue?",
+"options": [
+"Shortest remaining time first",
+"Round robin with a quantum smaller than the shortest burst",
+"Uniform random",
+"Highest priority first, with priority proportional to burst length"
+],
+"answer": 0,
+"solution": [
+"With all processes present at once, SRTF behaves exactly like SJF — shortest first — which is provably optimal for average waiting time.",
+"Small-quantum RR makes everyone wait for everyone; priority proportional to burst length runs the <i>longest</i> first, the worst choice."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s2-7617",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Preemptive shortest remaining time first is used. What is the average turnaround time (ms)?<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>P1</td><td>0</td><td>10</td></tr><tr><td>P2</td><td>3</td><td>6</td></tr><tr><td>P3</td><td>7</td><td>1</td></tr><tr><td>P4</td><td>8</td><td>3</td></tr></table>",
+"options": [
+"8.25",
+"10.25",
+"6.35",
+"4.25"
+],
+"answer": 0,
+"solution": [
+"P1 runs 0–10 (always has least left), P3 10–11, P4 11–14, P2 14–20.",
+"TATs: 10, 17, 4, 6 → 33/4 = <b>8.25</b>."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 57,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-7407",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Using shortest remaining time first, what is the average turnaround time (ms)?<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>A</td><td>0</td><td>6</td></tr><tr><td>B</td><td>3</td><td>2</td></tr><tr><td>C</td><td>5</td><td>4</td></tr><tr><td>D</td><td>7</td><td>6</td></tr><tr><td>E</td><td>10</td><td>3</td></tr></table>",
+"options": [
+"7.2",
+"8",
+"7",
+"7.5"
+],
+"answer": 0,
+"solution": [
+"A 0–3, B 3–5, A 5–8, C 8–12, E 12–15, D 15–21.",
+"TATs: A 8, B 2, C 7, D 14, E 5 → 36/5 = <b>7.2</b>."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 59,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s3-7420",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An OS uses preemptive shortest remaining time first. What is the average waiting time (ms)?<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>P1</td><td>0</td><td>12</td></tr><tr><td>P2</td><td>2</td><td>4</td></tr><tr><td>P3</td><td>3</td><td>6</td></tr><tr><td>P4</td><td>8</td><td>5</td></tr></table>",
+"options": [
+"4.5",
+"5.0",
+"5.5",
+"6.5"
+],
+"answer": 2,
+"solution": [
+"P1 0–2, P2 2–6, P3 6–12, P4 12–17, P1 17–27.",
+"Waits: P1 15, P2 0, P3 3, P4 4 → 22/4 = <b>5.5</b>."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 104,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-4814",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Preemptive SJF is used, and scheduling happens only when a process arrives or finishes. What is the average waiting time?<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>P0</td><td>0</td><td>9</td></tr><tr><td>P1</td><td>1</td><td>4</td></tr><tr><td>P2</td><td>2</td><td>9</td></tr></table>",
+"options": [
+"5.0 ms",
+"4.33 ms",
+"6.33 ms",
+"7.33 ms"
+],
+"answer": 0,
+"solution": [
+"P0 0–1, P1 (shorter) 1–5, then P0 (8 left) 5–13, P2 13–22.",
+"Waits: P0 = 13 − 9 = 4, P1 = 0, P2 = 22 − 2 − 9 = 11 → 15/3 = <b>5.0 ms</b>."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 35,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-7369",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An OS uses shortest remaining time first. What is the total waiting time of P2?<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>P1</td><td>0</td><td>20</td></tr><tr><td>P2</td><td>15</td><td>25</td></tr><tr><td>P3</td><td>30</td><td>10</td></tr><tr><td>P4</td><td>45</td><td>15</td></tr></table>",
+"options": [
+"5",
+"15",
+"40",
+"55"
+],
+"answer": 1,
+"solution": [
+"P1 runs 0–20 (only 5 left when P2 comes). P2 runs 20–30; at 30 P3 (10) beats P2 (15 left) → P3 30–40; P2 40–55 (at 45 P4 needs 15, P2 has 10 left).",
+"P2: completion 55 − arrival 15 − burst 25 = <b>15</b>."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 85,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-7374",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Three CPU-bound processes need 10, 20 and 30 time units and arrive at times 0, 2 and 6. With shortest remaining time first, how many context switches are needed, not counting the ones at time 0 and at the very end?",
+"options": [
+"1",
+"2",
+"3",
+"4"
+],
+"answer": 1,
+"solution": [
+"At t = 2 the newcomer needs 20 but the running one has only 8 left; at t = 6 the newcomer needs 30 against 4 left — no preemption.",
+"Schedule: P1 0–10, P2 10–30, P3 30–60. Switches at 10 and 30 → <b>2</b>."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 6,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-7393",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Processes with ids 0, 1, 2 have CPU bursts 2, 4 and 8 and all arrive at time 0. Scheduling is Longest Remaining Time First (LRTF); ties go to the lower id. What is the average turnaround time?",
+"options": [
+"13 units",
+"14 units",
+"15 units",
+"16 units"
+],
+"answer": 0,
+"solution": [
+"P2 runs until it is level with P1 (t = 4, both 4 left), then they alternate until all three are level at 2 left (t = 8), then they take turns unit by unit.",
+"They finish at 12, 13, 14 → average (12 + 13 + 14)/3 = <b>13</b>."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 64,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-7469",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "With preemptive shortest remaining processing time first (SRPT), what is the average turnaround time (ms)?<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>P1</td><td>0</td><td>5</td></tr><tr><td>P2</td><td>1</td><td>3</td></tr><tr><td>P3</td><td>2</td><td>3</td></tr><tr><td>P4</td><td>4</td><td>1</td></tr></table>",
+"options": [
+"5.50",
+"5.75",
+"6.00",
+"6.25"
+],
+"answer": 0,
+"solution": [
+"P1 0–1, P2 1–4, P4 4–5, P3 5–8, P1 8–12.",
+"TATs: P1 12, P2 3, P3 6, P4 1 → 22/4 = <b>5.50</b>."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 46,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-7577",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "n tasks with known run times r<sub>1</sub> … r<sub>n</sub> run on one processor. Which scheduling algorithm gives the maximum throughput (the most jobs finished early on)?",
+"options": [
+"Round robin",
+"Shortest job first",
+"Highest response ratio next",
+"First come first served"
+],
+"answer": 1,
+"solution": [
+"Running the shortest jobs first finishes the largest number of jobs in any given amount of time.",
+"SJF also gives the minimum average completion and waiting time, which is why it is the answer here."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-7618",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "os",
+"topic": "sjf-srtf",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Job J<sub>i</sub> has execution time t<sub>i</sub> and a non-negative weight w<sub>i</sub>. The weighted mean completion time is Σ w<sub>i</sub>T<sub>i</sub> / Σ w<sub>i</sub>, where T<sub>i</sub> is J<sub>i</sub>'s completion time. On one processor, in what order should jobs run to minimise it?",
+"options": [
+"Non-decreasing order of t<sub>i</sub>",
+"Non-increasing order of w<sub>i</sub>",
+"Non-increasing order of w<sub>i</sub>t<sub>i</sub>",
+"Non-increasing order of w<sub>i</sub>/t<sub>i</sub>"
+],
+"answer": 3,
+"solution": [
+"Swap two neighbouring jobs a then b: the sum changes by w<sub>b</sub>t<sub>a</sub> − w<sub>a</sub>t<sub>b</sub>. Putting a first is better exactly when w<sub>a</sub>/t<sub>a</sub> ≥ w<sub>b</sub>/t<sub>b</sub>.",
+"So run jobs in non-increasing order of w/t (weighted SJF). With equal weights it becomes plain SJF."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 26,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

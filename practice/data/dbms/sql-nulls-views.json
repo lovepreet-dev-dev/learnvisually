@@ -1,0 +1,57 @@
+[
+{
+"id": "gatecs-2000-5151",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "dbms",
+"topic": "sql-nulls-views",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "SQL treats comparisons with NULL as UNKNOWN. Suppose instead that every comparison with NULL is treated as FALSE. Which pair of conditions is then <b>not</b> equivalent?",
+"options": [
+"x = 5 and NOT(NOT(x = 5))",
+"x = 5 and (x &gt; 4 AND x &lt; 6), where x is an integer",
+"x ≠ 5 and NOT(x = 5)",
+"None of the above"
+],
+"answer": 2,
+"solution": [
+"Only the NULL case can differ. With x = NULL and every comparison FALSE:",
+"(A) x = 5 is FALSE; NOT(NOT(FALSE)) is FALSE — same. (B) both sides FALSE — same; for integers they also agree otherwise.",
+"(C) x ≠ 5 is FALSE, but NOT(x = 5) = NOT FALSE = TRUE — <b>different</b>. (In real three-valued SQL both would be UNKNOWN; the lab preset 'GATE 2000 idea' shows that.)"
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 49,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-7771",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "sql-nulls-views",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Table T1(roll_no, marks) has rows (1, 10), (2, 20), (3, 30), (4, NULL). These statements run successfully:<br><code>UPDATE T1 SET marks = marks + 5;<br>SELECT AVG(marks) FROM T1;</code><br>What does the SELECT output?",
+"options": [
+"18.75",
+"20",
+"25",
+"NULL"
+],
+"answer": 2,
+"solution": [
+"After the update: 15, 25, 35 and NULL (NULL + 5 is still NULL).",
+"AVG skips the NULL: (15 + 25 + 35) / 3 = 75 / 3 = <b>25</b>. Dividing by 4 rows (18.75) is the trap. (Lab preset 1.)"
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 76,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

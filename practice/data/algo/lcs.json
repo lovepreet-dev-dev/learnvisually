@@ -1,0 +1,85 @@
+[
+{
+"id": "gatecs-2014-s2-3464",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "algo",
+"topic": "lcs",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A = \"qpqrr\" and B = \"pqprqrp\". Let x be the length of a longest common subsequence (not necessarily contiguous) of A and B, and y the number of distinct such longest common subsequences. What is x + 10y?",
+"options": [
+"33",
+"23",
+"43",
+"34"
+],
+"answer": 3,
+"solution": [
+"Fill the 6 × 8 LCS table: the corner value is x = <b>4</b>.",
+"Tracing every optimal path and collecting the distinct strings gives qpqr, qprr and pqrr: y = <b>3</b>.",
+"x + 10y = 4 + 30 = <b>34</b>. (Load this example in the lab — it lists all LCSs.)"
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 5,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4982",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "algo",
+"topic": "lcs",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "(Same l(i, j) as above.) The values are stored in a table L[0..m, 0..n] with L[i, j] = l(i, j). Which statement about filling it by dynamic programming is TRUE?",
+"options": [
+"All entries of L must be initialised to 0 for the values to come out right",
+"The entries may be computed in row-major order or in column-major order",
+"The entries can be computed neither in row-major nor in column-major order",
+"L[p, q] must be computed before L[r, s] whenever p &lt; r or q &lt; s"
+],
+"answer": 1,
+"solution": [
+"L[i, j] reads only L[i−1, j−1], L[i−1, j] and L[i, j−1] — the cell above, to the left and diagonally up-left.",
+"Row by row (left to right) and column by column (top to bottom) both finish those three cells first, so <b>both orders work</b> (option B).",
+"A is false (only row 0 and column 0 need 0). D is too strong: L[1, 5] need not come before L[2, 1]."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 54,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-a36def2e",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "algo",
+"topic": "lcs",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "X[0..m−1] and Y[0..n−1] are two sequences; l(i, j) is the length of an LCS of the first i symbols of X and the first j symbols of Y. l(i, j) = 0 if i = 0 or j = 0; l(i, j) = expr1 if i, j &gt; 0 and X[i−1] = Y[j−1]; l(i, j) = expr2 if i, j &gt; 0 and X[i−1] ≠ Y[j−1]. Which is correct?",
+"options": [
+"expr1 ≡ l(i−1, j) + 1",
+"expr1 ≡ l(i, j−1)",
+"expr2 ≡ max(l(i−1, j), l(i, j−1))",
+"expr2 ≡ max(l(i−1, j−1), l(i, j))"
+],
+"answer": 2,
+"solution": [
+"If the last symbols match, both can end the LCS together: expr1 = l(i−1, j−1) + 1 — neither A nor B says that.",
+"If they differ, at least one of the two last symbols is not in the LCS: drop the last symbol of X or of Y and take the better — <b>expr2 = max(l(i−1, j), l(i, j−1))</b> (option C).",
+"Option D uses l(i, j) itself, which is circular."
+],
+"src": "gfg:gate-cs-2009-gq",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

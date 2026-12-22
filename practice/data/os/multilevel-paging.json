@@ -1,0 +1,244 @@
+[
+{
+"id": "gatecs-2024-s2-13987",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A 32-bit system has 4 KB pages and 4-byte entries, with a 2-level page table (an outer directory and inner tables). The directory page is allocated at process creation; an inner-table page is allocated only when it holds at least one valid entry. A process touches 2000 different pages and none are swapped out. Let X be the minimum and Y the maximum possible number of page-table pages over both levels. What is X + Y?",
+"options": [
+"1028",
+"1024",
+"512",
+"1048"
+],
+"answer": 0,
+"solution": [
+"An inner page has 1024 entries. Fewest: the 2000 pages packed together need 2 inner pages → X = 1 + 2 = 3.",
+"Most: pages spread so each sits in a different inner table — but there are only 1024 inner tables → Y = 1 + 1024 = 1025.",
+"X + Y = <b>1028</b>."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 18,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2023-12066",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A computer has 57-bit virtual addresses and multi-level tree-structured page tables with L levels. Pages are 4 KB and every entry is 8 bytes. What is L?",
+"options": [
+"4",
+"5",
+"6",
+"7"
+],
+"answer": 1,
+"solution": [
+"Offset = 12 bits. A table that fits in one page has 4096 / 8 = 512 entries → 9 bits per level.",
+"57 − 12 = 45 bits → 45 / 9 = <b>5</b> levels (as in Intel's 5-level paging)."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 56,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-10390",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Which statement is FALSE?",
+"options": [
+"The TLB searches all its valid entries in parallel (associatively) using the page number of the virtual address.",
+"If a virtual address hits in the TLB but the word misses in the cache, the word is always in main memory.",
+"With an inverted page table, memory access time is the same for every virtual address.",
+"With hashed page tables, if two virtual addresses V1 and V2 hash to the same value, their access times will not be the same."
+],
+"answer": 2,
+"solution": [
+"An inverted page table is searched (usually through a hash with chains), so the time depends on where the matching entry is found — it is not the same for all addresses. C is false.",
+"B is true: a TLB hit means the page is resident, so the word is in RAM. D is true: the second one in a chain needs extra probes."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 38,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s2-9915",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A three-level page table translates a 39-bit virtual address split as level-1 index 9 bits | level-2 index 9 bits | level-3 index 9 bits | page offset 12 bits. Pages are 4 KB and entries at every level are 8 bytes. A process uses 2 GB of virtual memory, mapped to 2 GB of physical memory. What is the minimum memory (in KB) needed for its page tables across all levels?",
+"options": [
+"4108",
+"1027",
+"3081",
+"4698"
+],
+"answer": 0,
+"solution": [
+"Each table has 2<sup>9</sup> × 8 B = 4 KB = one page. 2 GB / 4 KB = 2<sup>19</sup> pages.",
+"Level 3: 2<sup>19</sup> / 512 = 1024 tables. Level 2: 1024 / 512 = 2 tables. Level 1: 1 table. Total 1027 pages × 4 KB = <b>4108 KB</b>."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 58,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2013-4708",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A computer has 46-bit virtual and 32-bit physical addresses and a three-level page table. The first-level table occupies exactly one page; each entry of a level points to one page of the next level's table; the page-table entry is 32 bits. (It also has a 1 MB, 16-way, virtually-indexed physically-tagged cache with 64-byte blocks.) What is the page size?",
+"options": [
+"2 KB",
+"4 KB",
+"8 KB",
+"16 KB"
+],
+"answer": 2,
+"solution": [
+"Let the page be 2<sup>k</sup> bytes. Every table level fits in one page, so it has 2<sup>k</sup> / 4 = 2<sup>k−2</sup> entries and uses k − 2 address bits.",
+"46 = k + 3(k − 2) → 4k = 52 → k = 13 → <b>8 KB</b>. (The cache details are for a companion question.)"
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 52,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-3734",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A multilevel page table is preferred to a single-level one because",
+"options": [
+"it reduces the time to read or write a memory location",
+"it reduces the page-table size needed for a process's virtual address space",
+"the TLB requires it",
+"it reduces page faults in page replacement"
+],
+"answer": 1,
+"solution": [
+"Inner tables are created only for parts of the address space actually used, so a sparse address space needs far less table memory. Access time actually gets worse (more levels to walk)."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 34,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-3735",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "36-bit physical and 32-bit virtual addresses, 4 KB page frames, 4-byte entries, three-level page table. Bits 30–31 index level 1, bits 21–29 level 2, bits 12–20 level 3, bits 0–11 are the offset. How many bits are needed in an entry of the level-1, level-2 and level-3 tables to address the next-level table (or the page frame)?",
+"options": [
+"20, 20 and 20",
+"24, 24 and 24",
+"24, 24 and 20",
+"25, 25 and 24"
+],
+"answer": 3,
+"solution": [
+"A level-2 or level-3 table has 2<sup>9</sup> entries × 4 B = 2 KB, so tables can start on any 2 KB boundary of the 2<sup>36</sup>-byte memory → 36 − 11 = 25 bits for level-1 and level-2 entries.",
+"A level-3 entry points to a 4 KB frame → 36 − 12 = 24 bits."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 67,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-3748",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "With 32-bit virtual addresses and 1 KB pages, one-level page tables are not practical because of",
+"options": [
+"a lot of internal fragmentation",
+"a lot of external fragmentation",
+"the large memory overhead of the page tables",
+"the large computation overhead of translation"
+],
+"answer": 2,
+"solution": [
+"2<sup>32</sup> / 2<sup>10</sup> = 2<sup>22</sup> pages → 4 M entries per process (16 MB at 4 bytes each), even for a tiny program. That table size is the problem."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 26,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-3751",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "os",
+"topic": "multilevel-paging",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A processor uses 2-level page tables kept in main memory. Virtual and physical addresses are 32 bits, byte-addressable. The top 10 bits of a virtual address index the first-level table, the next 10 bits the second-level table, and the low 12 bits are the page offset. Entries at both levels are 4 bytes. A TLB (hit rate 96%) caches virtual → physical page numbers; a physically addressed cache has a 90% hit rate. Main memory takes 10 ns, the cache 1 ns, the TLB 1 ns. A process has only these pages: two contiguous code pages from virtual address 0x00000000, two contiguous data pages from 0x00400000, and one stack page at 0xFFFFF000. How much memory do its page tables need?",
+"options": [
+"8 KB",
+"12 KB",
+"16 KB",
+"20 KB"
+],
+"answer": 2,
+"solution": [
+"Every table has 2<sup>10</sup> × 4 B = 4 KB. The top 10 bits of the addresses are 0x000 (code), 0x001 (data) and 0x3FF (stack) → 3 second-level tables.",
+"1 first-level + 3 second-level = 4 tables × 4 KB = <b>16 KB</b>."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 79,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

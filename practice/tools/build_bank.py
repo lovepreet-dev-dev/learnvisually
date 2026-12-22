@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Build the practice question bank (practice/data/<subject>/<topic>.json) from the PYQs already on the site.
+
+Inputs (all inside this repo, plus the private GfG pool for metadata only):
+  - cs/data/pyq/<subject>/<slug>.js        GATE PYQ banks (reworded, solved, checked)
+  - inline <script class="pyq-data"> blocks in cs/<subject>/<slug>.html — only real exam items
+    (GATE / UGC NET / ISRO); the "Practice" items stay on the topic pages and never enter the bank.
+  - POOL (optional, private): ~/.claude/scheduled-tasks/learnvisually-cs-pages/pyq/raw/<quiz>.json
+    used only to find the paper's question number → marks. No pool text is copied.
+
+Marks rules (from the paper's question number):
+  GA first (GATE 2016+): Q1–5 = 1, Q6–10 = 2 (GA), Q11–35 = 1, Q36–65 = 2.
+  GA last (GATE 2010–2013): Q1–25 = 1, Q26–55 = 2, Q56–60 = 1, Q61–65 = 2 (GA).
+They are used only for papers whose numbering checks out (all GA questions sit in the GA block, numbers unique);
+otherwise "marks": null and the question is listed in practice/tools/marks-unknown.txt.
+
+Run from the repo root:  python3 practice/tools/build_bank.py [POOL_DIR]
+"""
+import glob, html, json, os, re, sys, hashlib, collections
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+POOL = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
+    "~/.claude/scheduled-tasks/learnvisually-cs-pages/pyq")
+OUT = os.path.join(ROOT, "practice", "data")
+
+# Papers whose GfG question numbers were checked to follow the paper (GA in Q1–10, no duplicate numbers).
+NUMBERED_PAPERS = {
+    "gate-cs-2016-set-1-gq", "gate-cs-2017-set-1-gq", "gate-cs-2017-set-2-gq", "gate-cs-2018", "gate-cs-2019",
+    "gate-cs-2020", "gate-cs-2021-set-1-2", "gate-cs-2021-set-2-2", "gate-cs-2022-23", "gate-cse-2023-6",
+    "gate-cs-2025-set-1", "gate-cs-2025-set-2",
+}
+GA_LAST_PAPERS = {"gate-cs-2010-gq", "gate-cs-2011-gq", "gate-2012-gq", "gate-cs-2013-gq"}
+
+
+def strip(s):
+    s = re.sub(r"<[^>]+>", " ", s or "")
+    s = html.unescape(s)
+    return re.sub(r"\s+", " ", s).strip().lower()
+
+
+def tokens(s):
+    return set(re.findall(r"[a-z]{3,}|\d+(?:\.\d+)?", strip(s)))
+
+
+def qno_marks(title, ga_last=False):
+    m = re.search(r"Question\s*(\d+)", title.replace("\xa0", " "))
+    if not m:
+        return None, None
+    n = int(m.group(1))
+    if ga_last:
+        return n, (1 if n <= 25 or 56 <= n <= 60 else 2 if n <= 65 else None)
+    if 1 <= n <= 5 or 11 <= n <= 35:
+        return n, 1
+    if 6 <= n <= 10 or 36 <= n <= 65:
+        return n, 2
+    return n, None
+
+
+def load_pool():
+    pool = {}
+    for f in glob.glob(os.path.join(POOL, "raw", "*.json")):
+        slug = os.path.basename(f)[:-5]
+        try:
+            d = json.load(open(f))
+        except Exception:
+            continue
+        rows = []
+        nums = collections.Counter()
+        for q in d.get("questions", []):
+            n, mk = qno_marks(q.get("title", ""), slug in GA_LAST_PAPERS)
+            nums[n] += 1
+            opts = q.get("opts") or []
+            text = q.get("q", "") + " " + " ".join(o.get("html", "") for o in opts if isinstance(o, dict))
+            m2 = re.search(r"\b([12])-mark", q.get("title", ""))
+            rows.append({"id": str(q.get("id")), "title": q.get("title", ""), "n": n, "marks": mk,
+                         "tmarks": int(m2.group(1)) if m2 else None, "tok": tokens(text)})
+        for r in rows:  # duplicate numbers → not trustworthy
+            if slug not in NUMBERED_PAPERS | GA_LAST_PAPERS or nums[r["n"]] > 1:
+                r["marks"] = None
+            if r["tmarks"]:  # the title itself states the marks (GATE 2026 quizzes)
+                r["marks"] = r["tmarks"]
+        pool[slug] = rows
+    return pool
+
+
+def match(item, rows):
+    t = tokens(item["q"] + " " + " ".join(map(str, item.get("options", []))))
+    best, second, br = 0, 0, None
+    for r in rows:
+        if not r["tok"]:
+            continue
+        j = len(t & r["tok"]) / max(1, len(t | r["tok"]))
+        if j > best:
+            best, second, br = j, best, r
+        elif j > second:
+            second = j
+    if br and best >= 0.12 and best - second >= 0.03:
+        return br, best
+    return None, best
+
+
+def kind(item):
+    if "nat" in item:
+        return "NAT"
+    return "MSQ" if isinstance(item.get("answer"), list) else "MCQ"
+
+
+def neg(k, marks):
+    if k != "MCQ" or marks is None:
+        return 0 if k != "MCQ" else None
+    return round(marks / 3, 4)
+
+
+def exam_of(item):
+    e = (item.get("exam") or "").upper()
+    if e.startswith("GATE IT") or (item.get("label") or "").upper().startswith("GATE IT"):
+        return "GATE IT"
+    if e.startswith("GATE"):
+        return "GATE CS"
+    if "NET" in e:
+        return "UGC NET"
+    if "ISRO" in e:
+        return "ISRO"
+    return None
+
+
+def parse_set(label):
+    m = re.search(r"Set\s*(\d)", label or "")
+    return int(m.group(1)) if m else None
+
+
+def main():
+    pool = load_pool()
+    banks = collections.defaultdict(list)
+    unknown, unmatched = [], []
+    seen = set()
+
+    def add(subject, topic, item, origin):
+        ex = exam_of(item)
+        if not ex:
+            return
+        key = strip(item["q"])[:160]
+        if (subject, topic, key) in seen:
+            return
+        seen.add((subject, topic, key))
+        k = kind(item)
+        src = item.get("src", origin)
+        marks, poolid, n = None, None, None
+        if src.startswith("gfg:"):
+            r, score = match(item, pool.get(src[4:], []))
+            if r:
+                marks, poolid, n = r["marks"], r["id"], r["n"]
+            else:
+                unmatched.append(f"{subject}/{topic} {item.get('label')} score={score:.2f} {strip(item['q'])[:70]}")
+        year = item.get("year")
+        if not year:
+            m = re.search(r"(19|20)\d\d", item.get("label", ""))
+            year = int(m.group(0)) if m else None
+        st = parse_set(item.get("label"))
+        base = re.sub(r"[^a-z]", "", ex.lower())
+        if poolid:
+            qid = f"{base}-{year}{'-s%d' % st if st else ''}-{poolid}"
+        else:
+            qid = f"{base}-{year or 'x'}-{hashlib.sha1(key.encode()).hexdigest()[:8]}"
+        rec = {"id": qid, "exam": ex, "label": item.get("label") or ex, "year": year, "set": st,
+               "subject": subject, "topic": topic, "type": k, "marks": marks, "negative": neg(k, marks),
+               "q": item["q"]}
+        if k == "NAT":
+            rec["nat"] = item["nat"]
+        else:
+            rec["options"] = item["options"]
+            rec["answer"] = item["answer"]
+        rec["solution"] = item.get("solution", [])
+        rec["src"] = src
+        if n:
+            rec["qno"] = n
+        rec["verified"] = item.get("verified") or ("solved and checked when the topic page was built ("
+                                                   + ("GATE key via GfG quiz" if src.startswith("gfg:") else "notes") + ")")
+        if marks is None and ex.startswith("GATE"):
+            unknown.append(f"{qid} {rec['label']} {subject}/{topic}")
+        banks[(subject, topic)].append(rec)
+
+    for f in sorted(glob.glob(os.path.join(ROOT, "cs", "data", "pyq", "*", "*.js"))):
+        subject = os.path.basename(os.path.dirname(f))
+        topic = os.path.basename(f)[:-3]
+        m = re.search(r"\]\s*=\s*(\[.*\])\s*;?\s*$", open(f).read(), re.S)
+        for it in json.loads(m.group(1)):
+            add(subject, topic, it, "site-bank")
+    for f in sorted(glob.glob(os.path.join(ROOT, "cs", "*", "*.html"))):
+        subject = os.path.basename(os.path.dirname(f))
+        topic = os.path.basename(f)[:-5]
+        if topic == "index":
+            continue
+        for b in re.findall(r'<script type="application/json" class="pyq-data">(.*?)</script>', open(f).read(), re.S):
+            for it in json.loads(b).get("questions", []):
+                if isinstance(it, dict) and it.get("exam") != "Practice":
+                    add(subject, topic, it, "note:" + subject + "/" + topic)
+
+    index = []
+    for (subject, topic), recs in sorted(banks.items()):
+        recs.sort(key=lambda r: (r["exam"], -(r["year"] or 0), r["id"]))
+        os.makedirs(os.path.join(OUT, subject), exist_ok=True)
+        with open(os.path.join(OUT, subject, topic + ".json"), "w") as fh:
+            json.dump(recs, fh, ensure_ascii=False, indent=0)
+        index.append({"subject": subject, "topic": topic, "count": len(recs),
+                      "gate": sum(r["exam"].startswith("GATE") for r in recs),
+                      "marks1": sum(r["marks"] == 1 for r in recs), "marks2": sum(r["marks"] == 2 for r in recs)})
+    with open(os.path.join(OUT, "index.json"), "w") as fh:
+        json.dump(index, fh, indent=1)
+    with open(os.path.join(ROOT, "practice", "tools", "marks-unknown.txt"), "w") as fh:
+        fh.write("# GATE questions whose marks could not be read from the paper (marks: null)\n" + "\n".join(unknown) + "\n")
+    with open(os.path.join(ROOT, "practice", "tools", "pool-unmatched.txt"), "w") as fh:
+        fh.write("# bank items not matched to a pool row (no qno/marks)\n" + "\n".join(unmatched) + "\n")
+    tot = sum(i["count"] for i in index)
+    print(f"{len(index)} topics, {tot} questions; marks known {sum(i['marks1']+i['marks2'] for i in index)}; "
+          f"marks unknown (GATE) {len(unknown)}; unmatched {len(unmatched)}")
+
+
+if __name__ == "__main__":
+    main()

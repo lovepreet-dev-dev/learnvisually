@@ -1,0 +1,276 @@
+[
+{
+"id": "gatecs-2026-s1-212033",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which statements about normalisation are true? (Select all that apply.)",
+"options": [
+"A dependency-preserving 3NF decomposition of a relation can always be obtained",
+"A dependency-preserving 1NF decomposition of a relation can always be obtained",
+"A dependency-preserving BCNF decomposition of a relation cannot always be obtained",
+"A dependency-preserving 2NF decomposition of a relation cannot always be obtained"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"3NF synthesis always preserves dependencies (A). 1NF needs no split at all (B).",
+"BCNF sometimes forces a dependency to be lost (C). Since a preserving 3NF decomposition is also 2NF, a preserving 2NF one always exists — (D) is false."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s1-144488",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "team(name, city, owner) has name → city and name → owner. It is split into t1(name, city) and t2(name, owner). Which statements are true? (Select all that apply.)",
+"options": [
+"team is NOT in BCNF",
+"t1 and t2 are in BCNF",
+"The decomposition is a lossless join",
+"team is NOT in 3NF"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"name is the key of team, so team is already in BCNF (and 3NF): A and D are false.",
+"t1, t2 have two attributes each: BCNF. They share name, a key of both: lossless (lab preset)."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 47,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-5057",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which statement about the relational model is true?",
+"options": [
+"A relation with only two attributes is always in BCNF",
+"If all attributes of a relation are prime, the relation is in BCNF",
+"Every relation has at least one non-prime attribute",
+"BCNF decompositions always preserve functional dependencies"
+],
+"answer": 0,
+"solution": [
+"With two attributes, every non-trivial FD has a single attribute that determines the whole relation — a key. BCNF.",
+"(B) fails for R(A, B, C) with AB → C, C → A (all prime, not BCNF). (C) fails for that same relation. (D) is false in general."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s1-5238",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "R(P, Q, S, T, X, Y, Z, W) has PQ → X, P → YX, Q → Y, Y → ZW. D1 = (P, Q, S, T), (P, T, X), (Q, Y), (Y, Z, W). D2 = (P, Q, S), (T, X), (Q, Y), (Y, Z, W). Which is correct?",
+"options": [
+"D1 is lossless, D2 is lossy",
+"D1 is lossy, D2 is lossless",
+"Both are lossless",
+"Both are lossy"
+],
+"answer": 0,
+"solution": [
+"D1: PQST and QY share Q, and Q → Y, so their join is lossless (PQSTY). Adding YZW: they share Y and Y → ZW. Adding PTX: they share P, T and P → X. Every step joins on a key of one side, so the chase reaches an all-a row: lossless.",
+"D2: TX shares only T with the rest, and T determines nothing, so X can never be recovered for a PQS row: lossy (lab presets D1 and D2)."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 43,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-9242",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "X(P, Q, R, S) has F = { QR → S, R → P, S → Q } and is not in BCNF. It is split into Y(P, R) and Z(Q, R, S). I: both Y and Z are in BCNF. II: the decomposition is dependency preserving and lossless. Which is correct?",
+"options": [
+"I only",
+"Neither I nor II",
+"Both I and II",
+"II only"
+],
+"answer": 3,
+"solution": [
+"Y ∩ Z = R and R → P (a key of Y): lossless. R → P in Y, QR → S and S → Q in Z: preserved. So II is true.",
+"In Z the keys are QR and RS, and S → Q has a non-key left side: Z is not BCNF. I is false (lab preset)."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 41,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-5063",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement about normal forms is <b>false</b>?",
+"options": [
+"BCNF is stricter than 3NF",
+"A lossless, dependency-preserving decomposition into 3NF is always possible",
+"A lossless, dependency-preserving decomposition into BCNF is always possible",
+"Any relation with two attributes is in BCNF"
+],
+"answer": 2,
+"solution": [
+"BCNF can force you to give up a dependency (e.g. AB → C, C → A), so (C) is false. The others are standard facts."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 29,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2002-5070",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R with FD set F is decomposed into BCNF. The redundancy (arising from functional dependencies) in the resulting relations is:",
+"options": [
+"zero",
+"more than zero but less than in an equivalent 3NF decomposition",
+"proportional to the size of F⁺",
+"indeterminate"
+],
+"answer": 0,
+"solution": [
+"In BCNF every determinant is a superkey, so no FD can force a value to be repeated: FD-based redundancy is zero (MVD redundancy is a 4NF matter)."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-5074",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(A, B, C, D) has FDs A → B and C → D. Decomposing R into R1(A, B) and R2(C, D) is:",
+"options": [
+"dependency preserving and lossless join",
+"lossless join but not dependency preserving",
+"dependency preserving but not lossless join",
+"neither dependency preserving nor lossless join"
+],
+"answer": 2,
+"solution": [
+"Each FD lies inside one piece, so both are preserved.",
+"R1 and R2 share no attribute, so their join is a cross product — extra rows: not lossless (lab preset 'GATE 2001')."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 23,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-5077",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(A, B, C, D). For which FD set does R have <b>no</b> lossless, dependency-preserving BCNF decomposition?",
+"options": [
+"A → B, B → CD",
+"A → B, B → C, C → D",
+"AB → C, C → AD",
+"A → BCD"
+],
+"answer": 2,
+"solution": [
+"(D) R is already BCNF. (A) split into AB, BCD; (B) into AB, BC, CD — both lossless, preserving and BCNF.",
+"(C): keys AB and BC; C → AD breaks BCNF. Splitting it off as (C, A, D) leaves (B, C), and then A, B, C are never in one table, so AB → C is lost. Every BCNF decomposition loses it."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 48,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-8271",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(A, B, C, D) has A → B, B → C, C → D, D → B. Decomposing R into (A, B), (B, C), (B, D):",
+"options": [
+"is lossless and dependency preserving",
+"is lossless but not dependency preserving",
+"is not lossless but is dependency preserving",
+"is neither lossless nor dependency preserving"
+],
+"answer": 0,
+"solution": [
+"Lossless: (AB) ∩ (BC) = B and B → C, so AB ⋈ BC is lossless; then (ABC) ∩ (BD) = B and B → D (via C), so adding BD is lossless too. The chase reaches an all-a row.",
+"Preserving: A → B lies in AB, B → C in BC, D → B in BD. C → D lies in no single table, but C → B holds on BC (C⁺ = BCD) and B → D holds on BD, so C → D still follows from the pieces: preserved (lab preset)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 59,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

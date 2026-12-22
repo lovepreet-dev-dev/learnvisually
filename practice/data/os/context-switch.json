@@ -1,0 +1,168 @@
+[
+{
+"id": "gatecs-2025-s1-144466",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "os",
+"topic": "context-switch",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "In a multiprogramming system a process runs the code below. It goes to the I/O queue on every I/O operation, and there is a context switch whenever it starts an I/O and whenever its I/O completes. How many times does the process enter the ready queue during its life, not counting its very first entry?<pre>int main() {\n  int x = 0, i = 0;\n  scanf(\"%d\", &amp;x);\n  for (i = 0; i &lt; 20; i++) {\n    x = x + 20;\n    printf(\"%d\\n\", x);\n  }\n  return 0;\n}</pre>",
+"nat": [
+21,
+21
+],
+"solution": [
+"I/O operations: one scanf + 20 printf calls (one per loop pass) = 21.",
+"After each I/O completes the process goes back to the ready queue: 21 times."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 29,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-14000",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "os",
+"topic": "context-switch",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Process P is running. Which events will <b>always</b> make the OS switch context so that P leaves the running state? (More than one may be correct.)",
+"options": [
+"P makes a blocking system call to read a disk block",
+"P touches a page that is in swap space, causing a page fault",
+"The disk raises an interrupt to deliver data for some other process",
+"The hardware timer raises an interrupt"
+],
+"answer": [
+0,
+1
+],
+"solution": [
+"A blocking read and a page fault that needs disk I/O both make P wait, so P must become Blocked and another process runs.",
+"A disk interrupt for someone else only wakes that process; a timer tick may or may not end P's time slice. Neither <i>always</i> removes P."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 31,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2023-12031",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "os",
+"topic": "context-switch",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "On a context switch from thread T1 to thread T2 <b>of the same process</b>, which must be saved? (More than one may be correct.)",
+"options": [
+"Page-table base register",
+"Stack pointer",
+"Program counter",
+"General-purpose registers"
+],
+"answer": [
+1,
+2,
+3
+],
+"solution": [
+"Each thread has its own stack, its own position in the code and its own register values — so SP, PC and the registers are saved.",
+"Both threads share one address space, so the page-table base register stays the same."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 21,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-2950",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "os",
+"topic": "context-switch",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Let the time taken to switch between user mode and kernel mode be t1, and the time taken to switch between two processes be t2. Which of the following is TRUE?",
+"options": [
+"t1 &gt; t2",
+"t1 = t2",
+"t1 &lt; t2",
+"Nothing can be said about the relation between t1 and t2"
+],
+"answer": 2,
+"solution": [
+"A process (context) switch is done by the kernel, so it already contains a user → kernel mode switch.",
+"On top of that it saves the old process's PCB and loads the new one. So t1 &lt; t2."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 6,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2000-2969",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "os",
+"topic": "context-switch",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of the following need <b>not</b> necessarily be saved on a context switch between processes?",
+"options": [
+"General-purpose registers",
+"Translation look-aside buffer (TLB)",
+"Program counter",
+"All of the above"
+],
+"answer": 1,
+"solution": [
+"Registers and the PC must be saved, or the process cannot resume where it stopped.",
+"The TLB is only a cache of page-table entries; it can simply be flushed (or tagged with an address-space id) and refilled later."
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1999-2982",
+"exam": "GATE CS",
+"label": "GATE CS 1999",
+"year": 1999,
+"set": null,
+"subject": "os",
+"topic": "context-switch",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which action is typically <b>not</b> done by the OS when it switches context from process A to process B?",
+"options": [
+"Saving the current register values and restoring B's saved registers",
+"Changing the address-translation tables",
+"Swapping A's whole memory image out to disk",
+"Invalidating the TLB"
+],
+"answer": 2,
+"solution": [
+"Registers, the page-table pointer and (on many CPUs) the TLB belong to every context switch.",
+"Writing a whole process out to disk is swapping, done by the medium-term scheduler only under memory pressure — not on every switch."
+],
+"src": "gfg:gate-cs-1999",
+"qno": 37,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

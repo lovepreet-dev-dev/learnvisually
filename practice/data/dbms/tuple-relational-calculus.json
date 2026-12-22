@@ -1,0 +1,330 @@
+[
+{
+"id": "gatecs-2026-s1-212065",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(P, Q) and S(X, Y). E = { ⟨u⟩ | ∃v ∃w ( ⟨u, v⟩ ∈ R ∧ ⟨v, w⟩ ∈ S ) } (domain calculus). Which relational algebra expression is equivalent to E?",
+"options": [
+"π<sub>P</sub>(R ⋈<sub>R.P = S.X</sub> S)",
+"π<sub>P</sub>(S ⋈<sub>S.X = R.Q</sub> R)",
+"π<sub>P</sub>(R ⋈<sub>R.P = S.Y</sub> S)",
+"π<sub>P</sub>(S ⋈<sub>S.Y = R.Q</sub> R)"
+],
+"answer": 1,
+"solution": [
+"⟨u, v⟩ ∈ R puts u in column P and v in column Q. ⟨v, w⟩ ∈ S puts the same v in column X.",
+"So R.Q = S.X is the join condition and u = P is the output: π<sub>P</sub>(R ⋈<sub>R.Q = S.X</sub> S), written in option B with the operands swapped.",
+"Try it in the lab: { r.P | r ∈ R ∧ ∃s ∈ S (r.Q = s.X) }."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s1-144478",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "teams(tid, tname) and players(pid, pname, tid), where players.tid is the player's team. Which TRC query returns the names of the players who play for the team named 'MI'?",
+"options": [
+"{ p.pname | p ∈ players ∧ ∃t (t ∈ teams ∧ p.tid = t.tid ∧ t.tname = 'MI') }",
+"{ p.pname | p ∈ teams ∧ ∃t (t ∈ players ∧ p.tid = t.tid ∧ t.tname = 'MI') }",
+"{ p.pname | p ∈ players ∧ ∃t (t ∈ teams ∧ t.tname = 'MI') }",
+"{ p.pname | p ∈ teams ∧ ∃t (t ∈ players ∧ t.tname = 'MI') }"
+],
+"answer": 0,
+"solution": [
+"p must range over players (only players have pname); t must range over teams (only teams have tname).",
+"The team must be <b>p's own</b> team: p.tid = t.tid. Option C forgets this and returns every player as soon as an MI team exists."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 39,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s1-8656",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "EMP(EmpId, EmpName, DeptId) and DEPT(DeptName, DeptId); DeptId in EMP may be NULL. Which of these TRC queries are <b>safe</b>?<br>I. { t | ∃u ∈ EMP (t[EmpName] = u[EmpName] ∧ ∀v ∈ DEPT (t[DeptId] ≠ v[DeptId])) }<br>II. { t | ∃u ∈ EMP (t[EmpName] = u[EmpName] ∧ ∃v ∈ DEPT (t[DeptId] ≠ v[DeptId])) }<br>III. { t | ∃u ∈ EMP (t[EmpName] = u[EmpName] ∧ ∃v ∈ DEPT (t[DeptId] = v[DeptId])) }",
+"options": [
+"I and II only",
+"I and III only",
+"II and III only",
+"I, II and III"
+],
+"answer": 3,
+"solution": [
+"In all three, every value of t is bound by a quantifier over a stored relation: t[EmpName] is copied from an EMP tuple, and t[DeptId] is compared only with DeptIds of DEPT.",
+"The conditions ≠ and ∀ make the answers different, but each answer is finite and built from database values — the official key treats all three as safe."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 36,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2013-157640",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Students(rollno, sname), Courses(courseno, cname), Registration(rollno, courseno, percent). Which queries give \"the distinct names of all students who scored more than 90% in course 107\"?<br>I. SELECT DISTINCT S.sname FROM Students S, Registration R WHERE R.rollno = S.rollno AND R.courseno = 107 AND R.percent > 90<br>II. π<sub>sname</sub>(σ<sub>courseno=107 ∧ percent>90</sub>(Registration ⋈ Students))<br>III. { T | ∃S ∈ Students ∃R ∈ Registration (S.rollno = R.rollno ∧ R.courseno = 107 ∧ R.percent > 90 ∧ T.sname = S.sname) }<br>IV. { ⟨S<sub>N</sub>⟩ | ∃S<sub>R</sub> ∃R<sub>P</sub> (⟨S<sub>R</sub>, S<sub>N</sub>⟩ ∈ Students ∧ ⟨S<sub>R</sub>, 107, R<sub>P</sub>⟩ ∈ Registration ∧ R<sub>P</sub> > 90) }",
+"options": [
+"I, II, III and IV",
+"I, II and III only",
+"I, II and IV only",
+"II, III and IV only"
+],
+"answer": 0,
+"solution": [
+"I: SQL with DISTINCT. II: natural join on rollno, then select and project (algebra removes duplicates). III: TRC. IV: DRC with the course number fixed to 107.",
+"All four join a student to a registration row for course 107 with percent > 90 and return the distinct names, so all four are equivalent."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 35,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4977",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R has attributes {a, b, c} and S has {c}. Which of these queries are equivalent?<br>I. π<sub>R−S</sub>(r) − π<sub>R−S</sub>( π<sub>R−S</sub>(r) × s − π<sub>R−S,S</sub>(r) )<br>II. { t | t ∈ π<sub>R−S</sub>(r) ∧ ∀u ∈ s ( ∃v ∈ r ( u = v[S] ∧ t = v[R−S] ) ) }<br>III. { t | t ∈ π<sub>R−S</sub>(r) ∧ ∀v ∈ r ( ∃u ∈ s ( u = v[S] ∧ t = v[R−S] ) ) }<br>IV. SELECT R.a, R.b FROM R, S WHERE R.c = S.c",
+"options": [
+"I and II",
+"I and III",
+"II and IV",
+"III and IV"
+],
+"answer": 0,
+"solution": [
+"I is the standard algebra form of division r ÷ s: (a, b) pairs that occur with <b>every</b> c of s.",
+"II says the same in calculus: for every u in s there is a row of r with this (a, b) and that c — division.",
+"III quantifies over all rows of r (every row of r must match t) — a different, much stronger condition. IV is a join: pairs that occur with <b>some</b> c of s.",
+"So I and II are equivalent."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 45,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-6944",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these expressions is/are equivalent to ∀t ∈ r (P(t))?<br>I. ¬∃t ∈ r (P(t))<br>II. ∃t ∉ r (P(t))<br>III. ¬∃t ∈ r (¬P(t))<br>IV. ∃t ∉ r (¬P(t))",
+"options": [
+"I only",
+"II only",
+"III only",
+"III and IV only"
+],
+"answer": 2,
+"solution": [
+"\"P holds for every t in r\" is the same as \"there is no t in r for which P fails\": ∀t P ≡ ¬∃t ¬P.",
+"That is III. I says P holds for none; II and IV talk about tuples outside r."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-4994",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "employee(name, sex, supervisorName) has key name; supervisorName is the name of the employee's supervisor. What does this query return?<br><code>{ e.name | employee(e) ∧ ∀x [ ¬employee(x) ∨ x.supervisorName ≠ e.name ∨ x.sex = \"male\" ] }</code>",
+"options": [
+"Names of employees with a male supervisor",
+"Names of employees with no immediate male subordinates",
+"Names of employees with no immediate female subordinates",
+"Names of employees with a female supervisor"
+],
+"answer": 2,
+"solution": [
+"Read the ∀ part as an implication: for every employee x, <i>if</i> x is supervised by e <i>then</i> x is male.",
+"So every direct subordinate of e is male — e has <b>no immediate female subordinate</b> (an employee with no subordinates also qualifies).",
+"Load the 'GATE 2007 — no female subordinates' preset in the lab to watch it run."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 60,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2002-5071",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "About the expressive power of the formal relational query languages, which statement is true?",
+"options": [
+"Relational algebra is more powerful than relational calculus",
+"Relational algebra has the same power as relational calculus",
+"Relational algebra has the same power as safe relational calculus",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"Unrestricted calculus can write unsafe (infinite) queries that algebra cannot, so it is not \"the same\".",
+"Codd's theorem: relational algebra and <b>safe</b> relational calculus express exactly the same queries."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-5078",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these relational calculus expressions is <b>not safe</b>?",
+"options": [
+"{ t | ∃u ∈ R<sub>1</sub> (t[A] = u[A]) ∧ ¬∃s ∈ R<sub>2</sub> (t[A] = s[A]) }",
+"{ t | ∀u ∈ R<sub>1</sub> (u[A] = \"x\" ⇒ ∃s ∈ R<sub>2</sub> (t[A] = s[A] ∧ s[A] = u[A])) }",
+"{ t | ¬(t ∈ R<sub>1</sub>) }",
+"{ t | ∃u ∈ R<sub>1</sub> (t[A] = u[A]) ∧ ∃s ∈ R<sub>2</sub> (t[A] = s[A]) }"
+],
+"answer": 2,
+"solution": [
+"A safe expression can only produce values that appear in the relations or constants of the formula.",
+"In (A), (B) and (D) every value of t[A] is copied from a tuple of R<sub>1</sub> or R<sub>2</sub>.",
+"(C) asks for every tuple that is not in R<sub>1</sub> — infinitely many. It is unsafe. (Type it into the lab: it refuses for exactly this reason.)"
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 49,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1999-5005",
+"exam": "GATE CS",
+"label": "GATE CS 1999",
+"year": 1999,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Relation r has attributes A and B. Which relational algebra expression is equivalent to the tuple calculus query { t | t ∈ r ∧ (t[A] = 10 ∧ t[B] = 20) }?",
+"options": [
+"σ<sub>A=10 ∨ B=20</sub>(r)",
+"σ<sub>A=10</sub>(r) ∪ σ<sub>B=20</sub>(r)",
+"σ<sub>A=10</sub>(r) ∩ σ<sub>B=20</sub>(r)",
+"σ<sub>A=10</sub>(r) − σ<sub>B=20</sub>(r)"
+],
+"answer": 2,
+"solution": [
+"The query keeps the tuples of r for which <b>both</b> conditions hold.",
+"A tuple passing both selections is in both σ<sub>A=10</sub>(r) and σ<sub>B=20</sub>(r), i.e. in their intersection.",
+"The ∨ / ∪ versions would also keep tuples passing only one condition."
+],
+"src": "gfg:gate-cs-1999",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-132736",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Student(school-id, sch-roll-no, sname, saddress), School(school-id, sch-name, sch-address, sch-phone), Enrolment(school-id, sch-roll-no, erollno, examname), ExamResult(erollno, examname, marks). A student passes an exam with more than 35 marks. For a school t, the query computes<br>( number of ExamResult rows x with x.marks > 35 that belong to an Enrolment row of school t ) ÷ ( number of Enrolment rows of school t ) × 100<br>and returns every school t for which this is greater than 35. What does it return?",
+"options": [
+"The empty set",
+"Schools with more than 35% of their students enrolled in some exam or other",
+"Schools with a pass percentage above 35% over all exams taken together",
+"Schools with a pass percentage above 35% over each exam"
+],
+"answer": 2,
+"solution": [
+"Numerator: passed exam attempts of the school's students. Denominator: all exam enrolments of the school.",
+"Their ratio × 100 is the school's pass percentage over all exams pooled together — not exam by exam (that would need one ratio per examname)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 75,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2006-5001",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "dbms",
+"topic": "tuple-relational-calculus",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these query languages have the same expressive power? (I) relational algebra, (II) tuple relational calculus restricted to safe expressions, (III) domain relational calculus restricted to safe expressions.",
+"options": [
+"II and III only",
+"I and II only",
+"I and III only",
+"I, II and III"
+],
+"answer": 3,
+"solution": [
+"Relational algebra ≡ safe TRC ≡ safe DRC — all three are relationally complete and equal in power."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 15,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

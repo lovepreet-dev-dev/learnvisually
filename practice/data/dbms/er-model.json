@@ -1,0 +1,84 @@
+[
+{
+"id": "gatecs-2024-s1-13891",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "dbms",
+"topic": "er-model",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Specification S: <i>Instructors teach courses. Students register for courses. Courses are allocated classrooms. Instructors guide students.</i> Which ER design represents S correctly? (In the paper the four options were diagrams; here they are written as lists.)",
+"options": [
+"Entities: Instructor, Course, Classroom, Registration · relationships: Teaches, Allocation, Student, Guides",
+"Entities: Instructor, Course, Classroom, Projects · relationships: Teaches, Allocation, Registration, Guides (Instructor–Projects)",
+"Entities: Instructor, Course, Classroom · relationships: Teaches, Allocation, Registration, Guides — but no Student entity",
+"Entities: Instructor, Course, Classroom, Student · relationships: Teaches (Instructor–Course), Registration (Student–Course), Allocation (Course–Classroom), Guides (Instructor–Student)"
+],
+"answer": 3,
+"solution": [
+"Nouns that have their own existence become entity sets: Instructor, Course, Student, Classroom.",
+"Verbs that link them become relationship sets: Teaches, Register, Allocated, Guide — each between the two nouns in its sentence.",
+"Only the last design has all four entities and all four links between the right pairs. Making Student a relationship, or Registration an entity, breaks the specification."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 37,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2012-2896",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "dbms",
+"topic": "er-model",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Thinking of the basic ER model and the relational model, which statement is <b>INCORRECT</b>?",
+"options": [
+"An attribute of an entity can have more than one value",
+"An attribute of an entity can be composite",
+"In a row of a relational table, an attribute can have more than one value",
+"In a row of a relational table, an attribute can have exactly one value or a NULL value"
+],
+"answer": 2,
+"solution": [
+"The ER model allows multivalued and composite attributes (phone numbers, a name made of first + last).",
+"A relational table needs atomic cells: one value or NULL per attribute in a row (first normal form).",
+"So a row holding several values for one attribute is wrong — that's why multivalued attributes get their own table."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-f542bcc3",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "er-model",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "E1(A11 key, A12, A13) has a 1:M relationship with E2(A21 key, A22, A23), where A23 is multivalued. The minimum number of tables needed in 3NF is",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 1,
+"solution": [
+"E1(A11, A12, A13); E2(A21, A22, A11) — the FK goes on the many side; and a separate table for the multivalued A23: E2_A23(A21, A23).",
+"Minimum = <b>3</b>. (The notebook left A23 inside E2 — that breaks 1NF.)"
+],
+"src": "note:dbms/er-model",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

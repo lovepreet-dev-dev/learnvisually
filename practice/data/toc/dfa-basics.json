@@ -1,0 +1,1367 @@
+[
+{
+"id": "gatecs-2025-s1-144485",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Over {a, b}:<br>L1 = {αβα | α ∈ {a,b}<sup>+</sup>, β ∈ {a,b}<sup>+</sup>}<br>L2 = {αβα | α ∈ {a}<sup>+</sup>, β ∈ {a,b}<sup>+</sup>}<br>Which is correct?",
+"options": [
+"Both are regular",
+"L1 is regular, L2 is not",
+"L1 is not regular, L2 is regular",
+"Neither is regular"
+],
+"answer": 2,
+"solution": [
+"L2: α = a is enough (a longer block of a's just becomes part of β), so L2 = a(a + b)<sup>+</sup>a — regular.",
+"L1: here α need not be one symbol — ab·b·ab = abbab is in L1 although it starts with a and ends with b. Take the prefixes ab<sup>n</sup>: after ab<sup>n</sup>, the suffix bab<sup>n</sup> makes a string in L1, but after ab<sup>m</sup> (m &lt; n) the same suffix does not. Infinitely many different prefixes → not regular."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 44,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s2-144622",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Σ = {a, b, c}; #<sub>x</sub>(w) counts the symbol x in w. Which define regular languages?",
+"options": [
+"{a<sup>m</sup>b<sup>n</sup> | m, n ≥ 0}",
+"{a, b}* ∩ {a<sup>m</sup>b<sup>n</sup>c<sup>m−n</sup> | m ≥ n ≥ 0}",
+"{w ∈ {a,b}* | #<sub>a</sub>(w) ≡ 2 (mod 7) and #<sub>b</sub>(w) ≡ 3 (mod 9)}",
+"{w ∈ {a,b}* | #<sub>a</sub>(w) ≡ 2 (mod 7) and #<sub>a</sub>(w) = #<sub>b</sub>(w)}"
+],
+"answer": [
+0,
+2
+],
+"solution": [
+"(A) = a*b*: regular. (C): two counters mod 7 and mod 9 — a 63-state DFA.",
+"(B): no c allowed, so m = n: this is a<sup>n</sup>b<sup>n</sup>, not regular. (D) needs #a = #b exactly: not regular."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 52,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-3f5b2414",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An ε-NFA M with 5 states: start 1; 1 –ε→ 2, 1 –ε→ 4; 2 –0→ 3, 3 –0→ 2, 3 –ε→ 5; 4 –1→ 5, 5 –1→ 4. Final states: 2 and 5. Which expression gives L(M)?",
+"options": [
+"(00)* + 1(11)*",
+"0* + (1 + 0(00)*)(11)*",
+"(00)* + (1 + (00)*)(11)*",
+"0<sup>+</sup> + 1(11)* + 0(11)*"
+],
+"answer": 1,
+"solution": [
+"Branch via 2: (00)* stopping at 2, or (00)*0 then ε to 5 — together 0*; from 5 we can add (11)* after an odd number of 0s.",
+"Branch via 4: 1(11)*.",
+"Altogether 0* + (1 + 0(00)*)(11)* — e.g. 011 is accepted (rules out A), 000 too (rules out C), ε too (rules out D). Checked by program."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s1-13864",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "r = 0* + 1* and s = 01* + 10* over {0, 1}. How many strings of length ≤ 5 are in neither r nor s?",
+"nat": [
+44,
+44
+],
+"solution": [
+"For every length n ≥ 2: r gives 2 strings (all 0s, all 1s) and s gives 2 different ones (01…1, 10…0). Lengths 0 and 1 are fully covered.",
+"Missing per length: 2<sup>n</sup> − 4 → 0 + 4 + 12 + 28 = <b>44</b> (counted by program)."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 15,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s1-78677",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "L1 and L2 are regular, L3 is not regular. Which statements are always TRUE? (′ = complement)",
+"options": [
+"L1 = L2 if and only if L1 ∩ L2′ = ∅",
+"L1 ∪ L3 is not regular",
+"L3′ is not regular",
+"L1′ ∪ L2′ is regular"
+],
+"answer": [
+2,
+3
+],
+"solution": [
+"(A): L1 ∩ L2′ = ∅ only says L1 ⊆ L2, not equality.",
+"(B): Σ* ∪ L3 = Σ* is regular. (C): if L3′ were regular, its complement L3 would be too — so L3′ is not regular. (D): complements and unions of regular languages are regular."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 58,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-13998",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A DFA over {0, 1}:<table><tr><th>state</th><th>0</th><th>1</th></tr><tr><td>→ A</td><td>A</td><td>B</td></tr><tr><td>* B</td><td>B</td><td>A</td></tr></table>Which expression is equivalent to its language?",
+"options": [
+"0*1(0 + 10*1)*",
+"0*(10*11)*0*",
+"0*1(010*1)*0*",
+"0(1 + 0*10*1)*0*"
+],
+"answer": 0,
+"solution": [
+"The DFA accepts strings with an odd number of 1s.",
+"0*1 reaches B; then 0 keeps us there and 10*1 goes to A and back: 0*1(0 + 10*1)*.",
+"(B) and (D) cannot make 1; (C) cannot make 111. Checked by program."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 29,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-14024",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 is given by b*ab*(ab*ab*)* and L2 = {w ∈ {a,b}* | |w| ≤ 4}. How many strings of L2 are also in L1?",
+"options": [
+"12",
+"18",
+"15",
+"24"
+],
+"answer": 2,
+"solution": [
+"L1 is 'odd number of a's'. Count strings of length ≤ 4 with an odd number of a's: length 1: 1; length 2: 2; length 3: 3 + 1 = 4; length 4: 4 + 4 = 8.",
+"Total 1 + 2 + 4 + 8 = <b>15</b> (counted by program)."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 54,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2023-12024",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A DFA over {0, 1} with start s and only final state p:<table><tr><th>state</th><th>0</th><th>1</th></tr><tr><td>→ s</td><td>r</td><td>p</td></tr><tr><td>* p</td><td>p</td><td>q</td></tr><tr><td>q</td><td>r</td><td>p</td></tr><tr><td>r</td><td>r</td><td>r</td></tr></table>Which expression describes its language?",
+"options": [
+"1(0*11)*",
+"0(0 + 1)*",
+"1(0 + 11)*",
+"1(110*)*"
+],
+"answer": 2,
+"solution": [
+"A first 1 reaches p; at p we may read 0 (stay) or 11 (to q and back). A 0 at s or q falls into the trap r.",
+"So 1(0 + 11)*. (A) misses 10, (D) misses 10 and 100, (B) starts with 0 which is rejected."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-10400",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "L1 = {a<sup>n</sup>wa<sup>n</sup> | w ∈ {a,b}*} and L2 = {wxw<sup>R</sup> | w, x ∈ {a,b}*, |w|, |x| > 0}. Which are TRUE?",
+"options": [
+"L1 and L2 are regular",
+"L1 and L2 are context-free",
+"L1 is regular and L2 is context-free",
+"L1 and L2 are context-free but not regular"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"L1: take n = 0, then w alone is any string — L1 = (a + b)*, regular.",
+"L2 = length ≥ 3 with equal first and last symbols — regular.",
+"Every regular language is also context-free, so A, B and C are true; D is false."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 48,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-5951",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A finite automaton over {a, b}: start S (not final); S –a→ A, S –b→ B; A is final, loops on b and also goes back to S on b; B is final, loops on a and also goes back to S on a. Which expression gives its language?",
+"options": [
+"ab*bab* + ba*aba*",
+"(ab*b)*ab* + (ba*a)*ba*",
+"(ab*b + ba*a)*(a* + b*)",
+"(ba*a + ab*b)*(ab* + ba*)"
+],
+"answer": 3,
+"solution": [
+"Round trips from S back to S: ab*b (through A) or ba*a (through B). To finish, go out once more and stay: ab* or ba*.",
+"So (ab*b + ba*a)*(ab* + ba*) — option D (the same set as written there). (C) wrongly accepts ε. Checked by program up to length 10."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 12,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-2c462879",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A DFA over {0, 1}: start S; S –0→ U1, S –1→ D1; U1 –0→ U2, U1 –1→ D2; D1 –0→ U2, D1 –1→ D2; U2 and D2 go to F on both 0 and 1; F is final and loops on 0 and 1. How many strings of length 8 does it accept?",
+"nat": [
+256,
+256
+],
+"solution": [
+"Every path takes exactly 3 symbols to reach F, whatever they are, and F keeps everything. So every string of length ≥ 3 is accepted.",
+"All 2<sup>8</sup> = <b>256</b> strings of length 8 (counted by program)."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s2-5947",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Which expressions give exactly the binary numbers divisible by 3? (Take ε as divisible by 3.)",
+"options": [
+"(0 + 1(01*0)*1)*",
+"(0 + 11 + 10(1 + 00)*01)*",
+"(0*(1(01*0)*1)*)*",
+"(0 + 11 + 11(1 + 00)*00)*"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"The remainder-mod-3 DFA has states 0, 1, 2: reading bit b moves r to (2r + b) mod 3. Loops from state 0 back to 0: '0', or '1 … 1' with (01*0)* in the middle (state 1 → 2 → 1 trips). That is (A); (C) is the same set written differently.",
+"(B) splits the same loops another way (11, or 10 (1 + 00)* 01).",
+"(D) accepts 11100 (= 11·1·00) = 28, which is not divisible by 3. Checked by program on all strings up to length 12: A, B, C correct."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 57,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-5940",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "I. If L1 ∪ L2 is regular, both L1 and L2 must be regular.<br>II. Regular languages are closed under infinite union.<br>Which is/are true?",
+"options": [
+"I only",
+"II only",
+"Both",
+"Neither"
+],
+"answer": 3,
+"solution": [
+"I: {a<sup>n</sup>b<sup>n</sup>} ∪ a*b* = a*b* is regular although one part is not.",
+"II: the one-string sets {a<sup>n</sup>b<sup>n</sup>} are regular, but their infinite union is not. Both false."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 18,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s2-8595",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "An ε-NFA has this transition table (q0 is the start state):<table><tr><th>δ</th><th>ε</th><th>a</th><th>b</th></tr><tr><td>→ q0</td><td>{q2}</td><td>{q1}</td><td>{q0}</td></tr><tr><td>q1</td><td>{q2}</td><td>{q2}</td><td>{q3}</td></tr><tr><td>q2</td><td>{q0}</td><td>∅</td><td>∅</td></tr><tr><td>q3</td><td>∅</td><td>∅</td><td>{q2}</td></tr></table>α is the extended transition function. What is α(q2, aba)?",
+"options": [
+"∅",
+"{q1, q2, q3}",
+"{q0, q1, q2}",
+"{q0, q2, q3}"
+],
+"answer": 2,
+"solution": [
+"ε-closure(q2) = {q2, q0}. On a: q0 → q1; closure {q1, q2, q0}.",
+"On b: q0 → q0, q1 → q3; closure {q0, q2, q3}.",
+"On a: q0 → q1; closure {q1, q2, q0}. Answer {q0, q1, q2} (checked by program)."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 39,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-5859",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which expression gives the binary strings that contain <b>both</b> 00 and 11 (as substrings)?",
+"options": [
+"(0+1)*0011(0+1)* + (0+1)*1100(0+1)*",
+"(0+1)*(00(0+1)*11 + 11(0+1)*00)(0+1)*",
+"(0+1)*00(0+1)* + (0+1)*11(0+1)*",
+"00(0+1)*11 + 11(0+1)*00"
+],
+"answer": 1,
+"solution": [
+"Either 00 comes first and 11 later, or the other way round, with anything around: option B.",
+"(A) forces them to be adjacent, (C) needs only one of them, (D) forces them to the two ends. Checked by program up to length 10."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 28,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s2-5862",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "I. If every state of an NFA is accepting, the NFA accepts Σ*.<br>II. There is a regular language A such that A ∩ B is regular for every language B.<br>Which is correct?",
+"options": [
+"Only I",
+"Only II",
+"Both",
+"Neither"
+],
+"answer": 1,
+"solution": [
+"I is false: an NFA may have no move on some symbol, so that string dies and is rejected even though all states are final.",
+"II is true: take A = ∅; then A ∩ B = ∅ is regular for any B."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 52,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s2-5845",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A regular grammar over {0, 1} (λ = empty string) has non-terminals X0, X1, X2 with<br>X0 = 1X1<br>X1 = 0X1 + 1X2<br>X2 = 0X1 + {λ}<br>Which expression gives exactly the strings of X0?",
+"options": [
+"10(0* + (10)*)1",
+"10(0* + (10)*)*1",
+"1(0* + 10)*1",
+"10(0 + 10)*1 + 110(0 + 10)*1"
+],
+"answer": 2,
+"solution": [
+"Treat it as an automaton: X0 –1→ X1, X1 –0→ X1, X1 –1→ X2 (accepting), X2 –0→ X1.",
+"After the first 1 we loop at X1 on 0 or on 10 (out to X2 and back), and end with a 1: 1(0* + 10)*1.",
+"The shortest string, 11, rules out A, B and D. Checked by program up to length 10."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 28,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s2-5846",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which are regular?<br>L1 = {wxw<sup>R</sup> | w, x ∈ {a,b}*, |w|, |x| > 0}<br>L2 = {a<sup>n</sup>b<sup>m</sup> | m ≠ n, m, n ≥ 0}<br>L3 = {a<sup>p</sup>b<sup>q</sup>c<sup>r</sup> | p, q, r ≥ 0}",
+"options": [
+"L1 and L3 only",
+"L2 only",
+"L2 and L3 only",
+"L3 only"
+],
+"answer": 0,
+"solution": [
+"L1: shrink w to its first symbol and let x absorb the rest — L1 = strings of length ≥ 3 whose first and last symbols are equal. Regular.",
+"L3 = a*b*c*: regular. L2 compares two counts: not regular."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 29,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-5818",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which is TRUE?",
+"options": [
+"{a<sup>n</sup>b<sup>n</sup> | n ≥ 0} is regular",
+"{a<sup>n</sup> | n is prime} is regular",
+"{w ∈ {a,b}* | w has 3k + 1 b's for some k ∈ ℕ} is regular",
+"{ww | w ∈ {0,1}*} is regular"
+],
+"answer": 2,
+"solution": [
+"'Number of b's ≡ 1 (mod 3)' needs only a 3-state counter: regular.",
+"a<sup>n</sup>b<sup>n</sup>, primes and ww all need unbounded memory."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 23,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-5819",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An NFA over {0, 1}: q0 loops on 0 and 1; q0 –1→ q1; q1 –0,1→ q2; q2 loops on 1; q2 –0,1→ q3 (final). Which states can the NFA be in after reading 0011?",
+"options": [
+"{q0, q1, q2}",
+"{q0, q1}",
+"{q0, q1, q2, q3}",
+"{q3}"
+],
+"answer": 0,
+"solution": [
+"Start {q0}. After 0: {q0}. After 0: {q0}. After 1: {q0, q1}. After 1: {q0, q1, q2}.",
+"q3 is not reachable yet (it needs one more symbol)."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 24,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-5820",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A DFA over {0, 1}:<table><tr><th>state</th><th>0</th><th>1</th></tr><tr><td>→ A</td><td>A</td><td>B</td></tr><tr><td>* B</td><td>A</td><td>B</td></tr></table>Which expressions describe it?<br>I) 0*1(1 + 00*1)* &nbsp; II) 0*1*1 + 11*0*1 &nbsp; III) (0 + 1)*1",
+"options": [
+"I and II only",
+"I and III only",
+"II and III only",
+"I, II and III"
+],
+"answer": 1,
+"solution": [
+"The DFA is in B exactly when the last symbol read was 1: 'ends with 1' = (0 + 1)*1 = III.",
+"I also gives every string ending in 1 (after the first 1, each block is 1 or 0…01).",
+"II misses strings like 11011. So I and III (checked by program)."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 25,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s2-5822",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "L1 = binary strings with at least as many occurrences of 110 as of 011. L2 = binary strings with at least as many occurrences of 000 as of 111. Which is TRUE?",
+"options": [
+"L1 is regular, L2 is not",
+"L2 is regular, L1 is not",
+"Both are regular",
+"Neither is regular"
+],
+"answer": 0,
+"solution": [
+"Between two occurrences of 011 there must be a 110 and vice versa (each pattern switches between a 0-run and a 1-run in a fixed way), so their counts differ by at most 1 — the DFA only tracks that small difference: L1 is regular.",
+"000 and 111 can occur any number of times independently, so L2 needs an unbounded counter: not regular."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s3-5823",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "What is the length of the shortest string over {a, b} that is <b>not</b> in a*b*(ba)*a*?",
+"nat": [
+3,
+3
+],
+"solution": [
+"All strings of length 0, 1, 2 can be made (aa, ab, bb from a*b*; ba from (ba)*).",
+"Length 3: bab cannot be made — after b…, a single 'ba' is possible but the last b has nowhere to come from. Answer <b>3</b> (program found bab first)."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 36,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2010-4875",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L = bit strings with an even number of 1s. Which regular expression is L?",
+"options": [
+"(0*10*1)*",
+"0*(10*10*)*",
+"0*(10*1*)*0*",
+"0*1(10*1)*10*"
+],
+"answer": 1,
+"solution": [
+"Leading 0s, then blocks each holding exactly two 1s with 0s anywhere: 0*(10*10*)*.",
+"(A) cannot make 110 (it cannot end with 0 after the pairs); (C) allows a single 1; (D) misses ε and 0. Checked by program up to length 10."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 39,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4952",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Over {0, 1}, which language does (0 + 1)*0(0 + 1)*0(0 + 1)* describe?",
+"options": [
+"Strings containing the substring 00",
+"Strings with at most two 0s",
+"Strings with at least two 0s",
+"Strings that begin and end with 0 or 1"
+],
+"answer": 2,
+"solution": [
+"Two 0s must appear somewhere, with anything around and between them: at least two 0s (e.g. 1010 has no 00 but is accepted)."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 15,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-5810",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Match each NFA (start state A, which is also final in all four) with its regular expression.<br>P: A –0→ B, B –0→ A, B –0→ C, C –1→ C, C –1→ B; finals A, C.<br>Q: A –0→ B, B –0→ A, B –1→ C, C –0→ C, C –1→ B; final A only.<br>R: A –0→ B, B –1→ A, B –1→ C, C –0→ C, C –1→ B; final A only.<br>S: same edges as R; finals A, C.<br>1. ε + 0(01*1 + 00)*01* &nbsp; 2. ε + 0(10*1 + 00)*0 &nbsp; 3. ε + 0(10*1 + 10)*1 &nbsp; 4. ε + 0(10*1 + 10)*10*",
+"options": [
+"P–2, Q–1, R–3, S–4",
+"P–1, Q–3, R–2, S–4",
+"P–1, Q–2, R–3, S–4",
+"P–3, Q–2, R–1, S–4"
+],
+"answer": 2,
+"solution": [
+"Every machine starts with 0 into B. In P, from B the loop back to B is 00 (via A) or 01*1 (via C), and acceptance at C needs 0 then 1*: expression 1.",
+"Q: loops at B are 00 and 10*1, and ending at A needs a final 0: expression 2. R: loops 10 and 10*1, end with 1 back to A: expression 3. S also accepts at C: expression 4.",
+"Each NFA was compared with each expression by program (all strings up to length 10): only P–1, Q–2, R–3, S–4 match."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 52,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-5811",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which of these are regular sets?",
+"options": [
+"{a<sup>n</sup>b<sup>2m</sup> | n ≥ 0, m ≥ 0}",
+"{a<sup>n</sup>b<sup>m</sup> | n = 2m}",
+"{a<sup>n</sup>b<sup>m</sup> | n ≠ m}",
+"{xcy | x, y ∈ {a,b}*}"
+],
+"answer": [
+0,
+3
+],
+"solution": [
+"(A) is a*(bb)*: regular. (D) is (a+b)*c(a+b)*: regular (x and y are unrelated).",
+"(B) and (C) compare two unbounded counts: not regular."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 53,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-31d6a317",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An automaton over {a, b}:<table><tr><th>state</th><th>a</th><th>b</th></tr><tr><td>→ q0</td><td>q1</td><td>q0</td></tr><tr><td>* q1</td><td>q2</td><td>q1</td></tr><tr><td>* q2</td><td>q1</td><td>q2</td></tr><tr><td>q3</td><td>q1</td><td>q2</td></tr></table>Which regular expression gives its language?",
+"options": [
+"b*ab*ab*ab*",
+"(a + b)*",
+"b*a(a + b)*",
+"b*ab*ab*"
+],
+"answer": 2,
+"solution": [
+"q3 can never be reached from q0, so ignore it.",
+"Before the first a we stay in q0 (b*). The first a takes us to q1, and from then on we only move between the two final states q1 and q2.",
+"So: any b's, one a, then anything — b*a(a + b)*."
+],
+"src": "gfg:gate-cs-2007-gq",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-5813",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is TRUE?",
+"options": [
+"Every subset of a regular set is regular",
+"Every finite subset of a non-regular set is regular",
+"The union of two non-regular sets is never regular",
+"An infinite union of finite sets is regular"
+],
+"answer": 1,
+"solution": [
+"Every finite set is regular (list its strings in a DFA), whatever bigger set it came from — so (B).",
+"(A) fails: a<sup>n</sup>b<sup>n</sup> ⊂ a*b*. (C) fails: L ∪ complement(L) = Σ*. (D) fails: {a<sup>n</sup>b<sup>n</sup>} is an infinite union of one-string sets."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 7,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-5815",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which language is regular? (w<sup>R</sup> = reverse of w)",
+"options": [
+"{ww<sup>R</sup> | w ∈ {0,1}<sup>+</sup>}",
+"{ww<sup>R</sup>x | x, w ∈ {0,1}<sup>+</sup>}",
+"{wxw<sup>R</sup> | x, w ∈ {0,1}<sup>+</sup>}",
+"{xww<sup>R</sup> | x, w ∈ {0,1}<sup>+</sup>}"
+],
+"answer": 2,
+"solution": [
+"In wxw<sup>R</sup>, x can swallow everything except the first and last symbol of w. So the language is just 'length ≥ 3 and first symbol = last symbol': 0(0+1)<sup>+</sup>0 + 1(0+1)<sup>+</sup>1 — regular.",
+"The others need an even palindrome to appear at a fixed edge of the string, which needs a stack."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 31,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-6037",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "n<sub>0</sub>(s) and n<sub>1</sub>(s) count the 0s and 1s in a binary string s. Which language is <b>not</b> regular?",
+"options": [
+"{s | n<sub>0</sub>(s) is a 3-digit prime}",
+"{s | for every prefix s′ of s, |n<sub>0</sub>(s′) − n<sub>1</sub>(s′)| ≤ 2}",
+"{s | |n<sub>0</sub>(s) − n<sub>1</sub>(s)| ≤ 4}",
+"{s | n<sub>0</sub>(s) mod 7 = n<sub>1</sub>(s) mod 5 = 0}"
+],
+"answer": 2,
+"solution": [
+"(A): n<sub>0</sub> must be one of finitely many numbers, and n<sub>1</sub> is free — finite counting up to 997: regular. (D): count 0s mod 7 and 1s mod 5 — 35 states.",
+"(B): the running difference must stay in −2…2 at every moment — 5 states plus a dead state.",
+"(C): only the final difference matters, and it can drift arbitrarily far in the middle (0<sup>100</sup>1<sup>100</sup>), so the machine must remember an unbounded count: not regular."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-5830",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "0*(10*)* describes the same set as",
+"options": [
+"(1*0)*1*",
+"0 + (0 + 10)*",
+"(0 + 1)*10(0 + 1)*",
+"none of these"
+],
+"answer": 0,
+"solution": [
+"0*(10*)* is every binary string (a known identity: a*(ba*)* = (a + b)*). (1*0)*1* is also every binary string.",
+"(B) cannot make 1; (C) needs 10 inside. Checked by program up to length 10."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-5831",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A DFA M over {0, 1} (→ start, * final):<table><tr><th>state</th><th>0</th><th>1</th></tr><tr><td>→ A</td><td>B</td><td>A</td></tr><tr><td>B</td><td>C</td><td>A</td></tr><tr><td>C</td><td>C</td><td>D</td></tr><tr><td>* D</td><td>D</td><td>D</td></tr></table>S is the set of 7-bit strings whose 1st, 4th and 7th bits are 1. How many strings of S does M accept?",
+"options": [
+"1",
+"5",
+"7",
+"8"
+],
+"answer": 2,
+"solution": [
+"M reaches D exactly when 001 appears, so it accepts strings containing 001.",
+"Strings in S look like 1 a b 1 c d 1 (16 of them). 001 must be 'a b 1' = 001 or 'c d 1' = 001.",
+"Count: a b = 00 gives 4, c d = 00 gives 4, both gives 1 → 4 + 4 − 1 = <b>7</b> (also counted by program)."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-3f18c0b4",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S1: {0<sup>2n</sup> | n ≥ 1} is regular.<br>S2: {0<sup>m</sup>1<sup>n</sup>0<sup>m+n</sup> | m ≥ 1, n ≥ 1} is regular.<br>Which is correct?",
+"options": [
+"Only S1",
+"Only S2",
+"Both",
+"Neither"
+],
+"answer": 0,
+"solution": [
+"S1 is 00(00)*: regular.",
+"S2 must compare the last block with m + n — unbounded counting, so not regular. Only S1 is correct."
+],
+"src": "gfg:gate-cs-2001-gq",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-5838",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these languages are regular?<br>L1 = {ww | w ∈ {a,b}*}<br>L2 = {ww<sup>R</sup> | w ∈ {a,b}<sup>+</sup>} (w<sup>R</sup> = w reversed)<br>L3 = {0<sup>2i</sup> | i is an integer}<br>L4 = {0<sup>i²</sup> | i is an integer}",
+"options": [
+"Only L1 and L2",
+"Only L2, L3 and L4",
+"Only L3 and L4",
+"Only L3"
+],
+"answer": 3,
+"solution": [
+"L3 = even numbers of 0s: a 2-state DFA.",
+"L1 and L2 must remember all of w — not regular. L4 (perfect-square lengths) has gaps that keep growing, so no finite cycle can match it — not regular."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 31,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2000-d3e2fa8c",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Over Σ = {a, b}, S is given by (a + b*)* and T by (a + b)*. Which is true?",
+"options": [
+"S ⊂ T",
+"T ⊂ S",
+"S = T",
+"S ∩ T = ∅"
+],
+"answer": 2,
+"solution": [
+"b* includes b, so (a + b*)* can produce any sequence of a's and b's — every string. T is also every string. S = T."
+],
+"src": "gfg:gate-cs-2000-gq",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1998-5880",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A = (01 + 1)* and B = ((01)*1*)* are regular sets. Which statement is true?",
+"options": [
+"A ⊂ B",
+"B ⊂ A",
+"A and B are incomparable",
+"A = B"
+],
+"answer": 3,
+"solution": [
+"Both describe strings built from the blocks 01 and 1 (in B, a group (01)*1* is just some 01s then some 1s, and the outer star joins any number of such groups).",
+"So both are 'every 0 is immediately followed by a 1': A = B (checked by program up to length 10)."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 9,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1998-5881",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these sets can a DFA recognise?",
+"options": [
+"The numbers 1, 2, 4, 8, …, 2<sup>n</sup>, … written in binary",
+"The numbers 1, 2, 4, …, 2<sup>n</sup>, … written in unary",
+"Binary strings with as many 0s as 1s",
+"The set {1, 101, 11011, 1110111, …}"
+],
+"answer": 0,
+"solution": [
+"Powers of two in binary are 1, 10, 100, … = 10*: regular.",
+"In unary they are 1<sup>2<sup>n</sup></sup> — the gaps keep doubling, not regular. Equal 0s and 1s needs counting. 1<sup>n</sup>01<sup>n</sup> needs counting too."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 10,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1998-5885",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "k is a fixed integer. Pick a regular expression for the binary strings in which every 0 is immediately followed by <b>exactly</b> k 1s and preceded by <b>at least</b> k 1s.",
+"options": [
+"1*1<sup>k</sup>(01<sup>k</sup>)* + 1<sup>+</sup>",
+"1<sup>+</sup>1<sup>k</sup>(01<sup>k</sup>)* + 1*",
+"1<sup>+</sup>1<sup>k</sup>(01<sup>k</sup>)* + 1<sup>+</sup>",
+"1<sup>k</sup>(01<sup>k</sup>)* + 1*"
+],
+"answer": 0,
+"solution": [
+"If there is at least one 0: some 1s (at least k) come first — 1*1<sup>k</sup> — then each 0 is followed by exactly k 1s, which also serve as the 'at least k' before the next 0: (01<sup>k</sup>)*.",
+"Strings with no 0 at all are just runs of 1s: 1<sup>+</sup>.",
+"(B) and (C) demand k+1 ones before the first 0 and miss 1<sup>k</sup>01<sup>k</sup>; (D) misses 1<sup>k+1</sup>01<sup>k</sup>.",
+"Checked by program for k = 1, 2, 3: (A) never accepts a wrong string and misses only ε — the best option given."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 57,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-5887",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Over {0, 1}, which regular expression gives exactly the strings that do <b>not</b> contain 100 as a substring?",
+"options": [
+"0*(1 + 0)*",
+"0*1010*",
+"0*1*01*",
+"0*(10 + 1)*"
+],
+"answer": 3,
+"solution": [
+"Once a 1 has appeared, a 0 may follow it only if a 1 comes right after — otherwise 100 appears. So after the leading 0s, the string is built from the blocks 1 and 10.",
+"That is 0*(10 + 1)*. (A) allows 100; (B) cannot make 0; (C) cannot make 1. Checked by program on every string up to length 10."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 44,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-5891",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "ε is the empty string. Which two of these regular expressions describe the same language?<br>(i) (00)*(ε + 0) &nbsp; (ii) (00)* &nbsp; (iii) 0* &nbsp; (iv) 0(00)*",
+"options": [
+"(i) and (ii)",
+"(ii) and (iii)",
+"(i) and (iii)",
+"(iii) and (iv)"
+],
+"answer": 2,
+"solution": [
+"(00)* gives every even number of 0s; (00)*0 gives every odd number. Together, (00)*(ε + 0) gives every number of 0s — that is 0*.",
+"(ii) misses odd lengths and (iv) misses even lengths (and ε), so only (i) = (iii)."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 8,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-5867",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which regular expression gives the binary strings with <b>exactly two</b> 1s?",
+"options": [
+"(0 + 1)*11(0 + 1)*",
+"0*110*",
+"0*10*10*",
+"(0 + 1)*1(0 + 1)*1(0 + 1)*"
+],
+"answer": 2,
+"solution": [
+"Only 0s may appear around and between the two 1s: 0*10*10*.",
+"(B) forces the two 1s to be adjacent (misses 101); (A) and (D) allow extra 1s."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 5,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-5871",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these is (are) <b>non-regular</b>?<br>L1 = {0<sup>m</sup>1<sup>n</sup> | 0 ≤ m ≤ n ≤ 10000}<br>L2 = {w | w reads the same forwards and backwards}<br>L3 = {w ∈ {0,1}* | w has an even number of 0s and an even number of 1s}",
+"options": [
+"L2 and L3 only",
+"L1 and L2 only",
+"L3 only",
+"L2 only"
+],
+"answer": 3,
+"solution": [
+"L1 is finite (bounded by 10000), so regular. L3 is a 4-state parity DFA.",
+"Palindromes (L2) need memory of the whole first half: not regular."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-8254",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R = (a + b)*(aa + bb)(a + b)*. Which regular expression describes the same language as R?",
+"options": [
+"(a(ba)* + b(ab)*)(a + b)<sup>+</sup>",
+"(a(ba)* + b(ab)*)*(a + b)*",
+"(a(ba)*(a + bb) + b(ab)*(b + aa))(a + b)*",
+"(a(ba)*(a + bb) + b(ab)*(b + aa))(a + b)<sup>+</sup>"
+],
+"answer": 2,
+"solution": [
+"Read up to the first doubled letter: an alternating run starting with a, a(ba)*, is broken either by a (giving …aa) or by bb; similarly b(ab)* is broken by b or aa. After that, anything: (a + b)*.",
+"(A) and (B) accept ab-only strings like 'ab', 'ba…'; (D) forces one extra symbol and misses 'aa'. Checked by program up to length 10."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 73,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2006-5863",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "In this automaton, s is the start state and t the only final state:<table><tr><th>state</th><th>a</th><th>b</th></tr><tr><td>→ s</td><td>y</td><td>t</td></tr><tr><td>y</td><td>s</td><td>y</td></tr><tr><td>* t</td><td>t</td><td>s</td></tr></table>Strings: u = abbaba, v = bab, w = aabb. Which is true?",
+"options": [
+"It accepts u and v but not w",
+"It accepts all three",
+"It rejects all three",
+"It accepts u but rejects v and w"
+],
+"answer": 3,
+"solution": [
+"u: s →a y →b y →b y →a s →b t →a t — ends in t, accepted.",
+"v: s →b t →a t →b s — rejected. w: s →a y →a s →b t →b s — rejected.",
+"So it accepts u only. (The handwritten notes first said 'rejects all three' — that was a copying slip; the simulation is clear.)"
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 3,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2006-5865",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An NFA over {a, b} with states s (start), p, r and t (final): s loops on a and b; s –a→ p; p –a,b→ r; r –b→ t. Which regular expression describes its language best?",
+"options": [
+"(a + b)* a (a + b) b",
+"(abb)*",
+"(a + b)* a (a + b)* b (a + b)*",
+"(a + b)*"
+],
+"answer": 0,
+"solution": [
+"To finish in t, the last three symbols must be a, then any symbol, then b; before them anything can be read on the loop at s.",
+"So: (a + b)* a (a + b) b (checked by program up to length 10)."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 5,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2006-7835",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement about regular languages is <b>not</b> true?",
+"options": [
+"Every language has a regular superset",
+"Every language has a regular subset",
+"Every subset of a regular language is regular",
+"Every subset of a finite language is regular"
+],
+"answer": 2,
+"solution": [
+"Σ* is a regular superset of everything, and ∅ is a regular subset of everything. A subset of a finite language is finite, hence regular.",
+"But {a<sup>n</sup>b<sup>n</sup>} is a subset of the regular a*b* and is not regular. So (C) is false."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2005-5854",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An NFA over {0, 1} with start state X:<table><tr><th>state</th><th>0</th><th>1</th></tr><tr><td>→ X</td><td>{Y, Z}</td><td>{X}</td></tr><tr><td>Y</td><td>{Y, Z}</td><td>∅</td></tr><tr><td>Z</td><td>{X}</td><td>{Y, Z}</td></tr></table>L1 = language when Y is the only final state; L2 = language when Z is the only final state. Which is true?",
+"options": [
+"L1 = L2",
+"L1 ⊂ L2",
+"L2 ⊂ L1",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"Look at where each state is entered: Y is entered on 0 from X and Y, and on 1 from Z. Z is entered on 0 from X and Y, and on 1 from Z. Same predecessors, same symbols.",
+"So after any input, Y is in the current set exactly when Z is: L1 = L2 (checked by program up to length 12).",
+"(The table follows the corrected figure of the paper: Z → Y on 1, Y → Z on 0.)"
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 37,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-5849",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which regular expression is <b>not</b> equivalent to (a + b + c)*?",
+"options": [
+"(a* + b* + c*)*",
+"(a*b*c*)*",
+"((ab)* + c*)*",
+"(a*b* + c*)*"
+],
+"answer": 2,
+"solution": [
+"In ((ab)* + c*)* every a is glued to a b, so the single string 'a' (or 'b') cannot be made.",
+"The other three can make each single letter and then repeat freely, so they are all strings over {a, b, c} (checked up to length 7)."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 7,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2018-069116bf",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2018",
+"year": 2018,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A DFA over {a, b} has four states that track the parity of a's and of b's: q0 = (even a, even b) is the start state, q1 = (odd a, even b), q2 = (even a, odd b), q3 = (odd a, odd b). Reading a flips the a-parity, reading b flips the b-parity. Only q3 is final. Which language does it accept?",
+"options": [
+"Strings with an even number of a's and an even number of b's",
+"Strings with an odd number of a's and an odd number of b's",
+"Strings with an odd number of a's or an odd number of b's",
+"Strings of odd length"
+],
+"answer": 1,
+"solution": [
+"The state always records (parity of a's, parity of b's) read so far.",
+"Ending in q3 means both counts are odd: odd a's <b>and</b> odd b's. (Load the 'Even number of a's' preset and extend it to try.)"
+],
+"src": "note:toc/dfa-basics",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

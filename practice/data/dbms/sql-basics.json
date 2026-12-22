@@ -1,0 +1,160 @@
+[
+{
+"id": "gatecs-2023-12069",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "dbms",
+"topic": "sql-basics",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "Student(rollNum, Name, Gender, Marks), key rollNum, holds (1, Naman, M, 62), (2, Aliya, F, 70), (3, Aliya, F, 80), (4, James, M, 82), (5, Swati, F, 65). How many rows does <code>SELECT * FROM Student WHERE gender = 'F' AND marks &gt; 65;</code> return?",
+"nat": [
+2,
+2
+],
+"solution": [
+"WHERE checks each row: rows 2 (F, 70) and 3 (F, 80) pass both tests.",
+"Swati has 65, and 65 &gt; 65 is false; the M rows fail the first test. Answer <b>2</b> (first example in the lab)."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 59,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-4812",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "dbms",
+"topic": "sql-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Table T(X, Y) starts with one row (1, 1). A new row is inserted 128 times, each with X = MX + 1 and Y = 2·MY + 1, where MX and MY are the current maximum X and Y. What does <code>SELECT Y FROM T WHERE X = 7;</code> return?",
+"options": [
+"127",
+"255",
+"129",
+"257"
+],
+"answer": 0,
+"solution": [
+"Y goes 1, 3, 7, 15, 31, 63, 127 for X = 1 … 7 (each time Y = 2Y + 1, i.e. 2<sup>X</sup> − 1).",
+"At X = 7, Y = 2<sup>7</sup> − 1 = <b>127</b>. The lab's GATE 2011 example builds the rows with INSERT … SELECT MAX(…)."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 32,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1999-5161",
+"exam": "GATE CS",
+"label": "GATE CS 1999",
+"year": 1999,
+"set": null,
+"subject": "dbms",
+"topic": "sql-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these is/are correct?",
+"options": [
+"An SQL query automatically eliminates duplicates",
+"An SQL query will not work if the relations have no indexes",
+"SQL permits the same attribute name to be repeated in one relation",
+"None of the above"
+],
+"answer": 3,
+"solution": [
+"SQL keeps duplicates unless DISTINCT is used.",
+"Indexes only speed queries up; without them a query still runs (by scanning).",
+"A table cannot have two columns with the same name. So none of (a)–(c) is correct."
+],
+"src": "gfg:gate-cs-1999",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2005-5156",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "dbms",
+"topic": "sql-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "salesinfo(salespersonid, totalsales, commission). The commission is raised by 2% if ≤ 50000, by 4% if in (50000, 100000], by 6% if &gt; 100000. Three scripts, each a separate transaction:<br>T1: <code>UPDATE salesinfo SET commission = commission*1.02 WHERE commission &lt;= 50000</code><br>T2: <code>UPDATE salesinfo SET commission = commission*1.04 WHERE commission &gt; 50000 AND commission &lt;= 100000</code><br>T3: <code>UPDATE salesinfo SET commission = commission*1.06 WHERE commission &gt; 100000</code><br>Which way of running them updates every commission correctly?",
+"options": [
+"T1, then T2, then T3",
+"T2, then T3, with T1 running concurrently throughout",
+"T3, then T2, with T1 running concurrently throughout",
+"T3, then T2, then T1"
+],
+"answer": 3,
+"solution": [
+"A raise only increases a value, so it can push a row into a <b>higher</b> slab. If that slab's update runs later, the row is raised twice (50000 → 51000 by T1, then → 53040 by T2).",
+"Running the highest slab first (T3, T2, T1) means a raised row only lands in a slab that has already been processed. Concurrent T1 could see half-updated rows. Compare both orders in the lab."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 67,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2015-5187deb0",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2015",
+"year": 2015,
+"set": null,
+"subject": "dbms",
+"topic": "sql-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "<code>SELECT * FROM customers WHERE city LIKE '%GAhab%'</code> returns customers whose city",
+"options": [
+"starts with GAhab",
+"ends with GAhab",
+"contains GAhab anywhere",
+"is exactly GAhab"
+],
+"answer": 2,
+"solution": [
+"% matches any run of characters, including none, on both sides.",
+"So the pattern matches any city containing the substring GAhab."
+],
+"src": "note:dbms/sql-basics",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2015-d6c695ce",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2015",
+"year": 2015,
+"set": null,
+"subject": "dbms",
+"topic": "sql-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "On a table, <code>SELECT name … WHERE age &gt; 21</code> returns 10 rows and <code>SELECT name … WHERE height &gt; 180</code> returns 7 rows. How many rows can <code>SELECT name … WHERE (age &gt; 21) OR (height &gt; 180)</code> return?",
+"options": [
+"Exactly 17",
+"At least 7 and at most 10",
+"At least 10 and at most 17",
+"Any number from 0 to 17"
+],
+"answer": 2,
+"solution": [
+"OR returns every row that passes either test — the union of the two row sets.",
+"If all 7 tall people are also older than 21 the union is 10; if no one is in both it is 17. So between 10 and 17."
+],
+"src": "note:dbms/sql-basics",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

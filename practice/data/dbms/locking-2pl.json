@@ -1,0 +1,165 @@
+[
+{
+"id": "gatecs-2024-s2-14002",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "dbms",
+"topic": "locking-2pl",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which statements about the two-phase locking (2PL) protocol are TRUE? (more than one may be correct)",
+"options": [
+"2PL permits only serializable schedules",
+"Under 2PL a transaction always locks an item just before each operation and releases it just after that operation",
+"Under 2PL, once a transaction releases any lock it cannot obtain any new lock",
+"Deadlock is possible under 2PL"
+],
+"answer": [
+0,
+2,
+3
+],
+"solution": [
+"(C) is the definition: a growing phase, then a shrinking phase with no new locks.",
+"(A) follows from it: ordering transactions by their lock points gives an equivalent serial schedule, so every 2PL schedule is conflict serializable.",
+"(D) T1 holds A and waits for B while T2 holds B and waits for A — basic 2PL does nothing to prevent this.",
+"(B) is wrong: lock-use-unlock around every single operation would let a transaction lock again after unlocking, which 2PL forbids."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-5214",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "dbms",
+"topic": "locking-2pl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A transaction T needs objects O1 … Ok. It (1) takes exclusive locks on O1 … Ok in increasing order of their addresses, (2) does all its reads and writes, (3) releases all locks. This protocol",
+"options": [
+"guarantees serializability and deadlock-freedom",
+"guarantees neither",
+"guarantees serializability but not deadlock-freedom",
+"guarantees deadlock-freedom but not serializability"
+],
+"answer": 0,
+"solution": [
+"All locks are taken before any is released → it is two-phase locking → <b>serializable</b>.",
+"Everyone locks in the same global order (increasing address), so a cycle \"T1 holds a low item and waits for a high one held by T2, which waits for a lower one\" can't form → <b>deadlock-free</b>."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 61,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1999-5219",
+"exam": "GATE CS",
+"label": "GATE CS 1999",
+"year": 1999,
+"set": null,
+"subject": "dbms",
+"topic": "locking-2pl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Schedule (time order): 1 T1 read A · 2 T2 read B · 3 T1 write A · 4 T2 read A · 5 T2 write A · 6 T2 write B · 7 T1 read B · 8 T1 write B. Which is correct?",
+"options": [
+"Serializable, and can occur under 2PL",
+"Serializable, but cannot occur under 2PL",
+"Not serializable, but can occur under 2PL",
+"Not serializable, and cannot occur under 2PL"
+],
+"answer": 3,
+"solution": [
+"A: T1 writes A (3) before T2 reads it (4) → T1 → T2. B: T2 writes B (6) before T1 reads it (7) → T2 → T1. Cycle → <b>not serializable</b>.",
+"2PL only ever produces conflict-serializable schedules, so this one <b>cannot occur</b> under 2PL."
+],
+"src": "gfg:gate-cs-1999",
+"qno": 31,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-5211",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "locking-2pl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which level of locking gives the highest degree of concurrency in a relational database?",
+"options": [
+"Page",
+"Table",
+"Row",
+"Page, table and row locking all give the same concurrency"
+],
+"answer": 2,
+"solution": [
+"The finer the lock, the fewer transactions it blocks. A row lock blocks only users of that row; a page lock blocks every row on the page; a table lock blocks the whole table. <b>Row</b> wins (at the cost of managing more locks)."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 21,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2017-fd10e166",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2017",
+"year": 2017,
+"set": null,
+"subject": "dbms",
+"topic": "locking-2pl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is FALSE?",
+"options": [
+"Two-phase locking suffers from deadlock",
+"Timestamp-ordering protocols suffer from more aborts",
+"Timestamp-ordering protocols suffer from cascading rollbacks whereas 2PL does not"
+],
+"answer": 2,
+"solution": [
+"(A) true: basic 2PL can deadlock. (B) true: timestamp ordering rejects late operations by aborting.",
+"(C) false: basic 2PL also allows cascading rollback, since a transaction may release an X lock before it commits and others may read that data."
+],
+"src": "note:dbms/locking-2pl",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2006-755e4f93",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2006 (options reconstructed)",
+"year": 2006,
+"set": null,
+"subject": "dbms",
+"topic": "locking-2pl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The two-phase locking protocol in a DBMS is",
+"options": [
+"a concurrency mechanism that is deadlock-free",
+"a concurrency mechanism that is not deadlock-free",
+"a recovery mechanism",
+"a mechanism that lets a transaction lock again after unlocking"
+],
+"answer": 1,
+"solution": [
+"2PL guarantees serializability but <b>not</b> freedom from deadlock: two transactions can each hold a lock the other needs while still in their growing phases."
+],
+"src": "note:dbms/locking-2pl",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

@@ -1,0 +1,250 @@
+[
+{
+"id": "gatecs-2024-s1-13851",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which of the following process state transitions is/are <b>NOT</b> possible? (More than one may be correct.)",
+"options": [
+"Ready → Waiting",
+"Running → Ready",
+"Running → Terminated",
+"Waiting → Running"
+],
+"answer": [
+0,
+3
+],
+"solution": [
+"A process starts waiting only by asking for I/O or an event — and it can ask only while it is running. So Ready → Waiting cannot happen.",
+"A woken process never jumps straight onto the CPU; it goes Waiting → Ready and waits to be dispatched. So Waiting → Running is not possible either.",
+"Running → Ready (preemption) and Running → Terminated (exit) are normal."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 2,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-3049",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "For a system with preemptive scheduling:<br>I. A running process can move to ready.<br>II. A ready process can move to running.<br>III. A blocked process can move to running.<br>IV. A blocked process can move to ready.<br>Which are TRUE?",
+"options": [
+"I, II and III only",
+"II and III only",
+"I, II and IV only",
+"I, II, III and IV"
+],
+"answer": 2,
+"solution": [
+"I (preemption), II (dispatch) and IV (I/O done) are all normal moves.",
+"A blocked process never jumps straight to Running — it first joins the Ready queue and waits to be dispatched. So III is false."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 22,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s3-7601",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The maximum number of processes that can be in the Ready state in a computer system with n CPUs is",
+"options": [
+"n",
+"n<sup>2</sup>",
+"2n",
+"independent of n"
+],
+"answer": 3,
+"solution": [
+"n limits how many processes can be <i>Running</i> at once, not how many can wait.",
+"The Ready queue can hold any number of processes (limited only by memory/PCB table size), so the maximum is independent of n."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 59,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4968",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A uniprocessor's state diagram: Start →A→ Ready, Ready →B→ Running, Running →C→ Ready, Running →D→ Terminated, Running →F→ Blocked, Blocked →E→ Ready. There are always processes in Ready.<br>I. If a process makes transition D, another process immediately makes transition A.<br>II. A process P2 in Blocked can make transition E while another process P1 is running.<br>III. The OS uses preemptive scheduling.<br>IV. The OS uses non-preemptive scheduling.<br>Which are TRUE?",
+"options": [
+"I and II",
+"I and III",
+"II and III",
+"II and IV"
+],
+"answer": 2,
+"solution": [
+"I is false: when the running process terminates, the scheduler picks a Ready process — that is transition B, not A (admitting a new process).",
+"II is true: an I/O can finish for P2 at any time, whoever is running. III is true because arrow C (Running → Ready) exists, so IV is false."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 32,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-2968",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of the following does <b>not</b> interrupt a running process?",
+"options": [
+"A device",
+"The timer",
+"The scheduler process",
+"A power failure"
+],
+"answer": 2,
+"solution": [
+"Devices, the timer and a power failure all raise hardware interrupts.",
+"The scheduler is kernel code that runs <i>because</i> of such an interrupt or a system call; it does not interrupt anything by itself."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 45,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-7623",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "When an interrupt occurs, an operating system",
+"options": [
+"ignores the interrupt",
+"always changes the state of the interrupted process to blocked and schedules another process",
+"always resumes execution of the interrupted process after handling the interrupt",
+"may change the state of the interrupted process and schedule another process"
+],
+"answer": 3,
+"solution": [
+"After handling the interrupt the scheduler decides. If, say, the interrupt woke up a higher-priority process, it may run that one instead; otherwise the interrupted process simply continues.",
+"So it <i>may</i> switch — neither 'always' option is right, and interrupts are never just ignored."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 23,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-2985",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A process-state diagram has these arrows: New → Ready, Ready → Running, <b>Running → Ready</b>, Running → Blocked, Blocked → Ready, Running → Terminated. (Diagram redrawn in words.) Such a diagram represents",
+"options": [
+"a batch operating system",
+"an operating system with a preemptive scheduler",
+"an operating system with a non-preemptive scheduler",
+"a uniprogrammed operating system"
+],
+"answer": 1,
+"solution": [
+"The arrow Running → Ready means the OS can take the CPU away from a process that has not finished and is not waiting for anything.",
+"Taking the CPU away like that is preemption, so the scheduler is preemptive."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 18,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2006-7828",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An OS has this process-state diagram: Start → Ready (create), Ready → Running (schedule), Running → Terminated (exit), Running → Blocked (wait for I/O or a resource), Blocked → Ready (I/O done or resource released). There is <b>no</b> Running → Ready arrow. Which statement must be FALSE about this OS?",
+"options": [
+"It is a multiprogrammed operating system",
+"It uses preemptive scheduling",
+"It uses non-preemptive scheduling",
+"It is a multi-user operating system"
+],
+"answer": 1,
+"solution": [
+"Preemption needs an arrow from Running back to Ready (the OS takes the CPU away). That arrow is missing.",
+"So the OS cannot be preemptive. Several processes can still wait in Ready, so it may be multiprogrammed or multi-user."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 13,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "isro-2023-e5c8e956",
+"exam": "ISRO",
+"label": "ISRO Scientist/Engineer CS 2023",
+"year": 2023,
+"set": null,
+"subject": "os",
+"topic": "process-states-schedulers",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Match the schedulers (i) Long-term (ii) Medium-term (iii) Short-term with (P) must be very fast (Q) controls the degree of multiprogramming (R) swapping.",
+"options": [
+"i–Q, ii–R, iii–P",
+"i–P, ii–R, iii–Q",
+"i–R, ii–Q, iii–P",
+"i–Q, ii–P, iii–R"
+],
+"answer": 0,
+"solution": [
+"Long-term admits processes → controls degree of multiprogramming (Q).",
+"Medium-term swaps processes out and in (R).",
+"Short-term runs every few ms → must be very fast (P).",
+"(The matching is from the paper; the option lines here are re-created.)"
+],
+"src": "note:os/process-states-schedulers",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

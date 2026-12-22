@@ -1,0 +1,165 @@
+[
+{
+"id": "gatecs-2025-s1-144433",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "dbms",
+"topic": "recoverability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Schedule: R1(X) W1(Y) R2(X) R2(Y) R3(Y), and then T1 aborts. Which other transactions must also be rolled back?",
+"options": [
+"Only T2",
+"Only T3",
+"Both T2 and T3",
+"Neither T2 nor T3"
+],
+"answer": 2,
+"solution": [
+"R2(X) reads the initial X — harmless. But R2(Y) and R3(Y) both read the Y written by T1, which had not committed (dirty reads).",
+"When T1 aborts, that Y value is undone, so every transaction that read it must roll back: <b>T2 and T3</b> (a cascading rollback)."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 15,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s2-5239",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "dbms",
+"topic": "recoverability",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "S: R2(Y), R1(X), R3(Z), R1(Y), W1(X), R2(Z), W2(Y), R3(X), W3(Z).<br>P: S is conflict serializable.<br>Q: If T3 commits before T1 finishes, then S is recoverable.<br>Which is correct?",
+"options": [
+"Both P and Q are true",
+"P is true and Q is false",
+"P is false and Q is true",
+"Both P and Q are false"
+],
+"answer": 1,
+"solution": [
+"Conflicts: R1(Y) before W2(Y) → T1 → T2; R2(Z) before W3(Z) → T2 → T3; W1(X) before R3(X) → T1 → T3. No cycle → <b>P is true</b> (order T1, T2, T3).",
+"R3(X) reads the X written by uncommitted T1. If T3 commits first and T1 then aborts, T3 can't be undone → not recoverable. <b>Q is false</b>."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 42,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s2-5216",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "dbms",
+"topic": "recoverability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S = r2(X); r1(X); r2(Y); w1(X); r1(Y); w2(X); a1; a2 (ai = Ti aborts). Which is TRUE?",
+"options": [
+"S is non-recoverable",
+"S is recoverable, but has a cascading abort",
+"S does not have a cascading abort",
+"S is strict"
+],
+"answer": 2,
+"solution": [
+"Every read here reads an initial value — no transaction reads data written by another. So no abort can force another abort: <b>no cascading abort</b> (and S is recoverable).",
+"S is not strict: w2(X) overwrites X while its writer T1 has not finished."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 61,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s3-5210",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "dbms",
+"topic": "recoverability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Partial schedule (time 1–9): T1 read(A), T1 write(A), T2 read(C), T2 write(C), T2 read(B), T2 write(B), T2 read(A), T2 commit, T1 read(B). T1 fails right after time 9. Which is correct?",
+"options": [
+"T2 must be aborted, then both T1 and T2 restarted to ensure atomicity",
+"S is non-recoverable and cannot ensure atomicity",
+"Only T2 must be aborted and restarted to ensure atomicity",
+"S is recoverable; atomicity is ensured and nothing more is needed"
+],
+"answer": 1,
+"solution": [
+"At time 7, T2 reads A written by T1, which has not committed (a dirty read).",
+"At time 8, T2 commits — before T1. When T1 fails, T1's write of A must be undone, but T2 has already committed using it and a committed transaction can't be rolled back.",
+"So S is <b>non-recoverable</b> and atomicity can't be guaranteed."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s2-5202",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 2",
+"year": 2014,
+"set": 2,
+"subject": "dbms",
+"topic": "recoverability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Schedule S (time order): T2 reads X; T3 writes X, commits; T1 writes X, commits; T2 writes Y, reads Z, commits; T4 reads X, reads Y, commits. Which is correct?",
+"options": [
+"S is conflict serializable but not recoverable",
+"S is not conflict serializable but is recoverable",
+"S is both conflict serializable and recoverable",
+"S is neither conflict serializable nor recoverable"
+],
+"answer": 2,
+"solution": [
+"Conflicts: T2 → T3, T2 → T1 (T2's read of X comes before both writes), T3 → T1 (write–write on X), T1 → T4, T3 → T4 (X), T2 → T4 (Y). No cycle → conflict serializable (T2, T3, T1, T4).",
+"The only reads of other transactions' data are T4's reads of X (from T1) and Y (from T2), and both writers committed before T4 commits → recoverable. Answer <b>(C)</b>."
+],
+"src": "gfg:gate-cs-2014-set-2-gq",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-5206",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "dbms",
+"topic": "recoverability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which scenario may lead to an irrecoverable error in a database system?",
+"options": [
+"A transaction writes an item after it was read by an uncommitted transaction",
+"A transaction reads an item after it was read by an uncommitted transaction",
+"A transaction reads an item after it was written by a committed transaction",
+"A transaction reads an item after it was written by an uncommitted transaction"
+],
+"answer": 3,
+"solution": [
+"Reading an uncommitted write is a dirty read. If the reader commits and the writer then aborts, the reader's committed work rests on a value that never existed — irrecoverable.",
+"Read-after-read never matters; reading a committed value is safe; writing after an uncommitted read can be handled by aborting/rolling back normally."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 29,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

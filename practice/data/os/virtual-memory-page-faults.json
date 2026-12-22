@@ -1,0 +1,371 @@
+[
+{
+"id": "gatecs-2020-3868",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A paging system has a 1-level page table in main memory and a TLB. A memory access takes 100 ns, a TLB lookup 20 ns, and each page transfer to or from disk 5000 ns. TLB hit ratio 95%, page-fault rate 10%; for 20% of faults a dirty page must be written back before the needed page is read. TLB update time is negligible. What is the average memory access time in ns (1 decimal place)?",
+"nat": [
+154.5,
+154.5
+],
+"solution": [
+"TLB hit: 20 + 100 = 120 ns.",
+"TLB miss (5%): 20 + page table 100 + then: no fault (90%) → data 100; fault (10%) → 5000 + 100, or 2 × 5000 + 100 if dirty (20%).",
+"0.95 × 120 + 0.05 × [20 + 0.9 × 200 + 0.1 × (0.8 × 5100 + 0.2 × 10100)] = <b>154.5 ns</b> (computed in a script, the standard model for this question)."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 63,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2018-3795",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "With demand paging, a memory access takes M units on average if the page is in memory and D units if it causes a page fault. The measured average access time is X units. What is the page-fault rate?",
+"options": [
+"(D − M) / (X − M)",
+"(X − M) / (D − M)",
+"(D − X) / (D − M)",
+"(X − M) / (D − X)"
+],
+"answer": 1,
+"solution": [
+"X = (1 − r)M + rD → X − M = r(D − M) → r = (X − M) / (D − M) (checked with sample numbers)."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 17,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2011-3730",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Page-fault service time is 10 ms and the average memory access time is 20 ns. If one page fault happens every 10<sup>6</sup> memory accesses, what is the effective memory access time?",
+"options": [
+"21 ns",
+"30 ns",
+"23 ns",
+"35 ns"
+],
+"answer": 1,
+"solution": [
+"Fault rate = 10<sup>−6</sup>; 10 ms = 10<sup>7</sup> ns.",
+"20 + 10<sup>−6</sup> × 10<sup>7</sup> = 20 + 10 = <b>30 ns</b>."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-3745",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A computer has 32-bit virtual and 32-bit physical addresses. Since both spaces are the same size, the OS designers remove virtual memory entirely. Which is true?",
+"options": [
+"Efficient multi-user support is no longer possible",
+"The processor cache can be organised more efficiently",
+"Hardware support for memory management is no longer needed",
+"CPU scheduling can be made more efficient"
+],
+"answer": 2,
+"solution": [
+"With no virtual memory there is no address translation, so the MMU / paging hardware isn't needed (C).",
+"Multi-user support is still possible (e.g. with partitions), and caches and scheduling don't depend on it."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 63,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-7429",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is swap space on the disk used for?",
+"options": [
+"Saving temporary HTML pages",
+"Saving process data (pages moved out of RAM)",
+"Storing the super-block",
+"Storing device drivers"
+],
+"answer": 1,
+"solution": [
+"Swap holds pages (or whole processes) that were moved out of main memory, to be brought back later."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 21,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-3746",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The minimum number of page frames that must be given to a running process is determined by",
+"options": [
+"the instruction set architecture",
+"the page size",
+"the physical memory size",
+"the number of processes in memory"
+],
+"answer": 0,
+"solution": [
+"One instruction may touch several pages (the instruction itself, operands, indirect addresses) and must be able to complete, so the worst case of the instruction set fixes the minimum."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 21,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-3749",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which is NOT an advantage of shared, dynamically linked libraries over statically linked ones?",
+"options": [
+"Smaller executable files",
+"Fewer page faults overall in the system",
+"Faster program start-up",
+"Existing programs need not be re-linked to use newer library versions"
+],
+"answer": 2,
+"solution": [
+"Dynamic linking does work at load/run time (finding libraries, resolving symbols), so start-up is slower, not faster.",
+"The others are real advantages: one shared copy in memory means smaller files and fewer page faults, and an updated library is picked up automatically."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 76,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-3755",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is FALSE?",
+"options": [
+"Virtual memory translates a program's address space into the physical address space",
+"Virtual memory lets a program be larger than primary memory",
+"Virtual memory increases the degree of multiprogramming",
+"Virtual memory reduces context-switching overhead"
+],
+"answer": 3,
+"solution": [
+"Virtual memory does translation, lets programs exceed RAM and lets more programs be resident — but it doesn't make context switches cheaper (switching address spaces and TLB flushes add cost)."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 8,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-3757",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Where does swap space reside?",
+"options": [
+"RAM",
+"Disk",
+"ROM",
+"On-chip cache"
+],
+"answer": 1,
+"solution": [
+"Swap space is an area on disk (a partition or a file) that holds pages pushed out of RAM."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2000-3760",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Servicing a page fault takes 10 ms on average and a memory access takes 1 µs. With a 99.99% hit ratio, the average memory access time is",
+"options": [
+"1.9999 ms",
+"1 ms",
+"9.999 µs",
+"1.9999 µs"
+],
+"answer": 3,
+"solution": [
+"0.9999 × 1 µs + 0.0001 × 10,000 µs = 0.9999 + 1 = <b>1.9999 µs</b>."
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 45,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1999-3784",
+"exam": "GATE CS",
+"label": "GATE CS 1999",
+"year": 1999,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which are advantages of virtual memory?<br>a) Faster memory access on average.<br>b) Processes can get protected address spaces.<br>c) The linker can assign addresses independent of where the program is loaded in physical memory.<br>d) Programs larger than physical memory can run.",
+"options": [
+"a and b",
+"b and c",
+"b and d",
+"All of the above"
+],
+"answer": 2,
+"solution": [
+"b: each process gets its own address space, checked by the hardware. d: only the needed pages must be in RAM.",
+"a is false — translation and page faults make access slower, not faster. c is possible without virtual memory too (relocation / base registers), so it isn't counted as its advantage."
+],
+"src": "gfg:gate-cs-1999",
+"qno": 36,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1998-6477",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An instruction takes i µs, and a page fault adds j µs. If on average a page fault occurs every k instructions, the effective instruction time is",
+"options": [
+"i + j/k",
+"i + j × k",
+"(i + j) / k",
+"(i + j) × k"
+],
+"answer": 0,
+"solution": [
+"Every instruction costs i, and the fault cost j is shared by k instructions → i + j/k."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 53,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-3780",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Match the page-table flag bits with their purposes:<br>I. Dirty &nbsp; II. R/W &nbsp; III. Reference &nbsp; IV. Valid<br>a. Page initialisation &nbsp; b. Write-back policy &nbsp; c. Page protection &nbsp; d. Page replacement policy",
+"options": [
+"I-d, II-a, III-b, IV-c",
+"I-b, II-c, III-a, IV-d",
+"I-c, II-d, III-a, IV-b",
+"I-b, II-c, III-d, IV-a"
+],
+"answer": 3,
+"solution": [
+"Dirty → only modified pages are written back (b). R/W → protection (c). Reference → used by replacement algorithms like clock/LRU approximations (d). Valid → whether the page has been brought in/initialised (a)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 54,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-8239",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "os",
+"topic": "virtual-memory-page-faults",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A demand-paging system takes 100 time units to service a page fault and 300 time units when the replaced page is dirty. A memory access takes 1 time unit. The probability of a page fault is p, and when a fault happens the probability that the page is dirty is also p. The measured average access time is 3 time units. What is p?",
+"options": [
+"0.0194",
+"0.233",
+"0.514",
+"0.981"
+],
+"answer": 0,
+"solution": [
+"Average fault cost = (1 − p) × 100 + p × 300 = 100 + 200p.",
+"3 = 1 + p(100 + 200p) → 200p² + 100p − 2 = 0 → p ≈ <b>0.0194</b> (solved numerically).",
+"(The GfG copy prints this option as 0.194, which looks like a lost zero.)"
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 58,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

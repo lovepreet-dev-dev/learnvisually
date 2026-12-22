@@ -1,0 +1,269 @@
+[
+{
+"id": "gatecs-2025-s1-144468",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "Over the alphabet {a, b, c}, how many strings of length 5 contain at least one pair of equal adjacent symbols (aa, bb or cc)?",
+"nat": [
+195,
+195
+],
+"solution": [
+"Count the opposite: strings with no two equal neighbours. First symbol 3 ways, every next symbol 2 ways (anything but the previous one): 3·2⁴ = 48.",
+"All strings: 3⁵ = 243. Answer = 243 − 48 = <b>195</b> (checked by listing all 243)."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-9267",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Which of these sets are uncountable?<br>S1: all recursively enumerable languages over {0,1}<br>S2: all syntactically valid C programs<br>S3: all languages over {0,1}<br>S4: all non-regular languages over {0,1}",
+"options": [
+"S1 and S2",
+"S3 and S4",
+"S1 and S4",
+"S2 and S3"
+],
+"answer": 1,
+"solution": [
+"Every RE language has a Turing machine, and machines/programs are finite strings — so S1 and S2 are countable.",
+"S3 = power set of {0,1}* — uncountable.",
+"Regular languages are countable, so removing them from S3 leaves an uncountable set: S4 is uncountable."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 43,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2018-5904",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "Define L<sup>0</sup> = {ε} and L<sup>i</sup> = L<sup>i−1</sup>·L for i &gt; 0. The <i>order</i> of L is the smallest k with L<sup>k</sup> = L<sup>k+1</sup>. L1 over {0} is accepted by this automaton: start state q0 (final) –0→ q1 (final) –0→ q2 (not final) –0→ q1. What is the order of L1? (The original figure is described in words.)",
+"nat": [
+2,
+2
+],
+"solution": [
+"Runs: ε ends in q0 ✓, 0 in q1 ✓, 00 in q2 ✗, 000 in q1 ✓ … so L1 = ε + 0(00)* = {ε} ∪ odd-length strings of 0s.",
+"L<sup>1</sup> = L1 (no even length ≥ 2). L<sup>2</sup> = L1·L1 adds odd+odd = every even length, so L<sup>2</sup> = 0*.",
+"L<sup>3</sup> = 0*·L1 = 0* = L<sup>2</sup>. Smallest k with L<sup>k</sup> = L<sup>k+1</sup> is <b>2</b> (checked by program up to length 12)."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 40,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s3-5955",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Σ is a finite non-empty alphabet and 2<sup>Σ*</sup> is the power set of Σ* (the set of all languages over Σ). Which is TRUE?",
+"options": [
+"Both 2<sup>Σ*</sup> and Σ* are countable",
+"2<sup>Σ*</sup> is countable, Σ* is uncountable",
+"2<sup>Σ*</sup> is uncountable, Σ* is countable",
+"Both are uncountable"
+],
+"answer": 2,
+"solution": [
+"Σ* can be listed in order: ε, then all length-1 strings, then length-2 … — every string gets a position, so Σ* is countable.",
+"The power set of a countably infinite set is uncountable (Cantor's diagonal argument), so the set of all languages is uncountable."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 35,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2013-4698",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L1 = ∅ (the empty language) and L2 = {a}. What is L1·L2* ∪ L1*?",
+"options": [
+"{ε}",
+"∅",
+"a*",
+"{ε, a}"
+],
+"answer": 0,
+"solution": [
+"Concatenating with ∅ gives ∅ (there is no string to take from L1), so L1·L2* = ∅.",
+"∅* = {ε} (zero pieces is always allowed).",
+"∅ ∪ {ε} = <b>{ε}</b>."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 41,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2012-157675",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "L = {ab, aa, baa}. Which of these strings are in L*?<br>1. abaabaaabaa &nbsp; 2. aaaabaaaa &nbsp; 3. baaaaabaaaab &nbsp; 4. baaaaabaa",
+"options": [
+"1, 2 and 3",
+"2, 3 and 4",
+"1, 2 and 4",
+"1, 3 and 4"
+],
+"answer": 2,
+"solution": [
+"A string is in L* if it can be cut into pieces that are all ab, aa or baa.",
+"1 = ab·aa·baa·ab·aa ✓ &nbsp; 2 = aa·aa·baa·aa ✓ &nbsp; 4 = baa·aa·ab·aa ✓",
+"3 = baaaaabaaaab: the last piece must be ab (the only piece ending in b), leaving baaaaabaaa. That must start with baa, leaving aaabaaa → aa, ab, aa and one lone a is left over. No other cut exists, so 3 ∉ L* (a program tried every split)."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 25,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-5987",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For a language L ⊆ {0,1}*, let init(L) be the set of all prefixes of strings in L: init(L) = {u | uv ∈ L for some v}. Take L = all <b>non-empty</b> strings with equal numbers of 0s and 1s. What is init(L)?",
+"options": [
+"All binary strings with unequal numbers of 0s and 1s",
+"All binary strings, including ε",
+"All binary strings with exactly one more 0 than 1s, or one more 1 than 0s",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"Take any string u. If it has d more 0s than 1s, append d 1s (or the other way round) — now the counts are equal, so u is a prefix of a string in L.",
+"ε is a prefix of 01 ∈ L. So every binary string is a prefix: init(L) = {0,1}*.",
+"Checked by program for every string up to length 6."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 34,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2005-5852",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What does the regular expression <code>01*0</code> describe?",
+"options": [
+"A finite set of finite strings",
+"An infinite set of finite strings",
+"A finite set of infinite strings",
+"An infinite set of infinite strings"
+],
+"answer": 1,
+"solution": [
+"A string is always a finite sequence of symbols, so 'infinite strings' are impossible.",
+"1* allows any number of 1s: 00, 010, 0110, … — infinitely many strings, each finite."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 5,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2019-711ddc3d",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2019",
+"year": 2019,
+"set": null,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "How many bit strings of length 10 start with 1 or end with 00?",
+"options": [
+"640",
+"768",
+"512",
+"896"
+],
+"answer": 0,
+"solution": [
+"Start with 1: 2⁹ = 512. End with 00: 2⁸ = 256. Both: 2⁷ = 128.",
+"Inclusion–exclusion: 512 + 256 − 128 = <b>640</b>."
+],
+"src": "note:toc/strings-languages",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2018-12e55890",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2018",
+"year": 2018,
+"set": null,
+"subject": "toc",
+"topic": "strings-languages",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "How many substrings (including the empty string) does the string <code>adefbghnmp</code> have? All its 10 symbols are different.",
+"options": [
+"10",
+"55",
+"56",
+"1024"
+],
+"answer": 2,
+"solution": [
+"All symbols differ, so every block is a different substring: 10 + 9 + … + 1 = 10·11/2 = 55 non-empty ones.",
+"Add ε: <b>56</b>. (Load the NET example in the lab.)"
+],
+"src": "note:toc/strings-languages",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

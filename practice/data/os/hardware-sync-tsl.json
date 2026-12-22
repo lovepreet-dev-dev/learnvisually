@@ -1,0 +1,83 @@
+[
+{
+"id": "gatecs-2012-2904",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "os",
+"topic": "hardware-sync-tsl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Fetch_And_Add(X, i) atomically reads X, adds i to it and returns the <i>old</i> value. A busy-wait lock uses an unsigned shared L, initially 0 (0 = free, anything else = taken):<pre>AcquireLock(L) { while (Fetch_And_Add(L, 1)) L = 1; }\nReleaseLock(L) { L = 0; }</pre>This implementation",
+"options": [
+"fails because L can overflow",
+"fails because L can be non-zero when the lock is actually free",
+"works correctly but may starve some processes",
+"works correctly without starvation"
+],
+"answer": 1,
+"solution": [
+"A waiter gets a non-zero old value and is about to execute the loop body L = 1. Meanwhile the holder releases: L = 0.",
+"The waiter now runs L = 1 — the lock is free but L says 'taken'. Every process keeps seeing a non-zero value, so nobody may ever get in."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 32,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-2954",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "os",
+"topic": "hardware-sync-tsl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A critical section uses test-and-set, with X initially 0:<pre>void enter_CS(X) { while (test-and-set(X)); }\nvoid leave_CS(X) { X = 0; }</pre>I. It is deadlock-free. II. It is starvation-free. III. Processes enter in FIFO order. IV. More than one process can be in the CS at once. Which are TRUE?",
+"options": [
+"I only",
+"I and II",
+"II and III",
+"IV only"
+],
+"answer": 0,
+"solution": [
+"Test-and-set is atomic, so only one process finds X = 0 — IV is false — and whenever the CS is free someone gets in, so it is deadlock-free (I).",
+"There is no queue: an unlucky process can lose the race forever. So it is neither starvation-free nor FIFO."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-2962",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "os",
+"topic": "hardware-sync-tsl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "fetch-and-set x, y atomically sets memory location x to 1 and puts the old value of x into y. A binary semaphore is built as:<pre>void P(binary_semaphore *s) {\n  unsigned y; unsigned *x = &amp;(s-&gt;value);\n  do { fetch-and-set x, y; } while (y);\n}\nvoid V(binary_semaphore *s) { s-&gt;value = 0; }</pre>Which is true?",
+"options": [
+"It may not work if context switching is disabled inside P",
+"A pair of normal load/store instructions could replace fetch-and-set",
+"The implementation of V is wrong",
+"The code does not implement a binary semaphore"
+],
+"answer": 0,
+"solution": [
+"P spins until another process runs V. On a uniprocessor, if context switches are disabled while spinning, the process holding the semaphore can never run V — the spinner loops forever.",
+"Plain load + store would not be atomic (two processes could both see 0), and V = 'store 0' is correct."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 61,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

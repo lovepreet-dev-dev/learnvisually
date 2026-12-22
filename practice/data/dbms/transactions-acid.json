@@ -1,0 +1,167 @@
+[
+{
+"id": "gatecs-2025-s2-144545",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "dbms",
+"topic": "transactions-acid",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "An audit of a bank finds this: two joint holders of account A started transfers of ₹10,000 each from A to B at the same moment. Both transactions read A's balance as ₹11,000 and both were allowed to finish. B was credited ₹10,000 twice, but A was debited only once and ended with ₹1,000. Which ACID properties were <b>certainly</b> violated? (more than one may be correct)",
+"options": [
+"Atomicity",
+"Consistency",
+"Isolation",
+"Durability"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"Isolation: each transfer read A = 11,000 before the other wrote, so the interleaving behaved like no serial order — T2's debit overwrote T1's (a lost update).",
+"Consistency: ₹20,000 reached B but only ₹10,000 left A — money was created; the rule \"total money stays the same\" is broken. (Also A could not legally pay ₹20,000 out of ₹11,000.)",
+"Atomicity is not certainly broken: each transaction ran all its steps. Durability is not broken: committed effects stayed. Answer: <b>Consistency and Isolation</b>."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 27,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-13996",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "dbms",
+"topic": "transactions-acid",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "After the DBMS tells the user that a transaction finished successfully, its effect must remain even if the system crashes before all its changes have reached the disk. This property is called",
+"options": [
+"durability",
+"atomicity",
+"consistency",
+"isolation"
+],
+"answer": 0,
+"solution": [
+"\"Once committed, the change survives any later failure\" is the definition of <b>durability</b>.",
+"The DBMS achieves it by forcing the log records to disk before reporting commit; after a crash it redoes them."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 27,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-5213",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "dbms",
+"topic": "transactions-acid",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which one of these is NOT one of the ACID properties of database transactions?",
+"options": [
+"Atomicity",
+"Consistency",
+"Isolation",
+"Deadlock-freedom"
+],
+"answer": 3,
+"solution": [
+"ACID = Atomicity, Consistency, Isolation, <b>Durability</b>.",
+"Deadlock-freedom is a property some concurrency-control protocols have — it is not part of ACID."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 32,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s2-5208",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 2",
+"year": 2015,
+"set": 2,
+"subject": "dbms",
+"topic": "transactions-acid",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A transaction moves ₹50 between two bank accounts: read(x); x := x − 50; write(x); read(y); y := y + 50; write(y). The requirement that x + y must be the same before and after the transaction is which property?",
+"options": [
+"Atomicity",
+"Consistency",
+"Isolation",
+"Durability"
+],
+"answer": 1,
+"solution": [
+"A rule about the data itself (a constraint such as \"the total stays constant\") that must hold before and after a transaction is <b>consistency</b>.",
+"Atomicity would be \"both writes or neither\"; that is a different requirement."
+],
+"src": "gfg:gate-cs-2015-set-2-gq",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2005-7815",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "dbms",
+"topic": "transactions-acid",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Of the ACID properties, durability requires that the changes made by a successfully committed transaction persist",
+"options": [
+"except when the operating system crashes",
+"except when a disk crashes",
+"except after a power failure",
+"always, whatever kind of failure happens"
+],
+"answer": 3,
+"solution": [
+"Durability has no exceptions in its definition: committed changes must survive <b>every</b> kind of failure.",
+"In practice a disk crash is handled by keeping the log and backups on other disks (and replicas), so the committed data can still be rebuilt."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 24,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-x-f5f5df42",
+"exam": "UGC NET",
+"label": "UGC NET CS (year not given in the notes)",
+"year": null,
+"set": null,
+"subject": "dbms",
+"topic": "transactions-acid",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The problem that occurs when one transaction updates a database item and then the transaction fails for some reason is the",
+"options": [
+"lost update problem",
+"temporary update (dirty read) problem",
+"incorrect summary problem",
+"none of these"
+],
+"answer": 1,
+"solution": [
+"The update stays in the database only <i>temporarily</i>: the transaction fails and its change is rolled back.",
+"If another transaction read it in between, it used a value that never really existed — the <b>temporary update / dirty read</b> problem (Elmasri &amp; Navathe's name for it)."
+],
+"src": "note:dbms/transactions-acid",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

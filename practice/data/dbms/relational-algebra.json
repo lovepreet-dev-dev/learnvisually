@@ -1,0 +1,454 @@
+[
+{
+"id": "gatecs-2024-s2-14015",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Person(<u>pid</u>, city) gives each person's city. Using only selection, projection, cross product and rename, what is the minimum number of cross products needed to list cities where at least 3 persons live?",
+"options": [
+"1",
+"2",
+"3",
+"4"
+],
+"answer": 1,
+"solution": [
+"Three different persons of one city must be seen together in one tuple: ρ<sub>P1</sub>(Person) × ρ<sub>P2</sub>(Person) × ρ<sub>P3</sub>(Person) — that is 2 cross products.",
+"Then σ<sub>P1.city=P2.city=P3.city ∧ P1.pid≠P2.pid ∧ P1.pid≠P3.pid ∧ P2.pid≠P3.pid</sub> and π<sub>P1.city</sub>. One product only shows pairs, which proves ≥ 2."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 45,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2023-12026",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "In a relational database, the <b>degree</b> (arity) of a relation means",
+"options": [
+"the number of attributes in the relation",
+"the number of tuples stored in the relation",
+"the number of entries (cells) in the relation",
+"the number of distinct domains used by the schema"
+],
+"answer": 0,
+"solution": [
+"Degree = number of columns (attributes). The number of rows is the <b>cardinality</b>."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s1-5136",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "r(A, B) has 1200 tuples. A takes integer values 6–20 and B integer values 1–20, uniformly and independently. Estimate the number of tuples in σ<sub>(A > 10) ∨ (B = 18)</sub>(r).",
+"nat": [
+820,
+820
+],
+"solution": [
+"P(A > 10) = 10/15 (values 11…20 out of 6…20). P(B = 18) = 1/20.",
+"P(A>10 or B=18) = 10/15 + 1/20 − (10/15)(1/20) = 41/60.",
+"1200 × 41/60 = <b>820</b>."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-8043c028",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "P(X, Y, Z) = (X1,Y1,Z1) (X1,Y1,Z2) (X2,Y2,Z2) (X2,Y4,Z4)<br>Q(X, Y, T) = (X2,Y1,2) (X1,Y2,5) (X1,Y1,6) (X3,Y3,1)<br>R(Y, V) = (Y1,V1) (Y3,V2) (Y2,V3) (Y2,V2)<br>How many tuples does π<sub>X</sub>(σ<sub>P.Y = R.Y ∧ R.V = V2</sub>(P × R)) − π<sub>X</sub>(σ<sub>Q.Y = R.Y ∧ Q.T > 2</sub>(Q × R)) return?",
+"nat": [
+1,
+1
+],
+"solution": [
+"First part: R rows with V2 are (Y3,V2) and (Y2,V2); P rows with Y = Y2 or Y3: only (X2,Y2,Z2) → {X2}.",
+"Second part: Q rows with T > 2 are (X1,Y2,5), (X1,Y1,6); both Ys occur in R → {X1}.",
+"{X2} − {X1} = {X2}: <b>1</b> tuple. Try it in the lab (preset GATE 2019): P × R, then σ, then π."
+],
+"src": "gfg:gate-cs-2019",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s1-5199",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The SELECT clause of an SQL query corresponds to which relational algebra operation?",
+"options": [
+"selection σ",
+"selection σ, except that SQL keeps duplicates",
+"projection π",
+"projection π, except that SQL keeps duplicates"
+],
+"answer": 3,
+"solution": [
+"SELECT picks columns, like π. (The WHERE clause is the σ.)",
+"π works on sets and removes duplicate rows; SQL keeps them unless you write DISTINCT."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 65,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-2cb18e2e",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A1 and A2 are attribute sets of r with A1 ⊂ A2, and F1, F2 are Boolean conditions on r's attributes. The optimised form of π<sub>A1</sub>(π<sub>A2</sub>(σ<sub>F1</sub>(σ<sub>F2</sub>(r)))) is",
+"options": [
+"π<sub>A1</sub>(σ<sub>F1 ∧ F2</sub>(r))",
+"π<sub>A1</sub>(σ<sub>F1 ∨ F2</sub>(r))",
+"π<sub>A2</sub>(σ<sub>F1 ∧ F2</sub>(r))",
+"π<sub>A2</sub>(σ<sub>F1 ∨ F2</sub>(r))"
+],
+"answer": 0,
+"solution": [
+"Two selections in a row = one selection with AND: σ<sub>F1</sub>(σ<sub>F2</sub>(r)) = σ<sub>F1∧F2</sub>(r).",
+"Projections cascade: the outer one wins when A1 ⊆ A2, so π<sub>A1</sub>(π<sub>A2</sub>(…)) = π<sub>A1</sub>(…)."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-4990",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(P, Q, R1, R2, R3) and S(P, Q, S1, S2), {P, Q} is the key of both. Which queries are equivalent?<br>I. π<sub>P</sub>(R ⋈ S)<br>II. π<sub>P</sub>(R) ⋈ π<sub>P</sub>(S)<br>III. π<sub>P</sub>(π<sub>P,Q</sub>(R) ∩ π<sub>P,Q</sub>(S))<br>IV. π<sub>P</sub>(π<sub>P,Q</sub>(R) − (π<sub>P,Q</sub>(R) − π<sub>P,Q</sub>(S)))",
+"options": [
+"Only I and II",
+"Only I and III",
+"Only I, II and III",
+"Only I, III and IV"
+],
+"answer": 3,
+"solution": [
+"I joins on both P and Q, so it gives P of the (P, Q) pairs common to R and S. III says the same with ∩.",
+"IV: X − (X − Y) = X ∩ Y, so IV = III.",
+"II matches on P alone: R (1, a) and S (1, b) give P = 1 in II but nothing in I. (Checked on 2000 random instances.)"
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 68,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-5148",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "For an arbitrary predicate P, the query <code>SELECT DISTINCT a1, …, an FROM r1, …, rm WHERE P</code> is equivalent to",
+"options": [
+"π<sub>a1…an</sub>(σ<sub>P</sub>(r1 × r2 × … × rm))",
+"π<sub>a1…an</sub>(σ<sub>P</sub>(r1 ⋈ r2 ⋈ … ⋈ rm))",
+"π<sub>a1…an</sub>(σ<sub>P</sub>(r1 ∪ r2 ∪ … ∪ rm))",
+"π<sub>a1…an</sub>(σ<sub>P</sub>(r1 ∩ r2 ∩ … ∩ rm))"
+],
+"answer": 0,
+"solution": [
+"A comma-separated FROM list is a Cartesian product; WHERE is σ; SELECT DISTINCT is π (which removes duplicates).",
+"Natural join would wrongly force equality on same-named columns; ∪ and ∩ need union-compatible tables."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 30,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2001-5075",
+"exam": "GATE CS",
+"label": "GATE CS 2001",
+"year": 2001,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A graph's edges are stored in Adj(X, Y). Which query cannot be written as a relational algebra expression of fixed length?",
+"options": [
+"All vertices adjacent to a given vertex",
+"All vertices that have self loops",
+"All vertices on cycles of fewer than three vertices",
+"All vertices reachable from a given vertex"
+],
+"answer": 3,
+"solution": [
+"A: σ<sub>X=v</sub>; B: σ<sub>X=Y</sub>; C: self loops plus pairs (x,y),(y,x) via one self-product.",
+"Reachability needs paths of any length, i.e. a transitive closure — one join per step, so no fixed-length expression works (SQL needs WITH RECURSIVE)."
+],
+"src": "gfg:gate-cs-2001-gq",
+"qno": 24,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2000-5080",
+"exam": "GATE CS",
+"label": "GATE CS 2000",
+"year": 2000,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "employee(name, salary, deptno), department(deptno, deptname, address). Which query CANNOT be written with the basic operators ∪, −, ×, π, σ, ρ?",
+"options": [
+"Department address of every employee",
+"Employees whose name equals their department's name",
+"The sum of all employees' salaries",
+"All employees of a given department"
+],
+"answer": 2,
+"solution": [
+"A, B and D are a σ over a product plus π.",
+"Basic relational algebra has no aggregate functions; SUM needs the extended operator 𝒢 (or SQL's SUM)."
+],
+"src": "gfg:gate-cs-2000-gq",
+"qno": 23,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1998-5006",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R1(A, B) and R2(C, D) are union compatible. What is R1 ⋈<sub>A = C ∧ B = D</sub> R2 (as a set of tuples)?",
+"options": [
+"R1 ∪ R2",
+"R1 × R2",
+"R1 − R2",
+"R1 ∩ R2"
+],
+"answer": 3,
+"solution": [
+"A pair survives only when the R1 tuple equals the R2 tuple in every column — exactly the tuples present in both.",
+"(The joined row shows those values twice, but the set of tuples is R1 ∩ R2.)"
+],
+"src": "gfg:gate-cs-1998",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1998-5007",
+"exam": "GATE CS",
+"label": "GATE CS 1998",
+"year": 1998,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R1, R2 are relations, C1, C2 selection conditions and A1, A2 attributes of R1. Which rewrite (left side replaced by right side) is <b>incorrect</b>?",
+"options": [
+"σ<sub>C1</sub>(σ<sub>C2</sub>(R1)) → σ<sub>C2</sub>(σ<sub>C1</sub>(R1))",
+"σ<sub>C1</sub>(π<sub>A1</sub>(R1)) → π<sub>A1</sub>(σ<sub>C1</sub>(R1))",
+"σ<sub>C1</sub>(R1 ∪ R2) → σ<sub>C1</sub>(R1) ∪ σ<sub>C1</sub>(R2)",
+"π<sub>A1</sub>(σ<sub>C1</sub>(R1)) → σ<sub>C1</sub>(π<sub>A1</sub>(R1))"
+],
+"answer": 3,
+"solution": [
+"(a) selections commute; (c) σ distributes over ∪; (b) on the left C1 can only use A1, so filtering first gives the same rows.",
+"(d) fails when C1 uses an attribute outside A1: after π<sub>A1</sub> that column is gone and the condition can't be checked."
+],
+"src": "gfg:gate-cs-1998",
+"qno": 54,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-5164",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "EMP(<u>eno</u>, name, age), PROJ(<u>pno</u>, name), INVOLVED(<u>eno, pno</u>). Which expression is equivalent to<br><code>SELECT eno FROM EMP, INVOLVED WHERE EMP.eno = INVOLVED.eno AND INVOLVED.pno = 3</code>? (Part of a longer question.)",
+"options": [
+"π<sub>EMP.eno</sub>(σ<sub>EMP.eno = INVOLVED.eno ∧ INVOLVED.pno = 3</sub>(EMP × INVOLVED))",
+"σ<sub>pno = 3</sub>(EMP × INVOLVED)",
+"π<sub>eno</sub>(EMP) ∪ π<sub>eno</sub>(σ<sub>pno = 3</sub>(INVOLVED))",
+"π<sub>eno</sub>(EMP) − π<sub>eno</sub>(σ<sub>pno = 3</sub>(INVOLVED))"
+],
+"answer": 0,
+"solution": [
+"FROM → ×, WHERE → σ, SELECT → π. Option A is the direct translation.",
+"(Since every INVOLVED.eno is an employee, π<sub>eno</sub>(σ<sub>pno=3</sub>(INVOLVED)) gives the same set.)"
+],
+"src": "gfg:gate-cs-1997",
+"qno": 75,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-700ad8f6",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "EMP(<u>eno</u>, name, age). What does π<sub>age</sub>(EMP) − π<sub>E.age</sub>(σ<sub>E.age &lt; EMP.age</sub>(ρ<sub>E</sub>(EMP) × EMP)) find? (Part of a longer question.)",
+"options": [
+"The minimum age",
+"The maximum age",
+"All ages except the minimum",
+"Ages shared by two or more employees"
+],
+"answer": 1,
+"solution": [
+"The subtracted part lists every age that is smaller than some other employee's age — i.e. every age except the largest.",
+"All ages minus those = the <b>maximum age</b> (the same trick as the notes' maximum loan amount)."
+],
+"src": "gfg:gate-cs-1997",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-8246",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "r has 1000 tuples and attribute A is uniformly distributed over [0, 500]. The best estimate of the size of σ<sub>A ≤ 100</sub>(r) is",
+"options": [
+"50",
+"100",
+"150",
+"200"
+],
+"answer": 3,
+"solution": [
+"Fraction of the range satisfying A ≤ 100 ≈ 100/500 = 1/5.",
+"1000 × 1/5 = <b>200</b> (with integer values 0…500 it is 101/501 × 1000 ≈ 202, still closest to 200)."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 65,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-8249",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "branch(b-name, b-city, assets), account(a-num, b-name, bal), depositor(c-name, a-number); account and depositor are much bigger than branch. Which is the most efficient form of π<sub>c-name</sub>(σ<sub>b-city='Agra' ∧ bal&lt;0</sub>(branch ⋈ (account ⋈ depositor)))?",
+"options": [
+"π<sub>c-name</sub>(σ<sub>bal&lt;0</sub>(σ<sub>b-city='Agra'</sub>(branch) ⋈ account) ⋈ depositor)",
+"π<sub>c-name</sub>(σ<sub>b-city='Agra'</sub>(branch) ⋈ (σ<sub>bal&lt;0</sub>(account) ⋈ depositor))",
+"π<sub>c-name</sub>((σ<sub>b-city='Agra'</sub>(branch) ⋈ σ<sub>b-city='Agra' ∧ bal&lt;0</sub>(account)) ⋈ depositor)",
+"π<sub>c-name</sub>(σ<sub>b-city='Agra' ∧ bal&lt;0</sub>(account) ⋈ depositor)"
+],
+"answer": 0,
+"solution": [
+"Rule: push each selection down to the table it filters, and join the small filtered table first so every later join sees few rows.",
+"(A) filters the small branch table, joins it with account, filters bal, and only then touches the huge depositor table.",
+"(B) joins two big tables first; (C) applies b-city to account, which has no such column; (D) drops branch, which is needed for b-city."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 68,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2013-9fd50ae5",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013",
+"year": 2013,
+"set": null,
+"subject": "dbms",
+"topic": "relational-algebra",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "If D1, D2, …, Dn are the domains of a relation's attributes, the relation is a subset of",
+"options": [
+"D1 ∪ D2 ∪ … ∪ Dn",
+"D1 × D2 × … × Dn",
+"D1 ∩ D2 ∩ … ∩ Dn",
+"D1 − D2 − … − Dn"
+],
+"answer": 1,
+"solution": [
+"Each tuple picks one value from every domain, so all possible tuples = D1 × D2 × … × Dn; a table holds some of them.",
+"Example: D1 = {1, 2}, D2 = {a, b} → possible tuples (1,a) (1,b) (2,a) (2,b)."
+],
+"src": "note:dbms/relational-algebra",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

@@ -1,0 +1,302 @@
+[
+{
+"id": "gatecs-2024-s2-13985",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "About an owner entity set and its weak entity set in the ER model, which statement is TRUE?",
+"options": [
+"Neither must have total participation in the identifying relationship",
+"Both must have total participation in the identifying relationship",
+"The owner entity set must have total participation in the identifying relationship",
+"The weak entity set must have total participation in the identifying relationship"
+],
+"answer": 3,
+"solution": [
+"A weak entity can't exist without its owner (existence dependency), so <b>every</b> weak entity takes part — total participation (double line).",
+"An owner may have no weak entities at all (an account with no transactions yet), so its side can be partial."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-5046",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "In an ER diagram, the supporting (identifying) many-to-one relationship of a weak entity set is drawn as",
+"options": [
+"a diamond with a double/bold border",
+"a rectangle with a double/bold border",
+"an oval with a double/bold border",
+"an oval containing underlined identifiers"
+],
+"answer": 0,
+"solution": [
+"Double rectangle = weak entity set; <b>double diamond</b> = its identifying relationship; double oval = multivalued attribute; underlined name in an oval = key attribute."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 24,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2017-s2-8573",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Entity types A and B are linked by a relationship R that has no attribute of its own. Under which condition can the table for R be merged into the table of A (without NULLs)?",
+"options": [
+"R is one-to-many and A's participation is total",
+"R is one-to-many and A's participation is partial",
+"R is many-to-one and A's participation is total",
+"R is many-to-one and A's participation is partial"
+],
+"answer": 2,
+"solution": [
+"R can only be folded into the table on the <b>many</b> side. For A to be that side, R must be many-to-one from A to B.",
+"Every A row then stores the key of its one B. If A's participation is total, every row has that value — no NULLs."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 16,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s1-5082",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "E1 and E2 are linked by an m:n relationship R12; E1 and E3 by a 1:n relationship R13 (1 on E1's side). Each entity has two single-valued attributes, one of them the key; relationships have no attributes. Minimum number of relations if all must be in 3NF?",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 2,
+"solution": [
+"One table per strong entity: E1, E2, E3 → 3.",
+"R13 is 1:n, so E3 gets E1's key as a foreign key — no new table.",
+"R12 is m:n → its own table (key of E1, key of E2).",
+"Total <b>4</b>. (In the paper the answer was asked as a number.)"
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 65,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-4991",
+"exam": "GATE CS",
+"label": "GATE CS 2008 (linked Q1)",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "M(M1, M2, M3) is many-to-one with P(P1, P2) through R1, and every M takes part. N(N1, N2) is a weak entity set whose owner is P (relationship R2). Minimum number of tables to represent M, N, P, R1 and R2?",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 1,
+"solution": [
+"M(M1, M2, M3, P1) — R1 is M:1, so P1 goes into M; total participation means no NULLs.",
+"P(P1, P2).",
+"N(P1, N1, N2) — PK (P1, N1); R2 needs no table.",
+"Total <b>3</b>. (Lab: GATE linked Qs example.)"
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 2,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-4992",
+"exam": "GATE CS",
+"label": "GATE CS 2008 (linked Q2)",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Same ER model as above. Which is a correct attribute set for one of the tables?",
+"options": [
+"{M1, M2, M3, P1}",
+"{M1, P1, N1, N2}",
+"{M1, P1, N1}",
+"{M1, P1}"
+],
+"answer": 0,
+"solution": [
+"R1 is many-to-one from M to P, so M's table carries P1: {M1, M2, M3, P1}.",
+"N's table is {P1, N1, N2}; it never contains M1."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 8,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2005-4998",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Entities E1 and E2 (simple single-valued attributes) are linked by two relationships: R1 one-to-many and R2 many-to-many, neither with attributes. Minimum number of tables?",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 1,
+"solution": [
+"E1 and E2 → 2 tables.",
+"R1 (1:N) → foreign key on the N side, no table.",
+"R2 (M:N) → its own table.",
+"Total <b>3</b>."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 75,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2004-5084",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "E1(A11 key, A12, A13) has a 1:m relationship R (no attributes) with E2(A21 key, A22, A23), where A23 is multivalued. Minimum number of tables if every table must be in 3NF?",
+"options": [
+"2",
+"3",
+"5",
+"4"
+],
+"answer": 1,
+"solution": [
+"E1(A11, A12, A13).",
+"E2(A21, A22, A11) — 1:m puts E1's key on the m side.",
+"A23 is multivalued → E2_A23(A21, A23).",
+"Total <b>3</b>. (Lab: GATE IT 2004 example.)"
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 73,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2017-0cdbd89f",
+"exam": "UGC NET",
+"label": "UGC NET CS Jan 2017",
+"year": 2017,
+"set": null,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Entity sets M and N: M 1–R1–M N (one-to-many) and M M–R2–N N (many-to-many). Minimum number of tables?",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 1,
+"solution": [
+"M; N with FK of M (for R1); a table for R2.",
+"Total <b>3</b>. (Lab: UGC NET Jan 2017 example.)"
+],
+"src": "note:dbms/weak-entity-er-to-tables",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2015-815bc641",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2015",
+"year": 2015,
+"set": null,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "E1 1–R1–M E2 and E1 M–R2–M E2. Minimum number of tables?",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 1,
+"solution": [
+"E1; E2 with FK of E1 (R1 is 1:M); a table for the M:M R2.",
+"Total <b>3</b>."
+],
+"src": "note:dbms/weak-entity-er-to-tables",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2004-1e0bfba8",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "weak-entity-er-to-tables",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The entity type on which a weak entity type depends is called the",
+"options": [
+"Identifying owner",
+"Discriminator",
+"Partial key",
+"Dependent entity"
+],
+"answer": 0,
+"solution": [
+"The strong entity set a weak set depends on is its <b>identifying owner</b>; the link is the identifying relationship."
+],
+"src": "note:dbms/weak-entity-er-to-tables",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

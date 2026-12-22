@@ -1,0 +1,515 @@
+[
+{
+"id": "gatecs-2025-s2-144565",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "All FDs are listed. R1(A, B, C, D, E): D → E, EA → B, EB → C. R2(A, B, C, D): A → D, A → B, C → A. Which statements are true? (Select all that apply.)",
+"options": [
+"R1 is in 3NF",
+"R2 is in 3NF",
+"R1 is NOT in 3NF",
+"R2 is NOT in 3NF"
+],
+"answer": [
+2,
+3
+],
+"solution": [
+"R1: key AD. D → E has a non-superkey left side and non-prime E — not 3NF (it is even a partial dependency).",
+"R2: key C. A → D and A → B have non-key A and non-prime right sides — transitive, not 3NF. Both are NOT in 3NF (lab presets)."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 46,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s1-13856",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which statements about a relation R in 1NF are true? (Select all that apply.)",
+"options": [
+"R cannot have a foreign key",
+"R can have a multi-attribute key",
+"R cannot have more than one candidate key",
+"R cannot have a composite attribute"
+],
+"answer": [
+1,
+3
+],
+"solution": [
+"1NF only demands atomic values, so a composite attribute is not allowed (D true).",
+"Composite keys, several candidate keys and foreign keys are all fine in 1NF (B true; A and C false)."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 7,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-5132",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Relation R is in 3NF but not in BCNF. Which statement is true?",
+"options": [
+"R has a non-trivial FD X → A where X is not a superkey and A is a prime attribute",
+"R has a non-trivial FD X → A where X is not a superkey, A is non-prime and X is not a proper subset of any key",
+"R has a non-trivial FD X → A where X is not a superkey, A is non-prime and X is a proper subset of some key",
+"Some cell of R holds a set instead of an atomic value"
+],
+"answer": 0,
+"solution": [
+"Not BCNF: some non-trivial X → A has X not a superkey. 3NF then forces A to be prime.",
+"(B) would be a transitive dependency (breaks 3NF), (C) a partial one (breaks 2NF), (D) breaks 1NF."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 46,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2018-5100",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Four registration schemas (primary key first): I. (rollno, courses) where courses is a set of courses, rollno → courses. II. (rollno, courseid, email) with rollno, courseid → email and email → rollno. III. (rollno, courseid, marks, grade) with rollno, courseid → marks, grade and marks → grade. IV. (rollno, courseid, credit) with rollno, courseid → credit and courseid → credit. Which one is in 3NF but not in BCNF?",
+"options": [
+"Schema I",
+"Schema II",
+"Schema III",
+"Schema IV"
+],
+"answer": 1,
+"solution": [
+"I is not even 1NF (set-valued). III: marks → grade is transitive (2NF). IV: courseid → credit is partial (1NF).",
+"II: keys (rollno, courseid) and (email, courseid); email → rollno has prime rollno on the right — 3NF but not BCNF (lab presets)."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 64,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s1-5000",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Articles(VOLUME, NUMBER, STARTPAGE, ENDPAGE, TITLE, YEAR, PRICE) has primary key (VOLUME, NUMBER, STARTPAGE, ENDPAGE) with FDs key → TITLE, key → PRICE and (VOLUME, NUMBER) → YEAR. It is redesigned as (VOLUME, NUMBER, STARTPAGE, ENDPAGE, TITLE, PRICE) and (VOLUME, NUMBER, YEAR). What is the weakest normal form the new design satisfies but the old one does not?",
+"options": [
+"1NF",
+"2NF",
+"3NF",
+"BCNF"
+],
+"answer": 1,
+"solution": [
+"Old: YEAR depends on (VOLUME, NUMBER), part of the key — partial dependency, so only 1NF.",
+"New: both tables have every FD from a key — BCNF. The weakest form gained is <b>2NF</b>."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s1-5060",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 1",
+"year": 2014,
+"set": 1,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "S1: every table with two single-valued attributes is in 1NF, 2NF, 3NF and BCNF. S2: AB → C, D → E, E → C is a minimal cover for { AB → C, D → E, AB → E, E → C }. Which is correct?",
+"options": [
+"S1 true, S2 false",
+"Both true",
+"S1 false, S2 true",
+"Both false"
+],
+"answer": 0,
+"solution": [
+"S1: with two attributes every non-trivial FD has a key on the left — BCNF. True.",
+"S2: the proposed cover loses AB → E: with it, (AB)⁺ = ABC has no E. A real minimal cover is AB → E, D → E, E → C (AB → C follows). False."
+],
+"src": "gfg:gate-cs-2014-set-1-gq",
+"qno": 14,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2013-4710",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "R(A, B, C, D, E, F, G, H) has F = { CH → G, A → BC, B → CFH, E → A, F → EG }, and F⁺ is exactly the set of FDs that hold. R is:",
+"options": [
+"in 1NF but not in 2NF",
+"in 2NF but not in 3NF",
+"in 3NF but not in BCNF",
+"in BCNF"
+],
+"answer": 0,
+"solution": [
+"Keys: AD, BD, DE, DF. Prime: A, B, D, E, F; non-prime: C, G, H.",
+"A → BC: A is part of key AD and C is non-prime — partial dependency. So 1NF only (lab preset 'GATE 2013')."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 55,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2012-157679",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which statement is true?",
+"options": [
+"Every relation in 3NF is also in BCNF",
+"R is in 3NF if every non-prime attribute is fully functionally dependent on every key",
+"Every relation in BCNF is also in 3NF",
+"No relation can be in both BCNF and 3NF"
+],
+"answer": 2,
+"solution": [
+"BCNF is stricter than 3NF, so BCNF ⊂ 3NF. (B) describes 2NF, not 3NF."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 2,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2008-5058",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Book(Title, Author, Catalog_no, Publisher, Year, Price) and Collection(Title, Author, Catalog_no) satisfy: Title Author → Catalog_no; Catalog_no → Title, Author, Publisher, Year; Publisher Title Year → Price. {Author, Title} is the key of both. Which is true?",
+"options": [
+"Both are in BCNF",
+"Both are in 3NF only",
+"Book is in 2NF and Collection is in 3NF",
+"Both are in 2NF only"
+],
+"answer": 2,
+"solution": [
+"Book: keys (Title, Author) and Catalog_no. Price is non-prime and depends on (Publisher, Title, Year), which is not a superkey: transitive → not 3NF. No partial dependency → 2NF.",
+"Collection: Title Author → Catalog_no and Catalog_no → Title Author — both left sides are keys, so it is in BCNF, hence also in 3NF. (C) is the true statement (lab preset 'GATE 2008')."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 69,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-7371",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which statement is <b>false</b>?",
+"options": [
+"Any relation with two attributes is in BCNF",
+"A relation in which every key has only one attribute is in 2NF",
+"A prime attribute can be transitively dependent on a key in a 3NF relation",
+"A prime attribute can be transitively dependent on a key in a BCNF relation"
+],
+"answer": 3,
+"solution": [
+"(A) true: with two attributes every non-trivial FD has a key on the left. (B) true: no key has a proper part, so no partial dependency.",
+"(C) true: 3NF allows X → A with A prime even when X is not a superkey.",
+"(D) false: in BCNF every determinant is a superkey, so nothing — prime or not — can depend on a non-key."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 62,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-5067",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "StudentPerformance(name, courseNo, rollNo, grade) has the FDs (name, courseNo) → grade, (rollNo, courseNo) → grade, name → rollNo, rollNo → name. What is its highest normal form?",
+"options": [
+"2NF",
+"3NF",
+"BCNF",
+"4NF"
+],
+"answer": 1,
+"solution": [
+"Keys: (name, courseNo) and (rollNo, courseNo). Prime: name, rollNo, courseNo; non-prime: grade.",
+"grade depends on whole keys only. name → rollNo has a non-superkey left side, but rollNo is prime: allowed in 3NF, not in BCNF. Highest: <b>3NF</b> (lab preset)."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-5069",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A database has the FDs Date_of_birth → Age, Age → Eligibility, Name → Roll_number, Roll_number → Name, Course_number → Course_name, Course_number → Instructor, (Roll_number, Course_number) → Grade. The relation (Roll_number, Name, Date_of_birth, Age) is:",
+"options": [
+"in 2NF but not in 3NF",
+"in 3NF but not in BCNF",
+"in BCNF",
+"none of these"
+],
+"answer": 3,
+"solution": [
+"In this relation: DOB → Age, Name ↔ Roll_number. Keys: (Roll_number, DOB) and (Name, DOB).",
+"Age is non-prime and depends on DOB alone — part of a key. A partial dependency, so not even 2NF: none of the options."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 85,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1997-5096",
+"exam": "GATE CS",
+"label": "GATE CS 1997",
+"year": 1997,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(a, b, c, d) has only atomic values, and exactly the FDs a → c and b → d (plus those inferred) hold. The relation is:",
+"options": [
+"in 1NF but not in 2NF",
+"in 2NF but not in 1NF",
+"in 3NF",
+"none of these"
+],
+"answer": 0,
+"solution": [
+"The only key is ab (a and b are on no right side).",
+"a → c: a is part of the key and c is non-prime — a partial dependency. So R is in 1NF but not 2NF."
+],
+"src": "gfg:gate-cs-1997",
+"qno": 49,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-5089",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "R(A, B, C, D, E, P, G) satisfies AB → CD, DE → P, C → E, P → C and B → G. R is:",
+"options": [
+"in BCNF",
+"in 3NF but not BCNF",
+"in 2NF but not 3NF",
+"not in 2NF"
+],
+"answer": 3,
+"solution": [
+"(AB)⁺ = ABCDEGP, and A, B are on no right side: AB is the only key.",
+"B → G: B is part of the key and G is non-prime — partial dependency. Not in 2NF (lab preset)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 60,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-8248",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "How many of these implications about FDs (→) and MVDs (↠) are valid?<br>(i) A ↠ B and A ↠ C imply A → BC<br>(ii) A → B and A → C imply A ↠ BC<br>(iii) A ↠ BC and A → B imply A → C<br>(iv) A → BC and A → B imply A ↠ C",
+"options": [
+"0",
+"1",
+"2",
+"3"
+],
+"answer": 2,
+"solution": [
+"(ii): A → BC by union, and every FD is an MVD. Valid. (iv): A → BC gives A → C, hence A ↠ C. Valid.",
+"(i): MVDs never give an FD. Invalid. (iii): counter-example R(A, B, C, D) with rows (a, b, c1, d1), (a, b, c2, d2), (a, b, c1, d2), (a, b, c2, d1): A ↠ BC and A → B hold, but A → C fails.",
+"So <b>2</b> are valid."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 67,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2005-5087",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A table has fields F1 … F5 with F1 → F3, F2 → F4 and (F1, F2) → F5. In terms of normalisation, the table is in:",
+"options": [
+"1NF",
+"2NF",
+"3NF",
+"none of these"
+],
+"answer": 0,
+"solution": [
+"Key: (F1, F2). F1 → F3 and F2 → F4 make non-prime attributes depend on part of the key: partial dependencies. So only 1NF."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 22,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "ugcnet-2015-8b142a1b",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2015 (notes)",
+"year": 2015,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Decomposition (normalisation) helps eliminate which of these?",
+"options": [
+"Redundancy",
+"Inconsistencies",
+"Anomalies",
+"All of the above"
+],
+"answer": 3,
+"solution": [
+"Splitting tables so each fact is stored once removes redundancy, and with it the inconsistencies and insert/update/delete anomalies it causes."
+],
+"src": "note:dbms/normal-forms",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2013-47dfb283",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2013 (notes)",
+"year": 2013,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Relations produced from an E-R model will always be in:",
+"options": [
+"1NF",
+"2NF",
+"3NF",
+"4NF"
+],
+"answer": 0,
+"solution": [
+"Mapping an ER model gives tables with atomic columns (multivalued attributes get their own table), so 1NF is guaranteed; higher forms depend on the FDs."
+],
+"src": "note:dbms/normal-forms",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "ugcnet-2013-901f4bec",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 (notes)",
+"year": 2013,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which normal form is considered adequate for usual database design?",
+"options": [
+"2NF",
+"3NF",
+"4NF",
+"5NF"
+],
+"answer": 1,
+"solution": [
+"3NF removes partial and transitive dependencies and can always be reached losslessly while preserving dependencies, so it is the usual design target."
+],
+"src": "note:dbms/normal-forms",
+"verified": "solved and checked when the topic page was built (notes)"
+}
+]

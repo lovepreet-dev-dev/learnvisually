@@ -1,0 +1,441 @@
+[
+{
+"id": "gatecs-2026-s1-215840",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 1",
+"year": 2026,
+"set": 1,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "An undirected simple graph G is 2-colourable if its vertices can be coloured 0/1 with every edge joining different colours. Which statements are TRUE? (More than one may be correct.)",
+"options": [
+"A 2-colourable G may contain odd cycles",
+"A 2-colourable G may contain even cycles",
+"An optimal test for 2-colourability runs in Θ(|V| + |E|)",
+"An optimal test for 2-colourability runs in Θ(|E| log |V|)"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"2-colourable = bipartite = no odd cycle, so A is false and B is true (a square is 2-colourable).",
+"Testing is a BFS/DFS that colours level by level and checks every edge once: Θ(|V| + |E|), and no algorithm can skip reading the graph — C true, D (Θ(|E| log |V|)) false. Answer <b>B and C</b>."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-1",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-1a5ee671",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the chromatic number of this graph? (Figure as an edge list: vertices 0–7 around an octagon.)<br><span class=\"pyq-edges\">Edges: the octagon 0–1–2–3–4–5–6–7–0, plus 0–5, 1–4, 2–7, 3–6, 0–3, 1–6, 2–5, 4–7</span>",
+"options": [
+"3",
+"4",
+"2",
+"1"
+],
+"answer": 2,
+"solution": [
+"Every edge joins an even-numbered vertex to an odd-numbered one (check each chord: 0–5, 1–4, 2–7, 3–6, 0–3, 1–6, 2–5, 4–7).",
+"So the graph is bipartite: even = colour 1, odd = colour 2. Chromatic number <b>2</b>."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s1-13874",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "G has n vertices and chromatic number k. Which statements are always TRUE? (More than one may be correct.)",
+"options": [
+"G contains a complete subgraph on k vertices",
+"G has an independent set of size at least n/k",
+"G has at least k(k − 1)/2 edges",
+"G has a vertex of degree at least k"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"B: the k colour classes are independent sets covering n vertices, so one has ≥ n/k vertices. True.",
+"C: in a colouring with exactly k colours, every two classes must have an edge between them (else merge them and use k − 1). So ≥ k(k − 1)/2 edges. True.",
+"A is false (there are triangle-free graphs with large χ, e.g. the Grötzsch graph, χ = 4). D is false: K<sub>k</sub> has χ = k but maximum degree k − 1. Answer <b>B and C</b>."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 24,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2023-12063",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Vertices v<sub>1</sub>, …, v<sub>n</sub> of a simple graph G are coloured greedily in that order: colour(v<sub>i</sub>) = the smallest positive integer not used by a neighbour of v<sub>i</sub> already coloured. Δ(G) is the maximum degree. Which statements are TRUE? (More than one may be correct.)",
+"options": [
+"The procedure gives a proper vertex colouring",
+"It uses at most Δ(G) + 1 colours",
+"It uses at most Δ(G) colours",
+"It always uses exactly χ(G) colours"
+],
+"answer": [
+0,
+1
+],
+"solution": [
+"A: each vertex avoids its coloured neighbours' colours, so the colouring is proper. True.",
+"B: a vertex has at most Δ neighbours, so among 1 … Δ+1 one is free — at most Δ + 1 colours. True.",
+"C: false for a triangle (Δ = 2, needs 3). D: false — the order matters. Path a–b–c–d in the order a, d, b, c: a = 1, d = 1, b = 2, c sees 2 and 1 → 3 colours, although χ = 2. Answer <b>A and B</b>."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 54,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-10402",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Statements about the Petersen graph.<br><span class=\"pyq-edges\">(The Petersen graph: an outer 5-cycle, an inner 5-point star, and 5 spokes joining them — 10 vertices, 15 edges, every vertex of degree 3.)</span> Which are TRUE? (More than one may be correct.)",
+"options": [
+"Its chromatic number is 3",
+"It has a Hamiltonian path",
+"The second drawing in the paper (a 9-cycle plus a centre vertex) is isomorphic to it",
+"Its largest independent set has 3 vertices"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"A: it has 5-cycles (odd), so ≥ 3; a 3-colouring exists — chromatic number 3. True.",
+"B: it has a Hamiltonian path (but famously no Hamiltonian cycle). True.",
+"C: the paper shows a second drawing — a 9-cycle with a centre vertex joined to three of its vertices and three chords. Removing any vertex of the Petersen graph leaves a 9-vertex graph with a Hamiltonian cycle, so it can be drawn exactly like that: isomorphic. True.",
+"D: the largest independent set has 4 vertices, not 3. False. Answer <b>A, B, C</b> (A, B, D checked by brute force)."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 50,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-6358",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "G is K<sub>3,4</sub> plus a new vertex s joined to all 7 vertices of K<sub>3,4</sub>. What is the minimum number of colours needed to colour the <b>edges</b> of G (edges sharing a vertex must differ)?",
+"nat": [
+7,
+7
+],
+"solution": [
+"s has degree 7, so at least 7 colours.",
+"7 are enough: colour the 7 edges at s with 1…7, then the 12 edges of K<sub>3,4</sub> fit around them (a search finds such a colouring; 6 colours is impossible). Answer <b>7</b>."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 62,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2019-9221",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "How many different Hamiltonian cycles does the complete graph K<sub>n</sub> (n &gt; 2) have?",
+"options": [
+"n!",
+"(n − 1)!",
+"n − 1",
+"(n − 1)!/2"
+],
+"answer": 3,
+"solution": [
+"Fix the starting vertex (rotations are the same cycle): (n − 1)! orders of the rest.",
+"Each cycle is counted twice (once per direction): <b>(n − 1)!/2</b>."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2018-6289",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "What is the chromatic number of this graph? (Figure as an edge list.)<br><span class=\"pyq-edges\">Edges: a–b, a–c, a–e, b–c, b–d, b–f, c–d, c–e, d–f, e–f</span>",
+"nat": [
+3,
+3
+],
+"solution": [
+"a, b, c form a triangle, so at least 3.",
+"3 colours work: a = 1, b = 2, c = 3, d = 1, e = 2, f = 3 — check every edge differs. Chromatic number <b>3</b>."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 12,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2016-s2-6317",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "What is the minimum number of colours that is enough to vertex-colour <b>every</b> planar graph?",
+"nat": [
+4,
+4
+],
+"solution": [
+"The four colour theorem: every planar graph can be coloured with 4 colours.",
+"And 4 are sometimes needed (K<sub>4</sub> is planar). Answer <b>4</b>."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 13,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2009-4944",
+"exam": "GATE CS",
+"label": "GATE CS 2009",
+"year": 2009,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the chromatic number of a simple connected graph with n ≥ 2 vertices and no cycle of odd length?",
+"options": [
+"n − 1",
+"3",
+"2",
+"n"
+],
+"answer": 2,
+"solution": [
+"No odd cycle ⇔ the graph is bipartite: colour by the parity of the distance from any vertex.",
+"It has at least one edge (connected, n ≥ 2), so 1 colour is not enough: <b>2</b>."
+],
+"src": "gfg:gate-cs-2009-gq",
+"qno": 2,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2006-4236",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "SHAM3 is the problem of <i>finding</i> a Hamiltonian cycle in a graph whose number of vertices is divisible by 3; DHAM3 is the problem of <i>deciding</i> whether such a graph has one. Which is true?",
+"options": [
+"Both DHAM3 and SHAM3 are NP-hard",
+"SHAM3 is NP-hard, DHAM3 is not",
+"DHAM3 is NP-hard, SHAM3 is not",
+"Neither is NP-hard"
+],
+"answer": 0,
+"solution": [
+"Hamiltonian cycle stays NP-complete when |V| is a multiple of 3 (pad any graph with extra vertices on a path to reach a multiple of 3).",
+"So DHAM3 is NP-hard, and finding a cycle (SHAM3) is at least as hard as deciding: <b>both are NP-hard</b>."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 31,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-6307",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the minimum number of colours for a proper vertex colouring of this graph? (Figure as an edge list: an outer diamond L, T, R, B around an inner square a, b, d, c.)<br><span class=\"pyq-edges\">Edges: L–T, L–a, L–c, L–B, R–T, R–b, R–d, R–B, T–a, T–b, B–c, B–d, a–b, a–c, b–d, c–d</span>",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 2,
+"solution": [
+"Triangles exist (T–a–b), so at least 3. Try 3 colours: T, a, b must all differ; then L (adjacent to T and a) is forced, R (adjacent to T and b) is forced, c (adjacent to a, L) is forced and d (adjacent to b, R, c) is forced…",
+"…and B is adjacent to L, R, c, d which by then use all three colours. So 3 is impossible; 4 works. Answer <b>4</b> (checked by trying every colouring)."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 77,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2002-6311",
+"exam": "GATE CS",
+"label": "GATE CS 2002",
+"year": 2002,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the minimum number of colours needed to colour the vertices of a cycle with n nodes so that adjacent nodes differ?",
+"options": [
+"2",
+"3",
+"4",
+"n − 2⌊n/2⌋ + 2"
+],
+"answer": 3,
+"solution": [
+"Even n: alternate two colours all the way round — 2 colours.",
+"Odd n: two colours would force the first and last vertex (neighbours) to match, so 3 are needed.",
+"n − 2⌊n/2⌋ + 2 is 2 for even n and 3 for odd n — <b>option D</b>, the only formula right for both."
+],
+"src": "gfg:gate-cs-2002-gq",
+"qno": 4,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-6319",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What is the chromatic number of a 3 × 3 grid graph (9 vertices, edges between horizontal and vertical neighbours) with one extra edge joining the top-left and bottom-right corners?<br><pre class=\"pyq-pre\">o — o — o ⌒\n|   |   |  \\\no — o — o   |\n|   |   |  /\no — o — o ⌒   (arc: top-left ↔ bottom-right)</pre>",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 1,
+"solution": [
+"The plain grid is bipartite: colour (row + column) even/odd.",
+"Top-left (0, 0) and bottom-right (2, 2) both have even row + column — the same colour — so the extra edge creates an odd cycle (length 5: 4 grid steps + the arc). Now 3 colours are needed and enough: <b>3</b>."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 3,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2008-6320",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "G is a simple undirected graph with some vertices of odd degree. A new vertex v is added and joined to every odd-degree vertex of G. The resulting graph is sure to be:",
+"options": [
+"regular",
+"complete",
+"Hamiltonian",
+"Euler"
+],
+"answer": 3,
+"solution": [
+"The number of odd-degree vertices is even, so v gets even degree; every old odd vertex gains 1 and becomes even; even ones are unchanged.",
+"All degrees are even — the condition for an <b>Euler</b> graph (official key; Euler, not Hamiltonian, is the property about degrees)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 26,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2006-7830",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "algo",
+"topic": "sum-of-subsets-graph-colouring",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "G's vertices are all bit strings of length n; two are adjacent when they differ in exactly one bit (the n-dimensional hypercube). What is (chromatic number of G) / (diameter of G)?",
+"options": [
+"1/2<sup>n−1</sup>",
+"1/n",
+"2/n",
+"3/n"
+],
+"answer": 2,
+"solution": [
+"Colour a string by the parity of its number of 1s: flipping one bit changes the parity, so 2 colours suffice (and are needed): χ = 2.",
+"Diameter: 00…0 to 11…1 needs n flips: n. Ratio <b>2/n</b>."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 25,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]

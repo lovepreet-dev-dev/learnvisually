@@ -1,0 +1,475 @@
+[
+{
+"id": "gatecs-2026-s2-215799",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "A BST with n &gt; 0 leaves holds distinct real keys; Suc(V) is the inorder successor of node V (NULL if none). For every leaf L<sub>i</sub> whose Suc(L<sub>i</sub>) is not NULL, one new key k<sub>i</sub> with Val(L<sub>i</sub>) &lt; k<sub>i</sub> &lt; Val(Suc(L<sub>i</sub>)) is inserted; K is the set of these new keys. Which statements are TRUE? (Select all that apply.)",
+"options": [
+"K cannot contain duplicates",
+"K has at least one element",
+"After inserting all of K, the height of the BST grows by at most one",
+"Inserting all of K doubles the number of nodes"
+],
+"answer": [
+0,
+2
+],
+"solution": [
+"Different leaves have different successor gaps, and these open intervals don't overlap — so the keys are distinct. A true.",
+"A single-node tree has one leaf with no successor, so K is empty. B false.",
+"A leaf has no right subtree, and no key lies strictly between L<sub>i</sub> and its successor, so k<sub>i</sub> becomes the right child of L<sub>i</sub> — one level below an old leaf. C true.",
+"At most (leaves − 1) keys are added, fewer than n nodes. D false."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s1-144462",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "Which statements are TRUE for <i>every</i> BST holding n distinct integers? (Select all that apply.)",
+"options": [
+"The longest path from the root to any node has length n − 1",
+"An inorder traversal always produces the elements in sorted order",
+"Finding an element takes O(log<sub>2</sub> n) time in the worst case",
+"Every BST is also a min-heap"
+],
+"answer": [
+0,
+1
+],
+"solution": [
+"A: a path can't have more than n nodes, so at most n − 1 edges — and a skewed BST reaches it. True.",
+"B: true — the defining property of a BST.",
+"C: false — a skewed BST needs n comparisons.",
+"D: false — in a min-heap the root is the smallest, but a BST's root is usually not (its left subtree holds smaller keys)."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 26,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s2-144554",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "The values 10, −4, 15, 30, 20, 5, 60, 19 are inserted in this order into an empty BST T. How many edges are on the path from the node holding 19 to the root?",
+"nat": [
+4,
+4
+],
+"solution": [
+"10 root; −4 left; 15 right; 30 right of 15; 20 left of 30; 5 right of −4; 60 right of 30; 19 left of 20.",
+"Path 10 → 15 → 30 → 20 → 19: <b>4</b> edges."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 35,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2025-s2-144557",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A <i>meld</i> combines two instances of a data structure into one instance of the same structure. For two instances of size n each of P: an unsorted doubly linked list with head and tail pointers, Q: an array-based min-heap, R: a binary search tree — what are the worst-case meld times?",
+"options": [
+"P: Θ(1), Q: Θ(n), R: Θ(n)",
+"P: Θ(1), Q: Θ(n log n), R: Θ(n)",
+"P: Θ(n), Q: Θ(n log n), R: Θ(n²)",
+"P: Θ(1), Q: Θ(n), R: Θ(n log n)"
+],
+"answer": 0,
+"solution": [
+"P: link the tail of one list to the head of the other — Θ(1).",
+"Q: put both arrays together and run build-heap — Θ(n).",
+"R: read both BSTs in inorder (two sorted lists, Θ(n)), merge them (Θ(n)), and build a balanced BST from the sorted list (Θ(n)). Total <b>Θ(n)</b>."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 38,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-14009",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A BST T was built by inserting all elements of a set V of distinct integers (left subtree smaller than the node), but you don't know the insertion order and can't see T. Which of these can still be determined from V alone?",
+"options": [
+"The inorder traversal of T",
+"The root of T",
+"The preorder traversal of T",
+"The postorder traversal of T"
+],
+"answer": 0,
+"solution": [
+"The inorder of any BST is just the keys sorted — it doesn't depend on the shape, so sort V.",
+"The root, preorder and postorder all depend on the insertion order (e.g. V = {1, 2}: inserting 1 then 2, or 2 then 1, gives different roots).",
+"Answer: <b>the inorder</b>."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 39,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2022-10380",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A BST with 1000 distinct elements is also a complete binary tree, stored in an array like a binary heap (children of index i at 2i + 1 and 2i + 2; indices start at 0). At which index is the 3rd largest element stored?",
+"nat": [
+509,
+509
+],
+"solution": [
+"In a BST the inorder visits keys in increasing order, so the 3rd largest is the 3rd node from the end of the inorder.",
+"The largest is the rightmost node: 0 → 2 → 6 → 14 → 30 → 62 → 126 → 254 → 510 (its right child 1022 is past 999). 510 is a leaf (1021 is past 999 too).",
+"510 is the right child of 254, and 254's left child is 509, a leaf. The inorder of 254's subtree is 509, 254, 510 — so the last three keys are 509 &lt; 254 &lt; 510 (by position).",
+"Largest = index 510, 2nd = 254, 3rd = <b>509</b>.",
+"Checked by listing the inorder of indices 0…999 in code."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 28,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2021-s1-3430",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A BST T holds n distinct elements. How long does it take to pick <i>some</i> element of T that is smaller than the maximum element of T?",
+"options": [
+"Θ(n log n)",
+"Θ(n)",
+"Θ(log n)",
+"Θ(1)"
+],
+"answer": 3,
+"solution": [
+"Look only at the root and its children (n ≥ 2).",
+"If the root has a right child, the root is smaller than that child, so it is not the maximum — pick the root.",
+"If it has no right child, the root is the maximum and its left child is smaller — pick that. Constant work: <b>Θ(1)</b>."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2020-3370",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "In a balanced BST with n elements, what is the worst-case time to report all elements in the range [a, b], if k elements are reported?",
+"options": [
+"Θ(log n)",
+"Θ(log n + k)",
+"Θ(k log n)",
+"Θ(n log k)"
+],
+"answer": 1,
+"solution": [
+"Finding where the range starts takes Θ(log n) (one path in a balanced tree).",
+"Then an inorder walk lists the k keys inside the range; the extra nodes touched lie on the two boundary paths.",
+"Total <b>Θ(log n + k)</b> — try the Range operation in the lab."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 51,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-f09c2553",
+"exam": "GATE CS",
+"label": "GATE CS 2015",
+"year": 2015,
+"set": null,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Deleting a node that has two children from a BST uses its inorder successor. Which statement about that successor is always true?",
+"options": [
+"It is always a leaf node",
+"It is always either a leaf node or a node with an empty left child",
+"It may be an ancestor of the node",
+"It is always either a leaf node or a node with an empty right child"
+],
+"answer": 1,
+"solution": [
+"The node has a right subtree, so its successor is the <b>leftmost</b> node of that subtree — it can't have a left child, and it lies below the node (not an ancestor).",
+"It need not be a leaf: in 10(5, 15(·, 17)) the successor of 10 is 15, which has a right child.",
+"So: <b>a leaf or a node with an empty left child</b>. (An empty <i>right</i> child is the predecessor's property.)"
+],
+"src": "notes:ds1",
+"verified": "solved and checked when the topic page was built (notes)"
+},
+{
+"id": "gatecs-2015-s1-3561",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "What are the worst-case complexities of inserting and of deleting a key in a binary search tree?",
+"options": [
+"Θ(log n) for both",
+"Θ(n) for both",
+"Θ(n) for insertion, Θ(log n) for deletion",
+"Θ(log n) for insertion, Θ(n) for deletion"
+],
+"answer": 1,
+"solution": [
+"Both operations first search down one path, and in a skewed BST that path has n nodes.",
+"So both are <b>Θ(n)</b> in the worst case. (Only a balanced tree such as AVL brings both down to Θ(log n).)"
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 33,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s1-7595",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which of these can be the inorder traversal of a BST?<br>1. 3, 5, 7, 8, 15, 19, 25<br>2. 5, 8, 9, 12, 10, 15, 25<br>3. 2, 7, 10, 8, 14, 16, 20<br>4. 4, 6, 7, 9, 18, 20, 25",
+"options": [
+"1 and 4 only",
+"2 and 3 only",
+"2 and 4 only",
+"2 only"
+],
+"answer": 0,
+"solution": [
+"A BST's inorder is always sorted in increasing order.",
+"2 has 12 before 10, and 3 has 10 before 8 — not sorted.",
+"Only <b>1 and 4</b> are sorted."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 20,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2015-s3-3562",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 3",
+"year": 2015,
+"set": 3,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The elements 71, 65, 84, 69, 67, 83 are inserted in this order into an empty BST. Which element ends up in the lowest level?",
+"options": [
+"65",
+"67",
+"69",
+"83"
+],
+"answer": 1,
+"solution": [
+"71 root; 65 left; 84 right; 69 right of 65; 67 left of 69; 83 left of 84.",
+"67 sits at depth 3 (71 → 65 → 69 → 67) — deeper than everything else: <b>67</b>."
+],
+"src": "gfg:gate-cs-2015-set-3-gq",
+"qno": 6,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2014-s3-3559",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A balanced BST T holds n numbers. Given L and H, we want the sum of all numbers in T that lie between L and H; there are m of them. The tightest upper bound on the time is O(n<sup>a</sup> log<sup>b</sup> n + m<sup>c</sup> log<sup>d</sup> n). What is a + 10b + 100c + 1000d?",
+"options": [
+"60",
+"110",
+"210",
+"50"
+],
+"answer": 1,
+"solution": [
+"Walk down to L in O(log n), then visit the m keys in range in inorder; nodes outside the range that you touch lie on the two boundary paths, O(log n) of them.",
+"Total O(log n + m): a = 0, b = 1, c = 1, d = 0.",
+"a + 10b + 100c + 1000d = 0 + 10 + 100 + 0 = <b>110</b>."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 63,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2013-4675",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What is the tightest upper bound on the time to insert one object into a binary search tree that has n nodes?",
+"options": [
+"O(1)",
+"O(log n)",
+"O(n)",
+"O(n log n)"
+],
+"answer": 2,
+"solution": [
+"Insertion walks one root-to-leaf path, so it costs O(height).",
+"A plain BST is not kept balanced: inserting sorted keys builds a chain of height n − 1.",
+"The tightest bound that holds for every BST is therefore <b>O(n)</b>."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 7,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-7454",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The keys 10, 1, 3, 5, 15, 12, 16 are inserted in this order into an empty BST. What is its height (the largest distance of a leaf from the root)?",
+"options": [
+"2",
+"3",
+"4",
+"6"
+],
+"answer": 1,
+"solution": [
+"10 is the root; 1 goes left; 3 is right of 1; 5 is right of 3; 15 is right of 10 with children 12 and 16.",
+"The longest path 10 → 1 → 3 → 5 has <b>3</b> edges."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 4,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2003-7558",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The numbers 7, 5, 1, 8, 3, 6, 0, 9, 4, 2 are inserted in this order into an empty BST (usual order on natural numbers). What is the inorder traversal of the result?",
+"options": [
+"7 5 1 0 3 2 4 6 8 9",
+"0 2 4 3 1 6 5 9 8 7",
+"0 1 2 3 4 5 6 7 8 9",
+"9 8 6 4 2 3 0 1 5 7"
+],
+"answer": 2,
+"solution": [
+"The inorder of <i>any</i> BST lists its keys in increasing order — whatever the insertion order was.",
+"So it is <b>0 1 2 … 9</b>."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 19,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-1996-3568",
+"exam": "GATE CS",
+"label": "GATE CS 1996",
+"year": 1996,
+"set": null,
+"subject": "ds",
+"topic": "bst-operations",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The keys 50, 15, 62, 5, 20, 58, 91, 3, 8, 37, 60, 24 are inserted in this order into an empty BST. How many nodes are in the left subtree and in the right subtree of the root?",
+"options": [
+"(4, 7)",
+"(7, 4)",
+"(8, 3)",
+"(3, 8)"
+],
+"answer": 1,
+"solution": [
+"The first key, 50, stays the root for ever.",
+"Every smaller key ends up on its left: 15, 5, 20, 3, 8, 37, 24 → <b>7</b>. Every larger key on its right: 62, 58, 91, 60 → <b>4</b>.",
+"No drawing needed."
+],
+"src": "gfg:gate-cs-1996",
+"qno": 39,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+}
+]
