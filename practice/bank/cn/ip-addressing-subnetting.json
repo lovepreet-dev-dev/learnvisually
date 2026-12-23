@@ -467,6 +467,96 @@
    ],
    "src": "gfg:gate-cs-2022-23",
    "verified": "figure downloaded and viewed, topology written out in words; counted, matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 2",
+   "year": 2015,
+   "set": "2",
+   "pool": "7600",
+   "q": "An IP router has this routing table:<table><tr><td><b>Network</b></td><td><b>Mask</b></td><td><b>Next hop</b></td></tr><tr><td>128.96.170.0</td><td>255.255.254.0</td><td>Interface 0</td></tr><tr><td>128.96.168.0</td><td>255.255.254.0</td><td>Interface 1</td></tr><tr><td>128.96.166.0</td><td>255.255.254.0</td><td>R2</td></tr><tr><td>128.96.164.0</td><td>255.255.252.0</td><td>R3</td></tr><tr><td>0.0.0.0</td><td>default</td><td>R4</td></tr></table>Match each destination with its next hop.<br>A. 128.96.171.92 &nbsp; B. 128.96.167.151 &nbsp; C. 128.96.163.121 &nbsp; D. 128.96.165.121<br>1. Interface 0 &nbsp; 2. Interface 1 &nbsp; 3. R2 &nbsp; 4. R3 &nbsp; 5. R4",
+   "options": [
+    "A–1, B–3, C–5, D–4",
+    "A–1, B–4, C–2, D–5",
+    "A–2, B–3, C–4, D–5",
+    "A–2, B–3, C–5, D–4"
+   ],
+   "answer": 0,
+   "solution": [
+    "171 &amp; 254 = 170 → Interface 0 (A–1).",
+    "167 &amp; 254 = 166 → R2 (B–3).",
+    "163 matches no entry (163 &amp; 252 = 160) → default R4 (C–5).",
+    "165 &amp; 252 = 164 → R3 (D–4)."
+   ],
+   "src": "gfg:gate-cs-2015-set-2-gq",
+   "verified": "longest-prefix match by script /private/tmp/pyqr11/cn.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "7857",
+   "q": "A router has this table:<table><tr><td><b>Destination</b></td><td><b>Mask</b></td><td><b>Interface</b></td></tr><tr><td>144.16.0.0</td><td>255.255.0.0</td><td>eth0</td></tr><tr><td>144.16.64.0</td><td>255.255.224.0</td><td>eth1</td></tr><tr><td>144.16.68.0</td><td>255.255.255.0</td><td>eth2</td></tr><tr><td>144.16.68.64</td><td>255.255.255.224</td><td>eth3</td></tr></table>A packet for 144.16.68.117 arrives. On which interface is it forwarded?",
+   "options": [
+    "eth0",
+    "eth1",
+    "eth2",
+    "eth3"
+   ],
+   "answer": 2,
+   "solution": [
+    "It matches 144.16.0.0/16, 144.16.64.0/19 (64–95) and 144.16.68.0/24.",
+    "144.16.68.64/27 covers only .64–.95, so .117 does not match it.",
+    "Longest match: /24 → eth2."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "longest-prefix match by script /private/tmp/pyqr11/cn.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "set": "1",
+   "pool": "13868",
+   "q": "An IP router's forwarding table:<table><tr><td><b>Prefix</b></td><td><b>Next hop</b></td></tr><tr><td>10.1.1.0/24</td><td>R1</td></tr><tr><td>10.1.1.128/25</td><td>R2</td></tr><tr><td>10.1.1.64/26</td><td>R3</td></tr><tr><td>10.1.1.192/26</td><td>R4</td></tr></table>It forwards 20 packets to each of the hosts 10.1.1.16, 10.1.1.72, 10.1.1.132, 10.1.1.191 and 10.1.1.205. How many packets go via R2?",
+   "options": [
+    "24",
+    "56",
+    "40",
+    "46"
+   ],
+   "answer": 2,
+   "solution": [
+    ".16 → only /24 → R1. .72 → 64–127 /26 → R3.",
+    ".132 and .191 → 128–255 /25 and not in 192–255 → R2. .205 → 192–255 /26 → R4.",
+    "R2 gets 2 hosts × 20 = 40 packets."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "longest-prefix match by script /private/tmp/pyqr11/cn.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "pool": "10407",
+   "q": "An organisation's router has this table:<table><tr><td><b>Subnet</b></td><td><b>Mask</b></td><td><b>Next hop</b></td></tr><tr><td>12.20.164.0</td><td>255.255.252.0</td><td>R1</td></tr><tr><td>12.20.170.0</td><td>255.255.254.0</td><td>R2</td></tr><tr><td>12.20.168.0</td><td>255.255.254.0</td><td>Interface 0</td></tr><tr><td>12.20.166.0</td><td>255.255.254.0</td><td>Interface 1</td></tr><tr><td>default</td><td></td><td>R3</td></tr></table>Which CIDR prefixes, used together, correctly aggregate all the subnets in the table?",
+   "options": [
+    "12.20.164.0/20",
+    "12.20.164.0/22",
+    "12.20.164.0/21",
+    "12.20.168.0/22"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": [
+    "The subnets cover 12.20.164.0 – 12.20.171.255 (164–167 from the /22, 168–169, 170–171).",
+    "12.20.164.0/22 (164–167) and 12.20.168.0/22 (168–171) together cover exactly that range.",
+    "12.20.164.0/21 and /20 are not valid prefixes (164 is not a multiple of 8 or 16)."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "prefixes checked with Python ipaddress by script /private/tmp/pyqr11/cn.py; compared with the GATE key"
   }
  ]
 }

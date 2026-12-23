@@ -141,6 +141,35 @@
 "verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
 },
 {
+"id": "gatecs-2022-10409",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Three routers in a line, P — Q — R, every link of cost 1, run distance-vector routing and have converged. Then link Q–R fails. P and Q send routing updates at random times at the same average rate. What is the probability (one decimal place) that a routing loop forms between P and Q, leading to count-to-infinity?",
+"options": [
+"0.5",
+"0.3",
+"0.2",
+"1"
+],
+"answer": 0,
+"solution": [
+"After the failure Q knows R is unreachable; P still has R at distance 2 via Q.",
+"If Q's update reaches P first, P learns R is unreachable — no loop.",
+"If P's update (R at 2) reaches Q first, Q adopts R at 3 via P while P routes via Q: a loop.",
+"Each order is equally likely: probability 0.5."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 57,
+"verified": "reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-2021-s1-3162",
 "exam": "GATE CS",
 "label": "GATE CS 2021 Set 1",
@@ -166,6 +195,37 @@
 "src": "gfg:gate-cs-2021-set-1-2",
 "qno": 18,
 "verified": "answer argued from the protocol standards (numericals by script) and compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s2-6671",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Router R runs distance-vector routing and has neighbours X, Y, Z at distances 3, 2 and 5. Their vectors report distances to P of 7, 6, 5 and to Q of 4, 6, 8 (from X, Y, Z respectively). R did not know routes to P and Q before. After this update, which statements about R's table are correct?",
+"options": [
+"The distance from R to P is stored as 10",
+"The distance from R to Q is stored as 7",
+"The next hop from R to P is Y",
+"The next hop from R to Q is Z"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"To P: via X 3 + 7 = 10, via Y 2 + 6 = 8, via Z 5 + 5 = 10 → 8 via Y.",
+"To Q: via X 3 + 4 = 7, via Y 2 + 6 = 8, via Z 5 + 8 = 13 → 7 via X.",
+"So “distance to Q is 7” and “next hop to P is Y” are correct."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 55,
+"verified": "computed by hand; compared with the GATE key"
 },
 {
 "id": "gatecs-2020-7696",
@@ -406,6 +466,117 @@
 "src": "gfg:gate-cs-2013-gq",
 "qno": 14,
 "verified": "figure downloaded and viewed; counted layer by layer, matches the GATE key"
+},
+{
+"id": "gatecs-2011-4827",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Five nodes with links: N1–N2 cost 1, N2–N3 cost 6, N2–N5 cost 3, N3–N4 cost 2, N4–N5 cost 4. The network uses distance-vector routing and has stabilised with these vectors (distances to N1 … N5): N1 (0, 1, 7, 8, 4), N2 (1, 0, 6, 7, 3), N3 (7, 6, 0, 2, 6), N4 (8, 7, 2, 0, 4), N5 (4, 3, 6, 4, 0). Links are symmetric. In each round all nodes send their vectors to their neighbours and then update; a link-cost change between rounds makes the two end nodes change only that entry. First the cost of N2–N3 dropped to 2 and one round ran (N3 became (3, 2, 0, 2, 5); N4 still has distance 8 to N1). Then the link N1–N2 goes down, and N2 at once sets its distance to N1 to ∞. After the next round, what is N3's cost to N1?",
+"options": [
+"3",
+"9",
+"10",
+"∞"
+],
+"answer": 2,
+"solution": [
+"N3 hears N2's vector (distance to N1 = ∞) and N4's (distance to N1 = 8).",
+"Cost = min(2 + ∞, 2 + 8) = 10 — the old route through N4 (which itself goes back through N2) is the start of count-to-infinity."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 53,
+"verified": "computed by hand from the vectors; compared with the GATE key"
+},
+{
+"id": "gatecs-2011-4839",
+"exam": "GATE CS",
+"label": "GATE CS 2011",
+"year": 2011,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Five nodes with links: N1–N2 cost 1, N2–N3 cost 6, N2–N5 cost 3, N3–N4 cost 2, N4–N5 cost 4. The network uses distance-vector routing and has stabilised with these vectors (distances to N1 … N5): N1 (0, 1, 7, 8, 4), N2 (1, 0, 6, 7, 3), N3 (7, 6, 0, 2, 6), N4 (8, 7, 2, 0, 4), N5 (4, 3, 6, 4, 0). Links are symmetric. In each round all nodes send their vectors to their neighbours and then update; a link-cost change between rounds makes the two end nodes change only that entry. The cost of link N2–N3 drops to 2 (both directions). After the next round of updates, what is N3's distance vector?",
+"options": [
+"(3, 2, 0, 2, 5)",
+"(3, 2, 0, 2, 6)",
+"(7, 2, 0, 2, 5)",
+"(7, 2, 0, 2, 6)"
+],
+"answer": 0,
+"solution": [
+"N3 now has neighbours N2 (cost 2) and N4 (cost 2) and uses their old vectors.",
+"To N1: min(2 + 1, 2 + 8) = 3; to N2: 2; to N4: min(2 + 7, 2 + 0) = 2; to N5: min(2 + 3, 2 + 4) = 5.",
+"N3 = (3, 2, 0, 2, 5)."
+],
+"src": "gfg:gate-cs-2011-gq",
+"qno": 52,
+"verified": "computed by hand from the vectors; compared with the GATE key"
+},
+{
+"id": "gatecs-2010-4888",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Six routers with links (weights): R1–R2 6, R1–R3 3, R2–R3 2, R2–R4 7, R3–R5 9, R4–R5 1, R4–R6 8, R5–R6 4. All routers run distance-vector routing, starting with entries for their neighbours only. After the tables stabilise, how many links are never used to carry data?",
+"options": [
+"4",
+"3",
+"2",
+"1"
+],
+"answer": 2,
+"solution": [
+"Compute all shortest paths. R1–R2 (6) is beaten by R1–R3–R2 = 5; R4–R6 (8) is beaten by R4–R5–R6 = 5.",
+"Every other link lies on some shortest path (e.g. R3–R5 = 9 < R3–R2–R4–R5 = 10).",
+"2 links are never used."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 54,
+"verified": "all-pairs shortest paths by script /private/tmp/pyqr11/dv.py; compared with the GATE key"
+},
+{
+"id": "gatecs-2010-4899",
+"exam": "GATE CS",
+"label": "GATE CS 2010",
+"year": 2010,
+"set": null,
+"subject": "cn",
+"topic": "network-layer-routing",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Six routers with links (weights): R1–R2 6, R1–R3 3, R2–R3 2, R2–R4 7, R3–R5 9, R4–R5 1, R4–R6 8, R5–R6 4. In this network, after distance-vector routing stabilises, the links R1–R2 and R4–R6 carry no traffic. Their weights are now changed to 2 and the algorithm runs again until the tables stabilise. How many links remain unused?",
+"options": [
+"0",
+"1",
+"2",
+"3"
+],
+"answer": 1,
+"solution": [
+"New weights: R1–R2 = 2 and R4–R6 = 2.",
+"R5–R6 (4) is now beaten by R5–R4–R6 = 1 + 2 = 3; every other link is on some shortest path.",
+"1 link stays unused."
+],
+"src": "gfg:gate-cs-2010-gq",
+"qno": 55,
+"verified": "recomputed by script /private/tmp/pyqr11/dv.py; compared with the GATE key"
 },
 {
 "id": "gatecs-2006-6600",

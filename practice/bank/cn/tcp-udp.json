@@ -390,6 +390,69 @@
    ],
    "verified": "reasoned; compared with the GATE key",
    "src": "gfg:gate-2026-pyqs-technical-question-set-1"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "pool": "6792",
+   "q": "What is the largest amount of data the application layer can hand to TCP below it in one go?",
+   "options": [
+    "Any size",
+    "2<sup>16</sup> bytes − size of the TCP header",
+    "2<sup>16</sup> bytes",
+    "1500 bytes"
+   ],
+   "answer": 0,
+   "solution": [
+    "TCP offers a byte stream: it cuts whatever the application writes into segments itself.",
+    "So there is no fixed limit on what the application passes down (2<sup>16</sup> limits an IP datagram, 1500 bytes an Ethernet frame)."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "pool": "6697",
+   "q": "In TCP's three-way handshake (client SYN → server SYN + ACK → client ACK), which statements are TRUE?<br>(S1) If the server's SYN + ACK is lost, the connection is not established.<br>(S2) If the client's final ACK is lost, the connection cannot be established.<br>(S3) With no loss the server goes LISTEN → SYN_RCVD → SYN_SENT → ESTABLISHED.<br>(S4) With no loss the server goes LISTEN → SYN_RCVD → ESTABLISHED.",
+   "options": [
+    "S2 and S3 only",
+    "S1 and S4",
+    "S1 and S3",
+    "S2 and S4"
+   ],
+   "answer": 1,
+   "solution": [
+    "Without the SYN + ACK the client never completes the handshake: S1 true.",
+    "A lost final ACK is recovered — the client's first data segment also carries the ACK, so the connection still gets established: S2 false.",
+    "The server never passes through SYN_SENT (that is the client's state): S3 false, S4 true."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "reasoned from the TCP state machine; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "pool": "6700",
+   "q": "Match each field with its length in bits.<br>P. UDP header's port number &nbsp; Q. Ethernet MAC address &nbsp; R. IPv6 Next Header &nbsp; S. TCP header's sequence number<br>I. 48 &nbsp; II. 8 &nbsp; III. 32 &nbsp; IV. 16",
+   "options": [
+    "P–III, Q–IV, R–II, S–I",
+    "P–II, Q–I, R–IV, S–III",
+    "P–IV, Q–I, R–II, S–III",
+    "P–IV, Q–I, R–III, S–II"
+   ],
+   "answer": 2,
+   "solution": [
+    "Port numbers are 16 bits (P–IV).",
+    "A MAC address is 48 bits (Q–I).",
+    "IPv6 Next Header is 8 bits (R–II).",
+    "TCP sequence number is 32 bits (S–III)."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "header formats checked; compared with the GATE key"
   }
  ]
 }

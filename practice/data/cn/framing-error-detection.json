@@ -270,6 +270,34 @@
 "verified": "checked by script (/private/tmp/pyqcn/check4.py and inline python) and against the GATE key"
 },
 {
+"id": "gateit-2008-3095",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "cn",
+"topic": "framing-error-detection",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "28 data bits are arranged as a 4 × 7 matrix (rows r0–r3, columns d7–d1), with an even-parity column d0 (parity of each row) and an even-parity row r4 (parity of each column). The receiver gets:<table><tr><td><b></b></td><td><b>d7</b></td><td><b>d6</b></td><td><b>d5</b></td><td><b>d4</b></td><td><b>d3</b></td><td><b>d2</b></td><td><b>d1</b></td><td><b>d0</b></td></tr><tr><td>r0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr><tr><td>r1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>r2</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>r3</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>r4</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr></table>n bits were corrupted. What is the smallest possible n?",
+"options": [
+"1",
+"2",
+"3",
+"4"
+],
+"answer": 2,
+"solution": [
+"Check parities: only row r1 is odd; columns d5, d2 and d0 are odd.",
+"Each flipped bit changes the parity of one row and one column. Three odd columns need at least 3 flips (one per column), and 3 flips can fix them: e.g. flip in (r1, d5), and two flips in one row for d2 and d0 — the second row's parity stays even.",
+"Minimum n = 3."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 64,
+"verified": "minimum found by exhaustive search over flip sets (script /private/tmp/pyqr11/cn.py); compared with the GATE key"
+},
+{
 "id": "gateit-2008-3171",
 "exam": "GATE IT",
 "label": "GATE IT 2008",
