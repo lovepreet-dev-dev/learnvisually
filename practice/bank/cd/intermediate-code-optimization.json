@@ -444,6 +444,27 @@
    ],
    "src": "gfg:gate-cs-2015-set-1-gq",
    "verified": "data-flow equations iterated by a python script; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "marks": 2,
+   "q": "Control-flow graph: ENTRY → B1; B1 → B2; B2 → B3 and B2 → B4; B3 → B4; B4 → B2 and B4 → EXIT.<pre>B1:  i = m − 1;  j = n;  a = 10\nB2:  i = i + 1;  j = j − 1\nB3:  a = 20\nB4:  i = a + 1</pre>Which choice lists the live variables at the exit of each block?",
+   "options": [
+    "B1: {}, B2: {a}, B3: {a}, B4: {a}",
+    "B1: {i, j}, B2: {a}, B3: {a}, B4: {i}",
+    "B1: {a, i, j}, B2: {a, i, j}, B3: {a, i}, B4: {a}",
+    "B1: {a, i, j}, B2: {a, j}, B3: {a, j}, B4: {a, i, j}"
+   ],
+   "answer": 3,
+   "solution": [
+    "in(B) = use(B) ∪ (out(B) − def(B)); out(B) = ∪ in(successors). Uses: B2 uses i, j; B4 uses a.",
+    "in(B2) = {i, j} ∪ (out(B2) − {i, j}); B4 defines i, so in(B4) = {a} ∪ (out(B4) − {i}); out(B4) = in(B2) ∪ in(EXIT) = {a, i, j}.",
+    "Then in(B4) = {a, j}, in(B3) = {j} (a is redefined), out(B2) = {a, j}, out(B3) = {a, j}, out(B1) = in(B2) = {a, i, j} — option (D). Iterated to a fixed point by script."
+   ],
+   "src": "official:IITM GATE QPs 2023_CS.pdf CS Q.37 (figure redrawn as text; key gate-2023-Answer-Key)",
+   "verified": "solved here by script (/private/tmp/pyq26) and compared with the official answer key"
   }
  ]
 }

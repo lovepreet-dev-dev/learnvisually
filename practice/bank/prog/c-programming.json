@@ -2677,6 +2677,47 @@
    ],
    "src": "official:IITM GATE QPs 2014_CS.pdf Set 3 CS Q.10 (key 2014Key_CS_03)",
    "verified": "solved here (script /private/tmp/pyq26/chk2.py where numeric) and compared with the official answer key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "marks": 2,
+   "q": "This procedure should replace, in the 5-character array A, each character of oldc by the matching character of newc (oldc, newc have 3 characters), but it is flawed:<pre>void find_and_replace(char *A, char *oldc, char *newc) {\n    for (int i = 0; i &lt; 5; i++)\n        for (int j = 0; j &lt; 3; j++)\n            if (A[i] == oldc[j]) A[i] = newc[j];\n}</pre>Test cases: (1) oldc = \"abc\", newc = \"dab\"; (2) oldc = \"cde\", newc = \"bcd\"; (3) oldc = \"bca\", newc = \"cda\"; (4) oldc = \"abc\", newc = \"bac\". The tester tries all strings of length 5 over 'a'–'e' (repeats allowed) with each test case. How many test cases can expose the flaw?",
+   "options": [
+    "Only one",
+    "Only two",
+    "Only three",
+    "All four"
+   ],
+   "answer": 1,
+   "solution": [
+    "The flaw: after A[i] is replaced by newc[j], a later j can match the NEW character and replace it again (chained replacement). That needs newc[j] = oldc[k] for some k &gt; j.",
+    "(1) d, a vs later oldc letters: no. (2) b, c vs later letters: no. (3) newc[0] = 'c' = oldc[1]: yes. (4) newc[0] = 'b' = oldc[1]: yes.",
+    "So only test cases 3 and 4 can show the flaw — two (checked on all 3125 strings)."
+   ],
+   "src": "official:IITM GATE QPs 2013_CS.pdf (booklet A) Q.50 (key Key_CS_2013, ORS code A)",
+   "verified": "solved here by script (/private/tmp/pyq26) and compared with the official answer key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "marks": 2,
+   "q": "Same flawed procedure and test cases as before:<pre>void find_and_replace(char *A, char *oldc, char *newc) {\n    for (int i = 0; i &lt; 5; i++)\n        for (int j = 0; j &lt; 3; j++)\n            if (A[i] == oldc[j]) A[i] = newc[j];\n}</pre>Test cases: (1) oldc = \"abc\", newc = \"dab\"; (2) oldc = \"cde\", newc = \"bcd\"; (3) oldc = \"bca\", newc = \"cda\"; (4) oldc = \"abc\", newc = \"bac\". If A holds \"abcde\", which test cases expose the flaw?",
+   "options": [
+    "None",
+    "2 only",
+    "3 and 4 only",
+    "4 only"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only cases 3 and 4 have a chain (newc[0] equals oldc[1]).",
+    "Case 3: 'b' → 'c' → 'd' instead of 'c'. Case 4: 'a' → 'b' → 'a' instead of 'b'. Both letters occur in \"abcde\", so both cases show the flaw (simulated)."
+   ],
+   "src": "official:IITM GATE QPs 2013_CS.pdf (booklet A) Q.51 (key Key_CS_2013, ORS code A)",
+   "verified": "solved here by script (/private/tmp/pyq26) and compared with the official answer key"
   }
  ]
 }
