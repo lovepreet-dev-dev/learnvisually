@@ -778,6 +778,78 @@
    "marks": 1,
    "src": "official:GATE 1995 CS original paper (scan) Q.14",
    "verified": "solved here by hand; no official answer key was published for 1995"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1994",
+   "year": 1994,
+   "q": "Why did (classic) FORTRAN implementations not allow recursion?",
+   "options": [
+    "They use static allocation for variables",
+    "They use dynamic allocation for variables",
+    "Stacks are not available on every machine",
+    "Recursion cannot be implemented on every machine"
+   ],
+   "answer": 0,
+   "solution": [
+    "With static allocation each procedure has exactly one fixed activation record.",
+    "A recursive call would overwrite the variables and return address of the call that is still active → no recursion."
+   ],
+   "src": "official:GATE 1994 CS original paper (scan) Q.1",
+   "verified": "solved here by hand; no official answer key was published for 1994"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1994",
+   "year": 1994,
+   "q": "In which case can call by reference and call by name give different results?",
+   "options": [
+    "Passing a constant value",
+    "Passing the address of an array",
+    "Passing an array",
+    "Passing an array element"
+   ],
+   "answer": 3,
+   "solution": [
+    "By reference, the address of a[i] is worked out once, at the call.",
+    "By name, a[i] is worked out again at every use, so if the procedure changes i, another element is used."
+   ],
+   "src": "official:GATE 1994 CS original paper (scan) Q.20",
+   "verified": "solved here by hand; no official answer key was published for 1994"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1994",
+   "year": 1994,
+   "q": "True or false: a two-pass assembler uses its machine opcode table in the first pass of assembly.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 0,
+   "solution": [
+    "Pass 1 gives an address to every label, so it must know the length of each instruction.",
+    "It looks the mnemonic up in the opcode table to get this length → true. (Pass 2 uses the table again to produce the code.)"
+   ],
+   "src": "official:GATE 1994 CS original paper (scan) Q.39(b)",
+   "verified": "solved here by hand; no official answer key was published for 1994"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1994",
+   "year": 1994,
+   "q": "True or false: a symbol declared as \"external\" in an assembly-language program is given an address outside the program by the assembler itself.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "answer": 1,
+   "solution": [
+    "The assembler does not know where an external symbol will be; it only records the reference in the object file.",
+    "The linker fills in the address later → false."
+   ],
+   "src": "official:GATE 1994 CS original paper (scan) Q.40(b)",
+   "verified": "solved here by hand; no official answer key was published for 1994"
   }
  ]
 }
