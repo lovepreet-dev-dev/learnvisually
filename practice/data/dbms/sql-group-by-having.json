@@ -84,8 +84,8 @@
 "subject": "dbms",
 "topic": "sql-group-by-having",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "water_schemes(scheme_no, district_name, capacity) holds: (1, Ajmer, 20), (1, Bikaner, 10), (2, Bikaner, 10), (3, Bikaner, 20), (1, Churu, 10), (2, Churu, 20), (1, Dungargarh, 10). How many rows does this query return?<pre class=\"sq-code\">WITH total(name, capacity) AS\n  (SELECT district_name, SUM(capacity)\n   FROM water_schemes GROUP BY district_name),\n total_avg(capacity) AS\n  (SELECT AVG(capacity) FROM total)\nSELECT name\nFROM total, total_avg\nWHERE total.capacity &gt;= total_avg.capacity;</pre>",
 "options": [
 "1",

@@ -26,8 +26,9 @@ POOL = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
 OUT = os.path.join(ROOT, "practice", "data")
 
 # Papers whose GfG question numbers were checked to follow the paper (GA in Q1–10, no duplicate numbers).
+# 2016 Set 2 (run 13): GA in Q1–10; its one duplicate (two "Q41", the XOR-count row is really Q18) stays marks-unknown.
 NUMBERED_PAPERS = {
-    "gate-cs-2016-set-1-gq", "gate-cs-2017-set-1-gq", "gate-cs-2017-set-2-gq", "gate-cs-2018", "gate-cs-2019",
+    "gate-cs-2016-set-1-gq", "gate-cs-2016-set-2-gq", "gate-cs-2017-set-1-gq", "gate-cs-2017-set-2-gq", "gate-cs-2018", "gate-cs-2019",
     "gate-cs-2020", "gate-cs-2021-set-1-2", "gate-cs-2021-set-2-2", "gate-cs-2022-23", "gate-cse-2023-6",
     "gate-cs-2025-set-1", "gate-cs-2025-set-2",
 }
