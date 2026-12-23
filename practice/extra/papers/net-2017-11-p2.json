@@ -1,0 +1,715 @@
+{
+ "group": "net",
+ "label": "UGC NET CS November 2017 Paper II",
+ "year": 2017,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper N-087-17-II, ugcnetonline.in; no key found, solved here",
+ "skipped": {
+  "5": "needs the figure",
+  "10": "needs the figure",
+  "8": "two options are right",
+  "27": "two options are right",
+  "15": "textbook opinion",
+  "20": "textbook opinion",
+  "46": "textbook opinion",
+  "24": "same question as GATE CS 2012",
+  "21": "same question as GATE CS 2001",
+  "23": "same question as GATE CS 2000"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "It is 4 o'clock now. What time will a 12-hour clock show 101 hours from now?",
+   "options": [
+    "9 o'clock",
+    "8 o'clock",
+    "5 o'clock",
+    "4 o'clock"
+   ],
+   "answer": 0,
+   "solution": [
+    "101 mod 12 = 5.",
+    "4 + 5 = 9 o'clock."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 2,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "What is (313)<sub>4</sub> + (322)<sub>4</sub> in base 4?",
+   "options": [
+    "(635)<sub>4</sub>",
+    "(32312)<sub>4</sub>",
+    "(21323)<sub>4</sub>",
+    "(1301)<sub>4</sub>"
+   ],
+   "answer": 3,
+   "solution": [
+    "3 + 2 = 5 = 11<sub>4</sub>: write 1, carry 1.",
+    "1 + 2 + 1 = 4 = 10<sub>4</sub>: write 0, carry 1.",
+    "3 + 3 + 1 = 7 = 13<sub>4</sub>.",
+    "Result 1301."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 3,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "What is the Boolean product A ⊙ B?<pre>A = 1 1 0     B = 1 0 0 0\n    0 1 0         0 1 1 0\n    1 1 0         1 0 1 1\n    0 0 1</pre>",
+   "options": [
+    "Rows 1110, 0110, 1110, 1011",
+    "Rows 1101, 0101, 1110, 1011",
+    "Rows 1101, 0110, 1110, 1011",
+    "Rows 1110, 0110, 1011, 1011"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each row of A says which rows of B are ORed.",
+    "Row 1: B1 or B2 = 1110. Row 2: B2 = 0110. Row 3: 1110. Row 4: B3 = 1011."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 4,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many different arrangements do the letters of BANANA have?",
+   "options": [
+    "720",
+    "120",
+    "60",
+    "360"
+   ],
+   "answer": 2,
+   "solution": [
+    "6! / (3! · 2!) = 720/12 = 60 (three A, two N)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 6,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "Which function has this Karnaugh map?<pre>CD\\AB  00  01  11  10\n 00     0   1   1   0\n 01     0   1   1   1\n 11     1   1   1   1\n 10     0   1   1   0</pre>",
+   "options": [
+    "(A + C)D + B",
+    "(A + B)C + D",
+    "(A + D)C + B",
+    "(A + C)B + D"
+   ],
+   "answer": 0,
+   "solution": [
+    "The columns with B = 1 are full: B.",
+    "The row CD = 11 is full: CD.",
+    "The cells A = 1, D = 1 give AD.",
+    "B + CD + AD = (A + C)D + B."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 7,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "What is the binary number 1011101011 in octal?",
+   "options": [
+    "7353",
+    "1353",
+    "5651",
+    "5657"
+   ],
+   "answer": 1,
+   "solution": [
+    "Groups of three from the right: 1 011 101 011 = 1353."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 9,
+   "s": "maths",
+   "t": "logic",
+   "q": "What is the negation of ∃x H(x)?",
+   "options": [
+    "∃x ¬H(x)",
+    "∀x ¬H(x)",
+    "∀x H(x)",
+    "¬x H(x)"
+   ],
+   "answer": 1,
+   "solution": [
+    "\"There is no x with H\" means \"for every x, H is false\"."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 11,
+   "s": "oop",
+   "t": "cpp",
+   "q": "ptr is a pointer. How does C++ evaluate *ptr++?",
+   "options": [
+    "*(ptr++)",
+    "(*ptr)++",
+    "*(ptr)++ with the value increased",
+    "It depends on the compiler"
+   ],
+   "answer": 0,
+   "solution": [
+    "Postfix ++ binds stronger than *. The old address is dereferenced, and then the pointer (not the value) moves on."
+   ],
+   "check": "solved here; third option made clearer"
+  },
+  {
+   "no": 12,
+   "s": "oop",
+   "t": "cpp",
+   "q": "Which C++ operator is evaluated from left to right?",
+   "options": [
+    "Unary operators",
+    "Logical NOT",
+    "Array element access",
+    "Address-of"
+   ],
+   "answer": 2,
+   "solution": [
+    "a[i][j] is (a[i])[j]. The unary operators (!, &amp;, *) go from right to left."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 13,
+   "s": "oop",
+   "t": "cpp",
+   "q": "Which data can a member function always access in C++?",
+   "options": [
+    "Of the class of which it is a member",
+    "Of any object that it gets",
+    "Only the public part of its class",
+    "Only the private part of its class"
+   ],
+   "answer": 0,
+   "solution": [
+    "It may use all members of its own class, private ones too."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 14,
+   "s": "oop",
+   "t": "cpp",
+   "q": "Which statement about virtual functions in C++ is NOT correct?",
+   "options": [
+    "They are normally declared in the public section",
+    "They can be static",
+    "They are used through base-class pointers",
+    "They are defined in the base class"
+   ],
+   "answer": 1,
+   "solution": [
+    "A static function belongs to no object, so there is no object type that could choose the version."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 16,
+   "s": "dbms",
+   "t": "sql-nulls-views",
+   "q": "(a) A view is a stored procedure that runs when an event occurs.<br>(b) A view is a virtual table made from a stored query.<br>Which is true?",
+   "options": [
+    "Only (a)",
+    "Only (b)",
+    "Both",
+    "Neither"
+   ],
+   "answer": 1,
+   "solution": [
+    "(a) describes a trigger."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 17,
+   "s": "dbms",
+   "t": "sql-group-by-having",
+   "q": "Which is an aggregate function of SQL?",
+   "options": [
+    "SELECT",
+    "CREATE",
+    "AVG",
+    "MODIFY"
+   ],
+   "answer": 2,
+   "solution": [
+    "AVG, SUM, COUNT, MIN and MAX combine many rows into one value."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 18,
+   "s": "dbms",
+   "t": "foreign-keys-integrity",
+   "q": "Match the kinds of integrity.<table><tr><td>a. Entity integrity</td><td>i. Special business rules</td></tr><tr><td>b. Domain integrity</td><td>ii. Rows that other rows refer to cannot be deleted</td></tr><tr><td>c. Referential integrity</td><td>iii. Only valid entries in a column</td></tr><tr><td>d. User-defined integrity</td><td>iv. No duplicate rows in a table</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iv, b-ii, c-iii, d-i",
+    "a-ii, b-iii, c-iv, d-i"
+   ],
+   "answer": 1,
+   "solution": [
+    "Entity = the row, domain = the column's values, referential = links between tables."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 19,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "Which technique classifies relations in order to prevent modification anomalies?",
+   "options": [
+    "Functional dependencies",
+    "Data integrity",
+    "Referential integrity",
+    "Normal forms"
+   ],
+   "answer": 3,
+   "solution": [
+    "The normal forms (1NF, 2NF, 3NF, BCNF …) remove the redundancy that causes anomalies."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 22,
+   "s": "ds",
+   "t": "bst-operations",
+   "q": "The keys 10, 1, 3, 5, 15, 12, 16 are inserted into an empty binary search tree. What is its height (in edges)?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "solution": [
+    "Longest path: 10 → 1 → 3 → 5, three edges."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 25,
+   "s": "ds",
+   "t": "tree-from-traversals",
+   "q": "The postorder of a binary search tree is 3, 5, 7, 9, 4, 17, 16, 20, 18, 15, 14. What is its inorder?",
+   "options": [
+    "3, 4, 5, 7, 9, 14, 20, 18, 17, 16, 15",
+    "20, 18, 17, 16, 15, 14, 3, 4, 5, 7, 9",
+    "20, 18, 17, 16, 15, 14, 9, 7, 5, 4, 3",
+    "3, 4, 5, 7, 9, 14, 15, 16, 17, 18, 20"
+   ],
+   "answer": 3,
+   "solution": [
+    "The inorder of any binary search tree is simply the sorted list of keys."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Which device forwards data to the destination by its MAC address?",
+   "options": [
+    "Hub",
+    "Modem",
+    "Switch",
+    "Gateway"
+   ],
+   "answer": 2,
+   "solution": [
+    "A switch learns which MAC address is behind which port. A hub sends everything everywhere."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "How many bits does an address in Gigabit Ethernet have?",
+   "options": [
+    "32",
+    "48",
+    "64",
+    "128"
+   ],
+   "answer": 1,
+   "solution": [
+    "All Ethernet versions use 48-bit MAC addresses."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Which OSI layer is also called the end-to-end layer?",
+   "options": [
+    "Network layer",
+    "Data link layer",
+    "Session layer",
+    "Transport layer"
+   ],
+   "answer": 3,
+   "solution": [
+    "The transport layer talks to the same layer on the destination host; the lower layers work from hop to hop."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "Which IP address does a host use while it is booting?",
+   "options": [
+    "0.0.0.0",
+    "1.0.0.0",
+    "1.1.1.1",
+    "255.255.255.255"
+   ],
+   "answer": 0,
+   "solution": [
+    "0.0.0.0 means \"this host\", for example as source address of a DHCP request."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 31,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "What do AX and CX hold after this loop?<pre>        mov ax, 0h\n        mov cx, 0Ah\ndoloop: dec ax\n        loop doloop</pre>",
+   "options": [
+    "AX = FFF5h, CX = 0h",
+    "AX = FFF6h, CX = 0h",
+    "AX = FFF7h, CX = 0Ah",
+    "AX = FFF5h, CX = 0Ah"
+   ],
+   "answer": 1,
+   "solution": [
+    "The loop runs 10 times (CX from 10 to 0). AX = −10 = FFF6h."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 32,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "What do AX and the carry flag hold at the end?<pre>stc\nmov al, 11010110b\nmov cl, 2\nrcl al, 3\nrol al, 4\nshr al, cl\nmul cl</pre>",
+   "options": [
+    "AX = 003CH; CF = 0",
+    "AX = 001EH; CF = 0",
+    "AX = 007BH; CF = 1",
+    "AX = 00B7H; CF = 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "RCL by 3 through the carry (1): AL = B7H, CF = 0.",
+    "ROL by 4: 7BH.",
+    "SHR by 2: 1EH.",
+    "MUL CL: AX = 1EH × 2 = 003CH; the upper half is 0, so CF = 0."
+   ],
+   "check": "executed by script"
+  },
+  {
+   "no": 33,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "Which regular expression describes only binary numbers (highest bit first) that are not even?",
+   "options": [
+    "0*1<sup>+</sup>0*1*",
+    "0*1*0<sup>+</sup>1*",
+    "0*1*0*1<sup>+</sup>",
+    "0<sup>+</sup>1*0*1*"
+   ],
+   "answer": 2,
+   "solution": [
+    "An odd number ends with 1, and 0*1*0*1<sup>+</sup> always ends with 1. The others can end with 0."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 34,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "Which statements are true?<br>(a) S → SS | a is ambiguous.<br>(b) S → 0S1 | 01S | ε is ambiguous.<br>(c) S → T | U, T → xSy | xy | ε, U → yT generates yxxyy.",
+   "options": [
+    "(a) and (b)",
+    "(a) and (c)",
+    "(b) and (c)",
+    "(a), (b) and (c)"
+   ],
+   "answer": 3,
+   "solution": [
+    "(a) aaa has two trees.",
+    "(b) 01 comes from 0S1 and from 01S.",
+    "(c) S → U → yT → yxSy → yxTy → yxxyy."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 35,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "Match the jobs with the parts of a compiler.<table><tr><td>a. Recognizes the syntax</td><td>i. Optimizer</td></tr><tr><td>b. Turns characters into words with their categories</td><td>ii. Semantic analysis</td></tr><tr><td>c. Checks that names are used consistently with their definitions</td><td>iii. Parser</td></tr><tr><td>d. Improves the intermediate program</td><td>iv. Scanner</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-ii, d-i",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-ii, b-iv, c-i, d-iii",
+    "a-ii, b-iv, c-iii, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "Scanner → parser → semantic analysis → optimizer."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 36,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "The ability of a distributed system to adapt to a growing service load is called …",
+   "options": [
+    "Tolerance",
+    "Scalability",
+    "Capability",
+    "Loading"
+   ],
+   "answer": 1,
+   "solution": [
+    "Scalability: more users or machines can be added without a new design."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 37,
+   "s": "os",
+   "t": "disk-scheduling",
+   "q": "The head moves from one end of the disk to the other and serves requests. At the end it returns at once to the beginning without serving anything. Which algorithm is this?",
+   "options": [
+    "LOOK",
+    "SCAN",
+    "C-LOOK",
+    "C-SCAN"
+   ],
+   "answer": 3,
+   "solution": [
+    "C-SCAN. SCAN also serves on the way back; C-LOOK turns around at the last request instead of the end of the disk."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 38,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "Six files have the sizes F1 150, F2 225, F3 75, F4 60, F5 275 and F6 65 KB. In which order should they be stored on a tape so that the average access time is smallest?",
+   "options": [
+    "F5, F2, F1, F3, F6, F4",
+    "F4, F6, F3, F1, F2, F5",
+    "F1, F2, F3, F4, F5, F6",
+    "F6, F5, F4, F3, F2, F1"
+   ],
+   "answer": 1,
+   "solution": [
+    "Every file has to wait for the ones before it, so the shortest come first: 60, 65, 75, 150, 225, 275."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 39,
+   "s": "os",
+   "t": "context-switch",
+   "q": "Which module gives the CPU to the process that the short-term scheduler has chosen?",
+   "options": [
+    "Dispatcher",
+    "Interrupt",
+    "Scheduler",
+    "Threading"
+   ],
+   "answer": 0,
+   "solution": [
+    "The dispatcher switches the context, goes to user mode and jumps into the program."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 40,
+   "s": "os",
+   "t": "semaphores",
+   "q": "Which two atomic operations work on semaphores?",
+   "options": [
+    "wait and stop",
+    "wait and hold",
+    "hold and signal",
+    "wait and signal"
+   ],
+   "answer": 3,
+   "solution": [
+    "wait (P) and signal (V)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 41,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Software does not wear out, but it deteriorates as it evolves. Why?",
+   "options": [
+    "It suffers from hostile environments",
+    "Defects appear when it is used often",
+    "Many change requests introduce errors in the interaction of components",
+    "Spare parts become harder to order"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every change can bring new errors and side effects, so the failure rate rises after each change."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 42,
+   "s": "se",
+   "t": "quality-management",
+   "q": "What is software re-engineering?",
+   "options": [
+    "Rebuilding source code from machine code",
+    "Throwing the code away and writing it again",
+    "Reorganizing and modifying existing systems to make them more maintainable",
+    "Translating source code into machine language"
+   ],
+   "answer": 2,
+   "solution": [
+    "An existing system is reorganized and changed so that it is easier to maintain; its function stays."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "process-models",
+   "q": "Which is NOT stressed by the agile philosophy?",
+   "options": [
+    "Self-organizing teams, communication and collaboration",
+    "Change is an opportunity",
+    "Rapid delivery of software that satisfies the customer",
+    "A separate testing phase after the build phase"
+   ],
+   "answer": 3,
+   "solution": [
+    "Agile teams test all the time, not in a separate phase after building."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 44,
+   "s": "se",
+   "t": "testing",
+   "q": "In which order is traditional testing organized?<br>(a) Integration (b) System (c) Unit (d) Validation",
+   "options": [
+    "(c), (a), (b), (d)",
+    "(c), (a), (d), (b)",
+    "(d), (c), (b), (a)",
+    "(b), (d), (a), (c)"
+   ],
+   "answer": 1,
+   "solution": [
+    "From the small to the large: unit, integration, validation (against the requirements), system (with hardware and people)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 45,
+   "s": "se",
+   "t": "testing",
+   "q": "Which testing makes sure that the software still works after changes during maintenance?",
+   "options": [
+    "Path testing",
+    "Integration testing",
+    "Unit testing",
+    "Regression testing"
+   ],
+   "answer": 3,
+   "solution": [
+    "Regression testing repeats old tests to find new side effects."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 47,
+   "s": "is",
+   "t": "ecommerce-mis-erp",
+   "q": "Which statement about ERP systems is true?",
+   "options": [
+    "Most implementations fully achieve seamless integration",
+    "ERP packages combine applications for manufacturing, ledger, human resources, procurement and so on",
+    "Integration can be achieved in only one way",
+    "A uniform ERP package has very flexible connections for changes"
+   ],
+   "answer": 1,
+   "solution": [
+    "An ERP package is a set of modules around a common database. Full integration is rarely reached, and the connections are rather rigid."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 48,
+   "s": "dw",
+   "t": "data-mining",
+   "q": "Which is NOT a clustering method?",
+   "options": [
+    "K-means",
+    "Self-organizing feature map",
+    "K-nearest neighbour",
+    "Agglomerative method"
+   ],
+   "answer": 2,
+   "solution": [
+    "K-nearest neighbour is a classification method: it needs labelled examples."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 49,
+   "s": "cloud",
+   "t": "iot-emerging",
+   "q": "Which wireless technology for the Internet of Things uses the least power?",
+   "options": [
+    "Zigbee",
+    "Bluetooth",
+    "Wi-Fi",
+    "GSM/CDMA"
+   ],
+   "answer": 0,
+   "solution": [
+    "Zigbee devices send little data and sleep most of the time; a battery can last for years."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 50,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "5 % of a program is sequential, the rest is perfectly parallel. What speed-up is possible with infinitely many processors?",
+   "options": [
+    "Infinite",
+    "5",
+    "20",
+    "50"
+   ],
+   "answer": 2,
+   "solution": [
+    "Amdahl: 1/0.05 = 20."
+   ],
+   "check": "solved here"
+  }
+ ]
+}

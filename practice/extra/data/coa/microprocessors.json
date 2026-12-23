@@ -736,5 +736,159 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2017-01-p3 Q6"
+},
+{
+"id": "net-2017-11-p2-31",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2017 Paper II",
+"year": 2017,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 2,
+"neg": 0,
+"q": "What do AX and CX hold after this loop?<pre>        mov ax, 0h\n        mov cx, 0Ah\ndoloop: dec ax\n        loop doloop</pre>",
+"type": "MCQ",
+"options": [
+"AX = FFF5h, CX = 0h",
+"AX = FFF6h, CX = 0h",
+"AX = FFF7h, CX = 0Ah",
+"AX = FFF5h, CX = 0Ah"
+],
+"answer": 1,
+"solution": [
+"The loop runs 10 times (CX from 10 to 0). AX = −10 = FFF6h."
+],
+"verified": "solved here",
+"src": "paper:net-2017-11-p2 Q31"
+},
+{
+"id": "net-2017-11-p2-32",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2017 Paper II",
+"year": 2017,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 2,
+"neg": 0,
+"q": "What do AX and the carry flag hold at the end?<pre>stc\nmov al, 11010110b\nmov cl, 2\nrcl al, 3\nrol al, 4\nshr al, cl\nmul cl</pre>",
+"type": "MCQ",
+"options": [
+"AX = 003CH; CF = 0",
+"AX = 001EH; CF = 0",
+"AX = 007BH; CF = 1",
+"AX = 00B7H; CF = 1"
+],
+"answer": 0,
+"solution": [
+"RCL by 3 through the carry (1): AL = B7H, CF = 0.",
+"ROL by 4: 7BH.",
+"SHR by 2: 1EH.",
+"MUL CL: AX = 1EH × 2 = 003CH; the upper half is 0, so CF = 0."
+],
+"verified": "executed by script",
+"src": "paper:net-2017-11-p2 Q32"
+},
+{
+"id": "net-2017-11-p3-1",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2017 Paper III",
+"year": 2017,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 2,
+"neg": 0,
+"q": "Which 8085 flags does an arithmetic operation change?",
+"type": "MCQ",
+"options": [
+"Only AC",
+"Only CY",
+"Only Z",
+"AC, CY and Z (among others)"
+],
+"answer": 3,
+"solution": [
+"ADD, SUB and so on set all flags: S, Z, AC, P and CY."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-11-p3 Q1"
+},
+{
+"id": "net-2017-11-p3-2",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2017 Paper III",
+"year": 2017,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 2,
+"neg": 0,
+"q": "How many bits does the address bus of the 8085 have?",
+"type": "MCQ",
+"options": [
+"4",
+"8",
+"16",
+"32"
+],
+"answer": 2,
+"solution": [
+"16 bits: 2<sup>16</sup> = 64 KB of memory."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-11-p3 Q2"
+},
+{
+"id": "net-2018-07-p2-100",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2018 Paper II",
+"year": 2018,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 2,
+"neg": 0,
+"q": "What does this 8085 program do?<pre>LDA 8000H\nMVI B, 30H\nADD B\nSTA 8001H</pre>",
+"type": "MCQ",
+"options": [
+"Reads a number from an input port and stores it in memory",
+"Reads a number from the input device 8000H and stores it at 8001H",
+"Reads a number from memory address 8000H, adds 30H and stores it at 8001H",
+"Loads A from the input device 8000H and shows it on the output device 8001H"
+],
+"answer": 2,
+"solution": [
+"LDA and STA work with memory addresses. (The value stored is the number plus 30H.)"
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2018-07-p2 Q100"
+},
+{
+"id": "net-2018-12-p2-71",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2018 Paper II",
+"year": 2018,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 2,
+"neg": 0,
+"q": "What are AL, the carry flag and the sign flag after these x86 instructions?<pre>MOV AL, 153\nNEG AL</pre>",
+"type": "MCQ",
+"options": [
+"0110 0110; CF = 0; SF = 0",
+"0110 0111; CF = 0; SF = 1",
+"0110 0110; CF = 1; SF = 1",
+"0110 0111; CF = 1; SF = 0"
+],
+"answer": 3,
+"solution": [
+"153 = 1001 1001. Two's complement: 0110 0111.",
+"NEG sets CF = 1 when the operand is not 0. The top bit is 0: SF = 0."
+],
+"verified": "solved here; key differs: 0110 0110 is only the one's complement",
+"src": "paper:net-2018-12-p2 Q71"
 }
 ]

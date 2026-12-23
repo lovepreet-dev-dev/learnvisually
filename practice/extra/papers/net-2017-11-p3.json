@@ -1,0 +1,885 @@
+{
+ "group": "net",
+ "label": "UGC NET CS November 2017 Paper III",
+ "year": 2017,
+ "marks": 2,
+ "neg": 0,
+ "source": "GeeksforGeeks quiz of the paper; official paper not found; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "3": "needs the figure or formula image",
+  "28": "needs the figure or formula image",
+  "33": "needs the figure or formula image",
+  "39": "needs the figure or formula image",
+  "42": "needs the figure or formula image",
+  "49": "needs the figure or formula image",
+  "52": "needs the figure or formula image",
+  "66": "needs the figure or formula image",
+  "70": "needs the figure or formula image",
+  "72": "needs the figure or formula image",
+  "75": "needs the figure or formula image",
+  "9": "wording (\"fully\" dependent is missing)",
+  "10": "same question as GATE CS 2013, 2000 or 2001",
+  "11": "same question as GATE CS 2013, 2000 or 2001",
+  "12": "same question as GATE CS 2013, 2000 or 2001",
+  "36": "same question as GATE CS 2013, 2000 or 2001",
+  "15": "not a question of this paper",
+  "17": "not a question of this paper",
+  "26": "not a question of this paper",
+  "34": "not a question of this paper",
+  "20": "same question as in the GATE set",
+  "40": "textbook opinion",
+  "44": "textbook opinion",
+  "65": "textbook opinion",
+  "67": "textbook opinion",
+  "58": "same question as GATE CS 2002"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "Which 8085 flags does an arithmetic operation change?",
+   "options": [
+    "Only AC",
+    "Only CY",
+    "Only Z",
+    "AC, CY and Z (among others)"
+   ],
+   "answer": 3,
+   "solution": [
+    "ADD, SUB and so on set all flags: S, Z, AC, P and CY."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "How many bits does the address bus of the 8085 have?",
+   "options": [
+    "4",
+    "8",
+    "16",
+    "32"
+   ],
+   "answer": 2,
+   "solution": [
+    "16 bits: 2<sup>16</sup> = 64 KB of memory."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which addressing mode is best for the elements of an array in contiguous memory?",
+   "options": [
+    "Indexed addressing mode",
+    "Base Register addressing mode",
+    "Relative address mode",
+    "Displacement mode"
+   ],
+   "answer": 0,
+   "solution": [
+    "Indexed: address = start of the array + index register, and only the index changes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "Which statement is correct?",
+   "options": [
+    "With memory-mapped I/O, the CPU needs special instructions, not memory instructions, for interface registers",
+    "Isolated I/O separates memory and I/O addresses, so interfaces take away no memory addresses",
+    "In asynchronous serial transfer both units share a clock",
+    "In synchronous serial transfer both units have different clocks"
+   ],
+   "answer": 1,
+   "solution": [
+    "Isolated I/O has its own address space and its own instructions (IN, OUT)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "A microinstruction has three fields F1, F2, F3 for seven micro-operations each, a condition field for four status bits, a branch field with four options and an address for 128 memory locations. How long is it?",
+   "options": [
+    "17",
+    "20",
+    "24",
+    "32"
+   ],
+   "answer": 1,
+   "solution": [
+    "Seven operations + \"none\" = 8 → 3 bits each: 9.",
+    "Condition 2, branch 2, address 7.",
+    "9 + 2 + 2 + 7 = 20 bits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "dbms",
+   "t": "schedules-serializability",
+   "q": "Which schedule is conflict serializable?",
+   "options": [
+    "r1(X) r2(X) w1(X) r3(X) w2(X)",
+    "r2(X) r1(X) w2(X) r3(X) w1(X)",
+    "r3(X) r2(X) r1(X) w2(X) w1(X)",
+    "r2(X) w2(X) r3(X) r1(X) w1(X)"
+   ],
+   "answer": 3,
+   "solution": [
+    "S4: T2 → T3, T2 → T1, T3 → T1: no cycle, order T2, T3, T1.",
+    "In the others one transaction reads X before the other writes it, and vice versa."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dbms",
+   "t": "schedules-serializability",
+   "q": "The precedence graph of a schedule has no cycle. Which order of its vertices gives an equivalent serial schedule?",
+   "options": [
+    "Topological order",
+    "Depth - first order",
+    "Breadth - first order",
+    "Ascending order of transaction indices"
+   ],
+   "answer": 0,
+   "solution": [
+    "A topological order puts every transaction after all those it depends on."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Which is NOT a part of a memory-tube display?",
+   "options": [
+    "Flooding gun",
+    "Collector",
+    "Ground",
+    "Liquid Crystal"
+   ],
+   "answer": 3,
+   "solution": [
+    "A memory tube is a kind of CRT. Liquid crystal belongs to LCD screens."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "Which statement is NOT true for oblique projections?",
+   "options": [
+    "The parallel rays are not perpendicular to the view plane",
+    "Parallel lines stay parallel in the picture",
+    "They are used for pictures rather than for working drawings",
+    "The projectors are always perpendicular to the projection plane"
+   ],
+   "answer": 3,
+   "solution": [
+    "In an oblique projection the rays meet the view plane at a slant. Perpendicular rays make an orthographic projection."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "The circle x² + y² = 1 is scaled by 3 in x and by 4 in y. What is its equation in the new coordinates x', y'?",
+   "options": [
+    "3(x')² + 4(y')² = 1",
+    "(x'/3)² + (y'/4)² = 1",
+    "(3x')² + (4y')² = 1",
+    "(x')²/3 + (y')²/4 = 1"
+   ],
+   "answer": 1,
+   "solution": [
+    "x' = 3x and y' = 4y, so x = x'/3 and y = y'/4."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "Which three aspects of quantization must programmers care about?",
+   "options": [
+    "Coding error, Sampling rate and Amplification",
+    "Sampling rate, Coding error and Conditioning",
+    "Sampling rate, Aperture time and Coding error",
+    "Aperture time, Coding error and Strobing"
+   ],
+   "answer": 2,
+   "solution": [
+    "How often (sampling rate), how long each sample takes (aperture time), and how exact the number is (coding error)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "The logic of the pumping lemma is an example of which principle?",
+   "options": [
+    "Iteration",
+    "Recursion",
+    "Divide and conquer",
+    "The pigeonhole principle"
+   ],
+   "answer": 3,
+   "solution": [
+    "A string longer than the number of states must visit some state twice: pigeonhole principle."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "What is the pumping lemma for regular languages used for?",
+   "options": [
+    "Whether two regular expressions are equivalent",
+    "That a grammar is ambiguous",
+    "That a language is regular",
+    "That a language is not regular"
+   ],
+   "answer": 3,
+   "solution": [
+    "It shows that a language is NOT regular. It can never prove that one is regular."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "toc",
+   "t": "decidability",
+   "q": "Which problem is undecidable?",
+   "options": [
+    "Whether two finite automata are equivalent",
+    "Membership for context-free grammars",
+    "Finiteness of the language of a finite automaton",
+    "Ambiguity of context-free grammars"
+   ],
+   "answer": 3,
+   "solution": [
+    "No algorithm can decide for every context-free grammar whether it is ambiguous."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "Which languages can a finite state machine recognize?",
+   "options": [
+    "Only those of context-free grammars",
+    "Only those of context-sensitive grammars",
+    "Only those of regular grammars",
+    "Those of any unambiguous grammar"
+   ],
+   "answer": 2,
+   "solution": [
+    "Exactly the regular languages, generated by regular grammars."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "L = {a<sup>i</sup>bc<sup>i</sup> : i ≥ 0}. What kind of language is it?",
+   "options": [
+    "Regular",
+    "Context-free, but not deterministic context-free",
+    "Recursive and deterministic context-free",
+    "Not recursive"
+   ],
+   "answer": 2,
+   "solution": [
+    "A deterministic PDA pushes the a's, sees the b and pops for each c. Every context-free language is also recursive."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Text pages are downloaded at 100 pages per second. A page has 24 lines with 80 characters of 8 bits. What bit rate is needed?",
+   "options": [
+    "192 kbps",
+    "512 kbps",
+    "1.248 Mbps",
+    "1.536 Mbps"
+   ],
+   "answer": 3,
+   "solution": [
+    "100 × 24 × 80 × 8 = 1,536,000 bps."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A file of 50,000 characters (8 bits each) takes 40 seconds to send. What is the data rate?",
+   "options": [
+    "1 kbps",
+    "1.25 kbps",
+    "2 kbps",
+    "10 kbps"
+   ],
+   "answer": 3,
+   "solution": [
+    "400,000 bits / 40 s = 10,000 bps = 10 kbps."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "A class B network uses a 6-bit subnet number. How many subnets and hosts per subnet are possible, without the all-0 and all-1 values?",
+   "options": [
+    "62 subnets and 1022 hosts",
+    "64 subnets and 1024 hosts",
+    "62 subnets and 254 hosts",
+    "64 subnets and 256 hosts"
+   ],
+   "answer": 0,
+   "solution": [
+    "Subnets: 2<sup>6</sup> − 2 = 62.",
+    "Host bits: 16 − 6 = 10, so 2<sup>10</sup> − 2 = 1022 hosts."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "ip-fragmentation",
+   "q": "Which statements are true?<br>(a) The fragmentation fields of the IPv4 header moved to an extension header in IPv6.<br>(b) The authentication extension header is new in IPv6.<br>(c) The record route option is not implemented in IPv6.",
+   "options": [
+    "(a) and (b)",
+    "(b) and (c)",
+    "(a) and (c)",
+    "(a), (b) and (c)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The IPv6 base header has a fixed 40 bytes. Options moved to extension headers or were dropped."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "ds",
+   "t": "binary-tree-formulas",
+   "q": "A full binary tree has n internal nodes. i is the sum of the depths of all internal nodes, e the sum of the depths of all leaves. Which relation holds?",
+   "options": [
+    "e = i+n",
+    "e = i+2n",
+    "e = 2i+n",
+    "e = 2<sup>n</sup>+i"
+   ],
+   "answer": 1,
+   "solution": [
+    "Replacing a leaf at depth d by an internal node with two leaves changes i by d and e by 2(d + 1) − d = d + 2. So e = i + 2n."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "algo",
+   "t": "merge-sort",
+   "q": "n elements consist of n/k blocks of k elements. All elements of a block are smaller than those of the next block. What is the lower bound for the comparisons needed to sort everything?",
+   "options": [
+    "Ω(n)",
+    "Ω(n/k)",
+    "Ω(n log k)",
+    "Ω((n/k) log(n/k))"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each block can be in k! orders, so there are (k!)<sup>n/k</sup> possible inputs.",
+    "log of this = (n/k)·log(k!) = Ω(n log k)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "The characters a, b, c, d, e have the probabilities 0.11, 0.40, 0.16, 0.09 and 0.24. What is the average length of a Huffman code?",
+   "options": [
+    "2.40",
+    "2.16",
+    "2.26",
+    "2.15"
+   ],
+   "answer": 1,
+   "solution": [
+    "Merges: 0.09 + 0.11 = 0.20, 0.16 + 0.20 = 0.36, 0.24 + 0.36 = 0.60, 0.40 + 0.60 = 1.",
+    "Sum: 2.16 bits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "What is an XML document called that keeps the syntax rules of XML 1.0?",
+   "options": [
+    "Well - formed",
+    "Reasonable",
+    "Valid",
+    "Sophisticated"
+   ],
+   "answer": 0,
+   "solution": [
+    "Well-formed: right nesting, one root element, quoted attributes. A valid document also follows its DTD."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "web",
+   "t": "web-applications",
+   "q": "(a) A Java servlet is a server-side component that extends a web server.<br>(b) A servlet can use user interface classes such as AWT or Swing.<br>Which is true?",
+   "options": [
+    "Only (a)",
+    "Only (b)",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "solution": [
+    "A servlet runs without a screen on the server; it answers with HTML."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "What is the horizontal retrace of a CRT?",
+   "options": [
+    "The path of the beam when it returns to the left side",
+    "The path of the beam when it returns to the right side",
+    "Turning the beam off while it returns",
+    "Turning the beam on and off while it returns"
+   ],
+   "answer": 0,
+   "solution": [
+    "After every scan line the beam jumps back to the left side to start the next line."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "quality-management",
+   "q": "What does statistical software quality assurance do?",
+   "options": [
+    "It tests samples instead of everything",
+    "It asks customers about the quality",
+    "It traces defects to causes, finds the vital few causes and corrects them",
+    "It corrects every single problem found by the Pareto principle"
+   ],
+   "answer": 2,
+   "solution": [
+    "Trace each defect to its cause, find the vital few causes (80 % of defects come from 20 % of the causes) and correct these."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "se",
+   "t": "quality-management",
+   "q": "A software runs 91.25 days between failures, and a repair takes 5 minutes. What is its availability?",
+   "options": [
+    "96.9862%",
+    "97.9862%",
+    "98.9962%",
+    "99.9962%"
+   ],
+   "answer": 3,
+   "solution": [
+    "91.25 days = 131,400 minutes.",
+    "131,400/131,405 = 99.9962 %."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "se",
+   "t": "testing",
+   "q": "M1 = tests to try all inputs, M2 = fewest tests for full statement coverage, M3 = fewest tests for full branch coverage. What is (M1, M2, M3)?<pre>int mcq(boolean a, boolean b,\n        boolean c, boolean d) {\n  int ans = 1;\n  if (a) { ans = 2; }\n  else if (b) { ans = 3; }\n  else if (c) {\n    if (d) { ans = 4; }\n  }\n  return ans;\n}</pre>",
+   "options": [
+    "(16, 3, 5)",
+    "(8, 5, 3)",
+    "(8, 3, 5)",
+    "(16, 4, 4)"
+   ],
+   "answer": 0,
+   "solution": [
+    "2⁴ = 16 inputs.",
+    "Three assignments in three different branches: 3 tests.",
+    "Branches: a; b; c and d; c and not d; none: 5 tests."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "A program has 20,000 lines of code. Basic COCOMO: E = 2.4·KLOC<sup>1.05</sup>, D = 2.5·E<sup>0.38</sup>. How long does the project take?",
+   "options": [
+    "10.52 months",
+    "11.52 months",
+    "12.52 months",
+    "14.52 months"
+   ],
+   "answer": 1,
+   "solution": [
+    "E = 2.4 × 20<sup>1.05</sup> ≈ 55.8 person-months.",
+    "D = 2.5 × 55.8<sup>0.38</sup> ≈ 11.52 months."
+   ],
+   "check": "computed by script; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "se",
+   "t": "quality-management",
+   "q": "What does a standard version control system support?<br>(a) Managing several versions or releases<br>(b) Filing bug reports and tracking them<br>(c) Team members working in parallel<br>(d) Finding when and where a regression occurred",
+   "options": [
+    "(a), (c) and (d)",
+    "(a), (b) and (c)",
+    "(a), (b) and (d)",
+    "(b), (c) and (d)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Bug reports belong to an issue tracker. (d) works by comparing old versions, for example with git bisect."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "The string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1 runs with 3 frames. Which algorithm has the fewest page faults?",
+   "options": [
+    "FIFO",
+    "LIFO",
+    "LRU",
+    "Optimal"
+   ],
+   "answer": 3,
+   "solution": [
+    "Optimal: 9 faults, LRU 12, FIFO 15. No algorithm can beat the optimal one."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "os",
+   "t": "threads",
+   "q": "(a) Many-to-one maps many user threads to one kernel thread; one-to-one maps each user thread to one kernel thread; many-to-many maps many user threads to an equal or smaller number of kernel threads.<br>(b) The same three models, but with \"user\" and \"kernel\" exchanged.<br>Which description is right?",
+   "options": [
+    "Only (a)",
+    "Only (b)",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "solution": [
+    "The names always start with the user threads."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "os",
+   "t": "disk-scheduling",
+   "q": "The head is at 53. Requests: 98, 183, 37, 122, 14, 124, 65, 67. How far does the head move with SSTF?",
+   "options": [
+    "224",
+    "248",
+    "236",
+    "240"
+   ],
+   "answer": 2,
+   "solution": [
+    "53 → 65 → 67 → 37 → 14 → 98 → 122 → 124 → 183.",
+    "12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "os",
+   "t": "classic-sync-problems",
+   "q": "What is another name of the bounded-buffer problem?",
+   "options": [
+    "Producer–consumer problem",
+    "Readers–writers problem",
+    "Dining philosophers problem",
+    "Readers–writers and dining philosophers problem"
+   ],
+   "answer": 0,
+   "solution": [
+    "Producers fill the buffer, consumers empty it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "Which AI agent distinguishes happy and unhappy states?",
+   "options": [
+    "Simple reflex agent",
+    "Model based agent",
+    "Learning agent",
+    "Utility based agent"
+   ],
+   "answer": 3,
+   "solution": [
+    "A utility function says how good (how happy) a state is."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "b is the branching factor and m the maximum depth. What is the space complexity of greedy best-first search?",
+   "options": [
+    "O(b+m)",
+    "O(bm)",
+    "O(b<sup>m</sup>)",
+    "O(m<sup>m</sup>)"
+   ],
+   "answer": 2,
+   "solution": [
+    "In the worst case all generated nodes stay in memory: O(b<sup>m</sup>)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "maths",
+   "t": "logic",
+   "q": "P ⇔ (Q ∨ ¬Q) and Q ⇔ R hold. What is the truth value of (P ∧ Q) ⇒ ((P ∧ R) ∨ S)?",
+   "options": [
+    "Always true",
+    "Always false",
+    "The same as Q",
+    "The same as S"
+   ],
+   "answer": 0,
+   "solution": [
+    "P is true, and R is the same as Q.",
+    "The formula becomes Q ⇒ (Q ∨ S), which is always true."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "maths",
+   "t": "logic",
+   "q": "F<sub>1</sub>: P ⇒ ¬P, F<sub>2</sub>: (P ⇒ ¬P) ∨ (¬P ⇒ P). Which statement is correct?",
+   "options": [
+    "F<sub>1</sub> is satisfiable, F<sub>2</sub> is valid",
+    "F<sub>1</sub> is unsatisfiable, F<sub>2</sub> is only satisfiable",
+    "F<sub>1</sub> is unsatisfiable, F<sub>2</sub> is valid",
+    "Both are satisfiable but not valid"
+   ],
+   "answer": 0,
+   "solution": [
+    "F<sub>1</sub> is ¬P: true for P = false.",
+    "F<sub>2</sub> is ¬P ∨ P: always true."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "ai",
+   "t": "language-planning",
+   "q": "What do standard (classical) planning algorithms assume about the environment?",
+   "options": [
+    "Deterministic and fully observable",
+    "Neither deterministic nor fully observable",
+    "Deterministic but not fully observable",
+    "Not deterministic but fully observable"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every action has one known result, and the state is completely known."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "toc",
+   "t": "decidability",
+   "q": "Which statement is NOT correct?",
+   "options": [
+    "Every recursive language is recursively enumerable",
+    "{0<sup>n</sup>1<sup>n</sup>0<sup>n</sup> : n ≥ 1} is recursively enumerable",
+    "Recursive languages are closed under intersection",
+    "Recursive languages are not closed under intersection"
+   ],
+   "answer": 3,
+   "solution": [
+    "Run both deciders one after the other: recursive languages are closed under intersection."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "What does quadrature amplitude modulation (QAM) change?",
+   "options": [
+    "Frequency and phase of the carrier.",
+    "Frequency and Amplitude of the carrier.",
+    "Amplitude and phase of the carrier.",
+    "Amplitude and Wavelength of the carrier."
+   ],
+   "answer": 2,
+   "solution": [
+    "The amplitude and the phase of the carrier, so one symbol can carry several bits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 63,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "L<sub>1</sub> = {a<sup>m</sup>b<sup>n</sup> : m ≠ n}, L<sub>2</sub> = {a<sup>m</sup>b<sup>n</sup> : m = 2n + 1}, L<sub>3</sub> = {a<sup>m</sup>b<sup>n</sup> : m ≠ 2n}. Which are context-free?",
+   "options": [
+    "Only L<sub>1</sub> and L<sub>2</sub>",
+    "Only L<sub>1</sub> and L<sub>3</sub>",
+    "Only L<sub>2</sub> and L<sub>3</sub>",
+    "All three"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each needs only one linear comparison between the two counts, which a single stack can do."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 64,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "What are x and y in this 4 × 4 DFT matrix (j² = −1)?<pre>      1   1   1   1\n1/2 · 1   x  -1   y\n      1  -1   1  -1\n      1  -j  -1   j</pre>",
+   "options": [
+    "1, −1",
+    "−1, 1",
+    "−j, j",
+    "j, −j"
+   ],
+   "answer": 3,
+   "solution": [
+    "The second and the fourth row are complex conjugates of each other: (1, j, −1, −j)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 68,
+   "s": "or",
+   "t": "linear-programming",
+   "q": "Maximize Z = 15x<sub>1</sub> + 10x<sub>2</sub> with 4x<sub>1</sub> + 6x<sub>2</sub> ≤ 360, 3x<sub>1</sub> ≤ 180, 5x<sub>2</sub> ≤ 200 and x<sub>1</sub>, x<sub>2</sub> ≥ 0. What is the optimum?",
+   "options": [
+    "x<sub>1</sub> = 60, x<sub>2</sub> = 0, Z = 900",
+    "x<sub>1</sub> = 60, x<sub>2</sub> = 20, Z = 1100",
+    "x<sub>1</sub> = 60, x<sub>2</sub> = 30, Z = 1200",
+    "x<sub>1</sub> = 50, x<sub>2</sub> = 40, Z = 1150"
+   ],
+   "answer": 1,
+   "solution": [
+    "Corners: (60, 0) → 900, (60, 20) → 1100, (30, 40) → 850, (0, 40) → 400."
+   ],
+   "check": "solved here; key differs: (60, 20) is feasible and better than (60, 0)"
+  },
+  {
+   "no": 69,
+   "s": "or",
+   "t": "linear-programming",
+   "q": "Minimize Z = 2x<sub>1</sub> + x<sub>2</sub> + 3x<sub>3</sub> with x<sub>1</sub> − 2x<sub>2</sub> + x<sub>3</sub> ≥ 4, 2x<sub>1</sub> + x<sub>2</sub> + x<sub>3</sub> ≤ 8, x<sub>1</sub> − x<sub>3</sub> ≥ 0 and all variables ≥ 0. What is the optimum?",
+   "options": [
+    "(0, 0, 3), Z = 9",
+    "(0, 6, 0), Z = 6",
+    "(4, 0, 0), Z = 8",
+    "(2, 0, 2), Z = 10"
+   ],
+   "answer": 2,
+   "solution": [
+    "(4, 0, 0) satisfies everything: Z = 8.",
+    "From the first condition x<sub>1</sub> ≥ 4 + 2x<sub>2</sub> − x<sub>3</sub>, so Z ≥ 8 + 5x<sub>2</sub> + x<sub>3</sub> ≥ 8."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 71,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "A perceptron with sign activation has the weights (0.4, −0.3, 0.1) and bias 0. What is its output for the input (0.2, 0.6, 0.5)?",
+   "options": [
+    "1",
+    "0",
+    "-0.25",
+    "-1"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.08 − 0.18 + 0.05 = −0.05. The sign is negative, so the output is −1."
+   ],
+   "check": "solved here; key differs: the weighted sum is negative"
+  },
+  {
+   "no": 73,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "(a) Unix has three types of permission: read, write, execute.<br>(b) Unix has three sets of permissions: owner, group, others.<br>Which is true?",
+   "options": [
+    "Only (a)",
+    "Only (b)",
+    "Both",
+    "Neither"
+   ],
+   "answer": 2,
+   "solution": [
+    "Together that gives the nine letters of ls -l, for example rwxr-x--x."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 74,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "Which routing techniques are used in distributed systems?<br>(a) Fixed routing (b) Virtual routing (c) Dynamic routing",
+   "options": [
+    "Only (a)",
+    "(a) and (b)",
+    "Only (c)",
+    "(a), (b) and (c)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Fixed: the path is given in advance. Virtual: one path per session. Dynamic: the path is chosen for every message."
+   ],
+   "check": "solved here; key differs: Silberschatz lists all three"
+  }
+ ]
+}
