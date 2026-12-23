@@ -39,13 +39,13 @@ Status and run log stay in `practice/ROADMAP.md` (section "P7 · Bank SO IT").
 - IBPS and SBI do not publish question papers, so all bank questions are memory-based and must say so.
 - Rules as for GATE: real questions only; reword; keep numbers and options; own solution; solve it yourself (script for
   numericals and code); compare with the key when there is one; unsure → leave out and log. Never invent a year or options.
-- `sbi-2015-scan` (50 SBI questions) comes from scanned book pages, which PRACTICE-PLAN §2 does not allow.
-  ON HOLD: use it only if `bank-so-papers/sbi-scan-ok.txt` exists (the user's yes).
+- Any source is allowed (user, 2026-12-23), so `sbi-2015-scan` (50 SBI questions from scanned book pages) is in use:
+  reworded, own solutions, the scan itself is never published.
 - The same question in two sittings → one card with both labels.
 
 ## Steps
 - [ ] B1 `bank-so/build.py`, the bank block and the dropdown in cs.js / cs.css, tried on one topic (dbms/normal-forms)
-- [ ] B2 Turn the papers into `bank-so/papers/*.json`: IBPS 2025, 2024, 2023, 2022, 2026 prelims, 2013, 2012, then recall lists
+- [ ] B2 Turn the papers into `bank-so/papers/*.json`: IBPS 2025, 2024, 2023, 2022, 2026 prelims, SBI 2015, IBPS 2013, 2012, then recall lists
 - [ ] B3 Topic by topic, once that topic's GATE part is complete: DBMS → OS → DS → Algorithms → TOC
 - [ ] B4 Search for the missing papers (SBI 2018–2023 and 2025 on; IBPS mains held Jan 2018 – Jan 2022)
 

@@ -25,11 +25,14 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 
 ## 2 · Sources (what is allowed)
 - Official papers with answer keys: GATE (IIT organising sites), ISRO Scientist/Engineer CS (isro.gov.in),
-  UGC NET (NTA papers + final keys). Year labels come only from these papers.
+  UGC NET (NTA papers + final keys). Year labels come from these papers first, otherwise from the source that names the paper.
 - The GfG year-wise GATE quizzes already downloaded (to find + locate questions; text is reworded).
 - Official GATE papers found (2026-12-23): IISc GATE 2024 media library (2014, 2019–2024), IITR GATE 2025 and IITG GATE 2026 sites, and Internet Archive copies of the official IITKGP/IITK archives (2007–2022, 2015 all shifts). Saved with a README in `~/.claude/scheduled-tasks/gate-pyq-practice/official-papers/`; `practice/tools/official_marks.py` reads them for marks and for the list of questions still missing. No official copies exist online for 1996–2002.
-- NOT used: GATE Overflow (blocks automated access — we don't get around it), coaching books / test-series PDFs /
-  scanned books (copyrighted; an ad-supported site must not republish them).
+- **Any source is allowed (user, 2026-12-23: "questions could be from any source")** — books, scans, coaching sites and PDFs,
+  forums, recall lists. This replaces the older ban on coaching books / test-series PDFs / scanned books. Still true:
+  every question is reworded with our own solution (no source text, scans or solutions republished); it must be a real
+  previous-year question whose exam + year the source states (invented or "expected" questions stay out); official papers win when sources disagree.
+- Sites that block automated access (GATE Overflow) are not bypassed; use another source for the same question.
 - **Only real previous-year questions (user, 2026-12-22: "no extra questions, only PYQs").** No self-written practice
   questions go into the bank, the topic sets or the mocks. The ~477 older self-written "Practice" items stay on the
   topic pages as they are (user, 2026-12-22: "Keep on topic pages"), never in the bank, sets or mocks.
