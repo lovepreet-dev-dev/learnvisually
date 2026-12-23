@@ -532,5 +532,386 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2012-06-p3 Q39"
+},
+{
+"id": "net-2014-12-p3-22",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper III",
+"year": 2014,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "A pushdown automaton starts in q<sub>0</sub> with 0 on the stack; its only final state is q<sub>0</sub>. Which language does it accept?<pre>δ(q0, a, 0) = (q1, 10)\nδ(q1, a, 1) = (q1, 11)\nδ(q1, b, 1) = (q2, λ)\nδ(q2, b, 1) = (q2, λ)\nδ(q2, λ, 0) = (q0, λ)</pre>",
+"type": "MCQ",
+"options": [
+"{a<sup>n</sup>b<sup>m</sup> : n, m ≥ 0}",
+"{a<sup>n</sup>b<sup>n</sup> : n ≥ 0}",
+"{a<sup>n</sup>b<sup>m</sup> : n, m &gt; 0}",
+"{a<sup>n</sup>b<sup>n</sup> : n &gt; 0}"
+],
+"answer": 1,
+"solution": [
+"Each a pushes a 1, each b pops a 1, and q0 is reached again when all 1s are gone: a<sup>n</sup>b<sup>n</sup>, n ≥ 1.",
+"The start state is final, so the empty string is accepted too."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p3 Q22"
+},
+{
+"id": "net-2014-12-p3-23",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper III",
+"year": 2014,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "L<sub>1</sub> = {(ab)<sup>n</sup>a<sup>k</sup> | n &gt; k ≥ 0} and L<sub>2</sub> = {a<sup>n</sup>b<sup>m</sup> | n ≠ m}. What is true?",
+"type": "MCQ",
+"options": [
+"L<sub>1</sub> is regular, L<sub>2</sub> is not",
+"L<sub>1</sub> is not regular, L<sub>2</sub> is",
+"Both are regular",
+"Neither is regular"
+],
+"answer": 3,
+"solution": [
+"Both need to compare two unlimited counts, which a finite automaton cannot do."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p3 Q23"
+},
+{
+"id": "net-2014-12-p3-62",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper III",
+"year": 2014,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Match the grammars with the machines.<table><tr><td>a. Context-free</td><td>i. Linear bounded automaton</td></tr><tr><td>b. Regular</td><td>ii. Pushdown automaton</td></tr><tr><td>c. Context-sensitive</td><td>iii. Turing machine</td></tr><tr><td>d. Unrestricted</td><td>iv. Deterministic finite automaton</td></tr></table>",
+"type": "MCQ",
+"options": [
+"a-ii, b-iv, c-iii, d-i",
+"a-ii, b-iv, c-i, d-iii",
+"a-iv, b-i, c-ii, d-iii",
+"a-i, b-iv, c-iii, d-ii"
+],
+"answer": 1,
+"solution": [
+"This is the Chomsky hierarchy: DFA, PDA, LBA, Turing machine."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p3 Q62"
+},
+{
+"id": "net-2014-12-p3-63",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper III",
+"year": 2014,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "The pumping lemma for a context-free language says: every long enough w (|w| ≥ m) can be written as uvxyz with …",
+"type": "MCQ",
+"options": [
+"|vxy| ≤ m, and uv<sup>i</sup>xy<sup>i</sup>z ∈ L only for i = 0, 1, 2",
+"|vxy| ≤ m, |vy| ≥ 1, and uv<sup>i</sup>xy<sup>i</sup>z ∈ L for all i ≥ 0",
+"|vxy| ≥ m, |vy| ≤ 1, and uv<sup>i</sup>xy<sup>i</sup>z ∈ L for all i ≥ 0",
+"|vxy| ≥ m, |vy| ≥ 1, and uv<sup>i</sup>xy<sup>i</sup>z ∈ L for all i ≥ 0"
+],
+"answer": 1,
+"solution": [
+"The middle part is short (|vxy| ≤ m), at least one of v, y is not empty, and both can be repeated any number of times."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p3 Q63"
+},
+{
+"id": "net-2015-06-p2-33",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2015 Paper II",
+"year": 2015,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Every production of a grammar has a single non-terminal on its left side. What is the grammar?",
+"type": "MCQ",
+"options": [
+"Context-free",
+"Context-sensitive",
+"Unrestricted",
+"Phrase-structure"
+],
+"answer": 0,
+"solution": [
+"This is the definition of a context-free grammar: the non-terminal can be replaced whatever stands around it."
+],
+"verified": "solved here",
+"src": "paper:net-2015-06-p2 Q33"
+},
+{
+"id": "net-2015-06-p3-61",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2015 Paper III",
+"year": 2015,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which grammar generates {w ∈ {0,1}* | w has more 0s than 1s}?",
+"type": "MCQ",
+"options": [
+"S → 0 | 0S | 1SS",
+"S → 0S | 1S | 0SS | 1SS | 0 | 1",
+"S → 0 | 0S | 1SS | S1S | SS1",
+"S → 0S | 1S | 0 | 1"
+],
+"answer": 2,
+"solution": [
+"A string with extra 0s is built from two such strings and a 1 placed before, between or after them.",
+"Leaving out S1S and SS1 loses strings such as 001."
+],
+"verified": "all strings up to length 8 checked by script",
+"src": "paper:net-2015-06-p3 Q61"
+},
+{
+"id": "net-2015-06-p3-63",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2015 Paper III",
+"year": 2015,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "What is true about these grammars?<pre>G1: S → AB | aaB,  A → aA | ε,  B → bB | ε\nG2: S → A | B,  A → aAb | ab,  B → abB | ε</pre>",
+"type": "MCQ",
+"options": [
+"G1 is ambiguous, G2 is not",
+"G1 is not ambiguous, G2 is",
+"Both are ambiguous",
+"Neither is ambiguous"
+],
+"answer": 2,
+"solution": [
+"G1: aa comes from S → AB (A gives aa) and from S → aaB.",
+"G2: ab comes from A and from B. Both are ambiguous."
+],
+"verified": "solved here",
+"src": "paper:net-2015-06-p3 Q63"
+},
+{
+"id": "net-2015-12-p3-24",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2015 Paper III",
+"year": 2015,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "S → aS | Sa | a. How many different derivation trees does the string aaa have?",
+"type": "MCQ",
+"options": [
+"Two",
+"Three",
+"Four",
+"Five"
+],
+"answer": 2,
+"solution": [
+"At each of the first two steps the extra a stands on the left or on the right: 2 × 2 = 4 trees."
+],
+"verified": "solved here",
+"src": "paper:net-2015-12-p3 Q24"
+},
+{
+"id": "net-2015-12-p3-26",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2015 Paper III",
+"year": 2015,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which regular expression describes the language of this grammar?<pre>S → XYX\nX → aX | bX | λ\nY → bbb</pre>",
+"type": "MCQ",
+"options": [
+"(a + b)*bbb",
+"abbb(a + b)*",
+"(a + b)*(bbb)(a + b)*",
+"(a + b)(bbb)(a + b)*"
+],
+"answer": 2,
+"solution": [
+"X makes any string over {a, b}; bbb stands in the middle."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2015-12-p3 Q26"
+},
+{
+"id": "net-2015-12-p3-28",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2015 Paper III",
+"year": 2015,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "L<sub>1</sub> = {a<sup>n</sup>ba<sup>n</sup> | n &gt; 0} and L<sub>2</sub> = {a<sup>n</sup>ba<sup>n</sup>b<sup>n+1</sup> | n &gt; 0}. What is true?",
+"type": "MCQ",
+"options": [
+"L<sub>1</sub> is context-free, L<sub>2</sub> is not",
+"L<sub>1</sub> is not context-free, L<sub>2</sub> is",
+"Both are context-free",
+"Neither is context-free"
+],
+"answer": 0,
+"solution": [
+"L<sub>1</sub> compares two counts, which one stack can do. L<sub>2</sub> compares three equal counts, which is impossible for a PDA."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2015-12-p3 Q28"
+},
+{
+"id": "net-2016-07-p3-56",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016 Paper III",
+"year": 2016,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "L = {0<sup>n</sup>1<sup>n</sup> : n ≥ 0}. What is true for its complement and for L<sup>k</sup> (k ≥ 1)?",
+"type": "MCQ",
+"options": [
+"The complement is context-free, L<sup>k</sup> is not",
+"The complement is not context-free, L<sup>k</sup> is not",
+"Both are context-free",
+"Neither is context-free"
+],
+"answer": 2,
+"solution": [
+"L is deterministic context-free, so its complement is context-free.",
+"Context-free languages are closed under concatenation, so L<sup>k</sup> is too."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-07-p3 Q56"
+},
+{
+"id": "net-2016-08-p3-57",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS August 2016 Paper III",
+"year": 2016,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Every production of a context-free grammar has the form A → v with |v| = k &gt; 1. What holds for the height h of the derivation tree of a string w?",
+"type": "MCQ",
+"options": [
+"h &lt; (|w| − 1)/(k − 1)",
+"log<sub>k</sub>|w| &lt; h",
+"log<sub>k</sub>|w| &lt; h &lt; (|w| − 1)/(k − 1)",
+"log<sub>k</sub>|w| ≤ h ≤ (|w| − 1)/(k − 1)"
+],
+"answer": 3,
+"solution": [
+"A full k-ary tree with |w| leaves: at best all branches grow evenly (h = log<sub>k</sub>|w|), at worst each step adds k − 1 leaves (h = (|w| − 1)/(k − 1))."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-08-p3 Q57"
+},
+{
+"id": "net-2017-01-p3-19",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper III",
+"year": 2017,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which languages are NOT regular?<br>(A) Strings with an even number of a's<br>(B) Strings of a's whose length is a prime number<br>(C) All palindromes over {a, b}<br>(D) Strings of a's whose length is a perfect square",
+"type": "MCQ",
+"options": [
+"(A) and (B)",
+"(A), (B) and (C)",
+"(B), (C) and (D)",
+"(B) and (D)"
+],
+"answer": 2,
+"solution": [
+"(A) needs two states. The gaps between primes or squares are not periodic, and palindromes need unlimited memory."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p3 Q19"
+},
+{
+"id": "net-2017-01-p3-23",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper III",
+"year": 2017,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "L<sub>1</sub> = {a<sup>n</sup>b<sup>n</sup> : n ≥ 0, n ≠ 100} and L<sub>2</sub> = {w ∈ {a, b, c}* : n<sub>a</sub>(w) = n<sub>b</sub>(w) = n<sub>c</sub>(w)}. What is correct?",
+"type": "MCQ",
+"options": [
+"Neither is context-free",
+"Both are context-free",
+"Only L<sub>1</sub> is context-free",
+"Only L<sub>2</sub> is context-free"
+],
+"answer": 2,
+"solution": [
+"L<sub>1</sub> is a<sup>n</sup>b<sup>n</sup> without one string (intersection with a regular language), so it stays context-free.",
+"L<sub>2</sub> compares three counts."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p3 Q23"
+},
+{
+"id": "net-2017-01-p3-61",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper III",
+"year": 2017,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "A: {w : n<sub>a</sub>(w) = n<sub>b</sub>(w)} is deterministic context-free, but not linear.<br>B: {a<sup>n</sup>b<sup>n</sup>} ∪ {a<sup>n</sup>b<sup>2n</sup>} is linear, but not deterministic context-free.<br>Which is correct?",
+"type": "MCQ",
+"options": [
+"Both are false",
+"Both are true",
+"Only A is true",
+"Only B is true"
+],
+"answer": 1,
+"solution": [
+"A: a deterministic PDA keeps the difference on its stack; one non-terminal per step is not enough.",
+"B: S → A or B with linear rules; but the machine must guess whether to pop one or two b's."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p3 Q61"
 }
 ]

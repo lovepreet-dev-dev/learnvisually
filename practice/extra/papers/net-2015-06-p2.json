@@ -1,0 +1,712 @@
+{
+ "group": "net",
+ "label": "UGC NET CS June 2015 Paper II",
+ "year": 2015,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper J-87-15-II, ugcnetonline.in; no key found, solved here",
+ "skipped": {
+  "4": "statement (d) depends on the book's labelling convention",
+  "5": "mixes sufficient and necessary conditions",
+  "10": "symbols of the proposition are lost in the paper's text",
+  "12": "two options are right (data members and virtual methods are both inherited)",
+  "13": "expression changes x and reads it again (undefined order)",
+  "14": "more than one option can be called incorrect",
+  "21": "needs the figure",
+  "32": "macro processor and macro pre-processor mean the same",
+  "22": "same question as GATE CS 2007",
+  "17": "same question as June 2014 Paper III Q27"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many strings of 5 decimal digits have digits that add up to 7?",
+   "options": [
+    "66",
+    "330",
+    "495",
+    "99"
+   ],
+   "answer": 1,
+   "solution": [
+    "Share 7 units among 5 places (no digit can pass 9, so there is no other limit): C(7 + 4, 4) = C(11, 4) = 330."
+   ],
+   "check": "counted by script"
+  },
+  {
+   "no": 2,
+   "s": "maths",
+   "t": "probability",
+   "q": "A black and a red die are thrown. What is the probability that the number on the black die divides the number on the red die?",
+   "options": [
+    "22/36",
+    "12/36",
+    "14/36",
+    "6/36"
+   ],
+   "answer": 2,
+   "solution": [
+    "Black 1 divides 6 numbers, 2 divides 3, 3 divides 2, and 4, 5, 6 divide one each.",
+    "6 + 3 + 2 + 1 + 1 + 1 = 14 of 36."
+   ],
+   "check": "counted by script"
+  },
+  {
+   "no": 3,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "In how many ways can 15 identical fish be put into 5 different ponds so that no pond is empty?",
+   "options": [
+    "1001",
+    "3876",
+    "775",
+    "200"
+   ],
+   "answer": 0,
+   "solution": [
+    "Put one fish in each pond; share the other 10 freely: C(10 + 4, 4) = C(14, 4) = 1001."
+   ],
+   "check": "counted by script"
+  },
+  {
+   "no": 6,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "Which statements are correct?<br>(a) Boolean expressions and logic networks correspond to labelled acyclic digraphs.<br>(b) An optimal Boolean expression need not give the simplest network.<br>(c) In a K-map, taking the essential blocks first and then greedily the largest remaining blocks may miss the optimal expression.",
+   "options": [
+    "Only (a)",
+    "Only (b)",
+    "(a) and (b)",
+    "(a), (b) and (c)"
+   ],
+   "answer": 3,
+   "solution": [
+    "(a) A circuit without feedback is an acyclic graph with gates as labels.",
+    "(b) A network can share gates, an expression cannot.",
+    "(c) The greedy choice after the essential blocks is only a heuristic."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 7,
+   "s": "dl",
+   "t": "circuits",
+   "q": "A full adder gets (a) x = 1, y = 0, C<sub>in</sub> = 0 and then (b) x = 0, y = 1, C<sub>in</sub> = 1. What are the sum S and the carry C<sub>o</sub>?",
+   "options": [
+    "(a) S = 1, C<sub>o</sub> = 0; (b) S = 0, C<sub>o</sub> = 1",
+    "(a) S = 0, C<sub>o</sub> = 0; (b) S = 1, C<sub>o</sub> = 1",
+    "(a) S = 1, C<sub>o</sub> = 1; (b) S = 0, C<sub>o</sub> = 0",
+    "(a) S = 0, C<sub>o</sub> = 1; (b) S = 1, C<sub>o</sub> = 0"
+   ],
+   "answer": 0,
+   "solution": [
+    "(a) 1 + 0 + 0 = 1: S = 1, C<sub>o</sub> = 0.",
+    "(b) 0 + 1 + 1 = 2: S = 0, C<sub>o</sub> = 1."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 8,
+   "s": "maths",
+   "t": "logic",
+   "q": "\"If my computations (c) are correct and I pay the electric bill (b), I run out of money (r). If I do not pay the bill, the power (p: power is on) is turned off. So if I do not run out of money and the power is still on, my computations are incorrect.\" Which formula says this?",
+   "options": [
+    "If (c ∧ b) → r and ¬b → ¬p, then (¬r ∧ p) → ¬c",
+    "If (c ∨ b) → r and ¬b → ¬p, then (r ∧ p) → c",
+    "If (c ∧ b) → r and ¬p → ¬b, then (¬r ∨ p) → ¬c",
+    "If (c ∨ b) → r and ¬b → ¬p, then (¬r ∧ p) → ¬c"
+   ],
+   "answer": 0,
+   "solution": [
+    "Correct AND pay gives r; not paying gives no power. Conclusion: no r and power on, so c is false.",
+    "It is valid: p gives b, and ¬r then gives ¬c."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 9,
+   "s": "maths",
+   "t": "logic",
+   "q": "Match the logical laws.<table><tr><td>a. (p → q) ⇔ (¬q → ¬p)</td><td>i. Contrapositive</td></tr><tr><td>b. [(p ∧ q) → r] ⇔ [p → (q → r)]</td><td>ii. Exportation law</td></tr><tr><td>c. (p → q) ⇔ [(p ∧ ¬q) → false]</td><td>iii. Reductio ad absurdum</td></tr><tr><td>d. (p ↔ q) ⇔ [(p → q) ∧ (q → p)]</td><td>iv. Equivalence</td></tr></table>",
+   "options": [
+    "a-i, b-ii, c-iii, d-iv",
+    "a-ii, b-iii, c-i, d-iv",
+    "a-iii, b-ii, c-iv, d-i",
+    "a-iv, b-ii, c-iii, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "Reductio ad absurdum: assume p and not q and reach a contradiction."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 11,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "The array S starts at address 1000. What does this C code print?<pre>char S[] = \"ABCDEFGH\";\nprintf(\"%c\", *(&amp;S[3]));\nprintf(\"%s\", S + 4);\nprintf(\"%u\", S);</pre>",
+   "options": [
+    "ABCDEFGH1000",
+    "CDEFGH1000",
+    "DDEFGHH1000",
+    "DEFGH1000"
+   ],
+   "answer": 3,
+   "solution": [
+    "*(&amp;S[3]) = S[3] = D.",
+    "S + 4 is the string from the fifth letter: EFGH.",
+    "S as a number is 1000."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 15,
+   "s": "oop",
+   "t": "cpp",
+   "q": "A class inherits privately from a base class. What are the base class's private methods in the derived class?",
+   "options": [
+    "Inaccessible",
+    "Accessible",
+    "Protected",
+    "Public"
+   ],
+   "answer": 0,
+   "solution": [
+    "Private members of a base class are never accessible in a derived class, whatever the kind of inheritance.",
+    "With private inheritance, public and protected members become private."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 16,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "An assertion is a condition that the whole database must always satisfy. Which syntax creates one?",
+   "options": [
+    "CREATE ASSERTION name CHECK predicate",
+    "CREATE ASSERTION name",
+    "CREATE ASSERTION, CHECK predicate",
+    "SELECT ASSERTION"
+   ],
+   "answer": 0,
+   "solution": [
+    "Example: CREATE ASSERTION max_loan CHECK (NOT EXISTS (SELECT …))."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 18,
+   "s": "dbms",
+   "t": "foreign-keys-integrity",
+   "q": "DROP TABLE cannot drop a table that is referenced by which constraint?<br>(a) Primary key (b) Sub key (c) Super key (d) Foreign key",
+   "options": [
+    "(a)",
+    "(a), (b) and (c)",
+    "(d)",
+    "(a) and (d)"
+   ],
+   "answer": 2,
+   "solution": [
+    "A foreign key in another table points to it. Drop that constraint first, or use CASCADE CONSTRAINTS."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 19,
+   "s": "dbms",
+   "t": "dbms-vs-file-system",
+   "q": "Which drawbacks of file systems are overcome by a database system?<br>(a) Redundancy and inconsistency (b) Difficult access to data (c) Data isolation (d) Integrity problems",
+   "options": [
+    "(a)",
+    "(a) and (d)",
+    "(a), (b) and (c)",
+    "(a), (b), (c) and (d)"
+   ],
+   "answer": 3,
+   "solution": [
+    "All four are on the standard list, together with atomicity, concurrent access and security problems."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 20,
+   "s": "dbms",
+   "t": "weak-entity-er-to-tables",
+   "q": "A weak entity set only has a meaning together with another entity set. What is that other set called?",
+   "options": [
+    "Neighbour set",
+    "Strong entity set",
+    "Owner entity set",
+    "Weak set"
+   ],
+   "answer": 2,
+   "solution": [
+    "The owner (identifying) entity set gives its key; together with the partial key it identifies the weak entities."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 23,
+   "s": "ds",
+   "t": "tree-traversals",
+   "q": "Level-order traversal of a rooted tree starts at the root and does which search?",
+   "options": [
+    "Breadth-first search",
+    "Depth-first search",
+    "Root search",
+    "Deep search"
+   ],
+   "answer": 0,
+   "solution": [
+    "Breadth-first search visits all nodes of one level before the next one, using a queue."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 24,
+   "s": "algo",
+   "t": "searching",
+   "q": "When does the average case of linear search occur?",
+   "options": [
+    "The item is somewhere in the middle of the array",
+    "The item is not in the array",
+    "The item is the last one",
+    "The item is last or missing"
+   ],
+   "answer": 0,
+   "solution": [
+    "On average about n/2 elements are compared, as if the item were near the middle. Last or missing item is the worst case."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 25,
+   "s": "algo",
+   "t": "asymptotic-notation",
+   "q": "How is the time factor of an algorithm's efficiency measured?",
+   "options": [
+    "By counting microseconds",
+    "By counting key operations",
+    "By counting statements",
+    "By counting kilobytes of the program"
+   ],
+   "answer": 1,
+   "solution": [
+    "Counting key operations (comparisons, swaps …) does not depend on the machine, the compiler or the programmer's style."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "Which application-layer protocol sets up, manages and ends multimedia sessions?",
+   "options": [
+    "Session Maintenance Protocol",
+    "Real-time Streaming Protocol",
+    "Real-time Transport Control Protocol",
+    "Session Initiation Protocol"
+   ],
+   "answer": 3,
+   "solution": [
+    "SIP starts and ends calls. RTSP controls playback, RTCP reports the quality."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "Match the port numbers with their use.<table><tr><td>a. 23</td><td>i. World Wide Web</td></tr><tr><td>b. 25</td><td>ii. Remote login</td></tr><tr><td>c. 80</td><td>iii. USENET news</td></tr><tr><td>d. 119</td><td>iv. E-mail</td></tr></table>",
+   "options": [
+    "a-iv, b-i, c-ii, d-iii",
+    "a-ii, b-i, c-iv, d-iii",
+    "a-ii, b-iv, c-iii, d-i",
+    "a-ii, b-iv, c-i, d-iii"
+   ],
+   "answer": 3,
+   "solution": [
+    "23 = Telnet, 25 = SMTP, 80 = HTTP, 119 = NNTP."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Which task does NOT belong to the session layer?",
+   "options": [
+    "Dialog control",
+    "Token management",
+    "Semantics of the transmitted information",
+    "Synchronization"
+   ],
+   "answer": 2,
+   "solution": [
+    "Syntax and meaning (semantics) of the data belong to the presentation layer."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "ip-fragmentation",
+   "q": "How long is the total length field of the IPv4 header?",
+   "options": [
+    "4 bits",
+    "8 bits",
+    "16 bits",
+    "32 bits"
+   ],
+   "answer": 2,
+   "solution": [
+    "16 bits, so a datagram has at most 2<sup>16</sup> − 1 = 65,535 bytes."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "Which is a rule for an address block in classless addressing?",
+   "options": [
+    "The number of addresses is a power of 2",
+    "The mask is given with the address to define the block",
+    "The first address is divisible by the number of addresses",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "Example 200.10.4.0/22: 1024 = 2<sup>10</sup> addresses, the mask is written with it, and the start is divisible by 1024."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 31,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "Match the assembler terms.<table><tr><td>a. Forward reference table</td><td>i. Assembler directive</td></tr><tr><td>b. Mnemonic table</td><td>ii. Uses an array</td></tr><tr><td>c. Segment register table</td><td>iii. Contains the machine opcodes</td></tr><tr><td>d. EQU</td><td>iv. Uses a linked list</td></tr></table>",
+   "options": [
+    "a-ii, b-iii, c-iv, d-i",
+    "a-iii, b-iv, c-ii, d-i",
+    "a-iv, b-i, c-iii, d-ii",
+    "a-iv, b-iii, c-ii, d-i"
+   ],
+   "answer": 3,
+   "solution": [
+    "Forward references are chained in a linked list. The few segment registers fit in an array. EQU gives a name to a constant and makes no code."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 33,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "Every production of a grammar has a single non-terminal on its left side. What is the grammar?",
+   "options": [
+    "Context-free",
+    "Context-sensitive",
+    "Unrestricted",
+    "Phrase-structure"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is the definition of a context-free grammar: the non-terminal can be replaced whatever stands around it."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 34,
+   "s": "cd",
+   "t": "parsing-bottom-up",
+   "q": "Which statement is FALSE?",
+   "options": [
+    "An LALR parser is a bottom-up parser",
+    "A parser that scans left to right and finds a rightmost derivation is called RL(1)",
+    "An LR parser is a bottom-up parser",
+    "In LL(1), the 1 means one symbol of lookahead"
+   ],
+   "answer": 1,
+   "solution": [
+    "A left-to-right scan with a rightmost derivation (in reverse) is called LR(1), not RL(1)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 35,
+   "s": "cd",
+   "t": "intermediate-code-optimization",
+   "q": "Which compiler phase turns the tokens into a stream of atoms (simple operations such as ADD a, b, t1)?",
+   "options": [
+    "Syntax analysis",
+    "Lexical analysis",
+    "Code generation",
+    "Code optimization"
+   ],
+   "answer": 0,
+   "solution": [
+    "In the token → atom → code model the parser (syntax analysis) produces the atoms; the code generator turns them into machine instructions."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 36,
+   "s": "os",
+   "t": "disk-scheduling",
+   "q": "A disk has cylinders 0–99; the head is at 24. Requests: 12, 26, 24, 4, 42, 8, 50. A move of one cylinder takes 6 ms. How much seek time does SSTF need?",
+   "options": [
+    "0.984 s",
+    "0.396 s",
+    "0.738 s",
+    "0.42 s"
+   ],
+   "answer": 3,
+   "solution": [
+    "24 → 24 → 26 (2) → 12 (14) → 8 (4) → 4 (4) → 42 (38) → 50 (8).",
+    "70 cylinders × 6 ms = 420 ms."
+   ],
+   "check": "simulated"
+  },
+  {
+   "no": 37,
+   "s": "os",
+   "t": "race-condition-critical-section",
+   "q": "P<sub>i</sub> and P<sub>j</sub> run at the same time; R = variables read, W = variables written. Which condition is NOT needed (Bernstein's conditions)?",
+   "options": [
+    "R(P<sub>i</sub>) ∩ W(P<sub>j</sub>) = ∅",
+    "W(P<sub>i</sub>) ∩ R(P<sub>j</sub>) = ∅",
+    "R(P<sub>i</sub>) ∩ R(P<sub>j</sub>) = ∅",
+    "W(P<sub>i</sub>) ∩ W(P<sub>j</sub>) = ∅"
+   ],
+   "answer": 2,
+   "solution": [
+    "Two processes may read the same variable safely. Trouble only starts when at least one of them writes it."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 38,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "LRU with 4 empty frames gets the reference string 0 1 7 2 3 2 7 1 0 3. How many page faults occur?",
+   "options": [
+    "6",
+    "7",
+    "5",
+    "8"
+   ],
+   "answer": 1,
+   "solution": [
+    "0, 1, 7, 2 fault; 3 replaces 0; 2, 7, 1 are hits; 0 replaces 3; 3 replaces 2.",
+    "4 + 1 + 1 + 1 = 7."
+   ],
+   "check": "simulated"
+  },
+  {
+   "no": 39,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What does this command do?<pre>grep -vn \"abc\" x</pre>",
+   "options": [
+    "Prints all lines of x that match abc",
+    "Prints all lines of x that do not match abc (with line numbers)",
+    "Prints how many lines of x match abc",
+    "Prints only the line numbers of the matches"
+   ],
+   "answer": 1,
+   "solution": [
+    "-v turns the match around, -n adds line numbers."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 40,
+   "s": "os",
+   "t": "process-states-schedulers",
+   "q": "The Unix kernel keeps a process table and a user structure per process. Which information is NOT in the user structure?",
+   "options": [
+    "File descriptor table",
+    "System call state",
+    "Scheduling parameters",
+    "Kernel stack"
+   ],
+   "answer": 2,
+   "solution": [
+    "Scheduling parameters are needed even when the process is swapped out, so they stay in the process table."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 41,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "Match the software metrics.<table><tr><td>a. Size-oriented metrics</td><td>i. Uses the number of external interfaces as one of its measures</td></tr><tr><td>b. Function-oriented metrics</td><td>ii. Was first made for business information systems</td></tr><tr><td>c. Extended function point metrics</td><td>iii. Divides quality or productivity measures by the size of the software</td></tr><tr><td>d. Function point</td><td>iv. Uses algorithm characteristics as one of its measures</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-i, d-ii",
+    "a-ii, b-i, c-iv, d-iii",
+    "a-iv, b-ii, c-iii, d-i",
+    "a-iii, b-i, c-iv, d-ii"
+   ],
+   "answer": 3,
+   "solution": [
+    "Size-oriented = per KLOC. The extended (feature) point adds algorithms, because plain function points were made for business systems."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 42,
+   "s": "se",
+   "t": "testing",
+   "q": "In which testing are the requirements from the analysis phase checked against the finished software?",
+   "options": [
+    "Validation testing",
+    "Integration testing",
+    "Regression testing",
+    "System testing"
+   ],
+   "answer": 0,
+   "solution": [
+    "Validation testing asks: did we build the right product?"
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "process-models",
+   "q": "Which process model is also called the classic life cycle?",
+   "options": [
+    "Waterfall model",
+    "RAD model",
+    "Prototyping model",
+    "Incremental model"
+   ],
+   "answer": 0,
+   "solution": [
+    "The waterfall model goes through its phases one after the other."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 44,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "Cohesion is a natural extension of which design concept?",
+   "options": [
+    "Abstraction",
+    "Refinement",
+    "Information hiding",
+    "Modularity"
+   ],
+   "answer": 2,
+   "solution": [
+    "A module that hides its details behind a small interface usually does one job, and that is high cohesion."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 45,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Which activity belongs to project planning?",
+   "options": [
+    "Keep track of the project's progress",
+    "Compare actual and planned progress and cost",
+    "Identify the activities, milestones and deliverables",
+    "Both the second and the third"
+   ],
+   "answer": 2,
+   "solution": [
+    "Planning names activities, milestones and deliverables. Tracking and comparing with the plan is project monitoring."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 46,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "A part P of a program can run in parallel, the part 1 − P cannot. What is the highest speed-up with N processors (Amdahl's law)?",
+   "options": [
+    "1 / ((1 − P) + N·P)",
+    "1 / ((N − 1)P + P)",
+    "1 / ((1 − P) + 1/P)",
+    "1 / ((1 − P) + P/N)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Time with N processors: (1 − P) + P/N of the old time. The speed-up is its inverse."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 47,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "Which statement about PVM (Parallel Virtual Machine) is wrong?",
+   "options": [
+    "It has asynchronous blocking send, asynchronous blocking receive and non-blocking receive",
+    "Message buffers are allocated dynamically",
+    "Any task can send to any other task, with no limit on size or number of messages",
+    "The order of messages is not preserved"
+   ],
+   "answer": 3,
+   "solution": [
+    "PVM guarantees that messages from one task to another arrive in the order they were sent."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 48,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "Which algorithm sorts n integers from the range 0 to n² − 1 in O(n) time?",
+   "options": [
+    "Selection sort",
+    "Bubble sort",
+    "Radix sort",
+    "Insertion sort"
+   ],
+   "answer": 2,
+   "solution": [
+    "Write each number with two digits in base n. Radix sort needs two counting-sort passes of O(n) each."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 49,
+   "s": "dbms",
+   "t": "weak-entity-er-to-tables",
+   "q": "Which statement about weak entity sets is FALSE?",
+   "options": [
+    "Weak entities can be deleted automatically with their strong entity",
+    "They avoid duplicating the strong entity's key and the inconsistencies that follow",
+    "They have no primary key unless attributes of the strong entity set are included",
+    "Their tuples are not partitioned by their relationship with the strong entity set"
+   ],
+   "answer": 3,
+   "solution": [
+    "The tuples of a weak entity set ARE partitioned: every group belongs to one tuple of the strong entity set."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 50,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "What is NOT true for MPI?",
+   "options": [
+    "It can run on any hardware platform",
+    "Its programming model is distributed memory",
+    "All parallelism is implicit",
+    "MPI_Comm_size returns the number of processes in a communicator"
+   ],
+   "answer": 2,
+   "solution": [
+    "The programmer writes every send and receive, so parallelism is explicit."
+   ],
+   "check": "solved here"
+  }
+ ]
+}

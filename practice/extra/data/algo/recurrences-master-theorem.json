@@ -124,5 +124,82 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2014-06-p3 Q63"
+},
+{
+"id": "net-2015-12-p3-19",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2015 Paper III",
+"year": 2015,
+"subject": "algo",
+"topic": "recurrences-master-theorem",
+"marks": 2,
+"neg": 0,
+"q": "What is the solution of T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n) for n &gt; 80, with T(n) = Θ(1) for small n?",
+"type": "MCQ",
+"options": [
+"O(lg n)",
+"O(n)",
+"O(n lg n)",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"The two parts together have about n/5 + 7n/10 = 9n/10 elements, less than n. The work per level shrinks, so the sum is O(n).",
+"This is the recurrence of the median-of-medians selection."
+],
+"verified": "solved here (CLRS 9.3); the paper prints n/5 unclearly; key differs: CLRS shows O(n)",
+"src": "paper:net-2015-12-p3 Q19"
+},
+{
+"id": "net-2017-01-p3-24",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper III",
+"year": 2017,
+"subject": "algo",
+"topic": "recurrences-master-theorem",
+"marks": 2,
+"neg": 0,
+"q": "h(0) = k, h(1) = 1 and h(m) = 2h(m − 1) + 4h(m − 2) for m ≥ 2. What is k if h(4) = 88?",
+"type": "MCQ",
+"options": [
+"0",
+"1",
+"2",
+"-1"
+],
+"answer": 2,
+"solution": [
+"h(2) = 2 + 4k, h(3) = 8 + 8k, h(4) = 24 + 32k.",
+"24 + 32k = 88 gives k = 2."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p3 Q24"
+},
+{
+"id": "net-2017-01-p3-31",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper III",
+"year": 2017,
+"subject": "algo",
+"topic": "recurrences-master-theorem",
+"marks": 2,
+"neg": 0,
+"q": "What is the solution of T(n) = 2T(n/2) + n/lg n?",
+"type": "MCQ",
+"options": [
+"O(n²)",
+"O(n lg n)",
+"O(n lg lg n)",
+"O(lg lg n)"
+],
+"answer": 2,
+"solution": [
+"Level i costs n/(lg n − i). The sum over all levels is n·(1 + 1/2 + 1/3 + …) ≈ n·lg lg n."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p3 Q31"
 }
 ]

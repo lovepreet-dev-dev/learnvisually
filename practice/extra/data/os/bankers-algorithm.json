@@ -130,5 +130,109 @@
 ],
 "verified": "order checked by hand; the paper misprints P4's allocation as 0 2 2; agrees with the key",
 "src": "paper:net-2014-06-p2 Q33"
+},
+{
+"id": "net-2014-12-p3-52",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper III",
+"year": 2014,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 2,
+"neg": 0,
+"q": "A system has 13 tape drives. Maximum needs: P1 11, P2 5, P3 8. Now held: P1 6, P2 3, P3 2. Which sequence is safe?",
+"type": "MCQ",
+"options": [
+"P2 P1 P3",
+"P2 P3 P1",
+"P1 P2 P3",
+"P1 P3 P2"
+],
+"answer": 0,
+"solution": [
+"Free: 13 − 11 = 2. Still needed: P1 5, P2 2, P3 6.",
+"P2 finishes: 5 free. P1 finishes: 11 free. Then P3.",
+"After P2, P3 needs 6 but only 5 are free, so P2 P3 P1 fails."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p3 Q52"
+},
+{
+"id": "net-2015-12-p3-39",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2015 Paper III",
+"year": 2015,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 2,
+"neg": 0,
+"q": "A system has 12 tape drives. Maximum needs: P1 10, P2 4, P3 9. Now held: P1 5, P2 2, P3 3. In which state is the system?",
+"type": "MCQ",
+"options": [
+"safe state",
+"unsafe state",
+"deadlocked state",
+"starvation state"
+],
+"answer": 1,
+"solution": [
+"Free: 12 − 10 = 2. P2 needs 2 more and can finish: 4 free.",
+"P1 needs 5 and P3 needs 6, so neither can be sure to finish: unsafe (but not yet deadlocked)."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2015-12-p3 Q39"
+},
+{
+"id": "net-2016-07-p2-37",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016 Paper II",
+"year": 2016,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 2,
+"neg": 0,
+"q": "A system has 12 instances of a resource. Is it safe, and what is a safe sequence?<pre>      Max  Allocated\nP1     8       3\nP2     9       4\nP3     5       2\nP4     3       1</pre>",
+"type": "MCQ",
+"options": [
+"No",
+"Yes: P1 P2 P3 P4",
+"Yes: P4 P3 P1 P2",
+"Yes: P2 P1 P3 P4"
+],
+"answer": 2,
+"solution": [
+"Free: 12 − 10 = 2. Still needed: 5, 5, 3, 2.",
+"P4 runs → 3 free, P3 → 5, P1 → 8, P2."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-07-p2 Q37"
+},
+{
+"id": "net-2016-08-p3-50",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS August 2016 Paper III",
+"year": 2016,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 2,
+"neg": 0,
+"q": "n processes use m resource types. What is the time complexity of the safety algorithm (safe state or not)?",
+"type": "MCQ",
+"options": [
+"O(mn)",
+"O(m²n²)",
+"O(m²n)",
+"O(mn²)"
+],
+"answer": 3,
+"solution": [
+"Up to n rounds, each looks at up to n processes and compares m numbers: O(m·n²)."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-08-p3 Q50"
 }
 ]

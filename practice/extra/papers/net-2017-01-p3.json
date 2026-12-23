@@ -1,0 +1,978 @@
+{
+ "group": "net",
+ "label": "UGC NET CS January 2017 Paper III",
+ "year": 2017,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper JA-087-17-III, ugcnetonline.in; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "12": "needs the figure",
+  "56": "needs the figure",
+  "71": "needs the figure",
+  "14": "textbook opinion",
+  "15": "textbook opinion",
+  "17": "textbook opinion",
+  "66": "textbook opinion",
+  "69": "textbook opinion",
+  "22": "same question as August 2016 Paper III Q57",
+  "32": "same question as December 2014 Paper III",
+  "35": "same question as December 2014 Paper III",
+  "37": "not a question of this paper",
+  "76": "not a question of this paper",
+  "42": "no correct option",
+  "50": "no correct option",
+  "45": "match list with several readings",
+  "67": "two options fit",
+  "70": "long standard forms; the options differ only in artificial variables",
+  "7": "same question as GATE CS 2007",
+  "25": "same question as GATE CS 2007",
+  "10": "same question as June 2013 Paper III Q9"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "Interrupts can be classified by their timing relative to the system clock. Which of these is such a class?",
+   "options": [
+    "Maskable interrupt",
+    "Periodic interrupt",
+    "Division by zero",
+    "Synchronous interrupt"
+   ],
+   "answer": 3,
+   "solution": [
+    "Synchronous interrupts are in step with the clock, asynchronous ones are not. Maskable is a class by priority or control."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "os",
+   "t": "virtual-memory-page-faults",
+   "q": "Which statement about virtual memory is incorrect?",
+   "options": [
+    "Large programs can be written",
+    "More I/O is required",
+    "More addressable memory is available",
+    "Processes can be swapped faster and more easily"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the needed pages are loaded, so less I/O is needed to load or swap a program."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "A microprogrammed control unit is a chain: next-address generator → B → C → control data register. What are B and C?",
+   "options": [
+    "Block address register and cache memory",
+    "Control address register and control memory",
+    "Branch register and cache memory",
+    "Control address register and random access memory"
+   ],
+   "answer": 1,
+   "solution": [
+    "The control address register holds the address of the next microinstruction; the control memory delivers it."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Match the addressing modes with the place of the operand.<table><tr><td>a. Implied</td><td>i. In a CPU register</td></tr><tr><td>b. Immediate</td><td>ii. In memory, at the address held by a register</td></tr><tr><td>c. Register</td><td>iii. In the instruction itself</td></tr><tr><td>d. Register indirect</td><td>iv. Given by the definition of the instruction</td></tr></table>",
+   "options": [
+    "a-iv, b-iii, c-i, d-ii",
+    "a-iv, b-i, c-iii, d-ii",
+    "a-iv, b-ii, c-i, d-iii",
+    "a-iv, b-iii, c-ii, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "Example of implied: CMA (complement the accumulator). Immediate: MVI A, 5."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "What does the digit 5 in the name 8085 stand for?",
+   "options": [
+    "−5 V and +5 V supply",
+    "+5 V supply only",
+    "−5 V supply only",
+    "5 MHz clock"
+   ],
+   "answer": 1,
+   "solution": [
+    "The 8085 needs only a +5 V supply; the older 8080 needed +5 V, −5 V and +12 V."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "Which 8085 instruction loads a register pair with immediate data?",
+   "options": [
+    "LDAX rp",
+    "LHLD addr",
+    "LXI rp, data",
+    "INX rp"
+   ],
+   "answer": 2,
+   "solution": [
+    "LXI rp, data16, for example LXI H, 2050H."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dbms",
+   "t": "relational-model-keys",
+   "q": "How are the kinds of keys related?",
+   "options": [
+    "primary ⊆ super ⊆ candidate",
+    "primary ⊆ candidate ⊆ super",
+    "super ⊆ candidate ⊆ primary",
+    "super ⊆ primary ⊆ candidate"
+   ],
+   "answer": 1,
+   "solution": [
+    "The primary key is one of the candidate keys, and every candidate key is a (minimal) super key."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "dbms",
+   "t": "relationships-cardinality",
+   "q": "pk(R) is the primary key of R. How is a many-to-one relationship from R<sub>1</sub> to R<sub>2</sub> written as a functional dependency?",
+   "options": [
+    "pk(R<sub>2</sub>) → pk(R<sub>1</sub>)",
+    "pk(R<sub>1</sub>) → pk(R<sub>2</sub>)",
+    "pk(R<sub>2</sub>) → R<sub>1</sub> ∩ R<sub>2</sub>",
+    "pk(R<sub>1</sub>) → R<sub>1</sub> ∩ R<sub>2</sub>"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each R<sub>1</sub> entity belongs to one R<sub>2</sub> entity, so the key of R<sub>1</sub> determines the key of R<sub>2</sub>."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "dbms",
+   "t": "sql-subqueries",
+   "q": "What does this query find? (emp_name is the primary key of works.)<pre>SELECT emp_name FROM works T\nWHERE salary &gt; (SELECT AVG(salary) FROM works S\n                WHERE T.company_name = S.company_name)</pre>",
+   "options": [
+    "The highest paid employee who earns more than the average of the own company",
+    "The highest paid employee who earns more than the average of all companies",
+    "All employees who earn more than the average of all companies",
+    "All employees who earn more than the average of their own company"
+   ],
+   "answer": 3,
+   "solution": [
+    "The subquery is correlated: it uses the company of the current row T."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Which statements about a CRT are correct?",
+   "options": [
+    "Persistence is the duration of phosphorescence",
+    "The control electrode turns the electron beam on and off",
+    "The electron gun makes a narrow beam aimed at the screen",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "All three describe the tube: the gun makes the beam, the control electrode switches it, and the phosphor glows for the time called persistence."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "Which step of Bresenham's circle algorithm is NOT correct?",
+   "options": [
+    "Compute d = 3 − 2r",
+    "Stop if x &gt; y",
+    "If d &lt; 0: d = d + 4x + 6 and x = x + 1",
+    "If d ≥ 0: d = d + 4(x − y) + 10, x = x + 1 and y = y + 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "For d ≥ 0 the y value must decrease: y = y − 1."
+   ],
+   "check": "solved here; \"d = d + …\" completed, the paper leaves out the d on the right; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "A line goes from (0, 0) to (8, 4). Which are the first four pixels of the simple DDA algorithm (0.5 rounds up)?",
+   "options": [
+    "[(0, 0), (1, 1), (2, 1), (3, 2)]",
+    "[(0, 0), (1, 1.5), (2, 2), (3, 3)]",
+    "[(0, 0), (1, 1), (2, 2.5), (3, 3)]",
+    "[(0, 0), (1, 2), (2, 2), (3, 2)]"
+   ],
+   "answer": 0,
+   "solution": [
+    "Slope 0.5: y = 0, 0.5, 1, 1.5 → 0, 1, 1, 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "Which languages are NOT regular?<br>(A) Strings with an even number of a's<br>(B) Strings of a's whose length is a prime number<br>(C) All palindromes over {a, b}<br>(D) Strings of a's whose length is a perfect square",
+   "options": [
+    "(A) and (B)",
+    "(A), (B) and (C)",
+    "(B), (C) and (D)",
+    "(B) and (D)"
+   ],
+   "answer": 2,
+   "solution": [
+    "(A) needs two states. The gaps between primes or squares are not periodic, and palindromes need unlimited memory."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "L<sub>1</sub> = ∅ and L<sub>2</sub> = {1}. What is L<sub>1</sub>* ∪ L<sub>1</sub>*L<sub>2</sub>*?",
+   "options": [
+    "{ε}",
+    "{ε, 1}",
+    "∅",
+    "1*"
+   ],
+   "answer": 3,
+   "solution": [
+    "∅* = {ε}. So {ε} ∪ {ε}·1* = 1*."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "(A) A class of languages closed under union and complement is closed under intersection.<br>(B) A class closed under union and intersection is closed under complement.<br>Which is correct?",
+   "options": [
+    "Both are false",
+    "Both are true",
+    "Only (A) is true",
+    "Only (B) is true"
+   ],
+   "answer": 2,
+   "solution": [
+    "(A) De Morgan.",
+    "(B) The recursively enumerable languages are closed under union and intersection, but not under complement."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "L<sub>1</sub> = {a<sup>n</sup>b<sup>n</sup> : n ≥ 0, n ≠ 100} and L<sub>2</sub> = {w ∈ {a, b, c}* : n<sub>a</sub>(w) = n<sub>b</sub>(w) = n<sub>c</sub>(w)}. What is correct?",
+   "options": [
+    "Neither is context-free",
+    "Both are context-free",
+    "Only L<sub>1</sub> is context-free",
+    "Only L<sub>2</sub> is context-free"
+   ],
+   "answer": 2,
+   "solution": [
+    "L<sub>1</sub> is a<sup>n</sup>b<sup>n</sup> without one string (intersection with a regular language), so it stays context-free.",
+    "L<sub>2</sub> compares three counts."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "algo",
+   "t": "recurrences-master-theorem",
+   "q": "h(0) = k, h(1) = 1 and h(m) = 2h(m − 1) + 4h(m − 2) for m ≥ 2. What is k if h(4) = 88?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "-1"
+   ],
+   "answer": 2,
+   "solution": [
+    "h(2) = 2 + 4k, h(3) = 8 + 8k, h(4) = 24 + 32k.",
+    "24 + 32k = 88 gives k = 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "flow-control-sliding-window",
+   "q": "A sends 32-byte packets to B with a sliding window. The round trip takes 40 ms and the slowest link has 64 kbps. What is the best window size?",
+   "options": [
+    "20",
+    "10",
+    "30",
+    "40"
+   ],
+   "answer": 1,
+   "solution": [
+    "In 40 ms the link carries 64,000 × 0.04 = 2560 bits = 320 bytes = 10 packets."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which condition must a CRC generator G(x) fulfil to detect every odd number of bit errors?",
+   "options": [
+    "(1 + x) is a factor of G(x)",
+    "(1 − x²) is not a factor of G(x)",
+    "(1 + x²) is a factor of G(x)",
+    "x is a factor of G(x)"
+   ],
+   "answer": 0,
+   "solution": [
+    "A polynomial with an odd number of terms is never divisible by x + 1 (mod 2)."
+   ],
+   "check": "solved here; option 2 changed, because 1 − x = 1 + x modulo 2; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A message of 48 bytes is sent in 24 packets, each with a 3-byte header. How large is a packet?",
+   "options": [
+    "2 bytes",
+    "1 bytes",
+    "4 bytes",
+    "5 bytes"
+   ],
+   "answer": 3,
+   "solution": [
+    "48/24 = 2 bytes of data + 3 bytes of header = 5 bytes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "network-security",
+   "q": "RSA: n = p·q, public key (e, n), private key (d, n), message M &lt; n. Which equations are right?<br>I. C ≡ M<sup>e</sup> (mod n), M ≡ C<sup>d</sup> (mod n)<br>II. ed ≡ 1 (mod n)<br>III. ed ≡ 1 (mod φ(n))<br>IV. C ≡ M<sup>e</sup> (mod φ(n)), M ≡ C<sup>d</sup> (mod φ(n))",
+   "options": [
+    "I and II",
+    "I and III",
+    "II and III",
+    "I and IV"
+   ],
+   "answer": 1,
+   "solution": [
+    "Messages are computed modulo n, the exponents modulo φ(n) = (p − 1)(q − 1)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "tcp-congestion-control",
+   "q": "A node on a 10 Mbps network has a token bucket filled at 2 Mbps. The bucket starts with 16 megabits. How long can the node send at the full rate?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "solution": [
+    "The bucket empties at 10 − 2 = 8 Mbps: 16/8 = 2 s."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "algo",
+   "t": "recurrences-master-theorem",
+   "q": "What is the solution of T(n) = 2T(n/2) + n/lg n?",
+   "options": [
+    "O(n²)",
+    "O(n lg n)",
+    "O(n lg lg n)",
+    "O(lg lg n)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Level i costs n/(lg n − i). The sum over all levels is n·(1 + 1/2 + 1/3 + …) ≈ n·lg lg n."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "ds",
+   "t": "avl-trees",
+   "q": "How long do the basic operations of a red-black tree take in the worst case?",
+   "options": [
+    "O(1)",
+    "O(lg n)",
+    "O(n)",
+    "O(n lg n)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The height is at most 2·lg(n + 1)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "algo",
+   "t": "matrix-chain",
+   "q": "Four matrices have the dimension sequence 5, 10, 3, 12, 5. What is the least number of scalar multiplications?",
+   "options": [
+    "630",
+    "580",
+    "480",
+    "405"
+   ],
+   "answer": 3,
+   "solution": [
+    "(A<sub>1</sub>A<sub>2</sub>)(A<sub>3</sub>A<sub>4</sub>): 5·10·3 = 150, 3·12·5 = 180, 5·3·5 = 75.",
+    "Total 405."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "Match the algorithms with their paradigms.<table><tr><td>a. Merge sort</td><td>i. Dynamic programming</td></tr><tr><td>b. Huffman coding</td><td>ii. Greedy</td></tr><tr><td>c. Optimal polygon triangulation</td><td>iii. Divide and conquer</td></tr><tr><td>d. Subset sum problem</td><td>iv. Backtracking</td></tr></table>",
+   "options": [
+    "a-iii, b-i, c-ii, d-iv",
+    "a-ii, b-i, c-iv, d-iii",
+    "a-ii, b-i, c-iii, d-iv",
+    "a-iii, b-ii, c-i, d-iv"
+   ],
+   "answer": 3,
+   "solution": [
+    "Merge sort halves the list, Huffman always joins the two lightest trees, triangulation fills a table."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "oop",
+   "t": "java",
+   "q": "array = {13, 7, 27, 2, 18, 33, 9, 11, 22, 8}. What does this Java code print?<pre>int[] p = new int[10];\nint[] q = new int[10];\nfor (int k = 0; k &lt; 10; k++) p[k] = array[k];\nq = p;\np[4] = 20;\nSystem.out.println(array[4] + \":\" + q[4]);</pre>",
+   "options": [
+    "20:20",
+    "18:18",
+    "18:20",
+    "20:18"
+   ],
+   "answer": 2,
+   "solution": [
+    "The loop copies the values, so array[4] stays 18.",
+    "q = p copies only the reference: q[4] is p[4] = 20."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "oop",
+   "t": "java",
+   "q": "What does this Java program print?<pre>static int CBSE(int x) {\n  if (x &lt; 100) x = CBSE(x + 10);\n  return x - 1;\n}\n// main:\nSystem.out.print(CBSE(60));</pre>",
+   "options": [
+    "59",
+    "95",
+    "69",
+    "99"
+   ],
+   "answer": 1,
+   "solution": [
+    "CBSE(100) = 99. Then 90 → 98, 80 → 97, 70 → 96, 60 → 95."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "oop",
+   "t": "java",
+   "q": "I. An abstract class is not used to create objects.<br>II. An abstract class is made to be the base class of other classes.<br>Which is true for Java?",
+   "options": [
+    "Only I",
+    "Only II",
+    "Neither",
+    "Both"
+   ],
+   "answer": 3,
+   "solution": [
+    "new cannot be used on it; its purpose is to be extended."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "Which HTML code changes the vertical alignment of a table cell?",
+   "options": [
+    "&lt;td style=\"vertical-align: middle\"&gt;",
+    "&lt;td valign=\"centre\"&gt;",
+    "&lt;td style=\"text-align: center\"&gt;",
+    "&lt;td align=\"middle\"&gt;"
+   ],
+   "answer": 0,
+   "solution": [
+    "The CSS property is vertical-align with the values top, middle, bottom.",
+    "valign knows \"middle\", not \"centre\"; align works horizontally."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "testing",
+   "q": "I. Regression testing checks that the software still works after changes in maintenance.<br>II. Equivalence partitioning is a white-box technique that divides the input into classes.<br>Which is true?",
+   "options": [
+    "Only I",
+    "Only II",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "solution": [
+    "Equivalence partitioning looks only at inputs and outputs: it is a black-box technique."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "se",
+   "t": "testing",
+   "q": "Which are facts about top-down testing?<br>I. The tester usually has to build stubs.<br>II. The tester usually has to build test drivers.",
+   "options": [
+    "Only I",
+    "Only II",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "solution": [
+    "Upper modules come first, so the missing lower ones are replaced by stubs. Drivers are needed in bottom-up testing."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "A project has 352 function points; the team does 8 FP per person-month. The team: one architect (₹80,000 a month), two programmers (₹60,000 each) and a tester (₹50,000). What does the project cost?",
+   "options": [
+    "₹28,16,000",
+    "₹20,90,000",
+    "₹26,95,000",
+    "₹27,50,000"
+   ],
+   "answer": 3,
+   "solution": [
+    "352/8 = 44 person-months; 4 people need 11 months.",
+    "One month costs 80,000 + 120,000 + 50,000 = ₹2,50,000.",
+    "11 × 2,50,000 = ₹27,50,000."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "se",
+   "t": "testing",
+   "q": "Match the questions and activities with their names.<table><tr><td>a. Have we built the right system?</td><td>i. Software testing</td></tr><tr><td>b. Have we built the system right?</td><td>ii. Software verification</td></tr><tr><td>c. Shows that defects exist, or gives confidence that they do not</td><td>iii. Software debugging</td></tr><tr><td>d. Finds the cause of a defect and fixes it</td><td>iv. Software validation</td></tr></table>",
+   "options": [
+    "a-ii, b-iv, c-i, d-iii",
+    "a-ii, b-iv, c-iii, d-i",
+    "a-iv, b-ii, c-iii, d-i",
+    "a-iv, b-ii, c-i, d-iii"
+   ],
+   "answer": 3,
+   "solution": [
+    "Validation = right system, verification = system right, testing finds defects, debugging removes them."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "A project has 1000 function points in Java (50 LOC per FP). Basic COCOMO: E = 1.4·KLOC<sup>1.0</sup>, D = 3.0·E<sup>0.33</sup>. How long does the project take?",
+   "options": [
+    "11.2 months",
+    "12.2 months",
+    "13.2 months",
+    "10.2 months"
+   ],
+   "answer": 1,
+   "solution": [
+    "50 KLOC: E = 70 person-months.",
+    "D = 3 × 70<sup>0.33</sup> ≈ 3 × 4.06 = 12.2 months."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "os",
+   "t": "paging-tlb",
+   "q": "A system has 64 pages of 512 bytes and 32 page frames. How many bits do the logical and the physical address have?",
+   "options": [
+    "14 and 15",
+    "14 and 29",
+    "15 and 14",
+    "16 and 32"
+   ],
+   "answer": 2,
+   "solution": [
+    "Logical: 6 + 9 = 15. Physical: 5 + 9 = 14."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "os",
+   "t": "file-systems",
+   "q": "Match the parts of a Unix file system.<table><tr><td>a. Boot block</td><td>i. File system information, free block list, free inode list</td></tr><tr><td>b. Super block</td><td>ii. Operating system files and the users' program and data files</td></tr><tr><td>c. Inode block</td><td>iii. Boot program and partition table</td></tr><tr><td>d. Data block</td><td>iv. A table with the attributes of every file</td></tr></table>",
+   "options": [
+    "a-iii, b-i, c-ii, d-iv",
+    "a-iii, b-i, c-iv, d-ii",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iv, b-iii, c-i, d-ii"
+   ],
+   "answer": 1,
+   "solution": [
+    "Super block = the file system as a whole, inode = one file, data block = contents."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "os",
+   "t": "multilevel-queues",
+   "q": "What does a fair-share scheduler use to compute the priority of a process?<br>a. Processor use by the process<br>b. Weight assigned to a user or group<br>c. Processor use by the user or group",
+   "options": [
+    "a and b",
+    "a and c",
+    "a, b and c",
+    "b and c"
+   ],
+   "answer": 2,
+   "solution": [
+    "The CPU is shared fairly between groups, not only between processes, so all three count."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "os",
+   "t": "threads",
+   "q": "What is a disadvantage of user-level threads compared with kernel-level threads?",
+   "options": [
+    "A system call of one thread blocks all threads of the process",
+    "Scheduling depends on the application",
+    "Thread switching needs no kernel mode",
+    "Thread library calls are local procedures"
+   ],
+   "answer": 0,
+   "solution": [
+    "The kernel sees only one process. If one thread blocks in a system call, all of them stop. The other options are advantages."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which statement about the Unix process init is NOT correct?",
+   "options": [
+    "It is usually the parent of the login shell",
+    "It has PID 1",
+    "It is the first process in the system",
+    "It starts a getty process for every terminal"
+   ],
+   "answer": 2,
+   "solution": [
+    "The first process is the swapper (scheduler) with PID 0; it creates init with PID 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "maths",
+   "t": "logic",
+   "q": "R1: from α → β and α infer β; it is called modus tollens.<br>R2: from α → β and ¬β infer ¬α; it is called modus ponens.<br>Which rules are named correctly?",
+   "options": [
+    "Only R1",
+    "Only R2",
+    "Both",
+    "Neither"
+   ],
+   "answer": 3,
+   "solution": [
+    "The names are swapped: R1 is modus ponens, R2 is modus tollens."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "ai",
+   "t": "language-planning",
+   "q": "What does a planning graph consist of?",
+   "options": [
+    "Sequence of levels",
+    "Literals",
+    "Variables",
+    "Heuristic estimates"
+   ],
+   "answer": 0,
+   "solution": [
+    "It is a sequence of levels: level 0 is the start state, then action levels and state levels alternate."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "Which search suits game playing best?",
+   "options": [
+    "Optimal Search",
+    "Random Search",
+    "Heuristic Search",
+    "Stratified Search"
+   ],
+   "answer": 2,
+   "solution": [
+    "The full game tree is far too large, so the program looks some moves ahead and rates positions with a heuristic."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "maths",
+   "t": "logic",
+   "q": "When is a sentence S a logical consequence of S<sub>1</sub>, …, S<sub>n</sub>?",
+   "options": [
+    "S<sub>1</sub> ∧ … ∧ S<sub>n</sub> → S is satisfiable",
+    "S<sub>1</sub> ∧ … ∧ S<sub>n</sub> → S is valid",
+    "S<sub>1</sub> ∧ … ∧ S<sub>n</sub> ∧ S is consistent",
+    "S<sub>1</sub> ∧ … ∧ S<sub>n</sub> ∧ S is inconsistent"
+   ],
+   "answer": 1,
+   "solution": [
+    "In every model where all S<sub>i</sub> are true, S must be true too: the implication is valid (always true)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "maths",
+   "t": "logic",
+   "q": "Which formula is equivalent to (R ∨ Q) ∧ (P ∨ ¬Q)?",
+   "options": [
+    "(R ∨ ¬Q) ∧ (P ∨ ¬Q) ∧ (R ∨ P)",
+    "(R ∨ Q) ∧ (P ∨ ¬Q) ∧ (R ∨ P)",
+    "(R ∨ Q) ∧ (P ∨ ¬Q) ∧ (R ∨ ¬P)",
+    "(R ∨ Q) ∧ (P ∨ ¬Q) ∧ (¬R ∨ P)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Resolving on Q gives R ∨ P. It follows from the two clauses, so adding it changes nothing."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "A: {w : n<sub>a</sub>(w) = n<sub>b</sub>(w)} is deterministic context-free, but not linear.<br>B: {a<sup>n</sup>b<sup>n</sup>} ∪ {a<sup>n</sup>b<sup>2n</sup>} is linear, but not deterministic context-free.<br>Which is correct?",
+   "options": [
+    "Both are false",
+    "Both are true",
+    "Only A is true",
+    "Only B is true"
+   ],
+   "answer": 1,
+   "solution": [
+    "A: a deterministic PDA keeps the difference on its stack; one non-terminal per step is not enough.",
+    "B: S → A or B with linear rules; but the machine must guess whether to pop one or two b's."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "toc",
+   "t": "decidability",
+   "q": "Which pair has different expressive power?",
+   "options": [
+    "Single-tape and multi-dimensional Turing machine",
+    "Multi-tape and multi-dimensional Turing machine",
+    "Deterministic and non-deterministic pushdown automaton",
+    "Deterministic and non-deterministic finite automaton"
+   ],
+   "answer": 2,
+   "solution": [
+    "Non-deterministic PDAs accept all context-free languages (for example palindromes), deterministic ones only a part."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 63,
+   "s": "toc",
+   "t": "decidability",
+   "q": "Which statement is FALSE?",
+   "options": [
+    "Every context-sensitive language is recursive",
+    "The set of languages that are not recursively enumerable is countable",
+    "Recursively enumerable languages are closed under union",
+    "Recursively enumerable and recursive languages are closed under reversal"
+   ],
+   "answer": 1,
+   "solution": [
+    "There are uncountably many languages but only countably many recursively enumerable ones, so the rest is uncountable."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 64,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A binary linear code has minimum distance 2t + 1. How many bit errors can it correct?",
+   "options": [
+    "t + 1",
+    "t",
+    "t − 2",
+    "t/2"
+   ],
+   "answer": 1,
+   "solution": [
+    "With t errors, the received word is still closer to the sent code word than to any other."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 65,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A code of length n over q symbols has M code words and corrects t errors. It must satisfy M · Σ<sub>i=0…t</sub> C(n, i)(q − 1)<sup>i</sup> ≤ X. What is X?",
+   "options": [
+    "q<sup>n</sup>",
+    "q<sup>t</sup>",
+    "q<sup>−n</sup>",
+    "q<sup>−t</sup>"
+   ],
+   "answer": 0,
+   "solution": [
+    "The Hamming bound: the balls of radius t around the code words do not overlap and fit into the q<sup>n</sup> words."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 68,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "Which statement about a loop in a transportation table is NOT correct?",
+   "options": [
+    "Every loop has an odd number of cells, at least 5",
+    "Closed loops may or may not be square",
+    "All cells with a plus or minus sign, except the starting cell, must be occupied",
+    "Every loop has an even number of cells, at least 4"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every row and column of a loop has two of its cells, so the number of cells is even and at least 4."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 72,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "A neuron has the weights (0.2, −0.1, 0.1) and bias 0. The input is (0.2, 0.4, 0.2). What is its total input?",
+   "options": [
+    "0.20",
+    "1.0",
+    "0.02",
+    "–1.0"
+   ],
+   "answer": 2,
+   "solution": [
+    "0.04 − 0.04 + 0.02 = 0.02."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 73,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "Which networks use supervised learning?<br>(A) Multilayer perceptron<br>(B) Self-organizing feature map<br>(C) Hopfield network",
+   "options": [
+    "Only (A)",
+    "Only (B)",
+    "(A) and (B)",
+    "(A) and (C)"
+   ],
+   "answer": 0,
+   "solution": [
+    "The multilayer perceptron learns from given answers (backpropagation). The map learns without a teacher; Hopfield weights are computed once from the patterns."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 74,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which Unix command changes the first three lines of the file shortlist to upper case?",
+   "options": [
+    "tr '[a-z]' '[A-Z]' shortlist | head -3",
+    "head -3 shortlist | tr '[a-z]' '[A-Z]'",
+    "tr head -3 shortlist '[A-Z]' '[a-z]'",
+    "tr shortlist head -3 '[a-z]' '[A-Z]'"
+   ],
+   "answer": 1,
+   "solution": [
+    "head picks the lines, and tr replaces characters from its standard input. tr takes no file name."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 75,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Match the vi commands.<table><tr><td>a. :w</td><td>i. Saves the file and quits</td></tr><tr><td>b. :x</td><td>ii. Escapes to a Unix shell</td></tr><tr><td>c. :q</td><td>iii. Saves the file and stays in the editor</td></tr><tr><td>d. :sh</td><td>iv. Quits when nothing was changed</td></tr></table>",
+   "options": [
+    "a-ii, b-iii, c-i, d-iv",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iii, b-i, c-iv, d-ii"
+   ],
+   "answer": 3,
+   "solution": [
+    ":w = write, :x = write and exit, :q = quit, :sh = shell."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

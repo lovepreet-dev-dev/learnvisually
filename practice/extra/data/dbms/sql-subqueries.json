@@ -1,0 +1,27 @@
+[
+{
+"id": "net-2017-01-p3-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper III",
+"year": 2017,
+"subject": "dbms",
+"topic": "sql-subqueries",
+"marks": 2,
+"neg": 0,
+"q": "What does this query find? (emp_name is the primary key of works.)<pre>SELECT emp_name FROM works T\nWHERE salary &gt; (SELECT AVG(salary) FROM works S\n                WHERE T.company_name = S.company_name)</pre>",
+"type": "MCQ",
+"options": [
+"The highest paid employee who earns more than the average of the own company",
+"The highest paid employee who earns more than the average of all companies",
+"All employees who earn more than the average of all companies",
+"All employees who earn more than the average of their own company"
+],
+"answer": 3,
+"solution": [
+"The subquery is correlated: it uses the company of the current row T."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p3 Q11"
+}
+]

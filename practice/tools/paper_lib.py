@@ -6,9 +6,10 @@
     p.skip(12, "why it is left out"); p.save()
 
 Options: "a | b | c" or a list; None → taken from the paper's text ("text=" file with "Q1. … (a) … (b) … Ans.(c)").
+gfg="<raw/slug.json>" takes options and key from a saved GfG quiz (key not official: the source text must say so).
 The answer letter is compared with the official key (key=pdf) or the text file's "Ans.(x)"; every difference must be explained
 with differs="reason", otherwise save() refuses. Numbers neither written nor skipped are listed."""
-import json, os, re, subprocess
+import html, json, os, re, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 X = os.path.join(ROOT, "practice", "extra")
@@ -32,11 +33,38 @@ def read_text(f):
     return opts, ans
 
 
+def clean(h):
+    """option / question html of a GfG quiz row → short safe html (keeps sub, sup, pre, br)"""
+    h = re.sub(r"<!--.*?-->", "", h, flags=re.S)
+    h = re.sub(r"<(/?)(sub|sup)\b[^>]*>", "\x01\\1\\2\x02", h)
+    h = re.sub(r"<img[^>]*?src=[\"']([^\"']*)[^>]*>", r"[IMG \1]", h)
+    h = re.sub(r"</(p|div|li|tr)>|<br[^>]*>", "\n", h)
+    h = html.unescape(re.sub(r"<[^>]+>", "", h)).replace("\xa0", " ")
+    h = h.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\x01", "<").replace("\x02", ">")
+    return re.sub(r"[ \t]*\n\s*", "\n", re.sub(r"[ \t]+", " ", h)).strip()
+
+
+def read_gfg(f):
+    """raw/<slug>.json saved by the quiz scraper → {no: options}, {no: key}, {no: question}"""
+    opts, ans, qs = {}, {}, {}
+    for i, r in enumerate(json.load(open(os.path.expanduser(f)))["questions"], 1):
+        m = re.search(r"Question (\d+)", r["title"] or "")
+        n = int(m[1]) if m else i
+        if n in qs:
+            n = 1000 + i
+        opts[n] = [clean(o["html"]).replace("\n", "<br>") for o in r["opts"]]
+        ans[n] = "".join("ABCDEFG"[k] for k, o in enumerate(r["opts"]) if o["correct"])
+        qs[n] = clean(r["q"])
+    return opts, ans, qs
+
+
 class Paper:
-    def __init__(self, name, group, label, year, marks, neg, total, key=None, text=None, source="", first=1):
+    def __init__(self, name, group, label, year, marks, neg, total, key=None, text=None, source="", first=1, gfg=None):
         self.name, self.total, self.first = name, total, first
         self.d = {"group": group, "label": label, "year": year, "marks": marks, "neg": neg, "source": source, "skipped": {}, "questions": []}
         self.opts, self.key = read_text(text) if text else ({}, read_key(key) if key else {})
+        if gfg:
+            self.opts, self.key, _ = read_gfg(gfg)
         self.err = []
 
     def q(self, no, topic, q, opts, ans, sol, check=None, also=None, differs=None, nat=None):

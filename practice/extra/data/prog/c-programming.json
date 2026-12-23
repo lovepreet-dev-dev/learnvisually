@@ -991,5 +991,411 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2012-12-p3 Q44"
+},
+{
+"id": "net-2014-12-p2-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper II",
+"year": 2014,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does this C code print?<pre>int x = 128;\nprintf(\"%d\", 1 + x++);</pre>",
+"type": "MCQ",
+"options": [
+"128",
+"129",
+"130",
+"131"
+],
+"answer": 1,
+"solution": [
+"x++ gives the old value 128; x becomes 129 afterwards. 1 + 128 = 129."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p2 Q11"
+},
+{
+"id": "net-2014-12-p2-12",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper II",
+"year": 2014,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does this C declaration mean?<pre>char *(*(*a[N])())();</pre>",
+"type": "MCQ",
+"options": [
+"A pointer to a function returning an array of N pointers to functions returning char pointers",
+"A function returning an array of N pointers to functions returning char pointers",
+"An array of N pointers to functions returning pointers to char",
+"An array of N pointers to functions returning pointers to functions returning pointers to char"
+],
+"answer": 3,
+"solution": [
+"Start at a: array of N → pointers → to functions returning → pointers → to functions returning → pointer to char."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p2 Q12"
+},
+{
+"id": "net-2014-12-p2-14",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper II",
+"year": 2014,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "An array is passed to a function in C. Which statement is right?",
+"type": "MCQ",
+"options": [
+"The function can change the values in the original array",
+"Parameters go by value, so the function cannot change the original array",
+"It gives a compile error when the function uses the elements",
+"It gives a run-time error when the function uses the elements"
+],
+"answer": 0,
+"solution": [
+"The array name becomes a pointer to its first element. The pointer is copied, but it still points to the caller's array, so writes change the original."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p2 Q14"
+},
+{
+"id": "net-2014-12-p3-19",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2014 Paper III",
+"year": 2014,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "S1: With call by value, the caller's variable is unchanged when the function returns.<br>S2: With call by reference, the function gets an implicit reference to the argument.<br>S3: With call by reference, the caller cannot see the changed value.",
+"type": "MCQ",
+"options": [
+"S2 and S3 are true",
+"S1 and S3 are true",
+"S1 and S2 are true",
+"All are true"
+],
+"answer": 2,
+"solution": [
+"S3 is false: the function works on the caller's own variable, so the change is visible."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-12-p3 Q19"
+},
+{
+"id": "net-2015-06-p2-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2015 Paper II",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "The array S starts at address 1000. What does this C code print?<pre>char S[] = \"ABCDEFGH\";\nprintf(\"%c\", *(&amp;S[3]));\nprintf(\"%s\", S + 4);\nprintf(\"%u\", S);</pre>",
+"type": "MCQ",
+"options": [
+"ABCDEFGH1000",
+"CDEFGH1000",
+"DDEFGHH1000",
+"DEFGH1000"
+],
+"answer": 3,
+"solution": [
+"*(&amp;S[3]) = S[3] = D.",
+"S + 4 is the string from the fifth letter: EFGH.",
+"S as a number is 1000."
+],
+"verified": "solved here",
+"src": "paper:net-2015-06-p2 Q11"
+},
+{
+"id": "net-2015-12-p2-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2015 Paper II",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "Which series does this C code sum up?<pre>float x, term = 1, sum = 0;\nscanf(\"%d %f\", &amp;inp, &amp;x);\nfor (i = 1; i &lt;= inp; i++) {\n  term = term * x / i;\n  sum = sum + term;\n}</pre>",
+"type": "MCQ",
+"options": [
+"x + x²/2 + x³/3 + x⁴/4 + …",
+"x + x²/2! + x³/3! + x⁴/4! + …",
+"1 + x²/2 + x³/3 + x⁴/4 + …",
+"1 + x²/2! + x³/3! + x⁴/4! + …"
+],
+"answer": 1,
+"solution": [
+"After step i, term = x<sup>i</sup>/i!. The sum starts at 0, so the 1 of e<sup>x</sup> is missing."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2015-12-p2 Q11"
+},
+{
+"id": "net-2015-12-p2-15",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2015 Paper II",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "How do the recursive and the non-recursive version of the same algorithm usually compare?",
+"type": "MCQ",
+"options": [
+"Recursive is better in time and space",
+"Non-recursive is better in time and space",
+"Recursive is better in time, non-recursive in space",
+"Recursive is better in space, non-recursive in time"
+],
+"answer": 1,
+"solution": [
+"Every recursive call costs time and a stack frame. The loop saves both."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2015-12-p2 Q15"
+},
+{
+"id": "net-2016-07-p3-20",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016 Paper III",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "Match the kinds of variables.<table><tr><td>a. Static</td><td>i. Local variables in Pascal</td></tr><tr><td>b. Stack-dynamic</td><td>ii. All variables in APL</td></tr><tr><td>c. Explicit heap-dynamic</td><td>iii. Fortran 77 variables</td></tr><tr><td>d. Implicit heap-dynamic</td><td>iv. All objects in Java</td></tr></table>",
+"type": "MCQ",
+"options": [
+"a-i, b-iii, c-iv, d-ii",
+"a-iv, b-i, c-iii, d-ii",
+"a-iii, b-i, c-iv, d-ii",
+"a-ii, b-i, c-iii, d-iv"
+],
+"answer": 2,
+"solution": [
+"Fortran 77 fixed all addresses before the run. Locals live on the stack. Java objects are made with new. APL variables get storage by assignment."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-07-p3 Q20"
+},
+{
+"id": "net-2016-07-p2-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016 Paper II",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "In C, i = 0, j = 1, k = −1, x = 0.5 and y = 0.0. What is the value of this expression?<pre>x * y &lt; i + j || k</pre>",
+"type": "MCQ",
+"options": [
+"-1",
+"0",
+"1",
+"2"
+],
+"answer": 2,
+"solution": [
+"* and + come first: 0.0 &lt; 1 is true (1). 1 || k is 1."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-07-p2 Q11"
+},
+{
+"id": "net-2016-07-p2-12",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016 Paper II",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does this C declaration mean?<pre>int (*f())[];</pre>",
+"type": "MCQ",
+"options": [
+"A function that returns a pointer to an array of integers",
+"A function that returns an array of pointers to integers",
+"An array of functions that return pointers to integers",
+"An illegal statement"
+],
+"answer": 0,
+"solution": [
+"() binds first: f is a function. It returns a pointer (*) to an array [] of int."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-07-p2 Q12"
+},
+{
+"id": "net-2016-07-p2-15",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016 Paper II",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does f(100) return?<pre>int f(int n) {\n  if (n == 0) return n;\n  else return n + f(n - 2);\n}</pre>",
+"type": "MCQ",
+"options": [
+"2550",
+"2556",
+"5220",
+"5520"
+],
+"answer": 0,
+"solution": [
+"100 + 98 + … + 2 = 2(1 + 2 + … + 50) = 2550."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-07-p2 Q15"
+},
+{
+"id": "net-2016-08-p2-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS August 2016 Paper II",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "In C, j = 1, k = −1 and x = 0.5. What is the value of this expression?<pre>x * 3 &amp;&amp; 3 || j | k</pre>",
+"type": "MCQ",
+"options": [
+"-1",
+"0",
+"1",
+"2"
+],
+"answer": 2,
+"solution": [
+"x * 3 = 1.5 is true, 3 is true, so the &amp;&amp; gives 1.",
+"|| stops at once with the value 1."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-08-p2 Q11"
+},
+{
+"id": "net-2016-08-p3-20",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS August 2016 Paper III",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does aliasing mean in programming languages?",
+"type": "MCQ",
+"options": [
+"Several variables have the same location",
+"Several variables have the same identifier",
+"Several variables have the same value",
+"The same variable is used several times"
+],
+"answer": 0,
+"solution": [
+"Two names stand for the same memory cell, for example through pointers or reference parameters."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-08-p3 Q20"
+},
+{
+"id": "net-2016-08-p3-21",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS August 2016 Paper III",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "All parameters are passed by reference. What does this program print?<pre>x = 10; y = 3;\nfunb(y, x, x);\nprint x; print y;\n\nfunb(x, y, z) {\n  y = y + 4;\n  z = x + y + z;\n}</pre>",
+"type": "MCQ",
+"options": [
+"10, 7",
+"31, 3",
+"10, 3",
+"31, 7"
+],
+"answer": 1,
+"solution": [
+"Inside funb the name x means the caller's y (3); both y and z mean the caller's x (10).",
+"y = y + 4 makes the caller's x = 14.",
+"z = 3 + 14 + 14 = 31. So x = 31, y = 3."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-08-p3 Q21"
+},
+{
+"id": "net-2017-01-p2-13",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper II",
+"year": 2017,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "Which storage class gives a variable global visibility across files in C/C++?",
+"type": "MCQ",
+"options": [
+"Auto",
+"Extern",
+"Static",
+"Register"
+],
+"answer": 1,
+"solution": [
+"extern refers to a variable that is defined in another file. static hides a global name inside its file."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p2 Q13"
+},
+{
+"id": "net-2017-01-p2-15",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper II",
+"year": 2017,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "X is a power of 2. What is X &amp; (X − 1) in binary?",
+"type": "MCQ",
+"options": [
+"11…11",
+"00…00",
+"100…0",
+"000…1"
+],
+"answer": 1,
+"solution": [
+"X = 100…0 has a single 1; X − 1 = 011…1. No common 1s, so the result is 0.",
+"This is the usual test for powers of two."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p2 Q15"
 }
 ]

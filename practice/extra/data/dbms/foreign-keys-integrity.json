@@ -129,5 +129,80 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2013-09-p3 Q24"
+},
+{
+"id": "net-2015-06-p2-18",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2015 Paper II",
+"year": 2015,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"marks": 2,
+"neg": 0,
+"q": "DROP TABLE cannot drop a table that is referenced by which constraint?<br>(a) Primary key (b) Sub key (c) Super key (d) Foreign key",
+"type": "MCQ",
+"options": [
+"(a)",
+"(a), (b) and (c)",
+"(d)",
+"(a) and (d)"
+],
+"answer": 2,
+"solution": [
+"A foreign key in another table points to it. Drop that constraint first, or use CASCADE CONSTRAINTS."
+],
+"verified": "solved here",
+"src": "paper:net-2015-06-p2 Q18"
+},
+{
+"id": "net-2015-12-p3-59",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2015 Paper III",
+"year": 2015,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"marks": 2,
+"neg": 0,
+"q": "At most how many rows can this table hold?<pre>CREATE TABLE test (\n  one INTEGER, two INTEGER,\n  PRIMARY KEY (one), UNIQUE (two),\n  CHECK (one &gt;= 1 AND one &lt;= 10),\n  CHECK (two &gt;= 1 AND two &lt;= 5)\n);</pre>",
+"type": "MCQ",
+"options": [
+"5",
+"10",
+"15",
+"50"
+],
+"answer": 0,
+"solution": [
+"two is unique and has only 5 allowed values, so at most 5 rows (if NULL in two is not counted)."
+],
+"verified": "solved here; NULLs in the unique column are not considered, as in the paper; agrees with the key",
+"src": "paper:net-2015-12-p3 Q59"
+},
+{
+"id": "net-2017-01-p2-17",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper II",
+"year": 2017,
+"subject": "dbms",
+"topic": "foreign-keys-integrity",
+"marks": 2,
+"neg": 0,
+"q": "Which are examples of integrity constraints?<br>(A) An instructor's ID (the primary key) cannot be NULL.<br>(B) No two citizens have the same Aadhaar number.<br>(C) The budget of a company must be zero.",
+"type": "MCQ",
+"options": [
+"All three",
+"(B) and (C)",
+"(A) and (B)",
+"None"
+],
+"answer": 2,
+"solution": [
+"(A) entity integrity, (B) uniqueness. (C) makes no sense; a rule like \"budget &gt; 0\" would be a constraint."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p2 Q17"
 }
 ]

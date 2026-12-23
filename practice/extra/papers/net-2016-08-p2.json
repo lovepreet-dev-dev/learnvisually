@@ -1,0 +1,699 @@
+{
+ "group": "net",
+ "label": "UGC NET CS August 2016 Paper II",
+ "year": 2016,
+ "marks": 2,
+ "neg": 0,
+ "source": "GeeksforGeeks quiz of the paper (re-exam of August 2016); official paper not found; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "5": "needs the figure",
+  "8": "needs the figure",
+  "9": "needs the figure",
+  "10": "needs the figure",
+  "19": "needs the figure",
+  "29": "needs the figure",
+  "7": "not a question of this paper",
+  "12": "an array of functions is illegal in C, but the key says otherwise",
+  "15": "no standard meaning of \"level of generalization\"",
+  "22": "edge condition is misprinted",
+  "38": "the smallest safe value 12 is not an option and two options are safe"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "maths",
+   "t": "logic",
+   "q": "Which function is [¬(¬p ∧ q) ∧ ¬(¬p ∧ ¬q)] ∨ (p ∧ r)?",
+   "options": [
+    "q",
+    "p ∧ r",
+    "p ∨ q",
+    "p"
+   ],
+   "answer": 3,
+   "solution": [
+    "De Morgan: (p ∨ ¬q) ∧ (p ∨ q) = p.",
+    "p ∨ (p ∧ r) = p."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "ds",
+   "t": "expression-trees",
+   "q": "The formula (¬(p ∧ q)) ↔ (¬p ∨ ¬q) is drawn as an ordered tree. What are its prefix and postfix forms?",
+   "options": [
+    "↔ ¬ ∧ p q ∨ ¬ ¬ p q and p q ∧ ¬ p ¬ q ¬ ∨ ↔",
+    "↔ ¬ ∧ p q ∨ ¬ p ¬ q and p q ∧ ¬ p ¬ q ¬ ∨ ↔",
+    "↔ ¬ ∧ p q ∨ ¬ ¬ p q and p q ∧ ¬ p ¬ ¬ q ∨ ↔",
+    "↔ ¬ ∧ p q ∨ ¬ p ¬ q and p q ∧ ¬ p ¬ ¬ q ∨ ↔"
+   ],
+   "answer": 1,
+   "solution": [
+    "Prefix: root ↔, then ¬ ∧ p q, then ∨ ¬ p ¬ q.",
+    "Postfix: p q ∧ ¬, then p ¬ q ¬ ∨, then ↔."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "A and B are finite sets. Which order goes from the smallest to the largest (each ≤ the next)?",
+   "options": [
+    "|A − B|, |A ⊕ B|, |A| + |B|, |A ∪ B|",
+    "|A ⊕ B|, |A − B|, |A ∪ B|, |A| + |B|",
+    "|A ⊕ B|, |A| + |B|, |A − B|, |A ∪ B|",
+    "|A − B|, |A ⊕ B|, |A ∪ B|, |A| + |B|"
+   ],
+   "answer": 3,
+   "solution": [
+    "A − B is a part of A ⊕ B, which is a part of A ∪ B.",
+    "|A| + |B| counts the common elements twice, so it is the largest."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "maths",
+   "t": "probability",
+   "q": "What is the probability that a random bit string of length 10 is a palindrome?",
+   "options": [
+    "1/64",
+    "1/32",
+    "1/8",
+    "1/4"
+   ],
+   "answer": 1,
+   "solution": [
+    "The first 5 bits are free, the last 5 are then fixed: 2<sup>5</sup>/2<sup>10</sup> = 1/32."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "Octal 326.4 is equal to …",
+   "options": [
+    "214.2 (decimal) and D6.8 (hex)",
+    "212.5 (decimal) and D6.8 (hex)",
+    "214.5 (decimal) and D6.8 (hex)",
+    "214.5 (decimal) and D6.4 (hex)"
+   ],
+   "answer": 2,
+   "solution": [
+    "3·64 + 2·8 + 6 + 4/8 = 214.5.",
+    "Binary 011 010 110.100 = 1101 0110.1000 = D6.8 in hexadecimal."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "In C, j = 1, k = −1 and x = 0.5. What is the value of this expression?<pre>x * 3 &amp;&amp; 3 || j | k</pre>",
+   "options": [
+    "-1",
+    "0",
+    "1",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "x * 3 = 1.5 is true, 3 is true, so the &amp;&amp; gives 1.",
+    "|| stops at once with the value 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "oop",
+   "t": "cpp",
+   "q": "Which statement about friend functions of a C++ class is wrong?",
+   "options": [
+    "Only the class itself can declare a function as its friend",
+    "Friend functions are not members of the class",
+    "Friend functions are members of the class",
+    "A friend can access all members, even private ones"
+   ],
+   "answer": 2,
+   "solution": [
+    "A friend is declared inside the class, but it is not a member of it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "oop",
+   "t": "cpp",
+   "q": "What does run-time polymorphism in C++ need?",
+   "options": [
+    "Inheritance only",
+    "Virtual functions only",
+    "References only",
+    "Inheritance, Virtual functions and references"
+   ],
+   "answer": 3,
+   "solution": [
+    "A base-class reference (or pointer) refers to a derived object, and a virtual function picks the right version."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "Which part of a DBMS language is used to access the data?",
+   "options": [
+    "DDL",
+    "DML",
+    "DBA",
+    "Schema"
+   ],
+   "answer": 1,
+   "solution": [
+    "DML: SELECT, INSERT, UPDATE, DELETE. DDL only defines the tables."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "What is normalization NOT for?",
+   "options": [
+    "Reducing the number of joins of a query",
+    "Removing uncontrolled redundancy",
+    "Removing insert and delete anomalies",
+    "Making sure that functional dependencies are enforced"
+   ],
+   "answer": 0,
+   "solution": [
+    "Normalization splits tables, so queries usually need more joins, not fewer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "Which statements are true?<br>(a) A NULL value can take a row out of the enforcement of a foreign key.<br>(b) If a table has only one candidate key and is in 3NF, it is also in BCNF.<br>(c) π in relational algebra removes duplicate tuples, SQL's SELECT keeps them.",
+   "options": [
+    "(a) and (b)",
+    "(a) and (c)",
+    "(b) and (c)",
+    "(a), (b) and (c)"
+   ],
+   "answer": 3,
+   "solution": [
+    "(a) A NULL foreign key is not checked.",
+    "(b) A 3NF relation breaks BCNF only when candidate keys overlap.",
+    "(c) SQL needs DISTINCT to remove duplicates."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "dbms",
+   "t": "sql-group-by-having",
+   "q": "R has the attributes A and B. Which SQL query is illegal?",
+   "options": [
+    "SELECT A FROM R;",
+    "SELECT A, COUNT(*) FROM R;",
+    "SELECT A, COUNT(*) FROM R GROUP BY A;",
+    "SELECT A, B, COUNT(*) FROM R GROUP BY A, B;"
+   ],
+   "answer": 1,
+   "solution": [
+    "Next to an aggregate, a plain column must stand in GROUP BY. Without it, A has no single value."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "ds",
+   "t": "linked-lists",
+   "q": "A singly linked list has pointers to its first and last node. Which operation does NOT run in O(1)?",
+   "options": [
+    "Insert at the front",
+    "Insert at the end",
+    "Delete the first node",
+    "Delete the last node"
+   ],
+   "answer": 3,
+   "solution": [
+    "The last node can be removed only after its predecessor is found, and that means walking through the list."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "ds",
+   "t": "tree-traversals",
+   "q": "How long does it take to print all n nodes of a binary search tree in order?",
+   "options": [
+    "O(lg n)",
+    "O(n lg n)",
+    "O(n)",
+    "O(n<sup>2</sup>)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every node is visited once and every edge twice: O(n)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "ds",
+   "t": "stacks-queues",
+   "q": "S1: A queue can be implemented with two stacks.<br>S2: A stack can be implemented with two queues.<br>Which is correct?",
+   "options": [
+    "Only S1",
+    "Only S2",
+    "Both",
+    "Neither"
+   ],
+   "answer": 2,
+   "solution": [
+    "Two stacks: push on one, pop from the other after turning it over. Two queues: move all but the last element."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "ds",
+   "t": "expression-trees",
+   "q": "What is the value of this prefix expression? (↑ = power)<pre>* + 3 + 3 ↑ 3 + 3 3 3</pre>",
+   "options": [
+    "2178",
+    "2199",
+    "2205",
+    "2232"
+   ],
+   "answer": 2,
+   "solution": [
+    "+ 3 3 = 6; ↑ 3 6 = 729; + 3 729 = 732; + 3 732 = 735; * 735 3 = 2205."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "Which statement about microwaves is NOT true?",
+   "options": [
+    "They have frequencies from 300 GHz to 400 THz",
+    "They travel in a straight line of sight",
+    "Very high frequencies cannot go through walls",
+    "Some bands need permission from the authorities"
+   ],
+   "answer": 0,
+   "solution": [
+    "Microwaves lie between about 1 and 300 GHz. 300 GHz to 400 THz is infrared."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "Which cable does 100Base-TX (Fast Ethernet) use, and how long can a segment be?",
+   "options": [
+    "Twisted pair, 100 m",
+    "Twisted pair, 200 m",
+    "Optical fibre, 1000 m",
+    "Optical fibre, 2000 m"
+   ],
+   "answer": 0,
+   "solution": [
+    "T = twisted pair (category 5), at most 100 m."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A 10 Mbps network passes on average 12,000 frames per minute with 10,000 bits each. What is its throughput?",
+   "options": [
+    "1 Mbps",
+    "2 Mbps",
+    "10 Mbps",
+    "12 Mbps"
+   ],
+   "answer": 1,
+   "solution": [
+    "12,000 × 10,000 / 60 s = 2,000,000 bps = 2 Mbps."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "Which protocol lets an e-mail server keep a central mailbox that can be read from any machine?",
+   "options": [
+    "POP3",
+    "IMAP",
+    "SMTP",
+    "DMSP"
+   ],
+   "answer": 1,
+   "solution": [
+    "IMAP leaves the messages and folders on the server. POP3 usually downloads them to one computer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "How many strings of length 4 does (0<sup>+</sup>1<sup>+</sup> + 2<sup>+</sup>3<sup>+</sup>)* describe (+ in the middle = or)?",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "answer": 2,
+   "solution": [
+    "One block of length 4: 3 of the form 0<sup>i</sup>1<sup>j</sup> and 3 of the form 2<sup>i</sup>3<sup>j</sup>.",
+    "Two blocks of length 2: 01 or 23 each, 4 strings.",
+    "Total 10."
+   ],
+   "check": "counted by script; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "What is in the accumulator after this 8085 program?<pre>MVI A, 35H\nMOV B, A\nSTC\nCMC\nRAR\nXRA B</pre>",
+   "options": [
+    "00H",
+    "35H",
+    "EFH",
+    "2FH"
+   ],
+   "answer": 3,
+   "solution": [
+    "STC and CMC clear the carry. 35H = 0011 0101; RAR moves the carry 0 in from the left: 0001 1010 = 1AH.",
+    "1AH XOR 35H = 2FH."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "cd",
+   "t": "intermediate-code-optimization",
+   "q": "Which replacement is an example of operator strength reduction?",
+   "options": [
+    "P + P by 2 * P, or 3 + 4 by 7",
+    "P * 32 by P &lt;&lt; 5",
+    "P * 0 by 0",
+    "(P &lt;&lt; 4) − P by P * 15"
+   ],
+   "answer": 1,
+   "solution": [
+    "A slow multiplication becomes a fast shift: 32 = 2<sup>5</sup>.",
+    "3 + 4 → 7 is constant folding, P * 0 → 0 an algebraic simplification."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "Which are main tasks of the linker?<br>I. Resolve external references among separately compiled units.<br>II. Translate assembly language into machine code.<br>III. Relocate code and data relative to the beginning of the program.<br>IV. Enforce access restrictions on system libraries.",
+   "options": [
+    "I and II",
+    "I and III",
+    "II and III",
+    "I and IV"
+   ],
+   "answer": 1,
+   "solution": [
+    "II is the assembler's job, IV the operating system's."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "Which statement is FALSE?",
+   "options": [
+    "The grammar S → aS | aSbS | ε is ambiguous",
+    "In an unambiguous grammar the leftmost and the rightmost derivation are the same",
+    "An ambiguous grammar is never LR(k)",
+    "A recursive-descent parser is a top-down parser"
+   ],
+   "answer": 1,
+   "solution": [
+    "In an unambiguous grammar each string has one leftmost and one rightmost derivation, but they usually apply the rules in a different order."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "os",
+   "t": "deadlock-detection-recovery",
+   "q": "Seven processes A–G and six resources R–W:<pre>A holds R, wants T      E holds T, wants V\nB wants T               F holds W, wants S\nC wants S               G holds V, wants U\nD holds U, wants S, T</pre>Which processes are deadlocked?",
+   "options": [
+    "None",
+    "A, B, C",
+    "D, E, G",
+    "A, B, F"
+   ],
+   "answer": 2,
+   "solution": [
+    "Cycle: D wants T (held by E), E wants V (held by G), G wants U (held by D).",
+    "S is free. A and B only wait for T; they are not in the cycle."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "How many page faults does LRU with 4 empty frames give for this string?<pre>0 2 1 3 5 4 6 3 7 4 7 3 3 5 5 3 1 1 1 7 2 3 4 1</pre>",
+   "options": [
+    "13",
+    "12",
+    "11",
+    "10"
+   ],
+   "answer": 0,
+   "solution": [
+    "Faults at 0, 2, 1, 3, 5, 4, 6, 7, 5, 1, 2, 4, 1: 13 in total."
+   ],
+   "check": "simulated; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "os",
+   "t": "sjf-srtf",
+   "q": "Five jobs arrive together. Their run times are A 9, B 6, C 3, D 5 and E x with 3 &lt; x &lt; 5. Which order gives the smallest average response time?",
+   "options": [
+    "B, A, D, E, C",
+    "C, E, D, B, A",
+    "E, D, C, B, A",
+    "C, B, A, E, D"
+   ],
+   "answer": 1,
+   "solution": [
+    "Shortest job first: C (3), E (x), D (5), B (6), A (9)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "os",
+   "t": "sjf-srtf",
+   "q": "P1, P2, P3 need 20, 10 and 30 units and arrive at 1, 3 and 7. With shortest remaining time first, how many context switches happen (not counting the start and the end)?",
+   "options": [
+    "3",
+    "2",
+    "4",
+    "5"
+   ],
+   "answer": 0,
+   "solution": [
+    "P1 1–3, P2 3–13 (shorter than the 18 left of P1), P1 13–31, P3 31–61.",
+    "Three switches."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "n<sub>1</sub> requirements were understood in the same way by all reviewers; n<sub>2</sub> is the number of all requirements. Which measure gives the specificity (lack of ambiguity)?",
+   "options": [
+    "n<sub>1</sub>/n<sub>2</sub>",
+    "n<sub>2</sub>/n<sub>1</sub>",
+    "n<sub>1</sub> + n<sub>2</sub>",
+    "n<sub>1</sub> − n<sub>2</sub>"
+   ],
+   "answer": 0,
+   "solution": [
+    "Q = n<sub>1</sub>/n<sub>2</sub>: 1 means that no requirement is ambiguous."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "se",
+   "t": "process-models",
+   "q": "What is the main weakness of the waterfall model?",
+   "options": [
+    "Changes after the requirement analysis are difficult",
+    "Changes after the feasibility study are difficult",
+    "The system testing",
+    "The maintenance of the system"
+   ],
+   "answer": 0,
+   "solution": [
+    "A finished phase is not opened again, so late changes of the requirements are hard and expensive."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "process-models",
+   "q": "A quick design of the parts that users can see leads to which model?",
+   "options": [
+    "Iterative model",
+    "Prototype model",
+    "Spiral model",
+    "Waterfall model"
+   ],
+   "answer": 1,
+   "solution": [
+    "The prototype is built from the quick design, shown to the users and refined."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "se",
+   "t": "testing",
+   "q": "How many test cases does boundary value analysis give for k variables?",
+   "options": [
+    "4k − 1",
+    "4k",
+    "4k + 1",
+    "2<sup>k</sup> − 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each variable takes min, min+, max−, max while the others stay nominal: 4k. One case with all nominal: + 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "se",
+   "t": "quality-management",
+   "q": "How well a software performs its intended functions without failure is called its …",
+   "options": [
+    "Robustness",
+    "Correctness",
+    "Reliability",
+    "Accuracy"
+   ],
+   "answer": 2,
+   "solution": [
+    "Reliability: failure-free operation over a period of time."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "An attacker records a message between sender and receiver and sends it to the receiver again later, without changing it. What is this attack?",
+   "options": [
+    "Replay attack",
+    "Masquerade attack",
+    "Simple attack",
+    "Complex attack"
+   ],
+   "answer": 0,
+   "solution": [
+    "Replay attack. Time stamps or nonces protect against it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "What is a subject-oriented, integrated, time-variant, non-volatile collection of data for management decisions?",
+   "options": [
+    "Data mining",
+    "Web mining",
+    "Data warehouse",
+    "Database Management System"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is Inmon's definition of the data warehouse."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "dw",
+   "t": "data-mining",
+   "q": "From what can classification rules be extracted directly?",
+   "options": [
+    "Data",
+    "Information",
+    "Decision Tree",
+    "Database"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every path from the root to a leaf of a decision tree is one IF … THEN rule."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "dw",
+   "t": "data-mining",
+   "q": "Finding cross-selling opportunities (what is bought together) is called …",
+   "options": [
+    "Association",
+    "Visualization",
+    "Correlation",
+    "Segmentation"
+   ],
+   "answer": 0,
+   "solution": [
+    "Association rules: customers who buy bread also buy butter."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "dw",
+   "t": "data-mining",
+   "q": "Which method does incremental conceptual clustering?",
+   "options": [
+    "STRING",
+    "COBWEB",
+    "CORBA",
+    "OLAD"
+   ],
+   "answer": 1,
+   "solution": [
+    "COBWEB builds a classification tree, one object at a time."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

@@ -1,0 +1,736 @@
+{
+ "group": "net",
+ "label": "UGC NET CS December 2014 Paper II",
+ "year": 2014,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper D-87-14-II, ugcnetonline.in; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "3": "needs the figure",
+  "5": "function misprinted: no option equals the composite",
+  "6": "half / full adder count depends on the design; keys disagree",
+  "8": "what counts as a POP is not defined",
+  "27": "no correct option",
+  "37": "no correct option",
+  "28": "wording: all options are broadcast algorithms",
+  "47": "textbooks disagree (only dimensions / only keys)",
+  "35": "same question as June 2012 Paper III Q39"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many numbers from 1 to 1000 are divisible by 3, by 5, or by both?",
+   "options": [
+    "533",
+    "599",
+    "467",
+    "66"
+   ],
+   "answer": 2,
+   "solution": [
+    "Divisible by 3: 333. By 5: 200. By 15: 66.",
+    "333 + 200 − 66 = 467."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "A tree has two vertices of degree 4, one of degree 3, one of degree 2, and all its other vertices have degree 1. How many vertices does it have?",
+   "options": [
+    "5",
+    "n − 3",
+    "20",
+    "11"
+   ],
+   "answer": 3,
+   "solution": [
+    "Let x vertices have degree 1. The tree has 4 + x vertices and so 3 + x edges.",
+    "Sum of degrees: 8 + 3 + 2 + x = 2(3 + x), so x = 7.",
+    "Total 4 + 7 = 11."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "maths",
+   "t": "probability",
+   "q": "A program picks a random integer from 1 to 1,000,000 and prints it. It does this one million times. What is the probability that the value 1 is printed at least once?",
+   "options": [
+    "0.5",
+    "0.704",
+    "0.632121",
+    "0.68"
+   ],
+   "answer": 2,
+   "solution": [
+    "P(never) = (1 − 10<sup>−6</sup>)<sup>1000000</sup> ≈ 1/e ≈ 0.367879.",
+    "P(at least once) = 1 − 0.367879 = 0.632121."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "Why is Excess-3 called a self-complementing code?",
+   "options": [
+    "The binary sum of a code and its 9's complement equals 9",
+    "It is a weighted code",
+    "The complement is found by inverting each bit",
+    "The binary sum of a code and its 10's complement equals 9"
+   ],
+   "answer": 2,
+   "solution": [
+    "Inverting every bit of a digit's Excess-3 code gives the code of its 9's complement.",
+    "Example: 2 = 0101, inverted 1010 = 7, and 7 is the 9's complement of 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "dl",
+   "t": "computer-arithmetic-floating-point",
+   "q": "A 32-bit floating-point word has 1 sign bit, an 8-bit exponent in excess-128 and a 23-bit fraction mantissa (normalized, 0.1xxx…, no hidden bit). What is the range of positive normalized numbers?",
+   "options": [
+    "2<sup>−128</sup> to (1 − 2<sup>−23</sup>) × 2<sup>127</sup>",
+    "(1 − 2<sup>−23</sup>) × 2<sup>−127</sup> to 2<sup>128</sup>",
+    "(1 − 2<sup>−23</sup>) × 2<sup>−127</sup> to 2<sup>23</sup>",
+    "2<sup>−129</sup> to (1 − 2<sup>−23</sup>) × 2<sup>127</sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "Smallest: mantissa 0.1 (binary) = 2<sup>−1</sup>, exponent 0 − 128 → 2<sup>−1</sup> × 2<sup>−128</sup> = 2<sup>−129</sup>.",
+    "Largest: mantissa 1 − 2<sup>−23</sup>, exponent 255 − 128 = 127."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "dl",
+   "t": "circuits",
+   "q": "An 8-bit adder/subtractor has a mode input, a carry input, a carry output and an overflow output. What size of ROM can replace it?",
+   "options": [
+    "2<sup>16</sup> × 8",
+    "2<sup>18</sup> × 10",
+    "2<sup>16</sup> × 10",
+    "2<sup>18</sup> × 8"
+   ],
+   "answer": 1,
+   "solution": [
+    "Address lines: 8 + 8 + mode + carry-in = 18.",
+    "Output bits: 8 + carry-out + overflow = 10.",
+    "Size = 2<sup>18</sup> × 10."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C code print?<pre>int x = 128;\nprintf(\"%d\", 1 + x++);</pre>",
+   "options": [
+    "128",
+    "129",
+    "130",
+    "131"
+   ],
+   "answer": 1,
+   "solution": [
+    "x++ gives the old value 128; x becomes 129 afterwards. 1 + 128 = 129."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C declaration mean?<pre>char *(*(*a[N])())();</pre>",
+   "options": [
+    "A pointer to a function returning an array of N pointers to functions returning char pointers",
+    "A function returning an array of N pointers to functions returning char pointers",
+    "An array of N pointers to functions returning pointers to char",
+    "An array of N pointers to functions returning pointers to functions returning pointers to char"
+   ],
+   "answer": 3,
+   "solution": [
+    "Start at a: array of N → pointers → to functions returning → pointers → to functions returning → pointer to char."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "oop",
+   "t": "cpp",
+   "q": "Which of these is NOT a member of a class in C++?",
+   "options": [
+    "Static function",
+    "Friend function",
+    "Const function",
+    "Virtual function"
+   ],
+   "answer": 1,
+   "solution": [
+    "A friend function is declared inside the class but is an outside function that may use the private members."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "An array is passed to a function in C. Which statement is right?",
+   "options": [
+    "The function can change the values in the original array",
+    "Parameters go by value, so the function cannot change the original array",
+    "It gives a compile error when the function uses the elements",
+    "It gives a run-time error when the function uses the elements"
+   ],
+   "answer": 0,
+   "solution": [
+    "The array name becomes a pointer to its first element. The pointer is copied, but it still points to the caller's array, so writes change the original."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "oop",
+   "t": "oop-concepts",
+   "q": "What is the difference between overloading and overriding a function?",
+   "options": [
+    "Overloading is run-time binding; overriding is compile-time binding",
+    "Overloading is compile-time binding; overriding is run-time binding",
+    "Overloading redefines a function in a friend class; overriding in a derived class",
+    "Overloading redefines a function in a derived class; overriding in a friend class"
+   ],
+   "answer": 1,
+   "solution": [
+    "Overloading: same name, different parameters, chosen by the compiler.",
+    "Overriding: a derived class redefines a virtual function, and the object's type decides at run time."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "dbms",
+   "t": "joins-division",
+   "q": "Which kind of query is the division operation made for?",
+   "options": [
+    "Customers with no account at any Delhi branch",
+    "Customers with an account at all Delhi branches",
+    "Customers with an account at at least one Delhi branch",
+    "Customers with only a joint account at one Delhi branch"
+   ],
+   "answer": 1,
+   "solution": [
+    "Division answers \"for all\" questions: customers paired with every branch in Delhi."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "dbms",
+   "t": "sql-joins",
+   "q": "Which statements are true?<br>I. SQL can do a self-join with table aliases.<br>II. Outer join is a basic operation of relational algebra.<br>III. Natural join and outer join are equivalent.",
+   "options": [
+    "I and II",
+    "II and III",
+    "Only III",
+    "Only I"
+   ],
+   "answer": 3,
+   "solution": [
+    "I is true: FROM Emp e, Emp m.",
+    "II is false: the basic operations are σ, π, ∪, −, ×, ρ.",
+    "III is false: an outer join also keeps rows without a partner."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "dbms",
+   "t": "weak-entity-er-to-tables",
+   "q": "How can a weak entity set be turned into a strong entity set in an ER diagram?",
+   "options": [
+    "Generalization",
+    "Aggregation",
+    "Specialization",
+    "Adding suitable attributes"
+   ],
+   "answer": 3,
+   "solution": [
+    "A weak entity set lacks a key of its own. Adding suitable attributes (for example a unique id) gives it one."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "R(A, B, C, D) has the FDs AB → C, AB → D, C → A and D → B. What is its highest normal form?",
+   "options": [
+    "Boyce-Codd Normal form",
+    "Third Normal form",
+    "Second Normal form",
+    "First Normal form"
+   ],
+   "answer": 1,
+   "solution": [
+    "Candidate keys: AB, BC, AD, CD. So every attribute is prime and R is in 3NF.",
+    "C → A has a left side that is not a superkey, so R is not in BCNF."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "dbms",
+   "t": "candidate-keys",
+   "q": "R(A, B, C, D, E) has the FDs A → B, B → C and AC → D. What is its key?",
+   "options": [
+    "A",
+    "AE",
+    "BE",
+    "CE"
+   ],
+   "answer": 1,
+   "solution": [
+    "A and E never appear on a right side, so both must be in the key.",
+    "AE⁺ = A, E, B, C, D = everything."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "ds",
+   "t": "expression-trees",
+   "q": "What is the postfix form of (A + B ^ D) / (E − F) + G?",
+   "options": [
+    "A B D ^ + E F − / G +",
+    "A B D + ^ E F − / G +",
+    "A B D + ^ E F / − G +",
+    "A B D ^ + E F / − G +"
+   ],
+   "answer": 0,
+   "solution": [
+    "B ^ D first: B D ^. Then A B D ^ +.",
+    "Divide by E F −: A B D ^ + E F − /.",
+    "Add G: A B D ^ + E F − / G +."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "A list is sorted except for a few random elements at its end. Which sorting method suits it best?",
+   "options": [
+    "Bubble sort",
+    "Selection sort",
+    "Quick sort",
+    "Insertion sort"
+   ],
+   "answer": 3,
+   "solution": [
+    "Insertion sort only moves the few new elements to their places, so it takes nearly linear time on an almost sorted list."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "os",
+   "t": "file-systems",
+   "q": "A directory can be seen as a ____ that translates file names into their directory entries.",
+   "options": [
+    "Symbol table",
+    "Partition",
+    "Swap space",
+    "Cache"
+   ],
+   "answer": 0,
+   "solution": [
+    "Like a symbol table, it looks up a name and returns its record."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "ds",
+   "t": "arrays-address-calculation",
+   "q": "An array A[20][10] is stored in row-major order from address 100, with 4 words per element. Indexes start at 0. What is the address of A[11][5]?",
+   "options": [
+    "560",
+    "460",
+    "570",
+    "575"
+   ],
+   "answer": 0,
+   "solution": [
+    "Elements before it: 11 × 10 + 5 = 115.",
+    "100 + 115 × 4 = 560."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "ds",
+   "t": "binary-tree-formulas",
+   "q": "How many nodes does a full binary tree with n leaves have?",
+   "options": [
+    "n",
+    "log<sub>2</sub> n",
+    "2n − 1",
+    "2<sup>n</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "In a full binary tree (0 or 2 children) there are n − 1 internal nodes. Total n + n − 1 = 2n − 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A signal has a period of 10 ms. What is its frequency?",
+   "options": [
+    "10 Hz",
+    "100 Hz",
+    "1000 Hz",
+    "10,000 Hz"
+   ],
+   "answer": 1,
+   "solution": [
+    "f = 1/T = 1/0.01 s = 100 Hz."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A signal has a bit rate of 6000 bps and a baud rate of 2000. How many data elements does each signal element carry?",
+   "options": [
+    "0.336 bits/baud",
+    "3 bits/baud",
+    "12,000,000 bits/baud",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "6000 / 2000 = 3 bits per signal element."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "network-security",
+   "q": "Counting the permutations and the swap as well as the rounds, how many distinct stages does DES have?",
+   "options": [
+    "16",
+    "17",
+    "18",
+    "19"
+   ],
+   "answer": 3,
+   "solution": [
+    "Initial permutation, 16 rounds, 32-bit swap, inverse permutation: 1 + 16 + 1 + 1 = 19."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "cd",
+   "t": "parsing-bottom-up",
+   "q": "How does a shift-reduce parser work?",
+   "options": [
+    "Shift advances by K &gt; 1 symbols; reduce joins recent trees under a new root",
+    "Shift advances by one symbol; reduce applies a completed rule and joins recent trees under a new root",
+    "Shift advances by exactly two symbols; reduce forms a single tree",
+    "Shift does not advance in the input; reduce forms a single tree"
+   ],
+   "answer": 1,
+   "solution": [
+    "Shift moves one input symbol onto the stack. Reduce replaces a completed right side by its left side, joining the subtrees under a new root."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "cd",
+   "t": "parsing-bottom-up",
+   "q": "Which statement about LR parsers is true?",
+   "options": [
+    "The canonical LR parser is an LR(1) parser with a single lookahead terminal",
+    "Every LR(K) grammar with K &gt; 1 can be transformed into an LR(1) grammar",
+    "Both statements",
+    "Neither statement"
+   ],
+   "answer": 2,
+   "solution": [
+    "The canonical LR parser uses LR(1) items with one lookahead terminal.",
+    "Every language with an LR(k) grammar also has an LR(1) grammar, so LR(k) can be transformed to LR(1)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "In a two-pass assembler, when is the symbol table built?",
+   "options": [
+    "In the first pass",
+    "In the second pass",
+    "Never",
+    "It is built and used only in the second pass"
+   ],
+   "answer": 0,
+   "solution": [
+    "Pass 1 gives every label its address. Pass 2 only looks the addresses up while it writes the machine code."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "Which description fits a debugger best?",
+   "options": [
+    "It only lets you examine and change registers",
+    "It does not allow a segment of a program to run",
+    "It lets you set breakpoints, run a segment of the program and display registers",
+    "All of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "A debugger stops at breakpoints, runs a part of the program and shows registers and memory."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "os",
+   "t": "process-states-schedulers",
+   "q": "Why is two-level CPU scheduling used?<br>I. Memory is too small for all ready processes.<br>II. It performs the same as FIFO.<br>III. A set of processes is put in memory and the next one is chosen from that set.<br>IV. It does not allow the set of in-memory processes to be adjusted.",
+   "options": [
+    "I, III and IV",
+    "I and II",
+    "III and IV",
+    "I and III"
+   ],
+   "answer": 3,
+   "solution": [
+    "One scheduler picks from the processes in memory. A slower one swaps processes between memory and disk, so the set does change (IV is false). II is no reason."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "os",
+   "t": "race-condition-critical-section",
+   "q": "Which condition does NOT belong to a good solution of the critical-section problem?",
+   "options": [
+    "No assumption about speeds or the number of CPUs",
+    "No two processes are in their critical sections at once",
+    "A process outside its critical section may block others",
+    "No process waits forever to enter its critical section"
+   ],
+   "answer": 2,
+   "solution": [
+    "This would break progress: a process outside its critical section must never block another one."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "os",
+   "t": "paging-tlb",
+   "q": "The average process size is x bytes, the page size is y bytes and a page-table entry takes z bytes. Which page size gives the least overhead from page table and internal fragmentation?",
+   "options": [
+    "x/2",
+    "xz/2",
+    "√(2xz)",
+    "√(xz)/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "Overhead = xz/y (table) + y/2 (half a page lost).",
+    "Derivative zero: −xz/y² + 1/2 = 0, so y = √(2xz)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "os",
+   "t": "virtual-memory-page-faults",
+   "q": "A page fault takes 8 ms if a free frame exists or the replaced page is clean, and 20 ms if the replaced page is modified. The replaced page is modified 70 % of the time. What is the average page-fault service time?",
+   "options": [
+    "11.6 ms",
+    "16.4 ms",
+    "28 ms",
+    "14 ms"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.7 × 20 + 0.3 × 8 = 14 + 2.4 = 16.4 ms."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "se",
+   "t": "process-models",
+   "q": "Which activities are applied all through the software process?",
+   "options": [
+    "Framework activities",
+    "Umbrella activities",
+    "Planning activities",
+    "Construction activities"
+   ],
+   "answer": 1,
+   "solution": [
+    "Umbrella activities such as quality assurance, configuration management and risk management run beside all phases."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Requirements development, organizational process focus, organizational training, risk management and integrated supplier management are process areas of which CMMI level?",
+   "options": [
+    "Performed",
+    "Managed",
+    "Defined",
+    "Optimized"
+   ],
+   "answer": 2,
+   "solution": [
+    "These are level 3 (Defined) areas: the whole organization has a standard process."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "The structure of a system, made of its components, their externally visible properties and the relations among them, is called the software ____.",
+   "options": [
+    "Design",
+    "Architecture",
+    "Process",
+    "Requirement"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is the textbook definition of software architecture (Bass, Clements, Kazman)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "Which attribute should a good software metric NOT have?",
+   "options": [
+    "Simple and computable",
+    "Consistent and objective",
+    "Consistent in units and dimensions",
+    "Dependent on the programming language"
+   ],
+   "answer": 3,
+   "solution": [
+    "A metric should not depend on the programming language, otherwise two projects cannot be compared."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "Which formula gives the cyclomatic complexity? (E edges, N nodes, P predicate nodes)",
+   "options": [
+    "Number of regions − 1",
+    "E − N + 1",
+    "P − 1",
+    "P + 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "V(G) = E − N + 2 = P + 1 = number of regions."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "S1: In a hard handover the old channel is kept for a while in parallel with the new one.<br>S2: In a soft handover the old channel is released first and only then the new one is used.",
+   "options": [
+    "Only S1 is true",
+    "Only S2 is true",
+    "Both are true",
+    "Both are false"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is the other way round: hard = break before make, soft = make before break. Both statements are false."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "is",
+   "t": "ecommerce-mis-erp",
+   "q": "In which e-business model do consumers name their own price for products and services?",
+   "options": [
+    "B2B",
+    "B2G",
+    "C2C",
+    "C2B"
+   ],
+   "answer": 3,
+   "solution": [
+    "Consumer to business: the consumer makes the offer and firms accept or not (Priceline is the classic example)."
+   ],
+   "check": "solved here; key differs: B2G is business to government"
+  },
+  {
+   "no": 49,
+   "s": "is",
+   "t": "ecommerce-mis-erp",
+   "q": "Which model lowers the price as more customers buy the same product together?",
+   "options": [
+    "Economic order quantity",
+    "Inventory",
+    "Data mining",
+    "Demand-sensitive pricing"
+   ],
+   "answer": 3,
+   "solution": [
+    "Demand-sensitive pricing: group buying gives a volume discount."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "Match the mobile-network terms.<table><tr><td>a. Call control protocol</td><td>i. Interface between the base transceiver station and the base station controller</td></tr><tr><td>b. A-bis</td><td>ii. Spread spectrum</td></tr><tr><td>c. BSSMAP</td><td>iii. Connection management</td></tr><tr><td>d. CDMA</td><td>iv. Works between the mobile switching centre and the base station subsystem</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iii, b-i, c-iv, d-ii",
+    "a-i, b-ii, c-iii, d-iv",
+    "a-iv, b-iii, c-ii, d-i"
+   ],
+   "answer": 1,
+   "solution": [
+    "Call control sets up and ends calls. A-bis links BTS and BSC. BSSMAP runs between MSC and BSS. CDMA is a spread-spectrum method."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

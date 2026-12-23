@@ -1,0 +1,1166 @@
+{
+ "group": "net",
+ "label": "UGC NET CS December 2014 Paper III",
+ "year": 2014,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper D-87-14-III, ugcnetonline.in; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "3": "no correct option (125 characters/s and 1.6 s)",
+  "7": "wording of the three roles is not decidable",
+  "11": "statement about fragmentation is disputed",
+  "38": "needs the figures",
+  "50": "no option matches (16,449 blocks with a next pointer)",
+  "56": "no option describes A* properly",
+  "60": "opinion question about MIS",
+  "67": "same question as September 2013 Paper III Q13",
+  "47": "same question as December 2013 Paper II Q6"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "coa",
+   "t": "cache-memory",
+   "q": "Cache access takes 50 ns and main memory 300 ns. 75 % of the requests are reads with hit ratio 0.8; writes use write-through. On a read miss the cache is checked first. What is the average access time?",
+   "options": [
+    "157.5 ns",
+    "110 ns",
+    "75 ns",
+    "82.5 ns"
+   ],
+   "answer": 0,
+   "solution": [
+    "Read: 0.8 × 50 + 0.2 × (50 + 300) = 110 ns.",
+    "Write (write-through): 300 ns.",
+    "0.75 × 110 + 0.25 × 300 = 157.5 ns."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "os",
+   "t": "user-mode-kernel-mode",
+   "q": "Which interrupt is best suited for switching the CPU from user mode to supervisor mode?",
+   "options": [
+    "Internal interrupts",
+    "External interrupts",
+    "Software interrupts",
+    "None of the above"
+   ],
+   "answer": 2,
+   "solution": [
+    "A software interrupt (trap / supervisor call) is caused on purpose by an instruction when a program needs the OS."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "Match the 8085 instructions with the flags they change.<table><tr><td>a. XCHG</td><td>i. Only the carry flag</td></tr><tr><td>b. SUB</td><td>ii. No flags</td></tr><tr><td>c. STC</td><td>iii. All flags except carry</td></tr><tr><td>d. DCR</td><td>iv. All flags</td></tr></table>",
+   "options": [
+    "a-iv, b-i, c-iii, d-ii",
+    "a-iii, b-ii, c-i, d-iv",
+    "a-ii, b-iii, c-i, d-iv",
+    "a-ii, b-iv, c-i, d-iii"
+   ],
+   "answer": 3,
+   "solution": [
+    "XCHG only moves data. SUB changes all flags. STC sets the carry. DCR leaves the carry alone."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "How many times does this 8085 loop run?<pre>     LXI B, 0007H\nLOP: DCX B\n     MOV A, B\n     ORA C\n     JNZ LOP</pre>",
+   "options": [
+    "05",
+    "07",
+    "09",
+    "00"
+   ],
+   "answer": 1,
+   "solution": [
+    "BC counts 7 → 0. B OR C is zero only when BC = 0, so the loop runs 7 times."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "An 8085 adds 87H and 79H. What are the accumulator and the S, Z and CY flags?",
+   "options": [
+    "11, 1, 1, 1",
+    "10, 0, 1, 0",
+    "01, 1, 0, 0",
+    "00, 0, 1, 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "87H + 79H = 100H: the accumulator keeps 00H.",
+    "S = 0, Z = 1, CY = 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dbms",
+   "t": "timestamp-ordering",
+   "q": "Which are right?<br>I. Two-phase locking is optimistic.<br>II. Two-phase locking is pessimistic.<br>III. Timestamp ordering is optimistic.<br>IV. Timestamp ordering is pessimistic.",
+   "options": [
+    "I and III",
+    "II and IV",
+    "I and IV",
+    "II and III"
+   ],
+   "answer": 1,
+   "solution": [
+    "Both check for conflicts before each read or write, so both are pessimistic.",
+    "Optimistic (validation) methods check only at the end."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "dbms",
+   "t": "log-based-recovery",
+   "q": "What limits the amount of log that has to be processed after a crash that loses volatile memory?",
+   "options": [
+    "Write-ahead log",
+    "Checkpointing",
+    "Log buffer",
+    "Thomas rule"
+   ],
+   "answer": 1,
+   "solution": [
+    "At a checkpoint the changes are written to disk, so recovery need not go back further than that."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "dbms",
+   "t": "functional-dependencies-closure",
+   "q": "R(A, B, C, D, E) has the FDs A → B, B → C and AC → D. What are the closures of A and of E?",
+   "options": [
+    "ABCD, φ",
+    "ABCD, E",
+    "Φ, φ",
+    "ABC, E"
+   ],
+   "answer": 1,
+   "solution": [
+    "A⁺: A → B → C, then AC → D: ABCD.",
+    "E is on no left side, so E⁺ = E."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "Which statement is FALSE?",
+   "options": [
+    "A relation with two attributes is never in BCNF",
+    "Every BCNF relation is in 3NF",
+    "1NF, 2NF, 3NF and BCNF are based on functional dependencies",
+    "A multivalued dependency is a special case of a join dependency"
+   ],
+   "answer": 0,
+   "solution": [
+    "A relation with two attributes is always in BCNF, so the first statement is false."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Which of these is NOT a category of animation languages?",
+   "options": [
+    "Graphical languages",
+    "General-purpose languages",
+    "Linear-list notations",
+    "None of these (all are categories)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The three categories are linear-list notations, general-purpose languages and graphical languages. All are listed."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Match the input devices.<table><tr><td>a. Tablet, joystick</td><td>i. Continuous devices</td></tr><tr><td>b. Light pen, touch screen</td><td>ii. Direct devices</td></tr><tr><td>c. Locator, keyboard</td><td>iii. Logical devices</td></tr><tr><td>d. Data glove, sonic pen</td><td>iv. 3D interaction devices</td></tr></table>",
+   "options": [
+    "a-ii, b-i, c-iv, d-iii",
+    "a-i, b-iv, c-iii, d-ii",
+    "a-i, b-ii, c-iii, d-iv",
+    "a-iv, b-iii, c-ii, d-i"
+   ],
+   "answer": 2,
+   "solution": [
+    "With direct devices you point at the screen itself; a locator is a logical device; a data glove works in 3D."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "Which technique approximates halftones without lowering the spatial resolution?",
+   "options": [
+    "Halftoning",
+    "Dithering",
+    "Error diffusion",
+    "None of the above"
+   ],
+   "answer": 1,
+   "solution": [
+    "Dithering compares every pixel with a threshold matrix, so each picture point still uses one pixel. Halftoning uses a block of pixels per point."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "The triangle A(0, 0), B(1, 1), C(5, 2) is rotated by 45° (counter-clockwise) about P(−1, −1). Where does it go?",
+   "options": [
+    "A'(−1, √2 − 1), B'(−1, 2√2 − 1), C'((3/2)√2 − 1, (9/2)√2 − 1)",
+    "A'(√2 − 1, −1), B'(2√2 − 1, −1), C'((3/2)√2 − 1, (9/2)√2 − 1)",
+    "A'(−1, √2 − 1), B'(2√2 − 1, −1), C'((3/2)√2 − 1, (9/2)√2 − 1)",
+    "A'(−1, √2 − 1), B'(2√2 − 1, −1), C'((9/2)√2 − 1, (3/2)√2 − 1)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Move P to the origin: A(1, 1), B(2, 2), C(6, 3).",
+    "Rotate: x' = (x − y)/√2, y' = (x + y)/√2: (0, √2), (0, 2√2), (3/√2, 9/√2).",
+    "Move back by (−1, −1); 3/√2 = (3/2)√2."
+   ],
+   "check": "solved here; agrees with the key",
+   "also": [
+    "UGC NET CS June 2015 Paper III"
+   ]
+  },
+  {
+   "no": 17,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "In Cyrus–Beck line clipping, how is the parameter t found? (P<sub>1</sub>, P<sub>2</sub> = end points, f = a point on the boundary, n = inner normal)",
+   "options": [
+    "t = (P<sub>1</sub> − f)·n / (P<sub>2</sub> − P<sub>1</sub>)·n",
+    "t = (f − P<sub>1</sub>)·n / (P<sub>2</sub> − P<sub>1</sub>)·n",
+    "t = (P<sub>2</sub> − f)·n / (P<sub>1</sub> − P<sub>2</sub>)·n",
+    "t = (f − P<sub>2</sub>)·n / (P<sub>1</sub> − P<sub>2</sub>)·n"
+   ],
+   "answer": 1,
+   "solution": [
+    "The line point P(t) = P<sub>1</sub> + t(P<sub>2</sub> − P<sub>1</sub>) lies on the boundary when (P(t) − f)·n = 0. Solve for t."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "Match the projections.<table><tr><td>a. Cavalier</td><td>i. Lines perpendicular to the xy plane are not foreshortened</td></tr><tr><td>b. Cabinet</td><td>ii. Lines perpendicular to the xy plane are shortened to half their length</td></tr><tr><td>c. Isometric</td><td>iii. The direction of projection makes equal angles with all principal axes</td></tr><tr><td>d. Orthographic</td><td>iv. The direction of projection is perpendicular to the view plane</td></tr></table>",
+   "options": [
+    "a-i, b-iii, c-iv, d-ii",
+    "a-ii, b-iii, c-i, d-iv",
+    "a-iv, b-ii, c-iii, d-i",
+    "a-i, b-ii, c-iii, d-iv"
+   ],
+   "answer": 3,
+   "solution": [
+    "Cavalier and cabinet are oblique projections: full length and half length. Isometric means equal angles."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "S1: With call by value, the caller's variable is unchanged when the function returns.<br>S2: With call by reference, the function gets an implicit reference to the argument.<br>S3: With call by reference, the caller cannot see the changed value.",
+   "options": [
+    "S2 and S3 are true",
+    "S1 and S3 are true",
+    "S1 and S2 are true",
+    "All are true"
+   ],
+   "answer": 2,
+   "solution": [
+    "S3 is false: the function works on the caller's own variable, so the change is visible."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "How many tokens does the scanner find in this statement?<pre>x = x * (a + b) - 5;</pre>",
+   "options": [
+    "12",
+    "11",
+    "10",
+    "07"
+   ],
+   "answer": 0,
+   "solution": [
+    "x, =, x, *, (, a, +, b, ), −, 5, ; → 12 tokens."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "Which statement about MPI (Message Passing Interface) is NOT true?",
+   "options": [
+    "MPI_Isend and MPI_Irecv are non-blocking",
+    "MPI_Issend and MPI_Ibsend are non-blocking",
+    "MPI_Send and MPI_Recv are non-blocking",
+    "MPI_Ssend and MPI_Bsend are blocking"
+   ],
+   "answer": 2,
+   "solution": [
+    "MPI_Send and MPI_Recv block. The versions with an I (Isend, Irecv, Issend, Ibsend) return at once."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "A pushdown automaton starts in q<sub>0</sub> with 0 on the stack; its only final state is q<sub>0</sub>. Which language does it accept?<pre>δ(q0, a, 0) = (q1, 10)\nδ(q1, a, 1) = (q1, 11)\nδ(q1, b, 1) = (q2, λ)\nδ(q2, b, 1) = (q2, λ)\nδ(q2, λ, 0) = (q0, λ)</pre>",
+   "options": [
+    "{a<sup>n</sup>b<sup>m</sup> : n, m ≥ 0}",
+    "{a<sup>n</sup>b<sup>n</sup> : n ≥ 0}",
+    "{a<sup>n</sup>b<sup>m</sup> : n, m &gt; 0}",
+    "{a<sup>n</sup>b<sup>n</sup> : n &gt; 0}"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each a pushes a 1, each b pops a 1, and q0 is reached again when all 1s are gone: a<sup>n</sup>b<sup>n</sup>, n ≥ 1.",
+    "The start state is final, so the empty string is accepted too."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "L<sub>1</sub> = {(ab)<sup>n</sup>a<sup>k</sup> | n &gt; k ≥ 0} and L<sub>2</sub> = {a<sup>n</sup>b<sup>m</sup> | n ≠ m}. What is true?",
+   "options": [
+    "L<sub>1</sub> is regular, L<sub>2</sub> is not",
+    "L<sub>1</sub> is not regular, L<sub>2</sub> is",
+    "Both are regular",
+    "Neither is regular"
+   ],
+   "answer": 3,
+   "solution": [
+    "Both need to compare two unlimited counts, which a finite automaton cannot do."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "Which regular expression describes the complement of L = {a<sup>n</sup>b<sup>m</sup> | n ≥ 4, m ≤ 3} over {a, b}?",
+   "options": [
+    "(a + b)*ba(a + b)*",
+    "a*bbbbb*",
+    "(λ + a + aa + aaa)b* + (a + b)*ba(a + b)*",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "The complement needs three parts: too few a's, (λ + a + aa + aaa)b*; too many b's, a*bbbbb*; wrong order, (a + b)*ba(a + b)*.",
+    "No option has all three: the third one misses aaaabbbb."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "How many duplex links does a full mesh of n devices need?",
+   "options": [
+    "n(n + 1)",
+    "n (n – 1)",
+    "n(n + 1)/2",
+    "n(n – 1)/2"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every pair needs one link: n(n − 1)/2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "An asynchronous line runs at 3200 bps. Each character has 7 data bits, 1 parity bit, 1 start bit and 1 stop bit. How many characters per second can it carry?",
+   "options": [
+    "300",
+    "320",
+    "360",
+    "400"
+   ],
+   "answer": 1,
+   "solution": [
+    "Bits per character: 7 + 1 + 1 + 1 = 10.",
+    "3200 / 10 = 320."
+   ],
+   "check": "solved here; key differs: 400 ignores the start and stop bits"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "tcp-udp",
+   "q": "Which of these is NOT a field of the TCP header?",
+   "options": [
+    "Sequence number",
+    "Fragment offset",
+    "Checksum",
+    "Window size"
+   ],
+   "answer": 1,
+   "solution": [
+    "Fragment offset belongs to the IPv4 header."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "Two points are 48,000 km apart and signals travel at 2.4 × 10<sup>8</sup> m/s. What is the propagation time?",
+   "options": [
+    "0.5 ms",
+    "20 ms",
+    "50 ms",
+    "200 ms"
+   ],
+   "answer": 3,
+   "solution": [
+    "48 × 10<sup>6</sup> m / 2.4 × 10<sup>8</sup> m/s = 0.2 s = 200 ms."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which is a bit-oriented protocol for point-to-point and multipoint links?",
+   "options": [
+    "Stop-and-wait",
+    "HDLC",
+    "Sliding window",
+    "Go-back-N"
+   ],
+   "answer": 1,
+   "solution": [
+    "HDLC frames are strings of bits between 01111110 flags. The others are flow-control methods, not framing protocols."
+   ],
+   "check": "solved here; key differs: sliding window is not a bit-oriented protocol"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "network-security",
+   "q": "What is true for asymmetric-key cryptography?",
+   "options": [
+    "The receiver keeps the private key and announces the public key",
+    "The receiver keeps the public key and announces the private key",
+    "The receiver keeps both keys secret",
+    "Both keys are announced"
+   ],
+   "answer": 0,
+   "solution": [
+    "The receiver keeps the private key; everybody may know the public key."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "algo",
+   "t": "merge-sort",
+   "q": "What is the height of any decision tree that sorts n elements by comparisons?",
+   "options": [
+    "Ω(n)",
+    "Ω(log n)",
+    "Ω(n log n)",
+    "Ω(n²)"
+   ],
+   "answer": 2,
+   "solution": [
+    "It needs at least n! leaves, so its height is at least log(n!) = Ω(n log n)."
+   ],
+   "check": "solved here; key differs: Ω(n) is true but not the known bound"
+  },
+  {
+   "no": 32,
+   "s": "algo",
+   "t": "growth-rate-ranking",
+   "q": "Match the algorithms with their running times.<table><tr><td>a. Bucket sort (average)</td><td>i. O(n³ log n)</td></tr><tr><td>b. Matrix chain multiplication</td><td>ii. O(n³)</td></tr><tr><td>c. Huffman codes</td><td>iii. O(n log n)</td></tr><tr><td>d. All-pairs shortest paths by repeated squaring</td><td>iv. O(n)</td></tr></table>",
+   "options": [
+    "a-iv, b-ii, c-i, d-iii",
+    "a-ii, b-iv, c-i, d-iii",
+    "a-iv, b-ii, c-iii, d-i",
+    "a-iii, b-ii, c-iv, d-i"
+   ],
+   "answer": 2,
+   "solution": [
+    "Bucket sort is linear on average, the matrix chain table needs n³ steps, Huffman uses a heap, and repeated squaring does log n matrix products."
+   ],
+   "check": "solved here; key differs: key's row gives Huffman n³ log n"
+  },
+  {
+   "no": 33,
+   "s": "algo",
+   "t": "np-completeness",
+   "q": "Which reduction proves that CLIQUE is NP-hard?",
+   "options": [
+    "CLIQUE ≤<sub>P</sub> 3-CNF-SAT",
+    "CLIQUE ≤<sub>P</sub> VERTEX-COVER",
+    "CLIQUE ≤<sub>P</sub> SUBSET-SUM",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "A known NP-hard problem must be reduced TO clique, for example 3-CNF-SAT ≤<sub>P</sub> CLIQUE. All options go the wrong way."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "algo",
+   "t": "shortest-paths-dijkstra",
+   "q": "What kinds of algorithms are Dijkstra's and Floyd–Warshall's?",
+   "options": [
+    "Greedy; divide and conquer",
+    "Divide and conquer; greedy",
+    "Greedy; dynamic programming",
+    "Dynamic programming; greedy"
+   ],
+   "answer": 2,
+   "solution": [
+    "Dijkstra fixes the nearest vertex each time (greedy). Floyd–Warshall fills tables from smaller subproblems (dynamic programming)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "algo",
+   "t": "matrix-chain",
+   "q": "A<sub>1</sub> is 10 × 100, A<sub>2</sub> is 100 × 5 and A<sub>3</sub> is 5 × 50. How many times faster is (A<sub>1</sub>A<sub>2</sub>)A<sub>3</sub> than A<sub>1</sub>(A<sub>2</sub>A<sub>3</sub>)?",
+   "options": [
+    "5",
+    "10",
+    "20",
+    "100"
+   ],
+   "answer": 1,
+   "solution": [
+    "First: 10·100·5 + 10·5·50 = 7500.",
+    "Second: 100·5·50 + 10·100·50 = 75,000.",
+    "10 times."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "ds",
+   "t": "bst-operations",
+   "q": "A binary search tree holds numbers from 1 to 1000 and we search for 365. Which sequence of visited nodes is impossible?",
+   "options": [
+    "4, 254, 403, 400, 332, 346, 399, 365",
+    "926, 222, 913, 246, 900, 260, 364, 365",
+    "927, 204, 913, 242, 914, 247, 365",
+    "4, 401, 389, 221, 268, 384, 383, 280, 365"
+   ],
+   "answer": 2,
+   "solution": [
+    "Going left at a node means that all later nodes are smaller than it.",
+    "In 927, 204, 913, 242, 914 … we go left at 913 (365 &lt; 913), so 914 cannot come later. The other three keep the rule."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 37,
+   "s": "oop",
+   "t": "java",
+   "q": "Which methods control the access to an object in multi-threaded Java programs?",
+   "options": [
+    "Asynchronized methods",
+    "Synchronized methods",
+    "Serialized methods",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "A thread must hold the object's lock to run a synchronized method, so only one thread is inside at a time."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "oop",
+   "t": "java",
+   "q": "What is the automatic conversion of a primitive value into its wrapper object called in Java?",
+   "options": [
+    "Boxing",
+    "Wrapping",
+    "Instantiation",
+    "Autoboxing"
+   ],
+   "answer": 3,
+   "solution": [
+    "Integer x = 5; is autoboxing: the compiler inserts Integer.valueOf(5)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "How can the behaviour of document elements in XML be defined?",
+   "options": [
+    "With the document object",
+    "By registering event handlers",
+    "With the element object",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "Scripts reach elements through the document and element objects and register event handlers on them."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "What is true about UML stereotypes?",
+   "options": [
+    "They extend the UML language",
+    "A stereotyped class must be abstract",
+    "They show that an element cannot be changed",
+    "UML profiles can be stereotyped for backward compatibility"
+   ],
+   "answer": 0,
+   "solution": [
+    "A stereotype such as «interface» adds a new kind of element to UML."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "oop",
+   "t": "java",
+   "q": "Which method of a Java applet is called first?",
+   "options": [
+    "start( )",
+    "run( )",
+    "init( )",
+    "begin( )"
+   ],
+   "answer": 2,
+   "solution": [
+    "The order is init(), start(), paint()."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "Which of these is NOT a source-code metric?",
+   "options": [
+    "Halstead metric",
+    "Function point metric",
+    "Complexity metric",
+    "Length metric"
+   ],
+   "answer": 1,
+   "solution": [
+    "Function points are counted from the requirements, before any code exists."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "FP = count total × (0.65 + 0.01 × ΣF<sub>i</sub>). How many value adjustment factors F<sub>i</sub> are there?",
+   "options": [
+    "12",
+    "14",
+    "16",
+    "18"
+   ],
+   "answer": 1,
+   "solution": [
+    "There are 14 questions, each answered from 0 to 5."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "se",
+   "t": "quality-management",
+   "q": "60 reusable components of 100 LOC each are planned. There is an 80 % risk that only 70 % of them can be used and the rest must be written. A line of code costs $14. What is the risk exposure?",
+   "options": [
+    "$25,200",
+    "$20,160",
+    "$17,640",
+    "$15,120"
+   ],
+   "answer": 1,
+   "solution": [
+    "Components to write: 30 % of 60 = 18.",
+    "Cost: 18 × 100 × 14 = $25,200.",
+    "Exposure = 0.8 × 25,200 = $20,160."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "se",
+   "t": "quality-management",
+   "q": "What is the highest possible value of reliability?",
+   "options": [
+    "100",
+    "10",
+    "1",
+    "0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Reliability is a probability (of running without failure for a given time), so it is at most 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "What does temporal cohesion mean?",
+   "options": [
+    "Coincidental cohesion",
+    "Cohesion between temporary variables",
+    "Cohesion between local variables",
+    "Cohesion with respect to time"
+   ],
+   "answer": 3,
+   "solution": [
+    "The parts of the module are together only because they run at the same time, for example at start-up."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "Which order lists storage devices by increasing access speed?",
+   "options": [
+    "Tape → magnetic disk → optical disk → electronic disk → main memory → cache → registers",
+    "Tape → magnetic disk → electronic disk → optical disk → main memory → cache → registers",
+    "Tape → electronic disk → magnetic disk → optical disk → main memory → cache → registers",
+    "Tape → optical disk → magnetic disk → electronic disk → main memory → cache → registers"
+   ],
+   "answer": 3,
+   "solution": [
+    "Tape is slowest, then optical disk, magnetic disk, electronic (solid-state) disk, main memory, cache, registers."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "os",
+   "t": "disk-scheduling",
+   "q": "A disk has 40 cylinders. While the head seeks to cylinder 11, requests arrive for 1, 36, 16, 34, 9 and 12. How many cylinders does the arm move with shortest seek first?",
+   "options": [
+    "111",
+    "112",
+    "60",
+    "61"
+   ],
+   "answer": 3,
+   "solution": [
+    "11 → 12 (1) → 9 (3) → 16 (7) → 1 (15) → 34 (33) → 36 (2).",
+    "Total 61."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "os",
+   "t": "bankers-algorithm",
+   "q": "A system has 13 tape drives. Maximum needs: P1 11, P2 5, P3 8. Now held: P1 6, P2 3, P3 2. Which sequence is safe?",
+   "options": [
+    "P2 P1 P3",
+    "P2 P3 P1",
+    "P1 P2 P3",
+    "P1 P3 P2"
+   ],
+   "answer": 0,
+   "solution": [
+    "Free: 13 − 11 = 2. Still needed: P1 5, P2 2, P3 6.",
+    "P2 finishes: 5 free. P1 finishes: 11 free. Then P3.",
+    "After P2, P3 needs 6 but only 5 are free, so P2 P3 P1 fails."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "os",
+   "t": "classic-sync-problems",
+   "q": "What is a monitor in interprocess communication?",
+   "options": [
+    "A higher-level synchronization primitive: procedures, variables and data structures grouped in a special package",
+    "A non-negative integer changed only by wait and signal",
+    "Two primitives, send and receive, which are system calls",
+    "System calls that block a process that may not enter the critical region"
+   ],
+   "answer": 0,
+   "solution": [
+    "The language makes sure that only one process at a time is active inside the monitor."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "What is distributed shared memory?",
+   "options": [
+    "A logical combination of the virtual memories of the nodes",
+    "A logical combination of the physical memories of the nodes",
+    "A logical combination of the secondary memories of the nodes",
+    "All of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "The physical memories of all nodes look like one shared address space."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "maths",
+   "t": "logic",
+   "q": "Which formula is equivalent to ¬(∀x) F(x)?",
+   "options": [
+    "∀x ¬F(x)",
+    "¬∃x F(x)",
+    "∃x ¬F(x)",
+    "∀x F(x)"
+   ],
+   "answer": 2,
+   "solution": [
+    "\"Not every x has F\" means \"some x does not have F\"."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "maths",
+   "t": "logic",
+   "q": "What does resolution give from the clauses A ∨ B, ¬A ∨ D and C ∨ ¬B?",
+   "options": [
+    "A ∨ B",
+    "C ∨ D",
+    "A ∨ C",
+    "A ∨ D"
+   ],
+   "answer": 1,
+   "solution": [
+    "A ∨ B with ¬A ∨ D gives B ∨ D.",
+    "B ∨ D with C ∨ ¬B gives C ∨ D."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Match the ways to represent knowledge.<table><tr><td>a. Script</td><td>i. Directed graph with labelled nodes</td></tr><tr><td>b. Conceptual dependency</td><td>ii. Record-like structure of slots and slot values</td></tr><tr><td>c. Frame</td><td>iii. Primitive concepts and rules for natural-language statements</td></tr><tr><td>d. Associative network</td><td>iv. Stereotyped sequence of events with actors, roles and props</td></tr></table>",
+   "options": [
+    "a-iv, b-ii, c-i, d-iii",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-ii, b-iii, c-iv, d-i",
+    "a-i, b-iii, c-iv, d-ii"
+   ],
+   "answer": 1,
+   "solution": [
+    "A script tells a typical story, a frame is a record with slots, an associative (semantic) network is a graph."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Match the parts of an expert system.<table><tr><td>a. I/O interface</td><td>i. Takes the user's queries and works out the answers</td></tr><tr><td>b. Explanation module</td><td>ii. Contains the facts and rules of the domain</td></tr><tr><td>c. Inference engine</td><td>iii. Lets the user follow the inference steps</td></tr><tr><td>d. Knowledge base</td><td>iv. Lets the user talk to the system in a natural way</td></tr></table>",
+   "options": [
+    "a-i, b-iii, c-iv, d-ii",
+    "a-iv, b-iii, c-i, d-ii",
+    "a-i, b-iii, c-ii, d-iv",
+    "a-iv, b-i, c-iii, d-ii"
+   ],
+   "answer": 1,
+   "solution": [
+    "The inference engine reasons with the facts and rules of the knowledge base; the explanation module shows how it got there."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "toc",
+   "t": "decidability",
+   "q": "How are the language families related? (DCF deterministic context-free, CF context-free, CS context-sensitive, REC recursive, RE recursively enumerable)",
+   "options": [
+    "CF ⊆ DCF ⊆ CS ⊆ RE ⊆ REC",
+    "CF ⊆ DCF ⊆ CS ⊆ REC ⊆ RE",
+    "DCF ⊆ CF ⊆ CS ⊆ RE ⊆ REC",
+    "DCF ⊆ CF ⊆ CS ⊆ REC ⊆ RE"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each family is contained in the next one: DCF ⊆ CF ⊆ CS ⊆ REC ⊆ RE."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "Match the grammars with the machines.<table><tr><td>a. Context-free</td><td>i. Linear bounded automaton</td></tr><tr><td>b. Regular</td><td>ii. Pushdown automaton</td></tr><tr><td>c. Context-sensitive</td><td>iii. Turing machine</td></tr><tr><td>d. Unrestricted</td><td>iv. Deterministic finite automaton</td></tr></table>",
+   "options": [
+    "a-ii, b-iv, c-iii, d-i",
+    "a-ii, b-iv, c-i, d-iii",
+    "a-iv, b-i, c-ii, d-iii",
+    "a-i, b-iv, c-iii, d-ii"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is the Chomsky hierarchy: DFA, PDA, LBA, Turing machine."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 63,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "The pumping lemma for a context-free language says: every long enough w (|w| ≥ m) can be written as uvxyz with …",
+   "options": [
+    "|vxy| ≤ m, and uv<sup>i</sup>xy<sup>i</sup>z ∈ L only for i = 0, 1, 2",
+    "|vxy| ≤ m, |vy| ≥ 1, and uv<sup>i</sup>xy<sup>i</sup>z ∈ L for all i ≥ 0",
+    "|vxy| ≥ m, |vy| ≤ 1, and uv<sup>i</sup>xy<sup>i</sup>z ∈ L for all i ≥ 0",
+    "|vxy| ≥ m, |vy| ≥ 1, and uv<sup>i</sup>xy<sup>i</sup>z ∈ L for all i ≥ 0"
+   ],
+   "answer": 1,
+   "solution": [
+    "The middle part is short (|vxy| ≤ m), at least one of v, y is not empty, and both can be repeated any number of times."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 64,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "Which of these masks can be used to compute the Laplacian of an image?<pre>S1 =  0  1  0      S2 =  1  1  1\n      1 -4  1            1 -8  1\n      0  1  0            1  1  1</pre>",
+   "options": [
+    "Only S1",
+    "Only S2",
+    "Both",
+    "Neither"
+   ],
+   "answer": 2,
+   "solution": [
+    "Both sum to zero. S1 uses the four neighbours, S2 also the diagonals."
+   ],
+   "check": "solved here (Gonzalez & Woods); the paper misprints one 1 of S1 as 0; key differs: the key follows the misprint"
+  },
+  {
+   "no": 65,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "An image has four grey levels with probabilities a, b, c, d. When is the first-order estimate of its entropy largest?",
+   "options": [
+    "a = 0, b = 0, c = 0, d = 1",
+    "a = b = 1/2, c = d = 0",
+    "a = b = c = 1/3, d = 0",
+    "a = b = c = d = 1/4"
+   ],
+   "answer": 3,
+   "solution": [
+    "Entropy is largest when all levels are equally likely: log<sub>2</sub> 4 = 2 bits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 66,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "What is the transfer function of a Butterworth lowpass filter of order n with cutoff distance D<sub>0</sub>?",
+   "options": [
+    "1 / (1 + [D(u,v)/D<sub>0</sub>]<sup>2n</sup>)",
+    "1 / (1 + [D(u,v)/D<sub>0</sub>]<sup>n</sup>)",
+    "1 / (1 + [D<sub>0</sub>/D(u,v)]<sup>2n</sup>)",
+    "1 / (1 + [D<sub>0</sub>/D(u,v)]<sup>n</sup>)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Far from the origin D/D<sub>0</sub> is large and H goes to 0 (lowpass). At D = D<sub>0</sub>, H = 0.5."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 68,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "What does degeneracy mean in a transportation problem?",
+   "options": [
+    "Total supply equals total demand",
+    "Total supply differs from total demand",
+    "The solution is not feasible",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "It means that fewer than m + n − 1 cells are occupied. It has nothing to do with supply = demand, and the solution is still feasible."
+   ],
+   "check": "solved here; key differs: a degenerate solution is feasible"
+  },
+  {
+   "no": 69,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "Five men can do five jobs in these times (hours). What is the smallest total time?<pre>    I  II III IV  V\nP   2   9  2   7  1\nQ   6   8  7   6  1\nR   4   6  5   3  1\nS   4   2  7   3  1\nT   5   3  9   5  1</pre>",
+   "options": [
+    "5",
+    "11",
+    "13",
+    "15"
+   ],
+   "answer": 2,
+   "solution": [
+    "One best assignment: P–III (2), Q–V (1), R–IV (3), S–I (4), T–II (3).",
+    "Total 13."
+   ],
+   "check": "all 120 assignments checked by script; agrees with the key"
+  },
+  {
+   "no": 70,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "About a perceptron:<br>I. A feature detector can be any function of the input parameters.<br>II. Learning only adjusts the weights to the output layer.",
+   "options": [
+    "Both are false",
+    "Only I is true",
+    "Only II is true",
+    "Both are true"
+   ],
+   "answer": 3,
+   "solution": [
+    "The feature detectors are fixed functions of the input. Only the weights from them to the output unit are learned."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 71,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "What is a point x of a fuzzy set A with μ<sub>A</sub>(x) = 0.5 called?",
+   "options": [
+    "Core",
+    "Support",
+    "Crossover point",
+    "α-cut"
+   ],
+   "answer": 2,
+   "solution": [
+    "Core: μ = 1. Support: μ &gt; 0. Crossover point: μ = 0.5."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 72,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "Match the learning modes with the information they get.<table><tr><td>a. Supervised</td><td>i. The desired responses, given by a teacher</td></tr><tr><td>b. Recording</td><td>ii. Design information for storing memories, known in advance</td></tr><tr><td>c. Reinforcement</td><td>iii. Only \"right\" or \"wrong\"</td></tr><tr><td>d. Unsupervised</td><td>iv. Nothing about the desired responses</td></tr></table>",
+   "options": [
+    "a-i, b-ii, c-iii, d-iv",
+    "a-i, b-iii, c-ii, d-iv",
+    "a-ii, b-iv, c-iii, d-i",
+    "a-ii, b-iii, c-iv, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "A teacher gives full answers, a critic only right or wrong, and unsupervised learning gets no answers at all."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 73,
+   "s": "os",
+   "t": "windows",
+   "q": "Which Windows version was the first of these with a built-in tool to shrink and extend partitions?",
+   "options": [
+    "Windows Vista",
+    "Windows 2000",
+    "Windows NT",
+    "Windows 98"
+   ],
+   "answer": 0,
+   "solution": [
+    "Disk Management can shrink and extend volumes since Windows Vista."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 74,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "What is a Trojan horse?",
+   "options": [
+    "A program with a legitimate function and a hidden harmful part",
+    "Code that attaches itself to other programs and spreads when they are copied",
+    "A program that spreads by itself through security holes in networks",
+    "All of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "It looks useful but hides harmful code. The second text describes a virus and the third a worm."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 75,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "Which of these is NOT an example of a distributed computing environment?",
+   "options": [
+    "Cloud computing",
+    "Parallel computing",
+    "Cluster computing",
+    "Peer-to-peer computing"
+   ],
+   "answer": 1,
+   "solution": [
+    "In parallel computing the processors usually sit in one machine and share memory. The others use separate computers on a network."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

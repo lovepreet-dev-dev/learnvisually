@@ -1,0 +1,1146 @@
+{
+ "group": "net",
+ "label": "UGC NET CS July 2016 Paper III",
+ "year": 2016,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper J-87-16-III, ugcnetonline.in; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "21": "textbook opinion",
+  "71": "textbook opinion",
+  "29": "no correct option (1.536 Mbps per second, not per minute)",
+  "38": "number of kinds of nested classes depends on the language",
+  "40": "wording leaves more than one reading",
+  "42": "wording leaves more than one reading",
+  "55": "the number of classes depends on the machine M, which is not given",
+  "65": "same question as June 2015 Paper III Q71 with other numbers",
+  "73": "needs the figure",
+  "74": "needs the figure"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Which of these is a sequential circuit?",
+   "options": [
+    "Multiplexer",
+    "Decoder",
+    "Counter",
+    "Full adder"
+   ],
+   "answer": 2,
+   "solution": [
+    "A counter remembers its state in flip-flops. The others have no memory."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "How many hardware interrupts does the 8085 have?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 3,
+   "solution": [
+    "TRAP, RST 7.5, RST 6.5, RST 5.5 and INTR."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "Which 8085 instruction computes HL = HL + DE?",
+   "options": [
+    "DAD D",
+    "DAD H",
+    "DAD B",
+    "DAD SP"
+   ],
+   "answer": 0,
+   "solution": [
+    "DAD rp adds a register pair to HL. D stands for the pair DE."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "Which register of an interrupt controller stores all interrupt requests?",
+   "options": [
+    "Interrupt mask register",
+    "Interrupt service register",
+    "Interrupt request register",
+    "Status register"
+   ],
+   "answer": 2,
+   "solution": [
+    "IRR = waiting requests, ISR = requests being served, IMR = masked lines."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which addressing mode is like register indirect, but adds an offset given in the instruction to the register's contents?",
+   "options": [
+    "Base indexed",
+    "Base indexed plus displacement",
+    "Indexed",
+    "Displacement"
+   ],
+   "answer": 3,
+   "solution": [
+    "Displacement mode: address = register + offset."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "coa",
+   "t": "cache-memory",
+   "q": "In which method is a word written to the cache and to main memory at the same time?",
+   "options": [
+    "Write through",
+    "Write back",
+    "Write protected",
+    "Direct mapping"
+   ],
+   "answer": 0,
+   "solution": [
+    "Write-through keeps both copies equal. Write-back updates memory only when the block leaves the cache."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "Which statement about object-oriented databases is FALSE?",
+   "options": [
+    "Their objects contain data and the methods that process the data",
+    "They store computational instructions in the same place as the data",
+    "They handle structured (analytical) data better than relational databases",
+    "They store more types of data than relational databases and access that data faster"
+   ],
+   "answer": 2,
+   "solution": [
+    "Structured, analytical data is the strength of relational databases. Object databases are good at complex objects."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "In a distributed database with location transparency, what must an SQL query still name?",
+   "options": [
+    "Inheritances",
+    "Fragments",
+    "Locations",
+    "Local formats"
+   ],
+   "answer": 1,
+   "solution": [
+    "Location transparency hides where the fragments are, but the user still names the fragments. Only fragmentation transparency hides them too."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "dbms",
+   "t": "relational-algebra",
+   "q": "R(A, B) and S(B, C). Which of these queries are always the same?<br>I. π<sub>A,B</sub>(R ⋈ S)<br>II. R ⋈ π<sub>B</sub>(S)<br>III. R ∩ (π<sub>A</sub>(R) × π<sub>B</sub>(S))<br>IV. π<sub>A,R.B</sub>(R × S)",
+   "options": [
+    "I, III and IV",
+    "II, III and IV",
+    "I, II and IV",
+    "I, II and III"
+   ],
+   "answer": 3,
+   "solution": [
+    "I, II and III all keep the tuples of R whose B value occurs in S (a semi-join).",
+    "IV gives all of R as soon as S is not empty."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "dbms",
+   "t": "lossless-dependency-preserving",
+   "q": "Which statement is true?<br>D<sub>1</sub>: Splitting R(A, B, C) into (A, B) and (A, C) is always lossless.<br>D<sub>2</sub>: R(A, B, C, D, E) with AD → B, C → DE, B → AE, AE → C, split into (A, B, D) and (A, C, D, E), is lossless.",
+   "options": [
+    "Both",
+    "Neither",
+    "Only D<sub>1</sub>",
+    "Only D<sub>2</sub>"
+   ],
+   "answer": 3,
+   "solution": [
+    "D<sub>1</sub> needs A → B or A → C, which is not given.",
+    "D<sub>2</sub>: the common part AD determines B, so it determines the whole first table: lossless."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "dbms",
+   "t": "sql-group-by-having",
+   "q": "How many rows do SQ1 (M) and SQ2 (N) return?<pre>R(A,B,C) = (1,2,3) (1,2,0) (1,3,1)\n           (6,2,3) (1,4,2) (3,1,4)\nS(B,C,D) = (2,3,7) (1,4,5) (1,2,3)\n           (2,3,4) (3,1,4)\n\nSQ1: SELECT R.B, AVG(S.B) FROM R, S\n     WHERE R.A = S.C AND S.D &lt; 7\n     GROUP BY R.B;\nSQ2: SELECT DISTINCT S.B, MIN(S.C) FROM S\n     GROUP BY S.B\n     HAVING COUNT(DISTINCT S.D) &gt; 1;</pre>",
+   "options": [
+    "M = 4, N = 2",
+    "M = 5, N = 3",
+    "M = 2, N = 2",
+    "M = 3, N = 3"
+   ],
+   "answer": 0,
+   "solution": [
+    "SQ1: A = 1 matches (3, 1, 4) and A = 3 matches (2, 3, 4), so the groups are B = 2, 3, 4 and 1: M = 4.",
+    "SQ2: S.B = 1 has D = 5, 3 and S.B = 2 has D = 7, 4: N = 2."
+   ],
+   "check": "evaluated by script; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "How does a semi-join work in a distributed database?",
+   "options": [
+    "Only the joining attributes are sent, then all rows are returned",
+    "All attributes are sent, then only the needed rows are returned",
+    "Only the joining attributes are sent, then only the needed rows are returned",
+    "All attributes are sent, then all rows are returned"
+   ],
+   "answer": 2,
+   "solution": [
+    "Only the join column travels to the other site. Only the rows that will match come back, which saves traffic."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "Bresenham's circle algorithm (centre (0, 0), start at the top) is at (x<sub>i</sub>, y<sub>i</sub>) with decision parameter p<sub>i</sub> ≥ 0. What comes next?",
+   "options": [
+    "(x<sub>i</sub> + 1, y<sub>i</sub>), p<sub>i</sub> + 4x<sub>i</sub> + 6",
+    "(x<sub>i</sub> + 1, y<sub>i</sub> − 1), p<sub>i</sub> + 4(x<sub>i</sub> − y<sub>i</sub>) + 10",
+    "(x<sub>i</sub>, y<sub>i</sub> − 1), p<sub>i</sub> + 4(x<sub>i</sub> − y<sub>i</sub>) + 6",
+    "(x<sub>i</sub> − 1, y<sub>i</sub>), p<sub>i</sub> + 4x<sub>i</sub> + 10"
+   ],
+   "answer": 1,
+   "solution": [
+    "p ≥ 0: the diagonal pixel is closer, so x grows and y shrinks by 1.",
+    "For p &lt; 0, y stays and p grows by 4x<sub>i</sub> + 6."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "The point P(5, 1) is rotated by 90° about the pivot (2, 2). Where does it go?",
+   "options": [
+    "(3, 5)",
+    "(5, 3)",
+    "(2, 4)",
+    "(1, 5)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Relative to the pivot: (3, −1). Rotated by 90°: (1, 3).",
+    "Add the pivot: (3, 5)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "A clipping window has the corners (−5, 1) and (3, 7). Which lines are candidates for clipping in the Cohen–Sutherland algorithm?<br>AB: (−6, 2) to (−1, 8)<br>CD: (−1, 5) to (4, 8)<br>EF: (−2, 3) to (1, 2)",
+   "options": [
+    "AB",
+    "CD",
+    "EF",
+    "AB and CD"
+   ],
+   "answer": 3,
+   "solution": [
+    "EF is completely inside (both codes 0000).",
+    "AB has the codes left and above, CD has inside and above-right. Their AND is 0000, so both must be clipped or tested further."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "A line joins a point in front of the viewer to a point behind the viewer. In perspective projection it becomes a broken line of infinite extent. What is this called?",
+   "options": [
+    "View confusion",
+    "Vanishing point",
+    "Topological distortion",
+    "Perspective foreshortening"
+   ],
+   "answer": 2,
+   "solution": [
+    "Topological distortion: the plane through the viewer parallel to the view plane is projected to infinity."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "What does a shear in y-direction relative to x = x<sub>ref</sub> do to the point (x, y)?",
+   "options": [
+    "x' = x + Sh<sub>x</sub>(y − y<sub>ref</sub>), y' = y",
+    "x' = x, y' = y·Sh<sub>x</sub>",
+    "x' = x, y' = Sh<sub>y</sub>(x − x<sub>ref</sub>) + y",
+    "x' = Sh<sub>y</sub>·y, y' = y(x − x<sub>ref</sub>)"
+   ],
+   "answer": 2,
+   "solution": [
+    "x stays, y moves in proportion to the distance from the reference line x = x<sub>ref</sub>."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Which statements about curves are correct?<br>I. Hermite curves use interpolation.<br>II. Bezier curves use approximation.<br>III. A Bezier curve lies inside the convex hull of its control points.<br>IV. The degree of a Bezier curve does not depend on the number of control points.",
+   "options": [
+    "I, II and IV",
+    "II and III",
+    "I and II",
+    "I, II and III"
+   ],
+   "answer": 3,
+   "solution": [
+    "IV is false: n + 1 control points give degree n."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "oop",
+   "t": "oop-concepts",
+   "q": "Which statements about abstract data types (ADTs) are true?<br>(A) The language needs a syntactic unit that encapsulates the type definition.<br>(B) It needs some primitive operations built into the language processor.<br>(C) C++, Ada, Java 5.0 and C# 2005 support parameterized ADTs.",
+   "options": [
+    "None",
+    "(A) and (B)",
+    "Only (A)",
+    "(A), (B) and (C)"
+   ],
+   "answer": 3,
+   "solution": [
+    "A class is the syntactic unit; assignment and comparison are built in; templates and generics give parameters."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "Match the kinds of variables.<table><tr><td>a. Static</td><td>i. Local variables in Pascal</td></tr><tr><td>b. Stack-dynamic</td><td>ii. All variables in APL</td></tr><tr><td>c. Explicit heap-dynamic</td><td>iii. Fortran 77 variables</td></tr><tr><td>d. Implicit heap-dynamic</td><td>iv. All objects in Java</td></tr></table>",
+   "options": [
+    "a-i, b-iii, c-iv, d-ii",
+    "a-iv, b-i, c-iii, d-ii",
+    "a-iii, b-i, c-iv, d-ii",
+    "a-ii, b-i, c-iii, d-iv"
+   ],
+   "answer": 2,
+   "solution": [
+    "Fortran 77 fixed all addresses before the run. Locals live on the stack. Java objects are made with new. APL variables get storage by assignment."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "S<sub>1</sub> ⊖ S<sub>2</sub> is the symmetric difference, and nor(L<sub>1</sub>, L<sub>2</sub>) = {w : w ∉ L<sub>1</sub> and w ∉ L<sub>2</sub>}. What is true for regular languages?",
+   "options": [
+    "Closed under symmetric difference, not under nor",
+    "Closed under nor, not under symmetric difference",
+    "Closed under both",
+    "Closed under neither"
+   ],
+   "answer": 2,
+   "solution": [
+    "Both can be written with union, intersection and complement, and regular languages are closed under these."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "Which regular expression describes the complement of L = {a<sup>n</sup>b<sup>m</sup> : n ≥ 4, m ≤ 3}?",
+   "options": [
+    "(λ + a + aa + aaa)b* + a*bbbb* + (a + b)*ba(a + b)*",
+    "(λ + a + aa + aaa)b* + a*bbbbb* + (a + b)*ab(a + b)*",
+    "(λ + a + aa + aaa) + a*bbbbb* + (a + b)*ab(a + b)*",
+    "(λ + a + aa + aaa)b* + a*bbbbb* + (a + b)*ba(a + b)*"
+   ],
+   "answer": 3,
+   "solution": [
+    "Fewer than four a's: (λ + a + aa + aaa)b*.",
+    "More than three b's: a*bbbbb*.",
+    "A b before an a: (a + b)*ba(a + b)*."
+   ],
+   "check": "compared on all strings up to length 10; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "L<sub>1</sub> = {0<sup>i</sup>1<sup>j</sup> : gcd(i, j) = 1}, and L<sub>2</sub> is any subset of 0*. What is correct?",
+   "options": [
+    "L<sub>1</sub> is regular, L<sub>2</sub>* is not",
+    "L<sub>1</sub> is not regular, L<sub>2</sub>* is",
+    "Both are regular",
+    "Neither is regular"
+   ],
+   "answer": 1,
+   "solution": [
+    "A finite automaton cannot check gcd(i, j) = 1.",
+    "L<sub>2</sub>* is regular for every L<sub>2</sub> ⊆ 0*: from some length on, it contains exactly the multiples of a gcd."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A TDM link sends 4000 frames per second. What is the transmission rate of one circuit with 8-bit slots?",
+   "options": [
+    "64 kbps",
+    "32 Mbps",
+    "32 kbps",
+    "64 Mbps"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each circuit has one slot per frame: 4000 × 8 = 32 kbps."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "(A) FDM can be used when the bandwidth of the link is greater than the sum of the signals' bandwidths.<br>(B) WDM is an analog technique that combines optical signals.<br>(C) WDM is a digital technique.<br>(D) TDM is a digital technique.<br>Which are true?",
+   "options": [
+    "All",
+    "None",
+    "Only (C)",
+    "(A), (B) and (D)"
+   ],
+   "answer": 3,
+   "solution": [
+    "FDM and WDM are analog; TDM is digital."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "A pure ALOHA network sends 200-bit frames over a shared 200 kbps channel. All stations together produce 500 frames per second. What is the throughput S?",
+   "options": [
+    "0.384",
+    "0.184",
+    "0.286",
+    "0.586"
+   ],
+   "answer": 1,
+   "solution": [
+    "Frame time = 200/200,000 = 1 ms, so G = 0.5.",
+    "S = G·e<sup>−2G</sup> = 0.5·e<sup>−1</sup> = 0.184."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Match the terms.<table><tr><td>a. Line coding</td><td>i. Changes an analog signal into digital data</td></tr><tr><td>b. Block coding</td><td>ii. Gives synchronization without more bits</td></tr><tr><td>c. Scrambling</td><td>iii. Changes digital data into a digital signal</td></tr><tr><td>d. Pulse code modulation</td><td>iv. Adds redundancy for synchronization and error detection</td></tr></table>",
+   "options": [
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iii, b-iv, c-ii, d-i",
+    "a-i, b-iii, c-ii, d-iv",
+    "a-ii, b-i, c-iv, d-iii"
+   ],
+   "answer": 1,
+   "solution": [
+    "Manchester is a line code, 4B/5B a block code, HDB3 a scrambling method; PCM samples and quantizes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "network-security",
+   "q": "EXTRANET is encrypted with a transposition cipher in blocks of 5; Z fills the last block. The cipher text takes the plain-text letters 3, 5, 2, 1, 4 of each block. What is the result?",
+   "options": [
+    "TAXERTZENZ",
+    "EXTRANETZZ",
+    "EZXZTRZANZET",
+    "EXTZRANZETZ"
+   ],
+   "answer": 0,
+   "solution": [
+    "EXTRA → T A X E R.",
+    "NETZZ → T Z E N Z."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "ds",
+   "t": "binary-tree-formulas",
+   "q": "How many different binary trees (shapes) with 6 nodes exist?",
+   "options": [
+    "6",
+    "42",
+    "132",
+    "256"
+   ],
+   "answer": 2,
+   "solution": [
+    "Catalan number: C(12, 6)/7 = 924/7 = 132."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "An inversion is a pair i &lt; j with A[i] &gt; A[j]. What is the expected number of inversions in a random permutation of n elements?",
+   "options": [
+    "n(n − 1)/2",
+    "n(n − 1)/4",
+    "n(n + 1)/4",
+    "2n[log n]"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each of the n(n − 1)/2 pairs is inverted with probability 1/2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "ds",
+   "t": "heaps-priority-queues",
+   "q": "Which array is a binary max-heap?",
+   "options": [
+    "[26, 13, 17, 14, 11, 9, 15]",
+    "[26, 15, 14, 17, 11, 9, 13]",
+    "[26, 15, 17, 14, 11, 9, 13]",
+    "[26, 15, 13, 14, 11, 9, 17]"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every parent must be at least as large as its children. In the third one: 26 ≥ 15, 17; 15 ≥ 14, 11; 17 ≥ 9, 13.",
+    "The others have 13 &lt; 14, 15 &lt; 17 or 13 &lt; 17."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "algo",
+   "t": "growth-rate-ranking",
+   "q": "Match the problems with their running times.<table><tr><td>a. Huffman codes</td><td>i. O(n²)</td></tr><tr><td>b. Optimal polygon triangulation</td><td>ii. Θ(n³)</td></tr><tr><td>c. Activity selection (sorted input)</td><td>iii. O(n log n)</td></tr><tr><td>d. Quicksort (worst case)</td><td>iv. Θ(n)</td></tr></table>",
+   "options": [
+    "a-i, b-ii, c-iv, d-iii",
+    "a-i, b-iv, c-ii, d-iii",
+    "a-iii, b-ii, c-iv, d-i",
+    "a-iii, b-iv, c-ii, d-i"
+   ],
+   "answer": 2,
+   "solution": [
+    "Huffman uses a heap, triangulation is a table like the matrix chain, activity selection scans once."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "ds",
+   "t": "bst-operations",
+   "q": "A binary search tree holds numbers from 1 to 1000 and we search for 364. Which sequence of visited nodes is impossible?",
+   "options": [
+    "925, 221, 912, 245, 899, 259, 363, 364",
+    "3, 400, 388, 220, 267, 383, 382, 279, 364",
+    "926, 203, 912, 241, 913, 246, 364",
+    "3, 253, 402, 399, 331, 345, 398, 364"
+   ],
+   "answer": 2,
+   "solution": [
+    "In the third sequence we go left at 912, so everything later must be below 912. But 913 follows."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "A triangulation of a convex polygon with n vertices has ____ chords and ____ triangles.",
+   "options": [
+    "n − 2 and n − 1",
+    "n − 3 and n − 2",
+    "n − 1 and n",
+    "n − 2 and n − 2"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each chord cuts off one more triangle. Example n = 4: one chord, two triangles."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "oop",
+   "t": "cpp",
+   "q": "What is the implicit return type of a class constructor?",
+   "options": [
+    "Not the class type",
+    "The class type itself",
+    "A destructor of the class type",
+    "A destructor not of the class type"
+   ],
+   "answer": 1,
+   "solution": [
+    "A constructor has no declared return type; it makes an object of the class itself."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "oop",
+   "t": "oop-concepts",
+   "q": "Which statement about aggregation is correct?",
+   "options": [
+    "A strong association with full ownership",
+    "A strong association with partial ownership",
+    "A weak association with partial ownership",
+    "A weak association with full ownership"
+   ],
+   "answer": 2,
+   "solution": [
+    "The whole has the parts, but the parts can live without it (department – teacher). Composition is the strong form with full ownership."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "Which statement is NOT correct?",
+   "options": [
+    "HTML is not a screen-precise formatting language",
+    "HTML does not specify any logic",
+    "DHTML is used for highly interactive pages",
+    "HTML is a programming language"
+   ],
+   "answer": 3,
+   "solution": [
+    "HTML is a markup language: it describes the structure of a page and has no logic."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "quality-management",
+   "q": "A server crashes once in 30 days on average, and it takes 12 hours to bring it back. What is its availability?",
+   "options": [
+    "96.3 %",
+    "97.3 %",
+    "98.3 %",
+    "99.3 %"
+   ],
+   "answer": 2,
+   "solution": [
+    "MTBF / (MTBF + MTTR) = 720 / 732 ≈ 98.3 %."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Match the kinds of maintenance.<table><tr><td>a. Corrective</td><td>i. Reduces complexity to make the program easier to understand and maintain</td></tr><tr><td>b. Adaptive</td><td>ii. Fixes errors seen in use</td></tr><tr><td>c. Perfective</td><td>iii. Fits the software to a new environment</td></tr><tr><td>d. Preventive</td><td>iv. Fits the software to changing user requirements</td></tr></table>",
+   "options": [
+    "a-ii, b-iv, c-iii, d-i",
+    "a-ii, b-iii, c-iv, d-i",
+    "a-iii, b-ii, c-iv, d-i",
+    "a-i, b-iv, c-ii, d-iii"
+   ],
+   "answer": 1,
+   "solution": [
+    "Corrective = bugs, adaptive = new platform, perfective = new wishes, preventive = tidy up before trouble."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "Match the design concepts.<table><tr><td>a. Coupling</td><td>i. Easy to inspect the design and see its purpose</td></tr><tr><td>b. Cohesion</td><td>ii. Easy to add functions without a new design</td></tr><tr><td>c. Scalable</td><td>iii. The code has a single goal</td></tr><tr><td>d. Readable</td><td>iv. A module relies on other modules</td></tr></table>",
+   "options": [
+    "a-ii, b-i, c-iv, d-iii",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iv, b-i, c-iii, d-ii"
+   ],
+   "answer": 2,
+   "solution": [
+    "Low coupling and high cohesion are the goals of a good design."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Software safety is a quality assurance activity that looks for hazards that …",
+   "options": [
+    "affect the reliability of one component",
+    "may cause the entire system to fail",
+    "come from user input errors",
+    "prevent profitable marketing"
+   ],
+   "answer": 1,
+   "solution": [
+    "Safety asks what can make the whole system fail and hurt people or property."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Which order shows the five levels of the Capability Maturity Model from lowest to highest?",
+   "options": [
+    "Initial, Defined, Repeatable, Managed, Optimized.",
+    "Initial, Repeatable, Defined, Managed, Optimized.",
+    "Initial, Defined, Managed, Repeatable, Optimized.",
+    "Initial, Repeatable, Managed, Defined, Optimized."
+   ],
+   "answer": 1,
+   "solution": [
+    "Initial, Repeatable, Defined, Managed, Optimizing."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "A system has 500 function points and is written in Java (50 LOC per function point). Effort E = a(KLOC)<sup>b</sup> with a = 2.5 and b = 1.0. What is E?",
+   "options": [
+    "25 person months",
+    "75 person months",
+    "62.5 person months",
+    "72.5 person months"
+   ],
+   "answer": 2,
+   "solution": [
+    "500 × 50 = 25,000 LOC = 25 KLOC.",
+    "E = 2.5 × 25 = 62.5 person-months."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "os",
+   "t": "fork-ipc",
+   "q": "What is a Unix process called that has finished but whose exit status was not yet collected?",
+   "options": [
+    "Sleeping processes",
+    "Stopped processes",
+    "Zombie processes",
+    "Orphan processes"
+   ],
+   "answer": 2,
+   "solution": [
+    "A zombie keeps only its entry in the process table until the parent calls wait()."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "os",
+   "t": "fork-ipc",
+   "q": "After fork(), which state do parent and child share?",
+   "options": [
+    "Heap",
+    "Stack",
+    "Shared memory segments",
+    "Both Heap and Stack"
+   ],
+   "answer": 2,
+   "solution": [
+    "The child gets copies of heap and stack. Only shared memory segments (and open files) are really shared."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "os",
+   "t": "file-systems",
+   "q": "Which statement about the Unix file system is NOT correct?",
+   "options": [
+    "The super block has the number of i-nodes, the number of disk blocks and the start of the free list",
+    "An i-node has accounting information and finds all blocks of the file",
+    "Every i-node is 256 bytes long",
+    "Files and directories are stored in data blocks"
+   ],
+   "answer": 2,
+   "solution": [
+    "The size of an i-node depends on the file system: 64 bytes in classic Unix, 128 or 256 in ext file systems."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which statement about Unix signals is NOT correct?",
+   "options": [
+    "INT is sent when the user types the interrupt key and asks to stop the current operation",
+    "TERM asks a process to clean up and exit",
+    "QUIT is like TERM but makes a core dump by default",
+    "KILL can be blocked"
+   ],
+   "answer": 3,
+   "solution": [
+    "KILL (and STOP) can be neither blocked nor caught."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "256 CPUs form a 16 × 16 grid. How many hops can a message need in the worst case?",
+   "options": [
+    "16",
+    "15",
+    "32",
+    "30"
+   ],
+   "answer": 3,
+   "solution": [
+    "From corner to corner: 15 steps across and 15 down = 30."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "A null RPC takes 1.0 ms; every 1K of data adds 1.5 ms. How long does it take to read 32K with 32 RPCs of 1K each?",
+   "options": [
+    "49 ms",
+    "80 ms",
+    "48 ms",
+    "100 ms"
+   ],
+   "answer": 1,
+   "solution": [
+    "32 × (1.0 + 1.5) = 80 ms.",
+    "One RPC with 32K would take only 49 ms."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "L = {0<sup>n</sup>1<sup>n</sup> : n ≥ 0}. What is true for its complement and for L<sup>k</sup> (k ≥ 1)?",
+   "options": [
+    "The complement is context-free, L<sup>k</sup> is not",
+    "The complement is not context-free, L<sup>k</sup> is not",
+    "Both are context-free",
+    "Neither is context-free"
+   ],
+   "answer": 2,
+   "solution": [
+    "L is deterministic context-free, so its complement is context-free.",
+    "Context-free languages are closed under concatenation, so L<sup>k</sup> is too."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "toc",
+   "t": "decidability",
+   "q": "A Turing machine has the start state q<sub>0</sub>, the final state q<sub>3</sub> and these moves. Which language does it accept?<pre>δ(q0, a) = (q1, a, R)\nδ(q1, b) = (q2, b, R)\nδ(q2, a) = (q2, a, R)\nδ(q2, b) = (q3, b, R)</pre>",
+   "options": [
+    "aa*b",
+    "abab",
+    "aba*b",
+    "aba*"
+   ],
+   "answer": 2,
+   "solution": [
+    "One a, one b, any number of a's, one b: aba*b."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which expression does NOT define the capacity of a discrete memoryless channel? (All maxima are over p(x).)",
+   "options": [
+    "max I(X; Y)",
+    "max [H(Y) − H(Y|X)]",
+    "max [H(X) − H(X|Y)]",
+    "max H(X|Y)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The capacity is the largest mutual information I(X; Y) = H(Y) − H(Y|X) = H(X) − H(X|Y). H(X|Y) alone is what is lost."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "A source has the symbols A, B, C, D with probabilities 1/2, 1/4, 1/8, 1/8. What is the average length of its Huffman code?",
+   "options": [
+    "2 bits",
+    "1.75 bits",
+    "1.50 bits",
+    "1.25 bits"
+   ],
+   "answer": 1,
+   "solution": [
+    "Code lengths 1, 2, 3, 3: 0.5 + 0.5 + 0.375 + 0.375 = 1.75 bits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "What represents the boundary of an image object?",
+   "options": [
+    "Quad Tree",
+    "Projections",
+    "Run length coding",
+    "Chain codes"
+   ],
+   "answer": 3,
+   "solution": [
+    "A chain code lists the directions of the steps along the boundary."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "or",
+   "t": "linear-programming",
+   "q": "The feasible region of a linear programming problem (if it is not empty) always has which geometric property?",
+   "options": [
+    "concavity",
+    "convexity",
+    "quadratic",
+    "polyhedron"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is an intersection of half-planes, so it is convex: the line between two feasible points stays inside."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "or",
+   "t": "linear-programming",
+   "q": "Which statements about the revised simplex method are correct?<br>(a) It needs fewer computations than the simplex method.<br>(b) It automatically produces the inverse of the current basis matrix.<br>(c) Its tables have fewer entries.",
+   "options": [
+    "(a) and (b)",
+    "(a) and (c)",
+    "(b) and (c)",
+    "(a), (b) and (c)"
+   ],
+   "answer": 3,
+   "solution": [
+    "It keeps only the basis inverse and the basic solution and computes other columns when needed."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 63,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "A transportation problem and a solution (amounts in brackets) are given. What kind of solution is it?<pre>          A        B        C      Supply\nI       50 (1)   30       220        1\nII      90 (3)   45 (0)   170        3\nIII    250      200 (2)    50 (2)    4\nDemand    4        2        2</pre>",
+   "options": [
+    "Infeasible",
+    "Optimal",
+    "Not optimal",
+    "Unbounded"
+   ],
+   "answer": 1,
+   "solution": [
+    "Supplies and demands are met, and the cost is 50 + 270 + 400 + 100 = 820.",
+    "The minimum over all solutions is also 820."
+   ],
+   "check": "minimum computed by script; agrees with the key"
+  },
+  {
+   "no": 64,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "What is the max–min composition T = R ∘ S?<pre>R =  0.7  0.5     S =  0.9  0.6  0.2\n     0.8  0.4          0.1  0.7  0.5</pre>",
+   "options": [
+    "Rows 0.5 0.7 0.5 and 0.8 0.8 0.8",
+    "Rows 0.5 0.7 0.5 and 0.9 0.6 0.5",
+    "Rows 0.7 0.6 0.5 and 0.8 0.6 0.4",
+    "Rows 0.7 0.6 0.5 and 0.8 0.8 0.8"
+   ],
+   "answer": 2,
+   "solution": [
+    "t<sub>11</sub> = max(min(0.7, 0.9), min(0.5, 0.1)) = 0.7.",
+    "First row: 0.7, 0.6, 0.5.",
+    "Second row: 0.8, max(0.6, 0.4) = 0.6, max(0.2, 0.4) = 0.4."
+   ],
+   "check": "solved here; key differs: the quiz orders the options differently"
+  },
+  {
+   "no": 66,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "A perceptron has the weights W<sub>1</sub> = −3.9, W<sub>2</sub> = 1.1 and the threshold T = 0.3. What is its output for x<sub>1</sub> = 1.3, x<sub>2</sub> = 2.2?",
+   "options": [
+    "−2.65",
+    "−2.30",
+    "0",
+    "1"
+   ],
+   "answer": 2,
+   "solution": [
+    "−3.9 × 1.3 + 1.1 × 2.2 = −2.65.",
+    "This is below 0.3, so the output is 0."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 67,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What does this Unix command do?<pre>wc -l &lt;a &gt;b &amp;</pre>",
+   "options": [
+    "Counts the lines of a, writes the result to b, in the foreground",
+    "Counts the lines of a, writes the result to b, in the background",
+    "Counts the errors of process a and gives them to process b",
+    "Copies some lines from a to b"
+   ],
+   "answer": 1,
+   "solution": [
+    "&lt;a reads from a, &gt;b writes to b, and &amp; runs the command in the background."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 68,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which statement about the Unix cron daemon is NOT correct?",
+   "options": [
+    "It runs commands on a fixed schedule",
+    "It starts at boot and runs as long as the system is up",
+    "It reads files with command lines and the times to run them",
+    "The crontabs of individual users are not stored"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each user's crontab is stored (for example under /var/spool/cron) and read by the daemon."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 69,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which statements about Unix permission bits are correct?<br>I. Mode 641: the owner can read and write, the group can read, all others can only execute.<br>II. Mode 100: the owner can execute the file, everybody else has no access.",
+   "options": [
+    "Only I",
+    "Only II",
+    "Both",
+    "Neither"
+   ],
+   "answer": 2,
+   "solution": [
+    "6 = rw-, 4 = r--, 1 = --x."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 70,
+   "s": "maths",
+   "t": "logic",
+   "q": "What is the negation of \"either −2 ≤ x ≤ −1 or 1 ≤ x ≤ 2\"?",
+   "options": [
+    "x &lt; −2 or 2 &lt; x or −1 &lt; x &lt; 1",
+    "x &lt; −2 or 2 &lt; x",
+    "−1 &lt; x &lt; 1",
+    "x ≤ −2 or 2 &lt; x or −1 &lt; x &lt; 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "x must lie outside both intervals: left of −2, between −1 and 1, or right of 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 72,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "How does randomized hill climbing choose its next move?",
+   "options": [
+    "A random move from the move set, always accepted",
+    "A random state of the whole space, always accepted",
+    "A random move from the move set, accepted only if it improves the evaluation",
+    "A random state of the whole space, accepted only if it improves the evaluation"
+   ],
+   "answer": 2,
+   "solution": [
+    "It tries a random neighbour and goes there only if that is an improvement."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 75,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which program part derives new knowledge from existing knowledge?",
+   "options": [
+    "Data dictionary",
+    "Reference mechanism",
+    "Inference engine",
+    "Control strategy"
+   ],
+   "answer": 2,
+   "solution": [
+    "The inference engine applies the rules to the facts."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

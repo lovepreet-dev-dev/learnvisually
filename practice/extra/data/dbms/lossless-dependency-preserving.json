@@ -49,5 +49,108 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2012-06-p3 Q18"
+},
+{
+"id": "net-2015-06-p3-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2015 Paper III",
+"year": 2015,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"marks": 2,
+"neg": 0,
+"q": "When is the split of R into R<sub>1</sub> and R<sub>2</sub> lossless?<br>(a) R<sub>1</sub> ∩ R<sub>2</sub> → (R<sub>1</sub> − R<sub>2</sub>)<br>(b) R<sub>1</sub> → R<sub>2</sub><br>(c) R<sub>1</sub> ∩ R<sub>2</sub> → (R<sub>2</sub> − R<sub>1</sub>)<br>(d) R<sub>2</sub> → R<sub>1</sub> ∩ R<sub>2</sub>",
+"type": "MCQ",
+"options": [
+"(a) or (b) holds",
+"(a) or (d) holds",
+"(a) or (c) holds",
+"(b) or (c) holds"
+],
+"answer": 2,
+"solution": [
+"The common attributes must determine one of the two sides, so (a) or (c) is the condition."
+],
+"verified": "solved here; the paper writes \"and\" where the theorem says \"or\"",
+"src": "paper:net-2015-06-p3 Q11"
+},
+{
+"id": "net-2016-07-p3-10",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS July 2016 Paper III",
+"year": 2016,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"marks": 2,
+"neg": 0,
+"q": "Which statement is true?<br>D<sub>1</sub>: Splitting R(A, B, C) into (A, B) and (A, C) is always lossless.<br>D<sub>2</sub>: R(A, B, C, D, E) with AD → B, C → DE, B → AE, AE → C, split into (A, B, D) and (A, C, D, E), is lossless.",
+"type": "MCQ",
+"options": [
+"Both",
+"Neither",
+"Only D<sub>1</sub>",
+"Only D<sub>2</sub>"
+],
+"answer": 3,
+"solution": [
+"D<sub>1</sub> needs A → B or A → C, which is not given.",
+"D<sub>2</sub>: the common part AD determines B, so it determines the whole first table: lossless."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-07-p3 Q10"
+},
+{
+"id": "net-2016-08-p3-10",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS August 2016 Paper III",
+"year": 2016,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"marks": 2,
+"neg": 0,
+"q": "R(A, B, C) has the FDs A → B and C → AB.<br>I. The split into (C, A) and (A, B) is lossless.<br>II. The split into (A, B) and (B, C) is lossy.<br>Which are true?",
+"type": "MCQ",
+"options": [
+"Only I",
+"Only II",
+"Both",
+"Neither"
+],
+"answer": 2,
+"solution": [
+"I: the common attribute A determines (A, B): lossless.",
+"II: the common attribute B determines nothing: lossy."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2016-08-p3 Q10"
+},
+{
+"id": "net-2017-01-p2-19",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2017 Paper II",
+"year": 2017,
+"subject": "dbms",
+"topic": "lossless-dependency-preserving",
+"marks": 2,
+"neg": 0,
+"q": "R(M, N, P, Q) has the FDs M → N and P → Q and is split into R<sub>1</sub>(M, N) and R<sub>2</sub>(P, Q). The decomposition is …",
+"type": "MCQ",
+"options": [
+"dependency preserving but not lossless",
+"dependency preserving and lossless",
+"lossless but not dependency preserving",
+"neither"
+],
+"answer": 0,
+"solution": [
+"Each FD lives inside one table, so dependencies are preserved.",
+"The tables have no common attribute, so the join is a cross product: not lossless."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2017-01-p2 Q19"
 }
 ]

@@ -1,0 +1,776 @@
+{
+ "group": "net",
+ "label": "UGC NET CS July 2016 Paper II",
+ "year": 2016,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper J-87-16-II, ugcnetonline.in; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "5": "needs the figure",
+  "21": "needs the figure",
+  "28": "no option names the internet layer",
+  "44": "same question as December 2014 Paper II Q45",
+  "46": "the described attack changes the data, which is no replay attack",
+  "50": "textbook opinion"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many equivalence relations with exactly three classes exist on a set of five elements?",
+   "options": [
+    "10",
+    "15",
+    "25",
+    "30"
+   ],
+   "answer": 2,
+   "solution": [
+    "Split 5 elements into 3 groups: sizes 3+1+1 → 10 ways, sizes 2+2+1 → 15 ways.",
+    "Total 25 (Stirling number S(5, 3))."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "How many different spanning trees do the complete graph K<sub>4</sub> and the bipartite graph K<sub>2,2</sub> have?",
+   "options": [
+    "14 and 14",
+    "16 and 14",
+    "16 and 4",
+    "14 and 4"
+   ],
+   "answer": 2,
+   "solution": [
+    "Cayley: K<sub>n</sub> has n<sup>n−2</sup> = 4² = 16.",
+    "K<sub>2,2</sub> is a cycle of 4 edges: remove any one of them → 4."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "R<sub>1</sub> and R<sub>2</sub> are reflexive relations on a set A. Which statement is correct?",
+   "options": [
+    "R<sub>1</sub> ∩ R<sub>2</sub> is reflexive, R<sub>1</sub> ∪ R<sub>2</sub> is irreflexive",
+    "R<sub>1</sub> ∩ R<sub>2</sub> is irreflexive, R<sub>1</sub> ∪ R<sub>2</sub> is reflexive",
+    "Both are reflexive",
+    "Both are irreflexive"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every pair (a, a) is in both relations, so it is in the intersection and in the union."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "maths",
+   "t": "probability",
+   "q": "A box has three cards: one black on both sides, one red on both sides, one black and red. A card is picked at random and one side is seen. What is the probability that the other side has the same colour?",
+   "options": [
+    "3/4",
+    "2/3",
+    "1/2",
+    "1/3"
+   ],
+   "answer": 1,
+   "solution": [
+    "Two of the three cards have equal sides, and every card is equally likely: 2/3.",
+    "The seen colour does not change this, because both colours play the same role."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "Which XOR expression is INCORRECT?",
+   "options": [
+    "1 ⊕ 0 = 1",
+    "1 ⊕ 1 ⊕ 1 = 1",
+    "1 ⊕ 1 ⊕ 0 = 1",
+    "1 ⊕ 1 = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "XOR of several bits is 1 when the number of 1s is odd. 1 ⊕ 1 ⊕ 0 has two 1s, so it is 0."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "dl",
+   "t": "computer-arithmetic-floating-point",
+   "q": "How many bits does an IEEE-754 double-precision number have?",
+   "options": [
+    "16",
+    "32",
+    "48",
+    "64"
+   ],
+   "answer": 3,
+   "solution": [
+    "1 sign bit + 11 exponent bits + 52 fraction bits = 64."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "What is the simplest expression for this function?<pre>x y z | F\n0 0 0 | 0\n0 0 1 | 1\n0 1 0 | 0\n0 1 1 | 1\n1 0 0 | 1\n1 0 1 | 0\n1 1 0 | 1\n1 1 1 | 0</pre>",
+   "options": [
+    "F = yz' + y'z",
+    "F = xy' + x'y",
+    "F = x'z + xz'",
+    "F = x'z + xz' + xyz"
+   ],
+   "answer": 2,
+   "solution": [
+    "F does not depend on y. It is 1 exactly when x and z differ: x'z + xz'."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "Simplify (AB' + AB'C + AC)(A'C' + B').",
+   "options": [
+    "AB'",
+    "AB'C",
+    "A'B",
+    "ABC"
+   ],
+   "answer": 0,
+   "solution": [
+    "AB' + AB'C = AB', so the first bracket is AB' + AC.",
+    "Times A'C' gives 0, times B' gives AB' + AB'C = AB'."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "dl",
+   "t": "circuits",
+   "q": "J and K of a positive-edge-triggered JK flip-flop are both 1. What does the output do at the rising edge?",
+   "options": [
+    "No change",
+    "Set",
+    "Reset",
+    "Toggle"
+   ],
+   "answer": 3,
+   "solution": [
+    "J = K = 1 means toggle: Q changes to its complement."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "In C, i = 0, j = 1, k = −1, x = 0.5 and y = 0.0. What is the value of this expression?<pre>x * y &lt; i + j || k</pre>",
+   "options": [
+    "-1",
+    "0",
+    "1",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "* and + come first: 0.0 &lt; 1 is true (1). 1 || k is 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C declaration mean?<pre>int (*f())[];</pre>",
+   "options": [
+    "A function that returns a pointer to an array of integers",
+    "A function that returns an array of pointers to integers",
+    "An array of functions that return pointers to integers",
+    "An illegal statement"
+   ],
+   "answer": 0,
+   "solution": [
+    "() binds first: f is a function. It returns a pointer (*) to an array [] of int."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "oop",
+   "t": "cpp",
+   "q": "A C++ class grants friend status to another class. What is correct?",
+   "options": [
+    "Members of the granting class can access the members of the friend class",
+    "All member functions of the friend class have full access to the members of the granting class",
+    "Friendship works in both directions",
+    "There is no such concept"
+   ],
+   "answer": 1,
+   "solution": [
+    "Friendship goes one way: the friend's member functions may use everything in the class that granted it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "oop",
+   "t": "java",
+   "q": "A method in a subclass has the same name and the same type signature as a method in the superclass. The subclass method ____ the superclass method.",
+   "options": [
+    "Overloads",
+    "Friendships",
+    "Inherits",
+    "Overrides"
+   ],
+   "answer": 3,
+   "solution": [
+    "Overriding: same signature, new body. (Overloading needs a different parameter list.)"
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does f(100) return?<pre>int f(int n) {\n  if (n == 0) return n;\n  else return n + f(n - 2);\n}</pre>",
+   "options": [
+    "2550",
+    "2556",
+    "5220",
+    "5520"
+   ],
+   "answer": 0,
+   "solution": [
+    "100 + 98 + … + 2 = 2(1 + 2 + … + 50) = 2550."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "dbms",
+   "t": "relational-model-keys",
+   "q": "What is the rule called that no attribute of the primary key may be NULL?",
+   "options": [
+    "Referential integrity",
+    "Multi-valued dependency",
+    "Entity Integrity",
+    "Functional dependency"
+   ],
+   "answer": 2,
+   "solution": [
+    "Entity integrity: every row must be identifiable."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "dbms",
+   "t": "three-schema-architecture",
+   "q": "Which statements about relational databases are FALSE?<br>I. Views help with access control: users see only a part of the data.<br>II. E-R diagrams are useful to model concepts logically.<br>III. An update anomaly means that something cannot be stored unless some unrelated information is stored too.<br>IV. SQL is a procedural language.",
+   "options": [
+    "I and IV",
+    "III and IV",
+    "I, II and III",
+    "II, III and IV"
+   ],
+   "answer": 1,
+   "solution": [
+    "III describes an insertion anomaly. IV: SQL says what is wanted, not how, so it is non-procedural."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "dbms",
+   "t": "sql-nulls-views",
+   "q": "NULL values can be used for all of these except one. Which one?",
+   "options": [
+    "To allow duplicate rows by filling the primary key with NULL",
+    "To avoid confusion with real values such as 0 or an empty string",
+    "To mark a value as unknown",
+    "To fill a column that does not exist for that row"
+   ],
+   "answer": 0,
+   "solution": [
+    "Primary key columns must never be NULL, so NULL cannot be used to sneak in duplicate rows."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "C1: DROP TABLE R;  C2: DELETE FROM R;<br>I. Both delete the schema of R.<br>II. C2 keeps the relation R but deletes all its rows.<br>III. C1 deletes the rows and the schema of R.<br>Which statements are true?",
+   "options": [
+    "Only I",
+    "I and II",
+    "II and III",
+    "I, II and III"
+   ],
+   "answer": 2,
+   "solution": [
+    "DELETE empties the table, DROP removes the table itself."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "dbms",
+   "t": "candidate-keys",
+   "q": "Different symbols stand for different values. Which of these could NOT be a candidate key of the table?<br>I {B}, II {B, C}, III {A, D}, IV {C, D}<pre>A   B   C   D\na1  b1  c1  d1\na2  b3  c3  d1\na1  b2  c1  d2</pre>",
+   "options": [
+    "I and III",
+    "III and IV",
+    "Only II",
+    "Only I"
+   ],
+   "answer": 2,
+   "solution": [
+    "B alone already has three different values, so {B, C} is not minimal.",
+    "{A, D} and {C, D} are unique in every row, and no single one of A, C, D is."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "ds",
+   "t": "stacks-queues",
+   "q": "A stack has room for 5 elements. What happens with these operations?<pre>push(a) pop() push(b) push(c) pop()\npush(d) pop() pop() push(e)</pre>",
+   "options": [
+    "Underflow",
+    "All operations work",
+    "Overflow",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "The size goes 1, 0, 1, 2, 1, 2, 1, 0, 1: never below 0, never above 5."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "ds",
+   "t": "binary-tree-formulas",
+   "q": "Every node of a binary tree with n nodes has zero or two children. What is its maximum height (in edges)?",
+   "options": [
+    "n/2 − 1",
+    "n/2 + 1",
+    "(n − 1)/2",
+    "(n + 1)/2"
+   ],
+   "answer": 2,
+   "solution": [
+    "In the tallest tree every level except the root has two nodes: n = 2h + 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "ds",
+   "t": "stacks-queues",
+   "q": "Which is NOT a natural use of a stack?",
+   "options": [
+    "Implementation of recursion",
+    "Evaluation of a postfix expression",
+    "Job scheduling",
+    "Reverse a string"
+   ],
+   "answer": 2,
+   "solution": [
+    "Job scheduling serves jobs in order of arrival or priority, so it uses a queue."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "In how many ways can A ∩ B − A ∩ B − A be fully parenthesized?",
+   "options": [
+    "15",
+    "14",
+    "13",
+    "12"
+   ],
+   "answer": 1,
+   "solution": [
+    "Four operators: Catalan number C<sub>4</sub> = C(8, 4)/5 = 14."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A multiplexer combines four 100 kbps channels with time slots of 2 bits. What is the bit rate of the link?",
+   "options": [
+    "100 kbps",
+    "200 kbps",
+    "400 kbps",
+    "1000 kbps"
+   ],
+   "answer": 2,
+   "solution": [
+    "4 × 100 = 400 kbps. The slot size changes the frame rate, not the bit rate."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "A full mesh connects 10 computers. How many cables are needed, and how many ports per computer?",
+   "options": [
+    "40 and 9",
+    "45 and 10",
+    "45 and 9",
+    "50 and 10"
+   ],
+   "answer": 2,
+   "solution": [
+    "10 · 9 / 2 = 45 cables, and each computer has 9 ports."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "network-security",
+   "q": "N people want to talk privately in pairs with secret-key encryption. How many keys are needed?",
+   "options": [
+    "N",
+    "(N - 1)",
+    "N (N - 1) / 2",
+    "N (N + 1) / 2"
+   ],
+   "answer": 2,
+   "solution": [
+    "One key for each pair: N(N − 1)/2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Light stays in an optical fibre by reflection. The angle of incidence must be ____ the critical angle.",
+   "options": [
+    "equal to",
+    "less than",
+    "greater than",
+    "less than or equal to"
+   ],
+   "answer": 2,
+   "solution": [
+    "Above the critical angle the light is totally reflected and nothing leaks into the cladding."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "How many strings of length 4 does (0 | ε) 1<sup>+</sup> 2* (3 | ε) generate?",
+   "options": [
+    "08",
+    "10",
+    "11",
+    "12"
+   ],
+   "answer": 3,
+   "solution": [
+    "Without 0 and 3: 1<sup>i</sup>2<sup>j</sup> with i ≥ 1, i + j = 4 → 4.",
+    "With 0 only: 3. With 3 only: 3. With both: 2.",
+    "Total 12."
+   ],
+   "check": "counted by script; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "What is in the accumulator at the end of this 8085 program?<pre>     MVI A, 42H\n     MVI B, 05H\nUGC: ADD B\n     DCR B\n     JNZ UGC\n     ADI 25H\n     HLT</pre>",
+   "options": [
+    "82H",
+    "78H",
+    "76H",
+    "47H"
+   ],
+   "answer": 2,
+   "solution": [
+    "The loop adds 5 + 4 + 3 + 2 + 1 = 0FH: 42H + 0FH = 51H.",
+    "51H + 25H = 76H."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "cd",
+   "t": "intermediate-code-optimization",
+   "q": "What is it called when the bodies of two loops that do not refer to each other are merged into one loop?",
+   "options": [
+    "Loop unrolling",
+    "Strength reduction",
+    "Loop concatenation",
+    "Loop jamming"
+   ],
+   "answer": 3,
+   "solution": [
+    "Loop jamming (loop fusion): one loop counter and one end test are saved."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "Which is typically NOT a benefit of dynamic linking?<br>I. Shorter program execution time<br>II. Less memory used in total<br>III. Less disk space used in total<br>IV. Cheaper software updates",
+   "options": [
+    "I and IV",
+    "Only I",
+    "II and III",
+    "Only IV"
+   ],
+   "answer": 1,
+   "solution": [
+    "Calls through the linkage table and loading at run time cost a little extra time. Space and updates improve, because all programs share one copy of the library."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "cd",
+   "t": "parsing-bottom-up",
+   "q": "Which statement is FALSE?",
+   "options": [
+    "The grammar S → aSb | bSa | SS | ε is ambiguous",
+    "SLR is more powerful than LALR",
+    "An LL(1) parser is a top-down parser",
+    "YACC is an LALR(1) parser generator"
+   ],
+   "answer": 1,
+   "solution": [
+    "Power: LR(0) &lt; SLR &lt; LALR &lt; CLR. SLR is weaker than LALR."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "The reference string 0 1 2 3 0 1 4 0 1 2 3 4 runs with FIFO. How many page faults occur with 3 frames and with 4 frames?",
+   "options": [
+    "10 and 9",
+    "9 and 9",
+    "10 and 10",
+    "9 and 10"
+   ],
+   "answer": 3,
+   "solution": [
+    "3 frames: 9 faults. 4 frames: 10 faults.",
+    "More frames, more faults: Belady's anomaly."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "os",
+   "t": "bankers-algorithm",
+   "q": "A system has 12 instances of a resource. Is it safe, and what is a safe sequence?<pre>      Max  Allocated\nP1     8       3\nP2     9       4\nP3     5       2\nP4     3       1</pre>",
+   "options": [
+    "No",
+    "Yes: P1 P2 P3 P4",
+    "Yes: P4 P3 P1 P2",
+    "Yes: P2 P1 P3 P4"
+   ],
+   "answer": 2,
+   "solution": [
+    "Free: 12 − 10 = 2. Still needed: 5, 5, 3, 2.",
+    "P4 runs → 3 free, P3 → 5, P1 → 8, P2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "os",
+   "t": "disk-scheduling",
+   "q": "The disk head is at track 32. The queue is 98, 37, 14, 124, 65, 67. How many tracks does FCFS move the head?",
+   "options": [
+    "320",
+    "322",
+    "321",
+    "319"
+   ],
+   "answer": 2,
+   "solution": [
+    "66 + 61 + 23 + 110 + 59 + 2 = 321."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which Unix command creates the directory PIS and in it the two subdirectories progs and data?",
+   "options": [
+    "mkdir PIS/progs PIS/data PIS",
+    "mkdir PIS progs data",
+    "mkdir PIS PIS/progs PIS/data",
+    "mkdir PIS/progs data"
+   ],
+   "answer": 2,
+   "solution": [
+    "mkdir works from left to right, so PIS must come before PIS/progs and PIS/data."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "os",
+   "t": "round-robin",
+   "q": "The priority of a process grows with its waiting time and starts at zero. The scheduler re-evaluates it every T time units and runs the highest. All processes arrive at time 0 and do no I/O. Which scheduling does this give?",
+   "options": [
+    "Priority scheduling",
+    "Round robin",
+    "Shortest job first",
+    "FCFS"
+   ],
+   "answer": 1,
+   "solution": [
+    "After each slot of T the process that waited longest gets the CPU, which is round robin with quantum T."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "A program has s<sub>1</sub> modules, and s<sub>3</sub> of them depend on prior processing. Which measure describes the modules that do NOT depend on prior processing?",
+   "options": [
+    "1 + s<sub>3</sub>/s<sub>1</sub>",
+    "1 − s<sub>3</sub>/s<sub>1</sub>",
+    "1 + s<sub>1</sub>/s<sub>3</sub>",
+    "1 − s<sub>1</sub>/s<sub>3</sub>"
+   ],
+   "answer": 1,
+   "solution": [
+    "This is D<sub>3</sub> of the design structure quality index: 1 − s<sub>3</sub>/s<sub>1</sub>, the share of independent modules."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "se",
+   "t": "process-models",
+   "q": "Which model fits best when the requirements are not clear?",
+   "options": [
+    "Rapid Application Development",
+    "Rational Unified Process",
+    "Evolutionary Model",
+    "Waterfall Model"
+   ],
+   "answer": 2,
+   "solution": [
+    "An evolutionary model (prototype, spiral) lets the requirements grow with each version."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "process-models",
+   "q": "Which activity is NOT a phase of the waterfall model?",
+   "options": [
+    "Requirement analysis",
+    "Risk analysis",
+    "Design",
+    "Coding"
+   ],
+   "answer": 1,
+   "solution": [
+    "Explicit risk analysis belongs to the spiral model."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "se",
+   "t": "quality-management",
+   "q": "How well a software system copes with unexpected problems is called its …",
+   "options": [
+    "Accuracy",
+    "Reliability",
+    "Correctness",
+    "Robustness"
+   ],
+   "answer": 3,
+   "solution": [
+    "Robustness: it keeps working reasonably even with wrong input or stress."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "(A) Business intelligence and data warehousing are used for forecasting and data mining.<br>(B) They are used for analysing large volumes of sales data.<br>Which is correct?",
+   "options": [
+    "Only (A) is true",
+    "Both are true",
+    "Only (B) is true",
+    "Both are false"
+   ],
+   "answer": 1,
+   "solution": [
+    "Both are typical uses."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "How does pipelining improve performance?",
+   "options": [
+    "decreasing instruction latency",
+    "eliminating data hazards",
+    "exploiting instruction level parallelism",
+    "decreasing the cache miss rate"
+   ],
+   "answer": 2,
+   "solution": [
+    "Several instructions are in different stages at the same time. A single instruction does not get faster."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "(A) Data scrubbing improves the quality of data before it is moved into the data warehouse.<br>(B) Data scrubbing rejects data from the data warehouse to create indexes.<br>Which is correct?",
+   "options": [
+    "Only (A) is true",
+    "Only (B) is true",
+    "Both are false",
+    "Both are true"
+   ],
+   "answer": 0,
+   "solution": [
+    "Scrubbing (cleaning) repairs errors, gaps and duplicates. It has nothing to do with indexes."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

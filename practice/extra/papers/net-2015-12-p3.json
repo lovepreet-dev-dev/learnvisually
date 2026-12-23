@@ -1,0 +1,1106 @@
+{
+ "group": "net",
+ "label": "UGC NET CS December 2015 Paper III",
+ "year": 2015,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper D-87-15-III, ugcnetonline.in; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "7": "the clauses are misprinted as one rule",
+  "9": "no correct option",
+  "30": "no correct option",
+  "21": "the search trees are given as figures",
+  "23": "the endings of the statements do not fit all items",
+  "31": "textbook opinion",
+  "33": "textbook opinion",
+  "35": "textbook opinion",
+  "68": "textbook opinion",
+  "74": "textbook opinion",
+  "63": "the option tables are misprinted",
+  "3": "same question as IBPS 2013 Q3"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "The outputs x<sub>1</sub>x<sub>2</sub>x<sub>3</sub> of an 8 × 3 priority encoder form the vector address 101x<sub>1</sub>x<sub>2</sub>x<sub>3</sub>00. The highest priority gives 000. What is the vector address of the second highest priority?",
+   "options": [
+    "BC",
+    "A4",
+    "BD",
+    "AC"
+   ],
+   "answer": 1,
+   "solution": [
+    "Second priority: 001 → 1010 0100 = A4H. (The highest is A0H.)"
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "What does this 8085 program send to PORT1?<pre>MVI B, 82H\nMOV A, B\nMOV C, A\nMVI D, 37H\nOUT PORT1\nHLT</pre>",
+   "options": [
+    "37H",
+    "82H",
+    "B9H",
+    "00H"
+   ],
+   "answer": 1,
+   "solution": [
+    "OUT sends the accumulator, which got 82H from B. The 37H in D is not used."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "A dynamic RAM is refreshed 32 times per ms. A refresh takes 100 ns and a memory cycle 250 ns. What percentage of the time is spent on refreshing?",
+   "options": [
+    "0.64 %",
+    "0.96 %",
+    "2.00 %",
+    "0.32 %"
+   ],
+   "answer": 3,
+   "solution": [
+    "32 × 100 ns = 3200 ns per 1,000,000 ns = 0.32 %."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "A DMA controller builds 32-bit words from a device that sends 4800 characters per second and writes them by cycle stealing. The CPU runs one million instructions per second. By how much is the CPU slowed down?",
+   "options": [
+    "0.6 %",
+    "0.12 %",
+    "1.2 %",
+    "2.5 %"
+   ],
+   "answer": 1,
+   "solution": [
+    "4800 / 4 = 1200 words per second, each steals one cycle.",
+    "1200 / 1,000,000 = 0.12 %."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "When does a CPU look for an interrupt?",
+   "options": [
+    "After the execution of each instruction",
+    "At the end of the fetch cycle",
+    "The moment an interrupt is registered",
+    "At regular time intervals"
+   ],
+   "answer": 0,
+   "solution": [
+    "The running instruction is always finished first; then the CPU checks for interrupts and may start the service routine."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Forward chaining is ____ and backward chaining is ____.",
+   "options": [
+    "data driven; data driven",
+    "goal driven; data driven",
+    "data driven; goal driven",
+    "goal driven; goal driven"
+   ],
+   "answer": 2,
+   "solution": [
+    "Forward: from the known facts to new conclusions. Backward: from the goal back to the facts that prove it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "cn",
+   "t": "tcp-udp",
+   "q": "What is an IP address together with a port number called?",
+   "options": [
+    "network number",
+    "socket address",
+    "subnet mask number",
+    "MAC address"
+   ],
+   "answer": 1,
+   "solution": [
+    "Socket address, for example 10.0.0.5:80: the host and the process on it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A 10 Mbps network passes on average only 15,000 frames per minute with 8,000 bits each. What is its throughput?",
+   "options": [
+    "2 Mbps",
+    "60 Mbps",
+    "120 Mbps",
+    "10 Mbps"
+   ],
+   "answer": 0,
+   "solution": [
+    "15,000 × 8,000 / 60 s = 2,000,000 bits/s = 2 Mbps."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "cn",
+   "t": "network-layer-routing",
+   "q": "A subnet has 720 routers in a three-level hierarchy: 8 clusters, each with 9 regions of 10 routers. How many entries does a routing table need?",
+   "options": [
+    "25",
+    "27",
+    "53",
+    "72"
+   ],
+   "answer": 0,
+   "solution": [
+    "10 for the local routers, 8 for the other regions of the cluster, 7 for the other clusters: 25."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "In classful addressing, what does the network number 0 mean?",
+   "options": [
+    "The current network",
+    "Broadcast on the local network",
+    "Broadcast on a distant network",
+    "Loopback testing"
+   ],
+   "answer": 0,
+   "solution": [
+    "A host that does not know its network number can use 0 for \"this network\". Loopback is 127."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "What makes it possible to send multimedia messages by e-mail?",
+   "options": [
+    "IMAP",
+    "SMTP",
+    "POP 3",
+    "MIME"
+   ],
+   "answer": 3,
+   "solution": [
+    "MIME describes and encodes pictures, sound and other languages as ASCII text, which SMTP can carry."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A device sends 2000 bps. How long does a file of 100,000 characters (8 bits each) take?",
+   "options": [
+    "50 s",
+    "200 s",
+    "400 s",
+    "800 s"
+   ],
+   "answer": 2,
+   "solution": [
+    "800,000 / 2000 = 400 seconds."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "In the activity-selection problem activity i runs from s<sub>i</sub> to f<sub>i</sub>. When are the activities i and j compatible?",
+   "options": [
+    "s<sub>i</sub> ≥ f<sub>j</sub>",
+    "s<sub>j</sub> ≥ f<sub>i</sub>",
+    "s<sub>i</sub> ≥ f<sub>j</sub> or s<sub>j</sub> ≥ f<sub>i</sub>",
+    "s<sub>i</sub> ≥ f<sub>j</sub> and s<sub>j</sub> ≥ f<sub>i</sub>"
+   ],
+   "answer": 2,
+   "solution": [
+    "They must not overlap: one starts when the other has already finished."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "algo",
+   "t": "lcs",
+   "q": "What is a longest common subsequence of X = a b c b d a b and Y = b d c a b a?",
+   "options": [
+    "b c a",
+    "c a b",
+    "b c a a",
+    "b c b a"
+   ],
+   "answer": 3,
+   "solution": [
+    "Length 4: b c b a is in X (positions 2, 3, 4, 6) and in Y (1, 3, 5, 6)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "n integers have d digits, each digit from {1, …, k}. How long does radix sort take?",
+   "options": [
+    "O(d·n·k)",
+    "O(d·n<sup>k</sup>)",
+    "O((d + n)·k)",
+    "O(d·(n + k))"
+   ],
+   "answer": 3,
+   "solution": [
+    "d passes of counting sort, each O(n + k)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "algo",
+   "t": "recurrences-master-theorem",
+   "q": "What is the solution of T(n) ≤ T(n/5) + T(7n/10 + 6) + O(n) for n &gt; 80, with T(n) = Θ(1) for small n?",
+   "options": [
+    "O(lg n)",
+    "O(n)",
+    "O(n lg n)",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "The two parts together have about n/5 + 7n/10 = 9n/10 elements, less than n. The work per level shrinks, so the sum is O(n).",
+    "This is the recurrence of the median-of-medians selection."
+   ],
+   "check": "solved here (CLRS 9.3); the paper prints n/5 unclearly; key differs: CLRS shows O(n)"
+  },
+  {
+   "no": 20,
+   "s": "algo",
+   "t": "floyd-warshall",
+   "q": "Floyd–Warshall solves the all-pairs shortest-paths problem with ____ in ____ time.",
+   "options": [
+    "a greedy algorithm; Θ(V³)",
+    "a greedy algorithm; Θ(V² lg n)",
+    "dynamic programming; Θ(V³)",
+    "dynamic programming; Θ(V² lg n)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Three nested loops over the vertices fill the table: Θ(V³)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "toc",
+   "t": "decidability",
+   "q": "Context-sensitive languages are ____ under union and ____ under reversal.",
+   "options": [
+    "closed; not closed",
+    "not closed; not closed",
+    "closed; closed",
+    "not closed; closed"
+   ],
+   "answer": 2,
+   "solution": [
+    "Union: a new start symbol for both grammars. Reversal: reverse both sides of every rule; lengths stay the same."
+   ],
+   "check": "solved here; key differs: context-sensitive languages are closed under both"
+  },
+  {
+   "no": 25,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "Which non-functional quality attribute is affected least by the architecture of the software?",
+   "options": [
+    "two",
+    "three",
+    "four",
+    "five"
+   ],
+   "answer": 2,
+   "solution": [
+    "Performance, reliability and portability depend on how the parts are split and connected. Usability depends mostly on the user interface."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 24,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "S → aS | Sa | a. How many different derivation trees does the string aaa have?",
+   "options": [
+    "Two",
+    "Three",
+    "Four",
+    "Five"
+   ],
+   "answer": 2,
+   "solution": [
+    "At each of the first two steps the extra a stands on the left or on the right: 2 × 2 = 4 trees."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 26,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "Which regular expression describes the language of this grammar?<pre>S → XYX\nX → aX | bX | λ\nY → bbb</pre>",
+   "options": [
+    "(a + b)*bbb",
+    "abbb(a + b)*",
+    "(a + b)*(bbb)(a + b)*",
+    "(a + b)(bbb)(a + b)*"
+   ],
+   "answer": 2,
+   "solution": [
+    "X makes any string over {a, b}; bbb stands in the middle."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "How many different finite automata with the states x, y, z exist over {a, b}, if x is always the start state?",
+   "options": [
+    "64",
+    "56",
+    "1024",
+    "5832"
+   ],
+   "answer": 3,
+   "solution": [
+    "6 transitions with 3 choices each: 3⁶ = 729. Any set of final states: 2³ = 8.",
+    "729 × 8 = 5832."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "L<sub>1</sub> = {a<sup>n</sup>ba<sup>n</sup> | n &gt; 0} and L<sub>2</sub> = {a<sup>n</sup>ba<sup>n</sup>b<sup>n+1</sup> | n &gt; 0}. What is true?",
+   "options": [
+    "L<sub>1</sub> is context-free, L<sub>2</sub> is not",
+    "L<sub>1</sub> is not context-free, L<sub>2</sub> is",
+    "Both are context-free",
+    "Neither is context-free"
+   ],
+   "answer": 0,
+   "solution": [
+    "L<sub>1</sub> compares two counts, which one stack can do. L<sub>2</sub> compares three equal counts, which is impossible for a PDA."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "oop",
+   "t": "cpp",
+   "q": "How is a class made abstract in C++?",
+   "options": [
+    "By making at least one member function pure virtual",
+    "By making at least one member function virtual",
+    "By declaring it abstract with the keyword virtual",
+    "By declaring it abstract with the keyword static"
+   ],
+   "answer": 0,
+   "solution": [
+    "A pure virtual function (virtual void f() = 0;) has no body, so no object of the class can be created."
+   ],
+   "check": "solved here; not in the GeeksforGeeks quiz; key differs: the quiz has another question here"
+  },
+  {
+   "no": 32,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "A line goes from (0, 0) to (6, 18). Which y values does the line equation give for x = 0, 1, 2, 3?",
+   "options": [
+    "0, 3, 6, 9",
+    "1, 3, 4, 9",
+    "2, 3, 6, 9",
+    "0, 3, 4, 6"
+   ],
+   "answer": 0,
+   "solution": [
+    "Slope 18/6 = 3, so y = 3x: 0, 3, 6, 9."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "Why do JavaScript and Java have similar names?<br>(a) JavaScript's syntax is loosely based on Java's.<br>(b) JavaScript is a stripped-down version of Java.<br>(c) Both come from the island of Java.",
+   "options": [
+    "Only (a)",
+    "(a), (b) and (c)",
+    "(a) and (b)",
+    "(a) and (c)"
+   ],
+   "answer": 0,
+   "solution": [
+    "They are different languages. Only the syntax looks alike, and the name was good marketing in 1995."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "oop",
+   "t": "java",
+   "q": "(a) A class can inherit only one abstract class but can implement several interfaces.<br>(b) An abstract class can contain complete default code; an interface (before Java 8) has no code.<br>Which are correct?",
+   "options": [
+    "Only (a)",
+    "Only (b)",
+    "Both",
+    "Neither"
+   ],
+   "answer": 2,
+   "solution": [
+    "Java has single inheritance of classes. Default methods in interfaces came only with Java 8."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "os",
+   "t": "contiguous-memory-allocation",
+   "q": "Match the memory management schemes.<table><tr><td>a. Demand paging</td><td>i. Degree of multiprogramming</td></tr><tr><td>b. Segmentation</td><td>ii. Working set</td></tr><tr><td>c. Dynamic partitions</td><td>iii. Supports the user's view of memory</td></tr><tr><td>d. Fixed partitions</td><td>iv. Compaction</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-ii, d-i",
+    "a-ii, b-iii, c-i, d-iv",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-ii, b-iii, c-iv, d-i"
+   ],
+   "answer": 3,
+   "solution": [
+    "Fixed partitions: their number limits the degree of multiprogramming. Dynamic partitions leave holes, so they need compaction."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "os",
+   "t": "paging-tlb",
+   "q": "What is the job of the memory management unit?",
+   "options": [
+    "Address translation",
+    "Memory allocation",
+    "Cache management",
+    "All of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "It translates virtual addresses into physical ones on every access."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "os",
+   "t": "bankers-algorithm",
+   "q": "A system has 12 tape drives. Maximum needs: P1 10, P2 4, P3 9. Now held: P1 5, P2 2, P3 3. In which state is the system?",
+   "options": [
+    "safe state",
+    "unsafe state",
+    "deadlocked state",
+    "starvation state"
+   ],
+   "answer": 1,
+   "solution": [
+    "Free: 12 − 10 = 2. P2 needs 2 more and can finish: 4 free.",
+    "P1 needs 5 and P3 needs 6, so neither can be sure to finish: unsafe (but not yet deadlocked)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What are special files used for in Unix?",
+   "options": [
+    "They buffer data from which a process reads",
+    "They map physical devices to file names",
+    "They store file names and pointers to i-nodes",
+    "They store data entered by an application program"
+   ],
+   "answer": 1,
+   "solution": [
+    "Files in /dev, such as /dev/sda, are names for devices."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "os",
+   "t": "file-systems",
+   "q": "Match the parts of a Unix file system.<table><tr><td>a. Boot block</td><td>i. Information about the file system</td></tr><tr><td>b. Super block</td><td>ii. Information about files</td></tr><tr><td>c. Inode table</td><td>iii. Storage space</td></tr><tr><td>d. Data block</td><td>iv. Code that gets the operating system started</td></tr></table>",
+   "options": [
+    "a-iv, b-i, c-ii, d-iii",
+    "a-i, b-iii, c-ii, d-iv",
+    "a-iii, b-i, c-ii, d-iv",
+    "a-iv, b-ii, c-i, d-iii"
+   ],
+   "answer": 0,
+   "solution": [
+    "Boot block: loader code. Super block: sizes and free lists. Inodes: owner, size, block addresses. Data blocks: contents."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "os",
+   "t": "race-condition-critical-section",
+   "q": "What does the indivisibility of an operation mean in an operating system?",
+   "options": [
+    "The operation is interruptible",
+    "A race condition may occur",
+    "The processor cannot be pre-empted during it",
+    "All of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "The operation runs from start to end without the processor being taken away."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "What is a Horn clause?",
+   "options": [
+    "A clause without variables",
+    "A clause with at least one negative literal",
+    "A disjunction of literals",
+    "A clause with at most one positive literal"
+   ],
+   "answer": 3,
+   "solution": [
+    "At most one positive literal, for example ¬p ∨ ¬q ∨ r, which is p ∧ q → r."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "maths",
+   "t": "logic",
+   "q": "What can be inferred from P and P → Q?",
+   "options": [
+    "~ Q",
+    "Q",
+    "P ∧ Q",
+    "~ P ∧ Q"
+   ],
+   "answer": 1,
+   "solution": [
+    "Modus ponens: Q."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which reasoning strategies do expert systems use?",
+   "options": [
+    "Forward chaining, backward chaining and problem reduction",
+    "Forward chaining, backward chaining and boundary mutation",
+    "Forward chaining, backward chaining and back propagation",
+    "Backward chaining, problem reduction and boundary mutation"
+   ],
+   "answer": 0,
+   "solution": [
+    "Back propagation belongs to neural networks; boundary mutation belongs to genetic algorithms or testing."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "ai",
+   "t": "language-planning",
+   "q": "Which programming model does LISP use?",
+   "options": [
+    "Functional programming",
+    "Logic programming",
+    "Object oriented programming",
+    "All of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "LISP programs are built from functions applied to lists. Prolog is the logic language."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "How can constraints be stated in a constraint satisfaction problem?",
+   "options": [
+    "As equations and inequalities that bind the values of the variables",
+    "As equations and inequalities that put no restriction on the variables",
+    "Only as equations that restrict the variables",
+    "As equations that discard constraints"
+   ],
+   "answer": 0,
+   "solution": [
+    "For example x + y ≤ 10 or x ≠ y: they bind the values that the variables can take together."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "is",
+   "t": "ecommerce-mis-erp",
+   "q": "Compared with renting or leasing, what is an advantage of buying the computers for an MIS?",
+   "options": [
+    "High flexibility",
+    "No cash needed up front",
+    "It is a business investment",
+    "Little risk of obsolescence"
+   ],
+   "answer": 2,
+   "solution": [
+    "The computers belong to the firm. But buying needs cash at once, and the risk of outdated machines stays with the firm."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A binary symmetric channel flips a bit with probability p; both inputs are equally likely. What is the conditional entropy H(Y | X)?",
+   "options": [
+    "1",
+    "−p log p − (1 − p) log(1 − p)",
+    "1 + p log p + (1 − p) log(1 − p)",
+    "0"
+   ],
+   "answer": 1,
+   "solution": [
+    "For either input, the output is wrong with probability p and right with 1 − p. The entropy of this choice is −p log p − (1 − p) log(1 − p)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "Which of these is not a lossy compression technique?",
+   "options": [
+    "JPEG",
+    "MPEG",
+    "FFT",
+    "Arithmetic coding"
+   ],
+   "answer": 3,
+   "solution": [
+    "Arithmetic coding is lossless: the message can be rebuilt exactly."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "What is blind image deconvolution?",
+   "options": [
+    "Blur identification combined with image restoration",
+    "Segmentation combined with classification",
+    "A combination of blurred and sharp images",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "The blur function is not known. It has to be estimated together with the restored image."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "or",
+   "t": "linear-programming",
+   "q": "At least one basic variable of a basic feasible solution is zero. What is the solution called?",
+   "options": [
+    "degenerate",
+    "non-degenerate",
+    "infeasible",
+    "unbounded"
+   ],
+   "answer": 0,
+   "solution": [
+    "Degenerate. The simplex method may then make a step without improving the objective."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "Which conditions make the initial solution of a transportation problem (m rows, n columns) a non-degenerate basic feasible solution?<br>(a) It satisfies all supply and demand constraints.<br>(b) It has m + n − 1 positive allocations.<br>(c) The positive allocations are in independent positions.",
+   "options": [
+    "(a) and (b)",
+    "(a) and (c)",
+    "(b) and (c)",
+    "(a), (b) and (c)"
+   ],
+   "answer": 3,
+   "solution": [
+    "All three are needed. Independent means that no closed loop can be drawn through the occupied cells."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "What is the cost of the initial solution by Vogel's approximation method? (Add a dummy store for the extra supply.)<pre>          I   II  III  IV  Supply\nA         4    6    8  13    50\nB        13   11   10   8    70\nC        14    4   10  13    30\nD         9   11   13   8    50\nDemand   25   35  105  20</pre>",
+   "options": [
+    "1450",
+    "1465",
+    "1480",
+    "1520"
+   ],
+   "answer": 1,
+   "solution": [
+    "Supply is 200, demand 185, so a dummy column takes 15 at cost 0.",
+    "Vogel's method gives 1465, which is also the optimum."
+   ],
+   "check": "Vogel's method and the optimum computed by script; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "os",
+   "t": "windows",
+   "q": "Which character set does Windows 2000 use?",
+   "options": [
+    "8 bit ASCII",
+    "Extended ASCII",
+    "16 bit UNICODE",
+    "12 bit UNICODE"
+   ],
+   "answer": 2,
+   "solution": [
+    "Windows NT, 2000 and XP work with 16-bit Unicode (UTF-16) internally."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which command gives everybody execute permission for the file myfile?",
+   "options": [
+    "chmod ugo+x myfile",
+    "chmod a+x myfile",
+    "chmod +x myfile",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "u, g, o together are all users; a means all; without a letter + also means all (apart from the umask)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What does this Unix command do?<pre>$ rm chap0\\[1-3\\]</pre>",
+   "options": [
+    "Removes the file chap0[1-3]",
+    "Removes the files chap01, chap02 and chap03",
+    "Removes the file chap\\[1-3\\]",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "The backslashes take away the special meaning of the brackets, so the file's name is literally chap0[1-3]."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "Which are features of the object-oriented approach to databases?<br>(a) More realistic models of the real world<br>(b) The world can be represented in a non-geometric way<br>(c) Databases can be developed with natural-language approaches<br>(d) Objects must be split into their component parts<br>(e) Models are based on location rather than on state and behaviour",
+   "options": [
+    "(a), (b) and (c)",
+    "(b), (c) and (d)",
+    "(a), (d) and (e)",
+    "(c), (d) and (e)"
+   ],
+   "answer": 0,
+   "solution": [
+    "(d) describes the relational approach, which splits an object over several tables. (e) is wrong, since objects are defined by state and behaviour."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "dbms",
+   "t": "foreign-keys-integrity",
+   "q": "At most how many rows can this table hold?<pre>CREATE TABLE test (\n  one INTEGER, two INTEGER,\n  PRIMARY KEY (one), UNIQUE (two),\n  CHECK (one &gt;= 1 AND one &lt;= 10),\n  CHECK (two &gt;= 1 AND two &lt;= 5)\n);</pre>",
+   "options": [
+    "5",
+    "10",
+    "15",
+    "50"
+   ],
+   "answer": 0,
+   "solution": [
+    "two is unique and has only 5 allowed values, so at most 5 rows (if NULL in two is not counted)."
+   ],
+   "check": "solved here; NULLs in the unique column are not considered, as in the paper; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "dbms",
+   "t": "sql-joins",
+   "q": "R(A, B) = {(1, 2), (1, 3), (3, 4)} and S(B, C) = {(2, 5), (4, 6), (7, 8)}. How many rows do these queries return?<pre>SQ1: SELECT * FROM R FULL JOIN S ON R.B = S.B;\nSQ2: SELECT * FROM R INNER JOIN S ON R.B = S.B;</pre>",
+   "options": [
+    "2 and 6",
+    "6 and 2",
+    "2 and 4",
+    "4 and 2"
+   ],
+   "answer": 3,
+   "solution": [
+    "Matches: B = 2 and B = 4 → 2 rows for the inner join.",
+    "The full join adds (1, 3) and (7, 8) with NULLs: 4 rows."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "Query (a) with WHERE Age &gt; 21 returns 10 rows, query (b) with WHERE Height &gt; 180 returns 7 rows. How many rows can this query return?<pre>SELECT Name FROM people WHERE Age &gt; 21 OR Height &gt; 180;</pre>",
+   "options": [
+    "3",
+    "7",
+    "10",
+    "21"
+   ],
+   "answer": 2,
+   "solution": [
+    "At least 10 (if all 7 tall people are among the 10) and at most 17."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "A distributed system is a collection of ____, and its parts communicate by ____.",
+   "options": [
+    "loosely coupled hardware on tightly coupled software; disk sharing",
+    "tightly coupled hardware on loosely coupled software; shared memory",
+    "tightly coupled software on loosely coupled hardware; message passing",
+    "loosely coupled software on tightly coupled hardware; file sharing"
+   ],
+   "answer": 2,
+   "solution": [
+    "The computers are separate (loosely coupled hardware), but the software makes them look like one system. They exchange messages."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 64,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "Class C1 has the points (−1, −1), (−1, 1), (1, −1); class C2 has (1, 1). Which line separates them (single perceptron)?",
+   "options": [
+    "x<sub>1</sub> − x<sub>2</sub> − 0.5 = 0",
+    "−x<sub>1</sub> + x<sub>2</sub> − 0.5 = 0",
+    "0.5(x<sub>1</sub> + x<sub>2</sub>) − 1.5 = 0",
+    "x<sub>1</sub> + x<sub>2</sub> − 0.5 = 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "x<sub>1</sub> + x<sub>2</sub> is −2, 0, 0 for C1 and 2 for C2, so 0.5 lies between them.",
+    "In the third line 0.5·2 − 1.5 is still negative."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 65,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "A standard additive model has the rules \"if x is A<sub>i</sub> and y is B<sub>i</sub> then z is C<sub>i</sub>\". What is its output for the crisp inputs x<sub>0</sub>, y<sub>0</sub>?",
+   "options": [
+    "z = Σ μ<sub>Ai</sub>(x<sub>0</sub>) μ<sub>Bi</sub>(y<sub>0</sub>) μ<sub>Ci</sub>(z)",
+    "z = Σ μ<sub>Ai</sub>(x<sub>0</sub>) μ<sub>Bi</sub>(y<sub>0</sub>)",
+    "z = centroid of Σ μ<sub>Ai</sub>(x<sub>0</sub>) μ<sub>Bi</sub>(y<sub>0</sub>) μ<sub>Ci</sub>(z)",
+    "z = centroid of Σ μ<sub>Ai</sub>(x<sub>0</sub>) μ<sub>Bi</sub>(y<sub>0</sub>)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each rule's output set is scaled by the product of its two membership values, the sets are added, and the centroid turns the sum into one number."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 66,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "What is the bell-shaped membership function with the parameters a, b, c?",
+   "options": [
+    "1 / (1 + ((x − c)/a)<sup>b</sup>)",
+    "1 / (1 + ((x − c)/a)<sup>2b</sup>)",
+    "1 + ((x − c)/a)<sup>b</sup>",
+    "1 + ((x − c)/a)<sup>2b</sup>"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is 1 at the centre x = c and 0.5 at c ± a; b sets the slope."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 67,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Which are main parts of a memory-tube display?<br>(a) Flood gun (b) Collector (c) Phosphor grains (d) Ground",
+   "options": [
+    "(a) and (b)",
+    "Only (c)",
+    "Only (d)",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "All of them, together with the writing gun."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 69,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "Which pixels does Bresenham's algorithm choose for the line from (1, 1) to (8, 5)?",
+   "options": [
+    "y = 1, 2, 3, 3, 4, 4, 5, 6 for x = 1 … 8",
+    "y = 1, 2, 2, 3, 4, 5, 6, 7 for x = 1 … 8",
+    "y = 1, 2, 2, 3, 3, 4, 4, 5 for x = 1 … 8",
+    "y = 1, 2, 2, 3, 5, 4, 5, 5 for x = 1 … 8"
+   ],
+   "answer": 2,
+   "solution": [
+    "dx = 7, dy = 4, first decision p = 2·4 − 7 = 1.",
+    "p ≥ 0: go up and add 2(dy − dx) = −6; p &lt; 0: stay and add 2·dy = 8.",
+    "This gives y = 1, 2, 2, 3, 3, 4, 4, 5."
+   ],
+   "check": "computed by script; agrees with the key"
+  },
+  {
+   "no": 70,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "A unit square centred at the origin is moved by (1/2, 1) and then rotated by 90° about the origin. What are its new corners?",
+   "options": [
+    "(−1/2, 0), (−1/2, 1), (−3/2, 1), (−3/2, 0)",
+    "(−1/2, 0), (1/2, 1), (3/2, 1), (3/2, 0)",
+    "(−1/2, 0), (1/2, 0), (−3/2, 1), (−3/2, 0)",
+    "(−1/2, 0), (1/2, 1), (−3/2, 1), (−3/2, 0)"
+   ],
+   "answer": 0,
+   "solution": [
+    "After the move: (0, 1/2), (1, 1/2), (1, 3/2), (0, 3/2).",
+    "Rotation by 90°: (x, y) → (−y, x)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 71,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Which are parts of a CRT?<br>(a) Electron gun (b) Control electrode (c) Focusing electrode (d) Phosphor-coated screen",
+   "options": [
+    "(a) and (d)",
+    "(a), (b) and (d)",
+    "(a), (b), (c) and (d)",
+    "(a), (c) and (d)"
+   ],
+   "answer": 2,
+   "solution": [
+    "The gun makes the beam, the control electrode sets its strength, the focusing electrode sharpens it, and the phosphor glows."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 72,
+   "s": "se",
+   "t": "testing",
+   "q": "Which statement is INCORRECT?",
+   "options": [
+    "Pareto analysis finds the main causes and is a tool of quality management",
+    "Reliability is the probability of failure-free operation for a given time",
+    "Reliability can also be given as mean time to failure (MTTF)",
+    "In white-box testing, test cases come from the specification or the requirements"
+   ],
+   "answer": 3,
+   "solution": [
+    "Test cases from the specification are black-box testing. White-box testing looks at the code."
+   ],
+   "check": "solved here; key differs: the reliability definition is correct"
+  },
+  {
+   "no": 73,
+   "s": "toc",
+   "t": "strings-languages",
+   "q": "A = {0<sup>⌊n/2⌋</sup>1<sup>n</sup> | n ≥ 0}. Which string is NOT in A?",
+   "options": [
+    "011",
+    "0111",
+    "0011",
+    "001111"
+   ],
+   "answer": 2,
+   "solution": [
+    "0011 has n = 2 ones, so it should have one 0, not two.",
+    "011 (n = 2), 0111 (n = 3) and 001111 (n = 4) fit."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 75,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "Which HTML tag encloses JavaScript statements?",
+   "options": [
+    "&lt;SCRIPT&gt;",
+    "&lt;BODY&gt;",
+    "&lt;HEAD&gt;",
+    "&lt;TITLE&gt;"
+   ],
+   "answer": 0,
+   "solution": [
+    "The code between &lt;script&gt; and &lt;/script&gt; is run by the browser."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

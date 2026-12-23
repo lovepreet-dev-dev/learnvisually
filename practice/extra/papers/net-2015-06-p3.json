@@ -1,0 +1,1125 @@
+{
+ "group": "net",
+ "label": "UGC NET CS June 2015 Paper III",
+ "year": 2015,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper J-87-15-III, ugcnetonline.in; no key found, solved here",
+ "skipped": {
+  "5": "the assumptions about CPU time are unclear",
+  "10": "the reasons given do not make the relation 2NF",
+  "12": "index levels are not given",
+  "14": "same question as December 2014 Paper III Q16",
+  "17": "several statements are arguable",
+  "39": "options are vague",
+  "42": "more than one option is arguable",
+  "45": "more than one option is arguable",
+  "36": "same question as June 2013 Paper III Q13",
+  "67": "same question as September 2013 Paper III Q14",
+  "9": "same idea as GATE CS 2005"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "The 8-bit word 00111001 is stored with the Hamming check bits 0111. When it is read, the check bits calculated from the data are 1101. Which data word was read? (Positions 12…1: D8 D7 D6 D5 C8 D4 D3 D2 C4 D1 C2 C1)",
+   "options": [
+    "10011001",
+    "00011001",
+    "00111000",
+    "11000110"
+   ],
+   "answer": 1,
+   "solution": [
+    "Syndrome: 0111 XOR 1101 = 1010 = position 10, which holds D6.",
+    "00111001 has D6 = 1; it was read as 0: 00011001."
+   ],
+   "check": "check bits recomputed by script"
+  },
+  {
+   "no": 2,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "A 32-bit microprocessor has a 16-bit external data bus and an 8 MHz clock. A bus cycle takes at least 4 clock cycles. What is the highest data transfer rate?",
+   "options": [
+    "8 × 10<sup>6</sup> bytes/s",
+    "4 × 10<sup>6</sup> bytes/s",
+    "16 × 10<sup>6</sup> bytes/s",
+    "4 × 10<sup>9</sup> bytes/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "8 MHz / 4 = 2 million bus cycles per second, each with 2 bytes: 4 × 10<sup>6</sup> bytes/s."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 3,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "The 8085 instruction RST 7 is the same as which call?",
+   "options": [
+    "CALL 0010H",
+    "CALL 0034H",
+    "CALL 0038H",
+    "CALL 003CH"
+   ],
+   "answer": 2,
+   "solution": [
+    "RST n jumps to address 8 × n: 56 = 38H."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 4,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "What is octal 2550276 in hexadecimal?",
+   "options": [
+    "FADED",
+    "AE0BE",
+    "AD0BE",
+    "ACABE"
+   ],
+   "answer": 2,
+   "solution": [
+    "Binary: 010 101 101 000 010 111 110.",
+    "In groups of four from the right: 1010 1101 0000 1011 1110 = AD0BE."
+   ],
+   "check": "converted by script"
+  },
+  {
+   "no": 6,
+   "s": "dl",
+   "t": "circuits",
+   "q": "How many flip-flops does a modulo-272 counter need?",
+   "options": [
+    "8",
+    "9",
+    "27",
+    "11"
+   ],
+   "answer": 1,
+   "solution": [
+    "2<sup>8</sup> = 256 &lt; 272 ≤ 512 = 2<sup>9</sup>, so 9."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 7,
+   "s": "dbms",
+   "t": "weak-entity-er-to-tables",
+   "q": "Entities E<sub>1</sub> and E<sub>2</sub> have only simple single-valued attributes. R<sub>1</sub> (one-to-many) and R<sub>2</sub> (many-to-many) connect them and have no attributes. How many tables are needed at least?",
+   "options": [
+    "4",
+    "3",
+    "2",
+    "1"
+   ],
+   "answer": 1,
+   "solution": [
+    "One table per entity. R<sub>1</sub> becomes a foreign key on the many side. R<sub>2</sub> needs its own table. Total 3."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 8,
+   "s": "dbms",
+   "t": "sql-group-by-having",
+   "q": "STUDENT(Name, Sex, Marks, Dept_Name). Which departments does this query return?<pre>SELECT Dept_Name FROM STUDENT\nWHERE Sex = 'M'\nGROUP BY Dept_Name\nHAVING AVG(Marks) &gt; (SELECT AVG(Marks) FROM STUDENT)</pre>",
+   "options": [
+    "Average of male students &gt; average of all students of the same department",
+    "Average of male students &gt; average of all students of the university",
+    "Average of male students &gt; average of male students of the university",
+    "Average of all students &gt; average of male students of the university"
+   ],
+   "answer": 1,
+   "solution": [
+    "WHERE keeps only male students before grouping. The subquery has no WHERE, so it averages all students of the university."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 11,
+   "s": "dbms",
+   "t": "lossless-dependency-preserving",
+   "q": "When is the split of R into R<sub>1</sub> and R<sub>2</sub> lossless?<br>(a) R<sub>1</sub> ∩ R<sub>2</sub> → (R<sub>1</sub> − R<sub>2</sub>)<br>(b) R<sub>1</sub> → R<sub>2</sub><br>(c) R<sub>1</sub> ∩ R<sub>2</sub> → (R<sub>2</sub> − R<sub>1</sub>)<br>(d) R<sub>2</sub> → R<sub>1</sub> ∩ R<sub>2</sub>",
+   "options": [
+    "(a) or (b) holds",
+    "(a) or (d) holds",
+    "(a) or (c) holds",
+    "(b) or (c) holds"
+   ],
+   "answer": 2,
+   "solution": [
+    "The common attributes must determine one of the two sides, so (a) or (c) is the condition."
+   ],
+   "check": "solved here; the paper writes \"and\" where the theorem says \"or\""
+  },
+  {
+   "no": 13,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "How many principal vanishing points does the standard perspective transformation have, and in which direction?",
+   "options": [
+    "One, in the direction K",
+    "Two, in the directions I and J",
+    "Three, in the directions I, J and K",
+    "Two, in the directions J and K"
+   ],
+   "answer": 0,
+   "solution": [
+    "The view plane is the xy plane, so only lines parallel to the z-axis (direction K) meet in a vanishing point."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 15,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "The amplitudes of an analog signal are turned into a string of discrete values, each with a constant level. What is this called?",
+   "options": [
+    "Strobing",
+    "Amplification",
+    "Conditioning",
+    "Quantization"
+   ],
+   "answer": 3,
+   "solution": [
+    "Sampling picks the times, quantization rounds the amplitudes to fixed levels."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 16,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Which is NOT a basic output primitive of GKS (Graphical Kernel System)?",
+   "options": [
+    "POLYLINE",
+    "POLYDRAW",
+    "FILL AREA",
+    "POLYMARKER"
+   ],
+   "answer": 1,
+   "solution": [
+    "GKS has POLYLINE, POLYMARKER, FILL AREA, TEXT, CELL ARRAY and GDP."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 18,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "Match the parts of a direct-view storage tube.<table><tr><td>a. Flood gun</td><td>i. Floods the whole screen with electrons</td></tr><tr><td>b. Collector</td><td>ii. Is partly energised by the flood gun and stores the charge written by the writing gun</td></tr><tr><td>c. Ground</td><td>iii. Discharges the collector</td></tr><tr><td>d. Phosphor grains</td><td>iv. Are similar to those of a normal CRT</td></tr><tr><td>e. Writing gun</td><td>v. Is basically the electron gun of a normal CRT</td></tr></table>",
+   "options": [
+    "a-i, b-ii, c-iii, d-iv, e-v",
+    "a-ii, b-iii, c-i, d-iv, e-v",
+    "a-iii, b-i, c-ii, d-v, e-iv",
+    "a-iv, b-v, c-i, d-ii, e-iii"
+   ],
+   "answer": 0,
+   "solution": [
+    "The writing gun draws the picture as charge; the flood gun keeps it visible without refreshing."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 19,
+   "s": "toc",
+   "t": "dfa-design",
+   "q": "What does the minimal DFA for L = {0<sup>n</sup> | n ≥ 0, n ≠ 4} look like?",
+   "options": [
+    "1 final state among 5 states",
+    "4 final states among 5 states",
+    "1 final state among 6 states",
+    "5 final states among 6 states"
+   ],
+   "answer": 3,
+   "solution": [
+    "Count 0, 1, 2, 3, 4, and \"5 or more\": 6 states. All except state 4 are final: 5."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 20,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "Which regular expression describes all strings over {0, 1} that end with 1 and do not contain 00?",
+   "options": [
+    "(1 + 01)*(10 + 01)",
+    "(1 + 01)*01",
+    "(1 + 01)*(1 + 01)",
+    "(10 + 01)*01"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each 0 must be followed by a 1, so the string is made of blocks 1 and 01. At least one block is needed, because it must end with 1."
+   ],
+   "check": "compared on all strings up to length 10"
+  },
+  {
+   "no": 21,
+   "s": "toc",
+   "t": "dfa-design",
+   "q": "This automaton is meant for L = {w | the number of a's and the number of b's are both odd}. Which are its initial and final states?<pre>      a    b\nq0    q1   q2\nq1    q0   q3\nq2    q3   q0\nq3    q2   q1</pre>",
+   "options": [
+    "q0 and q0",
+    "q0 and q1",
+    "q0 and q2",
+    "q0 and q3"
+   ],
+   "answer": 3,
+   "solution": [
+    "q0 = even, even (start). An a leads to q1 (odd, even), a b then to q3 (odd, odd)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 22,
+   "s": "maths",
+   "t": "logic",
+   "q": "How is ¬A ∨ ¬B ∨ ¬C ∨ D written as an implication (clausal form)?",
+   "options": [
+    "A ∧ B ∧ C ⇒ D",
+    "A ∨ B ∨ C ∨ D ⇒ true",
+    "A ∧ B ∧ C ∧ D ⇒ true",
+    "A ∧ B ∧ C ∧ D ⇒ false"
+   ],
+   "answer": 0,
+   "solution": [
+    "¬(A ∧ B ∧ C) ∨ D is the same as (A ∧ B ∧ C) ⇒ D."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 23,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which statement about PROLOG is false?",
+   "options": [
+    "A variable gets its value only once",
+    "It is a strongly typed language",
+    "The scope of a variable in a rule is that single clause",
+    "The scope of a variable in a query is that single query"
+   ],
+   "answer": 1,
+   "solution": [
+    "PROLOG variables have no declared type; the language is untyped (dynamically checked)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 24,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which statement about Horn clauses is true?",
+   "options": [
+    "The resolvent of two Horn clauses is not a Horn clause",
+    "The resolvent of two Horn clauses is a Horn clause",
+    "Resolving a negated goal with a fact or rule gives a clause with a positive literal or a non-null goal",
+    "Resolving a negated goal with a fact or rule gives a clause with a positive literal or a null goal"
+   ],
+   "answer": 1,
+   "solution": [
+    "A Horn clause has at most one positive literal. Resolution removes one positive and one negative literal, so the result again has at most one positive literal."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 25,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "Which technique guarantees that the data arrive in the order in which they were sent?",
+   "options": [
+    "Broadcasting",
+    "Unicasting",
+    "Packet switching",
+    "Circuit switching"
+   ],
+   "answer": 3,
+   "solution": [
+    "Circuit switching reserves one fixed path. Packets can take different paths and overtake each other."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "tcp-udp",
+   "q": "Which TCP flag says that the sender has no more data to send?",
+   "options": [
+    "FIN",
+    "RST",
+    "SYN",
+    "PSH"
+   ],
+   "answer": 0,
+   "solution": [
+    "FIN closes one direction of the connection."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "network-security",
+   "q": "What are the two modes of IPsec?",
+   "options": [
+    "Transport and certificate",
+    "Transport and tunnel",
+    "Certificate and tunnel",
+    "Preshared and transport"
+   ],
+   "answer": 1,
+   "solution": [
+    "Transport mode protects the payload; tunnel mode wraps the whole IP packet in a new one."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "network-security",
+   "q": "COMPUTERNETWORK is encrypted with a columnar transposition cipher and the key LAYER. What is the result?",
+   "options": [
+    "CTTOEWMROPNRUEK",
+    "MROUEKCTTPNROEW",
+    "OEWPNRCTTUEKMRO",
+    "UEKPNRMROOEWCTT"
+   ],
+   "answer": 2,
+   "solution": [
+    "Rows: COMPU / TERNE / TWORK under L A Y E R.",
+    "Read the columns in the order A, E, L, R, Y: OEW PNR CTT UEK MRO."
+   ],
+   "check": "encrypted by script"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A voice signal with 8 kHz bandwidth is sampled at twice its highest frequency with 8 bits per sample. What bit rate is needed?",
+   "options": [
+    "32 kbps",
+    "64 kbps",
+    "128 kbps",
+    "256 kbps"
+   ],
+   "answer": 2,
+   "solution": [
+    "2 × 8000 = 16,000 samples/s × 8 bits = 128 kbps."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 30,
+   "s": "cn",
+   "t": "tcp-udp",
+   "q": "What is the maximum payload of a TCP segment?",
+   "options": [
+    "65,535",
+    "65,515",
+    "65,495",
+    "65,475"
+   ],
+   "answer": 2,
+   "solution": [
+    "IP datagram 65,535 − 20 (IP header) − 20 (TCP header) = 65,495 bytes."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 31,
+   "s": "algo",
+   "t": "floyd-warshall",
+   "q": "Which algorithm is made for the all-pairs shortest-paths problem?",
+   "options": [
+    "Dijkstra",
+    "Bellman–Ford",
+    "Kruskal",
+    "Floyd–Warshall"
+   ],
+   "answer": 3,
+   "solution": [
+    "Floyd–Warshall finds all pairs in Θ(n³). Dijkstra and Bellman–Ford start from a single source; Kruskal finds a spanning tree."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 32,
+   "s": "algo",
+   "t": "np-completeness",
+   "q": "How can the travelling salesman problem be solved exactly?",
+   "options": [
+    "In polynomial time by dynamic programming",
+    "In polynomial time by branch and bound",
+    "In exponential time by dynamic programming or branch and bound",
+    "In polynomial time by backtracking"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is NP-hard; no polynomial algorithm is known. Dynamic programming (Held–Karp) needs O(n²2<sup>n</sup>)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 33,
+   "s": "algo",
+   "t": "growth-rate-ranking",
+   "q": "Which function is asymptotically the smallest?",
+   "options": [
+    "lg(lg* n)",
+    "lg*(lg n)",
+    "lg(n!)",
+    "lg*(n!)"
+   ],
+   "answer": 0,
+   "solution": [
+    "lg*(lg n) = lg* n − 1, and lg*(n!) is about lg* n as well. lg(n!) = Θ(n lg n).",
+    "lg(lg* n) is the logarithm of the already tiny lg* n."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 34,
+   "s": "ds",
+   "t": "hashing",
+   "q": "A hash table has m = 100 slots and h(k) = ⌊m (kA mod 1)⌋ with A = 0.618033. Where does the key 123456 go?",
+   "options": [
+    "77",
+    "82",
+    "88",
+    "89"
+   ],
+   "answer": 2,
+   "solution": [
+    "123456 × 0.618033 = 76299.882…",
+    "Fraction 0.882 × 100 = 88.2, rounded down 88."
+   ],
+   "check": "computed by script; with the exact (√5 − 1)/2 the slot would be 0"
+  },
+  {
+   "no": 35,
+   "s": "algo",
+   "t": "asymptotic-notation",
+   "q": "f(n) and g(n) are asymptotically non-negative. Which statement is correct?",
+   "options": [
+    "Θ(f(n) · g(n)) = min(f(n), g(n))",
+    "Θ(f(n) · g(n)) = max(f(n), g(n))",
+    "Θ(f(n) + g(n)) = min(f(n), g(n))",
+    "Θ(f(n) + g(n)) = max(f(n), g(n))"
+   ],
+   "answer": 3,
+   "solution": [
+    "max(f, g) ≤ f + g ≤ 2·max(f, g), so f + g = Θ(max(f, g))."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 37,
+   "s": "oop",
+   "t": "java",
+   "q": "How must a class declare a method that implements an interface method in Java?",
+   "options": [
+    "private",
+    "protected",
+    "public",
+    "friend"
+   ],
+   "answer": 2,
+   "solution": [
+    "Interface methods are public, and an implementation may not lower the visibility."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 38,
+   "s": "web",
+   "t": "web-applications",
+   "q": "Which method belongs to the ServletResponse interface?",
+   "options": [
+    "void log(Exception e, String s)",
+    "void destroy()",
+    "int getServerPort()",
+    "void setContentType(String type)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The servlet sets the type of its answer with setContentType, for example \"text/html\"."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 40,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "Which symbols give the frequency of an element in an XML DTD?",
+   "options": [
+    "+ * !",
+    "# * !",
+    "+ * ?",
+    "− * ?"
+   ],
+   "answer": 2,
+   "solution": [
+    "+ one or more, * zero or more, ? zero or one."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 41,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "The DOCTYPE declaration of an XML file refers to which file?",
+   "options": [
+    "Document type definition",
+    "Document type declaration",
+    "Document transfer definition",
+    "Document type language"
+   ],
+   "answer": 0,
+   "solution": [
+    "The DTD (document type definition) lists the allowed elements and their order."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "testing",
+   "q": "What does verification mean?",
+   "options": [
+    "Activities that ensure that the software correctly implements a function",
+    "It answers \"Are we building the product right?\"",
+    "It always needs the software to be executed",
+    "Both the first and the second"
+   ],
+   "answer": 3,
+   "solution": [
+    "Verification: are we building the product right? Validation: are we building the right product?"
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 44,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "Which quality measure describes how compact a program is, in lines of code?",
+   "options": [
+    "Consistency",
+    "Conciseness",
+    "Efficiency",
+    "Accuracy"
+   ],
+   "answer": 1,
+   "solution": [
+    "Conciseness: the compactness of the program in lines of code (McCall's metrics)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 46,
+   "s": "se",
+   "t": "quality-management",
+   "q": "What is adaptive maintenance?",
+   "options": [
+    "Correcting errors that testing did not find",
+    "Porting the software to a new environment",
+    "Improving the performance",
+    "Both porting and improving performance"
+   ],
+   "answer": 1,
+   "solution": [
+    "Adaptive: move to a new platform or OS. Corrective: fix errors. Perfective: improve functions or performance."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 47,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "The design concept of refinement is …",
+   "options": [
+    "a top-down approach",
+    "complementary to abstraction",
+    "a process of elaboration",
+    "all of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "Refinement elaborates a statement step by step from top to bottom. Abstraction hides details, refinement reveals them."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 48,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "When is a design highly modular?",
+   "options": [
+    "Functional cohesion and data coupling",
+    "Coincidental cohesion and data coupling",
+    "Sequential cohesion and content coupling",
+    "Functional cohesion and stamp coupling"
+   ],
+   "answer": 0,
+   "solution": [
+    "Functional cohesion is the best cohesion, data coupling the loosest coupling in the list."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 49,
+   "s": "os",
+   "t": "types-of-os",
+   "q": "Match the operating-system techniques with their advantages.<table><tr><td>a. Spooling</td><td>i. Several jobs in memory improve CPU use</td></tr><tr><td>b. Multiprogramming</td><td>ii. Shared resources on distant computers are used transparently</td></tr><tr><td>c. Time sharing</td><td>iii. I/O and computation overlap</td></tr><tr><td>d. Distributed computing</td><td>iv. Many users share a computer by fast switching</td></tr></table>",
+   "options": [
+    "a-iii, b-i, c-ii, d-iv",
+    "a-iii, b-i, c-iv, d-ii",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-ii, b-iii, c-iv, d-i"
+   ],
+   "answer": 1,
+   "solution": [
+    "Spooling lets the printer work while the CPU goes on with other jobs."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 50,
+   "s": "os",
+   "t": "multilevel-queues",
+   "q": "Which statement is NOT true for multilevel feedback queue scheduling?",
+   "options": [
+    "Queues have different priorities",
+    "Each queue may have its own scheduling algorithm",
+    "Processes are permanently assigned to a queue",
+    "It can be configured to fit a specific system"
+   ],
+   "answer": 2,
+   "solution": [
+    "Feedback means that processes move between queues. In the plain multilevel queue they stay in one queue."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 51,
+   "s": "os",
+   "t": "paging-tlb",
+   "q": "What does the memory management unit (MMU) do?",
+   "options": [
+    "It is an associative memory that stores the TLB",
+    "It creates dynamic partitions for multiprogramming",
+    "It is a chip that maps virtual to physical addresses",
+    "It is an algorithm that allocates and frees main memory"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is hardware that translates every virtual address into a physical one."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 52,
+   "s": "os",
+   "t": "classic-sync-problems",
+   "q": "The dining philosophers problem is a …",
+   "options": [
+    "producer–consumer problem",
+    "classical IPC problem",
+    "starvation problem",
+    "synchronization primitive"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is one of the classical interprocess communication problems, together with readers–writers and the sleeping barber."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 53,
+   "s": "os",
+   "t": "file-systems",
+   "q": "With which allocation method is it easy to insert and delete blocks of a file?",
+   "options": [
+    "Index",
+    "Linked",
+    "Contiguous",
+    "Bit map"
+   ],
+   "answer": 1,
+   "solution": [
+    "Only the pointers of the neighbouring blocks change. With contiguous allocation all later blocks must move."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 54,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which type can a Unix file have?",
+   "options": [
+    "Regular file",
+    "Directory file",
+    "Device file",
+    "Any of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "In Unix everything is a file: regular files, directories, devices, pipes, sockets, links."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 55,
+   "s": "is",
+   "t": "ecommerce-mis-erp",
+   "q": "Match the levels of knowledge management.<table><tr><td>a. Intelligence</td><td>i. Contextual, tacit, needs learning to transfer</td></tr><tr><td>b. Knowledge</td><td>ii. Scattered facts, easily transferable</td></tr><tr><td>c. Information</td><td>iii. Judgemental</td></tr><tr><td>d. Data</td><td>iv. Codifiable, with relevance and purpose</td></tr></table>",
+   "options": [
+    "a-iii, b-ii, c-iv, d-i",
+    "a-iii, b-i, c-iv, d-ii",
+    "a-i, b-ii, c-iii, d-iv",
+    "a-i, b-iii, c-iv, d-ii"
+   ],
+   "answer": 1,
+   "solution": [
+    "From bottom to top: data (facts), information (with purpose), knowledge (in a person's head), intelligence (judgement)."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 56,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Match the ways to represent knowledge.<table><tr><td>a. Frames</td><td>i. Pictures of objects, their attributes and relationships</td></tr><tr><td>b. Conceptual dependencies</td><td>ii. Stereotyped events of the real world</td></tr><tr><td>c. Associative networks</td><td>iii. Record-like structures that group related knowledge</td></tr><tr><td>d. Scripts</td><td>iv. Structures and primitives that represent sentences</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iii, b-iv, c-ii, d-i",
+    "a-iv, b-iii, c-i, d-ii",
+    "a-iv, b-iii, c-ii, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "Frame = record, conceptual dependency = sentence, network = picture, script = event."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 57,
+   "s": "maths",
+   "t": "logic",
+   "q": "P ↔ Q is equivalent to which formula?",
+   "options": [
+    "¬(P ∨ Q) ∧ ¬(Q ∨ P)",
+    "(¬P ∨ Q) ∧ (¬Q ∨ P)",
+    "(P ∨ Q) ∧ (Q ∨ P)",
+    "¬(P ∨ Q) → ¬(Q ∨ P)"
+   ],
+   "answer": 1,
+   "solution": [
+    "P ↔ Q means (P → Q) ∧ (Q → P), and P → Q is ¬P ∨ Q."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 58,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "What is true for branch-and-bound search?",
+   "options": [
+    "Underestimates of the remaining distance may lead away from the optimal path",
+    "Overestimates can never cause the right path to be overlooked",
+    "The dynamic programming principle can discard redundant partial paths",
+    "All of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "If two partial paths reach the same node, only the cheaper one is kept.",
+    "Underestimates are safe; overestimates can make the search miss the best path."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 59,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "Match the search techniques.<table><tr><td>a. Steepest-ascent hill climbing</td><td>i. Keeps all partial paths that may be explored further</td></tr><tr><td>b. Branch and bound</td><td>ii. Finds problem states that satisfy a set of constraints</td></tr><tr><td>c. Constraint satisfaction</td><td>iii. Finds the difference between the current state and the goal</td></tr><tr><td>d. Means–ends analysis</td><td>iv. Looks at all moves from the current state and takes the best</td></tr></table>",
+   "options": [
+    "a-i, b-iv, c-iii, d-ii",
+    "a-iv, b-i, c-ii, d-iii",
+    "a-i, b-iv, c-ii, d-iii",
+    "a-iv, b-ii, c-i, d-iii"
+   ],
+   "answer": 1,
+   "solution": [
+    "Steepest ascent compares all neighbours; means–ends analysis reduces the difference to the goal."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 60,
+   "s": "is",
+   "t": "ecommerce-mis-erp",
+   "q": "Match the methods of building an information system.<table><tr><td>a. Joint application design (JAD)</td><td>i. Fast iterations of a few weeks with frequent communication, testing and delivery</td></tr><tr><td>b. Computer-aided software engineering (CASE)</td><td>ii. Reusable applications with one specific function, close to web services</td></tr><tr><td>c. Agile development</td><td>iii. Tools that automate many tasks of the life cycle</td></tr><tr><td>d. Component-based technology</td><td>iv. Group meetings to collect requirements and create the design</td></tr></table>",
+   "options": [
+    "a-i, b-iii, c-ii, d-iv",
+    "a-iv, b-iii, c-i, d-ii",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iii, b-i, c-iv, d-ii"
+   ],
+   "answer": 1,
+   "solution": [
+    "JAD = group sessions, CASE = tools, agile = short iterations, components = reusable parts."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 61,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "Which grammar generates {w ∈ {0,1}* | w has more 0s than 1s}?",
+   "options": [
+    "S → 0 | 0S | 1SS",
+    "S → 0S | 1S | 0SS | 1SS | 0 | 1",
+    "S → 0 | 0S | 1SS | S1S | SS1",
+    "S → 0S | 1S | 0 | 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "A string with extra 0s is built from two such strings and a 1 placed before, between or after them.",
+    "Leaving out S1S and SS1 loses strings such as 001."
+   ],
+   "check": "all strings up to length 8 checked by script"
+  },
+  {
+   "no": 62,
+   "s": "toc",
+   "t": "decidability",
+   "q": "S1: If L<sub>1</sub> and L<sub>2</sub> are recursively enumerable, so are L<sub>1</sub> ∪ L<sub>2</sub> and L<sub>1</sub> ∩ L<sub>2</sub>.<br>S2: The set of recursively enumerable languages is countable.",
+   "options": [
+    "Only S1 is correct",
+    "Only S2 is correct",
+    "Neither is correct",
+    "Both are correct"
+   ],
+   "answer": 3,
+   "solution": [
+    "S1: run both machines in parallel (union) or one after the other (intersection).",
+    "S2: each such language has a Turing machine, and Turing machines are finite strings."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 63,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "What is true about these grammars?<pre>G1: S → AB | aaB,  A → aA | ε,  B → bB | ε\nG2: S → A | B,  A → aAb | ab,  B → abB | ε</pre>",
+   "options": [
+    "G1 is ambiguous, G2 is not",
+    "G1 is not ambiguous, G2 is",
+    "Both are ambiguous",
+    "Neither is ambiguous"
+   ],
+   "answer": 2,
+   "solution": [
+    "G1: aa comes from S → AB (A gives aa) and from S → aaB.",
+    "G2: ab comes from A and from B. Both are ambiguous."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 64,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "Eight symbols have the probabilities 1/30, 1/30, 1/30, 2/30, 3/30, 5/30, 5/30 and 12/30. What is the average length of a Huffman code in bits per symbol?",
+   "options": [
+    "67/30",
+    "70/34",
+    "76/30",
+    "78/30"
+   ],
+   "answer": 2,
+   "solution": [
+    "Merges (in 30ths): 1+1 = 2, 1+2 = 3, 2+3 = 5, 3+5 = 8, 5+5 = 10, 8+10 = 18, 12+18 = 30.",
+    "Sum of the merged weights: 76, so 76/30 ≈ 2.53."
+   ],
+   "check": "computed by script"
+  },
+  {
+   "no": 65,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "Where does the redundancy in images come from?",
+   "options": [
+    "Pixel decorrelation",
+    "Pixel correlation",
+    "Pixel quantization",
+    "Image size"
+   ],
+   "answer": 1,
+   "solution": [
+    "Neighbouring pixels are usually similar, so one can be predicted from the other. Compression uses this correlation."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 66,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A binary Hamming code has r check digits. How many message digits does it have?",
+   "options": [
+    "2<sup>r</sup> − 1",
+    "2<sup>r</sup> − r − 1",
+    "2<sup>r</sup> − r + 1",
+    "2<sup>r</sup> + r − 1"
+   ],
+   "answer": 1,
+   "solution": [
+    "The code word has 2<sup>r</sup> − 1 digits, r of them check digits: 2<sup>r</sup> − r − 1. Example r = 3: 4 message bits, the (7, 4) code."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 68,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "Vogel's method gives this first solution (cost, amount in brackets). What is true for it?<pre>          W1        W2       W3     Supply\nF1     16 (140)   20       12 (60)   200\nF2     14 (40)     8 (120)  18       160\nF3     26         24       16 (90)    90\nDemand   180      120      150</pre>",
+   "options": [
+    "It is degenerate",
+    "It is optimal",
+    "It needs to be improved",
+    "It is infeasible"
+   ],
+   "answer": 1,
+   "solution": [
+    "Five occupied cells = 3 + 3 − 1, so it is not degenerate.",
+    "All empty cells have a positive cost change, so the cost 5920 is already the minimum."
+   ],
+   "check": "minimum found by script"
+  },
+  {
+   "no": 69,
+   "s": "or",
+   "t": "linear-programming",
+   "q": "Which statements are true?<br>S1: The dual of the dual is the primal.<br>S2: If the primal or the dual is unbounded, the other has no feasible solution.<br>S3: If one of them has a finite optimal solution, so has the other, and the optimal values are equal.",
+   "options": [
+    "S1 and S2",
+    "S1 and S3",
+    "S2 and S3",
+    "S1, S2 and S3"
+   ],
+   "answer": 3,
+   "solution": [
+    "All three belong to the duality theorems of linear programming."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 70,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "Class C1 has the points (1, 1.5) and (1, −1.5); class C2 has (−2, 2.5) and (−2, −2.5). Which line can be the decision boundary of a single perceptron?",
+   "options": [
+    "x<sub>1</sub> + x<sub>2</sub> + 1.5 = 0",
+    "x<sub>1</sub> + x<sub>2</sub> − 1.5 = 0",
+    "x<sub>1</sub> + 1.5 = 0",
+    "x<sub>1</sub> − 1.5 = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "x<sub>1</sub> = −1.5 has both C1 points (x<sub>1</sub> = 1) on one side and both C2 points (x<sub>1</sub> = −2) on the other."
+   ],
+   "check": "all four lines tested"
+  },
+  {
+   "no": 71,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "A = {(1, 0.3), (2, 0.6), (3, 1), (4, 0.7), (5, 0.2)} and B = {(10, 0.5), (11, 1), (12, 0.5)} are fuzzy integers. What is A + B with max–min fuzzy arithmetic?",
+   "options": [
+    "{(11, 0.8), (13, 1), (15, 1)}",
+    "{(11, 0.3), (12, 0.5), (13, 1), (14, 1), (15, 1), (16, 0.5), (17, 0.2)}",
+    "{(11, 0.3), (12, 0.5), (13, 0.6), (14, 1), (15, 1), (16, 0.5), (17, 0.2)}",
+    "{(11, 0.3), (12, 0.5), (13, 0.6), (14, 1), (15, 0.7), (16, 0.5), (17, 0.2)}"
+   ],
+   "answer": 3,
+   "solution": [
+    "For each sum z take the best of min(μ<sub>A</sub>(x), μ<sub>B</sub>(y)).",
+    "Example 13: max(min(0.3, 0.5), min(0.6, 1), min(1, 0.5)) = 0.6.",
+    "Example 15: max(min(1, 0.5), min(0.7, 1), min(0.2, 0.5)) = 0.7."
+   ],
+   "check": "computed by script"
+  },
+  {
+   "no": 72,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "y = (x − 3)² + 2, and \"around 4\" = {(2, 0.3), (3, 0.6), (4, 1), (5, 0.6), (6, 0.3)}. What is the fuzzy set f(around 4)?",
+   "options": [
+    "{(2, 0.6), (3, 0.3), (6, 1), (11, 0.3)}",
+    "{(2, 0.6), (3, 1), (6, 1), (11, 0.3)}",
+    "{(2, 0.6), (3, 1), (6, 0.6), (11, 0.3)}",
+    "{(2, 0.6), (3, 0.3), (6, 0.6), (11, 0.3)}"
+   ],
+   "answer": 2,
+   "solution": [
+    "2 → 3, 3 → 2, 4 → 3, 5 → 6, 6 → 11.",
+    "3 is reached from 2 (0.3) and from 4 (1): take the larger, 1."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 73,
+   "s": "os",
+   "t": "fork-ipc",
+   "q": "Match the Unix system calls.<table><tr><td>a. exec</td><td>i. Creates a new process</td></tr><tr><td>b. brk</td><td>ii. Puts another program into the process's memory</td></tr><tr><td>c. wait</td><td>iii. Changes the size of the data region</td></tr><tr><td>d. fork</td><td>iv. Waits for the end of a child process</td></tr></table>",
+   "options": [
+    "a-ii, b-iii, c-iv, d-i",
+    "a-iii, b-ii, c-iv, d-i",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iv, b-iii, c-i, d-ii"
+   ],
+   "answer": 0,
+   "solution": [
+    "fork copies the process, exec replaces its program, wait collects the child, brk moves the end of the heap."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 74,
+   "s": "os",
+   "t": "windows",
+   "q": "What is WOW32?",
+   "options": [
+    "A Win32 API library for creating processes and threads",
+    "A special file system in the NT name space",
+    "Kernel-mode objects reached through the Win32 API",
+    "An environment that runs 16-bit Windows applications on 32-bit machines"
+   ],
+   "answer": 3,
+   "solution": [
+    "WOW = Windows on Windows: it lets 16-bit programs run on 32-bit Windows."
+   ],
+   "check": "solved here"
+  },
+  {
+   "no": 75,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What does this Unix command do?<pre>$ vi file1 file2</pre>",
+   "options": [
+    "Edits file1 and stores its contents in file2",
+    "Both files can be edited; ex commands move between them",
+    "Both files can be edited; the mv command moves between them",
+    "Edits file1, saves it and always goes on to file2"
+   ],
+   "answer": 1,
+   "solution": [
+    "vi opens both files one after the other; the ex commands :n (next) and :rew (rewind) move between them."
+   ],
+   "check": "solved here"
+  }
+ ]
+}
