@@ -1622,6 +1622,169 @@
    ],
    "src": "gfg:gate-cs-2005-gq",
    "verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "pool": "5377",
+   "q": "N = {1, 2, …, n}; A ⊆ N and B ⊆ N are arbitrary subsets. How many of the n! permutations π of N satisfy min(π(A)) = min(π(B))? (π(S) is the set of images of the elements of S.)",
+   "options": [
+    "(n − |A ∪ B|)·|A|·|B|",
+    "(|A|² + |B|²)·n²",
+    "n!·|A ∩ B| / |A ∪ B|",
+    "|A ∩ B|² / C(n, |A ∪ B|)"
+   ],
+   "answer": 2,
+   "solution": [
+    "min(π(A)) = min(π(B)) exactly when the element of A ∪ B that gets the smallest image lies in A ∩ B.",
+    "In a random permutation each of the |A ∪ B| elements is equally likely to get the smallest image, so the fraction of good permutations is |A ∩ B| / |A ∪ B|.",
+    "Count = n!·|A ∩ B| / |A ∪ B| (matches a brute-force count over all permutations for n = 3, 4, 5)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c2.py: brute force over permutations / paths / strings, small models, truth tables); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "pool": "5378",
+   "q": "S = {1, 2, …, m}, m &gt; 3. X<sub>1</sub>, …, X<sub>n</sub> are subsets of S, each of size 3. f(i) = number of sets X<sub>j</sub> that contain i. Then Σ<sub>i=1</sub><sup>m</sup> f(i) equals",
+   "options": [
+    "3m",
+    "3n",
+    "2m + 1",
+    "2n + 1"
+   ],
+   "answer": 1,
+   "solution": [
+    "Count the pairs (i, X<sub>j</sub>) with i ∈ X<sub>j</sub> in two ways.",
+    "By elements it is Σ f(i); by sets it is 3 + 3 + … = 3n, since each set has 3 elements."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c2.py: brute force over permutations / paths / strings, small models, truth tables); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "pool": "7387",
+   "q": "A set X is stored as a Boolean array x[0..n−1] with x[i] = 1 if i ∈ X, else 0. With x, y, z such arrays:<pre>for (i = 0; i &lt; n; ++i)\n    z[i] = (x[i] ∧ ¬y[i]) ∨ (¬x[i] ∧ y[i]);</pre>The set Z computed is",
+   "options": [
+    "X ∩ Y",
+    "X ∪ Y",
+    "(X − Y) ∩ (Y − X)",
+    "(X − Y) ∪ (Y − X)"
+   ],
+   "answer": 3,
+   "solution": [
+    "x ∧ ¬y means “in X, not in Y”: X − Y. ¬x ∧ y means Y − X.",
+    "Their OR is the symmetric difference (X − Y) ∪ (Y − X); option (C) is always empty."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "pool": "5364",
+   "q": "S = {A, B, C, D} with four partitions: π<sub>1</sub> = {ABCD}, π<sub>2</sub> = {AB}, {CD}, π<sub>3</sub> = {ABC}, {D}, π<sub>4</sub> = {A}, {B}, {C}, {D}. On S′ = {π<sub>1</sub>, π<sub>2</sub>, π<sub>3</sub>, π<sub>4</sub>}, π<sub>i</sub> P π<sub>j</sub> iff π<sub>i</sub> refines π<sub>j</sub>. What does the poset diagram of (S′, P) look like?",
+   "options": [
+    "A chain: π<sub>4</sub> below π<sub>3</sub> below π<sub>2</sub> below π<sub>1</sub>",
+    "A triangle: π<sub>3</sub> below π<sub>2</sub> below π<sub>1</sub>, and π<sub>3</sub> below π<sub>4</sub> below π<sub>1</sub>",
+    "A diamond: π<sub>4</sub> at the bottom, π<sub>2</sub> and π<sub>3</sub> side by side in the middle, π<sub>1</sub> at the top",
+    "π<sub>4</sub> at the bottom with π<sub>1</sub>, π<sub>2</sub>, π<sub>3</sub> each directly above it and not related to each other"
+   ],
+   "answer": 2,
+   "solution": [
+    "π<sub>4</sub> (all singletons) refines every partition, and every partition refines π<sub>1</sub> (one block).",
+    "π<sub>2</sub> and π<sub>3</sub> do not refine each other: {AB} sits inside {ABC} but {CD} fits in no block of π<sub>3</sub>; {ABC} fits in no block of π<sub>2</sub>.",
+    "So π<sub>4</sub> is the bottom, π<sub>1</sub> the top, and π<sub>2</sub>, π<sub>3</sub> are incomparable in between — a diamond."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "pool": "8267",
+   "q": "Four Hasse diagrams (each edge goes from a lower element up to a higher one):<br>(i) a diamond: bottom b, middle l and r, top t (b–l, b–r, l–t, r–t).<br>(ii) top t; middle l and r below t; below both l and r sit two elements m and b (m–l, m–r, b–l, b–r), with m and b not comparable.<br>(iii) top t; U and V below t; X and Y below both U and V (X–U, X–V, Y–U, Y–V); bottom b below X and Y.<br>(iv) a pentagon: bottom b; on one side q then p above it (b–q–p), on the other side r (b–r); top t above p and r.<br>Which of them are lattices?",
+   "options": [
+    "(i) and (iv) only",
+    "(ii) and (iii) only",
+    "(iii) only",
+    "(i), (ii) and (iv) only"
+   ],
+   "answer": 0,
+   "solution": [
+    "A lattice needs a unique least upper bound and greatest lower bound for every pair.",
+    "(ii): l and r have lower bounds m and b, which are not comparable — no greatest lower bound. (iii): X and Y have upper bounds U and V, not comparable — no least upper bound.",
+    "(i) (the diamond) and (iv) (the pentagon N<sub>5</sub>) give a unique join and meet for every pair — both are lattices (all pairs checked by script)."
+   ],
+   "src": "gfg:gate-it-2008-gq",
+   "verified": "figure viewed and redrawn as edge lists; joins/meets of every pair checked in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "pool": "6362",
+   "q": "A robot on the plane moves one unit right or one unit up per step: from (i, j) to (i + 1, j) or (i, j + 1). How many distinct paths take it from (0, 0) to (10, 10)?",
+   "options": [
+    "C(20, 10)",
+    "2<sup>20</sup>",
+    "2<sup>10</sup>",
+    "None of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every path is 20 moves: 10 rights and 10 ups in some order.",
+    "Choosing which 10 of the 20 moves are rights gives C(20, 10) = 184756 (matched by a grid DP)."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c2.py: brute force over permutations / paths / strings, small models, truth tables); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2007",
+   "year": 2007,
+   "pool": "6363",
+   "q": "Same robot (moves right or up by one unit). It may not use the segment from (4, 4) to (5, 4). How many paths now lead from (0, 0) to (10, 10)?",
+   "options": [
+    "2<sup>9</sup>",
+    "2<sup>19</sup>",
+    "C(8, 4) × C(11, 5)",
+    "C(20, 10) − C(8, 4) × C(11, 5)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Paths that use the banned step go (0, 0) → (4, 4), step right to (5, 4), then (5, 4) → (10, 10): C(8, 4) × C(11, 5) of them.",
+    "Subtract from all C(20, 10) paths: 184756 − 70 × 462 = 152416 (same as a grid DP with that edge removed)."
+   ],
+   "src": "gfg:gate-cs-2007-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c2.py: brute force over permutations / paths / strings, small models, truth tables); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2008",
+   "year": 2008,
+   "pool": "7296",
+   "q": "x<sub>n</sub> is the number of binary strings of length n with no two consecutive 0s. Which recurrence does x<sub>n</sub> satisfy?",
+   "options": [
+    "x<sub>n</sub> = 2x<sub>n−1</sub>",
+    "x<sub>n</sub> = x<sub>⌊n/2⌋</sub> + 1",
+    "x<sub>n</sub> = x<sub>⌊n/2⌋</sub> + n",
+    "x<sub>n</sub> = x<sub>n−1</sub> + x<sub>n−2</sub>"
+   ],
+   "answer": 3,
+   "solution": [
+    "A valid string ends in 1 (any valid string of length n − 1, then 1) or in 10 (any valid string of length n − 2, then 10).",
+    "So x<sub>n</sub> = x<sub>n−1</sub> + x<sub>n−2</sub>; counting gives 2, 3, 5, 8, 13, … ."
+   ],
+   "src": "gfg:gate-cs-2008-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c2.py: brute force over permutations / paths / strings, small models, truth tables); compared with the GATE key"
   }
  ]
 }
