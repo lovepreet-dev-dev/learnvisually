@@ -676,6 +676,28 @@
    ],
    "src": "gfg:gate-cs-1997",
    "verified": "reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "pool": "12045",
+   "q": "Consider this program:<pre>int f1() { return 1; }\nint f3() { return 5; }\nint f2(int X) {\n    f3();\n    if (X == 1) return f1();\n    else return X + f2(X - 1);\n}\nint main() {\n    f1();\n    f2(2);\n    f3();\n    return 0;\n}</pre>Which is the activation tree of main? (Children are listed left to right in call order.)",
+   "options": [
+    "main → f1, f2, f3; that f2 → f3, f2; the inner f2 → f3, f1",
+    "main → f1, f2, f3; that f2 → f3, f1",
+    "main → f1; f1 → f2; f2 → f2, f2",
+    "main → f1, f2, f3; that f2 → f3, f2, f1"
+   ],
+   "answer": 0,
+   "solution": [
+    "main calls f1, then f2(2), then f3 — three children.",
+    "f2(2) calls f3, then (X ≠ 1) f2(1).",
+    "f2(1) calls f3, then (X = 1) f1.",
+    "Tree: main → f1, f2, f3; f2(2) → f3, f2(1); f2(1) → f3, f1 — option A."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "traced by hand; compared with the GATE key"
   }
  ]
 }

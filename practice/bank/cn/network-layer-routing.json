@@ -646,6 +646,28 @@
    ],
    "src": "gfg:gate-cs-2022-23",
    "verified": "reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "pool": "8241",
+   "q": "Node F has neighbours A, E, D and G and measures its delays to them as 8, 10, 12 and 6 ms. It receives these delay vectors (to A, B, C, D, E, F, G):<br>from A: 0, 40, 14, 17, 21, 9, 24<br>from D: 20, 8, 30, 0, 14, 7, 22<br>from E: 24, 27, 7, 20, 0, 11, 22<br>from G: 21, 24, 22, 19, 22, 10, 0<br>Using distance-vector routing, what is F's new table (delays to A, B, C, D, E, F, G)?",
+   "options": [
+    "8, 20, 17, 12, 10, 0, 6",
+    "21, 8, 7, 19, 14, 0, 22",
+    "8, 20, 17, 12, 10, 16, 6",
+    "8, 8, 7, 12, 10, 0, 6"
+   ],
+   "answer": 0,
+   "solution": [
+    "For each destination take min over neighbours of (delay to the neighbour + the neighbour's reported delay).",
+    "A: min(8+0, 10+24, 12+20, 6+21) = 8. B: min(48, 37, 20, 30) = 20 (via D). C: min(22, 17, 42, 28) = 17 (via E).",
+    "D: min(25, 30, 12, 25) = 12. E: min(29, 10, 26, 28) = 10. F: 0. G: min(32, 32, 34, 6) = 6.",
+    "F = (8, 20, 17, 12, 10, 0, 6)."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "computed by hand and rechecked; compared with the GATE key"
   }
  ]
 }

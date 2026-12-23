@@ -1664,6 +1664,34 @@
 "verified": "reasoned from the redrawn table; compared with the GATE key"
 },
 {
+"id": "gateit-2007-8233",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Finite automata P and Q over {a, b, c}; in both, every state is accepting.<br>P: p0 (start) –a→ p1, p0 –b→ p2, p1 –b→ p2, p1 –a→ p3, p2 –a→ p1, p2 –b→ p3, p3 –c→ p2.<br>Q: q0 (start) –b→ q1, q0 –a→ q2, q1 –a→ q2, q2 –b→ q1, q2 –a→ q3, q3 –b→ q2, q3 –c→ q1.<br>Which automaton (start r0, every state accepting) recognises L(P) ∩ L(Q)?<br>(A) r0 –a→ r1, r0 –b→ r2, r1 –b→ r2, r2 –a→ r1, r1 –a→ r3, r3 –c→ r2<br>(B) r0 –a→ r1, r0 –b→ r2, r1 –b→ r2, r2 –a→ r1, r1 –b→ r3, r3 –c→ r2<br>(C) as (B) plus r2 –b→ r3<br>(D) r0 –a→ r1, r0 –c→ r2, r1 –b→ r2, r2 –a→ r1, r2 –b→ r3, r1 –b→ r3, r3 –c→ r2",
+"options": [
+"A",
+"B",
+"C",
+"D"
+],
+"answer": 0,
+"solution": [
+"Build the product automaton: a pair state moves only on a symbol both machines allow.",
+"(p0,q0) –a→ (p1,q2) and –b→ (p2,q1); (p1,q2) –b→ (p2,q1) and –a→ (p3,q3); (p2,q1) –a→ (p1,q2); (p3,q3) –c→ (p2,q1). No other moves survive.",
+"Renaming the four pairs r0, r1 = (p1,q2), r2 = (p2,q1), r3 = (p3,q3) gives exactly (A)."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 50,
+"verified": "languages compared on all strings up to length 7 (/private/tmp/pyqr11/p8233.py); compared with the GATE key"
+},
+{
 "id": "gateit-2007-8254",
 "exam": "GATE IT",
 "label": "GATE IT 2007",
