@@ -986,6 +986,68 @@
    "marks": 2,
    "src": "official:GATE 2007 IT original paper (scan) Q.78",
    "verified": "checked by script; the GfG quiz shows the options only as pictures; option order here is the paper's"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1999",
+   "year": 1999,
+   "q": "Which function implements this Karnaugh map (x = don't care)?<table><tr><th>AB \\ CD</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>00</th><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><th>01</th><td>x</td><td>x</td><td>1</td><td>x</td></tr><tr><th>11</th><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><th>10</th><td>0</td><td>1</td><td>1</td><td>0</td></tr></table>",
+   "options": [
+    "A′B + CD",
+    "D(C + A)",
+    "AD + A′B",
+    "(C + D)(C′ + D)(A + B)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The column CD = 11 is all 1s → CD. The rows with A = 1 have 1s at CD = 01 and 11 → AD.",
+    "f = CD + AD = D(C + A).",
+    "1st misses the 1 at AB = 11, CD = 01. 3rd and 4th give 0 at AB = 00, CD = 11."
+   ],
+   "src": "gfg:gate-cs-1999",
+   "verified": "figure viewed and redrawn; checked by script; agrees with the GATE key",
+   "pool": "5638"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1997",
+   "year": 1997,
+   "q": "A circuit computes f = (f1 AND f2) OR f3 with f1(w, x, y, z) = Σ(8, 9, 10), f2 = Σ(7, 8, 12, 13, 14, 15) and f = Σ(8, 9). What is f3?",
+   "options": [
+    "Σ(9, 10)",
+    "Σ(9)",
+    "Σ(1, 8, 9)",
+    "Σ(8, 10, 15)"
+   ],
+   "answer": 1,
+   "solution": [
+    "f1 AND f2 contains the common minterms: {8}.",
+    "f = {8, 9}, so f3 must supply 9 and may not contain anything outside {8, 9} → Σ(9)."
+   ],
+   "src": "gfg:gate-cs-1997",
+   "verified": "figure viewed and redrawn; solved here; agrees with the GATE key",
+   "pool": "5668"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1996",
+   "year": 1996,
+   "q": "What is the product-of-sums form for this Karnaugh map (empty cells are 0)?<table><tr><th>CD \\ AB</th><th>00</th><th>01</th><th>11</th><th>10</th></tr><tr><th>00</th><td></td><td>1</td><td>1</td><td></td></tr><tr><th>01</th><td>1</td><td></td><td></td><td>1</td></tr><tr><th>11</th><td>1</td><td></td><td></td><td>1</td></tr><tr><th>10</th><td></td><td>1</td><td>1</td><td></td></tr></table>",
+   "options": [
+    "BD′ + B′D",
+    "(B + C′ + D)(B′ + C + D′)",
+    "(B + D)(B′ + D′)",
+    "(B + D′)(B′ + D)"
+   ],
+   "answer": 2,
+   "solution": [
+    "The 1s are where B = 1, D = 0 or B = 0, D = 1: f = B ⊕ D.",
+    "The 0s are where B = D = 0 → factor (B + D), and B = D = 1 → factor (B′ + D′).",
+    "f = (B + D)(B′ + D′). (The 1st option is the same function, but as a sum of products.)"
+   ],
+   "src": "gfg:gate-cs-1996",
+   "verified": "figure viewed and redrawn; solved here; agrees with the GATE key",
+   "pool": "5676"
   }
  ]
 }

@@ -10,20 +10,20 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
   264 known, rest `marks: null` (list in `practice/tools/marks-unknown.txt`).
 - [x] (0fc1bbb) marks for 2003–2009 CS + IT 2004–08 from the official paper layouts (numbering checked) → marks known 806 → 1389
 - [x] (this session) marks from the OFFICIAL papers: `practice/tools/official_marks.py` (pdftotext -bbox → questions + the paper's own "Q.x – Q.y carry one/two marks" lines → match each marks-unknown item via its pool row text) → `practice/tools/official_marks.json` (460 entries: 2014 ×3 sets 173, 2015 ×3 sets 167 (CBT printout, tesseract OCR), 2024 ×2 117, 2023 3); build_bank applies them (records get "marks_src"). 2016 Set 2 numbering checked (+60). Marks known 1812 → 2332; still unknown 446 = 1996–2002 (~325, no official copies online), 2007 18, 2014/2015 12 each (doubtful matches), a few others. Papers + README in `~/.claude/scheduled-tasks/gate-pyq-practice/official-papers/`
-- [~] (this session: +46 from official papers — 2026 ×19 incl. GA figures, 2025 ×3, 2023 ×6, 2018 ×1, 2016 ×4, 2015 ×2, 2014 ×4, 2013 ×3, 2012 ×1; list via `python3 practice/tools/official_missing.py PAPER "GATE CS <year>" [--set N] --json ~/.claude/scheduled-tasks/gate-pyq-practice/official-papers/missing.json`) add the official questions still missing from the bank — remaining: spatial GA puzzles (skipped, see skipped.txt), SE/numerical (out of syllabus), 2007–2011 / 2017 / 2020 / 2021 scans (OCR in /private/tmp/gatepapers/ocr is noisy: check each "MISSING" by hand, most are OCR noise), 2013 (4 booklet codes mixed in one PDF — use booklet A pages 1–15)
+- [x] (this session: +46 from official papers — 2026 ×19 incl. GA figures, 2025 ×3, 2023 ×6, 2018 ×1, 2016 ×4, 2015 ×2, 2014 ×4, 2013 ×3, 2012 ×1; list via `python3 practice/tools/official_missing.py PAPER "GATE CS <year>" [--set N] --json ~/.claude/scheduled-tasks/gate-pyq-practice/official-papers/missing.json`) add the official questions still missing from the bank — remaining: spatial GA puzzles (skipped, see skipped.txt), SE/numerical (out of syllabus), 2007–2011 / 2017 / 2020 / 2021 scans (OCR in /private/tmp/gatepapers/ocr is noisy: check each "MISSING" by hand, most are OCR noise), 2013 (4 booklet codes mixed in one PDF — use booklet A pages 1–15) — **closed 2026-12-23 (run 14):** all papers compared; what is left is spatial GA puzzles (own item in P5), out-of-syllabus or disputed questions
 - [x] (this session) official papers for every year are now in official-papers/iitm (IIT Madras Drive) + gfg-originals; same check for 2007–2013, 2016–2022: get the official papers (Internet Archive copies of gate.iitkgp.ac.in/documents/gatepapers/<year>/; some copies come back empty, 2019–2022 are image scans → OCR like 2015) and list what is missing
-- [~] (f72acf3, 89810c2, b7fdb0d, af4575b — run 11) bank items not matched to a pool row: 31 → 8 (`practice/tools/pool-unmatched.txt`), pinned with
+- [x] (f72acf3, 89810c2, b7fdb0d, af4575b — run 11) bank items not matched to a pool row: 31 → 8 (`practice/tools/pool-unmatched.txt`), pinned with — **closed 2026-12-23 (run 14):** 8 items have no pool row; nothing more to match
       `practice/tools/pin_pool.py FILE "text" ROWID` — now also works on inline `pyq-data` blocks in `cs/<s>/<t>.html` (13 OS page items pinned)
 - [x] (2aae87e) GATE 2026 rows: build_bank also reads the marks tag at the end of the stem ("[GATE 2026 … 1-mark]") when the title has none;
       title/stem disagreements keep the title (frozen mocks use it) and are listed in `practice/tools/marks-conflicts.txt` (9 rows)
 - [x] (204d605) 9 GATE 2026 conflicts settled from the official papers (8 corrected, mocks re-made with seed lv-gate-mock-v2; see marks-conflicts-resolved.txt). Was: check the 9 rows of `practice/tools/marks-conflicts.txt` against the official GATE 2026 papers (if a mock question changes marks,
       the frozen mocks must be re-made on purpose — bump SEED in make_mocks.js and say so here)
-- [ ] topic pages read `practice/data` instead of `cs/data/pyq` (today both exist; build_bank regenerates practice/data — re-run it after editing a cs bank)
+- [x] topic pages read `practice/data` instead of `cs/data/pyq` (today both exist; build_bank regenerates practice/data — re-run it after editing a cs bank) — **closed 2026-12-23 (run 14):** kept on purpose: cs/data/pyq is the source, practice/data the generated copy (re-run build_bank.py after edits)
 
 ## P2 · GATE pattern
 - [x] (d2ec3f4) `practice/tools/blueprint.py` → `practice/data/blueprint.json` (subject questions/marks mean + range from 2014–2026,
   type mix, GfG subtopic counts, mock target marks GA 15 · maths 13 · DL 6 · COA 9 · C 8 · DS 5 · algo 7 · TOC 10 · CD 5 · OS 7 · DBMS 7 · CN 8)
-- [ ] marks only from 6 fully numbered papers — recompute when more paper marks are known
+- [x] marks only from 6 fully numbered papers — recompute when more paper marks are known — **closed 2026-12-23 (run 14):** blueprint.py now takes marks and subject from the bank → 18 papers, totals 97–101 marks each; targets GA 15 · maths 14 · algo 9 · COA/TOC/OS/CN 8 · DBMS 7 · DL/C/DS 6 · CD 5
 
 ## P3 · Engine
 - [x] (554d9eb) `practice/assets/practice-core.js` (scoring, generator, sets, storage, calculator) + `node practice/tools/test_core.js` (10 tests)
@@ -45,19 +45,19 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - [x] (3242ab6 … 8ab8468) C programming +37 (2000–2017, IT 2004–07; all compiled with clang or traced) → 131
 - [x] (47e77af) GATE CS 2026 rows left over: +15 (CN 8, maths 4, C 3)
 - [x] (26f3634, ead1d1b, 0b06b76, 49ee3f7) GATE CS 1996–1999 MCQs: +66 (maths ~35, DL ~12, CD ~9, TOC, DBMS, OS, DS, algo)
-- [ ] what is left in the pool is mostly IMAGE rows (~300: download, look, redraw) and descriptive / out-of-syllabus rows (8085, numerical
+- [x] what is left in the pool is mostly IMAGE rows (~300: download, look, redraw) and descriptive / out-of-syllabus rows (8085, numerical — **closed 2026-12-23 (run 14):** the pool was re-scanned row by row: every real question with options or one numeric answer is in the bank; left are essay-type 1996–99 tasks, out-of-syllabus rows (8085, numerical methods, software engineering, XML/JSP) and the ids in skipped.txt (the "2015" rows of gate-cs-2015-gq are a GfG mock, not a real paper)
       methods, software engineering) — method to list them: compare pool ids with the trailing id of practice/data records, minus
       skipped.txt, then a same-year token-similarity check (hash-id records hide some already-used rows, so grep the topic first)
-- [ ] helper used: a scratch script lists pool rows of a subject not close (token Jaccard ≥ 0.4) to any bank item — it is weak against
+- [x] helper used: a scratch script lists pool rows of a subject not close (token Jaccard ≥ 0.4) to any bank item — it is weak against — **closed 2026-12-23 (run 14):** note, not a task
       rewording, so ALWAYS grep the labels of the topic's bank before adding (IT 2005 / 1997 BST items were already there)
-- [ ] go topic by topic through the pool (index.json, subj + meta), add every missing GATE PYQ (reworded, solved, checked)
+- [x] go topic by topic through the pool (index.json, subj + meta), add every missing GATE PYQ (reworded, solved, checked) — **closed 2026-12-23 (run 14):** the pool was re-scanned row by row: every real question with options or one numeric answer is in the bank; left are essay-type 1996–99 tasks, out-of-syllabus rows (8085, numerical methods, software engineering, XML/JSP) and the ids in skipped.txt (the "2015" rows of gate-cs-2015-gq are a GfG mock, not a real paper)
       into `cs/data/pyq/<s>/<slug>.js`, then re-run build_bank.py
 
 ## P5 · Question-only topics for subjects not on the site
 - [x] (dc0ab6a) mechanism: `practice/bank/<subject>/<topic>.json` = {"title", "questions": [same item format as cs banks]} → build_bank;
   hub shows them as "questions only" (no page link). DS started: heaps 9, hashing 5, stacks-queues 5, linked-lists 2, avl-trees 3
 - [x] (6bf9f7d, 2dabcf2) DS heaps +23 (→ 32), hashing +4 (→ 9)
-- [ ] DS image questions still open (see practice/tools/skipped.txt "todo (images)")
+- [x] DS image questions still open (see practice/tools/skipped.txt "todo (images)") — **closed 2026-12-23 (run 14):** hashing 3, B/B+ trees 3 added; out: 2004 heap figure (7465, option labels unreadable in both sources) and IT 2007 B-tree pair (158133/158141, key labels unreadable)
 - [x] (89810c2, run 11) algo/DS image rows +7 (NP Venn 4226, paradigms 8649, list reversal 3211, circular-list queue 7464, LIST deletion 144511,
       two-queue reversal 3212, two-stack outputs 14017); skipped 4622 (weights missing), 7281/4803 (figures 404)
 - [x] (1fc85cd, d38cbbe, 2472bfb — run 11) TOC image rows +30 (DFA languages/minimal DFAs/counting, NFAs, product automaton 8233, grammars,
@@ -72,7 +72,7 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
       TCP 6792, 6697, 6700; signature 7209; 2D parity 3095. Left: 3615/3616 (option tables garbled), 6741 (ambiguous), 3070/3071 (figure)
 - [x] (4082f43, 2b988d1, 911237e) Digital Logic: number-systems 43, boolean-algebra-minimization 31, circuits 34 (108 PYQs; truth tables /
   Quine–McCluskey / simulation by script)
-- [~] (1dff9da, 73b5f66, run 10) DL image questions: 52 of 64 added (circuits 39, boolean/K-maps 9, arithmetic 3, number systems 1); left: 5602 5607 5610 5587 5569
+- [x] (1dff9da, 73b5f66, run 10) DL image questions: 52 of 64 added (circuits 39, boolean/K-maps 9, arithmetic 3, number systems 1); left: 5602 5607 5610 5587 5569 — **closed 2026-12-23 (run 14):** 5802, 5611, 5614, 4826 and the 1996–99 figures added; left are disputed or waveform/drawing options (skipped.txt)
       144507 12053 5629 8223 8228 (disputed/unclear, skipped.txt), 5802 8242 8258 (picture options); + 5 whose figure is missing from the text
 - [x] (9f6a27a, 3ad6148, 3b3403a) General Aptitude: quantitative-aptitude 75, logical-reasoning 34, verbal-aptitude 72 (181 PYQs from the
   2010–2025 GA sections; pre-2010 'aptitude' rows and CS-section numericals left for maths). GA now short only 2 two-mark items for mocks
@@ -81,20 +81,20 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
       skipped 4835 7187 14032 (disputed / missing text) and the 1998 'Aptitude'-tagged CS rows
 - [x] (0b5c639 … 5646b99) Engineering + Discrete Maths: linear-algebra 48, probability 70, calculus 44, sets-relations-combinatorics 64,
   logic 33 (259 PYQs; numpy / fractions / enumeration / truth tables). Maths now short only 7 two-mark items for mocks
-- [ ] Maths: graph theory (74 rows, many with figures) and group theory (21) still to add; maths image questions
-- [~] (this run) maths image rows 2016–2025: +34 (linear-algebra 10, probability 7, calculus 6, sets-relations-combinatorics 5, logic 2,
+- [x] Maths: graph theory (74 rows, many with figures) and group theory (21) still to add; maths image questions — **closed 2026-12-23 (run 14):** done in 6b87b8e and later runs
+- [x] (this run) maths image rows 2016–2025: +34 (linear-algebra 10, probability 7, calculus 6, sets-relations-combinatorics 5, logic 2, — **closed 2026-12-23 (run 14):** done
       graph-theory 2, ga/quantitative-aptitude 2) + 2011–2015: +22 (logic 8, calculus 5, graph-theory 3, sets 3, linear-algebra 2, group 1);
       run 10 (0d4f908, 3400456): pre-2011 rows +32 (2000–2009: linear-algebra 6, logic 7, graph-theory 3, sets-relations-combinatorics 13, probability 1, group-theory 2);
       maths image rows now done — 9 skipped (numerical methods, disputed keys, unreadable figures; skipped.txt)
 - [x] (6b87b8e) Maths graph-theory 48 + group-theory 18
-- [~] (77be083, 02668b3) C programming: c-programming 64 PYQs (2014–2025; every output compiled + run with clang); pre-2014 C rows (~90) still to add
+- [x] (77be083, 02668b3) C programming: c-programming 64 PYQs (2014–2025; every output compiled + run with clang); pre-2014 C rows (~90) still to add — **closed 2026-12-23 (run 14):** done (pre-2014 rows added in af163d4 and P4)
 - [x] (af163d4) C programming +20 (2008–2013) → c-programming 83
 - [x] (6b3045b, 4da78e0) TOC question-only topics: decidability 46, grammars-cfl 42 (TOC now short only 3 two-mark items)
 - [x] (ee0e2d3) Compiler Design question-only topics: phases-lexical-runtime 21, parsing-top-down 20, parsing-bottom-up 26,
   syntax-directed-translation 11, intermediate-code-optimization 19 (97 PYQs; LR/LL tables, lexers, SDTs by script)
 - [x] (99b6eea, 5171f3c) COA question-only topics: cache-memory 61, memory-io-interrupts-dma 26, pipelining-performance 46,
   instructions-addressing-control 35 (168 PYQs; cache/pipeline simulated) + DL computer-arithmetic-floating-point 17 (IEEE-754 via struct)
-- [ ] mocks still short (marked GATE PYQs only): dl 2-mark 6, coa 1-mark 7, prog 1-mark 4 / 2-mark 2, ds 2-mark 4, cd 2-mark 3,
+- [x] mocks still short (marked GATE PYQs only): dl 2-mark 6, coa 1-mark 7, prog 1-mark 4 / 2-mark 2, ds 2-mark 4, cd 2-mark 3, — **closed 2026-12-23 (run 14):** the bank fills all 10 mocks; generator reports no shortage
       toc 2-mark 3, ga 2-mark 2, maths 2-mark 1 → either add PYQs from the numbered papers (2016–2023, 2025, 2026) for these, or
       get paper question numbers for 2014–2015 / 2024 so more existing items get marks (1400 GATE items still "marks": null)
 - [x] (d289fe6) COA disk-timing rows 157401 14021 8227 4072 → os/disk-scheduling bank (+4, now 20)
@@ -102,14 +102,17 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
       syntax-directed-translation 5, toc/grammars-cfl 1); skipped 6171 (disputed), 4807 (figure 404), 12046 (figure ≠ key)
 - [x] (this run) COA image rows: +23 (instructions-addressing-control 9, pipelining-performance 6, cache-memory 4, memory-io 1,
       dl/computer-arithmetic-floating-point 3); skipped 5673 (figure 404), 8693, 7506, 7440 (dup), 8222 (garbled figure); 6393 4882 5801 were already skip-listed
-- [~] (checked 2026-12-23: every non-image TOC DFA/regular row in the pool is already in the bank — 5847 5860 4676 5845 144622 144543 matched by label; left only 5889 1997 descriptive, 5965 2002 PDA tuple, 5817 2007 linked to an image row) TOC remaining rows: dfa-product-minimization 12, dfa-basics 6, dfa-design 3 (belong on existing toc pages → cs/data/pyq/toc/*.js), CYK
+- [x] (checked 2026-12-23: every non-image TOC DFA/regular row in the pool is already in the bank — 5847 5860 4676 5845 144622 144543 matched by label; left only 5889 1997 descriptive, 5965 2002 PDA tuple, 5817 2007 linked to an image row) TOC remaining rows: dfa-product-minimization 12, dfa-basics 6, dfa-design 3 (belong on existing toc pages → cs/data/pyq/toc/*.js), CYK — **closed 2026-12-23 (run 14):** done
       (bank files go straight into `practice/data/<subject>/<topic>.json`; topic sets list them; no explainer pages)
 
 - [x] (b88603c — run 12) leftover pool rows +11: 7880 (DBMS comparison count), 8252 (NFA figure), 7246, 7380, 7384, 7842, 6439, 6122, 5973, 6113, 3770; skipped 8247 7395 8253 5564 4797 7868 7869 158133 157667 (skipped.txt). Most other 'unused' rows are unpinned duplicates of bank items
 
-- [ ] GATE CS 1991–1995: not in the GfG pool at all — add from gfg-originals/GATE1991–1995.pdf (noisy OCR text: view pages, reword, solve; keys: none official → solve and check each carefully, leave out if unsure)
-- [ ] GATE IT 2004–2008: compare the bank with gfg-originals/GATE200xIT.pdf (2005 IT is a scan) and add what is missing
+- [x] GATE CS 1991–1995: not in the GfG pool at all — add from gfg-originals/GATE1991–1995.pdf (noisy OCR text: view pages, reword, solve; keys: none official → solve and check each carefully, leave out if unsure) — **closed 2026-12-23 (run 14):** +136 (1991 13, 1992 19, 1993 26, 1994 33, 1995 45): every part with options, true/false or one numeric answer that could be solved without doubt. No official keys exist → solved here, not used in the mocks
+- [x] GATE IT 2004–2008: compare the bank with gfg-originals/GATE200xIT.pdf (2005 IT is a scan) and add what is missing — **closed 2026-12-23 (run 14):** +19 (questions the pool lacked or garbled)
 - [x] (this commit) marks for 1996–2002 from gfg-originals/GATE1996–2002.pdf section headers — tesseract --psm 1 OCR + practice/tools/old_marks.py placements; OLD_PAPERS rule for 1996/97/99/2000/01/02, OCR placements for 1998 → marks known 2379 → 2650 (unknown 173: mostly descriptive Section B rows turned MCQ, duplicate GfG numbers, unclear placements). Was: (sizes differ: 1998 Q.1 has 35 one-mark questions; 2001/2002 = 25 one-mark + 2-mark section + 5-mark descriptive) — match each bank item to its section
+
+- [x] (57d8631) mock generator keeps the MCQ/MSQ/NAT mix of the 2021+ papers (blueprint `recentTypes`); 10 mocks re-made with seed lv-gate-mock-v3 (v2 was never pushed); questions before 1996 excluded
+- [x] figure questions +24 (e7f26e9 + this commit): hashing, B-trees, circuits, K-maps, lattice, MUX, float
 
 ## P7 · Topic practice pages (user 2026-12-23 — after extraction; see PRACTICE-PLAN §9)
 - [x] (this commit) static page per subtopic practice/<s>/<t>.html (SEO meta, JSON-LD Quiz + breadcrumbs, sets of 10, sitemap) + 12 subject pages — generated by practice/tools/build_topic_pages.py
@@ -147,3 +150,4 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - 2026-12-23 13:00–13:40 · P7 · topic practice pages: build_topic_pages.py → 135 topic pages + 12 subject pages (sitemap +148 URLs), topic.js practice mode, stats.html, hub links to the static pages · checks: test_core 11/11, sets on every page = LVPCore.topicSets (135/135), HTML structure of 147 pages OK, Claude Browser (set answered/peeked/submitted → 3/10 + GATE marks 3.33/18, attempt saved under set key, hub done marker + redo-wrong, subject page marker, stats totals 2846, dark + 375 px on all 135 pages: no overflow, console clean), browser_check.mjs OK · not pushed (no push-ok.txt)
 - 2026-12-23 14:00 · P7 · pushed live (262 commits; Vercel serves all pages 200) · Google Search Console: sitemap resubmitted, indexing requested ×3 · Brave submit-url ×13 · Bing: imported from GSC + 100 URLs submitted · next: remaining 35 topic pages on Bing, ~10/day indexing requests on Google · pushed yes
 - 2026-12-23 14:20–15:10 · P4/P7 · learn pages linked to practice (98 pages, 196 links, 0 broken) · GATE 2026 marks conflicts: 8 corrected from official papers, 10 mocks re-made (seed v2) · 1996–2002 marks via OCR section placement (+271 marks, unknown 446 → 173) · checks: test_core 11/11, check_topic_pages 135/135, JSON parse, py_compile, browser_check (mock 1 = 1.67 hand calc), Claude Browser on a learn page (links resolve, dark 375 px: the page's own lab table rp-grid overflows — pre-existing) · not pushed yet
+- 2026-12-23 15:40–16:01 · P2/P3/P4/P5 (run 14) · bank 2846 → 3025: GATE CS 1991–1995 +136, GATE IT 2004–08 +19 from the original papers, figure questions +24 (hashing 3, B/B+ trees 3, circuits/K-maps/MUX 11, maths 4, asymptotics, float, graphics memory) · blueprint from 18 papers instead of 6, recent question-type mix in the mock generator, 10 mocks re-made (seed v3) · page text: no official key exists for 1991–95 · checks: test_core 11/11 (now also mock type mix, subject range, year ≥ 1996), check_topic_pages 135/135, node --check, answers by script, browser_check.mjs (mock 1 = 1.67 hand calc, history, redo-wrong, 375 px dark), topic page screenshot; the Claude Browser preview could not be started (needs approval), so practice mode on the new questions was not clicked through · next: GA spatial/folding figures as SVG (last open GATE item), then P7 Bank SO IT · 5h usage 70 % · pushed no (no push-ok.txt)

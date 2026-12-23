@@ -27,7 +27,7 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 - Official papers with answer keys: GATE (IIT organising sites), ISRO Scientist/Engineer CS (isro.gov.in),
   UGC NET (NTA papers + final keys). Year labels come from these papers first, otherwise from the source that names the paper.
 - The GfG year-wise GATE quizzes already downloaded (to find + locate questions; text is reworded).
-- Official GATE papers found (2026-12-23): IISc GATE 2024 media library (2014, 2019–2024), IITR GATE 2025 and IITG GATE 2026 sites, and Internet Archive copies of the official IITKGP/IITK archives (2007–2022, 2015 all shifts). Saved with a README in `~/.claude/scheduled-tasks/gate-pyq-practice/official-papers/`; `practice/tools/official_marks.py` reads them for marks and for the list of questions still missing. No official copies exist online for 1996–2002.
+- Official GATE papers found (2026-12-23): IISc GATE 2024 media library (2014, 2019–2024), IITR GATE 2025 and IITG GATE 2026 sites, and Internet Archive copies of the official IITKGP/IITK archives (2007–2022, 2015 all shifts). Saved with a README in `~/.claude/scheduled-tasks/gate-pyq-practice/official-papers/`; `practice/tools/official_marks.py` reads them for marks and for the list of questions still missing. No official copies exist online for 1996–2002; 1991–2002 come from scans of the original papers (GfG). No official keys exist for 1991–1995.
 - **Any source is allowed (user, 2026-12-23: "questions could be from any source")** — books, scans, coaching sites and PDFs,
   forums, recall lists. This replaces the older ban on coaching books / test-series PDFs / scanned books. Still true:
   every question is reworded with our own solution (no source text, scans or solutions republished); official
@@ -53,6 +53,7 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
   keeps the MCQ/MSQ/NAT mix and 1/2-mark split of recent papers, no question twice across the 10 fixed mocks.
   The 10 mocks are FROZEN (run 5) in `practice/data/mocks.json`, so growing the bank never changes a mock someone has taken;
   a new mock series = new seed + re-run `practice/tools/make_mocks.js`, logged in the roadmap.
+  Run 14: seed v3 (v2 never went live) — blueprint from 18 papers, MCQ/MSQ/NAT shares of the 2021+ papers, only questions from 1996 on.
 - Exam screen in the GATE CBT style (own design): timer, question palette (answered / not answered / marked for
   review), NAT keypad, on-screen calculator, submit → score with negative marking, per-subject + per-topic table,
   time per question, solutions.
