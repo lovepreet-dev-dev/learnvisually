@@ -734,6 +734,34 @@
 "verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
 },
 {
+"id": "gatecs-2007-5954",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Grammar (start S):<pre>S → aB | bA\nA → a | aS | bAA\nB → b | bS | aBB</pre>How many different derivation (parse) trees does the string <code>aabbab</code> have in this grammar?",
+"options": [
+"1",
+"2",
+"3",
+"4"
+],
+"answer": 1,
+"solution": [
+"Tree 1: S → aB, B → aBB, first B → b, second B → bS, S → aB, B → b (reads a·a·b·b·a·b).",
+"Tree 2: S → aB, B → aBB, first B → bS with S → bA and A → a, second B → b (also reads a·a·b·b·a·b).",
+"No other way exists, so the string has 2 parse trees (the grammar is ambiguous)."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 79,
+"verified": "parse trees counted by a python CYK-style counter over the grammar; compared with the GATE key"
+},
+{
 "id": "gatecs-2006-5957",
 "exam": "GATE CS",
 "label": "GATE CS 2006",

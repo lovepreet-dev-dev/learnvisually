@@ -269,6 +269,106 @@
     "none of these"
    ],
    "verified": "reasoned from left/right recursion; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "pool": "6144",
+   "q": "The parse tree for <code>a # b $ c $ d # e # f</code> (two binary operators $ and #) has this shape:<pre>a # ( ((b $ c) $ d) # (e # f) )</pre>i.e. the root # has a on the left; its right child is a # whose left child is ((b $ c) $ d) and whose right child is (e # f). Which statement fits this tree?",
+   "options": [
+    "$ has higher precedence and is left associative; # is right associative",
+    "# has higher precedence and is left associative; $ is right associative",
+    "$ has higher precedence and is left associative; # is left associative",
+    "# has higher precedence and is right associative; $ is left associative"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every $ sits below the #'s, so $ binds tighter: $ has higher precedence.",
+    "b $ c $ d is grouped (b $ c) $ d: $ is left associative.",
+    "The #'s group from the right — a # (X # (e # f)): # is right associative."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "pool": "9245",
+   "q": "Grammar with semantic actions for inherited type information; X<sub>1</sub> … X<sub>6</sub> stand for D, T, L or L<sub>1</sub>:<table><tr><td><b>Production</b></td><td><b>Semantic action</b></td></tr><tr><td>D → T L</td><td>X<sub>1</sub>.type = X<sub>2</sub>.type</td></tr><tr><td>T → int</td><td>T.type = int</td></tr><tr><td>T → float</td><td>T.type = float</td></tr><tr><td>L → L<sub>1</sub> , id</td><td>X<sub>3</sub>.type = X<sub>4</sub>.type; addType(id.entry, X<sub>5</sub>.type)</td></tr><tr><td>L → id</td><td>addType(id.entry, X<sub>6</sub>.type)</td></tr></table>Which choice for X<sub>1</sub>, X<sub>2</sub>, X<sub>3</sub>, X<sub>4</sub> is right?",
+   "options": [
+    "X1 = L, X2 = T, X3 = L1, X4 = L",
+    "X1 = L, X2 = L, X3 = L1, X4 = T",
+    "X1 = T, X2 = L, X3 = L1, X4 = T",
+    "X1 = T, X2 = L, X3 = T, X4 = L1"
+   ],
+   "answer": 0,
+   "solution": [
+    "The type comes from T (synthesized) and is handed to the list L: L.type = T.type, so X1 = L, X2 = T.",
+    "In L → L1 , id the inherited type passes down from the parent to the child: L1.type = L.type, so X3 = L1, X4 = L."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "reasoned (inherited attributes flow parent/sibling → child); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "pool": "6164",
+   "q": "A grammar for a list of declarations followed by expressions, with SDT actions:<pre>P → D* E*\nD → int ID   { record that ID.lexeme has type int }\nD → bool ID  { record that ID.lexeme has type bool }\nE → E1 + E2  { check E1.type = E2.type = int; set E.type := int }\nE → ! E1     { check E1.type = bool; set E.type := bool }\nE → ID       { set E.type := int }</pre>Which statement is correct?",
+   "options": [
+    "The actions can type-check every syntactically correct program",
+    "The actions can type-check syntactically correct integer declarations and integer expressions",
+    "The actions can type-check syntactically correct boolean declarations and boolean expressions",
+    "The actions lead to an infinite loop"
+   ],
+   "answer": 1,
+   "solution": [
+    "E → ID always sets type int, ignoring the declared type, so a bool variable is treated as int.",
+    "Hence !x for a bool x fails the check, and x + y with bool x passes: boolean code is not handled, and not every program is checked correctly.",
+    "For programs using only int variables and + the actions are right; nothing in them loops."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "pool": "10415",
+   "q": "Translation scheme (# and % are operators; id is an integer token with value id.val):<pre>S → S1 # T   { S.val = S1.val * T.val }\nS → T        { S.val = T.val }\nT → T1 % R   { T.val = T1.val ÷ R.val }\nT → R        { T.val = R.val }\nR → id       { R.val = id.val }</pre>What is S.val at the root of the parse tree for <code>20#10%5#8%2%2</code>?",
+   "nat": [
+    80,
+    80
+   ],
+   "solution": [
+    "The grammar makes % bind tighter than #, and both are left associative.",
+    "So the expression is 20 × (10 ÷ 5) × ((8 ÷ 2) ÷ 2) = 20 × 2 × 2 = 80."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "attribute values evaluated by a python script; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "pool": "13894",
+   "q": "Syntax-directed definition:<table><tr><td>S → D H T U</td><td>S.val = D.val + H.val + T.val + U.val</td></tr><tr><td>D → \"M\" D<sub>1</sub></td><td>D.val = 5 + D<sub>1</sub>.val</td></tr><tr><td>D → ε</td><td>D.val = −5</td></tr><tr><td>H → \"L\" H<sub>1</sub></td><td>H.val = 5 × 10 + H<sub>1</sub>.val</td></tr><tr><td>H → ε</td><td>H.val = −10</td></tr><tr><td>T → \"C\" T<sub>1</sub></td><td>T.val = 5 × 100 + T<sub>1</sub>.val</td></tr><tr><td>T → ε</td><td>T.val = −5</td></tr><tr><td>U → \"K\"</td><td>U.val = 5</td></tr></table>For the input <code>MMLK</code>, what value does S.val get?",
+   "options": [
+    "45",
+    "50",
+    "55",
+    "60"
+   ],
+   "answer": 0,
+   "solution": [
+    "D derives MM: 5 + 5 + (−5) = 5. H derives L: 50 + (−10) = 40.",
+    "T derives ε: −5. U derives K: 5.",
+    "S.val = 5 + 40 − 5 + 5 = 45."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "attribute values evaluated by a python script; compared with the GATE key"
   }
  ]
 }

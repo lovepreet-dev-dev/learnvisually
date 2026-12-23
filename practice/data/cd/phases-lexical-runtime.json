@@ -157,6 +157,34 @@
 "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
 },
 {
+"id": "gatecs-2023-12029",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "cd",
+"topic": "phases-lexical-runtime",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A lexical token for identifiers is defined as<pre>letter → [A-Za-z]\ndigit  → [0-9]\nid     → letter (letter | digit)*</pre>Which ε-NFA accepts exactly the valid identifiers? (Unlabelled arrows are ε-moves.)",
+"options": [
+"Start → final on letter, plus an ε-arrow start → final; the final state loops on letter and on digit",
+"Start → F on letter, F final; from F two ε-branches: one reads a letter, the other a digit, and both join a state with an ε-arrow back to F",
+"Start → F on letter (F final); from F an ε-arrow to a final state that loops on letter and another ε-arrow to a final state that loops on digit",
+"Start → F on letter, plus an ε-arrow start → F (F final); from F a path letter then digit, then an ε-arrow back to F"
+],
+"answer": 1,
+"solution": [
+"(A) and (D) have an ε-arrow from the start to the final state, so they accept the empty string, which is not an identifier.",
+"(C) after the first letter allows only all-letters or all-digits, so it rejects <code>a1b</code>.",
+"(B) reads one letter, then any number of rounds of “a letter or a digit” — exactly letter (letter | digit)*."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 19,
+"verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-2022-6168",
 "exam": "GATE CS",
 "label": "GATE CS 2022",
@@ -267,6 +295,60 @@
 "verified": "longest-match lexer simulated in python with the three regexes; compared with the GATE key"
 },
 {
+"id": "gatecs-2017-s2-8569",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "cd",
+"topic": "phases-lexical-runtime",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Match each input with the compiler phase that takes it as input:<br>P. Syntax tree · Q. Character stream · R. Intermediate representation · S. Token stream<br>i. Code generator · ii. Syntax analyser · iii. Semantic analyser · iv. Lexical analyser",
+"options": [
+"P-ii, Q-iii, R-iv, S-i",
+"P-ii, Q-i, R-iii, S-iv",
+"P-iii, Q-iv, R-i, S-ii",
+"P-i, Q-iv, R-ii, S-iii"
+],
+"answer": 2,
+"solution": [
+"The lexer reads characters (Q-iv) and hands tokens to the parser (S-ii).",
+"The parser's syntax tree goes to the semantic analyser (P-iii); intermediate code goes to the code generator (R-i)."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 12,
+"verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-7927",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "cd",
+"topic": "phases-lexical-runtime",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Match each compiler part with what it uses:<br>P. Lexical analysis · Q. Top-down parsing · R. Semantic analysis · S. Run-time environments<br>i. Leftmost derivation · ii. Type checking · iii. Regular expressions · iv. Activation records",
+"options": [
+"P-i, Q-ii, R-iv, S-iii",
+"P-iii, Q-i, R-ii, S-iv",
+"P-ii, Q-iii, R-i, S-iv",
+"P-iv, Q-i, R-ii, S-iii"
+],
+"answer": 1,
+"solution": [
+"Tokens are described by regular expressions (P-iii); a top-down parser builds a leftmost derivation (Q-i).",
+"Type checking is part of semantic analysis (R-ii); activation records live in the run-time environment (S-iv)."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 29,
+"verified": "reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-2015-s2-6125",
 "exam": "GATE CS",
 "label": "GATE CS 2015 Set 2",
@@ -345,6 +427,34 @@
 "src": "gfg:gate-cs-2014-set-3-gq",
 "qno": 6,
 "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2908",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "cd",
+"topic": "phases-lexical-runtime",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A block-structured language with lexical scoping and nested procedures:<pre>Program main;\n  Procedure A1;  ... Call A2; End A1;\n  Procedure A2;\n    Procedure A21; ... Call A1; End A21;\n    ... Call A21;\n  End A2;\n  ... Call A1;\nEnd main.</pre>The call chain is main → A1 → A2 → A21 → A1. Which picture of the run-time stack (bottom to top) and its access links is correct?",
+"options": [
+"Records main, A1, A2, A21, A1; every record's access link points to the record just below it",
+"Records main, A1, A2, A21, A1; A2 → main, A21 → A2, the top A1 → A21; the lower A1 has no link",
+"Records main, A1, A2, A21 only; A1 → main, A2 → main, A21 → A2",
+"Records main, A1, A2, A21, A1; both A1 records → main, A2 → main, A21 → A2"
+],
+"answer": 3,
+"solution": [
+"All five calls are still active, so five activation records are on the stack: main, A1, A2, A21, A1.",
+"An access link points to the record of the procedure that lexically encloses the callee: A1 and A2 are declared in main, A21 is declared in A2.",
+"So both A1 records and the A2 record link to main, and A21 links to A2."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 36,
+"verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
 },
 {
 "id": "gatecs-2011-4786",

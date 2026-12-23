@@ -145,6 +145,59 @@
 "verified": "checked with a FIRST/FOLLOW + LL(1)-table builder in python; compared with the GATE key"
 },
 {
+"id": "gatecs-2021-s1-6165",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Context-free grammar with terminals {a, b, c, d, f}:<pre>S → d a T | R f\nT → a S | b a T | ε\nR → c a T R | ε</pre>Partly filled LL(1) table (numbered cells ① – ④ are to be found):<table><tr><td></td><td><b>a</b></td><td><b>b</b></td><td><b>c</b></td><td><b>d</b></td><td><b>f</b></td><td><b>$</b></td></tr><tr><td><b>S</b></td><td></td><td></td><td>①</td><td>S → daT</td><td>②</td><td></td></tr><tr><td><b>T</b></td><td>T → aS</td><td>T → baT</td><td>③</td><td></td><td>T → ε</td><td>④</td></tr><tr><td><b>R</b></td><td></td><td></td><td>R → caTR</td><td></td><td>R → ε</td><td></td></tr></table>Which choice fills the numbered cells correctly (“blank” = empty cell)?",
+"options": [
+"① S → Rf · ② S → Rf · ③ T → ε · ④ T → ε",
+"① blank · ② S → Rf · ③ T → ε · ④ T → ε",
+"① S → Rf · ② blank · ③ blank · ④ T → ε",
+"① blank · ② S → Rf · ③ blank · ④ blank"
+],
+"answer": 0,
+"solution": [
+"FIRST(R) = {c, ε}, so FIRST(Rf) = {c, f}: S → Rf goes in cells ① and ②.",
+"FOLLOW(S) = {$} ∪ FOLLOW(T) (from T → aS). FOLLOW(T) = FOLLOW(S) ∪ FIRST(R) − ε ∪ FOLLOW(R) (from S → daT and R → caTR) = {c, f, $}, with FOLLOW(R) = {f}.",
+"So T → ε goes under c, f and $: cells ③ and ④ both hold T → ε."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 41,
+"verified": "FIRST/FOLLOW sets and LL(1) table built by a python script; compared with the GATE key"
+},
+{
+"id": "gatecs-2019-9229",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "Grammar:<pre>S → A a\nA → B D\nB → b | ε\nD → d | ε</pre>Give each terminal an index: a = 3, b = 2, d = 1, $ = 0. Find FOLLOW(B) and write the indexes of its symbols as one number with the digits in descending order (for example, {a, b, d, $} would be written 3210).",
+"nat": [
+31,
+31
+],
+"solution": [
+"B is followed by D in A → BD, so FOLLOW(B) gets FIRST(D) − ε = {d}.",
+"D can vanish, so FOLLOW(B) also gets FOLLOW(A); A is followed by a in S → Aa, so FOLLOW(A) = {a}.",
+"FOLLOW(B) = {a, d} → indexes 3 and 1 → 31."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 28,
+"verified": "FIRST/FOLLOW sets and LL(1) table built by a python script; compared with the GATE key"
+},
+{
 "id": "gatecs-2017-s1-8643",
 "exam": "GATE CS",
 "label": "GATE CS 2017 Set 1",
@@ -199,6 +252,35 @@
 "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
 },
 {
+"id": "gatecs-2016-s2-6129",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Which grammar has no left recursion (neither direct nor indirect)? (ε = empty string)",
+"options": [
+"S → AB; A → Aa | b; B → c",
+"S → Ab | Bb | c; A → Bd | ε; B → e",
+"S → Aa | B; A → Bb | Sc | ε; B → d",
+"S → Aa | Bb | c; A → Bd | ε; B → Ae | ε"
+],
+"answer": 1,
+"solution": [
+"(A) A → Aa is direct left recursion.",
+"(C) S → Aa and A → Sc give S ⇒ Aa ⇒ Sca: indirect left recursion.",
+"(D) A → Bd and B → Ae give A ⇒ Bd ⇒ Aed: indirect left recursion.",
+"(B) A starts with B or vanishes, B starts with e, and S's alternatives start with A, B or c — no chain leads back to the same non-terminal, so (B) is free of left recursion."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 55,
+"verified": "reasoned (traced every leftmost chain); compared with the GATE key"
+},
+{
 "id": "gatecs-2016-s2-7936",
 "exam": "GATE CS",
 "label": "GATE CS 2016 Set 2",
@@ -251,6 +333,62 @@
 "src": "gfg:gate-cs-2014-set-2-gq",
 "qno": 33,
 "verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2925",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Grammar (ε = empty string, $ = end of input):<pre>S → a A b B | b A a B | ε\nA → S\nB → S</pre>A partly filled LL(1) table for it, with three cells still to fill (E1, E2, E3):<table><tr><td></td><td><b>a</b></td><td><b>b</b></td><td><b>$</b></td></tr><tr><td><b>S</b></td><td>E1</td><td>E2</td><td>S → ε</td></tr><tr><td><b>A</b></td><td>A → S</td><td>A → S</td><td>error</td></tr><tr><td><b>B</b></td><td>B → S</td><td>B → S</td><td>E3</td></tr></table>Which FIRST and FOLLOW sets are correct?",
+"options": [
+"FIRST(A) = FIRST(B) = {a, b, ε}; FOLLOW(A) = {a, b}; FOLLOW(B) = {a, b, $}",
+"FIRST(A) = {a, b, $}; FIRST(B) = {a, b, ε}; FOLLOW(A) = {a, b}; FOLLOW(B) = {$}",
+"FIRST(A) = FIRST(B) = {a, b, ε}; FOLLOW(A) = {a, b}; FOLLOW(B) = ∅",
+"FIRST(A) = FIRST(B) = {a, b}; FOLLOW(A) = {a, b}; FOLLOW(B) = {a, b}"
+],
+"answer": 0,
+"solution": [
+"FIRST(S) = {a, b, ε} (S can start with a, with b, or vanish). A → S and B → S, so FIRST(A) = FIRST(B) = {a, b, ε}.",
+"A is followed by b in S → aAbB and by a in S → bAaB, so FOLLOW(A) = {a, b}.",
+"B ends both long S-rules, so FOLLOW(B) ⊇ FOLLOW(S); and S ends B → S and A → S, so FOLLOW(S) ⊇ FOLLOW(A) ∪ FOLLOW(B). With $ in FOLLOW(S): FOLLOW(S) = FOLLOW(B) = {a, b, $}."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 52,
+"verified": "FIRST/FOLLOW sets and LL(1) table built by a python script; compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2926",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "cd",
+"topic": "parsing-top-down",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Same grammar and table as the previous question:<pre>S → a A b B | b A a B | ε\nA → S\nB → S</pre><table><tr><td></td><td><b>a</b></td><td><b>b</b></td><td><b>$</b></td></tr><tr><td><b>S</b></td><td>E1</td><td>E2</td><td>S → ε</td></tr><tr><td><b>A</b></td><td>A → S</td><td>A → S</td><td>error</td></tr><tr><td><b>B</b></td><td>B → S</td><td>B → S</td><td>E3</td></tr></table>Which entries belong in E1, E2 and E3?",
+"options": [
+"E1: S → aAbB, A → S; E2: S → bAaB, B → S; E3: B → S",
+"E1: S → aAbB, S → ε; E2: S → bAaB, S → ε; E3: S → ε",
+"E1: S → aAbB, S → ε; E2: S → bAaB, S → ε; E3: B → S",
+"E1: A → S, S → ε; E2: B → S, S → ε; E3: B → S"
+],
+"answer": 2,
+"solution": [
+"Row S only holds S-productions. S → aAbB goes under a, S → bAaB under b.",
+"S → ε goes under every symbol of FOLLOW(S) = {a, b, $}, so E1 and E2 each get two entries (the grammar is not LL(1)).",
+"Row B: B → S goes under FIRST(S) − ε and, because S can vanish, under FOLLOW(B) = {a, b, $}; so E3 = B → S."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 53,
+"verified": "FIRST/FOLLOW sets and LL(1) table built by a python script; compared with the GATE key"
 },
 {
 "id": "gatecs-2007-6098",

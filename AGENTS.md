@@ -192,4 +192,4 @@ Work on `main`, one commit per finished page, never rewrite history or force-pus
   :4189, runs mock 1 (answer/mark/submit), compares the shown score with a hand calculation, checks history, redo-wrong, 375 px dark.
   Use it when the Claude Browser preview "studio" is not reachable (sessions opened in the notes repo). First run: all passed.
 - 2026-12-23 (run 7): +49 DL image PYQs (figures viewed, redrawn as K-map/truth tables or described in words, answers by script) →
-  bank 2521 PYQs / 135 topics, 1562 with paper marks (run 8, 2026-12-23: +4 disk-timing → 2525 / 1564). Skips with reasons in practice/tools/skipped.txt.
+  bank 2521 PYQs / 135 topics, 1562 with paper marks (run 8, 2026-12-23: +4 disk-timing → 2525 / 1564; run 9: +18 CD image PYQs → 2543 / 1578). Skips with reasons in practice/tools/skipped.txt.

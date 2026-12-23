@@ -381,6 +381,69 @@
    ],
    "src": "gfg:gate-cs-2006-gq",
    "verified": "reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "pool": "215617",
+   "q": "Control-flow graph (all variables are integers):<pre>B1:  a = b + i               → B2 and B3\nB2:  a = g * k\n     f = d - f\n     a = c * 4              → B4\nB3:  t = g * k\n     b = c + m              → B4\nB4:  x = g * k\n     y = b + i              → B5\nB5:  z = c + m              → exit</pre>Which option lists the redundant expressions (common subexpressions available on entry) in B4 and B5?",
+   "options": [
+    "B4: {b + i}; B5: {c + m}",
+    "B4: {g * k}; B5: {c + m}",
+    "B4: {g * k, b + i}; B5: { }",
+    "B4: {g * k}; B5: { }"
+   ],
+   "answer": 3,
+   "solution": [
+    "g * k is computed in both B2 and B3 and neither g nor k changes afterwards, so it is available on every path into B4: redundant.",
+    "b + i is computed in B1, but B3 assigns b, so it is not available along B1 → B3 → B4: not redundant.",
+    "c + m is computed only in B3; the path through B2 never computes it, so in B5 it is not available: B5 has none."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-1",
+   "verified": "available-expressions sets computed by a python script; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "pool": "215619",
+   "q": "Control-flow graph:<pre>B1:  a = b + c     → B2 and B3\nB2:  d = a + e     → B4\nB3:  e = a + f     → back to B1\nB4:  g = d + e     → exit</pre>Which option gives the set of live variables at the exit of each basic block?",
+   "options": [
+    "B1: {a, b, c, e, f}; B2: {d, e}; B3: {b, c, e, f}; B4: ∅",
+    "B1: ∅; B2: {d, e}; B3: {a, c, f}; B4: ∅",
+    "B1: {a, b, c, e, f}; B2: {d, e}; B3: {c, e, f}; B4: ∅",
+    "B1: ∅; B2: {d, e, f}; B3: {a, b, c, e, f}; B4: ∅"
+   ],
+   "answer": 0,
+   "solution": [
+    "OUT(B4) = ∅ (exit). IN(B4) = {d, e}, so OUT(B2) = {d, e} and IN(B2) = {a, e}.",
+    "OUT(B3) = IN(B1) and OUT(B1) = IN(B2) ∪ IN(B3); iterate: IN(B3) = {a, f} ∪ (OUT(B3) − {e}), IN(B1) = {b, c} ∪ (OUT(B1) − {a}).",
+    "Fixed point: OUT(B1) = {a, b, c, e, f}, OUT(B3) = IN(B1) = {b, c, e, f}."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "data-flow equations iterated by a python script; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "pool": "6799",
+   "q": "Here a variable x is live at statement S<sub>i</sub> if some statement S<sub>j</sub> uses x, there is a path from S<sub>i</sub> to S<sub>j</sub>, and x is not assigned on that path (counting S<sub>i</sub> and S<sub>j</sub>). Control-flow graph:<pre>1:  p = q + r\n    s = p + q\n    u = s * v       → 2 and 3\n2:  v = r + u       → 4\n3:  q = s * u       → 4\n4:  q = v + r       → back to 1</pre>Which variables are live both at the statement of block 2 and at the statement of block 3?",
+   "options": [
+    "p, s, u",
+    "r, s, u",
+    "r, u",
+    "q, v"
+   ],
+   "answer": 2,
+   "solution": [
+    "At block 2: it uses r and u. v is assigned there, q is reassigned in block 4 before block 1 reads it, s and p are recomputed in block 1 before use → live = {r, u}.",
+    "At block 3: s and u are used; v and r are used in block 4 → live = {r, s, u, v}.",
+    "Common to both: {r, u}."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "data-flow equations iterated by a python script; compared with the GATE key"
   }
  ]
 }
