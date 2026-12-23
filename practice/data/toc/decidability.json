@@ -415,6 +415,35 @@
 "verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
 },
 {
+"id": "gatecs-2016-s1-6069",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 1",
+"year": 2016,
+"set": 1,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which decision problems are undecidable?<br>I. Given NFAs N1 and N2, is L(N1) ∩ L(N2) = ∅?<br>II. Given a CFG G and a string x, is x ∈ L(G)?<br>III. Given CFGs G1 and G2, is L(G1) = L(G2)?<br>IV. Given a TM M, is L(M) = ∅?",
+"options": [
+"I and IV only",
+"II and III only",
+"III and IV only",
+"II and IV only"
+],
+"answer": 2,
+"solution": [
+"I: build the product automaton and check whether a final state is reachable — decidable.",
+"II: membership in a CFL — decidable (CYK).",
+"III: equivalence of CFGs — undecidable.",
+"IV: emptiness of a TM language — undecidable (Rice's theorem)."
+],
+"src": "gfg:gate-cs-2016-set-1-gq",
+"qno": 27,
+"verified": "reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-2016-s2-6046",
 "exam": "GATE CS",
 "label": "GATE CS 2016 Set 2",
@@ -628,6 +657,33 @@
 "verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
 },
 {
+"id": "gatecs-2014-s3-6364",
+"exam": "GATE CS",
+"label": "GATE CS 2014 Set 3",
+"year": 2014,
+"set": 3,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "Σ is a finite non-empty alphabet and 2<sup>Σ*</sup> is the power set of Σ*. Which is TRUE?",
+"options": [
+"Both 2<sup>Σ*</sup> and Σ* are countable",
+"2<sup>Σ*</sup> is countable and Σ* is uncountable",
+"2<sup>Σ*</sup> is uncountable and Σ* is countable",
+"Both 2<sup>Σ*</sup> and Σ* are uncountable"
+],
+"answer": 2,
+"solution": [
+"Σ* can be listed by length then alphabetically — countable.",
+"2<sup>Σ*</sup> is the set of all languages over Σ; by Cantor's diagonal argument the power set of a countably infinite set is uncountable."
+],
+"src": "gfg:gate-cs-2014-set-3-gq",
+"qno": 27,
+"verified": "reasoned (Cantor); compared with the GATE key"
+},
+{
 "id": "gatecs-2013-4680",
 "exam": "GATE CS",
 "label": "GATE CS 2013",
@@ -652,6 +708,34 @@
 "src": "gfg:gate-cs-2013-gq",
 "qno": 17,
 "verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2012-2884",
+"exam": "GATE CS",
+"label": "GATE CS 2012",
+"year": 2012,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which of these problems are decidable?<br>1. Does a given program ever produce an output?<br>2. If L is a context-free language, is its complement L̄ also context-free?<br>3. If L is a regular language, is L̄ also regular?<br>4. If L is a recursive language, is L̄ also recursive?",
+"options": [
+"1, 2, 3, 4",
+"1, 2",
+"2, 3, 4",
+"3, 4"
+],
+"answer": 3,
+"solution": [
+"1 is a non-trivial property of what a program does — undecidable (reduces from halting).",
+"2: whether the complement of a given CFL is context-free is undecidable.",
+"3 and 4 always have the answer “yes” (regular and recursive languages are closed under complement), so they are trivially decidable."
+],
+"src": "gfg:gate-2012-gq",
+"qno": 24,
+"verified": "reasoned (closure facts, Rice's theorem); compared with the GATE key"
 },
 {
 "id": "gatecs-2011-4793",
@@ -786,6 +870,33 @@
 "src": "gfg:gate-cs-2008-gq",
 "qno": 48,
 "verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-6033",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Which is true for the language { a<sup>p</sup> | p is a prime }?",
+"options": [
+"It is not accepted by any Turing machine",
+"It is regular but not context-free",
+"It is context-free but not regular",
+"It is neither regular nor context-free, but a Turing machine accepts it"
+],
+"answer": 3,
+"solution": [
+"Pumping lemma for CFLs (unary language): pumping a<sup>p</sup> gives lengths p + i·k, and for i = p + 1 the length p(1 + k) is not prime — not context-free (so not regular either).",
+"A Turing machine can test primality of the length, so the language is decidable."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 9,
+"verified": "reasoned (pumping lemma); compared with the GATE key"
 },
 {
 "id": "gatecs-2008-6034",
@@ -997,6 +1108,34 @@
 "src": "gfg:gate-cs-2003-gq",
 "qno": 15,
 "verified": "argued from closure properties, Rice's theorem and reductions; compared with the GATE key"
+},
+{
+"id": "gatecs-2003-6040",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "toc",
+"topic": "decidability",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Nobody knows yet whether P = NP. Define L = (0 + 1)* if P = NP, and L = ∅ otherwise. Which is true?",
+"options": [
+"L is recursive",
+"L is recursively enumerable but not recursive",
+"L is not recursively enumerable",
+"Whether L is recursive will be known only after we find out whether P = NP"
+],
+"answer": 0,
+"solution": [
+"Whichever way P vs NP turns out, L is either (0 + 1)* or ∅.",
+"Both are regular, hence recursive.",
+"So L is recursive — we just do not know which of the two trivial deciders is the right one."
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 13,
+"verified": "reasoned; compared with the GATE key"
 },
 {
 "id": "gatecs-2003-6042",

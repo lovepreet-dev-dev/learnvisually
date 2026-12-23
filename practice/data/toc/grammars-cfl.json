@@ -138,6 +138,37 @@
 "verified": "reasoned (PDA for L2, pumping argument for L1); compared with the GATE key"
 },
 {
+"id": "gatecs-2025-s2-144548",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "Match the classes in List I with the properties in List II (several matchings may be correct).<br>List I: (i) context-free languages, (ii) recursive languages, (iii) regular languages<br>List II: (a) closed under union, (b) not closed under complementation, (c) closed under intersection",
+"options": [
+"(i)–(a), (ii)–(b), (iii)–(c)",
+"(i)–(b), (ii)–(a), (iii)–(c)",
+"(i)–(b), (ii)–(c), (iii)–(a)",
+"(i)–(a), (ii)–(c), (iii)–(b)"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"CFLs are closed under union but not under complement or intersection: (i) can be (a) or (b), not (c).",
+"Recursive and regular languages are closed under union, intersection and complement: (ii) and (iii) can be (a) or (c), not (b).",
+"(i)–(b), (ii)–(a), (iii)–(c) ✓ and (i)–(b), (ii)–(c), (iii)–(a) ✓. The other two give (ii)–(b) or (iii)–(b), which is false."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 30,
+"verified": "reasoned (closure properties); compared with the GATE key"
+},
+{
 "id": "gatecs-2024-s1-78681",
 "exam": "GATE CS",
 "label": "GATE CS 2024 Set 1",
@@ -302,6 +333,34 @@
 "src": "gfg:gate-cs-2021-set-1-2",
 "qno": 11,
 "verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-6030",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A PDA over {a, b} with stack alphabet {#, A}; a label a, X → Y means read a (or ε), pop X (or nothing if ε), push Y (or nothing). Accepting state q3.<br>q0 → q1: ε, ε → #<br>q1 → q1: a, ε → A<br>q1 → q2: ε, ε → ε<br>q2 → q2: b, A → ε<br>q2 → q3: ε, A → A<br>How many strings of length 100 does it accept?",
+"options": [
+"50",
+"100",
+"55",
+"45"
+],
+"answer": 0,
+"solution": [
+"It reads a<sup>n</sup> (pushing n A's), then b<sup>m</sup> popping one A per b.",
+"To reach q3 an A must still be on top, so m &lt; n.",
+"Length 100: n + m = 100 with m &lt; n → m = 0, 1, …, 49: 50 strings."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 61,
+"verified": "counted by script /private/tmp/pyqr11/toc4.py; compared with the GATE key"
 },
 {
 "id": "gatecs-2021-s2-6031",
@@ -767,6 +826,62 @@
 "verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
 },
 {
+"id": "gatecs-2015-s1-5967",
+"exam": "GATE CS",
+"label": "GATE CS 2015 Set 1",
+"year": 2015,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An NPDA with states q0 (start), q1, q2 (final), input {0, 1}, stack alphabet {0, 1, ⊥} (⊥ initial). Z stands for any stack top.<br>q0 → q0: 1, Z → 1Z and 0, Z → 0Z (push the symbol read)<br>q0 → q1: 0, Z → Z; 1, Z → Z; or ε, Z → Z (stack unchanged)<br>q1 → q1: 0, 1Z → Z and 1, 0Z → Z (pop when the input is the opposite of the top)<br>q1 → q2: ε, ⊥ → ε<br>Which string must follow 101100 so that the whole string is accepted?",
+"options": [
+"10110",
+"10010",
+"01010",
+"01001"
+],
+"answer": 1,
+"solution": [
+"The NPDA accepts w x v where x ∈ {0, 1, ε} is a guessed middle and v is the reverse of w with every bit flipped.",
+"Try 101100 + 10010 = 10110 · 0 · 10010: w = 10110, flipped 01001, reversed 10010 ✓.",
+"None of the other suffixes splits the string this way."
+],
+"src": "gfg:gate-cs-2015-set-1-gq",
+"qno": 60,
+"verified": "all four suffixes tested by script /private/tmp/pyqr11/toc4.py; compared with the GATE key"
+},
+{
+"id": "gatecs-2013-4693",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "L1 = { 0<sup>p</sup>1<sup>q</sup>0<sup>r</sup> | p, q, r ≥ 0 } and L2 = { 0<sup>p</sup>1<sup>q</sup>0<sup>r</sup> | p, q, r ≥ 0, p ≠ r }. Which statement is FALSE?",
+"options": [
+"L2 is context-free",
+"L1 ∩ L2 is context-free",
+"The complement of L2 is recursive",
+"The complement of L1 is context-free but not regular"
+],
+"answer": 3,
+"solution": [
+"L1 = 0*1*0* is regular, so its complement is regular too — (D) “context-free but not regular” is FALSE.",
+"L2 needs p ≠ r: a PDA pushes the first block, skips the 1s and checks the counts differ — context-free (A true).",
+"L1 ∩ L2 = L2, context-free (B true); L2 is context-free hence recursive, and recursive languages are closed under complement (C true)."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 32,
+"verified": "reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-2011-4804",
 "exam": "GATE CS",
 "label": "GATE CS 2011",
@@ -844,6 +959,35 @@
 "src": "gfg:gate-cs-2010-gq",
 "qno": 40,
 "verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-7284",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Match each item with the language or grammar that models it.<br>E. Checking that identifiers are declared before they are used<br>F. The number of formal parameters in a function's declaration equals the number of actual parameters in a call<br>G. Arithmetic expressions with matched pairs of parentheses<br>H. Palindromes<br>P. L = { a<sup>n</sup>b<sup>m</sup>c<sup>n</sup>d<sup>m</sup> | n ≥ 1, m ≥ 1 }<br>Q. X → XbX | XcX | dXf | g<br>R. L = { wcw | w ∈ (a | b)* }<br>S. X → bXb | cXc | ε",
+"options": [
+"E–P, F–R, G–Q, H–S",
+"E–R, F–P, G–S, H–Q",
+"E–R, F–P, G–Q, H–S",
+"E–P, F–R, G–S, H–Q"
+],
+"answer": 2,
+"solution": [
+"E: a name declared (w) must reappear later (…c w) — the copy language wcw: R.",
+"F: two functions' declaration counts n, m must match their calls in the same order (n, m, n, m): P.",
+"G: dXf nests d … f like ( … ), with operators b and c: Q.",
+"H: X → bXb | cXc | ε builds palindromes: S."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 51,
+"verified": "reasoned; compared with the GATE key"
 },
 {
 "id": "gatecs-2007-5954",
@@ -1334,6 +1478,33 @@
 "src": "gfg:gate-it-2007-2-gq",
 "qno": 9,
 "verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
+},
+{
+"id": "gateit-2007-8229",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Two grammars over {x, y, z}:<br>G1: S → x | z | xS | zS | yB, B → y | z | yB | zB<br>G2: S → y | z | yS | zS | xB, B → y | yS<br>Which properties do the strings of these languages satisfy?",
+"options": [
+"G1: no y appears before any x; G2: every x is followed by at least one y",
+"G1: no y appears before any x; G2: no x appears before any y",
+"G1: no y appears after any x; G2: every x is followed by at least one y",
+"G1: no y appears after any x; G2: every y is followed by at least one x"
+],
+"answer": 0,
+"solution": [
+"G1: S emits x's and z's until it moves to B with a y; B emits only y and z. So once a y appears no x can come after it: no y appears before any x.",
+"G2: every x is produced by S → xB, and B starts with y: every x is immediately followed by a y."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 46,
+"verified": "both grammars enumerated up to length 6 by script /private/tmp/pyqr11/toc4.py; compared with the GATE key"
 },
 {
 "id": "gateit-2007-8231",
