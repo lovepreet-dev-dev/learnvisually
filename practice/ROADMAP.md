@@ -129,7 +129,7 @@ Work in bulk (whole papers); do not spend a run on single hard questions. How to
 - [x] UGC NET CS with official final keys: June 2012, Dec 2012, June 2013, Sep 2013, Dec 2013, June 2014 (Papers II + III)
 - [x] UGC NET CS without an official key: Dec 2014, June 2015, Dec 2015, July 2016, Aug 2016, Jan 2017, Nov 2017, July 2018, Dec 2018 (16 papers, 853 questions). Every question solved here; keys compared with the GeeksforGeeks quizzes (many of their keys are wrong — see "key differs" in `check`)
 - [x] UGC NET CS Paper II, June 2009 – Dec 2011 (6 papers, 196 questions; no official key, only questions with a certain answer taken)
-- [ ] UGC NET CS June 2019 onward (NTA; Dec 2018 is done): find papers + final keys (ugcnet.nta.nic.in refuses automated access; look for other copies)
+- [~] UGC NET CS June 2019 onward (NTA): June 2019 and Dec 2019 done (150 questions, solved here, no key). Next: Nov 2020, Jan 2022, Oct 2022, 2024 — text in TASK FOLDER/net-papers/nta/ (see README there); also open there: Nov 2017 official text for the figure questions left out
 - [ ] SBI SO IT: find papers with options for 2016–2025 (recall lists without options cannot become set questions; they show which topics are asked)
 - [ ] IBPS SO IT mains of the 2017–2021 cycles
 - [x] ISRO CS 2007, 2008, 2009, 2011, 2013, 2014, 2015, 2016, May 2017, Dec 2017, 2018, 2020 (12 papers, 649 questions; questions that repeat a GATE question are skipped). Only from the GeeksforGeeks quizzes: open = official papers + keys to compare, figure questions, ISRO 2023+

@@ -2663,5 +2663,107 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2011-12-p2 Q36"
+},
+{
+"id": "net-2019-06-p2-2",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2019 Paper II",
+"year": 2019,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "S takes 4 bytes on a 32-bit x86 machine. M = q − p and N = (int)&amp;(p-&gt;c) − (int)p. What is (M, N)?<pre>typedef struct {\n  union { unsigned char a; unsigned short b; } U;\n  unsigned char c;\n} S;\nS B[10];\nS *p = &amp;B[4], *q = &amp;B[5];</pre>",
+"type": "MCQ",
+"options": [
+"(1, 1)",
+"(3, 2)",
+"(1, 2)",
+"(4, 4)"
+],
+"answer": 2,
+"solution": [
+"Pointer subtraction counts elements: 1.",
+"The union takes 2 bytes, so c lies at offset 2."
+],
+"verified": "solved here",
+"src": "paper:net-2019-06-p2 Q2"
+},
+{
+"id": "net-2019-06-p2-61",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2019 Paper II",
+"year": 2019,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does f return?<pre>unsigned int f(unsigned int n) {\n  unsigned int b = 0;\n  while (n) {\n    b += n &amp; 1;\n    n &gt;&gt;= 1;\n  }\n  return b;\n}</pre>",
+"type": "MCQ",
+"options": [
+"The number of 0s",
+"The number of bits",
+"The number of consecutive 1s",
+"The number of 1s"
+],
+"answer": 3,
+"solution": [
+"It adds the lowest bit and shifts: the number of 1s."
+],
+"verified": "solved here",
+"src": "paper:net-2019-06-p2 Q61"
+},
+{
+"id": "net-2019-12-p2-14",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2019 Paper II",
+"year": 2019,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "a and r are int variables. Which C statements are legal?<br>(1) int *P = &amp;44; (2) int *P = &amp;r; (3) int P = &amp;a; (4) int P = a;",
+"type": "MCQ",
+"options": [
+"(1) and (2)",
+"(2) and (3)",
+"(2) and (4)",
+"(1) and (4)"
+],
+"answer": 2,
+"solution": [
+"A constant has no address, and an address does not fit an int variable."
+],
+"verified": "solved here",
+"src": "paper:net-2019-12-p2 Q14"
+},
+{
+"id": "net-2019-12-p2-20",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2019 Paper II",
+"year": 2019,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does this C program print?<pre>int i, j, x = 0;\nfor (i = 0; i &lt; 5; ++i)\n  for (j = 0; j &lt; 5; ++j) {\n    x += (i + j - 1);\n    break;\n  }\nprintf(\"%d\", x);</pre>",
+"type": "MCQ",
+"options": [
+"6",
+"5",
+"4",
+"3"
+],
+"answer": 1,
+"solution": [
+"break ends the inner loop at j = 0.",
+"Sum of (i − 1): −1 + 0 + 1 + 2 + 3 = 5."
+],
+"verified": "solved here",
+"src": "paper:net-2019-12-p2 Q20"
 }
 ]

@@ -713,5 +713,31 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:isro-2014 Q29"
+},
+{
+"id": "net-2019-06-p2-59",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2019 Paper II",
+"year": 2019,
+"subject": "oop",
+"topic": "java",
+"marks": 2,
+"neg": 0,
+"q": "What does this Java program print?<pre>class Good {\n  private int m;\n  Good(int m) { this.m = m; }\n  public Boolean equals(Good n) { return n.m == m; }\n}\nGood m1 = new Good(22), m2 = new Good(22);\nObject s1 = new Good(22), s2 = new Good(22);\nprint(m1.equals(m2)); print(s1.equals(s2));\nprint(m1.equals(s2)); print(s1.equals(m2));</pre>",
+"type": "MCQ",
+"options": [
+"true, true, false, false",
+"true, false, true, false",
+"true, true, false, true",
+"true, false, false, false"
+],
+"answer": 3,
+"solution": [
+"equals(Good) overloads equals(Object), it does not override it. The compiler chooses by the declared types.",
+"Only m1.equals(m2) has two Goods; the others compare references: false."
+],
+"verified": "solved here",
+"src": "paper:net-2019-06-p2 Q59"
 }
 ]

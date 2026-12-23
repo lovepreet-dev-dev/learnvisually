@@ -1471,5 +1471,160 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2011-12-p2 Q38"
+},
+{
+"id": "net-2019-06-p2-20",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2019 Paper II",
+"year": 2019,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which statements are true for this grammar?<pre>S → XY\nX → YaY  or  a\nY → bbX</pre>(1) Strings can have three a's in a row. (2) a and b always alternate. (3) Every string has at least two a's. (4) The number of b's is a multiple of 2.",
+"type": "MCQ",
+"options": [
+"Only (1)",
+"(2) and (3)",
+"Only (4)",
+"(3) and (4)"
+],
+"answer": 3,
+"solution": [
+"The shortest string is a·bba = abba: it breaks (2).",
+"X and Y each give at least one a, and b's always come in pairs.",
+"After an a from Y at most one more a follows, then bb: never aaa."
+],
+"verified": "solved here",
+"src": "paper:net-2019-06-p2 Q20"
+},
+{
+"id": "net-2019-12-p2-6",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2019 Paper II",
+"year": 2019,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which grammars are equivalent?<pre>G1: S → aSb, bSa, aa\nG2: S → aSb, bSa, SS, ε\nG3: S → aSb, bSa, SS, a\nG4: S → aSb, bSa, SS, SSS, ε</pre>",
+"type": "MCQ",
+"options": [
+"G1 and G3",
+"G2 and G3",
+"G2 and G4",
+"G3 and G4"
+],
+"answer": 2,
+"solution": [
+"SSS adds nothing, because S → SS used twice gives the same.",
+"G3 has no empty string, and G1 always has two more a's than b's."
+],
+"verified": "solved here",
+"src": "paper:net-2019-12-p2 Q6"
+},
+{
+"id": "net-2019-12-p2-15",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2019 Paper II",
+"year": 2019,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which grammar generates {a<sup>n</sup>b<sup>n−3</sup> : n &gt; 2}?",
+"type": "MCQ",
+"options": [
+"S → aA, S → a; A → aAb, A → b",
+"S → aaA, S → ε; A → aAb, A → ε",
+"S → aaaA, S → a; A → aAb, A → ε",
+"S → aaaA; A → aAb, A → ε"
+],
+"answer": 3,
+"solution": [
+"Three a's more than b's: put aaa in front of a<sup>k</sup>b<sup>k</sup>."
+],
+"verified": "solved here",
+"src": "paper:net-2019-12-p2 Q15"
+},
+{
+"id": "net-2019-12-p2-64",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2019 Paper II",
+"year": 2019,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "A context-free grammar (V, T, S, P) has no λ- and no unit productions, and k is the largest number of symbols on a right side. How many productions does an equivalent grammar in Chomsky normal form need at most?",
+"type": "MCQ",
+"options": [
+"(k − 4)|P| + |T| − 1",
+"(k − 1)|P| + |T|",
+"k|P| + |T| − 1",
+"k|P| + |T|"
+],
+"answer": 1,
+"solution": [
+"A rule with k symbols becomes k − 1 rules, and each terminal gets one rule A → a."
+],
+"verified": "solved here",
+"src": "paper:net-2019-12-p2 Q64"
+},
+{
+"id": "net-2019-12-p2-85",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2019 Paper II",
+"year": 2019,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which language does this grammar generate?<pre>S → 0A,  S → 0BB\nA → 00A, A → λ\nB → 1B,  B → 11C\nC → B</pre>",
+"type": "MCQ",
+"options": [
+"(00)*0 + (11)*1",
+"0(11)* + 1(00)*",
+"(00)*0",
+"0(11)*1"
+],
+"answer": 2,
+"solution": [
+"B and C never end, so S → 0BB gives nothing.",
+"S → 0A gives a 0 and pairs of 0s: (00)*0."
+],
+"verified": "solved here",
+"src": "paper:net-2019-12-p2 Q85"
+},
+{
+"id": "net-2019-12-p2-90",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2019 Paper II",
+"year": 2019,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "L<sub>1</sub> = {a<sup>n</sup>b<sup>n</sup>c<sup>m</sup>} ∪ {a<sup>n</sup>b<sup>m</sup>c<sup>m</sup>}, L<sub>2</sub> = {ww<sup>R</sup>}. Which is inherently ambiguous?",
+"type": "MCQ",
+"options": [
+"Only L<sub>1</sub>",
+"Only L<sub>2</sub>",
+"Both",
+"Neither"
+],
+"answer": 0,
+"solution": [
+"In L<sub>1</sub> the strings a<sup>n</sup>b<sup>n</sup>c<sup>n</sup> belong to both parts, and every grammar gives them two trees.",
+"L<sub>2</sub> has the unambiguous grammar S → aSa, S → bSb, S → λ."
+],
+"verified": "solved here",
+"src": "paper:net-2019-12-p2 Q90"
 }
 ]
