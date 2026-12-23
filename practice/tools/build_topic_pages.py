@@ -11,10 +11,13 @@ Writes (all generated — edit this script, not the pages):
                                    attempt saved in the browser (key set:<s>/<t>/<n>, same as the hub/runner).
   practice/<subject>/index.html    the subject's topics with question counts and set links.
   practice/topics.json             list of generated pages (used by sitemap update below).
+  cs/<subject>/<topic>.html        (the "learn" pages) get a static link block to their practice page — in the hero and
+                                   under "Previous year questions" — between <!-- practice-link:start/end --> markers;
+                                   learn pages without a PYQ topic link to their subject's practice page.
   sitemap.xml                      <url> entries for every generated page are kept between
                                    <!-- practice-topics:start --> and <!-- practice-topics:end -->.
 """
-import html, json, os, re, datetime
+import glob, html, json, os, re, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "practice", "data")
@@ -230,6 +233,49 @@ def subject_page(s, stitle, topics):
     return "\n".join(out)
 
 
+HERO_RE = re.compile(r"\s*<!-- practice-link:start -->.*?<!-- practice-link:end -->", re.S)
+
+
+def link_learn_pages(by_s, stitles):
+    """Write the practice links into every cs/<s>/<t>.html (idempotent: old blocks are replaced)."""
+    count = {}
+    for s, tl in by_s.items():
+        for x in tl:
+            count[(s, x["topic"])] = x
+    done = 0
+    for f in sorted(glob.glob(os.path.join(ROOT, "cs", "*", "*.html"))):
+        s, t = os.path.basename(os.path.dirname(f)), os.path.basename(f)[:-5]
+        if t == "index" or s not in by_s:
+            continue
+        raw = HERO_RE.sub("", open(f).read())
+        x = count.get((s, t))
+        if x:
+            href, text = f"../../practice/{s}/{t}.html", f"Practise all {x['count']} GATE PYQs on {x['title']}"
+            sub = f"{x['sets']} set{'s' if x['sets'] > 1 else ''} of up to 10 · answers and step-by-step solutions"
+            more = (f'<p class="cs-practice-more"><a href="{href}">Practise all {x["count"]} GATE PYQs on {esc(x["title"])}</a> '
+                    f"in sets of 10 — answer, check each explanation, and get your score.</p>")
+        else:
+            n = sum(y["count"] for y in by_s[s])
+            href, text = f"../../practice/{s}/", f"Practise {stitles.get(s, s)} GATE PYQs"
+            sub = f"{n} previous year questions by topic"
+            more = (f'<p class="cs-practice-more"><a href="{href}">Practise all {n} {esc(stitles.get(s, s))} GATE PYQs</a> '
+                    f"topic by topic.</p>")
+        hero = (f'\n        <!-- practice-link:start --><p class="cs-practice-cta"><a class="button primary" href="{href}">'
+                f'{esc(text)} →</a> <span>{esc(sub)}</span></p><!-- practice-link:end -->')
+        i = raw.find('<section class="page-hero">')
+        j = raw.find("</section>", i)
+        if i < 0 or j < 0:
+            continue
+        raw = raw[:j].rstrip() + hero + "\n      " + raw[j:]
+        k = raw.find("<h2>Previous year questions</h2>")
+        if k >= 0:
+            k += len("<h2>Previous year questions</h2>")
+            raw = raw[:k] + "\n            <!-- practice-link:start -->" + more + "<!-- practice-link:end -->" + raw[k:]
+        open(f, "w").write(raw)
+        done += 1
+    return done
+
+
 def main():
     cat = catalog()
     stitles = {x["id"]: x["title"] for x in cat["subjects"]}
@@ -272,6 +318,7 @@ def main():
     else:
         raw = raw.replace("</urlset>", block + "</urlset>")
     open(sm, "w").write(raw)
+    print(f"learn pages linked: {link_learn_pages(by_s, stitles)}")
     print(f"{len(pages)} pages ({sum(len(v) for v in by_s.values())} topics, {len(by_s)} subjects)")
 
 

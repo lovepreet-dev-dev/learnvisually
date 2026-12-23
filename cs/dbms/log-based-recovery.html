@@ -78,6 +78,7 @@
         <h1>Log-Based Recovery: Undo, Redo &amp; Checkpoints</h1>
         <p class="page-lead">After a power cut, how does a database know what to keep and what to throw away? It reads its diary — the log. Write a log, crash it anywhere, and watch the repair step by step.</p>
         <div class="cs-chips"><span>GATE CS</span><span>UGC NET CS</span><span>Bank SO IT</span><span>ISRO</span></div>
+        <!-- practice-link:start --><p class="cs-practice-cta"><a class="button primary" href="../../practice/dbms/log-based-recovery.html">Practise all 3 GATE PYQs on Log-based Recovery →</a> <span>1 set of up to 10 · answers and step-by-step solutions</span></p><!-- practice-link:end -->
       </section>
 
       <div class="cs-layout">
@@ -196,6 +197,7 @@
 
           <section id="pyq">
             <h2>Previous year questions</h2>
+            <!-- practice-link:start --><p class="cs-practice-more"><a href="../../practice/dbms/log-based-recovery.html">Practise all 3 GATE PYQs on Log-based Recovery</a> in sets of 10 — answer, check each explanation, and get your score.</p><!-- practice-link:end -->
             <script type="application/json" class="pyq-data">
 {"questions":[
  {"exam":"Practice","label":"Practice","q":"Log: start T1; write T1 A 50 80; start T2; write T2 B 20 30; commit T1; checkpoint; write T2 A 80 90; crash. No commit for T2. Which lists are right?","options":["Undo T2, Redo none","Undo T2, Redo T1","Undo none, Redo T1, T2","Undo T1, Redo T2"],"answer":0,"solution":["T1 committed before the checkpoint → already safe → nothing.","T2 never committed → undo (A back to 80, B back to 20). Redo list is empty."]},
