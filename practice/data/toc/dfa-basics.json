@@ -60,6 +60,35 @@
 "verified": "languages compared on all strings up to length 9 by script /private/tmp/pyqr11/toc1.py; compared with the GATE key"
 },
 {
+"id": "gatecs-2025-8108ecc4",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "A DFA over {a, b} (q0 start, q3 the only accepting state):<table class=\"lv-t\"><tr><td><b>state</b></td><td><b>a</b></td><td><b>b</b></td></tr><tr><td>→ q0</td><td>q0</td><td>q1</td></tr><tr><td>q1</td><td>q2</td><td>q1</td></tr><tr><td>q2</td><td>q0</td><td>q3</td></tr><tr><td>* q3</td><td>q2</td><td>q1</td></tr></table>Which languages does it accept? (more than one may be correct)",
+"options": [
+"All strings with an even number of b's",
+"All strings containing bab",
+"All strings ending with bab",
+"All strings not containing aba"
+],
+"answer": [
+2
+],
+"solution": [
+"The states remember the longest suffix that is a prefix of bab: q0 = nothing, q1 = 'b', q2 = 'ba', q3 = 'bab'.",
+"From q3, a gives suffix 'ba' (q2) and b gives 'b' (q1), so the machine accepts exactly when the input ends with bab.",
+"Checked by simulating all strings up to length 10: only 'ends with bab' matches; e.g. 'babb' contains bab but is rejected."
+],
+"src": "official:gate2025.iitr.ac.in CS1 Q.50 (figure redrawn as a transition table)",
+"verified": "solved here (truth tables / DFA simulation / fragment and B+-tree walk-through by script) and compared with the official answer key"
+},
+{
 "id": "gatecs-2025-s1-144464",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 1",

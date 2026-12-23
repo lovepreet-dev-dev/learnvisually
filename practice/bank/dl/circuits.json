@@ -1525,6 +1525,28 @@
    ],
    "src": "gfg:gate-it-2005-gq",
    "verified": "truth table by script /private/tmp/pyqr12/chk/check.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "set": 1,
+   "marks": 2,
+   "q": "A 2-bit saturating up/down counter (state Q₁Q₀) counts up when P = 0 and down when P = 1, built with D flip-flops. Next-state table:<table class=\"lv-t\"><tr><td><b>P</b></td><td><b>Q₁</b></td><td><b>Q₀</b></td><td><b>Q₁⁺</b></td><td><b>Q₀⁺</b></td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></table>Which expressions give the flip-flop inputs D₁ and D₀?",
+   "options": [
+    "D₁ = PQ₁ + P′Q₀ + Q₁Q₀;  D₀ = PQ₀ + P′Q₁ + Q₁Q₀′",
+    "D₁ = P′Q₁ + P′Q₀ + Q₁Q₀;  D₀ = P′Q₀′ + P′Q₁ + Q₁Q₀′",
+    "D₁ = P′Q₁′ + PQ₀ + Q₁Q₀;  D₀ = P′Q₀ + P′Q₁ + Q₁Q₀′",
+    "D₁ = PQ₁′ + P′Q₀ + Q₁Q₀;  D₀ = PQ₀′ + P′Q₁ + Q₁Q₀′"
+   ],
+   "answer": 1,
+   "solution": [
+    "With D flip-flops, D₁ = Q₁⁺ and D₀ = Q₀⁺.",
+    "Q₁⁺ is 1 for (P, Q₁, Q₀) = 001, 010, 011, 111: P′Q₁ covers 010, 011; P′Q₀ covers 001, 011; Q₁Q₀ covers 011, 111 → D₁ = P′Q₁ + P′Q₀ + Q₁Q₀.",
+    "Q₀⁺ is 1 for 000, 010, 011, 110: P′Q₀′ covers 000, 010; P′Q₁ covers 010, 011; Q₁Q₀′ covers 010, 110 → option (B). All four options were checked against the table by script; only (B) fits."
+   ],
+   "src": "official:gate2026.iitg.ac.in CS1 Q.37",
+   "verified": "solved here (truth tables / DFA simulation / fragment and B+-tree walk-through by script) and compared with the official answer key"
   }
  ]
 }

@@ -243,6 +243,25 @@
    ],
    "src": "gfg:gate-cs-2004-gq",
    "verified": "figure downloaded, viewed and redrawn; solved by script (/private/tmp/claude-501/s/082272539359/scratchpad/cnchk/check.py) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "set": 1,
+   "marks": 2,
+   "q": "A 15000-byte message is sent over IPv4 from a source to a destination through Router-1 (MTU 5000 bytes) and then Router-2 (MTU 3000 bytes); each MTU includes the 20-byte IP header. How many fragments reach the destination?",
+   "nat": [
+    7,
+    7
+   ],
+   "solution": [
+    "Into the 5000-byte link: at most 4980 data bytes, rounded down to a multiple of 8 → 4976. 15000 = 4976 + 4976 + 4976 + 72 → 4 fragments.",
+    "Into the 3000-byte link: at most 2976 data bytes per fragment. Each 4976-byte fragment → 2976 + 2000 (2 pieces); the 72-byte one passes as it is.",
+    "3 × 2 + 1 = 7 fragments arrive (fragments are not reassembled on the way)."
+   ],
+   "src": "official:gate2025.iitr.ac.in CS1 Q.57 (figure described in words)",
+   "verified": "solved here (truth tables / DFA simulation / fragment and B+-tree walk-through by script) and compared with the official answer key"
   }
  ]
 }

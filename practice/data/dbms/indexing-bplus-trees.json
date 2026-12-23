@@ -26,6 +26,30 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2025-8ef26996",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "dbms",
+"topic": "indexing-bplus-trees",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "In a B⁺-tree each node holds at most four keys. A root-to-leaf path is A = (49, 77, 83, –), B = (7, 19, 33, 44), C = (20*, 22*, 25*, 26*) (* = data entries in a leaf). A pointer between keys k₁ and k₂ leads to keys in [k₁, k₂), and when a leaf is created its smallest key is copied up into the parent. A record with key 23 is inserted. What is the smallest key in the parent of the leaf that contains 25*?",
+"nat": [
+33,
+33
+],
+"solution": [
+"23 belongs in leaf C, which is full: 20, 22, 23, 25, 26 split into (20, 22, 23) and (25, 26); 25 is copied up into B.",
+"B = (7, 19, 25, 33, 44) now overflows and splits; the middle key 25 moves up to A, leaving (7, 19) and (33, 44).",
+"The leaf (25, 26) covers [25, 33), so it hangs from the node (33, 44): smallest key 33. (Splitting the leaf as (20, 22) | (23, 25, 26) also gives 33.)"
+],
+"src": "official:gate2025.iitr.ac.in CS2 Q.57",
+"verified": "solved here (truth tables / DFA simulation / fragment and B+-tree walk-through by script) and compared with the official answer key"
+},
+{
 "id": "gatecs-2024-s1-13852",
 "exam": "GATE CS",
 "label": "GATE CS 2024 Set 1",
