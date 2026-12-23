@@ -60,7 +60,7 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   total; attempt saved as key `set:<s>/<t>/<n>` (hub, history and "redo wrong" use the same store).
 - `practice/stats.html`: solved / left, topics started / remaining, accuracy per subject (from `practice/topics.json`).
 - The generator rewrites the `<!-- practice-topics:start/end -->` block of `sitemap.xml`; robots.txt points to it.
-- Checks: `node /private/tmp`-style set check (sets on the page = LVPCore.topicSets), HTML structure parse of all
+- Checks: `node practice/tools/check_topic_pages.js` (sets on the page = LVPCore.topicSets), HTML structure parse of all
   147 pages, Claude Browser: set answered + submitted + saved, hub links, stats, dark + 375 px on all 135 pages.
 - **Getting listed (user's step — needs their accounts):** Google Search Console → add property
   `https://www.learnvisually.fun` (DNS or HTML-tag verification) → Sitemaps → submit `sitemap.xml` → URL Inspection →
