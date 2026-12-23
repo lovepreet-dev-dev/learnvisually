@@ -8,7 +8,7 @@
 "subject": "cd",
 "topic": "syntax-directed-translation",
 "type": "MSQ",
-"marks": 1,
+"marks": 2,
 "negative": 0,
 "q": "Two SDDs for type declarations (D start; terminals int, float, id; put(id.entry, type) writes the symbol table):<pre>SDD1 (grammar G1)\nD → T V        D.type = T.type ; V.type = T.type\nT → int        T.type = int\nT → float      T.type = float\nV → V1 id      V1.type = V.type ; put(id.entry, V.type)\nV → id         put(id.entry, V.type)\n\nSDD2 (grammar G2)\nD → D1 id      D.type = D1.type ; put(id.entry, D1.type)\nD → T id       D.type = T.type ; put(id.entry, T.type)\nT → int        T.type = int\nT → float      T.type = float</pre>P and Q are the languages of G1 and G2. Which statements are true?",
 "options": [
@@ -29,7 +29,8 @@
 "Each id gets the declared type in both → same table entries (d)."
 ],
 "src": "gfg:gate-2026-pyqs-technical-question-set-1",
-"verified": "reasoned from the compiler phases / definitions and compared with the GATE key"
+"verified": "reasoned from the compiler phases / definitions and compared with the GATE key",
+"marks_src": "GATE CS 2026 Set 1 (official master paper, IITG) Q.53"
 },
 {
 "id": "gatecs-2025-s2-144499",

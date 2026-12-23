@@ -277,14 +277,15 @@ def main():
             r.pop("qno", None)
             if r["exam"].startswith("GATE"):
                 unknown.append(f"{r['id']} {r['label']} {r['subject']}/{r['topic']} (pool row clash)")
-    # marks read from the OFFICIAL master question papers (practice/tools/official_marks.py) fill what the pool can't
+    # marks read from the OFFICIAL master question papers (practice/tools/official_marks.py) fill what the pool can't;
+    # entries with "force": true also override the pool (GATE 2026 rows whose GfG title and stem disagreed)
     offp = os.path.join(ROOT, "practice", "tools", "official_marks.json")
     official = json.load(open(offp)) if os.path.exists(offp) else {}
     filled = set()
     for recs in banks.values():
         for r in recs:
             o = official.get(r["id"])
-            if o and r["marks"] is None and id(r) not in drop:
+            if o and (r["marks"] is None or (o.get("force") and r["marks"] != o["marks"])) and id(r) not in drop:
                 r["marks"], r["negative"] = o["marks"], neg(r["type"], o["marks"])
                 r["marks_src"] = f"{o['paper']} {o['qno']}"
                 filled.add(r["id"])

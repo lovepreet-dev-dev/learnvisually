@@ -6,7 +6,7 @@
 var fs = require("fs"), path = require("path"), assert = require("assert");
 var C = require("../assets/practice-core.js");
 var ROOT = path.join(__dirname, "..", ".."), D = path.join(ROOT, "practice", "data");
-var SEED = "lv-gate-mock-v1";
+var SEED = "lv-gate-mock-v2"; // v2 2026-12-23: official GATE 2026 marks corrected 8 questions (3 were in v1 mocks)
 var bp = JSON.parse(fs.readFileSync(path.join(D, "blueprint.json"), "utf8"));
 var all = [];
 JSON.parse(fs.readFileSync(path.join(D, "index.json"), "utf8")).forEach(function (e) {

@@ -43,7 +43,7 @@
       <section class="section lvt-page">
 <nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Algorithms</a> › <span aria-current="page">Merge Sort</span></nav>
 <h1>Merge Sort — GATE previous year questions</h1>
-<p class="lvt-lede">All 9 GATE CSE questions on <b>Merge Sort</b> from 1999–2026 (1 one-mark, 7 two-mark, 1 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-lede">All 9 GATE CSE questions on <b>Merge Sort</b> from 1999–2026 (2 one-mark, 6 two-mark, 1 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
 <p class="lvt-learn">New to this topic? <a href="../../cs/algo/merge-sort.html">Learn Merge Sort visually</a> first.</p>
 <nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">9 Q</span></a></nav>
 <section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
@@ -81,8 +81,8 @@
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>k = log n sorted lists: do a k-way merge with a min-heap of the k current heads. Each of the n output elements costs O(log k).</li><li>O(n log k) = O(n log log n). (Merging the lists pairwise in a balanced tree gives the same bound.)</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-2026-s2-215833" data-id="gatecs-2026-s2-215833" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [3, 3]}' data-marks="2">
-<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<article class="lvt-q" id="q-gatecs-2026-s2-215833" data-id="gatecs-2026-s2-215833" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [3, 3]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">NAT · 1 mark</span></header>
 <div class="lvt-qtext">Merge sort (the usual top-down version) sorts A = [10, 7, 8, 19, 41, 35, 25, 31] in increasing order, doing 7 merges. A merge of sorted L and sorted R is <i>void</i> if its output is simply L followed by R. How many of the 7 merges are void? (numerical)</div>
 <label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 4" /></label>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 3</p><ol><li>Merges: [10]+[7] no · [8]+[19] <b>void</b> · [7,10]+[8,19] no · [41]+[35] no · [25]+[31] <b>void</b> · [35,41]+[25,31] no · [7,8,10,19]+[25,31,35,41] <b>void</b> (19 ≤ 25).</li><li>A merge is void exactly when the last element of L ≤ the first of R. Total <b>3</b>. (The lab's first example counts them.)</li></ol></details>

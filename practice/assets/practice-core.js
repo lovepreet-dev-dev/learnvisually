@@ -128,7 +128,7 @@
   /* questions: GATE questions with known marks; returns {ready, missing, mocks:[{n, questions}]} */
   function generateMocks(questions, blueprint, count, seed) {
     count = count || 10;
-    seed = seed || "lv-gate-mock-v1";
+    seed = seed || "lv-gate-mock-v2";
     var pool = {};
     MOCK_SUBJECTS.forEach(function (s) { pool[s] = { 1: [], 2: [] }; });
     questions.forEach(function (q) {
