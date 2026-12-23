@@ -1568,6 +1568,27 @@
    ],
    "src": "official:IITM GATE QPs 2023_CS.pdf CS Q.44 (figure described in words; key gate-2023-Answer-Key)",
    "verified": "solved here by script (/private/tmp/pyq26) and compared with the official answer key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "5601",
+   "q": "A synchronous sequential circuit has 1 input and 2 outputs. Let z<sub>k</sub> and n<sub>k</sub> be the numbers of 0's and 1's in the first k input bits. The circuit outputs 00 until one of these happens: if z<sub>k</sub> − n<sub>k</sub> = 2, the output at tick k and at every later tick is 10; if n<sub>k</sub> − z<sub>k</sub> = 2, the output at tick k and at every later tick is 01. What is the minimum number of states in its state-transition graph?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 0,
+   "solution": [
+    "Before either condition fires, only the difference d = z − n matters, and it can only be −1, 0 or +1 (reaching ±2 ends the counting): 3 states, start d = 0.",
+    "Once d reaches +2 the output is 10 forever, and once it reaches −2 it is 01 forever: one absorbing state each.",
+    "As a Mealy machine (output on the transition that reaches ±2) the three counting states and the two absorbing states cannot be merged: 3 + 2 = 5."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "state minimisation argued (the counting states are distinguished by the shortest input reaching ±2); GfG explanation also gives 5; no official key published for 2003"
   }
  ]
 }
