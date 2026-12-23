@@ -1352,6 +1352,33 @@
    ],
    "src": "gfg:gate-cs-1999",
    "verified": "standard PDA conversion constructions; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 1",
+   "year": 2026,
+   "set": 1,
+   "marks": 2,
+   "q": "Grammar G (start S; terminals a, b):<pre>S → a b a A B A b b a\nA → a a B B A b | b B a b a a\nB → a B b | a b</pre>For a string s of L(G) let n<sub>a</sub>(s) and n<sub>b</sub>(s) be its numbers of a's and b's. Which statements are true? (more than one may be correct)",
+   "options": [
+    "Some s in L(G) has n<sub>a</sub>(s) &lt; n<sub>b</sub>(s)",
+    "Every s in L(G) has n<sub>a</sub>(s) ≥ n<sub>b</sub>(s)",
+    "Some s in L(G) has n<sub>a</sub>(s) &gt; 2 n<sub>b</sub>(s)",
+    "Every s in L(G) has n<sub>a</sub>(s) ≤ 2 n<sub>b</sub>(s)"
+   ],
+   "answer": [
+    1,
+    3
+   ],
+   "solution": [
+    "B gives aᵏbᵏ (k ≥ 1): equal a's and b's.",
+    "A: the base b B a b a a has one more a than b; each use of a a B B A b adds one more a than b. So every A has more a's than b's.",
+    "S's own letters a b a … b b a are 3 a + 3 b, so n_a ≥ n_b always — (B) true, (A) false.",
+    "Each piece adds at most 4 a's for every 3 b's (k = 1 is the worst case), so n_a/n_b ≤ 4/3 &lt; 2 — (D) true, (C) false.",
+    "Checked by generating all 675 strings up to depth 2: none has n_a &lt; n_b or n_a &gt; 2n_b."
+   ],
+   "src": "official:gate2026.iitg.ac.in CS1 Q.52",
+   "verified": "solved here (script /private/tmp/pyq26/chk.py where numeric) and compared with the official GATE 2026 answer key (IIT Guwahati)"
   }
  ]
 }

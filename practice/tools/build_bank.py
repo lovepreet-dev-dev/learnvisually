@@ -187,6 +187,8 @@ def main():
                 marks, poolid, n = r["marks"], r["id"], r["n"]
             else:
                 unmatched.append(f"{subject}/{topic} {item.get('label')} score={score:.2f} {strip(item['q'])[:70]}")
+        if marks is None and src.startswith("official:") and item.get("marks") in (1, 2):
+            marks = item["marks"]  # taken from an official master question paper (src names paper + question)
         year = item.get("year")
         if not year:
             m = re.search(r"(19|20)\d\d", item.get("label", ""))
