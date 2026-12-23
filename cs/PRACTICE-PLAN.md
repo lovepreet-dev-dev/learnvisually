@@ -15,6 +15,8 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
   (counted as 1 mark in sets/subject tests, never used in mocks). Run 5: pre-2010 papers (2003–2009, IT 2004–08) added from
   their official layouts (90 Q = 30 × 1 + 60 × 2; 85 Q = 20 × 1 + 65 × 2; 2009 = 20 × 1 + 40 × 2). In mocks these old
   2-mark questions count as today's 2-mark questions (today's negative marking applies).
+  Run 11: GATE 2026 rows also take marks from the tag at the end of the stem ("[GATE 2026 … 1-mark]") when the GfG title has none;
+  if title and stem disagree the title is kept (the frozen mocks were built with it) and the row is listed in practice/tools/marks-conflicts.txt.
 - `practice/data/<subject>/<topic>.json`, one record per question:
   id, exam, year, set, subject, topic, type (MCQ/MSQ/NAT), marks (1/2), negative, q, options, answer / nat range,
   solution steps, source, verified (how it was checked), origin (pyq / practice).
