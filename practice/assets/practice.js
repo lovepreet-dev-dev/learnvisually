@@ -134,10 +134,10 @@
       });
       var total = idx.reduce(function (a, e) { return a + e.count; }, 0);
       $("#lvp-total").textContent = total;
-      function extraNote(s) { // "+ 57 UGC NET / bank"
+      function extraNote(s) { // "+ 57 UGC NET / bank / ISRO"
         var x = 0;
         ((tops.filter(function (y) { return y.id === s; })[0] || {}).topics || []).forEach(function (t) { (t.extra || []).forEach(function (g) { x += g.count; }); });
-        return x ? " + " + x + " UGC NET / bank" : "";
+        return x ? " + " + x + " UGC NET / bank / ISRO" : "";
       }
       var host = $("#lvp-sets"), html = "";
       order.forEach(function (s, si) {
@@ -170,7 +170,7 @@
           return '<li><div class="lvp-topic-name"><a href="' + sb.id + "/" + t.topic + '.html">' + esc(t.title) + '</a><span class="lvp-muted">not in GATE papers</span></div><div class="lvp-setrow">' + extraSets(sb.id, t.topic, t.extra) + "</div></li>";
         }).join("");
         html += '<details class="lvp-subject"><summary><span>' + esc(sb.title) + '</span><span class="lvp-muted">' + sb.topics.length + " topics · " + n +
-          ' UGC NET / bank questions</span></summary><ul class="lvp-topics">' + li + '<li class="lvp-subjlink"><a href="' + sb.id + '/index.html">All ' + esc(sb.title) + " topics on one page →</a></li></ul></details>";
+          ' UGC NET / bank / ISRO questions</span></summary><ul class="lvp-topics">' + li + '<li class="lvp-subjlink"><a href="' + sb.id + '/index.html">All ' + esc(sb.title) + " topics on one page →</a></li></ul></details>";
       });
       host.innerHTML = html;
     }).catch(function (e) { $("#lvp-sets").innerHTML = '<p class="lvp-err">Could not load the question bank (' + esc(e.message) + ").</p>"; });

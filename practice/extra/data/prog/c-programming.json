@@ -2387,5 +2387,281 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:isro-2017-05 Q69"
+},
+{
+"id": "net-2009-06-p2-16",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2009 Paper II",
+"year": 2009,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "Which is NOT a storage class in C?",
+"type": "MCQ",
+"options": [
+"automatic",
+"static",
+"union",
+"extern"
+],
+"answer": 2,
+"solution": [
+"union is a data type. The storage classes are auto, static, extern and register."
+],
+"verified": "solved here",
+"src": "paper:net-2009-06-p2 Q16"
+},
+{
+"id": "net-2009-12-p2-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2009 Paper II",
+"year": 2009,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "In which order are the calls of a recursive function finished?",
+"type": "MCQ",
+"options": [
+"First in, first out",
+"Last in, first out",
+"In parallel",
+"By load balancing"
+],
+"answer": 1,
+"solution": [
+"The last call returns first; the run-time stack works that way."
+],
+"verified": "solved here",
+"src": "paper:net-2009-12-p2 Q11"
+},
+{
+"id": "net-2009-12-p2-12",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2009 Paper II",
+"year": 2009,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What happens with this C program when it is started as \"myprog 1 2 3\"?<pre>main(int argc, char *argv[]) {\n  int i;\n  i = argv[1] + argv[2] + argv[3];\n  printf(\"%d\", i);\n}</pre>",
+"type": "MCQ",
+"options": [
+"It prints 123",
+"It prints 6",
+"Error",
+"It prints \"123\""
+],
+"answer": 2,
+"solution": [
+"argv[1] and so on are pointers, and pointers cannot be added in C. atoi() would turn them into numbers."
+],
+"verified": "solved here",
+"src": "paper:net-2009-12-p2 Q12"
+},
+{
+"id": "net-2010-06-p2-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2010 Paper II",
+"year": 2010,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does this C statement print?<pre>printf(\"%d\", 10 ? 0 ? 5 : 1 : 12);</pre>",
+"type": "MCQ",
+"options": [
+"10",
+"0",
+"12",
+"1"
+],
+"answer": 3,
+"solution": [
+"10 is true, so the inner part 0 ? 5 : 1 is evaluated: 0 is false → 1."
+],
+"verified": "solved here",
+"src": "paper:net-2010-06-p2 Q11"
+},
+{
+"id": "net-2010-06-p2-12",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2010 Paper II",
+"year": 2010,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does this C code print?<pre>char s[] = \"ayqm\";\nchar *p = s, c;\nc = ++*p;\nprintf(\"%c\", c);</pre>",
+"type": "MCQ",
+"options": [
+"a",
+"c",
+"b",
+"q"
+],
+"answer": 2,
+"solution": [
+"++*p raises the character that p points to: a → b."
+],
+"verified": "solved here; the string literal of the paper was put into an array, because a literal must not be changed",
+"src": "paper:net-2010-06-p2 Q12"
+},
+{
+"id": "net-2010-12-p2-11",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2010 Paper II",
+"year": 2010,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "How many of these C declarations are correct?<pre>int z = 7.0;\ndouble void = 0.000;\nshort array[2] = {0, 1, 2};\nchar c = \"\\n\";</pre>",
+"type": "MCQ",
+"options": [
+"None",
+"One",
+"Two",
+"All four"
+],
+"answer": 1,
+"solution": [
+"Only the first: 7.0 is converted to 7.",
+"void is a keyword, three values do not fit into two places, and \"\\n\" is a string, not a character."
+],
+"verified": "solved here",
+"src": "paper:net-2010-12-p2 Q11"
+},
+{
+"id": "net-2010-12-p2-12",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2010 Paper II",
+"year": 2010,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What is the value of (13 / 4 * 3) % 5 + 1 in C?",
+"type": "MCQ",
+"options": [
+"5.75",
+"2.95",
+"1.4875",
+"5"
+],
+"answer": 3,
+"solution": [
+"13/4 = 3, 3 × 3 = 9, 9 % 5 = 4, 4 + 1 = 5."
+],
+"verified": "solved here",
+"src": "paper:net-2010-12-p2 Q12"
+},
+{
+"id": "net-2010-12-p2-13",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2010 Paper II",
+"year": 2010,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "Which C statement sets y to 5 if x has the value 3, and not otherwise?",
+"type": "MCQ",
+"options": [
+"if (x = 3) y = 5;",
+"if x == 3 (y = 5);",
+"if (x == 3); y = 5;",
+"if (x == 3) y = 5;"
+],
+"answer": 3,
+"solution": [
+"x = 3 would assign, and a semicolon after the condition would end the if."
+],
+"verified": "solved here",
+"src": "paper:net-2010-12-p2 Q13"
+},
+{
+"id": "net-2010-12-p2-14",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2010 Paper II",
+"year": 2010,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "Which statement about C loops is true?",
+"type": "MCQ",
+"options": [
+"The body of a while loop runs at least once",
+"The body of a do … while loop runs at least once",
+"The body of a do … while loop may run zero times",
+"A for loop can never replace a while loop"
+],
+"answer": 1,
+"solution": [
+"do … while tests at the end, so the body runs at least once."
+],
+"verified": "solved here",
+"src": "paper:net-2010-12-p2 Q14"
+},
+{
+"id": "net-2011-12-p2-33",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2011 Paper II",
+"year": 2011,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "An unsigned integer has two bytes. What is its largest value?",
+"type": "MCQ",
+"options": [
+"2<sup>16</sup> − 1",
+"2<sup>15</sup> − 1",
+"2<sup>16</sup>",
+"2<sup>15</sup>"
+],
+"answer": 0,
+"solution": [
+"16 bits, all ones: 2<sup>16</sup> − 1 = 65,535."
+],
+"verified": "solved here",
+"src": "paper:net-2011-12-p2 Q33"
+},
+{
+"id": "net-2011-12-p2-36",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS December 2011 Paper II",
+"year": 2011,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does X −= Y + 1 mean in C?",
+"type": "MCQ",
+"options": [
+"X = X − Y + 1",
+"X = −X − Y − 1",
+"X = −X + Y + 1",
+"X = X − Y − 1"
+],
+"answer": 3,
+"solution": [
+"The whole right side is subtracted: X = X − (Y + 1)."
+],
+"verified": "solved here",
+"src": "paper:net-2011-12-p2 Q36"
 }
 ]

@@ -280,7 +280,7 @@ def subject_page(s, stitle, topics):
     xn = sum(g["count"] for x in topics for g in x["extra"])
     ptitle = f"{stitle} GATE PYQs by topic ({n} questions) | Learn Visually"
     if xn:
-        ptitle = f"{stitle} PYQs by topic: " + (f"{n} GATE + " if n else "") + f"{xn} UGC NET / bank SO IT | Learn Visually"
+        ptitle = f"{stitle} PYQs by topic: " + (f"{n} GATE + " if n else "") + f"{xn} UGC NET / bank SO IT / ISRO | Learn Visually"
     desc = ("" if n else f"{xn} UGC NET and bank SO IT questions on {stitle}, topic by topic, in sets of 10 with answers and step-by-step "
             f"solutions. Free practice; scores saved in your browser.") or (f"{n} GATE CSE previous year questions on {stitle}, topic by topic, in sets of 10 with answers and "
             f"step-by-step solutions. Free practice; scores saved in your browser.")
@@ -293,7 +293,7 @@ def subject_page(s, stitle, topics):
            f'<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › '
            f'<span aria-current="page">{esc(stitle)}</span></nav>',
            f"<h1>{esc(stitle)} — {'GATE ' if n else ''}PYQs by topic</h1>",
-           f'<p class="lvt-lede">' + " and ".join(([f"{n} GATE"] if n else []) + ([f"{xn} UGC NET / bank SO IT"] if xn else [])) +
+           f'<p class="lvt-lede">' + " and ".join(([f"{n} GATE"] if n else []) + ([f"{xn} UGC NET / bank SO IT / ISRO"] if xn else [])) +
            f' previous year questions in {len(topics)} topics. Open a topic to practise its '
            f"questions in sets of 10.</p>", '<ul class="lvt-topiclist">']
     for x in topics:
@@ -328,7 +328,7 @@ def link_learn_pages(by_s, stitles):
         x = count.get((s, t))
         if x and not x["count"]:
             xn = sum(g["count"] for g in x["extra"])
-            href, text = f"../../practice/{s}/{t}.html", f"Practise {xn} UGC NET / bank SO IT questions on {x['title']}"
+            href, text = f"../../practice/{s}/{t}.html", f"Practise {xn} UGC NET / bank SO IT / ISRO questions on {x['title']}"
             sub = "answers and step-by-step solutions"
             more = f'<p class="cs-practice-more"><a href="{href}">{esc(text)}</a> — answer, check each explanation, and get your score.</p>'
         elif x:
