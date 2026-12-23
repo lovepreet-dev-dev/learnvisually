@@ -1465,6 +1465,25 @@
    ],
    "src": "gfg:gate-it-2008-gq",
    "verified": "figure viewed and described in words; circuit simulated over all inputs in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "set": "1",
+   "pool": "144506",
+   "q": "An FSM with input x and output f:<table><tr><td><b>state</b></td><td><b>next x=0</b></td><td><b>next x=1</b></td><td><b>f x=0</b></td><td><b>f x=1</b></td></tr><tr><td>A</td><td>F</td><td>B</td><td>0</td><td>0</td></tr><tr><td>B</td><td>D</td><td>C</td><td>0</td><td>0</td></tr><tr><td>C</td><td>F</td><td>E</td><td>0</td><td>0</td></tr><tr><td>D</td><td>G</td><td>A</td><td>1</td><td>0</td></tr><tr><td>E</td><td>D</td><td>C</td><td>0</td><td>0</td></tr><tr><td>F</td><td>F</td><td>B</td><td>1</td><td>1</td></tr><tr><td>G</td><td>G</td><td>H</td><td>0</td><td>1</td></tr><tr><td>H</td><td>G</td><td>A</td><td>1</td><td>0</td></tr></table>What is the minimum number of states needed to realise this FSM?",
+   "nat": [
+    5,
+    5
+   ],
+   "solution": [
+    "Split by outputs: {A, B, C, E} (00), {D, H} (10), {F} (11), {G} (01).",
+    "Refine by next states: B and E have identical rows (D, C) → equivalent; A and C both go to F on 0 and to B/E (equivalent) on 1 → equivalent; D and H both go to G and A.",
+    "Classes {A, C}, {B, E}, {D, H}, {F}, {G}: 5 states."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "partition refinement by script /private/tmp/pyqr11/toc3.py; compared with the GATE key"
   }
  ]
 }

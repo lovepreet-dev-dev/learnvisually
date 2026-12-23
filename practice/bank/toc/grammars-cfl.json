@@ -1091,6 +1091,92 @@
    ],
    "src": "gfg:gate-cs-2025-set-1",
    "verified": "reasoned (PDA for L2, pumping argument for L1); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2006",
+   "year": 2006,
+   "pool": "5958",
+   "q": "Which grammar generates L = { a<sup>i</sup>b<sup>j</sup> | i ≠ j }?<br>(A) S → AC | CB, C → aCb | a | b, A → aA | ε, B → Bb | ε<br>(B) S → aS | Sb | a | b<br>(C) S → AC | CB, C → aCb | ε, A → aA | ε, B → Bb | ε<br>(D) S → AC | CB, C → aCb | ε, A → aA | a, B → Bb | b",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "answer": 3,
+   "solution": [
+    "C → aCb | ε makes a<sup>k</sup>b<sup>k</sup>; then A (at least one a) or B (at least one b) adds an unequal surplus: grammar D gives exactly i &gt; j or i &lt; j.",
+    "(A) S → AC with A → a and C → b derives ab (i = j), so it is wrong.",
+    "(B) generates ab (S → aS → ab). (C) allows A → ε and C → ε together, generating ε (i = j = 0)."
+   ],
+   "src": "gfg:gate-cs-2006-gq",
+   "verified": "each grammar's strings up to length 6 enumerated by script /private/tmp/pyqr11/toc2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "set": "1",
+   "pool": "5971",
+   "q": "G1: S → aS | B, B → b | bB<br>G2: S → aA | bB, A → aA | B | ε, B → bB | ε<br>Which pair of languages do G1 and G2 generate, respectively?",
+   "options": [
+    "{ a<sup>m</sup>b<sup>n</sup> | m &gt; 0 or n &gt; 0 } and { a<sup>m</sup>b<sup>n</sup> | m &gt; 0 and n &gt; 0 }",
+    "{ a<sup>m</sup>b<sup>n</sup> | m &gt; 0 and n &gt; 0 } and { a<sup>m</sup>b<sup>n</sup> | m &gt; 0 or n ≥ 0 }",
+    "{ a<sup>m</sup>b<sup>n</sup> | m ≥ 0 or n &gt; 0 } and { a<sup>m</sup>b<sup>n</sup> | m &gt; 0 and n &gt; 0 }",
+    "{ a<sup>m</sup>b<sup>n</sup> | m ≥ 0 and n &gt; 0 } and { a<sup>m</sup>b<sup>n</sup> | m &gt; 0 or n &gt; 0 }"
+   ],
+   "answer": 3,
+   "solution": [
+    "G1: any number of a (m ≥ 0) then B gives one or more b (n &gt; 0): { a<sup>m</sup>b<sup>n</sup> | m ≥ 0 and n &gt; 0 }.",
+    "G2: starts with a or b, then a*b*: every non-empty a<sup>m</sup>b<sup>n</sup>, i.e. m &gt; 0 or n &gt; 0."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "both grammars enumerated up to length 6 by script /private/tmp/pyqr11/toc2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2023",
+   "year": 2023,
+   "pool": "12049",
+   "q": "A PDA over {a, b} with stack alphabet {⊥, A} and states s (start), p, q accepts by <b>empty stack</b>; the stack starts as ⊥. A label c / X / γ means: read c (or ε), pop X, push γ.<br>s → s: a / ⊥ / A⊥ and a / A / AA<br>s → p: b / A / ε<br>p → p: b / A / ε<br>s → q: ε / A / ε<br>p → q: ε / A / ε<br>q → q: ε / A / ε and ε / ⊥ / ε<br>Which language does it accept?",
+   "options": [
+    "{ a<sup>m</sup>b<sup>n</sup> | 0 ≤ n &lt; m }",
+    "{ a<sup>m</sup>b<sup>n</sup> | 0 ≤ n ≤ m }",
+    "{ a<sup>m</sup>b<sup>n</sup> | 0 ≤ m and 0 ≤ n }",
+    "{ a<sup>m</sup> | 0 ≤ m } ∪ { b<sup>n</sup> | 0 ≤ n }"
+   ],
+   "answer": 0,
+   "solution": [
+    "In s every a pushes an A.",
+    "Each b (s → p, p → p) pops one A.",
+    "To empty the stack the PDA must move to q, and both moves into q pop an A — so at least one A must still be left after the b's.",
+    "Hence n &lt; m, with n ≥ 0: { a<sup>m</sup>b<sup>n</sup> | 0 ≤ n &lt; m }."
+   ],
+   "src": "gfg:gate-cse-2023-6",
+   "verified": "PDA simulated (empty-stack acceptance) on all strings up to length 7 by script /private/tmp/pyqr11/toc3.py; the pool's option text is garbled, option A written as in the paper's intent; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "set": "1",
+   "pool": "7926",
+   "q": "A PDA over {a, b} with stack alphabet {X, Z} (Z initial) has three states; 1 (start) and 3 are final:<br>1 → 1: a, X / XX and a, Z / XZ<br>1 → 2: b, X / ε<br>2 → 2: b, X / ε<br>2 → 3: ε, Z / Z<br>L is the language it accepts (by final state). Which is TRUE?",
+   "options": [
+    "L = { a<sup>n</sup>b<sup>n</sup> | n ≥ 0 } and no finite automaton accepts it",
+    "L = { a<sup>n</sup> | n ≥ 0 } ∪ { a<sup>n</sup>b<sup>n</sup> | n ≥ 0 } and no deterministic PDA accepts it",
+    "No Turing machine that halts on every input accepts L",
+    "L = { a<sup>n</sup> | n ≥ 0 } ∪ { a<sup>n</sup>b<sup>n</sup> | n ≥ 0 } and L is deterministic context-free"
+   ],
+   "answer": 3,
+   "solution": [
+    "State 1 is final and only reads a's: every a<sup>n</sup> (n ≥ 0) is accepted.",
+    "After a<sup>n</sup>, each b pops an X; reaching Z again (exactly n b's) allows the ε-move to final state 3: a<sup>n</sup>b<sup>n</sup>.",
+    "L = { a<sup>n</sup> } ∪ { a<sup>n</sup>b<sup>n</sup> }, and every move is forced (no two choices on the same input/top), so the PDA is deterministic: L is deterministic context-free."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "reasoned from the redrawn PDA; compared with the GATE key"
   }
  ]
 }

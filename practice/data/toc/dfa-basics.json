@@ -29,6 +29,37 @@
 "verified": "reasoned from the closure / automata results; compared with the GATE key"
 },
 {
+"id": "gatecs-2026-s2-215522",
+"exam": "GATE CS",
+"label": "GATE CS 2026 Set 2",
+"year": 2026,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Two finite automata over {0, 1}; in each the start state S is the only final state.<br>D1: S –0→ a, a –0→ b, b –0→ S, b –1→ S, a –1→ c, c –0→ S, S –1→ d, d –0→ e, e –1→ S.<br>D2: S –0→ f, f –1→ g, g –1→ S, S –1→ h, h –1→ g, h –0→ k, h –1→ k, k –0→ S.<br>Which statements are true?",
+"options": [
+"L(D1) = L(D2)",
+"L(D1) is a proper subset of L(D2)",
+"L(D1) ∩ L(D2) = {ε}",
+"(L(D1) ∪ L(D2))* is the set of all strings in {0, 1}* whose length is divisible by 3"
+],
+"answer": [
+2,
+3
+],
+"solution": [
+"Every path from S back to S reads exactly 3 symbols.",
+"D1 returns to S on 000, 001, 010, 101: L(D1) = (000 + 001 + 010 + 101)*.",
+"D2 returns to S on 011, 111, 100, 110: L(D2) = (011 + 111 + 100 + 110)*.",
+"The two block sets are disjoint, so the only common string is ε; together they are all 8 three-bit blocks, so (L(D1) ∪ L(D2))* = all strings whose length is a multiple of 3. L(D1) ≠ L(D2) and neither contains the other."
+],
+"src": "gfg:gate-2026-pyqs-technical-question-set-2",
+"verified": "languages compared on all strings up to length 9 by script /private/tmp/pyqr11/toc1.py; compared with the GATE key"
+},
+{
 "id": "gatecs-2025-s1-144464",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 1",
@@ -774,6 +805,39 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2013-4694",
+"exam": "GATE CS",
+"label": "GATE CS 2013",
+"year": 2013,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "A DFA over {0, 1} (→ start, * final):<table><tr><td><b>state</b></td><td><b>0</b></td><td><b>1</b></td></tr><tr><td>→ s</td><td>F</td><td>t</td></tr><tr><td>t</td><td>F</td><td>t</td></tr><tr><td>* F</td><td>F</td><td>F</td></tr></table>Which statements are FALSE?",
+"options": [
+"The complement of L(A) is context-free",
+"L(A) = L((11*0 + 0)(0 + 1)*0*1*)",
+"A is the minimal DFA for its language",
+"A accepts every string over {0, 1} of length at least 2"
+],
+"answer": [
+2,
+3
+],
+"solution": [
+"The DFA accepts exactly the strings that contain at least one 0 (any 0 leads to F, which loops).",
+"(A) The complement is 1*, regular, so context-free — true.",
+"(B) (11*0 + 0)(0 + 1)*0*1* = 1*0(0 + 1)* = strings with a 0 — true.",
+"(C) s and t are both non-final and go to the same states on 0 and on 1, so they are equivalent: A is not minimal — FALSE.",
+"(D) 11 has length 2 but no 0, so it is rejected — FALSE."
+],
+"src": "gfg:gate-cs-2013-gq",
+"qno": 33,
+"verified": "reasoned from the redrawn table; compared with the GATE key"
+},
+{
 "id": "gatecs-2010-4875",
 "exam": "GATE CS",
 "label": "GATE CS 2010",
@@ -967,6 +1031,35 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2006-5824",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "n<sub>0</sub>(s) and n<sub>1</sub>(s) are the numbers of 0s and 1s in a string s over {0, 1}. Which language is NOT regular?",
+"options": [
+"{ s | n<sub>0</sub>(s) is a 3-digit prime }",
+"{ s | for every prefix s′ of s, |n<sub>0</sub>(s′) − n<sub>1</sub>(s′)| ≤ 2 }",
+"{ s | |n<sub>0</sub>(s) − n<sub>1</sub>(s)| ≤ 4 }",
+"{ s | n<sub>0</sub>(s) mod 7 = n<sub>1</sub>(s) mod 5 = 0 }"
+],
+"answer": 2,
+"solution": [
+"(A) n<sub>0</sub> must be one of finitely many values (3-digit primes) — finite conditions on a count up to 997, regular.",
+"(B) Every prefix keeps |n<sub>0</sub> − n<sub>1</sub>| ≤ 2: a DFA tracks the difference in {−2, …, 2} — regular.",
+"(C) Only the final difference must be ≤ 4, but it can drift arbitrarily far in the middle: an automaton would need unbounded memory — not regular (pump 0<sup>p</sup>1<sup>p</sup>).",
+"(D) Counts mod 7 and mod 5 — finitely many states, regular."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 29,
+"verified": "reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-2006-6037",
 "exam": "GATE CS",
 "label": "GATE CS 2006",
@@ -993,6 +1086,34 @@
 "src": "gfg:gate-cs-2006-gq",
 "qno": 30,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2004-5829",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A DFA over {0, 1} with six states; the start state A is the only final state:<table><tr><td><b>state</b></td><td><b>0</b></td><td><b>1</b></td></tr><tr><td>→* A</td><td>D</td><td>B</td></tr><tr><td>B</td><td>E</td><td>C</td></tr><tr><td>C</td><td>G</td><td>A</td></tr><tr><td>D</td><td>A</td><td>E</td></tr><tr><td>E</td><td>B</td><td>G</td></tr><tr><td>G</td><td>C</td><td>D</td></tr></table>It accepts exactly the binary strings in which the number of 1s and the number of 0s are, respectively:",
+"options": [
+"divisible by 3 and by 2",
+"odd and even",
+"even and odd",
+"divisible by 2 and by 3"
+],
+"answer": 0,
+"solution": [
+"1-transitions cycle A→B→C→A and D→E→G→D: the column tracks (#1s mod 3).",
+"0-transitions swap the rows A↔D, B↔E, C↔G: the row tracks (#0s mod 2).",
+"A = (#1s ≡ 0 mod 3, #0s even): number of 1s divisible by 3, number of 0s divisible by 2."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 86,
+"verified": "reasoned from the redrawn table; compared with the GATE key"
 },
 {
 "id": "gatecs-2003-5830",
@@ -1432,6 +1553,34 @@
 "verified": "reasoned from the closure / automata results; compared with the GATE key"
 },
 {
+"id": "gateit-2008-5869",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A DFA over {a, b}:<table><tr><td><b>state</b></td><td><b>a</b></td><td><b>b</b></td></tr><tr><td>→ A</td><td>B</td><td>A</td></tr><tr><td>B</td><td>B</td><td>C</td></tr><tr><td>* C</td><td>B</td><td>A</td></tr></table>If final and non-final states are swapped, which language does the new DFA accept?",
+"options": [
+"All strings that do not end with ab",
+"All strings that begin with a or b",
+"All strings that do not contain the substring ab",
+"b*aa*(ba)*b*"
+],
+"answer": 0,
+"solution": [
+"Trace the DFA: any a goes to B, b from B goes to the final state C, and C goes back to B on a, to A on b.",
+"So the DFA is in C exactly when the input ends with ab: it accepts strings ending in ab.",
+"Swapping final and non-final states accepts the complement: all strings that do not end with ab."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 30,
+"verified": "reasoned from the redrawn table; compared with the GATE key"
+},
+{
 "id": "gateit-2008-5871",
 "exam": "GATE IT",
 "label": "GATE IT 2008",
@@ -1457,6 +1606,34 @@
 "src": "gfg:gate-it-2008-gq",
 "qno": 33,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gateit-2007-8230",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A DFA over {x, y}; s0 is the start state, s1 and s3 are final:<table><tr><td><b>state</b></td><td><b>x</b></td><td><b>y</b></td></tr><tr><td>→ s0</td><td>s1</td><td>s3</td></tr><tr><td>* s1</td><td>s0</td><td>s2</td></tr><tr><td>s2</td><td>s3</td><td>s1</td></tr><tr><td>* s3</td><td>s2</td><td>s0</td></tr></table>Which language does it recognise?",
+"options": [
+"All strings of x and y",
+"Even x and even y, or odd x and odd y",
+"Equal numbers of x and y",
+"Even x and odd y, or odd x and even y"
+],
+"answer": 3,
+"solution": [
+"Each x toggles one bit (s0↔s1, s2↔s3) and each y toggles the other (s0↔s3, s1↔s2).",
+"So s0 = (even x, even y), s1 = (odd x, even y), s3 = (even x, odd y), s2 = (odd x, odd y).",
+"Final states s1 and s3: exactly one of the two counts is odd."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 47,
+"verified": "reasoned from the redrawn table; compared with the GATE key"
 },
 {
 "id": "gateit-2007-8254",
