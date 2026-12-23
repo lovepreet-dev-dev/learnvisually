@@ -98,5 +98,55 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2009-06-p2 Q21"
+},
+{
+"id": "net-2020-11-p2-99",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2020 Paper II",
+"year": 2020,
+"subject": "dbms",
+"topic": "sql-subqueries",
+"marks": 2,
+"neg": 0,
+"q": "EMPLOYEE(EID, NAME, DEPTNO, HODEID, SALARY), DEPARTMENT(DID, DNAME, HODID, HODNAME), PROJECTWORK(EMPID, PROJNO, PROJECTLOC). Who earns more than every employee of department 20? Order by ID. Which query is right?<pre>(A) ... WHERE SALARY &gt; (SELECT SALARY FROM EMPLOYEE\n                        WHERE DEPTNO = 20) ORDER BY EID;\n(B) the same as (A) without ORDER BY\n(C) ... WHERE SALARY &gt; ALL (SELECT SALARY FROM EMPLOYEE\n                        WHERE DEPTNO = 20) ORDER BY EID;</pre>",
+"type": "MCQ",
+"options": [
+"(A) and (B)",
+"(A) and (C)",
+"Only (B)",
+"Only (C)"
+],
+"answer": 3,
+"solution": [
+"In (A) and (B) the subquery can give several rows, which is an error after a plain &gt;."
+],
+"verified": "solved here",
+"src": "paper:net-2020-11-p2 Q99"
+},
+{
+"id": "net-2020-11-p2-100",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2020 Paper II",
+"year": 2020,
+"subject": "dbms",
+"topic": "sql-subqueries",
+"marks": 2,
+"neg": 0,
+"q": "EMPLOYEE(EID, NAME, DEPTNO, HODEID, SALARY), DEPARTMENT(DID, DNAME, HODID, HODNAME), PROJECTWORK(EMPID, PROJNO, PROJECTLOC). All employees of the SCIENCE department get 20 % more salary. Which statement does this?<pre>(A) UPDATE EMPLOYEE SET SALARY = SALARY * 1.20\n    WHERE DEPTNO IN (SELECT DID FROM DEPARTMENT\n                     WHERE DNAME = 'SCIENCE');\n(B) UPDATE TABLE EMPLOYEE SET SALARY = SALARY * 1.20\n    WHERE DNAME = 'SCIENCE';\n(C) ALTER TABLE EMPLOYEE SET SALARY = SALARY * 1.20\n    WHERE DEPTNO IN (SELECT DNAME FROM DEPARTMENT\n                     WHERE DNAME = 'SCIENCE');</pre>",
+"type": "MCQ",
+"options": [
+"(A) and (B)",
+"Only (A)",
+"(B) and (C)",
+"Only (C)"
+],
+"answer": 1,
+"solution": [
+"UPDATE has no word TABLE, and EMPLOYEE has no DNAME. ALTER changes the structure, not the data."
+],
+"verified": "solved here",
+"src": "paper:net-2020-11-p2 Q100"
 }
 ]

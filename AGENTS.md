@@ -89,6 +89,8 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   and often wrong (solve everything; `differs="why"`), and some rows were REPLACED by the site with invented questions — compare with the official paper text
   when there is one, and skip generic beginner questions that do not fit the paper. An option string is split at " | ": pass a list if an option contains it.
 - ISRO marking: 1 mark, −1/3 (group "isro").
+- State 2026-12-23 evening: 2947 questions (UGC NET 1906, ISRO 649, bank 392) from 57 papers in 175 topics. Papers without an official key say so in `source` / `check`.
+  Text of the UGC NET papers 2017–2022 (Career Endeavour PDFs) and the last writing helpers: `net-papers/nta/`, `net-papers/work/` in the task folder. Next: `practice/ROADMAP.md` P8.
 - Checks: `node practice/tools/check_topic_pages.js`, `node practice/tools/extra_check.mjs [outdir] [--all]` (answers and submits sets in headless Chrome,
   compares scores by hand calculation, redo-wrong, hub, stats, 375 px dark).
 

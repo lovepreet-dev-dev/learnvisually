@@ -564,5 +564,55 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2019-06-p2 Q49"
+},
+{
+"id": "net-2020-11-p2-97",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2020 Paper II",
+"year": 2020,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 2,
+"neg": 0,
+"q": "Which statements remove the column SALARY from the table EMPLOYEE (nothing depends on it)?<br>(A) ALTER TABLE EMPLOYEE DROP SALARY CASCADE;<br>(B) ALTER TABLE EMPLOYEE DROP SALARY RESTRICT;<br>(C) ALTER EMPLOYEE DROP SALARY;",
+"type": "MCQ",
+"options": [
+"(A) and (B)",
+"(A) and (C)",
+"(B) and (C)",
+"Only (A)"
+],
+"answer": 0,
+"solution": [
+"(C) lacks the word TABLE. RESTRICT would refuse only if views or constraints used the column."
+],
+"verified": "solved here",
+"src": "paper:net-2020-11-p2 Q97"
+},
+{
+"id": "net-2020-11-p2-98",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2020 Paper II",
+"year": 2020,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 2,
+"neg": 0,
+"q": "EMPLOYEE(EID, NAME, DEPTNO, HODEID, SALARY), DEPARTMENT(DID, DNAME, HODID, HODNAME), PROJECTWORK(EMPID, PROJNO, PROJECTLOC). Which query gives the different IDs of all employees who work on project 20, 30 or 40?",
+"type": "MCQ",
+"options": [
+"SELECT EMPID FROM PROJECTWORK WHERE PROJNO = (20, 30, 40);",
+"SELECT EMPID FROM PROJECTWORK WHERE PROJNO IN (20, 30, 40);",
+"SELECT DISTINCT EMPID FROM PROJECTWORK WHERE PROJNO IN (20, 30, 40);",
+"SELECT DISTINCT EMPID FROM PROJECTWORK WHERE PROJNO = 20, 30, 40;"
+],
+"answer": 2,
+"solution": [
+"IN tests a list, DISTINCT removes repeated IDs."
+],
+"verified": "solved here",
+"src": "paper:net-2020-11-p2 Q98"
 }
 ]

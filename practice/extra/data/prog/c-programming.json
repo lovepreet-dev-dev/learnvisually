@@ -2765,5 +2765,57 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2019-12-p2 Q20"
+},
+{
+"id": "net-2020-11-p2-29",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2020 Paper II",
+"year": 2020,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "char 1, short 2, int 4, double 8 bytes; every element must stand at a multiple of its size, and fields may not be reordered. How large is this array?<pre>struct {\n  short s; char c; short t; char d;\n  double r; int i;\n} A[10];</pre>",
+"type": "MCQ",
+"options": [
+"150 bytes",
+"320 bytes",
+"240 bytes",
+"200 bytes"
+],
+"answer": 2,
+"solution": [
+"s 0–1, c 2, t 4–5, d 6, r 8–15, i 16–19.",
+"The struct is filled up to 24 bytes, so that r stays aligned in the next element: 240."
+],
+"verified": "solved here",
+"src": "paper:net-2020-11-p2 Q29"
+},
+{
+"id": "net-2020-11-p2-47",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS November 2020 Paper II",
+"year": 2020,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "Which value comes closest to f(1, 3)? (The type is large enough for many calls.)<pre>float f(long m, long n) {\n  float result = (float)m / (float)n;\n  if (m &lt; 0 || n &lt; 0) return 0.0f;\n  else result -= f(m * 2, n * 3);\n  return result;\n}</pre>",
+"type": "MCQ",
+"options": [
+"0.2",
+"0.4",
+"0.6",
+"0.8"
+],
+"answer": 0,
+"solution": [
+"1/3 − 2/9 + 4/27 − … is a geometric series: (1/3)/(1 + 2/3) = 0.2.",
+"It ends when the numbers overflow and become negative."
+],
+"verified": "solved here",
+"src": "paper:net-2020-11-p2 Q47"
 }
 ]
