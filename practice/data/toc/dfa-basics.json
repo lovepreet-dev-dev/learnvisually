@@ -119,33 +119,6 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
-"id": "gatecs-2024-3f5b2414",
-"exam": "GATE CS",
-"label": "GATE CS 2024 Set 2",
-"year": 2024,
-"set": 2,
-"subject": "toc",
-"topic": "dfa-basics",
-"type": "MCQ",
-"marks": null,
-"negative": null,
-"q": "An ε-NFA M with 5 states: start 1; 1 –ε→ 2, 1 –ε→ 4; 2 –0→ 3, 3 –0→ 2, 3 –ε→ 5; 4 –1→ 5, 5 –1→ 4. Final states: 2 and 5. Which expression gives L(M)?",
-"options": [
-"(00)* + 1(11)*",
-"0* + (1 + 0(00)*)(11)*",
-"(00)* + (1 + (00)*)(11)*",
-"0<sup>+</sup> + 1(11)* + 0(11)*"
-],
-"answer": 1,
-"solution": [
-"Branch via 2: (00)* stopping at 2, or (00)*0 then ε to 5 — together 0*; from 5 we can add (11)* after an odd number of 0s.",
-"Branch via 4: 1(11)*.",
-"Altogether 0* + (1 + 0(00)*)(11)* — e.g. 011 is accepted (rules out A), 000 too (rules out C), ε too (rules out D). Checked by program."
-],
-"src": "gfg:gate-cse-2024-set-2",
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
-},
-{
 "id": "gatecs-2024-s1-13864",
 "exam": "GATE CS",
 "label": "GATE CS 2024 Set 1",
@@ -225,6 +198,34 @@
 ],
 "src": "gfg:gate-cse-2024-set-2",
 "qno": 29,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2024-s2-14011",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "An ε-NFA M with 5 states: start 1; 1 –ε→ 2, 1 –ε→ 4; 2 –0→ 3, 3 –0→ 2, 3 –ε→ 5; 4 –1→ 5, 5 –1→ 4. Final states: 2 and 5. Which expression gives L(M)?",
+"options": [
+"(00)* + 1(11)*",
+"0* + (1 + 0(00)*)(11)*",
+"(00)* + (1 + (00)*)(11)*",
+"0<sup>+</sup> + 1(11)* + 0(11)*"
+],
+"answer": 1,
+"solution": [
+"Branch via 2: (00)* stopping at 2, or (00)*0 then ε to 5 — together 0*; from 5 we can add (11)* after an odd number of 0s.",
+"Branch via 4: 1(11)*.",
+"Altogether 0* + (1 + 0(00)*)(11)* — e.g. 011 is accepted (rules out A), 000 too (rules out C), ε too (rules out D). Checked by program."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 41,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
@@ -884,33 +885,6 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
-"id": "gatecs-2007-31d6a317",
-"exam": "GATE CS",
-"label": "GATE CS 2007",
-"year": 2007,
-"set": null,
-"subject": "toc",
-"topic": "dfa-basics",
-"type": "MCQ",
-"marks": null,
-"negative": null,
-"q": "An automaton over {a, b}:<table><tr><th>state</th><th>a</th><th>b</th></tr><tr><td>→ q0</td><td>q1</td><td>q0</td></tr><tr><td>* q1</td><td>q2</td><td>q1</td></tr><tr><td>* q2</td><td>q1</td><td>q2</td></tr><tr><td>q3</td><td>q1</td><td>q2</td></tr></table>Which regular expression gives its language?",
-"options": [
-"b*ab*ab*ab*",
-"(a + b)*",
-"b*a(a + b)*",
-"b*ab*ab*"
-],
-"answer": 2,
-"solution": [
-"q3 can never be reached from q0, so ignore it.",
-"Before the first a we stay in q0 (b*). The first a takes us to q1, and from then on we only move between the two final states q1 and q2.",
-"So: any b's, one a, then anything — b*a(a + b)*."
-],
-"src": "gfg:gate-cs-2007-gq",
-"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
-},
-{
 "id": "gatecs-2007-5813",
 "exam": "GATE CS",
 "label": "GATE CS 2007",
@@ -962,6 +936,34 @@
 ],
 "src": "gfg:gate-cs-2007-gq",
 "qno": 31,
+"verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
+},
+{
+"id": "gatecs-2007-5816",
+"exam": "GATE CS",
+"label": "GATE CS 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "An automaton over {a, b}:<table><tr><th>state</th><th>a</th><th>b</th></tr><tr><td>→ q0</td><td>q1</td><td>q0</td></tr><tr><td>* q1</td><td>q2</td><td>q1</td></tr><tr><td>* q2</td><td>q1</td><td>q2</td></tr><tr><td>q3</td><td>q1</td><td>q2</td></tr></table>Which regular expression gives its language?",
+"options": [
+"b*ab*ab*ab*",
+"(a + b)*",
+"b*a(a + b)*",
+"b*ab*ab*"
+],
+"answer": 2,
+"solution": [
+"q3 can never be reached from q0, so ignore it.",
+"Before the first a we stay in q0 (b*). The first a takes us to q1, and from then on we only move between the two final states q1 and q2.",
+"So: any b's, one a, then anything — b*a(a + b)*."
+],
+"src": "gfg:gate-cs-2007-gq",
+"qno": 74,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
@@ -1128,7 +1130,7 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
-"id": "gatecs-2000-d3e2fa8c",
+"id": "gatecs-2000-5839",
 "exam": "GATE CS",
 "label": "GATE CS 2000",
 "year": 2000,
@@ -1150,6 +1152,7 @@
 "b* includes b, so (a + b*)* can produce any sequence of a's and b's — every string. T is also every string. S = T."
 ],
 "src": "gfg:gate-cs-2000-gq",
+"qno": 4,
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
