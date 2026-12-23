@@ -391,6 +391,27 @@
    ],
    "src": "gfg:gate-cs-2016-set-1-gq",
    "verified": "reasoned (reverse rightmost derivation); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1995",
+   "year": 1995,
+   "q": "A shift-reduce parser runs the action in braces right after it reduces by that rule:<pre>S → x x W   { print \"1\" }\nS → y       { print \"2\" }\nW → S z     { print \"3\" }</pre>What is printed for the input xxxxyzz?",
+   "options": [
+    "23131",
+    "11233",
+    "11231",
+    "33211"
+   ],
+   "answer": 0,
+   "solution": [
+    "Structure: S ⇒ xx W ⇒ xx S z ⇒ xx (xx W) z ⇒ xx (xx (S z)) z with the innermost S → y.",
+    "Reductions happen from the inside out: S → y (2), W → S z (3), S → xxW (1), W → S z (3), S → xxW (1).",
+    "Output 23131."
+   ],
+   "marks": 2,
+   "src": "official:GATE 1995 CS original paper (scan) Q.35",
+   "verified": "checked by script; no official answer key was published for 1995"
   }
  ]
 }

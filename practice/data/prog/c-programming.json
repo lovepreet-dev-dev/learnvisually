@@ -3095,6 +3095,163 @@
 "verified": "reasoned; compared with the GATE key"
 },
 {
+"id": "gatecs-1995-1d5ed08a",
+"exam": "GATE CS",
+"label": "GATE CS 1995",
+"year": 1995,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A Pascal variant record is declared as<pre>type varirec = record\n    number : integer;\n    case (var1, var2) of\n        var1 : (x, y : integer);\n        var2 : (p, q : real)\n    end\nend</pre>An integer takes 4 bytes and a real 8 bytes. How many bytes must the compiler reserve for an array of 100 such records?",
+"options": [
+"2800",
+"2400",
+"2000",
+"1200"
+],
+"answer": 2,
+"solution": [
+"The variants share the same storage (like a C union), so space for the larger one is reserved.",
+"var1: 2 × 4 = 8 bytes; var2: 2 × 8 = 16 bytes → 16.",
+"One record: 4 + 16 = 20 bytes (no stored tag is counted) → 100 records: 2000 bytes."
+],
+"src": "official:GATE 1995 CS original paper (scan) Q.36",
+"verified": "solved here by hand; no official answer key was published for 1995"
+},
+{
+"id": "gatecs-1995-32697c13",
+"exam": "GATE CS",
+"label": "GATE CS 1995",
+"year": 1995,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does this Pascal program print?<pre>program COMPUTE(input, output);\nvar X : integer;\nprocedure FIND(X : real);\nbegin\n    X := sqrt(X)\nend;\nbegin\n    X := 2;\n    FIND(X);\n    writeln(X)\nend.</pre>",
+"options": [
+"2",
+"√2",
+"Run-time error",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"The parameter of FIND has no <code>var</code>, so it is passed by value: FIND changes only its own local copy.",
+"Passing an integer to a real value parameter is allowed.",
+"The global X is still 2."
+],
+"src": "official:GATE 1995 CS original paper (scan) Q.29",
+"verified": "solved here by hand; no official answer key was published for 1995"
+},
+{
+"id": "gatecs-1995-42e677a6",
+"exam": "GATE CS",
+"label": "GATE CS 1995",
+"year": 1995,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "What is the value of X after this Pascal segment runs?<pre>X := -10; Y := 20;\nif X > Y then if X < 0 then X := abs(X) else X := 2*X;</pre>",
+"options": [
+"10",
+"−20",
+"−10",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"The <code>else</code> belongs to the nearest <code>if</code>, i.e. to <code>if X &lt; 0</code>.",
+"The outer test −10 &gt; 20 is false, so the whole inner if-else is skipped.",
+"X stays −10. (Pairing the else with the outer if would wrongly give −20.)"
+],
+"src": "official:GATE 1995 CS original paper (scan) Q.4",
+"verified": "solved here by hand; no official answer key was published for 1995"
+},
+{
+"id": "gatecs-1995-8657262a",
+"exam": "GATE CS",
+"label": "GATE CS 1995",
+"year": 1995,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A language has these string operations: head(s) = first character of s; tail(s) = s without its first character; concat(s1, s2) = s1 followed by s2.<br>For s = \"acbc\", what is concat(head(s), head(tail(tail(s))))?",
+"options": [
+"ac",
+"bc",
+"ab",
+"cc"
+],
+"answer": 2,
+"solution": [
+"head(s) = a.",
+"tail(s) = cbc, tail(tail(s)) = bc, and its head is b.",
+"concat(a, b) = ab."
+],
+"src": "official:GATE 1995 CS original paper (scan) Q.34",
+"verified": "solved here by hand; no official answer key was published for 1995"
+},
+{
+"id": "gatecs-1995-c4a521bb",
+"exam": "GATE CS",
+"label": "GATE CS 1995",
+"year": 1995,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "X and Y are positive integers. What does this Pascal segment compute?<pre>while X &lt;&gt; Y do\n    if X &gt; Y then X := X - Y\n    else Y := Y - X;\nwrite(X);</pre>",
+"options": [
+"The LCM of the two numbers",
+"The larger number divided by the smaller",
+"The GCD of the two numbers",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"Subtracting the smaller number from the larger keeps the GCD: gcd(X, Y) = gcd(X − Y, Y).",
+"The loop stops when both are equal, and then that value is the GCD (Euclid's algorithm by subtraction)."
+],
+"src": "official:GATE 1995 CS original paper (scan) Q.28",
+"verified": "solved here by hand; no official answer key was published for 1995"
+},
+{
+"id": "gatecs-1995-e2f8375a",
+"exam": "GATE CS",
+"label": "GATE CS 1995",
+"year": 1995,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "A and B are non-negative integers. What is GET(3, 2)?<pre>function GET(A, B : integer) : integer;\nbegin\n    if B = 0 then GET := 1\n    else if A &lt; B then GET := 0\n    else GET := GET(A-1, B) + GET(A-1, B-1)\nend;</pre>",
+"nat": [
+3,
+3
+],
+"solution": [
+"This is Pascal's rule, so GET(A, B) = C(A, B).",
+"GET(3, 2) = GET(2, 2) + GET(2, 1) = 1 + 2 = 3."
+],
+"src": "official:GATE 1995 CS original paper (scan) Q.52(a)",
+"verified": "checked by script; no official answer key was published for 1995"
+},
+{
 "id": "gateit-2008-3668",
 "exam": "GATE IT",
 "label": "GATE IT 2008",
