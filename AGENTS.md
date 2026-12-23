@@ -66,6 +66,13 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   `https://www.learnvisually.fun` (DNS or HTML-tag verification) → Sitemaps → submit `sitemap.xml` → URL Inspection →
   "Request indexing" for `/practice/` and a few topic pages. Brave Search has no console: it finds pages through links
   and its crawler; Bing Webmaster Tools (import from Search Console, submit the sitemap) also feeds DuckDuckGo/Yahoo.
+- **Done 2026-12-23 (in the user's signed-in Brave, via Claude in Chrome):** pushed live; Google Search Console (property
+  already verified) — sitemap.xml resubmitted ("submitted successfully"; old Aug entry said "Couldn't fetch"), indexing requested
+  for /practice/, /practice/os/page-replacement.html, /practice/os/ (Google allows ~10 manual requests a day). Brave Search
+  (https://search.brave.com/submit-url, no sign-in, one URL per submit): /practice/ + all 12 subject pages → "Success".
+  Bing Webmaster Tools: site + sitemap imported from Search Console (read-only GSC access granted by the user's choice);
+  URL Submission: 100 URLs (hub, stats, 12 subjects, 86 largest topic pages) → "100 URLs submitted". Next days: request
+  indexing for more topic pages on Google (~10/day) and submit the remaining 35 topic pages on Bing (100/day quota).
 
 ## Key decisions
 - CS pages do not load the ML `site-nav.js` (it is driven by the ML catalog); `cs.js` has its own topbar/theme toggle
