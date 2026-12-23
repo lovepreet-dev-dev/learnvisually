@@ -200,7 +200,7 @@ def topic_page(s, t, title, stitle, items, cs_page):
                    f'<div class="lvt-result" aria-live="polite"></div>')
         out.append("</section>")
     out.append(f'<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked '
-               f'against the official keys. Labels give the paper and year. <a href="index.html">More {esc(stitle)} topics</a> · '
+               f'against the official keys where they exist (none were published for 1991–1995; those are solved and checked here). Labels give the paper and year. <a href="index.html">More {esc(stitle)} topics</a> · '
                f'<a href="../stats.html">Your progress</a></p>')
     out += ["      </section>", "    </div>", "  </body>", "</html>", ""]
     return "\n".join(out), len(sets)
