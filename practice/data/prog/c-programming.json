@@ -3415,6 +3415,33 @@
 "verified": "checked by script for N = 1 … 2999; no official answer key was published for 1991"
 },
 {
+"id": "gateit-2008-26aa5be5",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "The original function is<pre>void f(int n) {\n    if (n &lt;= 1) printf(\"%d\", n);\n    else { f(n/2); printf(\"%d\", n%2); }\n}</pre>Which of these implementations print the same output for f(173)?<pre>P1: void f(int n) {\n        if (n/2) f(n/2);\n        printf(\"%d\", n%2);\n    }\nP2: void f(int n) {\n        if (n &lt;= 1) printf(\"%d\", n);\n        else { printf(\"%d\", n%2); f(n/2); }\n    }</pre>",
+"options": [
+"Both P1 and P2",
+"P2 only",
+"P1 only",
+"Neither P1 nor P2"
+],
+"answer": 2,
+"solution": [
+"The original prints 173 in binary, most significant bit first: 10101101.",
+"P1 also recurses first and prints n % 2 afterwards → 10101101.",
+"P2 prints the bit before the recursion → least significant bit first: 10110101."
+],
+"src": "official:GATE 2008 IT original paper (scan) Q.83",
+"verified": "checked by script; agrees with the key of the GfG quiz"
+},
+{
 "id": "gateit-2008-3668",
 "exam": "GATE IT",
 "label": "GATE IT 2008",
@@ -3707,6 +3734,33 @@
 "src": "gfg:gate-it-2007-2-gq",
 "qno": 35,
 "verified": "traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2007-aceaca19",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does this C program print?<pre>#include &lt;stdio.h&gt;\nint main() {\n    int sum = 0, maxsum = 0, i, n = 6;\n    int a[] = {2, -2, -1, 3, 4, 2};\n    for (i = 0; i &lt; n; i++) {\n        if (i == 0 || a[i] &lt; 0 || a[i] &lt; a[i-1]) {\n            if (sum &gt; maxsum) maxsum = sum;\n            sum = (a[i] &gt; 0) ? a[i] : 0;\n        }\n        else sum += a[i];\n    }\n    if (sum &gt; maxsum) maxsum = sum;\n    printf(\"%d\\n\", maxsum);\n}</pre>",
+"options": [
+"9",
+"8",
+"7",
+"6"
+],
+"answer": 2,
+"solution": [
+"The program finds the largest sum of a non-decreasing run of non-negative numbers.",
+"sum after each step: 2, 0, 0, 3, 7; then a[5] = 2 &lt; 4 starts a new run: maxsum = 7, sum = 2.",
+"At the end 2 &lt; 7 → prints 7."
+],
+"src": "official:GATE 2007 IT original paper (scan) Q.31",
+"verified": "checked by script; agrees with the key of the GfG quiz"
 },
 {
 "id": "gateit-2006-7758",

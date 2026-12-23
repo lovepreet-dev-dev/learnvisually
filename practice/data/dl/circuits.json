@@ -2123,6 +2123,32 @@
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
 },
 {
+"id": "gateit-2007-4f6d434a",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A 4-bit linear feedback shift register holds 0110 (left to right). At each clock the XOR of the next input bit and the rightmost bit is shifted in from the left, and the rightmost bit drops out. The input is 101101 (first bit first). What is the final content?",
+"options": [
+"0110",
+"1011",
+"1101",
+"1111"
+],
+"answer": 0,
+"solution": [
+"Start 0110. Input 1: 1 ⊕ 0 = 1 → 1011. Input 0: 0 ⊕ 1 = 1 → 1101. Input 1: 1 ⊕ 1 = 0 → 0110.",
+"The last three inputs 1, 0, 1 repeat the same steps → 0110 again."
+],
+"src": "official:GATE 2007 IT original paper (scan) Q.40",
+"verified": "checked by script; agrees with the key of the GfG quiz"
+},
+{
 "id": "gateit-2007-5640",
 "exam": "GATE IT",
 "label": "GATE IT 2007",
@@ -2174,6 +2200,33 @@
 "src": "gfg:gate-it-2007-2-gq",
 "qno": 38,
 "verified": "checked by truth table / simulation (inline python in /private/tmp/pyqcn) and against the GATE key"
+},
+{
+"id": "gateit-2007-f69a3846",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Two 2-to-1 multiplexers build a 2-input AND gate. MUX 1 has a on input 1, b on input 0 and select line X1. MUX 2 has the output of MUX 1 on input 1, X2 on input 0 and select line X3; its output must be a·b. What are X1, X2, X3?",
+"options": [
+"X1 = b, X2 = 0, X3 = a",
+"X1 = b, X2 = 1, X3 = b",
+"X1 = a, X2 = b, X3 = 1",
+"X1 = a, X2 = 0, X3 = b"
+],
+"answer": 0,
+"solution": [
+"Output = X3·(X1·a + X1′·b) + X3′·X2.",
+"X1 = b: MUX 1 gives ab + b′b = ab. With X3 = a and X2 = 0: a·ab + a′·0 = ab. Correct.",
+"2nd: b·ab + b′ is 1 when b = 0. 3rd: gives a + b. 4th: b(a + b) = b."
+],
+"src": "official:GATE 2007 IT original paper (scan) Q.8",
+"verified": "checked by script (all inputs); agrees with the key of the GfG quiz"
 },
 {
 "id": "gateit-2006-7840",

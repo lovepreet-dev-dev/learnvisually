@@ -691,6 +691,47 @@
    ],
    "src": "official:IITM GATE QPs 2023_CS.pdf CS Q.25 (key gate-2023-Answer-Key)",
    "verified": "solved here (script /private/tmp/pyq26/chk2.py where numeric) and compared with the official answer key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "Which routing table is possible after the tables have stabilised? (\"D via B = 3\" means destination D, next hop B, cost 3.)<br>Routers form this graph with unit edge costs: A–B, A–C, B–C, B–D, C–D, C–E, D–E, D–F, E–F. Every router keeps, for each destination, the next hop and the cost; the table is empty at first. In each synchronous update interval a router (I) sets the tentative cost of each accessible neighbour to 1 (of an inaccessible one to ∞), (II) gets from each accessible neighbour its costs to the other nodes, and (III) keeps the cheapest choice.",
+   "options": [
+    "Node A: B via B = 1, C via C = 1, D via B = 3, E via C = 3, F via C = 4",
+    "Node C: A via A = 1, B via B = 1, D via D = 1, E via E = 1, F via E = 3",
+    "Node B: A via A = 1, C via C = 1, D via D = 1, E via C = 2, F via D = 2",
+    "Node D: A via B = 3, B via B = 1, C via C = 1, E via E = 1, F via F = 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "Stable tables hold shortest-path costs. B: A 1, C 1, D 1, E 2 (via C or D), F 2 (via D) → the third table is right.",
+    "First: A reaches D in 2 (A–B–D), not 3. Second: C reaches F in 2 (C–E–F), not 3. Fourth: D reaches A in 2 (D–B–A), not 3."
+   ],
+   "marks": 2,
+   "src": "official:GATE 2005 IT original paper (scan) Q.85.1",
+   "verified": "checked by script; agrees with the key of the GfG quiz"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "The tables have stabilised at time t, and then node A goes down. What is the cost from F to A at time t + 100 (100 update intervals later)?<br>Routers form this graph with unit edge costs: A–B, A–C, B–C, B–D, C–D, C–E, D–E, D–F, E–F. Every router keeps, for each destination, the next hop and the cost; the table is empty at first. In each synchronous update interval a router (I) sets the tentative cost of each accessible neighbour to 1 (of an inaccessible one to ∞), (II) gets from each accessible neighbour its costs to the other nodes, and (III) keeps the cheapest choice.",
+   "options": [
+    "&gt; 100 but finite",
+    "∞",
+    "3",
+    "&gt; 3 and ≤ 100"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is distance-vector routing without split horizon: B and C notice that A is gone, but they still hear old costs to A from their neighbours.",
+    "So the costs to A climb by about 1 in every interval — count to infinity — and never become ∞ by themselves.",
+    "A simulation starting from cost 3 at F gives 101 after 100 intervals → more than 100, but finite."
+   ],
+   "marks": 2,
+   "src": "official:GATE 2005 IT original paper (scan) Q.85.2",
+   "verified": "checked by script; agrees with the key of the GfG quiz"
   }
  ]
 }

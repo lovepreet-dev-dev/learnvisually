@@ -1002,6 +1002,69 @@
    ],
    "src": "gfg:gate-cs-2008-gq",
    "verified": "reasoned from the pipeline order; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "q": "A 4-stage pipeline runs the loop <code>for (i = 1; i &lt;= 1000; i++) { I1, I2, I3, I4 }</code>. Time (ns) each instruction needs in each stage:<table><tr><th></th><th>S1</th><th>S2</th><th>S3</th><th>S4</th></tr><tr><td>I1</td><td>1</td><td>2</td><td>1</td><td>2</td></tr><tr><td>I2</td><td>2</td><td>1</td><td>2</td><td>1</td></tr><tr><td>I3</td><td>1</td><td>1</td><td>2</td><td>1</td></tr><tr><td>I4</td><td>2</td><td>1</td><td>2</td><td>1</td></tr></table>After how many ns is the output of I1 for i = 2 available?",
+   "options": [
+    "11 ns",
+    "12 ns",
+    "13 ns",
+    "28 ns"
+   ],
+   "answer": 2,
+   "solution": [
+    "An instruction starts a stage when it has left the previous stage and the stage is free: finish = max(own previous stage, previous instruction in this stage) + time.",
+    "Finish times (S1, S2, S3, S4): I1: 1, 3, 4, 6 · I2: 3, 4, 6, 7 · I3: 4, 5, 8, 9 · I4: 6, 7, 10, 11.",
+    "I1 of i = 2: 7, 9, 11, 13 → 13 ns."
+   ],
+   "marks": 2,
+   "src": "official:GATE 2004 IT original paper (scan) Q.47",
+   "verified": "simulated by script (with and without buffers between stages: same result); GfG quiz lacks this question"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "In design D of a processor the floating-point unit takes 2t cycles and the fixed-point unit t cycles. Design D1 uses 30% more cycles for fixed point but 30% fewer for floating point than D. Design D2 uses 40% fewer cycles for fixed point but 10% more for floating point than D. A program has 80% fixed-point and 20% floating-point operations. Which order shows the performance? (Di &gt; Dj: Di is faster.)",
+   "options": [
+    "D1 &gt; D &gt; D2",
+    "D2 &gt; D &gt; D1",
+    "D &gt; D2 &gt; D1",
+    "D &gt; D1 &gt; D2"
+   ],
+   "answer": 1,
+   "solution": [
+    "Average time per operation, in units of t:",
+    "D: 0.8 × 1 + 0.2 × 2 = 1.20. D1: 0.8 × 1.3 + 0.2 × 1.4 = 1.32. D2: 0.8 × 0.6 + 0.2 × 2.2 = 0.92.",
+    "Less time is faster: D2 &gt; D &gt; D1."
+   ],
+   "marks": 2,
+   "src": "official:GATE 2007 IT original paper (scan) Q.36",
+   "verified": "checked by script; the GfG quiz misprints the 40% as 4%, so its key does not apply; the numbers here are from the paper"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "q": "Data forwarding replaces the instruction sequence on the left by the one on the right:<br>(i) R1 → Loc, Loc → R2 &nbsp;≡&nbsp; R1 → R2, R1 → Loc<br>(ii) R1 → Loc, Loc → R2 &nbsp;≡&nbsp; R1 → R2<br>(iii) R1 → Loc, R2 → Loc &nbsp;≡&nbsp; R1 → Loc<br>(iv) R1 → Loc, R2 → Loc &nbsp;≡&nbsp; R2 → Loc<br>In which cases is the result the same, whatever instructions follow?",
+   "options": [
+    "(i) and (iii)",
+    "(i) and (iv)",
+    "(ii) and (iii)",
+    "(ii) and (iv)"
+   ],
+   "answer": 1,
+   "solution": [
+    "(i): both sides leave R1's value in R2 and in Loc → same.",
+    "(ii): the right side never writes Loc, which a later instruction may read → not the same.",
+    "(iii): the last write to Loc is R2, but the right side leaves R1 there → wrong. (iv): the first write is overwritten at once, so it can be dropped → same."
+   ],
+   "marks": 2,
+   "src": "official:GATE 2007 IT original paper (scan) Q.39",
+   "verified": "solved here by hand; agrees with the key of the GfG quiz"
   }
  ]
 }

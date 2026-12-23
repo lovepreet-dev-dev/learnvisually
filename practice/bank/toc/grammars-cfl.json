@@ -1481,6 +1481,68 @@
    ],
    "src": "official:GATE 1992 CS original paper (scan) Q.2(xix)",
    "verified": "solved here by hand; no official answer key was published for 1992"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "q": "A nondeterministic PDA P has exactly one state q (start state and accepting state) and exactly one stack symbol Z; the stack starts with one Z. Σ is the input alphabet. L(P) is the language accepted by reading the input and being in the accepting state; N(P) is the language accepted by reading the input and emptying the stack. Which statement is true?",
+   "options": [
+    "L(P) is necessarily Σ*, but N(P) is not necessarily Σ*",
+    "N(P) is necessarily Σ*, but L(P) is not necessarily Σ*",
+    "Both L(P) and N(P) are necessarily Σ*",
+    "Neither L(P) nor N(P) is necessarily Σ*"
+   ],
+   "answer": 3,
+   "solution": [
+    "The PDA does not have to define a move for every input symbol.",
+    "If it has no moves at all, it can read only ε: L(P) = {ε} (q is accepting) and N(P) = ∅ (the Z is never removed).",
+    "So neither language has to be Σ*."
+   ],
+   "marks": 2,
+   "src": "official:GATE 2005 IT original paper (scan) Q.38",
+   "verified": "solved here by hand; agrees with the key of the GfG quiz"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "Which string does this grammar generate (S is the start symbol)?<pre>S → a S | A\nA → a A b | b A a | ε</pre>",
+   "options": [
+    "aabbaba",
+    "aabaaba",
+    "abababb",
+    "aabbaab"
+   ],
+   "answer": 3,
+   "solution": [
+    "S gives aᵏ followed by a string of A. In a string of A, the first and last symbols are different (a…b or b…a), and so on inwards.",
+    "aabbaab = a · abbaab: a…b, inside bbaa: b…a, inside ba: b…a, inside ε → generated.",
+    "A search over all splits shows that the other three strings cannot be derived."
+   ],
+   "marks": 2,
+   "src": "official:GATE 2008 IT original paper (scan) Q.78",
+   "verified": "checked by script; agrees with the key of the GfG quiz"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2008",
+   "year": 2008,
+   "q": "With this grammar (S is the start symbol), how many derivation steps does the string aabbaab need, and how many parse trees does it have?<pre>S → a S | A\nA → a A b | b A a | ε</pre>",
+   "options": [
+    "6 and 1",
+    "6 and 2",
+    "7 and 2",
+    "4 and 2"
+   ],
+   "answer": 0,
+   "solution": [
+    "S ⇒ aS ⇒ aA ⇒ aaAb ⇒ aabAab ⇒ aabbAaab ⇒ aabbaab: 6 steps (S → aS, S → A, three A-rules, A → ε).",
+    "Every choice is forced: only k = 1 leading a leaves a string that A can generate → one parse tree."
+   ],
+   "marks": 2,
+   "src": "official:GATE 2008 IT original paper (scan) Q.79",
+   "verified": "checked by script; agrees with the key of the GfG quiz"
   }
  ]
 }
