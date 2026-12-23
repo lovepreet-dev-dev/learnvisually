@@ -1621,6 +1621,34 @@
 "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
 },
 {
+"id": "gatecs-2003-5603",
+"exam": "GATE CS",
+"label": "GATE CS 2003",
+"year": 2003,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "An adder-based ALU: for each bit i, B<sub>i</sub> goes through an XOR gate whose other input is a control line K; the XOR output and A<sub>i</sub> feed a full adder. The adders form a ripple chain with carry-in C<sub>0</sub> into bit 0, giving sum bits S<sub>i</sub>. Operands are in 2's complement. Which operations can be done by setting only K and C<sub>0</sub>? (+ and − are addition and subtraction.)",
+"options": [
+"A + B and A − B, but not A + 1",
+"A + B and A + 1, but not A − B",
+"A + B, but neither A − B nor A + 1",
+"A + B, A − B and A + 1"
+],
+"answer": 0,
+"solution": [
+"K = 0, C<sub>0</sub> = 0: S = A + B.",
+"K = 1 inverts every bit of B; with C<sub>0</sub> = 1 this adds B̄ + 1 = −B: S = A − B.",
+"A + 1 would need the B input to vanish, but B always enters (as B or B̄); K = 0, C<sub>0</sub> = 1 gives A + B + 1. (All settings checked on every 2-bit A, B.)"
+],
+"src": "gfg:gate-cs-2003-gq",
+"qno": 46,
+"verified": "figure viewed and described in words; circuit simulated over all inputs in python; compared with the GATE key"
+},
+{
 "id": "gatecs-2003-5604",
 "exam": "GATE CS",
 "label": "GATE CS 2003",
@@ -1755,6 +1783,60 @@
 "src": "gfg:gate-cs-1998",
 "qno": 14,
 "verified": "reasoned; compared with the GATE key"
+},
+{
+"id": "gateit-2008-5643",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A 3-to-8 decoder takes inputs x, y, z and drives outputs Q<sub>0</sub> … Q<sub>7</sub> (Q<sub>i</sub> = 1 for input combination i). Outputs Q<sub>0</sub>, Q<sub>2</sub>, Q<sub>5</sub> and Q<sub>7</sub> feed a NOR gate whose output is f. Which Boolean function is f?",
+"options": [
+"xz + x′z′",
+"xz′ + x′z",
+"x′y′ + yz",
+"xy + y′z′"
+],
+"answer": 1,
+"solution": [
+"The OR of Q<sub>0</sub>, Q<sub>2</sub>, Q<sub>5</sub>, Q<sub>7</sub> is the sum of minterms 0, 2, 5, 7 = x′z′ + xz (y does not matter).",
+"The NOR gate negates it: f = (xz + x′z′)′ = xz′ + x′z = x ⊕ z. (Same result whichever of x or z is the most significant input.)"
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 9,
+"verified": "figure viewed and described in words; circuit simulated over all inputs in python; compared with the GATE key"
+},
+{
+"id": "gateit-2008-5644",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A state diagram has two states, 0 and 1. In each state the input pair xy = 00 or 11 keeps the state, and xy = 01 or 10 moves to the other state. It is built with a JK flip-flop whose J and K come from a combinational circuit of x, y (and Q). What are J and K?",
+"options": [
+"J = (x ⊕ y)′, K = (x ⊕ y)′",
+"J = (x ⊕ y)′, K = x ⊕ y",
+"J = x ⊕ y, K = (x ⊕ y)′",
+"J = x ⊕ y, K = x ⊕ y"
+],
+"answer": 3,
+"solution": [
+"The state flips exactly when x ⊕ y = 1 and holds when x ⊕ y = 0.",
+"A JK flip-flop toggles with J = K = 1 and holds with J = K = 0, so J = K = x ⊕ y (checked on all 8 rows of x, y, Q)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 35,
+"verified": "figure viewed and described in words; circuit simulated over all inputs in python; compared with the GATE key"
 },
 {
 "id": "gateit-2008-8264",
