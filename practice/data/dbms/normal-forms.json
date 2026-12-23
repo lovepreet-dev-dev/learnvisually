@@ -524,6 +524,30 @@
 "verified": "solved here by hand; no official answer key was published for 1994"
 },
 {
+"id": "gatecs-1993-026781ed",
+"exam": "GATE CS",
+"label": "GATE CS 1993",
+"year": 1993,
+"set": null,
+"subject": "dbms",
+"topic": "normal-forms",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "A database has the relations (keys marked *):<br>Students(rollno*, sname, saddr), Courses(cno*, cname), Enroll(rollno*, cno*, grade), Teach(tno*, tname, cno*)<br>with the dependencies rollno → sname, saddr; cno → cname; tno → tname; rollno, cno → grade. Is the database in 3NF?",
+"options": [
+"Yes",
+"No"
+],
+"answer": 1,
+"solution": [
+"In Teach the key is (tno, cno), but tno → tname: the non-prime attribute tname depends on a part of the key, so Teach is not even in 2NF.",
+"The fix is to split it into Teacher(tno*, tname) and Teach(tno*, cno*); the other relations are fine."
+],
+"src": "official:GATE 1993 CS original paper (scan) Q.24(a)",
+"verified": "solved here by hand; no official answer key was published for 1993"
+},
+{
 "id": "gateit-2008-5089",
 "exam": "GATE IT",
 "label": "GATE IT 2008",

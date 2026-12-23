@@ -1931,6 +1931,117 @@
 "verified": "checked by script; no official answer key was published for 1995"
 },
 {
+"id": "gatecs-1993-57fb2615",
+"exam": "GATE CS",
+"label": "GATE CS 1993",
+"year": 1993,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A circuit is built from four 2-input NOR gates: g1 = NOR(x, y), g2 = NOR(x, g1), g3 = NOR(g1, y), f = NOR(g2, g3). Which function is f(x, y)?",
+"options": [
+"Exclusive OR",
+"Exclusive NOR",
+"NAND",
+"NOR",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"g1 = x′y′. g2 = x′ · (x + y) = x′y. g3 = y′ · (x + y) = xy′.",
+"f = (x′y + xy′)′ → exclusive NOR."
+],
+"src": "official:GATE 1993 CS original paper (scan) Q.6.1",
+"verified": "truth table by script; no official answer key was published for 1993"
+},
+{
+"id": "gatecs-1993-5c9dbaf3",
+"exam": "GATE CS",
+"label": "GATE CS 1993",
+"year": 1993,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Three J-K flip-flops share one clock. Q1 and Q1′ drive J2 and K2; Q2 and Q2′ drive J3 and K3; the last stage is fed back crossed: Q3′ drives J1 and Q3 drives K1. Starting from 000, what does the circuit do?",
+"options": [
+"Shift register",
+"Mod-3 counter",
+"Mod-6 counter",
+"Mod-2 counter",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"With J = D and K = D′ each J-K flip-flop works like a D flip-flop, so this is a shift register with the inverted last output fed back: a Johnson (twisted-ring) counter.",
+"000 → 100 → 110 → 111 → 011 → 001 → 000: 6 states → mod-6 counter."
+],
+"src": "official:GATE 1993 CS original paper (scan) Q.6.3",
+"verified": "checked by script; no official answer key was published for 1993"
+},
+{
+"id": "gatecs-1992-845eef41",
+"exam": "GATE CS",
+"label": "GATE CS 1992",
+"year": 1992,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MSQ",
+"marks": null,
+"negative": 0,
+"q": "Which of these are enough on their own (constants 0 and 1 are available) to build every digital circuit?",
+"options": [
+"EX-OR gates only",
+"Multiplexers only",
+"Half adders only",
+"OR gates only"
+],
+"answer": [
+1,
+2
+],
+"solution": [
+"A multiplexer can give NOT, AND and OR by wiring its data inputs to 0, 1 or a variable → complete.",
+"A half adder gives AND (carry) and EX-OR (sum); sum with one input 1 is NOT. AND + NOT is complete.",
+"EX-OR gives only linear functions (no AND); OR alone can never invert."
+],
+"src": "official:GATE 1992 CS original paper (scan) Q.2(ii)",
+"verified": "solved here by hand; no official answer key was published for 1992"
+},
+{
+"id": "gatecs-1991-bd68fbe6",
+"exam": "GATE CS",
+"label": "GATE CS 1991",
+"year": 1991,
+"set": null,
+"subject": "dl",
+"topic": "circuits",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What is an advantage of synchronous sequential circuits over asynchronous ones?",
+"options": [
+"Faster operation",
+"Problems caused by hazards are easier to avoid",
+"Less hardware",
+"Better noise immunity",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"In a synchronous circuit the state is stored only at the clock edge, after the glitches of the combinational part have settled → hazards do no harm.",
+"It is usually not faster (the clock must wait for the slowest path) and needs clocked storage elements."
+],
+"src": "official:GATE 1991 CS original paper (scan) Q.3(ii)",
+"verified": "solved here by hand; no official answer key was published for 1991"
+},
+{
 "id": "gateit-2008-5643",
 "exam": "GATE IT",
 "label": "GATE IT 2008",

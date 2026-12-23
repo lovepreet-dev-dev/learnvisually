@@ -518,6 +518,30 @@
     "SLR, canonical LR and LALR have the same power"
    ],
    "answer": 2
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1992",
+   "year": 1992,
+   "q": "Compare the SLR(1) and LALR(1) parsing tables of the same context-free grammar. Which statements are true?",
+   "options": [
+    "The goto parts of the two tables may differ",
+    "The shift entries are identical in both tables",
+    "The reduce entries of the tables may differ",
+    "The error entries of the tables may differ"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": [
+    "Both tables are built on the same LR(0) states and transitions, so the shift and goto entries are the same.",
+    "SLR reduces on all of FOLLOW(A); LALR only on the lookaheads of that state, which may be fewer → reduce entries can differ.",
+    "Where LALR has no reduce entry, it has an error entry → error entries can differ too."
+   ],
+   "src": "official:GATE 1992 CS original paper (scan) Q.2(xiv)",
+   "verified": "solved here by hand; no official answer key was published for 1992"
   }
  ]
 }

@@ -52,6 +52,31 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-1992-783a1936",
+"exam": "GATE CS",
+"label": "GATE CS 1992",
+"year": 1992,
+"set": null,
+"subject": "os",
+"topic": "thrashing-working-set",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "Working-set policy with window size 4 and page references c c d b c e c e a d (times 1 … 10). At time 0 the working set is {a, d, e}: a was referenced at time 0, d at time −1 and e at time −2. How many page faults occur?",
+"nat": [
+5,
+5
+],
+"solution": [
+"A reference faults if its page is not among the last 4 references.",
+"t = 1: c not in {e, d, a} → fault. t = 2 (c), t = 3 (d) hit. t = 4: b → fault. t = 5 (c) hit.",
+"t = 6: e (last 4: c, d, b, c) → fault. t = 7 (c), t = 8 (e) hit. t = 9: a → fault. t = 10: d (last 4: e, c, e, a) → fault.",
+"5 faults. (The average working-set size is 3.2 frames.)"
+],
+"src": "official:GATE 1992 CS original paper (scan) Q.12(b)",
+"verified": "checked by script; no official answer key was published for 1992"
+},
+{
 "id": "gateit-2006-2977",
 "exam": "GATE IT",
 "label": "GATE IT 2006",

@@ -3278,6 +3278,143 @@
 "verified": "solved here by hand; no official answer key was published for 1994"
 },
 {
+"id": "gatecs-1993-0f62dfbc",
+"exam": "GATE CS",
+"label": "GATE CS 1993",
+"year": 1993,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does this code do to the integers a and b (no overflow)?<pre>a := a + b;\nb := a - b;\na := a - b;</pre>",
+"options": [
+"Exchanges a and b",
+"Doubles a and stores it in b",
+"Doubles b and stores it in a",
+"Leaves a and b unchanged",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"Start with a = A, b = B. a = A + B; b = (A + B) − B = A; a = (A + B) − A = B.",
+"The values are exchanged."
+],
+"src": "official:GATE 1993 CS original paper (scan) Q.7.4",
+"verified": "solved here by hand; no official answer key was published for 1993"
+},
+{
+"id": "gatecs-1993-3ccd2653",
+"exam": "GATE CS",
+"label": "GATE CS 1993",
+"year": 1993,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What value of m does this Pascal program print, and why?<pre>program PARAM(input, output);\nvar m, n : integer;\nprocedure P(var x, y : integer);\nvar m : integer;\nbegin\n    m := 1;\n    x := y + 1\nend;\nprocedure Q(x : integer; var y : integer);\nbegin\n    x := y + 1\nend;\nbegin\n    m := 0; P(m, m); write(m);\n    n := 0; Q(n*1, n); write(n)\nend.</pre>",
+"options": [
+"1, because m is a local variable in P",
+"0, because m is the actual parameter that corresponds to the formal parameter in P",
+"0, because x and y are both just references to m, and y has the value 0",
+"1, because x and y are both just references to m, which gets modified in P",
+"None of these"
+],
+"answer": 3,
+"solution": [
+"x and y are <code>var</code> parameters, so both refer to the global m (= 0).",
+"<code>m := 1</code> changes only P's own local m.",
+"<code>x := y + 1</code> stores 0 + 1 = 1 in the global m → 1 is printed."
+],
+"src": "official:GATE 1993 CS original paper (scan) Q.7.1",
+"verified": "solved here by hand; no official answer key was published for 1993"
+},
+{
+"id": "gatecs-1993-68ff77d5",
+"exam": "GATE CS",
+"label": "GATE CS 1993",
+"year": 1993,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "In which parts of this Pascal program is the m declared in the main program visible?<pre>program PARAM(input, output);\nvar m, n : integer;\nprocedure P(var x, y : integer);\nvar m : integer;\nbegin\n    m := 1;\n    x := y + 1\nend;\nprocedure Q(x : integer; var y : integer);\nbegin\n    x := y + 1\nend;\nbegin\n    m := 0; P(m, m); write(m);\n    n := 0; Q(n*1, n); write(n)\nend.</pre>",
+"options": [
+"PARAM, P and Q",
+"PARAM and P",
+"PARAM and Q",
+"P and Q",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"P declares its own m, which hides the global one inside P.",
+"Q has no m of its own, so the global m is visible in the main program and in Q."
+],
+"src": "official:GATE 1993 CS original paper (scan) Q.7.3",
+"verified": "solved here by hand; no official answer key was published for 1993"
+},
+{
+"id": "gatecs-1993-909febd2",
+"exam": "GATE CS",
+"label": "GATE CS 1993",
+"year": 1993,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What value of n does this Pascal program print, and why?<pre>program PARAM(input, output);\nvar m, n : integer;\nprocedure P(var x, y : integer);\nvar m : integer;\nbegin\n    m := 1;\n    x := y + 1\nend;\nprocedure Q(x : integer; var y : integer);\nbegin\n    x := y + 1\nend;\nbegin\n    m := 0; P(m, m); write(m);\n    n := 0; Q(n*1, n); write(n)\nend.</pre>",
+"options": [
+"0, because n is the actual parameter corresponding to x in Q",
+"0, because n is the actual parameter corresponding to y in Q",
+"1, because n is the actual parameter corresponding to x in Q",
+"1, because n is the actual parameter corresponding to y in Q",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"x is a value parameter and receives the value of the expression n*1; changing x does not touch n.",
+"n itself is passed as y (by reference), and Q never assigns to y.",
+"So n stays 0."
+],
+"src": "official:GATE 1993 CS original paper (scan) Q.7.2",
+"verified": "solved here by hand; no official answer key was published for 1993"
+},
+{
+"id": "gatecs-1991-e28775bf",
+"exam": "GATE CS",
+"label": "GATE CS 1991",
+"year": 1991,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "For a positive integer N, what does X(N) return?<pre>function X(M : integer) : integer;\nvar i : integer;\nbegin\n    i := 0;\n    while i*i &lt;= M do i := i + 1;\n    X := i\nend;</pre>",
+"options": [
+"⌊√N⌋",
+"⌊√N⌋ + 1",
+"⌈√N⌉",
+"⌈√N⌉ + 1",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"The loop ends at the first i with i² &gt; N, that is i &gt; √N.",
+"The smallest such integer is ⌊√N⌋ + 1 (N = 4: i = 3; N = 5: i = 3)."
+],
+"src": "official:GATE 1991 CS original paper (scan) Q.3(viii)",
+"verified": "checked by script for N = 1 … 2999; no official answer key was published for 1991"
+},
+{
 "id": "gateit-2008-3668",
 "exam": "GATE IT",
 "label": "GATE IT 2008",

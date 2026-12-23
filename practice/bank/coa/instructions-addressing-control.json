@@ -985,6 +985,40 @@
    ],
    "src": "official:GATE 1994 CS original paper (scan) Q.26 (3.2)",
    "verified": "solved here by hand; no official answer key was published for 1994"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1992",
+   "year": 1992,
+   "q": "A computer has 11-bit instructions and 4-bit address fields and uses expanding opcodes. It has 5 two-address and 32 one-address instructions. How many zero-address instructions can it support?",
+   "nat": [
+    256,
+    256
+   ],
+   "solution": [
+    "Two-address: 11 − 8 = 3 opcode bits → 8 codes, 5 used, 3 left.",
+    "One-address: 3 × 2⁴ = 48 codes, 32 used, 16 left.",
+    "Zero-address: 16 × 2⁴ = 256."
+   ],
+   "src": "official:GATE 1992 CS original paper (scan) Q.1(vi)",
+   "verified": "checked by script; no official answer key was published for 1992"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1993",
+   "year": 1993,
+   "q": "Each instruction takes one memory word and has the fields OPCODE, MODE and RegR. MODE = 2 means: RegR holds the address of the operand, and after the operand is fetched RegR is incremented by 1. The (non-jump) instruction at address 2000 has MODE = 2 and RegR = the program counter. What does the PC contain after this instruction has been executed?",
+   "nat": [
+    2002,
+    2002
+   ],
+   "solution": [
+    "Fetching the instruction at 2000 increments the PC to 2001.",
+    "The operand address is the content of the PC → 2001 (the word right after the instruction, i.e. immediate addressing).",
+    "After the operand fetch the PC is incremented again → 2002."
+   ],
+   "src": "official:GATE 1993 CS original paper (scan) Q.10",
+   "verified": "solved here by hand; no official answer key was published for 1993"
   }
  ]
 }
