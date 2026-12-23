@@ -890,5 +890,30 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2018-07-p2 Q5"
+},
+{
+"id": "isro-2018-51",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "oop",
+"topic": "cpp",
+"marks": 1,
+"neg": 0.3333,
+"q": "What happens with this C++ program?<pre>int a(int m)   { return ++m; }\nint b(int &amp;m)  { return ++m; }\nint c(char &amp;m) { return ++m; }\nint main() {\n  int p = 0, q = 0, r = 0;\n  p += a(b(p));\n  q += b(a(q));\n  r += a(c(r));\n  cout &lt;&lt; p &lt;&lt; q &lt;&lt; r;\n}</pre>",
+"type": "MCQ",
+"options": [
+"Compilation error",
+"It prints 123",
+"It prints 111",
+"It prints 322"
+],
+"answer": 0,
+"solution": [
+"b(a(q)) binds a temporary value to int&amp;, and c(r) binds an int to char&amp;. Both are not allowed."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q51"
 }
 ]

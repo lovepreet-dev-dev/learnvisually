@@ -154,5 +154,56 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2018-07-p2 Q61"
+},
+{
+"id": "isro-2020-66",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "dbms",
+"topic": "sql-joins",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this query return?<pre>SELECT columns\nFROM TableA RIGHT OUTER JOIN TableB\n  ON A.columnName = B.columnName\nWHERE A.columnName IS NULL</pre>",
+"type": "MCQ",
+"options": [
+"The rows of B that meet the join condition, and none of A",
+"The rows of A that meet the join condition, and none of B",
+"All rows of B that meet the condition",
+"All rows of A that meet the condition",
+"None of these"
+],
+"answer": 4,
+"solution": [
+"The outer join keeps all rows of B. The WHERE clause leaves only those without a partner in A: rows of B that do NOT meet the condition."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2020 Q66"
+},
+{
+"id": "isro-2018-50",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "dbms",
+"topic": "sql-joins",
+"marks": 1,
+"neg": 0.3333,
+"q": "Which names does this query give?<pre>SELECT DISTINCT Name\nFROM Students, Courses, Grades\nWHERE Students.Roll_number = Grades.Roll_number\n  AND Courses.Instructor = 'Sriram'\n  AND Courses.Course_number = Grades.Course_number\n  AND Grades.Grade = 'A'</pre>",
+"type": "MCQ",
+"options": [
+"Students with an A in all courses of Sriram",
+"Students with an A in all courses",
+"Students with an A in at least one course of Sriram",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"One matching row is enough, so one A in any course of Sriram is enough."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q50"
 }
 ]

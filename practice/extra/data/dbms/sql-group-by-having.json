@@ -205,5 +205,31 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2017-11-p2 Q17"
+},
+{
+"id": "isro-2017-12-11",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS December 2017",
+"year": 2017,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"marks": 1,
+"neg": 0.3333,
+"q": "How many rows does the query return?<pre>sid rating age    sid rating age    sid rating age\n22    7    45     58   10    17     85    3    26\n29    1    33     64    7    35     84    3    64\n31    8    55     71   10    16     96    3    17\n32    8    25     74    9    35\n\nSELECT S.rating, AVG(S.age) FROM Sailors S\nWHERE S.age &gt;= 18\nGROUP BY S.rating\nHAVING 1 &lt; (SELECT COUNT(*) FROM Sailors S2\n            WHERE S.rating = S2.rating)</pre>",
+"type": "MCQ",
+"options": [
+"6",
+"5",
+"4",
+"3"
+],
+"answer": 3,
+"solution": [
+"Groups after WHERE: ratings 7, 1, 8, 9, 3 (rating 10 has only sailors under 18).",
+"The subquery counts all sailors of the rating: 7, 8 and 3 have more than one. 3 rows."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-12 Q11"
 }
 ]

@@ -1422,5 +1422,313 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2018-07-p2 Q4"
+},
+{
+"id": "isro-2020-22",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "X is passed by value and Y by name. What is Z?<pre>procedure P(X, Y)\n  K = 5; L = 8;\n  P = X + Y;\nend\n\nK = 0; L = 0;\nZ = P(K, L);</pre>",
+"type": "MCQ",
+"options": [
+"5",
+"8",
+"13",
+"0"
+],
+"answer": 1,
+"solution": [
+"X got the value 0 at the call.",
+"Y means the expression L and is evaluated when it is used: L is 8 by then.",
+"0 + 8 = 8."
+],
+"verified": "solved here (K and L are global variables); key differs: call by name reads L after the assignment",
+"src": "paper:isro-2020 Q22"
+},
+{
+"id": "isro-2020-25",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C code print on a byte-addressed little-endian machine?<pre>int x = 622;\nprintf(\"%d\", (*(char *)&amp;x) * (x % 3));</pre>",
+"type": "MCQ",
+"options": [
+"622",
+"311",
+"22",
+"110"
+],
+"answer": 3,
+"solution": [
+"622 = 026EH. The first byte is 6EH = 110.",
+"622 mod 3 = 1.",
+"110 × 1 = 110."
+],
+"verified": "solved here; the paper writes x = 622,100,101, which also gives 622 (comma operator); agrees with the key",
+"src": "paper:isro-2020 Q25"
+},
+{
+"id": "isro-2020-26",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C program print?<pre>void rer(int **ptr2, int **ptr1) {\n  int *ii;\n  ii = *ptr2; *ptr2 = *ptr1; *ptr1 = ii;\n  **ptr1 *= **ptr2;\n  **ptr2 += **ptr1;\n}\nint main() {\n  int var1 = 5, var2 = 10;\n  int *ptr1 = &amp;var1, *ptr2 = &amp;var2;\n  rer(&amp;ptr1, &amp;ptr2);\n  printf(\"%d %d\", var2, var1);\n}</pre>",
+"type": "MCQ",
+"options": [
+"60 70",
+"50 50",
+"50 60",
+"60 50"
+],
+"answer": 3,
+"solution": [
+"After the swap, *ptr1 points to var1 and *ptr2 to var2 (inside rer).",
+"var1 = 5 × 10 = 50, var2 = 10 + 50 = 60."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2020 Q26"
+},
+{
+"id": "isro-2020-36",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C code print?<pre>char name[] = \"satellites\";\nint len = strlen(name);\nint size = sizeof(name);\nprintf(\"%d\", len * size);</pre>",
+"type": "MCQ",
+"options": [
+"100",
+"110",
+"40",
+"44"
+],
+"answer": 1,
+"solution": [
+"strlen counts 10 letters, sizeof also counts the '\\0': 11.",
+"10 × 11 = 110."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2020 Q36"
+},
+{
+"id": "isro-2020-69",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "A big-endian machine stores two 2-byte integers: address 101: 12, 102: 34, 103: 56, 104: 78 (hexadecimal bytes). How does a little-endian machine store the same two integers?",
+"type": "MCQ",
+"options": [
+"101: 78, 102: 34, 103: 56, 104: 12",
+"101: 78, 102: 56, 103: 34, 104: 12",
+"101: 34, 102: 12, 103: 78, 104: 56",
+"101: 34, 102: 78, 103: 12, 104: 56"
+],
+"answer": 2,
+"solution": [
+"The integers are 1234H and 5678H. Little-endian puts the low byte first: 34, 12 and 78, 56."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2020 Q69"
+},
+{
+"id": "isro-2018-6",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What must be true after this C program segment?<pre>scanf(\"%d\", &amp;x);\ni = 1; j = 1;\nwhile (i &lt; 10) {\n  j = j * i;\n  i = i + 1;\n  if (i == x) break;\n}</pre>",
+"type": "MCQ",
+"options": [
+"j = (x − 1)! and i ≥ x",
+"j = 9! and i = 10",
+"(j = 10! and i = 10) or (j = (x − 1)! and i = x)",
+"(j = 9! and i = 10) or (j = (x − 1)! and i = x)"
+],
+"answer": 3,
+"solution": [
+"Either the loop runs to the end: i = 10, j = 9!.",
+"Or it stops early at i = x: then j = (x − 1)!."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q6"
+},
+{
+"id": "isro-2018-43",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "A and B are positive integers. What does this code compute?<pre>while (A != B) {\n  if (A &gt; B) A -= B;\n  else B -= A;\n}\ncout &lt;&lt; A;</pre>",
+"type": "MCQ",
+"options": [
+"The LCM of the numbers",
+"The larger number divided by the smaller",
+"The GCD of the numbers",
+"The smaller of the numbers"
+],
+"answer": 2,
+"solution": [
+"Euclid's algorithm with subtraction: the greatest common divisor."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q43"
+},
+{
+"id": "isro-2018-44",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "head(s) gives the first character of s, tail(s) the rest, and concat joins two strings. What is concat(head(s), head(tail(tail(s)))) for s = acbc?",
+"type": "MCQ",
+"options": [
+"ab",
+"ba",
+"ac",
+"as"
+],
+"answer": 0,
+"solution": [
+"head = a; tail(tail(acbc)) = bc, its head is b. Result ab."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q44"
+},
+{
+"id": "isro-2018-61",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What is the same as *(kd-&gt;name + 2) here?<pre>struct addr { char city[10]; char street[30]; int pin; };\nstruct { char name[30]; int gender; struct addr locate; }\n  person, *kd = &amp;person;</pre>",
+"type": "MCQ",
+"options": [
+"person.name + 2",
+"kd-&gt;(name + 2)",
+"*((*kd).name + 2)",
+"Either the first or the second"
+],
+"answer": 2,
+"solution": [
+"kd-&gt;name is short for (*kd).name. The first option is an address, not a character."
+],
+"verified": "solved here; key differs: the first option lacks the *",
+"src": "paper:isro-2018 Q61"
+},
+{
+"id": "isro-2018-79",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "A recursive procedure P is guaranteed to terminate. What must be true?<br>I. P has a local variable.<br>II. P has a path on which it does not call itself.<br>III. P refers to a global variable or has a parameter.",
+"type": "MCQ",
+"options": [
+"Only I",
+"Only II",
+"Only III",
+"II and III"
+],
+"answer": 3,
+"solution": [
+"II gives the end of the recursion; III is needed because something must change from call to call. A local variable is not needed."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q79"
+},
+{
+"id": "isro-2018-80",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "How many lines does this C program print?<pre>float sum = 0.0, j = 1.0, i = 2.0;\nwhile (i / j &gt; 0.001) {\n  j = j + 1;\n  sum = sum + i / j;\n  printf(\"%f\\n\", sum);\n}</pre>",
+"type": "MCQ",
+"options": [
+"0–9",
+"10–19",
+"20–29",
+"More than 29"
+],
+"answer": 3,
+"solution": [
+"The loop runs while j &lt; 2000, so about 2000 lines."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q80"
+},
+{
+"id": "isro-2017-12-73",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS December 2017",
+"year": 2017,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this function return for x = 95?<pre>int fun(int x) {\n  if (x &gt; 100) return x - 10;\n  else return fun(fun(x + 11));\n}</pre>",
+"type": "MCQ",
+"options": [
+"89",
+"90",
+"91",
+"92"
+],
+"answer": 2,
+"solution": [
+"McCarthy's 91 function: it returns 91 for every x ≤ 100.",
+"fun(95) = fun(fun(106)) = fun(96) = … = fun(101) = 91."
+],
+"verified": "run by script; agrees with the key",
+"src": "paper:isro-2017-12 Q73"
 }
 ]

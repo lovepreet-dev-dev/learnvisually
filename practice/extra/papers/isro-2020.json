@@ -1,0 +1,1016 @@
+{
+ "group": "isro",
+ "label": "ISRO CS 2020",
+ "year": 2020,
+ "marks": 1,
+ "neg": 0.3333,
+ "source": "GeeksforGeeks quiz of the paper; official paper not checked; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "1": "keys disagree or the options are arguable",
+  "12": "keys disagree or the options are arguable",
+  "15": "keys disagree or the options are arguable",
+  "19": "keys disagree or the options are arguable",
+  "27": "keys disagree or the options are arguable",
+  "30": "keys disagree or the options are arguable",
+  "45": "keys disagree or the options are arguable",
+  "54": "keys disagree or the options are arguable",
+  "58": "keys disagree or the options are arguable",
+  "65": "keys disagree or the options are arguable",
+  "78": "keys disagree or the options are arguable",
+  "80": "keys disagree or the options are arguable",
+  "3": "needs the figure",
+  "9": "needs the figure",
+  "24": "needs the figure",
+  "39": "needs the figure",
+  "52": "needs the figure",
+  "53": "needs the figure",
+  "61": "needs the figure",
+  "34": "same question as in the GATE set",
+  "57": "same question as in the GATE set",
+  "46": "only one traversal is given",
+  "71": "same question as in the GATE set",
+  "72": "same question as in the GATE set"
+ },
+ "questions": [
+  {
+   "no": 2,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "Which sorting algorithm's running time depends least on the initial order of the input?",
+   "options": [
+    "Insertion sort",
+    "Quick sort",
+    "Merge sort",
+    "Selection sort"
+   ],
+   "answer": 2,
+   "solution": [
+    "Merge sort always splits in halves and merges: Θ(n log n) for every input. Insertion sort and quicksort change a lot."
+   ],
+   "check": "solved here; agrees with the key",
+   "also": [
+    "ISRO CS 2018"
+   ]
+  },
+  {
+   "no": 4,
+   "s": "se",
+   "t": "quality-management",
+   "q": "A software has a mean time between failures of 20 days and a mean time to repair of 20 hours. What is its availability?",
+   "options": [
+    "90%",
+    "96%",
+    "24%",
+    "50%"
+   ],
+   "answer": 1,
+   "solution": [
+    "20 days = 480 hours.",
+    "480/(480 + 20) = 96 %."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "se",
+   "t": "quality-management",
+   "q": "What defect rate does Six Sigma stand for?",
+   "options": [
+    "1.0 defect per million lines of code",
+    "1.4 defects per million lines of code",
+    "3.0 defects per million lines of code",
+    "3.4 defects per million lines of code"
+   ],
+   "answer": 3,
+   "solution": [
+    "3.4 defects per million opportunities (here: lines of code)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "A 5-stage pipeline has a clock cycle of 20 ns. 100 instructions run, and after every five cycles a bubble is needed because of a data hazard. What is the speed-up over the non-pipelined machine, roughly?",
+   "options": [
+    "5",
+    "4.03",
+    "4.81",
+    "4.17"
+   ],
+   "answer": 1,
+   "solution": [
+    "Without pipeline: 100 × 5 = 500 cycles.",
+    "With pipeline: 5 + 99 = 104 cycles and about 20 bubbles = 124.",
+    "500/124 = 4.03."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "A 32-bit processor has 70 instructions. Each instruction has 32 bits: opcode, two register numbers and an unsigned immediate value of at most 8191. How many registers does the processor have?",
+   "options": [
+    "32",
+    "64",
+    "128",
+    "16"
+   ],
+   "answer": 1,
+   "solution": [
+    "Opcode: 7 bits (70 ≤ 128). Immediate: 13 bits (8191 = 2<sup>13</sup> − 1).",
+    "32 − 7 − 13 = 12 bits for two registers: 6 bits each → 64."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dl",
+   "t": "circuits",
+   "q": "In an 8-bit ripple carry adder each full adder needs 34 ns for the sum. The whole addition takes 90 ns. How long does a full adder need for the carry?",
+   "options": [
+    "6 ns",
+    "7 ns",
+    "10 ns",
+    "8 ns"
+   ],
+   "answer": 3,
+   "solution": [
+    "The carry passes 7 stages, then the last sum is formed: 7c + 34 = 90, so c = 8 ns."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "ds",
+   "t": "stacks-queues",
+   "q": "A stack is an array A[0 … N − 1] with these operations. How must pos be set for an empty stack with room for N elements?<pre>push(x): A[pos] ← x;  pos ← pos − 1\npop():   pos ← pos + 1;  return A[pos]</pre>",
+   "options": [
+    "pos ← –1",
+    "pos ← 0",
+    "pos ← 1",
+    "pos ← N – 1"
+   ],
+   "answer": 3,
+   "solution": [
+    "The stack grows downwards. The first push must use A[N − 1], so pos starts at N − 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "maths",
+   "t": "logic",
+   "q": "B(a): a is a bear, F(a): a is a fish, E(a, b): a eats b. What does ∀x [F(x) ⇒ ∀y (E(y, x) ⇒ B(y))] mean?",
+   "options": [
+    "Every fish is eaten by some bear",
+    "Bears eat only fish",
+    "Every bear eats fish",
+    "Only bears eat fish"
+   ],
+   "answer": 3,
+   "solution": [
+    "For every fish x: whoever eats x is a bear. So only bears eat fish."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "What can immediate addressing be used for?<br>1. Loading registers with initial values<br>2. Arithmetic or logic operations on data contained in the instruction",
+   "options": [
+    "Only 1",
+    "Only 2",
+    "Both 1 and 2",
+    "Immediate mode refers to data in the cache"
+   ],
+   "answer": 2,
+   "solution": [
+    "Both, for example MOV R1, #5 and ADD R1, #1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which statement about CPU registers is false?",
+   "options": [
+    "The program counter holds the address of the instruction being executed",
+    "Only the opcode is transferred to the control unit",
+    "An instruction in the instruction register has an opcode and operands",
+    "The program counter is incremented after its value was copied to the memory address register"
+   ],
+   "answer": 0,
+   "solution": [
+    "The program counter holds the address of the NEXT instruction to be fetched."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "ds",
+   "t": "expression-trees",
+   "q": "What is the infix form of the prefix expression − * + A B C * − D E + F G?",
+   "options": [
+    "(A – B)*C + (D*E) – (F + G)",
+    "(A + B)*C – (D – E)*(F – G)",
+    "(A + B – C)*(D – E))*(F + G)",
+    "(A + B)*C – (D*E) – (F + G)",
+    "None"
+   ],
+   "answer": 4,
+   "solution": [
+    "* + A B C = (A + B) * C.",
+    "* − D E + F G = (D − E) * (F + G).",
+    "Result: (A + B) * C − (D − E) * (F + G). No option has it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "algo",
+   "t": "graph-traversals-bfs-dfs",
+   "q": "A graph has the edges v1v2, v1v3, v1v4, v2v4, v2v5, v3v4, v4v5, v4v6, v5v6, v6v7. A breadth-first search starts at v1. Which edge is surely a tree edge?",
+   "options": [
+    "v2v4",
+    "v1v4",
+    "v4v5",
+    "v3v4"
+   ],
+   "answer": 1,
+   "solution": [
+    "All neighbours of the root are reached from the root: v1v2, v1v3 and v1v4."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "The array 10, 4, 7, 23, 67, 12, 5 is sorted with insertion sort. What does it look like after the third pass?",
+   "options": [
+    "67, 12, 10, 5, 4, 7, 23",
+    "4, 7, 10, 23, 67, 12, 5",
+    "4, 5, 7, 67, 10, 12, 23",
+    "10, 7, 4, 67, 23, 12, 5"
+   ],
+   "answer": 1,
+   "solution": [
+    "Pass 1: 4, 10. Pass 2: 4, 7, 10. Pass 3: 23 stays. The rest is untouched."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "Which statement about this grammar is wrong?<pre>S → T * S  or  T\nT → U + T  or  U\nU → a  or  b</pre>",
+   "options": [
+    "The grammar is not ambiguous",
+    "+ has a higher priority than *",
+    "* and + are evaluated from right to left",
+    "None of these (all are right)"
+   ],
+   "answer": 3,
+   "solution": [
+    "+ stands deeper in the tree, so it binds stronger than *. Both rules are right recursive, so evaluation goes from right to left. The grammar is not ambiguous."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "algo",
+   "t": "loop-analysis",
+   "q": "What is the complexity of this code?<pre>sum = 0;\nfor (i = 1; i &lt;= n; i *= 2)\n  for (j = 1; j &lt;= n; j++)\n    sum++;</pre>",
+   "options": [
+    "Ο(n<sup>2</sup>)",
+    "Ο(n log n)",
+    "Ο(n)",
+    "Ο(n log n log n)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The outer loop runs log₂ n + 1 times, the inner loop n times each: O(n log n)."
+   ],
+   "check": "solved here; key differs: the inner loop does not depend on i"
+  },
+  {
+   "no": 22,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "X is passed by value and Y by name. What is Z?<pre>procedure P(X, Y)\n  K = 5; L = 8;\n  P = X + Y;\nend\n\nK = 0; L = 0;\nZ = P(K, L);</pre>",
+   "options": [
+    "5",
+    "8",
+    "13",
+    "0"
+   ],
+   "answer": 1,
+   "solution": [
+    "X got the value 0 at the call.",
+    "Y means the expression L and is evaluated when it is used: L is 8 by then.",
+    "0 + 8 = 8."
+   ],
+   "check": "solved here (K and L are global variables); key differs: call by name reads L after the assignment"
+  },
+  {
+   "no": 23,
+   "s": "algo",
+   "t": "matrix-chain",
+   "q": "M1 is w × x, M2 is x × y and M3 is y × z. When is (M1M2)M3 faster than M1(M2M3)?",
+   "options": [
+    "Always take the same time",
+    "(1/x + 1/z) &lt; (1/w + 1/y)",
+    "x &gt; y",
+    "(w + x) &gt; (y + z)"
+   ],
+   "answer": 1,
+   "solution": [
+    "wxy + wyz &lt; xyz + wxz.",
+    "Divide by wxyz: 1/z + 1/x &lt; 1/w + 1/y."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C code print on a byte-addressed little-endian machine?<pre>int x = 622;\nprintf(\"%d\", (*(char *)&amp;x) * (x % 3));</pre>",
+   "options": [
+    "622",
+    "311",
+    "22",
+    "110"
+   ],
+   "answer": 3,
+   "solution": [
+    "622 = 026EH. The first byte is 6EH = 110.",
+    "622 mod 3 = 1.",
+    "110 × 1 = 110."
+   ],
+   "check": "solved here; the paper writes x = 622,100,101, which also gives 622 (comma operator); agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C program print?<pre>void rer(int **ptr2, int **ptr1) {\n  int *ii;\n  ii = *ptr2; *ptr2 = *ptr1; *ptr1 = ii;\n  **ptr1 *= **ptr2;\n  **ptr2 += **ptr1;\n}\nint main() {\n  int var1 = 5, var2 = 10;\n  int *ptr1 = &amp;var1, *ptr2 = &amp;var2;\n  rer(&amp;ptr1, &amp;ptr2);\n  printf(\"%d %d\", var2, var1);\n}</pre>",
+   "options": [
+    "60 70",
+    "50 50",
+    "50 60",
+    "60 50"
+   ],
+   "answer": 3,
+   "solution": [
+    "After the swap, *ptr1 points to var1 and *ptr2 to var2 (inside rer).",
+    "var1 = 5 × 10 = 50, var2 = 10 + 50 = 60."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "network-security",
+   "q": "\"the tomato is a plant in the night shade family\" is encrypted with a columnar transposition and the keyword TOMATO (x fills the last row). What is the cipher text?",
+   "options": [
+    "TINESAX EOAHTFX HTLTHEY MAIIAIX TAPNGDL OSTNHMX",
+    "TINESAX EOAHTFX MAIIAIX HTLTHEY TAPNGDL OSTNHMX",
+    "TINESAX EOAHTFX HTLTHEY MAIIAIX OSTNHMX TAPNGDL",
+    "EOAHTFX TINESAX HTLTHEY MAIIAIX TAPNGDL OSTNHMX"
+   ],
+   "answer": 0,
+   "solution": [
+    "Write the text in rows of 6 letters. Read the columns in the order A, M, O, O, T, T (equal letters from left to right)."
+   ],
+   "check": "encrypted by script; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "cn",
+   "t": "network-security",
+   "q": "What is the avalanche effect in cryptography?",
+   "options": [
+    "A very small change of the key changes the cipher text a lot",
+    "The cipher text changes when a large part of the plain text changes",
+    "The key changes the length of the cipher text",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "One changed bit of the key (or of the plain text) should change about half of the cipher bits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "coa",
+   "t": "cache-memory",
+   "q": "How many bits in total does a direct-mapped cache with 128 KB of data and one-word blocks need? Addresses have 32 bits, a word 4 bytes.",
+   "options": [
+    "2 Mbits",
+    "1.7 Mbits",
+    "2.5 Mbits",
+    "1.5 Mbits"
+   ],
+   "answer": 3,
+   "solution": [
+    "128 KB = 2<sup>15</sup> blocks. Tag: 32 − 15 − 2 = 15 bits.",
+    "Each block: 32 + 15 + 1 (valid) = 48 bits.",
+    "2<sup>15</sup> × 48 = 1.5 Mbit."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "What is true for DELETE and TRUNCATE (as in Oracle)?",
+   "options": [
+    "After TRUNCATE, ROLLBACK is impossible, and COMMIT brings the data back",
+    "Lost data can easily be retrieved after both",
+    "After DELETE a ROLLBACK can bring the data back, after TRUNCATE it cannot",
+    "Lost data cannot be retrieved after either"
+   ],
+   "answer": 2,
+   "solution": [
+    "DELETE is a DML command and can be rolled back before COMMIT. TRUNCATE is DDL and commits at once."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "os",
+   "t": "fork-ipc",
+   "q": "What are remote procedure calls used for?",
+   "options": [
+    "Communication of two distant processes on the same system",
+    "Communication of two processes on the same system",
+    "Communication of two processes on separate systems",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "The program calls a procedure as if it were local, but it runs in a process on another computer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "When is a grammar called ambiguous?",
+   "options": [
+    "Two productions have the same left side",
+    "A derivation tree has more than one sentence",
+    "Some sentence has more than one derivation tree",
+    "The grammar has no brackets"
+   ],
+   "answer": 2,
+   "solution": [
+    "One sentence with two different derivation trees is enough."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C code print?<pre>char name[] = \"satellites\";\nint len = strlen(name);\nint size = sizeof(name);\nprintf(\"%d\", len * size);</pre>",
+   "options": [
+    "100",
+    "110",
+    "40",
+    "44"
+   ],
+   "answer": 1,
+   "solution": [
+    "strlen counts 10 letters, sizeof also counts the '\\0': 11.",
+    "10 × 11 = 110."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "cn",
+   "t": "tcp-udp",
+   "q": "What is the checksum field of the TCP header?",
+   "options": [
+    "The one's complement of the sum of header and data in bytes",
+    "The one's complement of the sum of header, data and pseudo header in 16-bit words",
+    "A field that TCP over IPv6 has dropped",
+    "A hash that is stronger than MD5 or SHA-1"
+   ],
+   "answer": 1,
+   "solution": [
+    "It covers the TCP header, the data and a pseudo header with the IP addresses, in 16-bit words."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "ga",
+   "t": "quantitative-aptitude",
+   "q": "If x + 2y = 30, what is (2y/5 + x/3) + (x/5 + 2y/3)?",
+   "options": [
+    "8",
+    "16",
+    "18",
+    "20"
+   ],
+   "answer": 1,
+   "solution": [
+    "Collect: (x + 2y)(1/3 + 1/5) = 30 × 8/15 = 16."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "os",
+   "t": "hardware-sync-tsl",
+   "q": "Which is a hardware mechanism for mutual exclusion?",
+   "options": [
+    "Semaphores",
+    "Test-and-set instruction",
+    "Both",
+    "None"
+   ],
+   "answer": 1,
+   "solution": [
+    "Test-and-set is one indivisible machine instruction. Semaphores are built on top of it by the OS."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "os",
+   "t": "round-robin",
+   "q": "Which scheduling algorithm is defined by a time quantum?",
+   "options": [
+    "Shortest job first",
+    "Round robin",
+    "Priority scheduling",
+    "Multilevel queue scheduling"
+   ],
+   "answer": 1,
+   "solution": [
+    "In round robin every process runs for at most one quantum and then goes to the end of the queue."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "os",
+   "t": "context-switch",
+   "q": "What is dispatch latency?",
+   "options": [
+    "The speed of moving a process from running to ready",
+    "The time of moving a process from running to ready while the CPU is idle",
+    "The time to stop one process and start running another",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "The time the dispatcher needs to stop one process and to start another."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "os",
+   "t": "deadlock-conditions-rag",
+   "q": "What helps to find out whether a deadlock exists?",
+   "options": [
+    "resource allocation graph",
+    "starvation graph",
+    "inversion graph",
+    "none of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "A cycle in the resource allocation graph shows a possible deadlock (a certain one, if every resource has one instance)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "How many frames does LRU need at least so that every page of this string faults only once?<pre>1 2 3 4 2 1 5 6 2 1 2 3 7 6 3 2 1 2 3 6</pre>",
+   "options": [
+    "7",
+    "4",
+    "6",
+    "5"
+   ],
+   "answer": 2,
+   "solution": [
+    "There are 7 different pages, so 7 faults are the minimum.",
+    "LRU gives 10 faults with 4 frames, 8 with 5 and 7 with 6."
+   ],
+   "check": "simulated; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "dbms",
+   "t": "hashing",
+   "q": "Linear hashing: bfr is the blocking factor, l the loading factor and N the number of file buckets. How many records r does the file have?",
+   "options": [
+    "r = l + bfr + N",
+    "r = l − bfr − N",
+    "r = l + bfr · N",
+    "r = l · bfr · N"
+   ],
+   "answer": 3,
+   "solution": [
+    "l = r/(bfr · N), so r = l · bfr · N."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "os",
+   "t": "contiguous-memory-allocation",
+   "q": "What is compaction?",
+   "options": [
+    "a technique for overcoming internal fragmentation",
+    "a paging technique",
+    "a technique for overcoming external fragmentation",
+    "a technique for compressing the data"
+   ],
+   "answer": 2,
+   "solution": [
+    "The processes are moved together, so the free holes become one large hole."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "os",
+   "t": "contiguous-memory-allocation",
+   "q": "How are the operating system and other processes protected from a running process?",
+   "options": [
+    "They run at different times",
+    "They have different logical addresses",
+    "The scheduler uses a protection algorithm",
+    "Every address of the CPU is checked against the relocation and limit registers"
+   ],
+   "answer": 3,
+   "solution": [
+    "The hardware compares every address with the relocation and limit registers and traps if it is outside."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "What are the non-terminals of this grammar?<pre>A → BC\nB → x  or  Bx\nC → B  or  D\nD → y  or  Ey\nE → z</pre>",
+   "options": [
+    "{A, B, C, D, E}",
+    "{B, C D, E}",
+    "{A, B, C, D, E, x, y, z}",
+    "{x, y, z}"
+   ],
+   "answer": 0,
+   "solution": [
+    "Everything that stands on a left side: A, B, C, D, E. The terminals are x, y, z."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "A = {x, y, z}, B = {u, v, w, x}, and the universe is {s, t, u, v, w, x, y, z}. What is (A ∪ B') ∩ (A ∩ B)?",
+   "options": [
+    "{u, v, w, x}",
+    "{ }",
+    "{u, v, w, x, y, z}",
+    "{u, v, w}",
+    "None of these"
+   ],
+   "answer": 4,
+   "solution": [
+    "A ∩ B = {x}, and x is in A. So the result is {x}, which is not among the options."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "algo",
+   "t": "recurrences-master-theorem",
+   "q": "Which statement about the master theorem is right?",
+   "options": [
+    "It assumes subproblems of unequal sizes",
+    "It can be used if the subproblems have equal size",
+    "It cannot be used for divide and conquer",
+    "It cannot be used for asymptotic analysis"
+   ],
+   "answer": 1,
+   "solution": [
+    "T(n) = aT(n/b) + f(n): all a subproblems have the same size n/b."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "os",
+   "t": "distributed-parallel",
+   "q": "What does Raymond's tree-based algorithm for distributed mutual exclusion guarantee?",
+   "options": [
+    "No starvation, but rare deadlocks",
+    "No deadlock, but starvation may occur",
+    "Neither deadlock nor starvation",
+    "Deadlock only for starved processes"
+   ],
+   "answer": 1,
+   "solution": [
+    "There is only one token, and requests follow the tree, so no deadlock.",
+    "A greedy node may keep serving its near neighbours, so a distant one can starve."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "ds",
+   "t": "tree-terminology",
+   "q": "About which part of all nodes of a complete K-ary tree of depth N are non-leaves?",
+   "options": [
+    "1/N",
+    "(N-1)/N",
+    "1/K",
+    "(K-1)/K"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every inner node has K children, so the leaves are about (K − 1)/K of all nodes and the inner nodes 1/K."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "dl",
+   "t": "circuits",
+   "q": "How many two-input NAND gates are needed at least for (A' + B')(C + D)?",
+   "options": [
+    "4",
+    "5",
+    "3",
+    "6"
+   ],
+   "answer": 0,
+   "solution": [
+    "G = (AB)' = A' + B' (1 gate).",
+    "G·C + G·D = ((GC)'(GD)')': 3 more gates. Total 4."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "How many tokens does this C code have?<pre>switch (inputvalue)\n{\n  case 1 : b = c * d; break;\n  default : b = b++; break;\n}</pre>",
+   "options": [
+    "27",
+    "29",
+    "26",
+    "24"
+   ],
+   "answer": 2,
+   "solution": [
+    "switch ( inputvalue ) { → 5.",
+    "case 1 : b = c * d ; break ; → 11.",
+    "default : b = b ++ ; break ; → 9.",
+    "} → 1. Total 26."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 63,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "In which pass does a two-pass assembler resolve subroutine calls, and in which does it enter labels in the symbol table?",
+   "options": [
+    "Both in the second pass",
+    "First pass; second pass",
+    "Second pass; first pass",
+    "Both in the first pass"
+   ],
+   "answer": 2,
+   "solution": [
+    "Pass 1 collects the labels with their addresses. Pass 2 fills in the addresses of the calls."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 64,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "An instruction tries to write an operand before an earlier instruction has written it. Which dependency is this?",
+   "options": [
+    "True dependency",
+    "Anti-dependency",
+    "Output dependency",
+    "Control hazard"
+   ],
+   "answer": 2,
+   "solution": [
+    "Write after write: output dependency. (True = read after write, anti = write after read.)"
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 66,
+   "s": "dbms",
+   "t": "sql-joins",
+   "q": "What does this query return?<pre>SELECT columns\nFROM TableA RIGHT OUTER JOIN TableB\n  ON A.columnName = B.columnName\nWHERE A.columnName IS NULL</pre>",
+   "options": [
+    "The rows of B that meet the join condition, and none of A",
+    "The rows of A that meet the join condition, and none of B",
+    "All rows of B that meet the condition",
+    "All rows of A that meet the condition",
+    "None of these"
+   ],
+   "answer": 4,
+   "solution": [
+    "The outer join keeps all rows of B. The WHERE clause leaves only those without a partner in A: rows of B that do NOT meet the condition."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 67,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Compared with Manchester encoding, what clock frequency does NRZ need for the same bits?",
+   "options": [
+    "Same clock frequency as Manchester encoding",
+    "Half the clock frequency as Manchester encoding",
+    "Twice the clock frequency as Manchester encoding",
+    "A clock frequency which depend on number of zeros and ones in the bit sequence"
+   ],
+   "answer": 1,
+   "solution": [
+    "Manchester changes the level up to twice per bit, NRZ at most once."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 68,
+   "s": "cn",
+   "t": "tcp-udp",
+   "q": "What is the persist timer of TCP for?",
+   "options": [
+    "Detecting a crash of the other side",
+    "Starting retransmissions",
+    "Avoiding a deadlock",
+    "Ending the FIN_WAIT_1 state"
+   ],
+   "answer": 2,
+   "solution": [
+    "The receiver closed its window, and the message that opens it again got lost. Both sides would wait forever; the persist timer makes the sender ask again."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 69,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "A big-endian machine stores two 2-byte integers: address 101: 12, 102: 34, 103: 56, 104: 78 (hexadecimal bytes). How does a little-endian machine store the same two integers?",
+   "options": [
+    "101: 78, 102: 34, 103: 56, 104: 12",
+    "101: 78, 102: 56, 103: 34, 104: 12",
+    "101: 34, 102: 12, 103: 78, 104: 56",
+    "101: 34, 102: 78, 103: 12, 104: 56"
+   ],
+   "answer": 2,
+   "solution": [
+    "The integers are 1234H and 5678H. Little-endian puts the low byte first: 34, 12 and 78, 56."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 70,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "A non-pipelined CPU has the register instructions ADD (1 cycle) and MUL (2 cycles). X, Y, Z are in registers that must not change. How many cycles does XY + XYZ + YZ need at least?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 1,
+   "solution": [
+    "t1 = X·Y (2), t2 = t1 + Y (1), t3 = t2·Z = XYZ + YZ (2), t4 = t1 + t3 (1).",
+    "Total 6."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 73,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "Which strings does the grammar S → aSa, S → bSb, S → a, S → b generate?",
+   "options": [
+    "Strings that begin and end with the same symbol",
+    "All odd and even length palindromes",
+    "All odd length palindromes",
+    "All even length palindromes"
+   ],
+   "answer": 2,
+   "solution": [
+    "The same letter is added on both sides, and the middle is one letter: palindromes of odd length."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 74,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "Which is the simplest class of languages that can check an IPv4 address in dotted decimal form (each number from 0 to 255)?",
+   "options": [
+    "Regular languages",
+    "Context-free languages",
+    "Context-sensitive languages",
+    "Recursively enumerable languages"
+   ],
+   "answer": 0,
+   "solution": [
+    "There are only finitely many such strings, so a regular expression is enough."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 75,
+   "s": "toc",
+   "t": "dfa-design",
+   "q": "How many states does the minimal DFA have for binary strings that do NOT end with 101?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "Remember the longest matching end: nothing, 1, 10, 101. All states except the last one are final: 4 states."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 76,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "In which technique does the compiler itself reorder the instructions of a loop, like out-of-order execution?",
+   "options": [
+    "loop unrolling",
+    "dead code elimination",
+    "strength reduction",
+    "software pipelining"
+   ],
+   "answer": 3,
+   "solution": [
+    "Software pipelining mixes instructions of different loop rounds, so that the processor need not wait."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 77,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which instructions are typical for a stack computer?",
+   "options": [
+    "Instructions with indirect addressing",
+    "Instructions with direct addressing",
+    "Zero-address instructions",
+    "Instructions with index addressing"
+   ],
+   "answer": 2,
+   "solution": [
+    "ADD has no address: it takes the two top elements and pushes the result."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 79,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "What is a technique for building cross compilers called?",
+   "options": [
+    "Beta cross",
+    "Canadian cross",
+    "Mexican cross",
+    "X-cross"
+   ],
+   "answer": 1,
+   "solution": [
+    "Canadian Cross: the compiler is built on machine A, runs on B and makes code for C."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

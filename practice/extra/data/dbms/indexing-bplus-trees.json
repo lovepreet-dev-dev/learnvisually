@@ -226,5 +226,105 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:net-2015-12-p2 Q37"
+},
+{
+"id": "isro-2018-12",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "dbms",
+"topic": "indexing-bplus-trees",
+"marks": 1,
+"neg": 0.3333,
+"q": "A file has 1 million records and a B+ tree index of order 100. How many nodes must be read at most?",
+"type": "MCQ",
+"options": [
+"5",
+"4",
+"3",
+"10"
+],
+"answer": 1,
+"solution": [
+"At worst the nodes are half full: 50 children. log<sub>50</sub> 1,000,000 ≈ 3.5, so 4 levels."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q12"
+},
+{
+"id": "isro-2018-14",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "dbms",
+"topic": "indexing-bplus-trees",
+"marks": 1,
+"neg": 0.3333,
+"q": "Which index is always dense?",
+"type": "MCQ",
+"options": [
+"Primary index",
+"Clustered index",
+"Secondary index",
+"Sparse index"
+],
+"answer": 2,
+"solution": [
+"The file is not sorted by the field of a secondary index, so every record needs an index entry."
+],
+"verified": "solved here; the fourth option repeated the third and was changed; agrees with the key",
+"src": "paper:isro-2018 Q14"
+},
+{
+"id": "isro-2017-12-12",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS December 2017",
+"year": 2017,
+"subject": "dbms",
+"topic": "indexing-bplus-trees",
+"marks": 1,
+"neg": 0.3333,
+"q": "rating has values from 1 to 5 and gender has two values. Which index is best for \"How many male customers have rating 5?\"",
+"type": "MCQ",
+"options": [
+"Linear hashing",
+"Extendible hashing",
+"B+ tree",
+"Bitmap index"
+],
+"answer": 3,
+"solution": [
+"With few different values, a bitmap index is ideal: AND two bit strings and count the ones."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-12 Q12"
+},
+{
+"id": "isro-2017-12-16",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS December 2017",
+"year": 2017,
+"subject": "dbms",
+"topic": "indexing-bplus-trees",
+"marks": 1,
+"neg": 0.3333,
+"q": "Which index on eno allows this query to be answered from the index alone?<pre>SELECT E.eno, COUNT(*) FROM Employees E GROUP BY E.eno</pre>",
+"type": "MCQ",
+"options": [
+"Only a clustered hash index",
+"Only a clustered B+ tree",
+"A hash or B+ tree index, clustered or not",
+"Only a clustered index of either kind"
+],
+"answer": 2,
+"solution": [
+"Every dense index contains all eno values, so counting entries is enough. Kind and clustering do not matter."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-12 Q16"
 }
 ]

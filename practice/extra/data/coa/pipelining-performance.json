@@ -248,5 +248,158 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2017-11-p2 Q50"
+},
+{
+"id": "isro-2020-6",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "coa",
+"topic": "pipelining-performance",
+"marks": 1,
+"neg": 0.3333,
+"q": "A 5-stage pipeline has a clock cycle of 20 ns. 100 instructions run, and after every five cycles a bubble is needed because of a data hazard. What is the speed-up over the non-pipelined machine, roughly?",
+"type": "MCQ",
+"options": [
+"5",
+"4.03",
+"4.81",
+"4.17"
+],
+"answer": 1,
+"solution": [
+"Without pipeline: 100 × 5 = 500 cycles.",
+"With pipeline: 5 + 99 = 104 cycles and about 20 bubbles = 124.",
+"500/124 = 4.03."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2020 Q6"
+},
+{
+"id": "isro-2020-64",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "coa",
+"topic": "pipelining-performance",
+"marks": 1,
+"neg": 0.3333,
+"q": "An instruction tries to write an operand before an earlier instruction has written it. Which dependency is this?",
+"type": "MCQ",
+"options": [
+"True dependency",
+"Anti-dependency",
+"Output dependency",
+"Control hazard"
+],
+"answer": 2,
+"solution": [
+"Write after write: output dependency. (True = read after write, anti = write after read.)"
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2020 Q64"
+},
+{
+"id": "isro-2020-70",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "coa",
+"topic": "pipelining-performance",
+"marks": 1,
+"neg": 0.3333,
+"q": "A non-pipelined CPU has the register instructions ADD (1 cycle) and MUL (2 cycles). X, Y, Z are in registers that must not change. How many cycles does XY + XYZ + YZ need at least?",
+"type": "MCQ",
+"options": [
+"5",
+"6",
+"7",
+"8"
+],
+"answer": 1,
+"solution": [
+"t1 = X·Y (2), t2 = t1 + Y (1), t3 = t2·Z = XYZ + YZ (2), t4 = t1 + t3 (1).",
+"Total 6."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2020 Q70"
+},
+{
+"id": "isro-2020-76",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2020",
+"year": 2020,
+"subject": "coa",
+"topic": "pipelining-performance",
+"marks": 1,
+"neg": 0.3333,
+"q": "In which technique does the compiler itself reorder the instructions of a loop, like out-of-order execution?",
+"type": "MCQ",
+"options": [
+"loop unrolling",
+"dead code elimination",
+"strength reduction",
+"software pipelining"
+],
+"answer": 3,
+"solution": [
+"Software pipelining mixes instructions of different loop rounds, so that the processor need not wait."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2020 Q76"
+},
+{
+"id": "isro-2018-42",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "coa",
+"topic": "pipelining-performance",
+"marks": 1,
+"neg": 0.3333,
+"q": "A data-driven machine runs an instruction as soon as its data exist. A, B are given and G is wanted. Which order is valid?<pre>(A) F = E * 0.5\n(B) E = A + B\n(C) D = B + 0.5\n(D) G = E + F\n(E) C = A + 10.5</pre>",
+"type": "MCQ",
+"options": [
+"B, C, D, A, E",
+"C, B, E, A, D",
+"A, B, C, D, E",
+"E, D, C, B, A"
+],
+"answer": 1,
+"solution": [
+"F needs E, and G needs E and F: B before A before D. C and E can stand anywhere. Only C, B, E, A, D keeps this."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q42"
+},
+{
+"id": "isro-2018-52",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2018",
+"year": 2018,
+"subject": "coa",
+"topic": "pipelining-performance",
+"marks": 1,
+"neg": 0.3333,
+"q": "A program takes 100 s on one processor. 40 % of it is sequential. What are the best possible times with 2 and with 4 processors?",
+"type": "MCQ",
+"options": [
+"20 s and 10 s",
+"30 s and 15 s",
+"50 s and 25 s",
+"70 s and 55 s"
+],
+"answer": 3,
+"solution": [
+"40 + 60/2 = 70 s and 40 + 60/4 = 55 s."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2018 Q52"
 }
 ]
