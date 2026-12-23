@@ -2638,6 +2638,45 @@
    ],
    "src": "gfg:gate-cs-2006-gq",
    "verified": "traced by hand (call by reference with a temporary for the expression argument); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "set": 2,
+   "marks": 2,
+   "q": "<pre>double f(double x) {\n    if (abs(x*x - 3) &lt; 0.01) return x;\n    else return f(x/2 + 1.5/x);\n}</pre>Give a value q (2 decimal places) for which f(q) returns q.",
+   "nat": [
+    1.72,
+    1.74
+   ],
+   "solution": [
+    "f returns its argument unchanged only if |x² − 3| &lt; 0.01, i.e. x is within about 0.003 of √3 ≈ 1.732.",
+    "q = 1.73: 1.73² = 2.9929, |2.9929 − 3| = 0.0071 &lt; 0.01, so f(1.73) = 1.73. (The recursion x/2 + 1.5/x is Newton's method for √3.) Official range 1.72–1.74."
+   ],
+   "src": "official:IITM GATE QPs 2014_CS.pdf Set 2 CS Q.40 (key 2014Key_CS_02)",
+   "verified": "solved here (script /private/tmp/pyq26/chk2.py where numeric) and compared with the official answer key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "set": 3,
+   "marks": 1,
+   "q": "A is an n × n matrix.<pre>C = 100;\nfor i = 1 to n do\n  for j = 1 to n do {\n    Temp = A[i][j] + C;\n    A[i][j] = A[j][i];\n    A[j][i] = Temp - C;\n  }\nfor i = 1 to n do\n  for j = 1 to n do output(A[i][j]);</pre>What is printed?",
+   "options": [
+    "The matrix A itself",
+    "The transpose of A",
+    "A with 100 added above the diagonal and subtracted below it",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "The body swaps A[i][j] and A[j][i] (adding and removing C changes nothing).",
+    "Both loops run over all (i, j), so each off-diagonal pair is swapped twice — once at (i, j) and again at (j, i) — and ends where it started. Diagonal entries swap with themselves. Output: A itself (checked by simulation)."
+   ],
+   "src": "official:IITM GATE QPs 2014_CS.pdf Set 3 CS Q.10 (key 2014Key_CS_03)",
+   "verified": "solved here (script /private/tmp/pyq26/chk2.py where numeric) and compared with the official answer key"
   }
  ]
 }

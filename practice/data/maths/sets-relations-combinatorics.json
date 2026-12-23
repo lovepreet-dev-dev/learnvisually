@@ -225,6 +225,33 @@
 "verified": "counted / checked by enumeration in python or by a short proof; compared with the GATE key"
 },
 {
+"id": "gatecs-2023-15d66742",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "maths",
+"topic": "sets-relations-combinatorics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "U = {1, 2, …, n} with n &gt; 1000, and k &lt; n. A and B are disjoint subsets of U with |A| = |B| = k. A permutation of U <i>separates</i> A from B if all of A comes before all of B, or all of B comes before all of A. How many permutations of U separate A from B?",
+"options": [
+"C(n, 2k) · n!",
+"C(n, 2k) · (n − 2k)!",
+"C(n, 2k) · (n − 2k)! · (k!)²",
+"2 · C(n, 2k) · (n − 2k)! · (k!)²"
+],
+"answer": 3,
+"solution": [
+"Choose the 2k positions used by A ∪ B: C(n, 2k). Fill the other n − 2k positions with the rest: (n − 2k)!.",
+"In the chosen positions, the first k go to one set and the last k to the other — 2 choices of which set is first — and each set can be ordered in k! ways: 2 · (k!)².",
+"Total 2 · C(n, 2k) · (n − 2k)! · (k!)². Brute force for n = 6, k = 2 gives 240, matching the formula."
+],
+"src": "official:IITM GATE QPs 2023_CS.pdf CS Q.48 (key gate-2023-Answer-Key)",
+"verified": "solved here (script /private/tmp/pyq26/chk2.py where numeric) and compared with the official answer key"
+},
+{
 "id": "gatecs-2022-10384",
 "exam": "GATE CS",
 "label": "GATE CS 2022",

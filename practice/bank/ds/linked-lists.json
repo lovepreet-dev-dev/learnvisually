@@ -179,6 +179,28 @@
    ],
    "src": "gfg:gate-cs-1998",
    "verified": "reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "set": 2,
+   "marks": 1,
+   "q": "N items are kept in a sorted doubly linked list. Delete and decrease-key are given a pointer to the record. In order, the algorithm performs Θ(N) deletes, O(log N) inserts, O(log N) finds and Θ(N) decrease-keys. What is the total time?",
+   "options": [
+    "O(log² N)",
+    "O(N)",
+    "O(N²)",
+    "Θ(N² log N)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Delete with a pointer: O(1) each → Θ(N) total. Insert and find need a linear scan: O(N) each → O(N log N) for O(log N) of them.",
+    "Decrease-key must move the node to keep the list sorted: O(N) each → Θ(N) of them cost O(N²).",
+    "Total O(N²) (official key C)."
+   ],
+   "src": "official:IITM GATE QPs 2016_CS.pdf Set 2 CS Q.15 (key 2016CS-2_AnsKey)",
+   "verified": "solved here (script /private/tmp/pyq26/chk2.py where numeric) and compared with the official answer key"
   }
  ]
 }
