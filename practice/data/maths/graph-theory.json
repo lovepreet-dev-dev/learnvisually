@@ -55,6 +55,33 @@
 ]
 },
 {
+"id": "gatecs-2024-s2-13978",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 2",
+"year": 2024,
+"set": 2,
+"subject": "maths",
+"topic": "graph-theory",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "The chromatic number is the least number of colours in a proper colouring. A graph has 8 vertices v1 … v8 placed around an octagon, with 16 edges: the 8 sides v1v2, v2v3, …, v8v1, and the chords v1v6, v2v5, v3v8, v4v7, v1v4, v2v7, v3v6, v5v8. What is its chromatic number?",
+"options": [
+"3",
+"4",
+"2",
+"1"
+],
+"answer": 2,
+"solution": [
+"Colour v1, v3, v5, v7 red and v2, v4, v6, v8 blue.",
+"Every side joins neighbours of different parity, and every chord (1–6, 2–5, 3–8, 4–7, 1–4, 2–7, 3–6, 5–8) joins an odd to an even vertex, so the graph is bipartite: 2 colours suffice, and 1 is not enough because there are edges."
+],
+"src": "gfg:gate-cse-2024-set-2",
+"qno": 9,
+"verified": "figure viewed and redrawn as an edge list; bipartiteness checked in python; compared with the GATE key"
+},
+{
 "id": "gatecs-2023-12063",
 "exam": "GATE CS",
 "label": "GATE CS 2023",
@@ -187,6 +214,33 @@
 "src": "gfg:gate-cs-2021-set-1-2",
 "qno": 26,
 "verified": "argued with standard theorems (handshake, Euler's formula, Lagrange) and brute force in python where possible; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-6359",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "maths",
+"topic": "graph-theory",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "G = (V, E) is a connected undirected unweighted graph; diam(G) = the largest shortest-path distance between two vertices. M is its adjacency matrix. G<sub>2</sub> has the same vertices and adjacency matrix N, where N<sub>ij</sub> = 1 if M<sub>ij</sub> &gt; 0 or P<sub>ij</sub> &gt; 0 with P = M<sup>2</sup>, else 0. Which statement is true?",
+"options": [
+"diam(G<sub>2</sub>) ≤ ⌈diam(G)/2⌉",
+"⌈diam(G)/2⌉ &lt; diam(G<sub>2</sub>) &lt; diam(G)",
+"diam(G<sub>2</sub>) = diam(G)",
+"diam(G) &lt; diam(G<sub>2</sub>) ≤ 2 diam(G)"
+],
+"answer": 0,
+"solution": [
+"G<sub>2</sub> joins every pair at distance 1 or 2 in G (the square of G).",
+"A shortest path of length d in G can be walked two steps at a time in G<sub>2</sub>, taking ⌈d/2⌉ edges, so diam(G<sub>2</sub>) ≤ ⌈diam(G)/2⌉."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 46,
+"verified": "checked on 300 random connected graphs in python; compared with the GATE key"
 },
 {
 "id": "gatecs-2019-9221",

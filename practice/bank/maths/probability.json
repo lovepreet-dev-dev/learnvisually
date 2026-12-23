@@ -1336,6 +1336,137 @@
     "4/52 × 4/51"
    ],
    "answer": 2
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "pool": "8614",
+   "q": "For a discrete random variable X on {0, …, N} with P(X = j) = p<sub>j</sub>, define g<sub>X</sub>(z) = Σ p<sub>j</sub> z<sup>j</sup>. A random variable Y has g<sub>Y</sub>(z) = (1 − β + βz)<sup>N</sup> for some β ∈ [0, 1]. What is E[Y]?",
+   "options": [
+    "Nβ(1 − β)",
+    "Nβ",
+    "N(1 − β)",
+    "not expressible in terms of N and β"
+   ],
+   "answer": 1,
+   "solution": [
+    "(1 − β + βz)<sup>N</sup> is the generating function of a binomial(N, β) variable.",
+    "E[Y] = g′<sub>Y</sub>(1) = Nβ(1 − β + β)<sup>N−1</sup> = Nβ."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "pool": "5328",
+   "q": "Temperatures in Guwahati (G) and Delhi (D) are high (H), medium (M) or low (L). Conditional probabilities of Delhi's temperature given Guwahati's:<table><tr><td></td><td>H<sub>D</sub></td><td>M<sub>D</sub></td><td>L<sub>D</sub></td></tr><tr><td>H<sub>G</sub></td><td>0.40</td><td>0.48</td><td>0.12</td></tr><tr><td>M<sub>G</sub></td><td>0.10</td><td>0.65</td><td>0.25</td></tr><tr><td>L<sub>G</sub></td><td>0.01</td><td>0.50</td><td>0.49</td></tr></table>P(H<sub>G</sub>) = 0.2, P(M<sub>G</sub>) = 0.5, P(L<sub>G</sub>) = 0.3. What is P(H<sub>G</sub> | H<sub>D</sub>), to two decimal places?",
+   "nat": [
+    0.6,
+    0.61
+   ],
+   "solution": [
+    "P(H<sub>D</sub>) = 0.40 × 0.2 + 0.10 × 0.5 + 0.01 × 0.3 = 0.133.",
+    "P(H<sub>G</sub> | H<sub>D</sub>) = 0.08 / 0.133 ≈ 0.60."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "figure viewed and redrawn as text; checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "pool": "5348",
+   "q": "S1: there exist random variables X and Y with (E[(X − E[X])(Y − E[Y])])<sup>2</sup> &gt; Var[X] · Var[Y].<br>S2: for all random variables X and Y, Cov[X, Y] = E[ |X − E[X]| · |Y − E[Y]| ].<br>Which is correct?",
+   "options": [
+    "Both S1 and S2 are true",
+    "S1 is true, S2 is false",
+    "S1 is false, S2 is true",
+    "Both S1 and S2 are false"
+   ],
+   "answer": 3,
+   "solution": [
+    "By Cauchy–Schwarz, Cov(X, Y)<sup>2</sup> ≤ Var(X) Var(Y) always, so S1 is false.",
+    "Cov can be negative but the right side of S2 never is (take Y = −X), so S2 is false."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "reasoned (Cauchy–Schwarz, counter-example); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "pool": "5349",
+   "q": "A sender transmits H with probability 0.1 and L with probability 0.9. When H is sent, H is received with probability 0.3 (L with 0.7); when L is sent, H is received with probability 0.8. If H is received, what is the probability that H was sent (to two decimal places)?",
+   "nat": [
+    0.04,
+    0.04
+   ],
+   "solution": [
+    "P(receive H) = 0.1 × 0.3 + 0.9 × 0.8 = 0.03 + 0.72 = 0.75.",
+    "P(sent H | received H) = 0.03 / 0.75 = 0.04."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "figure viewed and redrawn as text; checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "pool": "5353",
+   "q": "A bag has r red and b black balls. Each trial draws a ball at random, notes its colour, and puts it back together with one more ball of the same colour. Four trials are made. What is the probability that the fourth draw is red?",
+   "options": [
+    "r / (r + b)",
+    "r / (r + b + 3)",
+    "(r + 3) / (r + b + 3)",
+    "(r/(r+b)) · ((r+1)/(r+b+1)) · ((r+2)/(r+b+2)) · ((r+3)/(r+b+3))"
+   ],
+   "answer": 0,
+   "solution": [
+    "This is Pólya's urn: by symmetry every draw has the same chance of being red as the first.",
+    "For the second draw: (r/(r+b))((r+1)/(r+b+1)) + (b/(r+b))(r/(r+b+1)) = r/(r+b), and the same argument repeats. So the answer is r/(r + b)."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "exact fractions over all draw sequences in python (r = 2, b = 3); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "pool": "5352",
+   "q": "A student chooses the order of two questions. If the first is wrong she gets 0; if the first is right and the second wrong she gets only the first's marks; if both are right she gets both.<table><tr><td><b>Question</b></td><td><b>P(correct)</b></td><td><b>Marks</b></td></tr><tr><td>QuesA</td><td>0.8</td><td>10</td></tr><tr><td>QuesB</td><td>0.5</td><td>20</td></tr></table>To maximise expected marks (questions independent), which order should she take, and what is the expected score?",
+   "options": [
+    "QuesA first, then QuesB; 14",
+    "QuesB first, then QuesA; 14",
+    "QuesB first, then QuesA; 22",
+    "QuesA first, then QuesB; 16"
+   ],
+   "answer": 3,
+   "solution": [
+    "A first: 0.8 × 10 + 0.8 × 0.5 × 20 = 8 + 8 = 16.",
+    "B first: 0.5 × 20 + 0.5 × 0.8 × 10 = 10 + 4 = 14. So A first, 16."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "figure viewed and redrawn as text; checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "pool": "144505",
+   "q": "A density is P(x) = Cx<sup>2</sup> for 1 ≤ x ≤ 4 and 0 elsewhere. What is P(2 ≤ x ≤ 3), to three decimal places?",
+   "nat": [
+    0.301,
+    0.303
+   ],
+   "solution": [
+    "∫<sub>1</sub><sup>4</sup> Cx<sup>2</sup> dx = C × 63/3 = 21C = 1 → C = 1/21.",
+    "P(2 ≤ x ≤ 3) = (27 − 8)/63 = 19/63 ≈ 0.302."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
   }
  ]
 }

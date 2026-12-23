@@ -1363,6 +1363,101 @@
     "Aᶜ ∩ Bᶜ"
    ],
    "answer": 0
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "pool": "5410",
+   "q": "A function f from the positive integers to the positive integers satisfies<pre>f(n) = f(n/2)   if n is even\nf(n) = f(n + 5)   if n is odd</pre>Let R = { i | f(j) = i for some j } be the set of values f takes. What is the largest possible size of R?",
+   "nat": [
+    2,
+    2
+   ],
+   "solution": [
+    "Odd n jumps to n + 5 (even), and halving brings it down again: 1 → 6 → 3 → 8 → 4 → 2 → 1 and 7 → 12 → 6, so every number not divisible by 5 lands in the class of 1.",
+    "Multiples of 5 stay among multiples of 5 (5 → 10 → 5, 15 → 20 → 10 …), forming a second class.",
+    "So f can take at most 2 different values."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "classes found by union-find over 1 … 2000 in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 1",
+   "year": 2016,
+   "pool": "7924",
+   "q": "Let a<sub>n</sub> be the number of n-bit strings with no two consecutive 1s. Which recurrence holds?",
+   "options": [
+    "a<sub>n</sub> = a<sub>n−1</sub> + 2a<sub>n−2</sub>",
+    "a<sub>n</sub> = a<sub>n−1</sub> + a<sub>n−2</sub>",
+    "a<sub>n</sub> = 2a<sub>n−1</sub> + a<sub>n−2</sub>",
+    "a<sub>n</sub> = 2a<sub>n−1</sub> + 2a<sub>n−2</sub>"
+   ],
+   "answer": 1,
+   "solution": [
+    "A valid string ends in 0 (any valid string of length n − 1 before it) or in 01 (any valid string of length n − 2 before it).",
+    "So a<sub>n</sub> = a<sub>n−1</sub> + a<sub>n−2</sub> (2, 3, 5, 8, …)."
+   ],
+   "src": "gfg:gate-cs-2016-set-1-gq",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "pool": "8590",
+   "q": "X = {a, b, c, d, e} with the partial order R = {(a,a), (a,b), (a,c), (a,d), (a,e), (b,b), (b,c), (b,e), (c,c), (c,e), (d,d), (d,e), (e,e)}. Its Hasse diagram: a at the bottom, a – b – c – e on one side, a – d – e on the other. What is the least number of ordered pairs that must be added to R to make (X, R) a lattice?",
+   "nat": [
+    0,
+    0
+   ],
+   "solution": [
+    "Every pair already has a least upper bound and a greatest lower bound: e.g. b ∨ d = e, c ∧ d = a, b ∧ c = b.",
+    "So (X, R) is already a lattice: 0 pairs are needed."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "lub/glb of every pair checked in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "pool": "8607",
+   "q": "The ordinary generating function of {a<sub>n</sub>} is (1 + z) / (1 − z)<sup>3</sup>. What is a<sub>3</sub> − a<sub>0</sub>?",
+   "options": [
+    "8",
+    "10",
+    "15",
+    "20"
+   ],
+   "answer": 2,
+   "solution": [
+    "1/(1 − z)<sup>3</sup> = Σ C(n+2, 2) z<sup>n</sup>, so a<sub>n</sub> = C(n+2, 2) + C(n+1, 2) = (n + 1)<sup>2</sup>.",
+    "a<sub>3</sub> − a<sub>0</sub> = 16 − 1 = 15."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2018",
+   "year": 2018,
+   "pool": "6373",
+   "q": "Which closed form is the generating function of a<sub>n</sub> = 2n + 3 (n = 0, 1, 2, …)?",
+   "options": [
+    "3 / (1 − x)<sup>2</sup>",
+    "3x / (1 − x)<sup>2</sup>",
+    "(2 − x) / (1 − x)<sup>2</sup>",
+    "(3 − x) / (1 − x)<sup>2</sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "Σ n x<sup>n</sup> = x/(1 − x)<sup>2</sup> and Σ x<sup>n</sup> = 1/(1 − x).",
+    "G(x) = 2x/(1 − x)<sup>2</sup> + 3/(1 − x) = (2x + 3 − 3x)/(1 − x)<sup>2</sup> = (3 − x)/(1 − x)<sup>2</sup>."
+   ],
+   "src": "gfg:gate-cs-2018",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
   }
  ]
 }

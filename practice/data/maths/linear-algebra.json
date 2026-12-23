@@ -155,6 +155,33 @@
 "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
 },
 {
+"id": "gatecs-2025-s2-144435",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A = [1 2; 2 −1]. Which one is A<sup>8</sup>?",
+"options": [
+"[25 0; 0 25]",
+"[125 0; 0 125]",
+"[625 0; 0 625]",
+"[3125 0; 0 3125]"
+],
+"answer": 2,
+"solution": [
+"A<sup>2</sup> = [1+4, 2−2; 2−2, 4+1] = 5I.",
+"A<sup>8</sup> = (5I)<sup>4</sup> = 625I."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 11,
+"verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+},
+{
 "id": "gatecs-2025-s2-144465",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 2",
@@ -179,6 +206,62 @@
 "src": "gfg:gate-cs-2025-set-2",
 "qno": 14,
 "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+},
+{
+"id": "gatecs-2025-s2-144563",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 2",
+"year": 2025,
+"set": 2,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "PX = Q with P a 3 × 3 real matrix and Q a 3 × 1 vector. P has an LU decomposition P = LU, where L is unit lower triangular (1s on the diagonal, entries l<sub>21</sub>, l<sub>31</sub>, l<sub>32</sub>) and U is upper triangular (u<sub>11</sub> … u<sub>33</sub>). Which statements are true?",
+"options": [
+"PX = Q can be solved by first solving LY = Q and then UX = Y",
+"If P is invertible, both L and U are invertible",
+"If P is singular, at least one diagonal entry of U is 0",
+"If P is symmetric, both L and U are symmetric"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"LUX = Q: put Y = UX, solve LY = Q (forward), then UX = Y (back) — true.",
+"det P = det L · det U = u<sub>11</sub>u<sub>22</sub>u<sub>33</sub> (det L = 1): P invertible ⇔ U invertible, and L is always invertible; P singular ⇒ some u<sub>ii</sub> = 0 — both true.",
+"Triangular matrices are symmetric only if diagonal, so a symmetric P does not make L and U symmetric — false."
+],
+"src": "gfg:gate-cs-2025-set-2",
+"qno": 44,
+"verified": "reasoned; compared with the GATE key"
+},
+{
+"id": "gatecs-2024-s1-13850",
+"exam": "GATE CS",
+"label": "GATE CS 2024 Set 1",
+"year": 2024,
+"set": 1,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "NAT",
+"marks": null,
+"negative": 0,
+"q": "What is the product of all eigenvalues of<pre>[   1    2    3 ]\n[   4    5    6 ]\n[   7    8    9 ]</pre>?",
+"nat": [
+0,
+0
+],
+"solution": [
+"The product of the eigenvalues is the determinant.",
+"Row 3 − row 2 = row 2 − row 1, so the rows are dependent and det = 0."
+],
+"src": "gfg:gate-cse-2024-2",
+"qno": 1,
+"verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
 },
 {
 "id": "gatecs-2024-s1-13875",
@@ -265,6 +348,60 @@
 "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
 },
 {
+"id": "gatecs-2023-12028",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A and B are<pre>[   1    2    3    4 ]\n[   4    1    2    3 ]\n[   3    4    1    2 ]\n[   2    3    4    1 ]</pre>and<pre>[   3    4    1    2 ]\n[   4    1    2    3 ]\n[   1    2    3    4 ]\n[   2    3    4    1 ]</pre>(A first). Which is TRUE?",
+"options": [
+"det(A) = det(B)",
+"det(B) = −det(A)",
+"det(A) = 0",
+"det(AB) = det(A) + det(B)"
+],
+"answer": 1,
+"solution": [
+"B is A with rows 1 and 3 swapped, and one row swap changes the sign: det(B) = −det(A).",
+"det(A) = −160 ≠ 0, which rules out the other choices."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 18,
+"verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+},
+{
+"id": "gatecs-2023-12039",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A is the adjacency matrix of the graph on {1, 2, 3, 4, 5} with edges 1–2, 2–3, 2–4, 3–5, 4–5 and a self-loop at 3 and at 4. If λ<sub>1</sub>, …, λ<sub>5</sub> are its eigenvalues (not necessarily distinct), what is λ<sub>1</sub> + … + λ<sub>5</sub>?",
+"options": [
+"1",
+"2",
+"3",
+"5"
+],
+"answer": 1,
+"solution": [
+"The sum of the eigenvalues equals the trace.",
+"Only the self-loops put 1s on the diagonal (vertices 3 and 4), so the trace is 2."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 29,
+"verified": "figure viewed and redrawn as text; checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+},
+{
 "id": "gatecs-2022-10397",
 "exam": "GATE CS",
 "label": "GATE CS 2022",
@@ -290,6 +427,37 @@
 "src": "gfg:gate-cs-2022-23",
 "qno": 45,
 "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+},
+{
+"id": "gatecs-2022-10405",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "MSQ",
+"marks": 2,
+"negative": 0,
+"q": "Which of these vectors are eigenvectors of<pre>[  -9   -6   -2   -4 ]\n[  -8   -6   -3   -1 ]\n[  20   15    8    5 ]\n[  32   21    7   12 ]</pre>?",
+"options": [
+"(−1, 1, 0, 1)<sup>T</sup>",
+"(1, 0, −1, 0)<sup>T</sup>",
+"(−1, 0, 2, 2)<sup>T</sup>",
+"(0, 1, −3, 0)<sup>T</sup>"
+],
+"answer": [
+0,
+2,
+3
+],
+"solution": [
+"Multiply each: A(−1,1,0,1) = (−1,1,0,1) (λ = 1); A(−1,0,2,2) = (−3,0,6,6) (λ = 3); A(0,1,−3,0) = (0,3,−9,0) (λ = 3).",
+"A(1,0,−1,0) = (−7,−5,12,25), not a multiple — not an eigenvector."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 53,
+"verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
 },
 {
 "id": "gatecs-2021-s1-5551",
@@ -336,6 +504,33 @@
 "src": "gfg:gate-cs-2021-set-2-2",
 "qno": 34,
 "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s2-5553",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 2",
+"year": 2021,
+"set": 2,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "For real n-vectors define s(P, Q) = Σ<sub>i=1</sub><sup>n</sup> P[i] · Q[i]. L is a set of non-zero 10-dimensional real vectors with s(P, Q) = 0 for every pair of distinct P, Q in L. What is the largest possible size of L?",
+"options": [
+"9",
+"10",
+"11",
+"100"
+],
+"answer": 1,
+"solution": [
+"s is the dot product, so the vectors of L are pairwise orthogonal and non-zero, hence linearly independent.",
+"At most 10 independent vectors fit in 10 dimensions, and the 10 unit vectors reach it."
+],
+"src": "gfg:gate-cs-2021-set-2-2",
+"qno": 47,
+"verified": "reasoned; compared with the GATE key"
 },
 {
 "id": "gatecs-2020-5550",
@@ -389,6 +584,53 @@
 "src": "gfg:gate-cs-2019",
 "qno": 16,
 "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+},
+{
+"id": "gatecs-2019-9253",
+"exam": "GATE CS",
+"label": "GATE CS 2019",
+"year": 2019,
+"set": null,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "Matrix R:<pre>[   1    2    4    8 ]\n[   1    3    9   27 ]\n[   1    4   16   64 ]\n[   1    5   25  125 ]</pre>What is the absolute value of the product of its eigenvalues?",
+"nat": [
+12,
+12
+],
+"solution": [
+"The product of the eigenvalues is det(R). R is a Vandermonde matrix in 2, 3, 4, 5.",
+"det = (3−2)(4−2)(5−2)(4−3)(5−3)(5−4) = 1·2·3·1·2·1 = 12."
+],
+"src": "gfg:gate-cs-2019",
+"qno": 53,
+"verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
+},
+{
+"id": "gatecs-2018-5482",
+"exam": "GATE CS",
+"label": "GATE CS 2018",
+"year": 2018,
+"set": null,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "A = u v<sup>T</sup> with u = (1, 2)<sup>T</sup> and v = (1, 1)<sup>T</sup>. What is the largest eigenvalue of A?",
+"nat": [
+3,
+3
+],
+"solution": [
+"A = [1 1; 2 2] has rank 1, so one eigenvalue is 0 and the other equals the trace (= v<sup>T</sup>u) = 1 + 2 = 3."
+],
+"src": "gfg:gate-cs-2018",
+"qno": 13,
+"verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
 },
 {
 "id": "gatecs-2018-5527",
@@ -470,6 +712,30 @@
 "src": "gfg:gate-cs-2017-set-1-gq",
 "qno": 45,
 "verified": "checked with numpy (determinants, eigenvalues, ranks, solves) or by a short proof, and compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s2-8571",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "maths",
+"topic": "linear-algebra",
+"type": "NAT",
+"marks": 1,
+"negative": 0,
+"q": "P and Q are 3 × 3 matrices:<pre>[   1    1   -1 ]\n[   2   -3    4 ]\n[   3   -2    3 ]</pre>and<pre>[  -1   -2   -1 ]\n[   6   12    6 ]\n[   5   10    5 ]</pre>(P first, then Q). What is the rank of P + Q?",
+"nat": [
+2,
+2
+],
+"solution": [
+"P + Q = [0 −1 −2; 8 9 10; 8 8 8]. Its determinant is 0, so the rank is below 3.",
+"The 2 × 2 minor from rows 1–2, columns 1–2 is 0·9 − (−1)·8 = 8 ≠ 0, so the rank is 2."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 14,
+"verified": "checked by a python script (/private/tmp/pyqcd/chk/check3.py: numpy / fractions / brute force); compared with the GATE key"
 },
 {
 "id": "gatecs-2017-s2-8620",
