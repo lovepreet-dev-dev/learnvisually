@@ -51,7 +51,8 @@
   }
   /* marks used for scoring: the paper's marks, or 1 when the paper's marks are not on record */
   function marksOf(q) { return q.marks === 2 ? 2 : 1; }
-  function penaltyOf(q) { return q.type === "MCQ" ? marksOf(q) / 3 : 0; }
+  /* GATE: a wrong MCQ loses a third of its marks. Other exams carry their own penalty in q.neg (UGC NET 0, IBPS SO 1/4). */
+  function penaltyOf(q) { return q.type !== "MCQ" ? 0 : q.neg != null ? q.neg : marksOf(q) / 3; }
 
   function score(questions, answers) {
     var res = { total: 0, max: 0, right: 0, wrong: 0, skipped: 0, items: [], bySubject: {}, byTopic: {} };

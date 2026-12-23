@@ -1,0 +1,55 @@
+[
+{
+"id": "ibps-so-2025-mains-10",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2025 (memory-based)",
+"year": 2025,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"marks": 1,
+"neg": 0.25,
+"q": "A 2000-bit packet has to cross a network whose MTU is 1500 bits. Ignoring headers, what fragments are created?",
+"type": "MCQ",
+"options": [
+"1 fragment of 2000 bits",
+"2 fragments: one of 1500 bits and one of 500 bits",
+"3 fragments: each of 666.67 bits",
+"2 fragments: each of 1000 bits",
+"None of the above"
+],
+"answer": 1,
+"solution": [
+"The first fragment is filled up to the MTU: 1500 bits. The rest, 2000 − 1500 = 500 bits, goes into a second fragment."
+],
+"verified": "arithmetic; agrees with the key",
+"src": "paper:ibps-so-2025-mains Q10"
+},
+{
+"id": "ibps-so-2025-mains-11",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2025 (memory-based)",
+"year": 2025,
+"subject": "cn",
+"topic": "ip-fragmentation",
+"marks": 1,
+"neg": 0.25,
+"q": "A router receives an IPv4 packet larger than the MTU of the outgoing link, and the packet's DF (Don't Fragment) bit is set. What does the router do?",
+"type": "MCQ",
+"options": [
+"Fragments the packet and forwards it",
+"Drops the packet and sends an ICMP \"Fragmentation Needed\" message",
+"Forwards the packet unchanged to the next router",
+"Reassembles the packet and resends it in parts",
+"Compresses the packet and resends it on the link"
+],
+"answer": 1,
+"solution": [
+"It may not fragment the packet, so it drops it and reports the problem to the sender with an ICMP \"fragmentation needed\" message.",
+"Path MTU discovery uses exactly this message to find the right packet size."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2025-mains Q11"
+}
+]

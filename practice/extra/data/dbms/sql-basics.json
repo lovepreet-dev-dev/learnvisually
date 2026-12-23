@@ -1,0 +1,318 @@
+[
+{
+"id": "ibps-so-2024-mains-25",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2024 (memory-based)",
+"year": 2024,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "An SQL query must return employees whose First_Name contains A, whose Last_Name contains K and whose City does not contain Delhi. Which condition is right?",
+"type": "MCQ",
+"options": [
+"<code>First_Name LIKE '%A%' AND Last_Name LIKE '%K%' AND City NOT LIKE '%Delhi%'</code>",
+"<code>First_Name = '%A%' AND Last_Name = '%K%' AND City != '%Delhi%'</code>",
+"<code>First_Name IN '%A%' AND Last_Name IN '%K%' AND City NOT IN '%Delhi%'</code>",
+"<code>First_Name LIKE '%A%' OR Last_Name LIKE '%K%' OR City NOT LIKE '%Delhi%'</code>",
+"<code>First_Name NOT LIKE '%A%' AND Last_Name LIKE '%K%' AND City LIKE '%Delhi%'</code>"
+],
+"answer": 0,
+"solution": [
+"Patterns with % work only with LIKE; = compares the text literally.",
+"All three conditions must hold, so they are joined with AND."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2024-mains Q25"
+},
+{
+"id": "ibps-so-2024-mains-51",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2024 (memory-based)",
+"year": 2024,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "Which MySQL query returns the salary in the n-th row when salaries are sorted from high to low?",
+"type": "MCQ",
+"options": [
+"<code>SELECT salary FROM Employees ORDER BY salary DESC LIMIT n, 1;</code>",
+"<code>SELECT salary FROM Employees ORDER BY salary ASC LIMIT n-1, 1;</code>",
+"<code>SELECT salary FROM Employees ORDER BY salary DESC LIMIT 1, n-1;</code>",
+"<code>SELECT salary FROM Employees ORDER BY salary DESC LIMIT n-1, 1;</code>",
+"<code>SELECT MAX(salary) FROM Employees WHERE salary &lt; n;</code>"
+],
+"answer": 3,
+"solution": [
+"LIMIT offset, count: skip n − 1 rows, then take 1 row.",
+"With equal salaries, use SELECT DISTINCT to get the n-th highest different salary."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2024-mains Q51"
+},
+{
+"id": "ibps-so-2024-mains-53",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2024 (memory-based)",
+"year": 2024,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "In SQL systems with INSTR(), at which number does counting start, and what is returned when the substring is not found?",
+"type": "MCQ",
+"options": [
+"Starts from 1; returns NULL if not found",
+"Starts from 0; returns -1 if not found",
+"Starts from 1; returns -1 if not found",
+"Starts from 0; returns 0 if not found",
+"Starts from 1; returns 0 if not found"
+],
+"answer": 4,
+"solution": [
+"Positions start at 1, so 0 is free to mean \"not found\".",
+"Example: INSTR('BANK', 'N') = 3, INSTR('BANK', 'X') = 0."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2024-mains Q53"
+},
+{
+"id": "ibps-so-2024-mains-58",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2024 (memory-based)",
+"year": 2024,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "Which statement about DROP and TRUNCATE is wrong?",
+"type": "MCQ",
+"options": [
+"DROP removes both the table structure and table data.",
+"TRUNCATE removes all rows while preserving the table structure.",
+"TRUNCATE is generally faster than DELETE for removing all rows from a table.",
+"TRUNCATE can always be reversed using ROLLBACK regardless of the DBMS implementation.",
+"DROP removes associated indexes and constraints along with the table."
+],
+"answer": 3,
+"solution": [
+"It depends on the DBMS: in Oracle and MySQL TRUNCATE commits by itself and cannot be rolled back, in SQL Server and PostgreSQL it can be rolled back inside a transaction. So \"always\" is wrong.",
+"The other statements are correct."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2024-mains Q58"
+},
+{
+"id": "ibps-so-2023-mains-24",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2023 (memory-based)",
+"year": 2023,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "Which SQL operator checks whether a value equals any value of a given list?",
+"type": "MCQ",
+"options": [
+"BETWEEN",
+"IN",
+"LIKE",
+"EXISTS",
+"DISTINCT"
+],
+"answer": 1,
+"solution": [
+"IN: city IN ('Delhi', 'Pune') is short for city = 'Delhi' OR city = 'Pune'."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2023-mains Q24"
+},
+{
+"id": "sbi-so-2015-130",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "SBI SO IT 2015 (memory-based)",
+"year": 2015,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "How do you say in an SQL SELECT statement which columns should be shown?",
+"type": "MCQ",
+"options": [
+"Use USING to name the source tables",
+"Use SELECT to name the source tables and list the columns after USING",
+"Use USING to name the source tables and list the columns after SELECT",
+"Use FROM to name the source tables and list the columns after SELECT",
+"Use USING to name the source tables and list the columns after WHERE"
+],
+"answer": 3,
+"solution": [
+"SELECT columns FROM tables: the columns stand after SELECT, the tables after FROM."
+],
+"verified": "solved here",
+"src": "paper:sbi-so-2015 Q130"
+},
+{
+"id": "sbi-so-2015-132",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "SBI SO IT 2015 (memory-based)",
+"year": 2015,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "What is the CASE expression of SQL for?",
+"type": "MCQ",
+"options": [
+"To define data",
+"To write IF-THEN-ELSE logic",
+"To write a loop or IF-THEN-ELSE logic",
+"To write a loop",
+"To define data or write a loop"
+],
+"answer": 1,
+"solution": [
+"CASE WHEN condition THEN value ELSE value END chooses a value by conditions. SQL's CASE cannot loop."
+],
+"verified": "solved here",
+"src": "paper:sbi-so-2015 Q132"
+},
+{
+"id": "ibps-so-2012-3",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2012 · IBPS SO IT 2013 (memory-based)",
+"year": 2012,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "Which SQL command changes data that is already in a table?",
+"type": "MCQ",
+"options": [
+"UPDATE",
+"INSERT",
+"BROWSE",
+"APPEND",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"UPDATE table SET column = value WHERE … changes existing rows; INSERT adds new ones."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2012 Q3"
+},
+{
+"id": "ibps-so-2012-4",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2012 (memory-based)",
+"year": 2012,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "Which of these SQL commands works on the rows of a table and therefore is not a data definition command?",
+"type": "MCQ",
+"options": [
+"RENAME",
+"REVOKE",
+"GRANT",
+"UPDATE",
+"None of these"
+],
+"answer": 3,
+"solution": [
+"UPDATE is DML. Many older books put RENAME, GRANT and REVOKE next to DDL; newer ones call GRANT and REVOKE data control (DCL)."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2012 Q4"
+},
+{
+"id": "ibps-so-2012-5",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2012 (memory-based)",
+"year": 2012,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "Which SQL command redefines a column of a table?",
+"type": "MCQ",
+"options": [
+"ALTER TABLE",
+"DEFINE TABLE",
+"MODIFY TABLE",
+"All of these",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"ALTER TABLE changes the structure: add, change or drop columns and constraints."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2012 Q5"
+},
+{
+"id": "ibps-so-2012-9",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2012 (memory-based)",
+"year": 2012,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "Which language do application programs use to request data from the DBMS?",
+"type": "MCQ",
+"options": [
+"DML",
+"DDL",
+"Query language",
+"DCL",
+"None of these"
+],
+"answer": 0,
+"solution": [
+"The data manipulation language (SELECT, INSERT, UPDATE, DELETE) is embedded in the application program."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2012 Q9"
+},
+{
+"id": "ibps-so-2013-11",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2013 (memory-based)",
+"year": 2013,
+"subject": "dbms",
+"topic": "sql-basics",
+"marks": 1,
+"neg": 0.25,
+"q": "After which operation is a record usually modified?",
+"type": "MCQ",
+"options": [
+"Delete",
+"Insert",
+"Look up",
+"All of these",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"The record must first be found (looked up) before it can be changed."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2013 Q11"
+}
+]

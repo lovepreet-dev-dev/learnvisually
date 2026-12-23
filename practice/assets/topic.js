@@ -31,26 +31,27 @@
         if (b) a.insertAdjacentHTML("beforeend", ' <span class="lvp-setpct">' + b.right + "/" + b.items.length + "</span>");
       });
     }
+    var keys = sets.map(function (sec) { return sec.getAttribute("data-set"); }); // "1", "2" … (GATE), "net-1", "bank-1" … (extra exams)
     function show(k, scroll) {
-      k = Math.min(Math.max(1, k || 1), sets.length);
-      sets.forEach(function (sec) { sec.hidden = +sec.getAttribute("data-set") !== k; });
+      if (keys.indexOf(k) < 0) k = keys[0];
+      sets.forEach(function (sec) { sec.hidden = sec.getAttribute("data-set") !== k; });
       nav.forEach(function (a) {
-        var on = +a.getAttribute("data-set") === k;
+        var on = a.getAttribute("data-set") === k;
         a.classList.toggle("current", on);
         if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
       });
       if (scroll) { var h = $("#set-" + k + "-h"); if (h) h.scrollIntoView({ block: "start" }); }
     }
     function fromHash(scroll) {
-      var m = /^#set-(\d+)/.exec(location.hash), q = /^#q-(.+)/.exec(location.hash);
-      if (m) return show(+m[1], scroll);
-      if (q) { var art = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (art) { show(+art.closest(".lvt-set").getAttribute("data-set")); art.scrollIntoView(); return; } }
-      show(1, false);
+      var m = /^#set-([a-z0-9-]+)/.exec(location.hash), q = /^#q-(.+)/.exec(location.hash);
+      if (m) return show(m[1], scroll);
+      if (q) { var art = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (art) { show(art.closest(".lvt-set").getAttribute("data-set")); art.scrollIntoView(); return; } }
+      show(keys[0], false);
     }
     window.addEventListener("hashchange", function () { fromHash(true); });
 
     sets.forEach(function (sec) {
-      var k = +sec.getAttribute("data-set"), arts = $$(".lvt-q", sec), result = $(".lvt-result", sec);
+      var k = sec.getAttribute("data-set"), at = keys.indexOf(k), name = sec.getAttribute("data-name") || "Set " + k, arts = $$(".lvt-q", sec), result = $(".lvt-result", sec);
       arts.forEach(function (art) {
         var d = $(".lvt-ans", art);
         d.addEventListener("toggle", function () { if (d.open && !sec.classList.contains("lvt-done")) art.classList.add("lvt-peeked"); });
@@ -58,6 +59,7 @@
       function question(art) {
         var q = JSON.parse(art.getAttribute("data-q"));
         q.id = art.getAttribute("data-id"); q.subject = s; q.topic = t; q.marks = +art.getAttribute("data-marks") || 1;
+        if (art.hasAttribute("data-neg")) q.neg = +art.getAttribute("data-neg");
         return q;
       }
       function answerOf(art, q) {
@@ -97,12 +99,12 @@
         var peeked = arts.filter(function (a) { return a.classList.contains("lvt-peeked"); }).length;
         result.innerHTML = '<div class="lvt-score"><b>' + r.right + " / " + arts.length + "</b><span>correct</span></div>" +
           '<p>' + r.wrong + " wrong · " + r.skipped + " not answered" + (peeked ? " · answer seen before submitting on " + peeked : "") +
-          ". With GATE marking (−⅓ / −⅔ for a wrong MCQ): <b>" + r.total + " / " + r.max + "</b> marks.</p>" +
+          ". " + (sec.getAttribute("data-marking") || "With GATE marking (−⅓ / −⅔ for a wrong MCQ)") + ": <b>" + r.total + " / " + r.max + "</b> marks.</p>" +
           (lines.length ? '<p class="lvt-wronghead">Check these:</p><ul class="lvt-wronglist">' + lines.join("") + "</ul>" : "<p>All correct — well done.</p>") +
-          '<p class="lvt-next">' + (k < sets.length ? '<a class="button primary" href="#set-' + (k + 1) + '">Next: Set ' + (k + 1) + "</a> " : "") +
+          '<p class="lvt-next">' + (at < sets.length - 1 ? '<a class="button primary" href="#set-' + keys[at + 1] + '">Next: ' + esc(sets[at + 1].getAttribute("data-name") || "Set " + keys[at + 1]) + "</a> " : "") +
           '<a class="button" href="../stats.html">Your progress</a></p>';
         var att = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), key: "set:" + s + "/" + t + "/" + k,
-          title: title + " — Set " + k + (sets.length > 1 ? " of " + sets.length : ""), mode: "practice",
+          title: title + " — " + name, mode: "practice",
           started: sec.getAttribute("data-started") || new Date().toISOString(), finished: new Date().toISOString(),
           total: r.total, max: r.max, right: r.right, wrong: r.wrong, skipped: r.skipped, timeUsed: 0, peeked: peeked,
           items: r.items.map(function (it, i) { return { id: it.id, s: s, t: t, state: it.state, got: it.got, time: 0 }; }) };
@@ -145,7 +147,8 @@
         var n = 0, sv = 0, rt = 0, cov = 0, left = [];
         sub.topics.forEach(function (tp) {
           var list = seen[sub.id + "/" + tp.topic] || [];
-          n += tp.count; sv += Math.min(list.length, tp.count);
+          var all = tp.count + (tp.extra || []).reduce(function (a, x) { return a + x.count; }, 0);
+          n += all; sv += Math.min(list.length, all);
           rt += list.filter(function (x) { return x.last === "right"; }).length;
           if (list.length) cov++; else left.push('<a href="' + sub.id + "/" + tp.topic + '.html">' + esc(tp.title) + "</a>");
         });

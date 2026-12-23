@@ -1,0 +1,369 @@
+[
+{
+"id": "ibps-so-2025-mains-18",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2025 (memory-based)",
+"year": 2025,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "What does this C program print?<pre>#include &lt;stdio.h&gt;\nint main() {\n  int x = 10;\n  printf(\"%d %d\", x++, ++x);\n  return 0;\n}</pre>",
+"type": "MCQ",
+"options": [
+"10 12",
+"11 12",
+"10 11",
+"12 12",
+"Undefined behavior"
+],
+"answer": 4,
+"solution": [
+"x is changed twice (x++ and ++x) and C does not fix the order in which function arguments are evaluated.",
+"Changing one variable twice without a sequence point is undefined behaviour, so no fixed output can be given."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2025-mains Q18"
+},
+{
+"id": "ibps-so-2025-mains-19",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2025 (memory-based)",
+"year": 2025,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "Which C library function moves the file position indicator to a chosen place in a file?",
+"type": "MCQ",
+"options": [
+"fread()",
+"fwrite()",
+"fprintf()",
+"fseek()",
+"fclose()"
+],
+"answer": 3,
+"solution": [
+"fseek(fp, offset, origin) moves the position, for example fseek(fp, 0, SEEK_END) goes to the end.",
+"fread and fwrite transfer data, fprintf writes formatted text, fclose closes the file."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2025-mains Q19"
+},
+{
+"id": "ibps-so-2024-mains-16",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2024 (memory-based)",
+"year": 2024,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "What does this C program print?<pre>#include &lt;stdio.h&gt;\nint main() {\n  int a = 1;\n  a += 3;\n  printf(\"%d\", a + a);\n  return 0;\n}</pre>",
+"type": "MCQ",
+"options": [
+"4",
+"6",
+"8",
+"10",
+"2"
+],
+"answer": 2,
+"solution": [
+"a += 3 makes a = 4; a + a = 8."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2024-mains Q16"
+},
+{
+"id": "ibps-so-2023-mains-34",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2023 (memory-based)",
+"year": 2023,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "Which statement about <code>#define</code> in C is wrong?",
+"type": "MCQ",
+"options": [
+"It can create symbolic constants",
+"It can define macros with parameters",
+"Macros are expanded by the preprocessor before compilation",
+"Macros can run over several lines with a backslash at the line end",
+"Macros check the types of their arguments like functions do"
+],
+"answer": 4,
+"solution": [
+"The preprocessor only replaces text; it knows nothing about types. So there is no type checking."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2023-mains Q34"
+},
+{
+"id": "ibps-so-2023-mains-48",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2023 (memory-based)",
+"year": 2023,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "A C program reads a file with fgetc() until EOF and then calls <code>feof(file)</code>. Why?",
+"type": "MCQ",
+"options": [
+"To read the next character from the file stream",
+"To determine whether the end-of-file indicator for the file stream has been set",
+"To close the file after all characters are read",
+"To move the file pointer to the beginning of the file",
+"To open the file in read mode"
+],
+"answer": 1,
+"solution": [
+"fgetc returns EOF both at the end of the file and after a read error. feof tells whether the end-of-file indicator is set, so the program knows it was a normal end."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2023-mains Q48"
+},
+{
+"id": "ibps-so-2023-mains-54",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2023 (memory-based)",
+"year": 2023,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "Which of these functions is not declared in &lt;stdio.h&gt;?",
+"type": "MCQ",
+"options": [
+"printf()",
+"scanf()",
+"fopen()",
+"sqrt()",
+"fprintf()"
+],
+"answer": 3,
+"solution": [
+"sqrt() is declared in &lt;math.h&gt;. The others are input/output functions."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2023-mains Q54"
+},
+{
+"id": "ibps-so-2022-mains-25",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2022 (memory-based)",
+"year": 2022,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "What does this C program print?<pre>int a = 5, b = 10, c = 15;\nint result = (a &gt; b) ? ((b &gt; c) ? b : c) : ((a &gt; c) ? a : c);\nprintf(\"%d\", result);</pre>",
+"type": "MCQ",
+"options": [
+"5",
+"10",
+"15",
+"0",
+"Compilation Error"
+],
+"answer": 2,
+"solution": [
+"a &gt; b is 5 &gt; 10: false, so the part after the colon counts.",
+"a &gt; c is 5 &gt; 15: false, so the result is c = 15."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2022-mains Q25"
+},
+{
+"id": "ibps-so-2022-mains-28",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2022 (memory-based)",
+"year": 2022,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "What is another name for the ternary operator <code>? :</code> in C?",
+"type": "MCQ",
+"options": [
+"Conditional Operator",
+"Logical Operator",
+"Bitwise Operator",
+"Relational Operator",
+"Arithmetic Operator"
+],
+"answer": 0,
+"solution": [
+"Conditional operator: condition ? value-if-true : value-if-false."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2022-mains Q28"
+},
+{
+"id": "ibps-so-2022-mains-32",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2022 (memory-based)",
+"year": 2022,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "What are the reserved words of C called?",
+"type": "MCQ",
+"options": [
+"Constants",
+"Identifiers",
+"Keywords",
+"Operators",
+"Functions"
+],
+"answer": 2,
+"solution": [
+"Keywords, for example int, return, while. They cannot be used as identifiers."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2022-mains Q32"
+},
+{
+"id": "ibps-so-2022-mains-34",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2022 (memory-based)",
+"year": 2022,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "What does this C program print?<pre>char arr[] = \"FGHJKJGF\";\nchar *p = arr;\nprintf(\"%c\\n\", *(p + 3));</pre>",
+"type": "MCQ",
+"options": [
+"F",
+"G",
+"H",
+"J",
+"K"
+],
+"answer": 3,
+"solution": [
+"p + 3 points to index 3: F(0), G(1), H(2), J(3). It prints J."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2022-mains Q34"
+},
+{
+"id": "ibps-so-2022-mains-35",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2022 (memory-based)",
+"year": 2022,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "What does this C program print?<pre>void exampleFunction(int x, int y) {\n  printf(\"x = %d, y = %d\\n\", x, y);\n}\nint main() {\n  int a = 10;\n  int b;\n  exampleFunction(a, b);\n  return 0;\n}</pre>",
+"type": "MCQ",
+"options": [
+"x = 0, y = 10",
+"x = 10, y = 10",
+"x = 10, y = some garbage value",
+"x = 0, y = some garbage value",
+"Compilation Error"
+],
+"answer": 2,
+"solution": [
+"b is a local variable that was never given a value, so it contains whatever was in memory: a garbage value. a is 10."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2022-mains Q35"
+},
+{
+"id": "ibps-so-2012-17",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2012 (memory-based)",
+"year": 2012,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "Which statement about local variables is right?",
+"type": "MCQ",
+"options": [
+"They are created outside a block",
+"They are known only inside their block",
+"They live on after the block ends",
+"They are not allowed in C++",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"A local variable is visible only in its block and normally disappears at the end of the block."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2012 Q17"
+},
+{
+"id": "ibps-so-2013-36",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2013 (memory-based)",
+"year": 2013,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "What does the break statement leave?",
+"type": "MCQ",
+"options": [
+"Only the innermost loop",
+"Only the innermost switch",
+"All loops and switches",
+"The innermost loop or switch",
+"None of these"
+],
+"answer": 3,
+"solution": [
+"break ends the innermost enclosing for, while, do or switch."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2013 Q36"
+},
+{
+"id": "ibps-so-2013-44",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2013 (memory-based)",
+"year": 2013,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.25,
+"q": "How is an array passed to a function in C?",
+"type": "MCQ",
+"options": [
+"Only by value",
+"Only by reference",
+"Both ways",
+"By preference",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"The array name becomes the address of its first element, so the function works on the original array."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2013 Q44"
+}
+]

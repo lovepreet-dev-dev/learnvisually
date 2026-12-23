@@ -1,0 +1,1099 @@
+{
+ "group": "bank",
+ "label": "IBPS SO IT Mains 2022",
+ "year": 2022,
+ "marks": 1,
+ "neg": 0.25,
+ "source": "recalled paper of the 2022 cycle, exam held 29 Jan 2023",
+ "skipped": {
+  "52": "two of the recalled options (192.168.1.1 and 10.0.0.1) are private addresses"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "How many class C networks are there in IPv4?",
+   "options": [
+    "2<sup>16</sup>",
+    "2<sup>21</sup>",
+    "2<sup>24</sup>",
+    "2<sup>15</sup>",
+    "2<sup>20</sup>"
+   ],
+   "answer": 1,
+   "solution": [
+    "Class C has a 24-bit network part. Its first three bits are fixed (110), so 24 − 3 = 21 bits are free: 2²¹ networks."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "dbms",
+   "t": "er-model",
+   "q": "What do we call an attribute whose value is worked out from another attribute?",
+   "options": [
+    "Primary Attribute",
+    "Composite Attribute",
+    "Derived Attribute",
+    "Foreign Attribute",
+    "Unique Attribute"
+   ],
+   "answer": 2,
+   "solution": [
+    "Derived attribute, for example age from the date of birth. It is drawn with a dashed oval."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "oop",
+   "t": "cpp",
+   "q": "What does this C++ program print?<pre>bool a = true;\nbool b = false;\nbool c = (a || b) &amp;&amp; !(a &amp;&amp; b);\nbool d = a &amp;&amp; !b;\ncout &lt;&lt; \"Result: \" &lt;&lt; (c == d) &lt;&lt; endl;</pre>",
+   "options": [
+    "Result: 0",
+    "Result: 1",
+    "Result: true",
+    "Compilation Error",
+    "None of the above"
+   ],
+   "answer": 1,
+   "solution": [
+    "c = true &amp;&amp; !false = true; d = true &amp;&amp; true = true. So c == d is true.",
+    "cout prints a bool as 1 or 0 unless boolalpha is set: Result: 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which Linux command shows the version information of the running kernel?",
+   "options": [
+    "lskernel",
+    "kernel -v",
+    "version",
+    "uname -v",
+    "kerninfo"
+   ],
+   "answer": 3,
+   "solution": [
+    "uname -v prints the kernel version (build), uname -r the release number, uname -a everything.",
+    "The other commands do not exist."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "toc",
+   "t": "dfa-design",
+   "q": "An NFA with ε-moves has start state q0 and final state q2.<table><tr><th>State</th><th>a</th><th>b</th><th>ε</th></tr><tr><td>q0</td><td>q0</td><td>q1</td><td>–</td></tr><tr><td>q1</td><td>q2</td><td>–</td><td>–</td></tr><tr><td>q2</td><td>q2</td><td>q0</td><td>q1</td></tr></table>Which states does the DFA from the subset construction have (reachable states only, dead state not listed)?",
+   "options": [
+    "{{q0},{q1},{q1,q2}}",
+    "{{q0},{q1},{q0,q1},{q1,q2}}",
+    "{{q0},{q1},{q0,q2},{q1,q2}}",
+    "{{q0},{q1},{q0,q1,q2}}",
+    "None of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "Start {q0}: a → {q0}, b → {q1}.",
+    "{q1}: a → {q2} and by ε also q1 → {q1, q2}; b → nothing (dead state).",
+    "{q1, q2}: a → {q1, q2}, b → {q0}.",
+    "States: {q0}, {q1}, {q1, q2}."
+   ],
+   "check": "subset construction done by hand; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "dbms",
+   "t": "locking-2pl",
+   "q": "What does a shared lock allow?",
+   "options": [
+    "Only read operations by multiple transactions simultaneously",
+    "Both read and write operations by multiple transactions simultaneously",
+    "Only write operations by a single transaction",
+    "Both read and write operations by a single transaction",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "Many transactions can hold a shared (S) lock on the same item at once, but only for reading.",
+    "Writing needs an exclusive (X) lock."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "os",
+   "t": "bankers-algorithm",
+   "q": "Four processes share three resource types. Available = (3, 2, 1).<table><tr><th>Process</th><th>Allocation</th><th>Maximum</th></tr><tr><td>P1</td><td>0 1 0</td><td>7 5 3</td></tr><tr><td>P2</td><td>2 0 0</td><td>3 2 2</td></tr><tr><td>P3</td><td>3 0 2</td><td>9 0 2</td></tr><tr><td>P4</td><td>2 1 1</td><td>2 2 2</td></tr></table>How many safe sequences does the banker's algorithm find?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 0,
+   "solution": [
+    "Need: P1 (7,4,3), P2 (1,2,2), P3 (6,0,0), P4 (0,1,1).",
+    "P4 can run → available (5,3,2); then P2 → (7,3,2); then P3 → (10,3,4).",
+    "P1 needs 4 of R2, but at most 3 can ever be free. So P1 can never finish: the state is unsafe and there are 0 safe sequences."
+   ],
+   "check": "worked out by hand; all orders end at P1; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "What is the longest cable allowed for one 100Base-TX Ethernet segment?",
+   "options": [
+    "100 meters",
+    "200 meters",
+    "185 meters",
+    "500 meters",
+    "1000 meters"
+   ],
+   "answer": 0,
+   "solution": [
+    "Twisted-pair Ethernet (10Base-T, 100Base-TX, 1000Base-T) allows 100 metres per segment.",
+    "185 m was 10Base2 and 500 m was 10Base5 coaxial cable."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "dbms",
+   "t": "locking-2pl",
+   "q": "T1, T2 and T4 ask for a shared lock and T3 for an exclusive lock on the same data item. Which statement is right?",
+   "options": [
+    "Transactions T1, T2, and T4 can simultaneously hold S-locks on the same resource.",
+    "Transaction T3 can obtain an X-lock while T1 holds an S-lock.",
+    "Transaction T4 can read the resource while T3 holds an X-lock.",
+    "An S-lock and an X-lock are compatible on the same resource.",
+    "Shared and exclusive locks are interchangeable."
+   ],
+   "answer": 0,
+   "solution": [
+    "S locks are compatible with each other, so T1, T2 and T4 can read at the same time.",
+    "An X lock is compatible with nothing: T3 must wait until all S locks are released."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "Which HTML tag creates a table?",
+   "options": [
+    "&lt;div&gt;",
+    "&lt;table&gt;",
+    "&lt;grid&gt;",
+    "&lt;html-table&gt;",
+    "&lt;section&gt;"
+   ],
+   "answer": 1,
+   "solution": [
+    "&lt;table&gt; with &lt;tr&gt; for rows and &lt;td&gt; / &lt;th&gt; for cells."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "os",
+   "t": "priority-scheduling",
+   "q": "Which situation can lead to starvation?",
+   "options": [
+    "A process is stuck in a circular wait due to resource allocation.",
+    "A high-priority process continuously preempts a lower-priority process.",
+    "All processes have equal priority and resources are allocated fairly.",
+    "Processes are executed in the order of their arrival without preemption.",
+    "Processes communicate with each other to avoid mutual exclusion violations."
+   ],
+   "answer": 1,
+   "solution": [
+    "If high-priority processes keep coming, a low-priority process may never get the CPU. Aging (raising its priority with time) solves this.",
+    "A circular wait is deadlock, not starvation."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "Which company makes Hyper-V?",
+   "options": [
+    "VMware",
+    "Oracle",
+    "Microsoft",
+    "Red Hat",
+    "Google"
+   ],
+   "answer": 2,
+   "solution": [
+    "Hyper-V is Microsoft's hypervisor. VMware makes ESXi, Oracle VirtualBox, Red Hat supports KVM."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "prog",
+   "t": "python",
+   "q": "Which of these is a valid variable name in Python?",
+   "options": [
+    "1stVariable",
+    "variable-name",
+    "variable_name",
+    "for",
+    "variable@name"
+   ],
+   "answer": 2,
+   "solution": [
+    "Names contain letters, digits and underscores and may not start with a digit. <code>for</code> is a keyword; - and @ are operators."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "cn",
+   "t": "network-security",
+   "q": "How long is the effective key of DES, without the parity bits?",
+   "options": [
+    "64 bits",
+    "56 bits",
+    "128 bits",
+    "32 bits",
+    "192 bits"
+   ],
+   "answer": 1,
+   "solution": [
+    "The DES key has 64 bits, but every eighth bit is a parity bit: 64 − 8 = 56 bits. That is too short today; AES replaced it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "ds",
+   "t": "tree-terminology",
+   "q": "Which of these is not a linear data structure?",
+   "options": [
+    "Array",
+    "Stack",
+    "Queue",
+    "Tree",
+    "Linked List"
+   ],
+   "answer": 3,
+   "solution": [
+    "In a tree one node can have several successors, so it is non-linear (like a graph)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "A class B network (255.255.0.0) must be divided into at least 1024 subnets. Which mask is needed?",
+   "options": [
+    "255.255.224.0",
+    "255.255.240.0",
+    "255.255.248.0",
+    "255.255.255.192",
+    "255.255.255.0"
+   ],
+   "answer": 3,
+   "solution": [
+    "1024 = 2¹⁰, so 10 bits are borrowed: /16 + 10 = /26 = 255.255.255.192."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "oop",
+   "t": "oop-concepts",
+   "q": "What is it called when a new type is defined on the basis of an existing type?",
+   "options": [
+    "Inheritance",
+    "Class",
+    "Object",
+    "Polymorphism",
+    "Encapsulation"
+   ],
+   "answer": 0,
+   "solution": [
+    "Inheritance: the derived class takes over the members of the base class and adds its own."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "Which attack puts harmful scripts into a trusted website so that they run in the visitors' browsers?",
+   "options": [
+    "Cross-Site Request Forgery (CSRF)",
+    "Injection Attacks",
+    "Cross-Site Scripting (XSS)",
+    "Distributed Denial-of-Service (DDoS)",
+    "Brute Force Attack"
+   ],
+   "answer": 2,
+   "solution": [
+    "XSS (cross-site scripting). The script runs with the rights of the trusted site and can steal cookies.",
+    "CSRF only makes the browser send a request."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "How many pins does the Intel 8089 I/O processor have?",
+   "options": [
+    "20",
+    "40",
+    "64",
+    "24",
+    "80"
+   ],
+   "answer": 1,
+   "solution": [
+    "The 8089 comes in a 40-pin package, like the 8085, 8086 and 8088."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "Which protocol does not belong to the HTTP family?",
+   "options": [
+    "HTTPS",
+    "FTP",
+    "HTTP",
+    "WebDAV",
+    "None of the above"
+   ],
+   "answer": 1,
+   "solution": [
+    "FTP is a separate file transfer protocol with its own ports (20 and 21).",
+    "HTTPS is HTTP over TLS; WebDAV extends HTTP."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "Which statement about third normal form is true?",
+   "options": [
+    "A table is in 3NF if it is in 2NF and every non-prime attribute is non-transitively dependent on every key of the table.",
+    "A table is in 3NF if it is in 2NF and every non-prime attribute is dependent on every non-key attribute of the table.",
+    "A table is in 3NF if it has no transitive dependencies and every non-prime attribute is partially dependent on a candidate key.",
+    "A table is in 3NF if it has no repeating groups and all attributes are atomic.",
+    "A table is in 3NF if it is in 1NF and has only one candidate key."
+   ],
+   "answer": 0,
+   "solution": [
+    "3NF = 2NF + no transitive dependency of a non-prime attribute on a key."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which of these is a bit-oriented protocol?",
+   "options": [
+    "HDLC (High-Level Data Link Control)",
+    "SMTP (Simple Mail Transfer Protocol)",
+    "FTP (File Transfer Protocol)",
+    "HTTP (Hypertext Transfer Protocol)",
+    "None of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "HDLC treats a frame as a stream of bits, marks its ends with the flag 01111110 and uses bit stuffing.",
+    "SMTP, FTP and HTTP are text-based application protocols."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "What is the range of the first octet in an IPv4 class C address?",
+   "options": [
+    "1–126",
+    "128–191",
+    "192–223",
+    "224–239",
+    "240–255"
+   ],
+   "answer": 2,
+   "solution": [
+    "Class C starts with the bits 110: 11000000 = 192 to 11011111 = 223."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "What are the data units of the transport layer and of the network layer called?",
+   "options": [
+    "Packet (Transport Layer), Datagram (Network Layer)",
+    "Segment (Transport Layer), Packet (Network Layer)",
+    "Datagram (Transport Layer), Frame (Network Layer)",
+    "Packet (Transport Layer), Frame (Network Layer)",
+    "None of the above"
+   ],
+   "answer": 1,
+   "solution": [
+    "Transport layer: segment. Network layer: packet. Data link layer: frame."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C program print?<pre>int a = 5, b = 10, c = 15;\nint result = (a &gt; b) ? ((b &gt; c) ? b : c) : ((a &gt; c) ? a : c);\nprintf(\"%d\", result);</pre>",
+   "options": [
+    "5",
+    "10",
+    "15",
+    "0",
+    "Compilation Error"
+   ],
+   "answer": 2,
+   "solution": [
+    "a &gt; b is 5 &gt; 10: false, so the part after the colon counts.",
+    "a &gt; c is 5 &gt; 15: false, so the result is c = 15."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "os",
+   "t": "windows",
+   "q": "What is BitLocker?",
+   "options": [
+    "A disk encryption feature in Windows",
+    "A malware protection software",
+    "A network firewall tool",
+    "A file compression utility",
+    "A backup management tool"
+   ],
+   "answer": 0,
+   "solution": [
+    "It encrypts whole drives in Windows, so a stolen disk cannot be read without the key."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which CPU register holds the address of the next instruction?",
+   "options": [
+    "Instruction Register (IR)",
+    "Memory Address Register (MAR)",
+    "Program Counter (PC)",
+    "Accumulator (AC)",
+    "Stack Pointer (SP)"
+   ],
+   "answer": 2,
+   "solution": [
+    "The program counter. The address is then copied to the MAR, and the fetched instruction goes to the IR."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What is another name for the ternary operator <code>? :</code> in C?",
+   "options": [
+    "Conditional Operator",
+    "Logical Operator",
+    "Bitwise Operator",
+    "Relational Operator",
+    "Arithmetic Operator"
+   ],
+   "answer": 0,
+   "solution": [
+    "Conditional operator: condition ? value-if-true : value-if-false."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "Which attack means secretly listening to network traffic?",
+   "options": [
+    "Spoofing",
+    "SQL Injection",
+    "Eavesdropping",
+    "Denial of Service (DoS)",
+    "Phishing"
+   ],
+   "answer": 2,
+   "solution": [
+    "Eavesdropping (sniffing) is a passive attack: nothing is changed, only read. Encryption protects against it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "sec",
+   "t": "disaster-recovery",
+   "q": "Which statement about recovery sites is correct?",
+   "options": [
+    "A hot site provides fully operational systems with real-time data mirroring and requires minimal downtime during recovery.",
+    "A cold site has all the necessary equipment pre-installed and ready to use in case of a disaster.",
+    "A warm site is identical to a hot site but does not provide real-time data synchronization.",
+    "A backup site is typically a secondary facility that is fully equipped and ready for immediate switchover.",
+    "None of the above statements are correct."
+   ],
+   "answer": 0,
+   "solution": [
+    "A hot site runs with current data and can take over almost at once.",
+    "A cold site is only space, power and cooling; a warm site has part of the equipment but the data must be restored."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which of these is a general-purpose register?",
+   "options": [
+    "PC",
+    "DR",
+    "IR",
+    "AR",
+    "None of the above"
+   ],
+   "answer": 4,
+   "solution": [
+    "PC (program counter), DR (data register), IR (instruction register) and AR (address register) all have one fixed job.",
+    "General-purpose registers are, for example, R0–R7 or AX, BX."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What are the reserved words of C called?",
+   "options": [
+    "Constants",
+    "Identifiers",
+    "Keywords",
+    "Operators",
+    "Functions"
+   ],
+   "answer": 2,
+   "solution": [
+    "Keywords, for example int, return, while. They cannot be used as identifiers."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "se",
+   "t": "testing",
+   "q": "Which testing checks a single module on its own?",
+   "options": [
+    "Integration Testing",
+    "Unit Testing",
+    "System Testing",
+    "Acceptance Testing",
+    "Regression Testing"
+   ],
+   "answer": 1,
+   "solution": [
+    "Unit testing, usually done by the developer. Integration testing then checks the modules together."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C program print?<pre>char arr[] = \"FGHJKJGF\";\nchar *p = arr;\nprintf(\"%c\\n\", *(p + 3));</pre>",
+   "options": [
+    "F",
+    "G",
+    "H",
+    "J",
+    "K"
+   ],
+   "answer": 3,
+   "solution": [
+    "p + 3 points to index 3: F(0), G(1), H(2), J(3). It prints J."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C program print?<pre>void exampleFunction(int x, int y) {\n  printf(\"x = %d, y = %d\\n\", x, y);\n}\nint main() {\n  int a = 10;\n  int b;\n  exampleFunction(a, b);\n  return 0;\n}</pre>",
+   "options": [
+    "x = 0, y = 10",
+    "x = 10, y = 10",
+    "x = 10, y = some garbage value",
+    "x = 0, y = some garbage value",
+    "Compilation Error"
+   ],
+   "answer": 2,
+   "solution": [
+    "b is a local variable that was never given a value, so it contains whatever was in memory: a garbage value. a is 10."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "os",
+   "t": "fcfs",
+   "q": "Five processes are scheduled with FCFS.<table><tr><th>Process</th><th>Arrival</th><th>Burst</th></tr><tr><td>P1</td><td>0</td><td>5</td></tr><tr><td>P2</td><td>2</td><td>3</td></tr><tr><td>P3</td><td>4</td><td>1</td></tr><tr><td>P4</td><td>6</td><td>8</td></tr><tr><td>P5</td><td>8</td><td>6</td></tr></table>What are the average waiting time and the average turnaround time?",
+   "options": [
+    "4.2 and 8.2",
+    "6.0 and 11.0",
+    "4.6 and 8.6",
+    "3.8 and 8.4",
+    "3.6 and 7.6"
+   ],
+   "answer": 3,
+   "solution": [
+    "Completion times: 5, 8, 9, 17, 23.",
+    "Turnaround = completion − arrival: 5, 6, 5, 11, 15 → 42 / 5 = 8.4.",
+    "Waiting = turnaround − burst: 0, 3, 4, 3, 9 → 19 / 5 = 3.8."
+   ],
+   "check": "computed; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "In which mode can both sides send at the same time?",
+   "options": [
+    "Simplex",
+    "Half Duplex",
+    "Full Duplex",
+    "Asynchronous",
+    "Synchronous"
+   ],
+   "answer": 2,
+   "solution": [
+    "Full duplex, like a telephone call. Half duplex = both ways but one at a time (walkie-talkie); simplex = one way only."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "os",
+   "t": "disk-scheduling",
+   "q": "Disk requests come in the order 95, 180, 34, 119, 11, 123, 62, 64. The head is at cylinder 50. How far does it move with FCFS?",
+   "options": [
+    "440",
+    "620",
+    "560",
+    "735",
+    "644"
+   ],
+   "answer": 4,
+   "solution": [
+    "45 + 85 + 146 + 85 + 108 + 112 + 61 + 2 = 644 cylinders."
+   ],
+   "check": "sum computed; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "Which of these is a NoSQL database?",
+   "options": [
+    "MariaDB",
+    "MySQL",
+    "Cassandra",
+    "Informix",
+    "DB2"
+   ],
+   "answer": 2,
+   "solution": [
+    "Cassandra is a wide-column NoSQL store. MariaDB, MySQL, Informix and DB2 are relational."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "ds",
+   "t": "avl-trees",
+   "q": "What is the largest possible height of an AVL tree with 12 nodes, if the root is at height 0?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6",
+    "None of the above"
+   ],
+   "answer": 1,
+   "solution": [
+    "The fewest nodes for height h: N(h) = N(h−1) + N(h−2) + 1 → 1, 2, 4, 7, 12.",
+    "N(4) = 12, so 12 nodes can just reach height 4."
+   ],
+   "check": "recurrence computed; the recalled text did not say \"largest\"; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What does <code>traceroute -n</code> do?",
+   "options": [
+    "Displays the output in numeric IP format without resolving hostnames",
+    "Traces routes to the local network only",
+    "Resolves hostnames to domain names",
+    "Specifies the maximum number of hops",
+    "Displays additional debugging information"
+   ],
+   "answer": 0,
+   "solution": [
+    "-n shows only IP addresses and skips the DNS lookups, so the output is faster."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "What is a link called that carries the traffic of several VLANs?",
+   "options": [
+    "Access",
+    "Native",
+    "Trunk",
+    "Management",
+    "Voice"
+   ],
+   "answer": 2,
+   "solution": [
+    "A trunk link. The frames get an IEEE 802.1Q tag with the VLAN number. An access link belongs to one VLAN."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "cn",
+   "t": "network-layer-routing",
+   "q": "A packet starts with hop limit 10 and passes 3 routers. What is the hop limit at the destination?",
+   "options": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "6"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each router subtracts 1: 10 − 3 = 7."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "os",
+   "t": "windows",
+   "q": "Which partitioning styles does Windows offer for a disk?",
+   "options": [
+    "NTFS and FAT32",
+    "Primary and Extended",
+    "Logical and Physical",
+    "MBR and GPT",
+    "BIOS and UEFI"
+   ],
+   "answer": 3,
+   "solution": [
+    "MBR (old; up to 2 TB and four primary partitions) and GPT (new; used with UEFI).",
+    "NTFS and FAT32 are file systems."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "Which transport protocol does SMTP use?",
+   "options": [
+    "TCP",
+    "UDP",
+    "ICMP",
+    "SCTP",
+    "ARP"
+   ],
+   "answer": 0,
+   "solution": [
+    "Mail must arrive complete and in order, so SMTP runs over TCP."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Match the OSI layers with their jobs.<table><tr><td>1. Network layer</td><td>a. Access control</td></tr><tr><td>2. Transport layer</td><td>b. Transmission over the channel</td></tr><tr><td>3. Data link layer</td><td>c. Routing</td></tr><tr><td>4. Physical layer</td><td>d. Segmentation and reassembly</td></tr></table>",
+   "options": [
+    "1-c, 2-d, 3-a, 4-b",
+    "1-d, 2-a, 3-b, 4-c",
+    "1-a, 2-c, 3-d, 4-b",
+    "1-c, 2-b, 3-d, 4-a",
+    "1-d, 2-c, 3-a, 4-b"
+   ],
+   "answer": 0,
+   "solution": [
+    "Network = routing (c), transport = segmentation and reassembly (d), data link = access to the medium (a), physical = transmission of bits (b)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "What is 726 in binary?",
+   "options": [
+    "1011010110",
+    "1101101010",
+    "1110010110",
+    "1010110110",
+    "1110101010"
+   ],
+   "answer": 0,
+   "solution": [
+    "726 = 512 + 128 + 64 + 16 + 4 + 2 → 1011010110."
+   ],
+   "check": "checked by script; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Which practice is bad for the security of a server?",
+   "options": [
+    "Using a reverse proxy to hide server IP addresses",
+    "Deploying servers in a DMZ (Demilitarized Zone) for public-facing services",
+    "Disabling unnecessary services and ports on the server",
+    "Allowing unrestricted root login via SSH for faster access",
+    "Enforcing regular vulnerability assessments on the server"
+   ],
+   "answer": 3,
+   "solution": [
+    "Open root login over SSH gives an attacker full rights with one guessed password. Use normal users, keys and sudo.",
+    "The other four are good practice."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "oop",
+   "t": "java",
+   "q": "Which Java keyword makes a variable or method belong to the class, so that it can be used without an object?",
+   "options": [
+    "final",
+    "static",
+    "transient",
+    "volatile",
+    "synchronized"
+   ],
+   "answer": 1,
+   "solution": [
+    "static. final = cannot be changed, volatile and synchronized = threads, transient = not serialised."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Three statements about CISC processors: (1) One instruction can do several things. (2) Programs need fewer instructions, so the control unit is simpler. (3) CISC puts complexity into the hardware rather than into software. Which are true?",
+   "options": [
+    "1 true, 2 true, 3 false",
+    "1 true, 2 false, 3 true",
+    "1 false, 2 true, 3 true",
+    "1 false, 2 false, 3 true",
+    "1 true, 2 false, 3 false"
+   ],
+   "answer": 1,
+   "solution": [
+    "(1) and (3) describe CISC. (2) is half wrong: programs are shorter, but complex instructions make the control unit more complicated (often microprogrammed)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which Unix command prints the name of the kernel?",
+   "options": [
+    "whoami",
+    "kernel",
+    "uname",
+    "hostname",
+    "sysinfo"
+   ],
+   "answer": 2,
+   "solution": [
+    "uname (same as uname -s) prints, for example, Linux. hostname prints the machine name."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "oop",
+   "t": "cpp",
+   "q": "Three statements about namespaces: (i) They group names and prevent name clashes in large projects. (ii) After a <code>using</code> directive the names of that namespace need no prefix. (iii) Two different namespaces cannot contain the same name. Which are true?",
+   "options": [
+    "(i) true, (ii) true, (iii) false",
+    "(i) true, (ii) false, (iii) false",
+    "(i) false, (ii) true, (iii) true",
+    "(i), (ii), (iii) all true",
+    "(i) false, (ii) false, (iii) true"
+   ],
+   "answer": 0,
+   "solution": [
+    "(iii) is false: allowing the same name in different namespaces (a::print and b::print) is the whole purpose."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "What does the dirty bit of a page show?",
+   "options": [
+    "Pages that are modified in memory but not written to disk",
+    "Pages that are currently in use in memory",
+    "Pages that are swapped out to disk",
+    "Pages that are read-only in memory",
+    "Pages that are not loaded in memory"
+   ],
+   "answer": 0,
+   "solution": [
+    "The page was changed in memory and its copy on disk is old, so it must be written back before its frame is reused.",
+    "A clean page can simply be thrown away."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "oop",
+   "t": "java",
+   "q": "What is the final value of a?<pre>int a = 0;\nfor (int i = 0; i &lt; 5; i++) a++;\nfor (int j = 0; j &lt; 5; j++) a--;\nSystem.out.println(\"Final value of a: \" + a);</pre>",
+   "options": [
+    "-5",
+    "0",
+    "5",
+    "10",
+    "None of the above"
+   ],
+   "answer": 1,
+   "solution": [
+    "The first loop adds 5, the second one subtracts 5: 0."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "se",
+   "t": "process-models",
+   "q": "Which of these is NOT a feature of Extreme Programming (XP)?",
+   "options": [
+    "Pair programming",
+    "Continuous feedback from the customer",
+    "Fixed project requirements before development",
+    "Test-driven development (TDD)",
+    "Continuous integration"
+   ],
+   "answer": 2,
+   "solution": [
+    "XP welcomes changing requirements. Fixing everything at the start is the waterfall way."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Which kind of intrusion detection system watches network traffic?",
+   "options": [
+    "Host-Based IDS (HIDS)",
+    "Network-Based IDS (NIDS)",
+    "Signature-Based IDS",
+    "Anomaly-Based IDS",
+    "Behavior-Based IDS"
+   ],
+   "answer": 1,
+   "solution": [
+    "NIDS watches the network, HIDS watches one host (logs, files).",
+    "Signature-based and anomaly-based describe how attacks are recognised, not where."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "What is the part of a data warehouse for one department called?",
+   "options": [
+    "Data Mart",
+    "ODS",
+    "Cloud Warehouse",
+    "Metadata store",
+    "None of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "A data mart, for example only sales or only loans."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "Which cloud model lets users work with software in the browser without installing it?",
+   "options": [
+    "IaaS",
+    "PaaS",
+    "SaaS",
+    "FaaS",
+    "DaaS"
+   ],
+   "answer": 2,
+   "solution": [
+    "SaaS. IaaS rents machines, PaaS gives a platform for developers, FaaS runs single functions."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "algo",
+   "t": "merge-sort",
+   "q": "Which of these algorithms is an example of divide and conquer?",
+   "options": [
+    "Heapsorts",
+    "Insertion sort",
+    "Bubble sort",
+    "Merge sort",
+    "None of the above"
+   ],
+   "answer": 3,
+   "solution": [
+    "Merge sort divides the array into halves, sorts them and merges the results."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

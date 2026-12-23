@@ -1,0 +1,109 @@
+[
+{
+"id": "ibps-so-2025-mains-43",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2025 (memory-based)",
+"year": 2025,
+"subject": "dbms",
+"topic": "normal-forms",
+"marks": 1,
+"neg": 0.25,
+"q": "For a relation to be in BCNF, what must the determinant (left side) of every non-trivial functional dependency be? Choose the closest option.",
+"type": "MCQ",
+"options": [
+"Determinant can be any attribute",
+"Determinant must be a primary key",
+"Determinant must be a candidate key",
+"Determinant must be a foreign key",
+"Determinant can be a composite key or atomic key"
+],
+"answer": 2,
+"solution": [
+"BCNF: in every non-trivial dependency X → Y, X must be a super key, that is, it must contain a candidate key.",
+"\"Candidate key\" is the option that matches this. \"Primary key\" is too narrow: any candidate key is allowed."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2025-mains Q43"
+},
+{
+"id": "ibps-so-2024-mains-56",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2024 (memory-based)",
+"year": 2024,
+"subject": "dbms",
+"topic": "normal-forms",
+"marks": 1,
+"neg": 0.25,
+"q": "R(Roll_No, Student_ID, Course_ID) has exactly these functional dependencies: {Roll_No, Course_ID} → Student_ID, {Student_ID, Course_ID} → Roll_No, Student_ID → Roll_No. What is the highest normal form of R?",
+"type": "MCQ",
+"options": [
+"First Normal Form",
+"Second Normal Form",
+"Third Normal Form",
+"Boyce-Codd Normal Form",
+"Fourth Normal Form"
+],
+"answer": 2,
+"solution": [
+"Candidate keys: {Roll_No, Course_ID} and {Student_ID, Course_ID}. So every attribute is prime.",
+"Student_ID → Roll_No: Student_ID is not a super key, so R is not in BCNF. But Roll_No is prime, so 3NF allows it.",
+"R is in 3NF but not in BCNF."
+],
+"verified": "keys found by closure; agrees with the key",
+"src": "paper:ibps-so-2024-mains Q56"
+},
+{
+"id": "ibps-so-2022-mains-21",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2022 (memory-based)",
+"year": 2022,
+"subject": "dbms",
+"topic": "normal-forms",
+"marks": 1,
+"neg": 0.25,
+"q": "Which statement about third normal form is true?",
+"type": "MCQ",
+"options": [
+"A table is in 3NF if it is in 2NF and every non-prime attribute is non-transitively dependent on every key of the table.",
+"A table is in 3NF if it is in 2NF and every non-prime attribute is dependent on every non-key attribute of the table.",
+"A table is in 3NF if it has no transitive dependencies and every non-prime attribute is partially dependent on a candidate key.",
+"A table is in 3NF if it has no repeating groups and all attributes are atomic.",
+"A table is in 3NF if it is in 1NF and has only one candidate key."
+],
+"answer": 0,
+"solution": [
+"3NF = 2NF + no transitive dependency of a non-prime attribute on a key."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2022-mains Q21"
+},
+{
+"id": "ibps-so-2013-14",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2013 (memory-based)",
+"year": 2013,
+"subject": "dbms",
+"topic": "normal-forms",
+"marks": 1,
+"neg": 0.25,
+"q": "Which normal form is considered enough for normal database design?",
+"type": "MCQ",
+"options": [
+"2NF",
+"3NF",
+"4NF",
+"BCNF",
+"None of these"
+],
+"answer": 1,
+"solution": [
+"3NF removes most redundancy and can always be reached without losing data or dependencies."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2013 Q14"
+}
+]

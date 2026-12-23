@@ -1,0 +1,1116 @@
+{
+ "group": "bank",
+ "label": "IBPS SO IT Mains 2023",
+ "year": 2023,
+ "marks": 1,
+ "neg": 0.25,
+ "source": "recalled paper of the 2023 cycle, exam held 28 Jan 2024",
+ "skipped": {},
+ "questions": [
+  {
+   "no": 1,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "In indirect addressing, what is stored in the address field of the instruction?",
+   "options": [
+    "The effective address of the operand directly",
+    "The operand value itself",
+    "The address of a memory location that stores the effective address",
+    "The address stored in the program counter",
+    "The register number containing the operand"
+   ],
+   "answer": 2,
+   "solution": [
+    "The address field points to a memory cell; that cell holds the effective address of the operand.",
+    "So the operand needs two memory accesses: one for its address, one for the value."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "oop",
+   "t": "java",
+   "q": "A Java method counts characters without length():<pre>static int customStringLength(String str) {\n  if (str == null) throw new IllegalArgumentException(\"String cannot be null\");\n  int length = 0;\n  for (char c : str.toCharArray()) length++;\n  return length;\n}</pre>It is called with \"Hello, World!\" and the program prints the text and its length. What is the reported length?",
+   "options": [
+    "13",
+    "12",
+    "Compilation error",
+    "Runtime error: String cannot be null",
+    "14"
+   ],
+   "answer": 0,
+   "solution": [
+    "The loop counts every character: Hello (5) + comma (1) + space (1) + World (5) + ! (1) = 13."
+   ],
+   "check": "characters counted by script; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "Name the step that turns a greyscale image into a black-and-white image, and the edge detector that uses gradients, non-maximum suppression and hysteresis thresholding.",
+   "options": [
+    "Thresholding, Laplacian",
+    "Quantization, Sobel",
+    "Sampling, Prewitt",
+    "Thresholding, Canny",
+    "Compression, Roberts"
+   ],
+   "answer": 3,
+   "solution": [
+    "Thresholding: every pixel above a limit becomes white, the others black.",
+    "Gradient + non-maximum suppression + two thresholds (hysteresis) are the steps of the Canny detector."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "Which method makes a greyscale image by giving red, green and blue the same weight?",
+   "options": [
+    "Weighted luminance transformation",
+    "Unweighted averaging of the RGB channels",
+    "Edge-based grayscale transformation",
+    "Alpha-transparency mapping",
+    "Contrast-normalized grayscale encoding"
+   ],
+   "answer": 1,
+   "solution": [
+    "Unweighted average: (R + G + B) / 3.",
+    "The luminance method uses different weights (about 0.30 R + 0.59 G + 0.11 B), because the eye is most sensitive to green."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "os",
+   "t": "fork-ipc",
+   "q": "Which statement about the return value of <code>fork()</code> is correct?",
+   "options": [
+    "0 in the child and the child's PID (positive) in the parent",
+    "1 in the child and 0 in the parent",
+    "A negative value if fork fails",
+    "Both the first and the third statement",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "fork() returns twice: 0 in the child, the child's process ID in the parent.",
+    "If no process can be created it returns −1 in the parent. So both statements are right."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "Convert the hexadecimal number 1B0 to binary.",
+   "options": [
+    "000110110000",
+    "001011100000",
+    "000101110000",
+    "000110101000",
+    "000100110000"
+   ],
+   "answer": 0,
+   "solution": [
+    "Write each digit with four bits: 1 = 0001, B = 1011, 0 = 0000 → 000110110000."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "oop",
+   "t": "cpp",
+   "q": "Which of these C++ operators has the highest precedence?",
+   "options": [
+    "Addition (+)",
+    "Logical AND (&amp;&amp;)",
+    "Multiplication (*)",
+    "Function call operator (())",
+    "Assignment (=)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The function call operator () belongs to the postfix group, near the top of the table.",
+    "Then come * (multiplication), + (addition), &amp;&amp; and at the end = (assignment)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "oop",
+   "t": "cpp",
+   "q": "What does this C++ program print?<pre>int a = 25, b = 14;\ncout &lt;&lt; a &lt;&lt; \" + \" &lt;&lt; b &lt;&lt; \" = \" &lt;&lt; a + b;</pre>",
+   "options": [
+    "14 + 12 = 25",
+    "14 - 0 = 14",
+    "25 + 14 = 39",
+    "Compilation Error",
+    "Syntax Error"
+   ],
+   "answer": 2,
+   "solution": [
+    "+ binds more strongly than &lt;&lt;, so a + b = 39 is computed first. Output: 25 + 14 = 39."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "algo",
+   "t": "loop-analysis",
+   "q": "A C++ program fills a three-dimensional n × n × n matrix with three nested loops (each from 0 to n − 1) and prints every element. All single steps take constant time. What is its time complexity?",
+   "options": [
+    "O(n)",
+    "O(n²)",
+    "O(n³)",
+    "O(n log n)",
+    "O(log n)"
+   ],
+   "answer": 2,
+   "solution": [
+    "The innermost statement runs n · n · n = n³ times."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "On which TCP port do mail servers exchange mail with plain SMTP?",
+   "options": [
+    "80",
+    "25",
+    "110",
+    "143",
+    "465"
+   ],
+   "answer": 1,
+   "solution": [
+    "Port 25 is the classic SMTP port between servers.",
+    "110 = POP3, 143 = IMAP, 465 = SMTP over TLS, 80 = HTTP."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "ds",
+   "t": "stacks-queues",
+   "q": "Which data structure do text editors use for undo and redo?",
+   "options": [
+    "Queue",
+    "Stack",
+    "Linked List",
+    "Heap",
+    "Hash Table"
+   ],
+   "answer": 1,
+   "solution": [
+    "The last change must be undone first: last in, first out. That is a stack. Redo uses a second stack."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "What is it called when an image is converted so that every pixel has one of only two values?",
+   "options": [
+    "Binarization",
+    "Image Enhancement",
+    "Grayscale Conversion",
+    "Quantization",
+    "Segmentation"
+   ],
+   "answer": 0,
+   "solution": [
+    "Binarization. Greyscale conversion still leaves many shades; quantization reduces the number of levels in general."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "Which statement about COCOMO is true?",
+   "options": [
+    "COCOMO completely ignores cost drivers such as hardware and personnel factors.",
+    "COCOMO is mainly designed for managing Agile sprint backlogs and scrum cycles.",
+    "Intermediate COCOMO refines software effort estimation using cost drivers.",
+    "COCOMO estimates software quality using normalization and dependency analysis only.",
+    "COCOMO is primarily used for real-time packet scheduling in operating systems."
+   ],
+   "answer": 2,
+   "solution": [
+    "Basic COCOMO estimates effort from the program size only.",
+    "Intermediate COCOMO multiplies this by 15 cost drivers (product, hardware, people, project)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which Linux command shows how much disk space files and directories use?",
+   "options": [
+    "ls",
+    "df",
+    "du",
+    "top",
+    "mkdir"
+   ],
+   "answer": 2,
+   "solution": [
+    "du = disk usage of files and directories.",
+    "df shows the free space of whole file systems."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "dbms",
+   "t": "foreign-keys-integrity",
+   "q": "Which statement about a foreign key is true?",
+   "options": [
+    "A foreign key uniquely identifies every record in a table.",
+    "A foreign key is primarily used to sort records in ascending order.",
+    "A foreign key establishes a relationship between two tables using referenced values.",
+    "A foreign key must always contain only unique values.",
+    "A foreign key cannot contain duplicate or NULL values."
+   ],
+   "answer": 2,
+   "solution": [
+    "A foreign key refers to the primary (or unique) key of another table and so links the two tables.",
+    "It may contain duplicates and NULLs; the unique identification of rows is the job of the primary key."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "os",
+   "t": "file-systems",
+   "q": "What is the maximum file size in the original Macintosh Hierarchical File System (HFS)?",
+   "options": [
+    "2 GB",
+    "4 GB",
+    "8 GB",
+    "16 GB",
+    "32 GB"
+   ],
+   "answer": 0,
+   "solution": [
+    "HFS stores the file size in a 32-bit signed field, which allows 2 GB. HFS+ removed this limit."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "web",
+   "t": "web-applications",
+   "q": "Which of these is a high-level scripting language?",
+   "options": [
+    "Assembly",
+    "C",
+    "Perl",
+    "C++",
+    "Machine Language"
+   ],
+   "answer": 2,
+   "solution": [
+    "Perl is an interpreted scripting language. Machine language and assembly are low level; C and C++ are compiled system programming languages."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "se",
+   "t": "process-models",
+   "q": "A bank application has all its requirements fixed before development starts, the client is hardly involved later, and each phase must end before the next one begins. Which model fits?",
+   "options": [
+    "Agile",
+    "Waterfall",
+    "Spiral",
+    "V-Model",
+    "Prototyping"
+   ],
+   "answer": 1,
+   "solution": [
+    "Fixed requirements and a strict order of phases are exactly the conditions for the waterfall model.",
+    "Agile, spiral and prototyping are made for changing requirements and frequent feedback."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "ds",
+   "t": "stacks-queues",
+   "q": "The numbers 34, 25, 58, 96, 12 are pushed on a C++ stack in this order. A recursive function reverses the stack, and the program then prints it from top to bottom. What is printed?",
+   "options": [
+    "12 96 58 25 34",
+    "34 25 58 96 12",
+    "25 34 58 96 12",
+    "96 58 25 34 12",
+    "Compilation error"
+   ],
+   "answer": 1,
+   "solution": [
+    "Before reversing, the top is 12 (12 96 58 25 34 from the top).",
+    "After reversing, the first pushed number is on top: 34 25 58 96 12."
+   ],
+   "check": "simulated; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "os",
+   "t": "sjf-srtf",
+   "q": "P1, P2, P3 and P4 arrive at time 0 with bursts of 6, 8, 7 and 3 ms. What is the average waiting time with non-preemptive SJF?",
+   "options": [
+    "7.0 ms",
+    "5.5 ms",
+    "6.25 ms",
+    "5.0 ms",
+    "6.0 ms"
+   ],
+   "answer": 0,
+   "solution": [
+    "Order: P4 (0–3), P1 (3–9), P3 (9–16), P2 (16–24).",
+    "Waiting times: 0 + 3 + 9 + 16 = 28; 28 / 4 = 7 ms."
+   ],
+   "check": "computed; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "dbms",
+   "t": "functional-dependencies-closure",
+   "q": "For two attributes P and Q both P → Q and Q → P hold. What is this called?",
+   "options": [
+    "Partial Dependency",
+    "Full Functional Dependency",
+    "Transitive Dependency",
+    "Multivalued Dependency",
+    "Mutual Functional Dependency"
+   ],
+   "answer": 4,
+   "solution": [
+    "Each attribute determines the other: they depend on each other mutually (one-to-one). Example: roll number and e-mail address of a student."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "Which function of a hypervisor shares out CPU, memory and storage among the virtual machines?",
+   "options": [
+    "Virtual Machine Isolation",
+    "Hardware Emulation",
+    "Resource Allocation",
+    "Network Virtualization",
+    "Snapshot Management"
+   ],
+   "answer": 2,
+   "solution": [
+    "Resource allocation. Isolation keeps the machines apart; emulation imitates hardware; snapshots save a state."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "os",
+   "t": "process-states-schedulers",
+   "q": "Where do new processes wait before they are brought into main memory?",
+   "options": [
+    "Job Pool",
+    "Process Table",
+    "Ready Queue",
+    "Cache Memory",
+    "Stack"
+   ],
+   "answer": 0,
+   "solution": [
+    "In the job pool on disk. The long-term scheduler picks jobs from it and moves them into the ready queue in main memory."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "Which SQL operator checks whether a value equals any value of a given list?",
+   "options": [
+    "BETWEEN",
+    "IN",
+    "LIKE",
+    "EXISTS",
+    "DISTINCT"
+   ],
+   "answer": 1,
+   "solution": [
+    "IN: city IN ('Delhi', 'Pune') is short for city = 'Delhi' OR city = 'Pune'."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "os",
+   "t": "race-condition-critical-section",
+   "q": "Which statement about mutual exclusion is false?",
+   "options": [
+    "No two processes can execute in their critical sections simultaneously.",
+    "Multiple processes can safely access a shared critical resource simultaneously without synchronization.",
+    "Processes outside the critical section should not interfere with processes inside the critical section.",
+    "Mutual exclusion helps prevent race conditions during shared resource access.",
+    "Only one process is allowed to access a critical resource at a time."
+   ],
+   "answer": 1,
+   "solution": [
+    "Mutual exclusion exists precisely because several processes can NOT use a shared critical resource at the same time safely without synchronisation.",
+    "The other statements describe mutual exclusion correctly."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "web",
+   "t": "web-applications",
+   "q": "According to Fitts's law, what decides how long it takes to move the pointer to a target?",
+   "options": [
+    "The color of the target",
+    "The size of the cursor",
+    "The distance to the target and the size of the target",
+    "The screen resolution",
+    "The type of input device used"
+   ],
+   "answer": 2,
+   "solution": [
+    "Time grows with the distance and falls with the size of the target. That is why important buttons should be big and near."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "oop",
+   "t": "oop-concepts",
+   "q": "What is the main benefit of inheritance?",
+   "options": [
+    "Faster execution of programs",
+    "Enhanced code readability",
+    "Increased code reusability",
+    "Simplified debugging process",
+    "Improved memory management"
+   ],
+   "answer": 2,
+   "solution": [
+    "A derived class reuses the data and functions of its base class, so code is written once."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "web",
+   "t": "html-css-javascript",
+   "q": "What does the CSS property <code>z-index</code> control?",
+   "options": [
+    "It determines the horizontal position of an element.",
+    "It specifies the vertical position of an element.",
+    "It controls the stacking order of elements along the z-axis.",
+    "It adjusts the opacity of an element.",
+    "It sets the font size of an element."
+   ],
+   "answer": 2,
+   "solution": [
+    "When positioned elements overlap, the one with the higher z-index lies on top."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "dbms",
+   "t": "sql-group-by-having",
+   "q": "Which of these is an SQL aggregate function?",
+   "options": [
+    "CONCAT()",
+    "AVG()",
+    "SUBSTRING()",
+    "LENGTH()",
+    "NOW()"
+   ],
+   "answer": 1,
+   "solution": [
+    "AVG computes one value from many rows. CONCAT, SUBSTRING and LENGTH work on one text value, NOW gives the current time."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "dbms",
+   "t": "relational-model-keys",
+   "q": "Which statement about super keys and primary keys is wrong?",
+   "options": [
+    "Every primary key is a super key.",
+    "A super key may contain additional attributes not required for unique identification.",
+    "A table can have multiple super keys.",
+    "Every super key is selected as the primary key of a table.",
+    "A primary key uniquely identifies each record in a table."
+   ],
+   "answer": 3,
+   "solution": [
+    "A table can have many super keys, but only one of its minimal ones (candidate keys) is chosen as the primary key."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "os",
+   "t": "windows",
+   "q": "What is the Windows command <code>netsh</code> used for?",
+   "options": [
+    "To modify network interface settings.",
+    "To create a new directory.",
+    "To open the Task Manager.",
+    "To install a software application.",
+    "To check the system temperature."
+   ],
+   "answer": 0,
+   "solution": [
+    "netsh (network shell) shows and changes network settings such as IP addresses, firewall rules and Wi-Fi profiles."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "oop",
+   "t": "java",
+   "q": "What does this Java program print?<pre>String str = \"2237\\u3456\\u7891\" + \"011\";\nint length = str.length();\nSystem.out.println(\"Length of the string : \" + length);</pre>",
+   "options": [
+    "19",
+    "13",
+    "17",
+    "9",
+    "Compilation error"
+   ],
+   "answer": 3,
+   "solution": [
+    "\\u3456 and \\u7891 are Unicode escapes: each is one character.",
+    "2237 (4) + 1 + 1 + 011 (3) = 9."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "In which DDoS attack are ICMP echo requests with the victim's address as false sender sent to a broadcast address?",
+   "options": [
+    "SYN Flood",
+    "Ping of Death",
+    "Smurf Attack",
+    "DNS Amplification",
+    "UDP Flood"
+   ],
+   "answer": 2,
+   "solution": [
+    "Smurf attack: every host of the network answers the ping, and all replies hit the victim.",
+    "Ping of death is one oversized packet, SYN flood uses half-open TCP connections."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "Which statement about <code>#define</code> in C is wrong?",
+   "options": [
+    "It can create symbolic constants",
+    "It can define macros with parameters",
+    "Macros are expanded by the preprocessor before compilation",
+    "Macros can run over several lines with a backslash at the line end",
+    "Macros check the types of their arguments like functions do"
+   ],
+   "answer": 4,
+   "solution": [
+    "The preprocessor only replaces text; it knows nothing about types. So there is no type checking."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Which Linux tool is used mainly for network scanning and security audits?",
+   "options": [
+    "netset",
+    "tcpdump",
+    "ifconfig",
+    "nmap",
+    "traceroute"
+   ],
+   "answer": 3,
+   "solution": [
+    "nmap finds hosts, open ports and services.",
+    "tcpdump records packets, traceroute shows the path, ifconfig shows interfaces."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "Which MongoDB feature keeps data available when a server or a network link fails?",
+   "options": [
+    "Sharding",
+    "Indexing",
+    "Replication",
+    "Aggregation",
+    "Caching"
+   ],
+   "answer": 2,
+   "solution": [
+    "Replication: a replica set holds copies on several servers, and another one takes over when the primary fails.",
+    "Sharding splits the data to handle more load."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "Which of these IPv6 addresses is a link-local address?",
+   "options": [
+    "2001:0db8:abcd:0012:0000:0000:0000:0001",
+    "FE80:0000:0000:0000:0202:B3FF:FE1E:8329",
+    "FF02:0000:0000:0000:0000:0000:0000:0001",
+    "::1",
+    "2001:4860:4860::8888"
+   ],
+   "answer": 1,
+   "solution": [
+    "Link-local addresses start with FE80::/10.",
+    "2001:… is global unicast, FF02:… is multicast, ::1 is the loopback address."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "Set A has 4 elements and set B has 5. How many elements does A × B have?",
+   "options": [
+    "9",
+    "45",
+    "20",
+    "54",
+    "None of the above"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every element of A pairs with every element of B: 4 · 5 = 20."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "Salesforce CRM is an example of which cloud service model?",
+   "options": [
+    "Infrastructure as a Service (IaaS)",
+    "Platform as a Service (PaaS)",
+    "Software as a Service (SaaS)",
+    "Database Management System (DBMS)",
+    "None of the above"
+   ],
+   "answer": 2,
+   "solution": [
+    "The user gets a finished application in the browser: Software as a Service."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "cn",
+   "t": "network-security",
+   "q": "What does salting do when passwords are hashed?",
+   "options": [
+    "It converts plain text into hashed text using the MD5 algorithm without adding any extra data.",
+    "It adds a random value to the input data before hashing to make each hash unique.",
+    "It encrypts the hashed data using a symmetric encryption algorithm.",
+    "It stores the hash directly without any modification or additional data.",
+    "It compresses the hash to reduce storage space."
+   ],
+   "answer": 1,
+   "solution": [
+    "A random value (salt) is added to each password before hashing. Equal passwords then get different hashes, and ready-made hash tables (rainbow tables) are useless."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "The internet connection works, but a website cannot be reached by its name. Which of these is the most likely reason?",
+   "options": [
+    "DNS server is down or misconfigured",
+    "The website’s IP address has changed recently",
+    "Browser cache is not cleared",
+    "Incorrect firewall settings",
+    "Outdated operating system"
+   ],
+   "answer": 0,
+   "solution": [
+    "Names are turned into IP addresses by DNS. If the DNS server is down or wrongly set, names do not work although the connection does.",
+    "Quick test: can the site be reached by its IP address?"
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "coa",
+   "t": "cache-memory",
+   "q": "What is a cache hit?",
+   "options": [
+    "Data is transferred directly to the hard drive",
+    "Data is fetched from main memory into the cache",
+    "Requested data is retrieved directly from the cache memory",
+    "Data is permanently stored in the cache",
+    "The cache memory is cleared"
+   ],
+   "answer": 2,
+   "solution": [
+    "The requested data is found in the cache, so main memory is not needed. If it is not there, it is a cache miss."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "is",
+   "t": "computer-basics",
+   "q": "Which Excel formula calculates A1*2 only when A1 contains a number (a value) and gives 0 otherwise?",
+   "options": [
+    "=IF(CELL(\"contents\",A1)=\"v\",A1*2,0)",
+    "=IF(CELL(\"format\",A1)=\"v\",A1*2,0)",
+    "=IF(CELL(\"type\",A1)=\"v\",A1*2,0)",
+    "=IF(CELL(\"address\",A1)=\"v\",A1*2,0)",
+    "=IF(CELL(\"col\",A1)=\"v\",A1*2,0)"
+   ],
+   "answer": 2,
+   "solution": [
+    "CELL(\"type\", A1) returns \"v\" for a value, \"l\" for text (label) and \"b\" for blank."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "os",
+   "t": "thrashing-working-set",
+   "q": "A system spends more time moving pages between RAM and disk than doing real work. What is this called?",
+   "options": [
+    "Deadlock",
+    "Thrashing",
+    "Starvation",
+    "Fragmentation",
+    "Bottleneck"
+   ],
+   "answer": 1,
+   "solution": [
+    "Thrashing. The processes have too few frames, so page faults never stop. Fewer processes or more memory help."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "dbms",
+   "t": "plsql-triggers-tcl",
+   "q": "Which of these commands can normally be rolled back before COMMIT?",
+   "options": [
+    "SELECT",
+    "COMMIT",
+    "DELETE",
+    "CREATE",
+    "ALTER"
+   ],
+   "answer": 2,
+   "solution": [
+    "DELETE is DML: it is logged and can be undone with ROLLBACK.",
+    "CREATE and ALTER are DDL and commit by themselves in many systems (Oracle, MySQL); SELECT changes nothing."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What does the Linux command <code>tcpdump</code> do?",
+   "options": [
+    "To capture and analyze network packets.",
+    "To display disk usage statistics.",
+    "To monitor CPU and memory usage.",
+    "To manage user accounts.",
+    "To create and manage cron jobs."
+   ],
+   "answer": 0,
+   "solution": [
+    "It records and shows the packets that pass a network interface, like a command-line Wireshark."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "dbms",
+   "t": "sql-nulls-views",
+   "q": "Which term stands for a missing or unknown value in a relational database?",
+   "options": [
+    "Empty table",
+    "Derived value",
+    "Null value",
+    "Default value",
+    "Zero value"
+   ],
+   "answer": 2,
+   "solution": [
+    "NULL. It is not zero, not an empty string and not a default value."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "A C program reads a file with fgetc() until EOF and then calls <code>feof(file)</code>. Why?",
+   "options": [
+    "To read the next character from the file stream",
+    "To determine whether the end-of-file indicator for the file stream has been set",
+    "To close the file after all characters are read",
+    "To move the file pointer to the beginning of the file",
+    "To open the file in read mode"
+   ],
+   "answer": 1,
+   "solution": [
+    "fgetc returns EOF both at the end of the file and after a read error. feof tells whether the end-of-file indicator is set, so the program knows it was a normal end."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "A class B network (/16) is divided with the mask /20. Subnet zero is allowed. How many subnets are there?",
+   "options": [
+    "8",
+    "16",
+    "32",
+    "64",
+    "256"
+   ],
+   "answer": 1,
+   "solution": [
+    "20 − 16 = 4 bits are borrowed: 2⁴ = 16 subnets."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Which feature of a layer 2 switch divides one network into several broadcast domains?",
+   "options": [
+    "Spanning Tree Protocol (STP)",
+    "Port Mirroring",
+    "VLAN (Virtual Local Area Network)",
+    "Link Aggregation",
+    "QoS (Quality of Service)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each VLAN is its own broadcast domain. STP prevents loops, link aggregation bundles cables."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which connector is used with coaxial cable for high-frequency signals?",
+   "options": [
+    "BNC",
+    "HDMI",
+    "RJ45",
+    "DVI",
+    "PS/2"
+   ],
+   "answer": 0,
+   "solution": [
+    "BNC connectors are used with coaxial cable. RJ45 belongs to twisted pair; HDMI and DVI are for displays."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "On which OSI layer does a repeater work?",
+   "options": [
+    "Physical Layer",
+    "Data Link Layer",
+    "Network Layer",
+    "Transport Layer",
+    "Application Layer"
+   ],
+   "answer": 0,
+   "solution": [
+    "A repeater only refreshes the electrical or optical signal: physical layer.",
+    "Bridge and switch = data link layer, router = network layer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "web",
+   "t": "web-applications",
+   "q": "What does PHP's <code>var_dump()</code> do?",
+   "options": [
+    "It assigns default values to one or more variables during execution.",
+    "It dumps information about one or more variables, including their type and value.",
+    "It formats and logs error messages for debugging purposes.",
+    "It creates a new variable and sets its data type automatically.",
+    "It initializes arrays and objects for further processing."
+   ],
+   "answer": 1,
+   "solution": [
+    "It prints the type and the value of variables, including the contents of arrays and objects. It is a debugging help."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "Which of these functions is not declared in &lt;stdio.h&gt;?",
+   "options": [
+    "printf()",
+    "scanf()",
+    "fopen()",
+    "sqrt()",
+    "fprintf()"
+   ],
+   "answer": 3,
+   "solution": [
+    "sqrt() is declared in &lt;math.h&gt;. The others are input/output functions."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "Which of these sorting algorithms has a worst case of O(n²)?",
+   "options": [
+    "Merge Sort",
+    "Radix Sort",
+    "Bubble Sort",
+    "Heap Sort",
+    "None of the above"
+   ],
+   "answer": 2,
+   "solution": [
+    "Bubble sort. Merge sort and heap sort are O(n log n); radix sort is O(d · n)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "ds",
+   "t": "stacks-queues",
+   "q": "The postfix expression 6 2 3 + − 3 8 2 / + * is evaluated with a stack. What is the largest number of operands on the stack at one time?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "None of the above"
+   ],
+   "answer": 3,
+   "solution": [
+    "6 2 3 → three items; + gives 6 5; − gives 1.",
+    "Then 3 8 2 are pushed on top of 1: four items. That is the maximum.",
+    "(Result: 8/2 = 4, 3 + 4 = 7, 1 · 7 = 7.)"
+   ],
+   "check": "simulated; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "algo",
+   "t": "minimum-spanning-tree",
+   "q": "Which algorithm is NOT used to find a minimum spanning tree?",
+   "options": [
+    "Kruskal's Algorithm",
+    "Prim's Algorithm",
+    "Boruvka's Algorithm",
+    "Bellman-Ford Algorithm",
+    "Reverse-Delete Algorithm"
+   ],
+   "answer": 3,
+   "solution": [
+    "Bellman–Ford finds shortest paths, also with negative edges.",
+    "Kruskal, Prim, Borůvka and reverse-delete all build a minimum spanning tree."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "dbms",
+   "t": "transactions-acid",
+   "q": "Which ACID property says that a transaction takes the database from one valid state to another?",
+   "options": [
+    "Atomicity",
+    "Consistency",
+    "Isolation",
+    "Durability",
+    "None of the above"
+   ],
+   "answer": 1,
+   "solution": [
+    "Consistency: all rules (keys, constraints, totals) hold before and after the transaction."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "Which schema is the usual design for fact and dimension tables in a data warehouse?",
+   "options": [
+    "Star schema",
+    "Mesh schema",
+    "Hierarchical schema",
+    "Graph schema",
+    "None of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "Star schema: one fact table in the middle, dimension tables around it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Which authorization framework gives web applications access by tokens and is often a part of single sign-on?",
+   "options": [
+    "Secure Sockets Layer",
+    "Kerberos",
+    "OAuth 2.0",
+    "Lightweight Directory Access Protocol",
+    "Transport Layer Security"
+   ],
+   "answer": 2,
+   "solution": [
+    "OAuth 2.0 gives an application a limited access token instead of the user's password.",
+    "OpenID Connect adds the login (identity) on top of it."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

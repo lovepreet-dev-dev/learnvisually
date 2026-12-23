@@ -1,0 +1,57 @@
+[
+{
+"id": "ibps-so-2022-mains-7",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2022 (memory-based)",
+"year": 2022,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 1,
+"neg": 0.25,
+"q": "Four processes share three resource types. Available = (3, 2, 1).<table><tr><th>Process</th><th>Allocation</th><th>Maximum</th></tr><tr><td>P1</td><td>0 1 0</td><td>7 5 3</td></tr><tr><td>P2</td><td>2 0 0</td><td>3 2 2</td></tr><tr><td>P3</td><td>3 0 2</td><td>9 0 2</td></tr><tr><td>P4</td><td>2 1 1</td><td>2 2 2</td></tr></table>How many safe sequences does the banker's algorithm find?",
+"type": "MCQ",
+"options": [
+"0",
+"1",
+"2",
+"3",
+"4"
+],
+"answer": 0,
+"solution": [
+"Need: P1 (7,4,3), P2 (1,2,2), P3 (6,0,0), P4 (0,1,1).",
+"P4 can run → available (5,3,2); then P2 → (7,3,2); then P3 → (10,3,4).",
+"P1 needs 4 of R2, but at most 3 can ever be free. So P1 can never finish: the state is unsafe and there are 0 safe sequences."
+],
+"verified": "worked out by hand; all orders end at P1; agrees with the key",
+"src": "paper:ibps-so-2022-mains Q7"
+},
+{
+"id": "ibps-so-2013-41",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT 2013 (memory-based)",
+"year": 2013,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 1,
+"neg": 0.25,
+"q": "With what does the banker's algorithm deal?",
+"type": "MCQ",
+"options": [
+"Deadlock prevention",
+"Deadlock avoidance",
+"Deadlock recovery",
+"Mutual exclusion",
+"All of these"
+],
+"answer": 1,
+"solution": [
+"It grants a request only if the system stays in a safe state: avoidance.",
+"Prevention removes one of the four deadlock conditions."
+],
+"verified": "solved here",
+"src": "paper:ibps-so-2013 Q41"
+}
+]

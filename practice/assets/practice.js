@@ -44,6 +44,8 @@
       return idx;
     });
   }
+  /* extra exams (UGC NET, bank SO IT …) live in extra/data/<s>/<t>.json, never in data/ (GATE sets, tests and mocks) */
+  function loadExtra(s, t) { return getJSON("extra/data/" + s + "/" + t + ".json").catch(function () { return []; }); }
   function loadTopic(s, t) { return getJSON("data/" + s + "/" + t + ".json"); }
   function loadSubject(s) {
     return loadIndex().then(function (idx) {
@@ -58,8 +60,10 @@
     refs.forEach(function (r) { if (r.s && r.t) files[r.s + "/" + r.t] = [r.s, r.t]; });
     var want = {};
     refs.forEach(function (r) { want[r.id] = 1; });
-    return Promise.all(Object.keys(files).map(function (k) { return loadTopic(files[k][0], files[k][1]).catch(function () { return []; }); }))
-      .then(function (lists) { return flat(lists).filter(function (q) { return want[q.id]; }); });
+    return loadIndex().then(function () { return Promise.all(Object.keys(files).map(function (k) {
+      var s = files[k][0], t = files[k][1], x = refs.some(function (r) { return r.s === s && r.t === t && !/^(gate|ugcnet|isro)[a-z]*-\d/.test(r.id); });
+      return Promise.all([(s + "/" + t) in idxPage ? loadTopic(s, t).catch(function () { return []; }) : [], x ? loadExtra(s, t) : []]).then(flat);
+    })); }).then(function (lists) { return flat(lists).filter(function (q) { return want[q.id]; }); });
   }
   function flat(lists) { return [].concat.apply([], lists); }
   /* the 10 fixed mocks: frozen list in data/mocks.json; if it is missing or stale, fall back to the seeded generator */
@@ -113,7 +117,9 @@
     if (!bm) $("#lvp-bm").setAttribute("aria-disabled", "true");
     exportButton($("#lvp-io"));
 
-    loadIndex().then(function (idx) {
+    Promise.all([loadIndex(), getJSON("topics.json").catch(function () { return { subjects: [] }; })]).then(function (r) {
+      var idx = r[0], extra = {}, tops = r[1].subjects;
+      tops.forEach(function (sb) { sb.topics.forEach(function (t) { if (t.extra) extra[sb.id + "/" + t.topic] = t.extra; }); });
       var subs = {}, order = [];
       idx.forEach(function (e) { if (!subs[e.subject]) { subs[e.subject] = []; order.push(e.subject); } subs[e.subject].push(e); });
       var catOrder = cat.subjects.map(function (s) { return s.id; });
@@ -128,13 +134,18 @@
       });
       var total = idx.reduce(function (a, e) { return a + e.count; }, 0);
       $("#lvp-total").textContent = total;
+      function extraNote(s) { // "+ 57 UGC NET / bank"
+        var x = 0;
+        ((tops.filter(function (y) { return y.id === s; })[0] || {}).topics || []).forEach(function (t) { (t.extra || []).forEach(function (g) { x += g.count; }); });
+        return x ? " + " + x + " UGC NET / bank" : "";
+      }
       var host = $("#lvp-sets"), html = "";
       order.forEach(function (s, si) {
         var catTopics = cat.topics.filter(function (t) { return t.subject === s; }).map(function (t) { return t.slug; });
         var list = subs[s].slice().sort(function (a, b) { return (catTopics.indexOf(a.topic) + 1 || 999) - (catTopics.indexOf(b.topic) + 1 || 999); });
         var n = list.reduce(function (a, e) { return a + e.count; }, 0);
         html += '<details class="lvp-subject"' + (si === 0 ? " open" : "") + '><summary><span>' + esc(subjectTitle(s)) +
-          '</span><span class="lvp-muted">' + list.length + " topics · " + n + " PYQs</span></summary><ul class=\"lvp-topics\">";
+          '</span><span class="lvp-muted">' + list.length + " topics · " + n + " PYQs" + extraNote(s) + "</span></summary><ul class=\"lvp-topics\">";
         list.forEach(function (e) {
           // must match C.topicSets(list, 10): sets of 10, a last set under 5 joins the one before
           var btns = "", sets = e.count <= 10 ? 1 : Math.floor(e.count / 10) + (e.count % 10 >= 5 ? 1 : 0);
@@ -145,12 +156,35 @@
           }
           var name = esc(e.title || topicTitle(s, e.topic));
           html += '<li><div class="lvp-topic-name"><a href="' + s + "/" + e.topic + '.html">' + name + "</a>" +
-            '<span class="lvp-muted">' + e.count + " PYQs" + (e.page ? ' · <a href="../cs/' + s + "/" + e.topic + '.html">learn the topic</a>' : "") + "</span></div><div class=\"lvp-setrow\">" + btns + "</div></li>";
+            '<span class="lvp-muted">' + e.count + " PYQs" + (e.page ? ' · <a href="../cs/' + s + "/" + e.topic + '.html">learn the topic</a>' : "") + "</span></div><div class=\"lvp-setrow\">" + btns + extraSets(s, e.topic, extra[s + "/" + e.topic]) + "</div></li>";
+        });
+        ((tops.filter(function (x) { return x.id === s; })[0] || {}).topics || []).forEach(function (t) { // topics GATE does not ask
+          if (!t.count) html += '<li><div class="lvp-topic-name"><a href="' + s + "/" + t.topic + '.html">' + esc(t.title) + '</a><span class="lvp-muted">not in GATE papers</span></div><div class="lvp-setrow">' + extraSets(s, t.topic, t.extra) + "</div></li>";
         });
         html += '<li class="lvp-subjlink"><a href="' + s + '/index.html">All ' + esc(subjectTitle(s)) + " topics on one page →</a></li></ul></details>";
       });
+      tops.forEach(function (sb) { // whole subjects GATE does not have
+        if (subs[sb.id]) return;
+        var n = 0, li = sb.topics.map(function (t) {
+          n += t.extra.reduce(function (a, x) { return a + x.count; }, 0);
+          return '<li><div class="lvp-topic-name"><a href="' + sb.id + "/" + t.topic + '.html">' + esc(t.title) + '</a><span class="lvp-muted">not in GATE papers</span></div><div class="lvp-setrow">' + extraSets(sb.id, t.topic, t.extra) + "</div></li>";
+        }).join("");
+        html += '<details class="lvp-subject"><summary><span>' + esc(sb.title) + '</span><span class="lvp-muted">' + sb.topics.length + " topics · " + n +
+          ' UGC NET / bank questions</span></summary><ul class="lvp-topics">' + li + '<li class="lvp-subjlink"><a href="' + sb.id + '/index.html">All ' + esc(sb.title) + " topics on one page →</a></li></ul></details>";
+      });
       host.innerHTML = html;
     }).catch(function (e) { $("#lvp-sets").innerHTML = '<p class="lvp-err">Could not load the question bank (' + esc(e.message) + ").</p>"; });
+  }
+  function extraSets(s, t, list) {
+    return (list || []).map(function (x) {
+      var h = "";
+      for (var k = 1; k <= x.sets; k++) {
+        var b = bestFor("set:" + s + "/" + t + "/" + x.id + "-" + k);
+        h += '<a class="lvp-set lvp-xset' + (b ? " done" : "") + '" href="' + s + "/" + t + ".html#set-" + x.id + "-" + k + '">' + esc(x.short) + " " + k +
+          (b ? ' <span class="lvp-setpct">' + pct(Math.max(0, b.total), b.max) + "%</span>" : "") + "</a>";
+      }
+      return h;
+    }).join("");
   }
   function stat(v, l) { return '<div class="lvp-stat"><b>' + v + "</b><span>" + l + "</span></div>"; }
 

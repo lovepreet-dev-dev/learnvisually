@@ -1,0 +1,134 @@
+[
+{
+"id": "ibps-so-2025-mains-44",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2025 (memory-based)",
+"year": 2025,
+"subject": "dbms",
+"topic": "transactions-acid",
+"marks": 1,
+"neg": 0.25,
+"q": "An account has a balance of 1500. A transaction starts, sets a savepoint, adds 100, runs ROLLBACK TO SAVEPOINT and then COMMIT. What happens to the balance?",
+"type": "MCQ",
+"options": [
+"Account increases",
+"Account decreases",
+"Account remains same",
+"Account becomes 0",
+"None of the above"
+],
+"answer": 2,
+"solution": [
+"The addition comes after the savepoint, so ROLLBACK TO SAVEPOINT undoes it.",
+"COMMIT then saves the unchanged value: 1500."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2025-mains Q44"
+},
+{
+"id": "ibps-so-2025-mains-51",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2025 (memory-based)",
+"year": 2025,
+"subject": "dbms",
+"topic": "transactions-acid",
+"marks": 1,
+"neg": 0.25,
+"q": "Money is debited from your account, the system fails, and your friend's account is never credited. Which transaction property was broken?",
+"type": "MCQ",
+"options": [
+"Consistency",
+"Atomicity",
+"Isolation",
+"Durability",
+"Integrity"
+],
+"answer": 1,
+"solution": [
+"Atomicity: either both steps happen or none.",
+"A correct DBMS would undo the debit during recovery."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2025-mains Q51"
+},
+{
+"id": "ibps-so-2024-mains-55",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2024 (memory-based)",
+"year": 2024,
+"subject": "dbms",
+"topic": "transactions-acid",
+"marks": 1,
+"neg": 0.25,
+"q": "Which ACID property says that a transaction runs completely or not at all?",
+"type": "MCQ",
+"options": [
+"Consistency",
+"Isolation",
+"Recoverability",
+"Atomicity",
+"Durability"
+],
+"answer": 3,
+"solution": [
+"Atomicity: after a failure, partial changes are undone."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2024-mains Q55"
+},
+{
+"id": "ibps-so-2023-mains-58",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "IBPS SO IT Mains 2023 (memory-based)",
+"year": 2023,
+"subject": "dbms",
+"topic": "transactions-acid",
+"marks": 1,
+"neg": 0.25,
+"q": "Which ACID property says that a transaction takes the database from one valid state to another?",
+"type": "MCQ",
+"options": [
+"Atomicity",
+"Consistency",
+"Isolation",
+"Durability",
+"None of the above"
+],
+"answer": 1,
+"solution": [
+"Consistency: all rules (keys, constraints, totals) hold before and after the transaction."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:ibps-so-2023-mains Q58"
+},
+{
+"id": "sbi-so-2015-139",
+"group": "bank",
+"exam": "Bank SO IT",
+"label": "SBI SO IT 2015 (memory-based)",
+"year": 2015,
+"subject": "dbms",
+"topic": "transactions-acid",
+"marks": 1,
+"neg": 0.25,
+"q": "Transactions are being posted to a database when processing suddenly stops. What protects their integrity best?",
+"type": "MCQ",
+"options": [
+"Accuracy checks",
+"Database integrity checks",
+"Input controls",
+"Validation checks",
+"Database commits and rollbacks"
+],
+"answer": 4,
+"solution": [
+"A transaction that did not reach COMMIT is rolled back after the crash, so no half-finished transaction remains."
+],
+"verified": "solved here",
+"src": "paper:sbi-so-2015 Q139"
+}
+]

@@ -1,0 +1,1133 @@
+{
+ "group": "bank",
+ "label": "IBPS SO IT Mains 2024",
+ "year": 2024,
+ "marks": 1,
+ "neg": 0.25,
+ "source": "recalled paper, exam held 14 Dec 2024",
+ "skipped": {},
+ "questions": [
+  {
+   "no": 1,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A packet of L bits travels from source to destination through N routers that use store-and-forward switching. Every link runs at R bits per second. Ignoring all other delays, how long does the transfer take?",
+   "options": [
+    "L/R",
+    "N·L/R",
+    "(N + 1)·L/R",
+    "(N − 1)·L/R",
+    "L/(N·R)"
+   ],
+   "answer": 2,
+   "solution": [
+    "N routers in between means N + 1 links.",
+    "Store-and-forward: the whole packet (L/R seconds) is sent again on every link, so the total is (N + 1)·L/R."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "oop",
+   "t": "cpp",
+   "q": "Which arithmetic is allowed on pointers in C++?",
+   "options": [
+    "Pointer multiplication",
+    "Pointer division",
+    "Pointer addition and pointer subtraction with integers",
+    "Pointer modulus operation",
+    "Pointer exponentiation"
+   ],
+   "answer": 2,
+   "solution": [
+    "You can add an integer to a pointer or subtract one from it; the address moves by that many elements.",
+    "Two pointers into the same array may also be subtracted. Multiplying, dividing or taking the modulus of a pointer is a compile error."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "algo",
+   "t": "dynamic-programming-intro",
+   "q": "The longest increasing subsequence of n numbers is found with the usual dynamic programming table and two nested loops. What is the running time?",
+   "options": [
+    "O(n)",
+    "O(n log n)",
+    "O(n²)",
+    "O(log n)",
+    "O(n³)"
+   ],
+   "answer": 2,
+   "solution": [
+    "For every position i all earlier positions j are checked: about n²/2 steps, so O(n²).",
+    "A different method with binary search needs O(n log n), but the question asks about the nested loops."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "prog",
+   "t": "python",
+   "q": "Which mode opens a file in Python so that new text is written after the existing content?",
+   "options": [
+    "r",
+    "w",
+    "x",
+    "a",
+    "rb"
+   ],
+   "answer": 3,
+   "solution": [
+    "\"a\" = append. \"w\" empties the file first, \"x\" creates a new file and fails if it exists, \"r\" only reads."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "oop",
+   "t": "cpp",
+   "q": "What do <code>endl</code> and <code>setw</code> do in C++ output?",
+   "options": [
+    "endl formats output width, while setw inserts a new line",
+    "endl inserts a new line, while setw sets the output field width",
+    "endl reads input data, while setw displays output",
+    "endl allocates memory, while setw controls loops",
+    "endl performs type conversion, while setw handles exceptions"
+   ],
+   "answer": 1,
+   "solution": [
+    "endl writes a newline and flushes the output; setw(n) sets the width of the next printed field."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which option makes <code>ls</code> sort files by the time of their last change?",
+   "options": [
+    "ls -a",
+    "ls -l",
+    "ls -r",
+    "ls -t",
+    "ls -s"
+   ],
+   "answer": 3,
+   "solution": [
+    "ls -t sorts by modification time, newest first.",
+    "-a shows hidden files, -l the long format, -r reverses the order, -s shows sizes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "os",
+   "t": "file-systems",
+   "q": "Which of these is NOT a real file system?",
+   "options": [
+    "NTFS",
+    "exFAT",
+    "FAT32",
+    "FAT84",
+    "ReFS"
+   ],
+   "answer": 3,
+   "solution": [
+    "NTFS, exFAT, FAT32 and ReFS are Microsoft file systems. The FAT family has FAT12, FAT16 and FAT32; FAT84 does not exist."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "Which OLAP operation picks one value of a dimension and so takes a smaller part out of a data cube?",
+   "options": [
+    "Drill-up",
+    "Roll-up",
+    "Slice",
+    "Pivot",
+    "Drill-through"
+   ],
+   "answer": 2,
+   "solution": [
+    "Slice fixes one dimension, for example year = 2024.",
+    "Roll-up summarises, pivot turns the view, drill-through opens the underlying records."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "se",
+   "t": "testing",
+   "q": "Which testing checks that the finished software meets the business needs and can be accepted by the customer?",
+   "options": [
+    "Unit Testing",
+    "Integration Testing",
+    "Blackbox Testing",
+    "Acceptance Testing",
+    "Regression Testing"
+   ],
+   "answer": 3,
+   "solution": [
+    "Acceptance testing is done at the end, with or by the customer.",
+    "Unit → integration → system → acceptance is the usual order."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "In which data warehouse schema do several fact tables share dimension tables?",
+   "options": [
+    "Star Schema",
+    "Snowflake Schema",
+    "Hierarchical Schema",
+    "Fact Constellation Schema",
+    "Relational Schema"
+   ],
+   "answer": 3,
+   "solution": [
+    "Fact constellation (galaxy) schema: several stars that share dimensions.",
+    "A star has one fact table; a snowflake is a star with normalised dimensions."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "oop",
+   "t": "oop-concepts",
+   "q": "Which OOP idea means showing only what the user needs and hiding how it works inside?",
+   "options": [
+    "Inheritance",
+    "Abstraction",
+    "Encapsulation",
+    "Polymorphism",
+    "Overloading"
+   ],
+   "answer": 1,
+   "solution": [
+    "Abstraction shows the essential features and hides the implementation.",
+    "Encapsulation is the tool: data and methods are packed together and protected."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "prog",
+   "t": "python",
+   "q": "What does this Python code print?<pre>names = [\"Aman\", \"Rahul\", \"Peter\"]\nnames.insert(1, \"John\")\nprint(names[1])</pre>",
+   "options": [
+    "Aman",
+    "Rahul",
+    "Peter",
+    "John",
+    "Error"
+   ],
+   "answer": 3,
+   "solution": [
+    "insert(1, …) puts John at index 1 and moves the rest: [Aman, John, Rahul, Peter]."
+   ],
+   "check": "run with Python 3; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "prog",
+   "t": "python",
+   "q": "What does this Python code print?<pre>a = (1, 2, 3, 4, 5)\nprint(a[-4:-1])</pre>",
+   "options": [
+    "(2, 3, 4)",
+    "(3, 4, 5)",
+    "(3, 4)",
+    "(2, 3, 4, 5)",
+    "(1, 2, 3)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Index −4 is the value 2, index −1 is the value 5. The end of a slice is not included, so the result is (2, 3, 4)."
+   ],
+   "check": "run with Python 3; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "oop",
+   "t": "oop-concepts",
+   "q": "Which statement correctly describes the difference between composition and aggregation?",
+   "options": [
+    "Aggregation represents stronger dependency than Composition",
+    "In Composition, the child object depends on the lifecycle of the parent object",
+    "Composition allows child objects to exist independently of the parent",
+    "Aggregation and Composition both represent identical relationships",
+    "Composition is used only for multiple inheritance relationships"
+   ],
+   "answer": 1,
+   "solution": [
+    "Composition is a strong \"part of\": rooms do not exist without the house.",
+    "Aggregation is a weak \"has a\": the teacher still exists when the department closes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "oop",
+   "t": "cpp",
+   "q": "What is a global variable in C++ used for?",
+   "options": [
+    "To store values that can be accessed only inside a loop",
+    "To create variables that exist only during function execution",
+    "To allow data to be accessed from multiple functions in a program",
+    "To permanently store data inside a file",
+    "To declare variables that cannot be modified"
+   ],
+   "answer": 2,
+   "solution": [
+    "It is declared outside all functions, so every function of the program can read and change it.",
+    "That is also its danger: any function can change it by mistake."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C program print?<pre>#include &lt;stdio.h&gt;\nint main() {\n  int a = 1;\n  a += 3;\n  printf(\"%d\", a + a);\n  return 0;\n}</pre>",
+   "options": [
+    "4",
+    "6",
+    "8",
+    "10",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "a += 3 makes a = 4; a + a = 8."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "ds",
+   "t": "arrays-address-calculation",
+   "q": "Which data type is used in programming languages to hold a sequence of characters?",
+   "options": [
+    "String",
+    "Stack",
+    "Queue",
+    "Tree",
+    "Graph"
+   ],
+   "answer": 0,
+   "solution": [
+    "A string is a sequence of characters, stored in memory like an array of characters."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which of these is a correct <code>for</code> loop over a list of values in Bash?",
+   "options": [
+    "<code>for(i=0; i&lt;5; i++) { }</code>",
+    "<code>for i in 1 2 3 4 5; do echo $i; done</code>",
+    "<code>foreach i = 1 to 5 … end</code>",
+    "<code>loop i from 1 to 5 … print $i</code>",
+    "<code>for i = 1:5 … endfor</code>"
+   ],
+   "answer": 1,
+   "solution": [
+    "The Bash form is: for name in list; do commands; done.",
+    "The other forms belong to C, to other languages or to no language."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "os",
+   "t": "windows",
+   "q": "Which command repairs the master boot record from the Windows Recovery Environment?",
+   "options": [
+    "bootcfg /repair",
+    "bootrec /fixmbr",
+    "diskpart /mbr",
+    "sfc /repairboot",
+    "chkdsk /fixboot"
+   ],
+   "answer": 1,
+   "solution": [
+    "bootrec /fixmbr writes a new MBR; bootrec /fixboot writes a new boot sector.",
+    "sfc repairs system files, chkdsk repairs the file system."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "prog",
+   "t": "python",
+   "q": "What does this Python code print?<pre>import re\ntext = \"IBPS_SO_IT_2024\"\nresult = re.findall(r'[A-Z]+', text)\nprint(result[1])</pre>",
+   "options": [
+    "IBPS",
+    "SO",
+    "IT",
+    "2024",
+    "_"
+   ],
+   "answer": 1,
+   "solution": [
+    "[A-Z]+ finds runs of capital letters: ['IBPS', 'SO', 'IT']. Index 1 is 'SO'."
+   ],
+   "check": "run with Python 3; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "prog",
+   "t": "python",
+   "q": "How do you check directly whether a key exists in a Python dictionary?",
+   "options": [
+    "find() operator",
+    "search() method",
+    "in operator",
+    "index() method",
+    "contains() function"
+   ],
+   "answer": 2,
+   "solution": [
+    "key in d is True or False and takes O(1) time on average."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "prog",
+   "t": "python",
+   "q": "Where does a Python program find its command-line arguments?",
+   "options": [
+    "os.path",
+    "sys.argv",
+    "input.argv",
+    "args.sys",
+    "command.line"
+   ],
+   "answer": 1,
+   "solution": [
+    "sys.argv is a list: sys.argv[0] is the script name, the arguments follow."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "In the common three-generation classification, next-generation firewalls (which inspect applications) belong to which generation?",
+   "options": [
+    "First Generation Firewall",
+    "Second Generation Firewall",
+    "Third Generation Firewall",
+    "Fourth Generation Firewall",
+    "Fifth Generation Firewall"
+   ],
+   "answer": 2,
+   "solution": [
+    "First generation = packet filters, second = stateful inspection, third = application-aware / next-generation firewalls.",
+    "Other books count differently; this answer follows the three-generation list used in the exam key."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Which security approach blocks everything except items on an approved list?",
+   "options": [
+    "Packet Sniffing",
+    "Blacklisting",
+    "Input Masking",
+    "Whitelisting",
+    "Traffic Shaping"
+   ],
+   "answer": 3,
+   "solution": [
+    "Whitelisting (allow list): only what is listed may pass.",
+    "Blacklisting is the opposite: everything passes except what is listed."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "An SQL query must return employees whose First_Name contains A, whose Last_Name contains K and whose City does not contain Delhi. Which condition is right?",
+   "options": [
+    "<code>First_Name LIKE '%A%' AND Last_Name LIKE '%K%' AND City NOT LIKE '%Delhi%'</code>",
+    "<code>First_Name = '%A%' AND Last_Name = '%K%' AND City != '%Delhi%'</code>",
+    "<code>First_Name IN '%A%' AND Last_Name IN '%K%' AND City NOT IN '%Delhi%'</code>",
+    "<code>First_Name LIKE '%A%' OR Last_Name LIKE '%K%' OR City NOT LIKE '%Delhi%'</code>",
+    "<code>First_Name NOT LIKE '%A%' AND Last_Name LIKE '%K%' AND City LIKE '%Delhi%'</code>"
+   ],
+   "answer": 0,
+   "solution": [
+    "Patterns with % work only with LIKE; = compares the text literally.",
+    "All three conditions must hold, so they are joined with AND."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "Which technique lets many devices with private IP addresses use the internet through a public address?",
+   "options": [
+    "VPN",
+    "Router",
+    "Proxy Server",
+    "NAT",
+    "Firewall"
+   ],
+   "answer": 3,
+   "solution": [
+    "NAT replaces the private source address by the router's public address and remembers the mapping for the reply."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "cn",
+   "t": "network-layer-routing",
+   "q": "What is ARP used for in an IPv4 local network?",
+   "options": [
+    "To assign IP addresses dynamically",
+    "To resolve domain names into IP addresses",
+    "To determine the MAC address corresponding to an IP address",
+    "To encrypt network communication",
+    "To forward packets between different networks"
+   ],
+   "answer": 2,
+   "solution": [
+    "ARP asks by broadcast \"who has this IP address?\" and gets back the MAC address needed for the Ethernet frame.",
+    "DHCP gives out IP addresses, DNS resolves names."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "FTP has three transmission modes. Which one makes the data smaller before sending it?",
+   "options": [
+    "Stream Mode",
+    "Compression Mode",
+    "Encapsulation Mode",
+    "Multiplexing Mode",
+    "Fragmentation Mode"
+   ],
+   "answer": 1,
+   "solution": [
+    "FTP defines stream, block and compressed mode. Compressed mode shortens runs of repeated bytes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "ds",
+   "t": "expression-trees",
+   "q": "What is the postfix form of (a + b) * (c − d)?",
+   "options": [
+    "a b + c d − *",
+    "+ a b − c d *",
+    "a b * c d + −",
+    "a b c d + * −",
+    "a b + * c d −"
+   ],
+   "answer": 0,
+   "solution": [
+    "(a + b) → a b +, (c − d) → c d −.",
+    "The multiplication comes last: a b + c d − *."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "ds",
+   "t": "hashing",
+   "q": "What does the load factor of a hash table tell you?",
+   "options": [
+    "Number of collisions per bucket",
+    "Ratio of stored elements to the total number of slots",
+    "Number of hash functions used",
+    "Total memory occupied by the hash table",
+    "Maximum size of a hash key"
+   ],
+   "answer": 1,
+   "solution": [
+    "Load factor α = number of stored elements / number of slots. The larger α, the more collisions."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "What is used to allow or block network ports such as 80 (HTTP) or 22 (SSH)?",
+   "options": [
+    "Compiler",
+    "Firewall",
+    "Load Balancer",
+    "Web Browser",
+    "Database Serve"
+   ],
+   "answer": 1,
+   "solution": [
+    "A firewall applies rules on addresses, ports and protocols.",
+    "A load balancer only spreads traffic over servers."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "cn",
+   "t": "application-layer",
+   "q": "Which is a feature of IMAP?",
+   "options": [
+    "Emails are automatically deleted from the server after downloading",
+    "Using IMAP, users can manage server-side mailbox properties such as read status and folders.",
+    "Emails can be transferred only within local networks",
+    "Emails are accessible only in offline mode",
+    "IMAP allows email synchronization without user authentication"
+   ],
+   "answer": 1,
+   "solution": [
+    "With IMAP the mail stays on the server; folders and read/unread marks are kept there, so every device shows the same mailbox.",
+    "POP3 usually downloads the mail and removes it from the server."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "On which network device do you normally switch on port mirroring, so that a packet analyser can watch the traffic?",
+   "options": [
+    "Repeater",
+    "Hub",
+    "Switch",
+    "Bridge",
+    "Router"
+   ],
+   "answer": 2,
+   "solution": [
+    "A managed switch can copy the traffic of one port to another (SPAN port). A sniffer in promiscuous mode listens there.",
+    "A hub needs no mirroring: it repeats every frame on all ports anyway."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "dbms",
+   "t": "plsql-triggers-tcl",
+   "q": "Which MySQL statement correctly creates a trigger that runs before every insert into Employee?",
+   "options": [
+    "<code>CREATE TRIGGER trg BEFORE INSERT ON Employee FOR EACH ROW SET @x = 1;</code>",
+    "<code>CREATE TABLE trg BEFORE INSERT ON Employee;</code>",
+    "<code>TRIGGER trg ON Employee BEFORE INSERT;</code>",
+    "<code>CREATE VIEW trg BEFORE INSERT ON Employee;</code>",
+    "<code>CREATE INDEX trg ON Employee(Before_Insert);</code>"
+   ],
+   "answer": 0,
+   "solution": [
+    "The form is: CREATE TRIGGER name BEFORE|AFTER INSERT|UPDATE|DELETE ON table FOR EACH ROW statement."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "An attacker sends a web server a huge number of HTTP requests until it cannot answer real users. What is this attack called?",
+   "options": [
+    "Packet Sniffing",
+    "HTTP Flooding",
+    "DNS Spoofing",
+    "Session Hijacking",
+    "Port Scanning"
+   ],
+   "answer": 1,
+   "solution": [
+    "HTTP flood: a denial-of-service attack on the application layer. The single requests look normal, only their number is the weapon."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "dbms",
+   "t": "foreign-keys-integrity",
+   "q": "A foreign key is enforced. What must be true when a non-NULL value is inserted into it?",
+   "options": [
+    "The value can be inserted without checking the referenced table.",
+    "The value must match an existing value in the referenced primary key or unique key column.",
+    "A new primary key value is automatically generated in the parent table.",
+    "The foreign key checks only uniqueness of the inserted value.",
+    "The foreign key column must always contain NULL values."
+   ],
+   "answer": 1,
+   "solution": [
+    "Referential integrity: the value must already exist in the referenced primary (or unique) key.",
+    "Duplicates are allowed, and NULL is allowed unless the column is NOT NULL."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Against which threat does a hardware firewall at the network border help least?",
+   "options": [
+    "Unauthorized port access",
+    "Malicious inbound traffic",
+    "External intrusion attempts",
+    "Data theft by authorized internal users",
+    "Unauthorized external network access"
+   ],
+   "answer": 3,
+   "solution": [
+    "The firewall watches traffic between inside and outside. An employee who is allowed to see the data is already inside.",
+    "Such insider threats need access control, logging and data loss prevention."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "dbms",
+   "t": "tuple-relational-calculus",
+   "q": "Which TRC expression returns the Employee tuples with a salary above 50,000?",
+   "options": [
+    "{t | Employee(t) ∨ t.salary &gt; 50000}",
+    "σ<sub>salary&gt;50000</sub>(Employee)",
+    "{t.salary &gt; 50000 | Employee(t)}",
+    "{t | Employee(t) → t.salary &gt; 50000}",
+    "{t | Employee(t) ∧ t.salary &gt; 50000}"
+   ],
+   "answer": 4,
+   "solution": [
+    "The tuple must be in Employee AND have a salary above 50,000, so the two conditions are joined by ∧.",
+    "σ is relational algebra, not calculus. With ∨ or → the expression is also true for tuples outside Employee, so it is unsafe."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "dbms",
+   "t": "sql-group-by-having",
+   "q": "What does GROUP BY do in SQL?",
+   "options": [
+    "To sort rows in ascending or descending order",
+    "To group rows with identical values in specified columns for aggregate processing",
+    "To permanently remove duplicate rows from a table",
+    "To filter rows before retrieval",
+    "To combine records from multiple tables"
+   ],
+   "answer": 1,
+   "solution": [
+    "It puts rows with the same values in the chosen columns into one group, so that SUM, COUNT, AVG … give one result per group.",
+    "ORDER BY sorts, WHERE filters rows, HAVING filters groups."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "algo",
+   "t": "merge-sort",
+   "q": "Which sorting algorithm needs the same order of time in the best, average and worst case?",
+   "options": [
+    "Merge Sort",
+    "Quick Sort",
+    "Bubble Sort",
+    "Insertion Sort",
+    "None of the above"
+   ],
+   "answer": 0,
+   "solution": [
+    "Merge sort always halves the array and merges: Θ(n log n) in every case.",
+    "Bubble and insertion sort can be O(n) in the best case, quick sort can be O(n²) in the worst case."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "In the cyber kill chain, in which phase does the attacker combine an exploit with a malicious payload?",
+   "options": [
+    "Footprinting",
+    "Weaponization",
+    "Enumeration",
+    "Hardening",
+    "Sandboxing"
+   ],
+   "answer": 1,
+   "solution": [
+    "The phases are: reconnaissance, weaponization, delivery, exploitation, installation, command and control, actions on objectives.",
+    "Weaponization builds the weapon; delivery sends it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "ds",
+   "t": "tree-traversals",
+   "q": "The keys 46, 72, 39, 58, 21, 13, 65, 87, 99 are inserted into an empty binary search tree in this order. What is its inorder traversal?",
+   "options": [
+    "46, 39, 21, 13, 72, 58, 65, 87, 99",
+    "13, 21, 39, 46, 58, 65, 72, 87, 99",
+    "99, 87, 72, 65, 58, 46, 39, 21, 13",
+    "13, 39, 21, 46, 58, 72, 65, 87, 99",
+    "21, 13, 39, 46, 65, 58, 72, 99, 87"
+   ],
+   "answer": 1,
+   "solution": [
+    "The inorder traversal of a BST always gives the keys in increasing order: 13, 21, 39, 46, 58, 65, 72, 87, 99.",
+    "No tree needs to be drawn."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "Which attack makes the browser of a logged-in user send a request to a trusted site without the user wanting it?",
+   "options": [
+    "Phishing",
+    "SQL Injection",
+    "CSRF",
+    "Spoofing",
+    "Session Hijacking"
+   ],
+   "answer": 2,
+   "solution": [
+    "CSRF (cross-site request forgery): the browser adds the login cookie by itself, so the site believes the request.",
+    "Protection: anti-CSRF tokens and SameSite cookies."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "dbms",
+   "t": "sql-joins",
+   "q": "Which join automatically compares all columns that have the same name in both tables?",
+   "options": [
+    "Inner Join",
+    "Cross Join",
+    "Self Join",
+    "Natural Join",
+    "Left Join"
+   ],
+   "answer": 3,
+   "solution": [
+    "NATURAL JOIN uses all equally named columns and shows each of them once.",
+    "In an inner join you write the condition yourself."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "Which in-place comparison sort needs the fewest swaps in the worst case?",
+   "options": [
+    "Bubble Sort",
+    "Quick Sort",
+    "Selection Sort",
+    "Insertion Sort",
+    "Merge Sort"
+   ],
+   "answer": 2,
+   "solution": [
+    "Selection sort makes at most n − 1 swaps: one per pass.",
+    "Bubble sort can need n(n − 1)/2 swaps; merge sort is not in-place."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "dbms",
+   "t": "sql-group-by-having",
+   "q": "Which SQL feature computes a value over a group of related rows but still returns every row, often with PARTITION BY?",
+   "options": [
+    "Nested Query",
+    "Window Function",
+    "Trigger Function",
+    "Scalar Function",
+    "Aggregate Constraint"
+   ],
+   "answer": 1,
+   "solution": [
+    "A window function, for example SUM(salary) OVER (PARTITION BY dept), adds the result to every row.",
+    "GROUP BY would shrink each group to one row."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "What is the binary number 10111010 in hexadecimal?",
+   "options": [
+    "BA",
+    "9A",
+    "A9",
+    "AB",
+    "B8"
+   ],
+   "answer": 0,
+   "solution": [
+    "Take groups of four bits: 1011 = B, 1010 = A. So the number is BA."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What is the $ sign mainly used for in shell scripts?",
+   "options": [
+    "To terminate a running process",
+    "To define comments in a shell script",
+    "To access the value of a variable or perform command substitution",
+    "To declare loop variables in Bash",
+    "To redirect output to another file"
+   ],
+   "answer": 2,
+   "solution": [
+    "$name gives the value of a variable and $(command) puts in the output of a command.",
+    "# starts a comment, &gt; redirects output."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What is /bin/bash on a Linux system?",
+   "options": [
+    "To manage disk partitions",
+    "To execute shell commands and shell scripts",
+    "To configure network interfaces",
+    "To store system log files",
+    "To compile C programs automatically"
+   ],
+   "answer": 1,
+   "solution": [
+    "It is the Bash shell, the program that reads and runs commands and shell scripts. #!/bin/bash in the first line of a script selects it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "algo",
+   "t": "dynamic-programming-intro",
+   "q": "Why is memoization used in dynamic programming?",
+   "options": [
+    "To reduce memory allocation during execution",
+    "To store intermediate results of repeated subproblems",
+    "To increase recursion depth in algorithms",
+    "To execute multiple functions simultaneously",
+    "To convert iterative solutions into recursive solutions"
+   ],
+   "answer": 1,
+   "solution": [
+    "Results of subproblems are stored the first time and looked up afterwards, so no subproblem is solved twice.",
+    "It uses more memory to save time."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "Which MySQL query returns the salary in the n-th row when salaries are sorted from high to low?",
+   "options": [
+    "<code>SELECT salary FROM Employees ORDER BY salary DESC LIMIT n, 1;</code>",
+    "<code>SELECT salary FROM Employees ORDER BY salary ASC LIMIT n-1, 1;</code>",
+    "<code>SELECT salary FROM Employees ORDER BY salary DESC LIMIT 1, n-1;</code>",
+    "<code>SELECT salary FROM Employees ORDER BY salary DESC LIMIT n-1, 1;</code>",
+    "<code>SELECT MAX(salary) FROM Employees WHERE salary &lt; n;</code>"
+   ],
+   "answer": 3,
+   "solution": [
+    "LIMIT offset, count: skip n − 1 rows, then take 1 row.",
+    "With equal salaries, use SELECT DISTINCT to get the n-th highest different salary."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Which firewall keeps track of the state of every connection and decides on each packet in that context?",
+   "options": [
+    "Proxy Firewall",
+    "Static Packet Firewall",
+    "Circuit-Level Gateway",
+    "Dynamic Packet Filtering Firewall",
+    "Application Gateway"
+   ],
+   "answer": 3,
+   "solution": [
+    "Dynamic packet filtering is another name for stateful inspection: the firewall keeps a table of open connections.",
+    "A static packet filter looks at every packet alone."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "In SQL systems with INSTR(), at which number does counting start, and what is returned when the substring is not found?",
+   "options": [
+    "Starts from 1; returns NULL if not found",
+    "Starts from 0; returns -1 if not found",
+    "Starts from 1; returns -1 if not found",
+    "Starts from 0; returns 0 if not found",
+    "Starts from 1; returns 0 if not found"
+   ],
+   "answer": 4,
+   "solution": [
+    "Positions start at 1, so 0 is free to mean \"not found\".",
+    "Example: INSTR('BANK', 'N') = 3, INSTR('BANK', 'X') = 0."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "dbms",
+   "t": "schedules-serializability",
+   "q": "At the start X = 200 and Y = 100. T₁ does X := X − 10, T₂ does Y := Y + 20. Both run completely, one after the other, in any order. What are the final values?",
+   "options": [
+    "X = 190, Y = 120",
+    "X = 210, Y = 120",
+    "X = 190, Y = 100",
+    "X = 200, Y = 100",
+    "X = 210, Y = 80"
+   ],
+   "answer": 0,
+   "solution": [
+    "T₁ touches only X and T₂ only Y, so the order does not matter.",
+    "X = 190 and Y = 120."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "dbms",
+   "t": "transactions-acid",
+   "q": "Which ACID property says that a transaction runs completely or not at all?",
+   "options": [
+    "Consistency",
+    "Isolation",
+    "Recoverability",
+    "Atomicity",
+    "Durability"
+   ],
+   "answer": 3,
+   "solution": [
+    "Atomicity: after a failure, partial changes are undone."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "R(Roll_No, Student_ID, Course_ID) has exactly these functional dependencies: {Roll_No, Course_ID} → Student_ID, {Student_ID, Course_ID} → Roll_No, Student_ID → Roll_No. What is the highest normal form of R?",
+   "options": [
+    "First Normal Form",
+    "Second Normal Form",
+    "Third Normal Form",
+    "Boyce-Codd Normal Form",
+    "Fourth Normal Form"
+   ],
+   "answer": 2,
+   "solution": [
+    "Candidate keys: {Roll_No, Course_ID} and {Student_ID, Course_ID}. So every attribute is prime.",
+    "Student_ID → Roll_No: Student_ID is not a super key, so R is not in BCNF. But Roll_No is prime, so 3NF allows it.",
+    "R is in 3NF but not in BCNF."
+   ],
+   "check": "keys found by closure; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "dbms",
+   "t": "tuple-relational-calculus",
+   "q": "Which symbol in tuple relational calculus says that at least one tuple satisfies a condition?",
+   "options": [
+    "∀",
+    "∃",
+    "σ",
+    "π",
+    "∪"
+   ],
+   "answer": 1,
+   "solution": [
+    "∃ (there exists) is the existential quantifier; ∀ (for all) is the universal one.",
+    "σ, π and ∪ are relational algebra operators."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "dbms",
+   "t": "sql-basics",
+   "q": "Which statement about DROP and TRUNCATE is wrong?",
+   "options": [
+    "DROP removes both the table structure and table data.",
+    "TRUNCATE removes all rows while preserving the table structure.",
+    "TRUNCATE is generally faster than DELETE for removing all rows from a table.",
+    "TRUNCATE can always be reversed using ROLLBACK regardless of the DBMS implementation.",
+    "DROP removes associated indexes and constraints along with the table."
+   ],
+   "answer": 3,
+   "solution": [
+    "It depends on the DBMS: in Oracle and MySQL TRUNCATE commits by itself and cannot be rolled back, in SQL Server and PostgreSQL it can be rolled back inside a transaction. So \"always\" is wrong.",
+    "The other statements are correct."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "dbms",
+   "t": "foreign-keys-integrity",
+   "q": "Which foreign key action deletes the child rows automatically when the parent row is deleted?",
+   "options": [
+    "Restrict",
+    "Commit",
+    "Rollback",
+    "Cascade",
+    "Savepoint"
+   ],
+   "answer": 3,
+   "solution": [
+    "ON DELETE CASCADE deletes the child rows too. RESTRICT refuses to delete the parent while children exist."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "A false Wi-Fi access point copies the name of a real one to catch the passwords of its users. What is this attack called?",
+   "options": [
+    "Man-in-the-middle attack",
+    "Evil twin attack",
+    "DNS spoofing attack",
+    "ARP poisoning attack",
+    "Smurf attack"
+   ],
+   "answer": 1,
+   "solution": [
+    "An evil twin is a rogue access point with the same SSID as the real one.",
+    "After connecting, all traffic runs through the attacker, who can then also act as man in the middle."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}
