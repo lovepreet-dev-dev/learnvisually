@@ -372,6 +372,35 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
 },
 {
+"id": "gatecs-2022-10396",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "What does this ANSI C program print? (ASCII: 'A'–'Z' = 65–90, 'a'–'z' = 97–122, '*' = 42, '+' = 43, '-' = 45.)<pre>#include &lt;stdio.h&gt;\nint main(int argc, char *argv[]) {\n    char a = 'P';\n    char b = 'x';\n    char c = (a &amp; b) + '*';\n    char d = (a | b) - '-';\n    char e = (a ^ b) + '+';\n    printf(\"%c %c %c\\n\", c, d, e);\n    return 0;\n}</pre>",
+"options": [
+"z K S",
+"122 75 83",
+"* - +",
+"P x +"
+],
+"answer": 0,
+"solution": [
+"'P' = 80 = 0101 0000, 'x' = 120 = 0111 1000.",
+"a &amp; b = 0101 0000 = 80 → 80 + 42 = 122 = 'z'.",
+"a | b = 0111 1000 = 120 → 120 − 45 = 75 = 'K'.",
+"a ^ b = 0010 1000 = 40 → 40 + 43 = 83 = 'S'. Output: z K S."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 44,
+"verified": "compiled and run with clang (/private/tmp/pyqr11/c2.c); compared with the GATE key"
+},
+{
 "id": "gatecs-2021-s1-2644",
 "exam": "GATE CS",
 "label": "GATE CS 2021 Set 1",
@@ -1034,6 +1063,35 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c5/a.c); compared with the GATE key"
 },
 {
+"id": "gatecs-2017-s2-8582",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 2",
+"year": 2017,
+"set": 2,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Match each C fragment with its description.<br>P. <code>static char var;</code><br>Q. <code>m = malloc(10); m = NULL;</code><br>R. <code>char *ptr[10];</code><br>S. <code>register int var1;</code><br>(i) a sequence of memory locations that store addresses<br>(ii) a variable placed in the data section of memory<br>(iii) a request to keep a value in a CPU register<br>(iv) lost memory that can no longer be freed",
+"options": [
+"P–(ii), Q–(iv), R–(i), S–(iii)",
+"P–(ii), Q–(i), R–(iv), S–(iii)",
+"P–(ii), Q–(iv), R–(iii), S–(i)",
+"P–(iii), Q–(iv), R–(i), S–(ii)"
+],
+"answer": 0,
+"solution": [
+"A static variable lives in the data section: P–(ii).",
+"Overwriting the only pointer to malloc'd memory leaks it: Q–(iv).",
+"An array of 10 pointers stores addresses: R–(i).",
+"register asks the compiler for a register: S–(iii)."
+],
+"src": "gfg:gate-cs-2017-set-2-gq",
+"qno": 25,
+"verified": "reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-2017-s2-8594",
 "exam": "GATE CS",
 "label": "GATE CS 2017 Set 2",
@@ -1311,6 +1369,35 @@
 "src": "gfg:gate-cs-2016-set-2-gq",
 "qno": 47,
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gatecs-2016-s2-4176",
+"exam": "GATE CS",
+"label": "GATE CS 2016 Set 2",
+"year": 2016,
+"set": 2,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": null,
+"negative": null,
+"q": "This function computes X<sup>Y</sup> for positive integers X and Y:<pre>int exp(int X, int Y) {\n    int res = 1, a = X, b = Y;\n    while (b != 0) {\n        if (b % 2 == 0) { a = a * a; b = b / 2; }\n        else            { res = res * a; b = b - 1; }\n    }\n    return res;\n}</pre>Which condition is true before every iteration of the loop?",
+"options": [
+"X<sup>Y</sup> = a<sup>b</sup>",
+"(res · a)<sup>Y</sup> = (res · X)<sup>b</sup>",
+"X<sup>Y</sup> = res · a<sup>b</sup>",
+"X<sup>Y</sup> = (res · a)<sup>b</sup>"
+],
+"answer": 2,
+"solution": [
+"At the start res = 1, a = X, b = Y, so X<sup>Y</sup> = res · a<sup>b</sup> holds.",
+"Even b: a<sup>b</sup> = (a²)<sup>b/2</sup>, so squaring a and halving b keeps res · a<sup>b</sup>.",
+"Odd b: res · a<sup>b</sup> = (res · a) · a<sup>b−1</sup>, so the else branch keeps it too.",
+"The other three fail (e.g. X<sup>Y</sup> = a<sup>b</sup> is false once res ≠ 1)."
+],
+"src": "gfg:gate-cs-2016-set-2-gq",
+"qno": 45,
+"verified": "each candidate invariant tested for all X, Y ≤ 6 with clang (/private/tmp/pyqr11/c2.c); compared with the GATE key"
 },
 {
 "id": "gatecs-2015-s1-3904",
@@ -2988,6 +3075,35 @@
 "src": "gfg:gate-it-2008-gq",
 "qno": 79,
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t3.c) or traced by hand; compared with the GATE key"
+},
+{
+"id": "gateit-2008-7259",
+"exam": "GATE IT",
+"label": "GATE IT 2008",
+"year": 2008,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Match each programming paradigm with languages of that kind.<br>(I) Imperative &nbsp; (II) Object-oriented &nbsp; (III) Functional &nbsp; (IV) Logic<br>(a) Prolog &nbsp; (b) Lisp &nbsp; (c) C, Fortran 77, Pascal &nbsp; (d) C++, Smalltalk, Java",
+"options": [
+"I–c, II–d, III–b, IV–a",
+"I–a, II–d, III–c, IV–b",
+"I–d, II–c, III–b, IV–a",
+"I–c, II–d, III–a, IV–b"
+],
+"answer": 0,
+"solution": [
+"Imperative: C, Fortran 77, Pascal (I–c).",
+"Object-oriented: C++, Smalltalk, Java (II–d).",
+"Functional: Lisp (III–b).",
+"Logic: Prolog (IV–a)."
+],
+"src": "gfg:gate-it-2008-gq",
+"qno": 13,
+"verified": "reasoned; compared with the GATE key"
 },
 {
 "id": "gateit-2007-3224",
