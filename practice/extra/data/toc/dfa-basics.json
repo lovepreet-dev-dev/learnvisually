@@ -1,0 +1,206 @@
+[
+{
+"id": "net-2013-06-p2-20",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper II",
+"year": 2013,
+"subject": "toc",
+"topic": "dfa-basics",
+"marks": 2,
+"neg": 0,
+"q": "L₁ = L(a*baa*) and L₂ = L(ab*). Which regular expression describes the right quotient L₁ / L₂?",
+"type": "MCQ",
+"options": [
+"a*b",
+"a*baa*",
+"a*ba*",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"x is in L₁ / L₂ if x·y is in L₁ for some y in ab*. Words of L₁ end with a, so y must be just a.",
+"Taking one a off a*baa* leaves a*ba*."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p2 Q20"
+},
+{
+"id": "net-2013-09-p2-13",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper II",
+"year": 2013,
+"subject": "toc",
+"topic": "dfa-basics",
+"marks": 2,
+"neg": 0,
+"q": "How many states does the minimal DFA for L = {aⁿ | n ≥ 4} have?",
+"type": "MCQ",
+"options": [
+"3",
+"4",
+"5",
+"6"
+],
+"answer": 2,
+"solution": [
+"The states count 0, 1, 2, 3 and \"4 or more\" a's: 5 states."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p2 Q13"
+},
+{
+"id": "net-2013-09-p2-14",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper II",
+"year": 2013,
+"subject": "toc",
+"topic": "dfa-basics",
+"marks": 2,
+"neg": 0,
+"q": "Which regular expression describes the words over {0, 1} without two zeros in a row?",
+"type": "MCQ",
+"options": [
+"(1 + 010)*",
+"(01 + 10)*",
+"(1 + 010)* (0 + λ)",
+"(1 + 01)* (0 + λ)"
+],
+"answer": 3,
+"solution": [
+"Every 0 is followed by a 1, except perhaps a last 0: (1 + 01)* (0 + λ).",
+"The third option fails because 010 · 010 contains 00."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p2 Q14"
+},
+{
+"id": "net-2013-09-p2-15",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper II",
+"year": 2013,
+"subject": "toc",
+"topic": "dfa-basics",
+"marks": 2,
+"neg": 0,
+"q": "L₁ = {aⁿ bˡ aᵏ | n + l + k &gt; 5}, L₂ = {aⁿ bˡ aᵏ | n &gt; 5, l &gt; 3, k ≤ l}. Which is true?",
+"type": "MCQ",
+"options": [
+"L₁ is regular, L₂ is not",
+"Both are regular",
+"Neither is regular",
+"L₁ is not regular, L₂ is"
+],
+"answer": 0,
+"solution": [
+"L₁ = a*b*a* with length at least 6: an automaton needs to count only up to 6.",
+"L₂ must compare k with l, which are both unlimited: not regular."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p2 Q15"
+},
+{
+"id": "net-2013-12-p2-28",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2013 Paper II",
+"year": 2013,
+"subject": "toc",
+"topic": "dfa-basics",
+"marks": 2,
+"neg": 0,
+"q": "S1: If L is regular, then {uv | u ∈ L, v ∈ Lᴿ} is regular. S2: {wwᴿ} is regular. Which is true?",
+"type": "MCQ",
+"options": [
+"Both are incorrect",
+"S1 is incorrect, S2 is correct",
+"S1 is correct, S2 is incorrect",
+"Both are correct"
+],
+"answer": 2,
+"solution": [
+"S1: the reverse of a regular language is regular, and so is the concatenation L·Lᴿ.",
+"S2: the second half must mirror the first; that needs a stack."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-12-p2 Q28"
+},
+{
+"id": "net-2013-09-p3-16",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "dfa-basics",
+"marks": 2,
+"neg": 0,
+"q": "L is regular. S1: SQRT(L) = {x | for some y with |y| = |x|², xy ∈ L} is regular. S2: LOG(L) = {x | for some y with |y| = 2^|x|, xy ∈ L} is regular. Which is true?",
+"type": "MCQ",
+"options": [
+"S1 is correct, S2 is not",
+"Both are correct",
+"Both are incorrect",
+"S1 is not correct, S2 is"
+],
+"answer": 1,
+"solution": [
+"A DFA has finitely many states, so the set of states reachable in n steps repeats periodically. A new automaton can keep track of what happens after |x|² or 2^|x| steps. Both languages are regular."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p3 Q16"
+},
+{
+"id": "net-2014-06-p2-10",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper II",
+"year": 2014,
+"subject": "toc",
+"topic": "dfa-basics",
+"marks": 2,
+"neg": 0,
+"q": "States p, q, r, s. Which regular grammar generates all words over {a, b} with an even number of a's and an even number of b's?",
+"type": "MCQ",
+"options": [
+"p → aq | br | λ, q → bs | ap, r → as | bp, s → ar | bq; p and s are initial and final",
+"p → aq | br, q → bs | ap, r → as | bp, s → ar | bq; p and s are initial and final",
+"p → aq | br | λ, q → bs | ap, r → as | bp, s → ar | bq; p is initial and final",
+"p → aq | br, q → bs | ap, r → as | bp, s → ar | bq; p is initial and final"
+],
+"answer": 2,
+"solution": [
+"p = both even, q = a odd, r = b odd, s = both odd. The word may end only in p, so exactly p needs the rule p → λ."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p2 Q10"
+},
+{
+"id": "net-2014-06-p3-15",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper III",
+"year": 2014,
+"subject": "toc",
+"topic": "dfa-basics",
+"marks": 2,
+"neg": 0,
+"q": "even(L) keeps only the letters at even positions of every word of L. Chop(L) removes the first two letters of every word of L. L is regular. Which is true?",
+"type": "MCQ",
+"options": [
+"even(L) is regular, Chop(L) is not",
+"Both are regular",
+"even(L) is not regular, Chop(L) is",
+"Neither is regular"
+],
+"answer": 1,
+"solution": [
+"For even(L) an automaton guesses the skipped letters. For Chop(L) it starts in all states that can be reached with two letters. Both are finite automata."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p3 Q15"
+}
+]

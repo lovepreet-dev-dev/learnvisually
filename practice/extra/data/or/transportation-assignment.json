@@ -1,0 +1,130 @@
+[
+{
+"id": "net-2013-06-p3-24",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "or",
+"topic": "transportation-assignment",
+"marks": 2,
+"neg": 0,
+"q": "A basic feasible solution of a transportation problem with m origins and n destinations has fewer than m + n − 1 positive allocations. What is it called?",
+"type": "MCQ",
+"options": [
+"Degenerate",
+"Non-degenerate",
+"Unbounded",
+"Unbalanced"
+],
+"answer": 0,
+"solution": [
+"A non-degenerate solution has exactly m + n − 1 positive allocations. Fewer means degenerate; a tiny amount ε is then added to continue."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p3 Q24"
+},
+{
+"id": "net-2013-06-p3-25",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "or",
+"topic": "transportation-assignment",
+"marks": 2,
+"neg": 0,
+"q": "What is the cost of the initial solution by Vogel's approximation method?<table><tr><th></th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>Supply</th></tr><tr><td>F1</td><td>4</td><td>2</td><td>3</td><td>2</td><td>6</td><td>8</td></tr><tr><td>F2</td><td>5</td><td>4</td><td>5</td><td>2</td><td>1</td><td>12</td></tr><tr><td>F3</td><td>6</td><td>5</td><td>4</td><td>7</td><td>3</td><td>14</td></tr><tr><td>Demand</td><td>4</td><td>4</td><td>6</td><td>8</td><td>8</td><td></td></tr></table>",
+"type": "MCQ",
+"options": [
+"76",
+"80",
+"90",
+"96"
+],
+"answer": 1,
+"solution": [
+"Supply is 34 and demand 30, so add a dummy destination with demand 4 and cost 0.",
+"Always allocate in the row or column with the largest difference between its two smallest costs. The first step gives the dummy 4 units from F3 (difference 3).",
+"The total cost is 80, which is already the optimum."
+],
+"verified": "VAM and the exact optimum computed by script: both 80; agrees with the key",
+"src": "paper:net-2013-06-p3 Q25"
+},
+{
+"id": "net-2013-09-p3-14",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper III",
+"year": 2013,
+"subject": "or",
+"topic": "transportation-assignment",
+"marks": 2,
+"neg": 0,
+"q": "In the Hungarian method an optimal assignment is found when the smallest number of lines covering all zeros equals …",
+"type": "MCQ",
+"options": [
+"the number of rows (or columns)",
+"rows + columns",
+"rows + columns − 1",
+"rows + columns + 1"
+],
+"answer": 0,
+"solution": [
+"For an n × n matrix n lines are needed. With fewer lines the matrix must be reduced further."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p3 Q14"
+},
+{
+"id": "net-2014-06-p3-59",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper III",
+"year": 2014,
+"subject": "or",
+"topic": "transportation-assignment",
+"marks": 2,
+"neg": 0,
+"q": "How is a maximisation assignment problem turned into a minimisation problem?",
+"type": "MCQ",
+"options": [
+"Subtract each entry of a column from the column maximum",
+"Subtract each entry from the largest value of the table",
+"Add each entry to the column maximum",
+"Add the largest value of the table to each entry"
+],
+"answer": 1,
+"solution": [
+"The new entries are the \"regrets\": how much is lost compared with the best value. Then the Hungarian method is used."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p3 Q59"
+},
+{
+"id": "net-2014-06-p3-60",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper III",
+"year": 2014,
+"subject": "or",
+"topic": "transportation-assignment",
+"marks": 2,
+"neg": 0,
+"q": "What is the minimum cost of this transportation problem?<table><tr><th></th><th>D1</th><th>D2</th><th>D3</th><th>Supply</th></tr><tr><td>O1</td><td>2</td><td>7</td><td>4</td><td>5</td></tr><tr><td>O2</td><td>3</td><td>3</td><td>1</td><td>8</td></tr><tr><td>O3</td><td>5</td><td>4</td><td>7</td><td>7</td></tr><tr><td>O4</td><td>1</td><td>6</td><td>2</td><td>14</td></tr><tr><td>Demand</td><td>7</td><td>9</td><td>18</td><td></td></tr></table>",
+"type": "MCQ",
+"options": [
+"76",
+"78",
+"80",
+"82"
+],
+"answer": 0,
+"solution": [
+"The start solution O1→D1 5, O2→D3 8, O3→D2 7, O4→D1 2, D2 2, D3 10 costs 80.",
+"MODI: moving 2 units from O4–D2 and O2–D3 to O2–D2 and O4–D3 saves 2 per unit: 80 − 4 = 76. No further improvement is possible."
+],
+"verified": "optimum computed by script; agrees with the key",
+"src": "paper:net-2014-06-p3 Q60"
+}
+]

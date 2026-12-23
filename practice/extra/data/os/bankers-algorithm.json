@@ -53,5 +53,82 @@
 ],
 "verified": "solved here",
 "src": "paper:ibps-so-2013 Q41"
+},
+{
+"id": "net-2013-06-p3-61",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 2,
+"neg": 0,
+"q": "Ten devices of one type; the maximum needs of P1, P2 and P3 are 4, 5 and 8.<br>State 1: allocated 2, 3, 4. State 2: allocated 0, 2, 4. Which statement is correct?",
+"type": "MCQ",
+"options": [
+"State 1 is unsafe, state 2 is safe",
+"State 1 is safe, state 2 is unsafe",
+"Both are safe",
+"Both are unsafe"
+],
+"answer": 0,
+"solution": [
+"State 1: 1 device is free, the processes still need 2, 2 and 4: nobody can finish, unsafe.",
+"State 2: 4 are free, the needs are 4, 3 and 4: P2, P1 and P3 can finish, safe."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p3 Q61"
+},
+{
+"id": "net-2013-09-p3-69",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper III",
+"year": 2013,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 2,
+"neg": 0,
+"q": "A system has 10 units of one resource.<table><tr><th></th><th>P</th><th>Q</th><th>R</th></tr><tr><td>Maximum</td><td>8</td><td>7</td><td>5</td></tr><tr><td>Allocated</td><td>4</td><td>1</td><td>3</td></tr></table>Requests: (i) P wants 2 more, (ii) Q wants 2 more, (iii) R wants 2 more. Which may be granted so that the state stays safe?",
+"type": "MCQ",
+"options": [
+"Only (i)",
+"Only (ii)",
+"Only (iii)",
+"(i) and (ii)"
+],
+"answer": 2,
+"solution": [
+"2 units are free. R then has its maximum of 5, finishes and frees 5. P needs 4 → finishes and frees 8 in all, and then Q can finish: safe.",
+"If P or Q gets the 2 units, nothing is left and nobody can finish: unsafe."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p3 Q69"
+},
+{
+"id": "net-2014-06-p2-33",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper II",
+"year": 2014,
+"subject": "os",
+"topic": "bankers-algorithm",
+"marks": 2,
+"neg": 0,
+"q": "R1, R2, R3 have 10, 5 and 7 instances; available now: (3, 3, 2).<table><tr><th></th><th>Allocation</th><th>Max</th></tr><tr><td>P0</td><td>0 1 0</td><td>7 5 3</td></tr><tr><td>P1</td><td>2 0 0</td><td>3 2 2</td></tr><tr><td>P2</td><td>3 0 2</td><td>9 0 2</td></tr><tr><td>P3</td><td>2 1 1</td><td>2 2 2</td></tr><tr><td>P4</td><td>0 0 2</td><td>4 3 3</td></tr></table>P1 asks for (1, 0, 2). What is the state after granting it?",
+"type": "MCQ",
+"options": [
+"Ready state",
+"Safe state",
+"Blocked state",
+"Unsafe state"
+],
+"answer": 1,
+"solution": [
+"Available becomes (2, 3, 0). P1 needs (0, 2, 0) and can finish → (5, 3, 2); then P3 → (7, 4, 3); then P4, P0 and P2. So the state is safe."
+],
+"verified": "order checked by hand; the paper misprints P4's allocation as 0 2 2; agrees with the key",
+"src": "paper:net-2014-06-p2 Q33"
 }
 ]

@@ -1,0 +1,758 @@
+{
+ "group": "net",
+ "label": "UGC NET CS Sep 2013 Paper II",
+ "year": 2013,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper S-87-13-II (June 2013 re-conducted on 8 Sep 2013), ugcnetonline.in; official final key",
+ "skipped": {
+  "16": "key (C) is not an LL grammar: with S → S1 | λ and S1 → λ the empty word has two derivations",
+  "21": "the printed traversals do not fit any option",
+  "30": "same question as June 2013 Paper III Q4",
+  "35": "program as printed prints inside the loop and does not end correctly",
+  "36": "official key gives marks to all",
+  "47": "official key gives marks to all",
+  "49": "needs the figure of the circuit"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "A file is downloaded over a 56 kbps modem in 2 minutes. What is the maximum amount of data?",
+   "options": [
+    "112 Mbit",
+    "6.72 Mbit",
+    "67.20 Mbit",
+    "672 Mbit"
+   ],
+   "answer": 1,
+   "solution": [
+    "56,000 · 120 s = 6,720,000 bits = 6.72 Mbit."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "In which CSMA protocol does a station that finds the line idle send or wait depending on a random number?",
+   "options": [
+    "Non-persistent",
+    "0-persistent",
+    "1-persistent",
+    "p-persistent"
+   ],
+   "answer": 3,
+   "solution": [
+    "It sends with probability p and waits for the next slot with probability 1 − p.",
+    "1-persistent sends at once; non-persistent waits a random time when the line is busy."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "cn",
+   "t": "network-security",
+   "q": "In which substitution cipher can one plaintext character become different ciphertext characters (one-to-many)?",
+   "options": [
+    "Monoalphabetic",
+    "Polyalphabetic",
+    "Transpositional",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "For example the Vigenère cipher: the replacement also depends on the position in the text."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "How long may a CAT-5 UTP cable be in Fast Ethernet?",
+   "options": [
+    "100 metres",
+    "200 metres",
+    "1000 metres",
+    "2000 metres"
+   ],
+   "answer": 0,
+   "solution": [
+    "The limit for one twisted-pair segment is 100 m."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "web",
+   "t": "web-applications",
+   "q": "Which set of standards says how a dynamic web document is written, how input reaches the program and how its output is used?",
+   "options": [
+    "HTML",
+    "FTP",
+    "HTTP",
+    "Common Gateway Interface"
+   ],
+   "answer": 3,
+   "solution": [
+    "CGI: the web server starts a program, hands over the form data and sends the program's output to the browser."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "cn",
+   "t": "network-layer-routing",
+   "q": "With which routing does the count-to-infinity problem occur?",
+   "options": [
+    "Flooding",
+    "Hierarchical routing",
+    "Distance vector routing",
+    "Link state routing"
+   ],
+   "answer": 2,
+   "solution": [
+    "After a link fails, neighbours keep telling each other old routes and the distance grows step by step. Split horizon reduces the problem."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "dl",
+   "t": "computer-arithmetic-floating-point",
+   "q": "How long are the IEEE single and double precision floating-point formats?",
+   "options": [
+    "8 and 16 bits",
+    "16 and 32 bits",
+    "32 and 64 bits",
+    "64 and 128 bits"
+   ],
+   "answer": 2,
+   "solution": [
+    "Single: 1 + 8 + 23 = 32 bits. Double: 1 + 11 + 52 = 64 bits (sign, exponent, fraction)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "An undirected simple graph has 100 vertices. What is the largest number of edges it can have without being connected?",
+   "options": [
+    "2451",
+    "4950",
+    "4851",
+    "9900"
+   ],
+   "answer": 2,
+   "solution": [
+    "Leave one vertex alone and join the other 99 completely: 99 · 98 / 2 = 4851."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "ds",
+   "t": "bst-operations",
+   "q": "Which operations have an amortized time of O(log n) in a splay tree?",
+   "options": [
+    "Search",
+    "Search and insert",
+    "Search and delete",
+    "Search, insert and delete"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every operation moves the node to the root by rotations. A single operation can take O(n), but on average over a sequence all three are O(log n)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "algo",
+   "t": "quick-sort",
+   "q": "Every split of quick sort divides in the ratio 1 − β to β, with 0 &lt; β ≤ 1/2 constant. What is the approximate maximum depth of the recursion for n elements?",
+   "options": [
+    "0.5 β lg n",
+    "0.5 (1 − β) lg n",
+    "−lg n / lg β",
+    "−lg n / lg(1 − β)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The larger part (1 − β)n gives the longest path: (1 − β)ᵏ n = 1, so k = −lg n / lg(1 − β).",
+    "−lg n / lg β is the minimum depth."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "ds",
+   "t": "binary-tree-formulas",
+   "q": "What is the smallest number of nodes of a binary tree of depth d (the root is at level 0)?",
+   "options": [
+    "2ᵈ − 1",
+    "2ᵈ⁺¹ − 1",
+    "d + 1",
+    "d"
+   ],
+   "answer": 2,
+   "solution": [
+    "One node on each of the levels 0 to d: d + 1. The maximum is 2ᵈ⁺¹ − 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "ds",
+   "t": "linked-lists",
+   "q": "Which structure makes inserting and deleting at a known position in a stored set of numbers most efficient?",
+   "options": [
+    "Queue",
+    "Singly linked list",
+    "Doubly linked list",
+    "Binary tree"
+   ],
+   "answer": 2,
+   "solution": [
+    "With pointers to both neighbours a node is linked in or out in O(1).",
+    "(Finding the position is a separate cost.)"
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "How many states does the minimal DFA for L = {aⁿ | n ≥ 4} have?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 2,
+   "solution": [
+    "The states count 0, 1, 2, 3 and \"4 or more\" a's: 5 states."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "Which regular expression describes the words over {0, 1} without two zeros in a row?",
+   "options": [
+    "(1 + 010)*",
+    "(01 + 10)*",
+    "(1 + 010)* (0 + λ)",
+    "(1 + 01)* (0 + λ)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every 0 is followed by a 1, except perhaps a last 0: (1 + 01)* (0 + λ).",
+    "The third option fails because 010 · 010 contains 00."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "L₁ = {aⁿ bˡ aᵏ | n + l + k &gt; 5}, L₂ = {aⁿ bˡ aᵏ | n &gt; 5, l &gt; 3, k ≤ l}. Which is true?",
+   "options": [
+    "L₁ is regular, L₂ is not",
+    "Both are regular",
+    "Neither is regular",
+    "L₁ is not regular, L₂ is"
+   ],
+   "answer": 0,
+   "solution": [
+    "L₁ = a*b*a* with length at least 6: an automaton needs to count only up to 6.",
+    "L₂ must compare k with l, which are both unlimited: not regular."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "toc",
+   "t": "decidability",
+   "q": "S1: There is an algorithm that decides whether L(G) is infinite for a context-free grammar G. S2: There is an algorithm that decides whether two context-free grammars generate the same language. Which is true?",
+   "options": [
+    "S1 is correct, S2 is not",
+    "Both are correct",
+    "Both are incorrect",
+    "S1 is not correct, S2 is"
+   ],
+   "answer": 0,
+   "solution": [
+    "Finiteness: look for a cycle among the useful variables. Equality of two context-free grammars is undecidable."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many bit strings of length 8 begin with 111 or with 101?",
+   "options": [
+    "64",
+    "128",
+    "265",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "2⁵ = 32 strings for each beginning, and no string has both: 64."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "In how many ways can 12 offices be painted so that 3 are green, 2 pink, 2 yellow and the rest white?",
+   "options": [
+    "55,440",
+    "166,320",
+    "479,001,600",
+    "3,991,680"
+   ],
+   "answer": 1,
+   "solution": [
+    "5 offices are white: 12! / (3! · 2! · 2! · 5!) = 479,001,600 / 2880 = 166,320."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "(i) A graph with exactly one path between every two vertices is a tree. (ii) A connected graph with e = v − 1 is a tree. (iii) A graph with e = v − 1 and no circuit is a tree. Which are true?",
+   "options": [
+    "(i) and (iii)",
+    "(ii) and (iii)",
+    "(i) and (ii)",
+    "All three"
+   ],
+   "answer": 3,
+   "solution": [
+    "These are three equal ways to define a tree. Any two of \"connected\", \"no circuit\", \"v − 1 edges\" give the third."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "A simple graph with n vertices is certainly connected if it has …",
+   "options": [
+    "(n − 1)(n − 2)/2 edges",
+    "more than (n − 1)(n − 2)/2 edges",
+    "fewer than (n − 1)(n − 2)/2 edges",
+    "Σ C(nᵢ, 2) edges"
+   ],
+   "answer": 1,
+   "solution": [
+    "A disconnected graph has at most C(n − 1, 2) = (n − 1)(n − 2)/2 edges (one isolated vertex). One edge more forces it to be connected."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Which gates are best suited for making and checking parity?",
+   "options": [
+    "AND, OR, NOT",
+    "NAND, NOR",
+    "EX-OR, EX-NOR",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "EX-OR of all bits is 1 exactly when the number of 1s is odd."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "maths",
+   "t": "logic",
+   "q": "How is ∃!x P(x) (\"exactly one x\") written with ∃ and ∀?",
+   "options": [
+    "∃x P(x) ∨ ∀x∀y ((P(x) ∨ P(y)) → x = y)",
+    "∀x P(x) ∧ ∀x∀y ((P(x) ∨ P(y)) → x = y)",
+    "∃x P(x) ∧ ∀x∀y ((P(x) ∧ P(y)) → x = y)",
+    "∃x P(x) ∧ ∃x∃y ((P(x) ∨ P(y)) → x = y)"
+   ],
+   "answer": 2,
+   "solution": [
+    "At least one: ∃x P(x). At most one: if P holds for x and for y, then x = y. Both together: exactly one."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "F and G are Boolean functions of degree n. Which is true?",
+   "options": [
+    "F ≤ F + G and FG ≤ F",
+    "G ≤ F + G and FG ≥ G",
+    "F ≥ F + G and FG ≤ F",
+    "G ≥ F + G and FG ≤ F"
+   ],
+   "answer": 0,
+   "solution": [
+    "OR can only add 1s: F ≤ F + G. AND can only remove 1s: FG ≤ F."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "Match the laws.<table><tr><td>a. x + x = x, x·x = x</td><td>i. Dominance</td></tr><tr><td>b. x + 0 = x, x·1 = x</td><td>ii. Absorption</td></tr><tr><td>c. x + 1 = 1, x·0 = 0</td><td>iii. Idempotent</td></tr><tr><td>d. x·(x + y) = x</td><td>iv. Identity</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iv, b-iii, c-i, d-ii",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iii, b-iv, c-ii, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "Idempotent: repeating changes nothing. Identity: 0 and 1 are neutral. Dominance: 1 (for +) and 0 (for ·) win. Absorption: x swallows y."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "se",
+   "t": "quality-management",
+   "q": "In which of these is continuous process improvement the highest goal?",
+   "options": [
+    "ISO 9001",
+    "RMMM",
+    "CMM",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Level 5 of the Capability Maturity Model (\"optimizing\") means continuous process improvement."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "What is the structure of a system called that comprises its software components, their externally visible properties and the relationships among them?",
+   "options": [
+    "E-R diagram",
+    "Data flow diagram",
+    "Software architecture",
+    "Software design"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is the definition of software architecture by Bass, Clements and Kazman."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "se",
+   "t": "process-models",
+   "q": "In which model is working software available only late in the project?",
+   "options": [
+    "Waterfall model",
+    "Prototyping model",
+    "Incremental model",
+    "Evolutionary development model"
+   ],
+   "answer": 0,
+   "solution": [
+    "Code appears only after analysis and design are complete. The other models show something working early."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "Which of these properties belong to a good SRS? (i) correct and unambiguous, (ii) complete and consistent, (iii) ranked by importance or stability, and verifiable, (iv) modifiable and traceable",
+   "options": [
+    "(i), (ii) and (iii)",
+    "(i), (iii) and (iv)",
+    "(ii), (iii) and (iv)",
+    "All four"
+   ],
+   "answer": 3,
+   "solution": [
+    "IEEE 830 lists exactly these properties for a software requirements specification."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "ds",
+   "t": "linked-lists",
+   "q": "For what are linked lists not suitable?",
+   "options": [
+    "Binary search",
+    "Polynomial manipulation",
+    "Insertion",
+    "Radix sort"
+   ],
+   "answer": 0,
+   "solution": [
+    "Binary search needs direct access to the middle element. In a linked list you must walk there node by node."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "int has 2 bytes, float 4 bytes and char 1 byte. What is the size of this union?<pre>union tag {\n  int a;\n  float b;\n  char c;\n};</pre>",
+   "options": [
+    "2",
+    "4",
+    "1",
+    "7"
+   ],
+   "answer": 1,
+   "solution": [
+    "All members share the same memory, so the union is as large as its largest member: 4 bytes. A struct would need the sum."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C program print?<pre>int sum(int n) {\n  if (n &lt; 1) return n;\n  else return n + sum(n - 1);\n}\nint main() { printf(\"%d\", sum(5)); }</pre>",
+   "options": [
+    "10",
+    "16",
+    "15",
+    "14"
+   ],
+   "answer": 2,
+   "solution": [
+    "5 + 4 + 3 + 2 + 1 + 0 = 15."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "os",
+   "t": "deadlock-prevention",
+   "q": "What do preemption and transaction rollback prevent or resolve?",
+   "options": [
+    "Unauthorised use of files",
+    "A deadlock situation",
+    "Data manipulation",
+    "File preemption"
+   ],
+   "answer": 1,
+   "solution": [
+    "Taking a resource away, or rolling a transaction back so that it releases its locks, breaks the circular wait."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "web",
+   "t": "web-applications",
+   "q": "Which language was designed as the transformation language of a style sheet facility for XML?",
+   "options": [
+    "XSLT",
+    "XML",
+    "XQuery",
+    "XPath"
+   ],
+   "answer": 0,
+   "solution": [
+    "XSLT (Extensible Stylesheet Language Transformations) turns XML into HTML, text or other XML."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "dbms",
+   "t": "sql-nulls-views",
+   "q": "Views collect data from several relations in one place. For what else are they useful?",
+   "options": [
+    "Hiding unwanted information",
+    "Deleting unwanted information",
+    "Highlighting unwanted information",
+    "All of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "A view shows only the chosen rows and columns; the rest stays hidden but is not deleted."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "dw",
+   "t": "data-mining",
+   "q": "For what is a decision tree classifier used?",
+   "options": [
+    "Classification",
+    "Association",
+    "Partition",
+    "Clustering"
+   ],
+   "answer": 0,
+   "solution": [
+    "It learns questions from labelled examples and sorts new objects into classes, for example \"give the loan\" or \"refuse\"."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "How many dimensions of multidimensional data does a cross-tab show at one time?",
+   "options": [
+    "One",
+    "Two",
+    "Three",
+    "All"
+   ],
+   "answer": 1,
+   "solution": [
+    "One dimension in the rows and one in the columns, with totals at the edges."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "cn",
+   "t": "network-security",
+   "q": "Which method was made to send e-mail securely?",
+   "options": [
+    "TLS",
+    "SA",
+    "IPsec",
+    "PGP"
+   ],
+   "answer": 3,
+   "solution": [
+    "Pretty Good Privacy signs and encrypts single messages. TLS protects connections, IPsec packets."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "dbms",
+   "t": "timestamp-ordering",
+   "q": "To which protocol does Thomas' write rule belong?",
+   "options": [
+    "Two-phase locking",
+    "Timestamp ordering",
+    "One-phase locking",
+    "Sliding window"
+   ],
+   "answer": 1,
+   "solution": [
+    "It changes timestamp ordering: an outdated write is simply ignored instead of rolling the transaction back."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "os",
+   "t": "process-states-schedulers",
+   "q": "Match the state changes with their reasons.<table><tr><td>a. Ready → Running</td><td>i. The awaited event has happened</td></tr><tr><td>b. Blocked → Ready</td><td>ii. The process must wait for something</td></tr><tr><td>c. Running → Blocked</td><td>iii. The process is dispatched</td></tr><tr><td>d. Running → Ready</td><td>iv. The process is preempted</td></tr></table>",
+   "options": [
+    "a-iii, b-i, c-ii, d-iv",
+    "a-iv, b-i, c-iii, d-ii",
+    "a-iv, b-iii, c-i, d-ii",
+    "a-iii, b-iii, c-ii, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "The dispatcher gives the CPU (iii), the event ends the waiting (i), a request starts the waiting (ii), the timer takes the CPU away (iv)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "os",
+   "t": "paging-tlb",
+   "q": "The TLB hit ratio is 80 %. A TLB search takes 20 ns, a memory access 100 ns. What is the effective memory access time?",
+   "options": [
+    "36 ns",
+    "140 ns",
+    "122 ns",
+    "40 ns"
+   ],
+   "answer": 1,
+   "solution": [
+    "Hit: 20 + 100 = 120 ns. Miss: 20 + 100 + 100 = 220 ns.",
+    "0.8 · 120 + 0.2 · 220 = 96 + 44 = 140 ns."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "os",
+   "t": "disk-scheduling",
+   "q": "A disk with 200 tracks gets these requests:<table><tr><th>Track</th><td>12</td><td>85</td><td>40</td><td>100</td><td>75</td></tr><tr><th>Arrival (ms)</th><td>65</td><td>80</td><td>110</td><td>100</td><td>175</td></tr></table>It is now 160 ms, the head is at track 65 and last moved towards higher tracks. One track takes 1 ms. What are the seek times with shortest seek first and with LOOK?",
+   "options": [
+    "144 and 123 ms",
+    "143 and 123 ms",
+    "149 and 124 ms",
+    "256 and 186 ms"
+   ],
+   "answer": 1,
+   "solution": [
+    "SSF: 65 → 85 (time 180, now 75 has arrived) → 75 → 100 → 40 → 12: 20 + 10 + 25 + 60 + 28 = 143.",
+    "LOOK: 65 → 85 → 100 → 75 → 40 → 12: 35 + 88 = 123."
+   ],
+   "check": "worked out by hand with the arrival times; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which command line always prints WELCOME?",
+   "options": [
+    "<code>export title=WELCOME; Echo $title</code>",
+    "<code>title = WELCOME; export $title; sh -c \"echo $title\"</code>",
+    "<code>title=WELCOME; export title; sh -c 'echo $title'</code>",
+    "<code>title = WELCOME; echo $title</code>"
+   ],
+   "answer": 2,
+   "solution": [
+    "No spaces are allowed around = and the export makes the variable visible in the new shell.",
+    "Echo with a capital E is not a command."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "n tasks run on a pipeline with k segments and clock time tₚ. Without the pipeline one task takes tₙ. What is the speed-up?",
+   "options": [
+    "S = n·tₙ / ((k + n − 1)·tₚ)",
+    "S = n·tₙ / ((k + n + 1)·tₚ)",
+    "S = n·tₙ / ((k − n + 1)·tₚ)",
+    "S = (k + n − 1)·tₚ / (n·tₙ)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Without the pipeline: n·tₙ. With it: k cycles for the first task and one more for each of the other n − 1 tasks."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

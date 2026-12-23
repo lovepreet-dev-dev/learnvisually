@@ -1,0 +1,1211 @@
+{
+ "group": "net",
+ "label": "UGC NET CS June 2013 Paper III",
+ "year": 2013,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper J-87-13-III, ugcnetonline.in; official final key",
+ "skipped": {
+  "10": "official key gives marks to all (no option is right)",
+  "47": "the pairing private key - domain constraint in the key makes no sense",
+  "50": "official key gives marks to all (format string misprinted)",
+  "53": "wording garbled: binary symmetric channel mixed up with the BSC protocol",
+  "65": "the official NET key (registers only) and the GATE 2011 key for the same question differ",
+  "75": "weights of the perceptron are only in the figure"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "The Software Maturity Index is SMI = [M − (Fₐ + F꜀ + F_d)] / M, where M is the number of modules in the current release and the F values count the modules added, changed and deleted. When does the product begin to be stable?",
+   "options": [
+    "When SMI approaches 1",
+    "When SMI approaches 0",
+    "When SMI approaches −1",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "If hardly anything is added, changed or deleted, the bracket is nearly M and SMI is close to 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "Match the models with their use.<table><tr><td>a. Watson–Felix model</td><td>i. Failure intensity</td></tr><tr><td>b. Quick-fix model</td><td>ii. Cost estimation</td></tr><tr><td>c. Putnam model</td><td>iii. Project planning</td></tr><tr><td>d. Logarithmic Poisson model</td><td>iv. Maintenance</td></tr></table>",
+   "options": [
+    "a-ii, b-i, c-iv, d-iii",
+    "a-i, b-ii, c-iv, d-iii",
+    "a-ii, b-i, c-iii, d-iv",
+    "a-ii, b-iv, c-iii, d-i"
+   ],
+   "answer": 3,
+   "solution": [
+    "Watson–Felix (IBM) estimates effort and cost; quick-fix is a maintenance model; Putnam distributes staff over the project time; the logarithmic Poisson model describes reliability."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "se",
+   "t": "process-models",
+   "q": "Which process model removes defects before they can cause serious harm, by proving correctness instead of debugging?",
+   "options": [
+    "Incremental model",
+    "Spiral model",
+    "Cleanroom software engineering",
+    "Agile model"
+   ],
+   "answer": 2,
+   "solution": [
+    "Cleanroom: formal specification, correctness verification and statistical testing. The name comes from chip factories, where dirt is kept out from the start."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "se",
+   "t": "testing",
+   "q": "Equivalence partitioning divides the input domain into classes from which test cases are taken. What kind of testing is it?",
+   "options": [
+    "White-box testing",
+    "Black-box testing",
+    "Orthogonal array testing",
+    "Stress testing"
+   ],
+   "answer": 1,
+   "solution": [
+    "It looks only at the inputs and the specification, not at the code. One value from every class is enough."
+   ],
+   "check": "solved here; agrees with the key",
+   "also": [
+    "UGC NET CS Sep 2013 Paper II"
+   ]
+  },
+  {
+   "no": 5,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "Place the user in control; reduce the user's memory load; make the interface consistent. For what are these three golden rules?",
+   "options": [
+    "User satisfaction",
+    "Good interface design",
+    "Saving system resources",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "They are Theo Mandel's golden rules of user interface design."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Software safety looks for hazards that could make a whole system fail. To which activity does it belong?",
+   "options": [
+    "Risk mitigation, monitoring and management",
+    "Software quality assurance",
+    "Software cost estimation",
+    "Defect removal efficiency"
+   ],
+   "answer": 1,
+   "solution": [
+    "Software safety is counted as a software quality assurance activity."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "dbms",
+   "t": "relational-algebra",
+   "q": "In an implementation that does not remove duplicates, what does a table made by PROJECT always have?",
+   "options": [
+    "More columns than the original table",
+    "More rows than the original table",
+    "The same number of rows as the original table",
+    "The same number of columns as the original table"
+   ],
+   "answer": 2,
+   "solution": [
+    "Projection only picks columns, so each row stays: the same number of rows.",
+    "In pure relational algebra duplicates are removed, so there can be fewer rows."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dbms",
+   "t": "sql-group-by-having",
+   "q": "Employee(name, sex, salary, deptname). What does this query return?<pre>SELECT deptname FROM Employee\nWHERE sex = 'M'\nGROUP BY deptname\nHAVING AVG(salary) &gt; (SELECT AVG(salary) FROM Employee);</pre>",
+   "options": [
+    "Departments whose average salary is above the company average",
+    "Departments whose average salary is below the company average",
+    "Departments whose average salary equals the company average",
+    "Departments in which the average salary of the male employees is above the company average"
+   ],
+   "answer": 3,
+   "solution": [
+    "WHERE keeps only male employees before grouping, so AVG in HAVING is the average of the men of the department.",
+    "The subquery has no WHERE: it is the average of all employees."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "R(a, b, c, d) has only atomic values and the functional dependencies a → c and b → d. In which normal form is it?",
+   "options": [
+    "In 1NF but not in 2NF",
+    "In 2NF but not in 3NF",
+    "In 3NF",
+    "Only that it is in 1NF is known"
+   ],
+   "answer": 0,
+   "solution": [
+    "The key is ab. c depends on a alone: a partial dependency, so R is not in 2NF."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "algo",
+   "t": "recurrences-master-theorem",
+   "q": "Which equation do the golden ratio φ and its conjugate satisfy?",
+   "options": [
+    "x³ − x − 1 = 0",
+    "x³ + x − 1 = 0",
+    "x² − x − 1 = 0",
+    "x² + x − 1 = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "φ = (1 + √5)/2 and (1 − √5)/2 are the roots of x² = x + 1, the characteristic equation of the Fibonacci numbers."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "algo",
+   "t": "recurrences-master-theorem",
+   "q": "What is the solution of T(n) = 2T(⌊√n⌋) + log n?",
+   "options": [
+    "O(n log log log n)",
+    "O(n log log n)",
+    "O(log log n)",
+    "O(log n · log log n)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Let m = log n and S(m) = T(2ᵐ): S(m) = 2S(m/2) + m = O(m log m).",
+    "Put m = log n back: O(log n · log log n)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "ds",
+   "t": "heaps-priority-queues",
+   "q": "How many nodes of height h can a heap with n elements have?",
+   "options": [
+    "At most ⌈n / 2ʰ⌉",
+    "More than ⌈n / 2ʰ⌉",
+    "More than ⌈n / 2ʰ⁺¹⌉",
+    "At most ⌈n / 2ʰ⁺¹⌉"
+   ],
+   "answer": 3,
+   "solution": [
+    "The leaves (h = 0) are at most ⌈n/2⌉, and every level higher has about half as many. This bound proves that build-heap is O(n)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "A file of 100,000 characters contains g–l with these frequencies (in thousands): g 45, h 13, i 12, j 16, k 9, l 5. How many bits does it need with a Huffman code?",
+   "options": [
+    "252,000",
+    "264,000",
+    "246,000",
+    "224,000"
+   ],
+   "answer": 3,
+   "solution": [
+    "Code lengths: g 1; h, i, j 3 each; k, l 4 each.",
+    "45·1 + (13 + 12 + 16)·3 + (9 + 5)·4 = 45 + 123 + 56 = 224 thousand bits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "algo",
+   "t": "np-completeness",
+   "q": "What is a vertex cover V₁ of an undirected graph?",
+   "options": [
+    "Each pair of vertices in V₁ is joined by an edge",
+    "If (u, v) is an edge, then u ∈ V₁ and v ∈ V₁",
+    "If (u, v) is an edge, then u ∈ V₁ or v ∈ V₁ (or both)",
+    "No two vertices of V₁ are joined by an edge"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every edge must have at least one end in the cover.",
+    "The first option describes a clique, the last one an independent set."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "How many physical links does a fully connected mesh of n devices have?",
+   "options": [
+    "n(n − 1)/2",
+    "n(n + 1)/2",
+    "2n",
+    "2n + 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each of the n devices is linked to n − 1 others, and every link is counted twice: n(n − 1)/2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A signal has 600 baud and every signal unit carries 6 bits. What is the bit rate?",
+   "options": [
+    "3600 bps",
+    "100 bps",
+    "6/600 bps",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "Bit rate = baud rate · bits per signal unit = 600 · 6 = 3600 bps."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Match the layers with their jobs.<table><tr><td>a. Data link layer</td><td>i. Flow control (end to end)</td></tr><tr><td>b. Network layer</td><td>ii. Node-to-node delivery</td></tr><tr><td>c. Transport layer</td><td>iii. Mail services</td></tr><tr><td>d. Application layer</td><td>iv. Routing</td></tr></table>",
+   "options": [
+    "a-ii, b-i, c-iv, d-iii",
+    "a-ii, b-iv, c-i, d-iii",
+    "a-ii, b-i, c-iii, d-iv",
+    "a-ii, b-iv, c-iii, d-i"
+   ],
+   "answer": 1,
+   "solution": [
+    "Data link: from node to node. Network: routing. Transport: end-to-end flow control. Application: mail."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "An uncompressed image has 1024 × 800 pixels with 3 bytes per pixel. How long does it take over 10 Mbps Ethernet?",
+   "options": [
+    "196.6 s",
+    "19.66 s",
+    "1.966 s",
+    "0.1966 s"
+   ],
+   "answer": 2,
+   "solution": [
+    "1024 · 800 · 3 · 8 = 19,660,800 bits. Divided by 10⁷ bits per second: 1.966 s."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which unit compares the strength of two signals, or of one signal at two points?",
+   "options": [
+    "Frequency",
+    "Attenuation",
+    "Throughput",
+    "Decibel"
+   ],
+   "answer": 3,
+   "solution": [
+    "dB = 10 log₁₀(P₂ / P₁). A negative value means loss (attenuation), a positive one gain."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "Which medium allows many stations to be connected to the same cable (multidrop)?",
+   "options": [
+    "Shielded twisted pair",
+    "Unshielded twisted pair",
+    "Thick coaxial cable",
+    "Fibre optic cable"
+   ],
+   "answer": 2,
+   "solution": [
+    "In 10Base5 the stations tap into one thick coaxial cable. Twisted pair and fibre are point-to-point links."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "What is the baud rate of standard 10 Mbps Ethernet?",
+   "options": [
+    "10 megabaud",
+    "20 megabaud",
+    "30 megabaud",
+    "40 megabaud"
+   ],
+   "answer": 1,
+   "solution": [
+    "Manchester encoding needs two signal elements for each bit: 2 · 10 = 20 megabaud."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "or",
+   "t": "linear-programming",
+   "q": "In the simplex method, the optimality test is satisfied and Δⱼ = Zⱼ − Cⱼ is zero for a non-basic variable. What does this show?",
+   "options": [
+    "A degenerate solution",
+    "An unbounded solution",
+    "An alternative optimal solution",
+    "No solution"
+   ],
+   "answer": 2,
+   "solution": [
+    "Bringing this variable into the basis does not change the value of the objective function: there is another optimal solution."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "A basic feasible solution of a transportation problem with m origins and n destinations has fewer than m + n − 1 positive allocations. What is it called?",
+   "options": [
+    "Degenerate",
+    "Non-degenerate",
+    "Unbounded",
+    "Unbalanced"
+   ],
+   "answer": 0,
+   "solution": [
+    "A non-degenerate solution has exactly m + n − 1 positive allocations. Fewer means degenerate; a tiny amount ε is then added to continue."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "or",
+   "t": "transportation-assignment",
+   "q": "What is the cost of the initial solution by Vogel's approximation method?<table><tr><th></th><th>W1</th><th>W2</th><th>W3</th><th>W4</th><th>W5</th><th>Supply</th></tr><tr><td>F1</td><td>4</td><td>2</td><td>3</td><td>2</td><td>6</td><td>8</td></tr><tr><td>F2</td><td>5</td><td>4</td><td>5</td><td>2</td><td>1</td><td>12</td></tr><tr><td>F3</td><td>6</td><td>5</td><td>4</td><td>7</td><td>3</td><td>14</td></tr><tr><td>Demand</td><td>4</td><td>4</td><td>6</td><td>8</td><td>8</td><td></td></tr></table>",
+   "options": [
+    "76",
+    "80",
+    "90",
+    "96"
+   ],
+   "answer": 1,
+   "solution": [
+    "Supply is 34 and demand 30, so add a dummy destination with demand 4 and cost 0.",
+    "Always allocate in the row or column with the largest difference between its two smallest costs. The first step gives the dummy 4 units from F3 (difference 3).",
+    "The total cost is 80, which is already the optimum."
+   ],
+   "check": "VAM and the exact optimum computed by script: both 80; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "In computer animation, how often is the small program called an actor run?",
+   "options": [
+    "Once per frame",
+    "Twice per frame",
+    "30 times per frame",
+    "60 times per frame"
+   ],
+   "answer": 0,
+   "solution": [
+    "The actor is called once for every frame and sets position, colour and so on of its object."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "Why is Bresenham's line algorithm attractive?",
+   "options": [
+    "It uses only real arithmetic",
+    "It uses only integer arithmetic",
+    "It uses floating-point arithmetic",
+    "It uses real and integer arithmetic"
+   ],
+   "answer": 1,
+   "solution": [
+    "It needs only integer additions, comparisons and shifts, so it is fast and has no rounding errors. DDA uses real numbers."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "What is the refresh rate called above which a picture no longer flickers?",
+   "options": [
+    "Crucial fusion frequency",
+    "Current frequency fusion",
+    "Critical fusion frequency",
+    "Critically diffused frequency"
+   ],
+   "answer": 2,
+   "solution": [
+    "The critical fusion frequency (CFF). It is about 50–60 Hz and depends on brightness and on the phosphor."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "cg",
+   "t": "transformations-viewing",
+   "q": "In homogeneous coordinates (x, y, w), what are points with w = 0 called?",
+   "options": [
+    "Cartesian points",
+    "Parallel points",
+    "Origin",
+    "Points at infinity"
+   ],
+   "answer": 3,
+   "solution": [
+    "The real point is (x/w, y/w). With w = 0 it lies infinitely far away in the direction (x, y)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "40 black lines interleaved with 40 white lines can just be distinguished across one inch. What is the resolution?",
+   "options": [
+    "40 line pairs per inch",
+    "80 line pairs per inch",
+    "1600 lines per inch",
+    "40 lines per inch"
+   ],
+   "answer": 0,
+   "solution": [
+    "One black and one white line make a line pair, so there are 40 line pairs (80 lines) per inch."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "How much memory does a 1024 × 1024 image need if every pixel is an n-bit number (8 bits per byte)?",
+   "options": [
+    "8n MB",
+    "n / 8 MB",
+    "(1024 × 1024) / 8 MB",
+    "1024 MB"
+   ],
+   "answer": 1,
+   "solution": [
+    "1024 × 1024 = 2²⁰ pixels with n bits each: 2²⁰ · n / 8 bytes = n / 8 MB."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "ds",
+   "t": "arrays-address-calculation",
+   "q": "C has only one-dimensional arrays in memory (a two-dimensional array is an array of arrays). How many subscripts does one array have in that sense?",
+   "options": [
+    "n",
+    "Two",
+    "Only one",
+    "Three"
+   ],
+   "answer": 2,
+   "solution": [
+    "a[i][j] first picks the row a[i], which is itself an array, and then its element j. Memory is one line of cells."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "Which of these are design issues of arithmetic expressions in a programming language? (a) operator precedence, (b) operator associativity, (c) order of operand evaluation, (d) limits on side effects of operand evaluation",
+   "options": [
+    "a, b and c",
+    "a, c and d",
+    "a, b and d",
+    "a, b, c and d"
+   ],
+   "answer": 3,
+   "solution": [
+    "All four decide what an expression means. Example: in x + f(x) the result can depend on the order if f changes x."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "How can Horn clauses (as used in Prolog) be described?",
+   "options": [
+    "A single atomic proposition on the left side",
+    "One or several atomic propositions on the left side",
+    "One atomic proposition on each side",
+    "A single atomic proposition on the left side, or an empty left side"
+   ],
+   "answer": 3,
+   "solution": [
+    "With a left side: a rule or fact, for example grandparent(X, Z) :- parent(X, Y), parent(Y, Z).",
+    "With an empty left side: a query (goal)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "What are the basic semantic models of parameter passing?",
+   "options": [
+    "in mode",
+    "out mode",
+    "in-out mode",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "in: the function receives data; out: it returns data; in-out: both. Call by value implements in mode, call by reference in-out mode."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "The grammar S → aSb | SS | λ generates which language? (v is any prefix of w; nₐ and n_b count letters.)",
+   "options": [
+    "nₐ(w) = n_b(w) and nₐ(v) ≥ n_b(v)",
+    "nₐ(w) = n_b(w) and nₐ(v) ≤ n_b(v)",
+    "nₐ(w) ≠ n_b(w) and nₐ(v) ≥ n_b(v)",
+    "nₐ(w) ≠ n_b(w) and nₐ(v) ≤ n_b(v)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Read a as \"(\" and b as \")\": the grammar makes the balanced brackets. There are equally many of both, and no prefix has more closing than opening ones."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "When is a pushdown automaton deterministic? s1: δ(q, a, b) has at most one element. s2: if δ(q, λ, b) is not empty, then δ(q, c, b) is empty for every input symbol c.",
+   "options": [
+    "Only s1 is needed",
+    "Only s2 is needed",
+    "Both s1 and s2 are needed",
+    "Neither is needed"
+   ],
+   "answer": 2,
+   "solution": [
+    "There must never be a choice: not between two moves for the same input (s1), and not between a λ-move and reading a symbol (s2)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "For every context-free grammar there is an algorithm that parses w in a number of steps proportional to …",
+   "options": [
+    "ln |w|",
+    "|w|",
+    "|w|²",
+    "|w|³"
+   ],
+   "answer": 3,
+   "solution": [
+    "CYK (for grammars in Chomsky normal form) and Earley's algorithm need O(|w|³)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "toc",
+   "t": "decidability",
+   "q": "Match the grammars / languages.<table><tr><td>a. Context-sensitive language</td><td>i. Deterministic finite automaton</td></tr><tr><td>b. Regular grammar</td><td>ii. Recursively enumerable</td></tr><tr><td>c. Context-free grammar</td><td>iii. Recursive language</td></tr><tr><td>d. Unrestricted grammar</td><td>iv. Pushdown automaton</td></tr></table>",
+   "options": [
+    "a-ii, b-i, c-iv, d-iii",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iii, b-i, c-iv, d-ii",
+    "a-ii, b-iv, c-i, d-iii"
+   ],
+   "answer": 2,
+   "solution": [
+    "Every context-sensitive language is recursive (iii). Regular ↔ DFA, context-free ↔ PDA, unrestricted ↔ recursively enumerable."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "s1: Context-sensitive languages are closed under intersection, concatenation, λ-free substitution and inverse homomorphism. s2: Context-free languages are closed under complement, substitution and homomorphism. Which is correct?",
+   "options": [
+    "Both are correct",
+    "s1 is correct, s2 is not",
+    "s1 is not correct, s2 is",
+    "Both are incorrect"
+   ],
+   "answer": 1,
+   "solution": [
+    "s2 fails because context-free languages are not closed under complement. s1 lists closure properties of the context-sensitive languages."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which of these is not a standard addressing mode?",
+   "options": [
+    "Register indirect",
+    "Autoincrement",
+    "Relative indexed",
+    "Immediate operand"
+   ],
+   "answer": 2,
+   "solution": [
+    "Relative and indexed are two separate modes: one adds the program counter, the other an index register."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which instruction formats can computers have?",
+   "options": [
+    "Only two- and three-address",
+    "Only one- and two-address",
+    "Only one-, two- and three-address",
+    "Zero-, one-, two- and three-address"
+   ],
+   "answer": 3,
+   "solution": [
+    "Zero-address = stack machine, one-address = accumulator machine, two- and three-address = register machines."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "Which of these is not a program control instruction?",
+   "options": [
+    "BR",
+    "JMP",
+    "SHL",
+    "TST"
+   ],
+   "answer": 2,
+   "solution": [
+    "SHL shifts bits: data manipulation. BR and JMP jump; TST sets the flags for a following branch."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "What is an interrupt called that comes from the illegal use of an instruction or of data?",
+   "options": [
+    "Software interrupt",
+    "Internal interrupt",
+    "External interrupt",
+    "All of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Internal interrupt (trap), for example division by zero or an invalid operation code. External ones come from devices."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "What is the simplified product of sums of F(W, X, Y, Z) = Σ(0, 1, 2, 5, 8, 9, 10)?",
+   "options": [
+    "(W′ + X′)(Y′ + Z′)(X′ + Z)",
+    "(W′ + X′)(Y′ + Z′)(X′ + Z′)",
+    "(W′ + X′)(Y′ + Z)(X′ + Z)",
+    "(W′ + X′)(Y + Z′)(X′ + Z)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Group the zeros 3, 4, 6, 7, 11, 12, 13, 14, 15: F′ = WX + YZ + XZ′.",
+    "De Morgan: F = (W′ + X′)(Y′ + Z′)(X′ + Z)."
+   ],
+   "check": "all 16 rows checked by script; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Match the logic families.<table><tr><td>a. TTL</td><td>i. High component density</td></tr><tr><td>b. ECL</td><td>ii. Low power consumption</td></tr><tr><td>c. MOS</td><td>iii. Developed from diode–transistor logic</td></tr><tr><td>d. CMOS</td><td>iv. High-speed digital circuits</td></tr></table>",
+   "options": [
+    "a-iii, b-ii, c-i, d-iv",
+    "a-i, b-iv, c-iii, d-ii",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-i, b-ii, c-iii, d-iv"
+   ],
+   "answer": 2,
+   "solution": [
+    "TTL came from DTL, ECL is the fastest (transistors do not saturate), MOS packs the most parts, CMOS needs the least power."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "An array is passed to a C function. Which statement is right?",
+   "options": [
+    "The function can change values in the original array",
+    "The function cannot change the original array",
+    "A compilation error results",
+    "A run-time error results"
+   ],
+   "answer": 0,
+   "solution": [
+    "The address of the first element is passed, so the function works on the original."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "ds",
+   "t": "linked-lists",
+   "q": "The name just before \"Vivek\" is to be deleted from an alphabetical list. Which structure does this most efficiently?",
+   "options": [
+    "Circular linked list",
+    "Doubly linked list",
+    "Linked list",
+    "Deque"
+   ],
+   "answer": 1,
+   "solution": [
+    "From the node of Vivek the previous node is reached directly. In a singly linked list you would have to walk from the start again."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What kind of error does this C program have?<pre>void main() {\n  int *b, &amp;a;\n  *b = 20\n  printf(\"%d, %d\", a, *b);\n}</pre>",
+   "options": [
+    "No error",
+    "Logical error",
+    "Syntax error",
+    "Semantic error"
+   ],
+   "answer": 2,
+   "solution": [
+    "&amp;a is not allowed in a C declaration and a semicolon is missing after *b = 20: syntax errors.",
+    "(Even without them, b would point to an unknown place.)"
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "Match the C functions.<table><tr><td>a. calloc()</td><td>i. Frees allocated space</td></tr><tr><td>b. free()</td><td>ii. Changes the size of allocated space</td></tr><tr><td>c. malloc()</td><td>iii. Allocates space for an array</td></tr><tr><td>d. realloc()</td><td>iv. Allocates space of the requested size</td></tr></table>",
+   "options": [
+    "a-iii, b-i, c-iv, d-ii",
+    "a-iii, b-ii, c-i, d-iv",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iv, b-ii, c-iii, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "calloc(n, size) allocates an array and sets it to zero; malloc(size) leaves the contents undefined."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "What is the Hamming distance between 100101000110 and 110111101101?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 3,
+   "solution": [
+    "XOR of both words: 010010101011. It has six 1s."
+   ],
+   "check": "computed; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "The code word 1110001010 is sent with an even parity bit at the end. What is transmitted?",
+   "options": [
+    "11100010101",
+    "11100010100",
+    "1110001010",
+    "111000101"
+   ],
+   "answer": 0,
+   "solution": [
+    "The word has five 1s (odd), so the parity bit is 1 to make the number even."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "How many different binary images of size M × N are there?",
+   "options": [
+    "M + N",
+    "M × N",
+    "2<sup>M+N</sup>",
+    "2<sup>MN</sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each of the M · N pixels is 0 or 1: 2^(MN) possibilities."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "cg",
+   "t": "image-processing",
+   "q": "In a digital image f(x, y), what are the values of x, y and the amplitude f?",
+   "options": [
+    "Finite",
+    "Infinite",
+    "Neither finite nor infinite",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "Digital means sampled (finite positions) and quantized (finite brightness values)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "os",
+   "t": "round-robin",
+   "q": "Round robin with a time slice of 4 ms (I/O ignored):<table><tr><th>Process</th><td>A</td><td>B</td><td>C</td><td>D</td></tr><tr><th>Arrival</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>CPU time</th><td>8</td><td>4</td><td>9</td><td>5</td></tr></table>What is the average turnaround time?",
+   "options": [
+    "19.25 ms",
+    "18.25 ms",
+    "19.5 ms",
+    "18.5 ms"
+   ],
+   "answer": 1,
+   "solution": [
+    "Order: A 0–4, B 4–8, C 8–12, D 12–16, A 16–20, C 20–24, D 24–25, C 25–26.",
+    "Turnaround: A 20, B 7, C 24, D 22. Average 73 / 4 = 18.25 ms."
+   ],
+   "check": "simulated; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "A job uses the pages A B A C A B D B A C D and has two frames. How many page faults are there with FIFO and with LRU?",
+   "options": [
+    "9 and 7",
+    "7 and 6",
+    "9 and 8",
+    "8 and 6"
+   ],
+   "answer": 2,
+   "solution": [
+    "FIFO: 9 faults. LRU: 8 faults. Even the first two loads count as faults."
+   ],
+   "check": "simulated; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "os",
+   "t": "semaphores",
+   "q": "Semaphores S and Q start at 1. P1 runs wait(S); wait(Q); …; signal(S); signal(Q). P2 runs wait(Q); wait(S); …; signal(Q); signal(S). What can go wrong?",
+   "options": [
+    "Starvation",
+    "Race condition",
+    "Multithreading",
+    "Deadlock"
+   ],
+   "answer": 3,
+   "solution": [
+    "P1 takes S, P2 takes Q; then each waits for the other for ever.",
+    "Remedy: both take the semaphores in the same order."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "os",
+   "t": "bankers-algorithm",
+   "q": "Ten devices of one type; the maximum needs of P1, P2 and P3 are 4, 5 and 8.<br>State 1: allocated 2, 3, 4. State 2: allocated 0, 2, 4. Which statement is correct?",
+   "options": [
+    "State 1 is unsafe, state 2 is safe",
+    "State 1 is safe, state 2 is unsafe",
+    "Both are safe",
+    "Both are unsafe"
+   ],
+   "answer": 0,
+   "solution": [
+    "State 1: 1 device is free, the processes still need 2, 2 and 4: nobody can finish, unsafe.",
+    "State 2: 4 are free, the needs are 4, 3 and 4: P2, P1 and P3 can finish, safe."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "os",
+   "t": "context-switch",
+   "q": "T₁ is the time to switch between user mode and kernel mode, T₂ the time to switch between two user processes. Which is correct?",
+   "options": [
+    "T₁ &lt; T₂",
+    "T₁ &gt; T₂",
+    "T₁ = T₂",
+    "Nothing can be said"
+   ],
+   "answer": 0,
+   "solution": [
+    "A process switch includes entering the kernel and also saving and loading registers and the address space. So it takes longer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 63,
+   "s": "os",
+   "t": "thrashing-working-set",
+   "q": "Which idea does the working set model put into practice?",
+   "options": [
+    "Swapping",
+    "The principle of locality",
+    "Segmentation",
+    "Thrashing"
+   ],
+   "answer": 1,
+   "solution": [
+    "A process uses only a small group of pages during any short time. The working set is this group; keeping it in memory prevents thrashing."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 64,
+   "s": "os",
+   "t": "file-systems",
+   "q": "A Unix file system has 1 KB blocks and 4-byte disk addresses. An inode has 10 direct entries and one single, one double and one triple indirect entry. What is the approximate maximum file size?",
+   "options": [
+    "30 GB",
+    "64 GB",
+    "16 GB",
+    "1 GB"
+   ],
+   "answer": 2,
+   "solution": [
+    "One block holds 1024 / 4 = 256 = 2⁸ addresses.",
+    "The triple indirect entry dominates: 2²⁴ blocks · 2¹⁰ bytes = 2³⁴ bytes = 16 GB."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 66,
+   "s": "os",
+   "t": "windows",
+   "q": "Which file systems can Windows XP and Windows Vista use?",
+   "options": [
+    "FAT16",
+    "FAT32",
+    "NTFS",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "They read and write all three; NTFS is the standard for the system drive."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 67,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which is the correct Prolog definition of negation as failure for a goal G?",
+   "options": [
+    "<code>not(G) :- !, call(G), fail. not(G).</code>",
+    "<code>not(G) :- call(G), !, fail. not(G).</code>",
+    "<code>not(G) :- call(G), fail, !. not(G).</code>",
+    "<code>not(G) :- call(G), fail. not(G) :- !.</code>"
+   ],
+   "answer": 1,
+   "solution": [
+    "If G succeeds, the cut blocks the second clause and fail makes not(G) fail.",
+    "If G fails, the first clause ends before the cut, and the second clause succeeds."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 68,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "Which of these is not an informed (heuristic) search?",
+   "options": [
+    "Hill climbing",
+    "Best-first search",
+    "A* search",
+    "Depth-first search"
+   ],
+   "answer": 3,
+   "solution": [
+    "Depth-first search uses no knowledge about the goal. The other three are guided by a heuristic value."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 69,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "∃u ∀v ∀x ∃y (P(f(u), v, x, y) → Q(u, v, y)) is changed to ∀v ∀x (P(f(a), v, x, g(v, x)) → Q(a, v, g(v, x))). What is this process called?",
+   "options": [
+    "Simplification",
+    "Unification",
+    "Skolemization",
+    "Resolution"
+   ],
+   "answer": 2,
+   "solution": [
+    "Existential quantifiers are removed: u becomes a constant a, and y becomes a function g of the universal variables before it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 70,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "You have a 5-litre and a 3-litre jug without marks and unlimited water. What is the smallest number of states (start state included) needed to measure 4 litres?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "7"
+   ],
+   "answer": 3,
+   "solution": [
+    "(0,0) → (5,0) → (2,3) → (2,0) → (0,2) → (5,2) → (4,3).",
+    "These are 7 states, that is 6 moves."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 71,
+   "s": "ai",
+   "t": "search-heuristics",
+   "q": "Which technique solves the map colouring problem?",
+   "options": [
+    "Means–ends analysis",
+    "Constraint satisfaction",
+    "AO* search",
+    "Breadth-first search"
+   ],
+   "answer": 1,
+   "solution": [
+    "The regions are variables, the colours their values, and \"neighbours differ\" is the constraint."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 72,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which representation describes the usual course of events in a stereotyped situation, such as a visit to a restaurant?",
+   "options": [
+    "Semantic network",
+    "Frames",
+    "Scripts",
+    "Conceptual dependency"
+   ],
+   "answer": 2,
+   "solution": [
+    "A script has roles, props and scenes in order (enter, order, eat, pay).",
+    "A frame describes an object with slots."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 73,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "A fuzzy set A on ℝ has the property A(λx₁ + (1 − λ)x₂) ≥ min[A(x₁), A(x₂)] for all x₁, x₂ and all λ in [0, 1]. What is it called?",
+   "options": [
+    "Support",
+    "α-cut",
+    "Convex",
+    "Concave"
+   ],
+   "answer": 2,
+   "solution": [
+    "A convex fuzzy set: between two points the membership never falls below the smaller of the two. All its α-cuts are intervals."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 74,
+   "s": "ai",
+   "t": "neural-fuzzy-genetic",
+   "q": "μ_A = {0.6, 0.5, 0.1, 0.7, 0.8} and μ_B = {0.9, 0.2, 0.6, 0.8, 0.5}. What is the membership function of the complement of A ∪ B?",
+   "options": [
+    "{0.9, 0.5, 0.6, 0.8, 0.8}",
+    "{0.6, 0.2, 0.1, 0.7, 0.5}",
+    "{0.1, 0.5, 0.4, 0.2, 0.2}",
+    "{0.1, 0.5, 0.4, 0.2, 0.3}"
+   ],
+   "answer": 2,
+   "solution": [
+    "Union = maximum: {0.9, 0.5, 0.6, 0.8, 0.8}. Complement = 1 − value: {0.1, 0.5, 0.4, 0.2, 0.2}."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

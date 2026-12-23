@@ -1,0 +1,128 @@
+[
+{
+"id": "net-2013-06-p2-23",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper II",
+"year": 2013,
+"subject": "cd",
+"topic": "parsing-top-down",
+"marks": 2,
+"neg": 0,
+"q": "Remove the left recursion from S → Sα₁ | Sα₂ | β₁ | β₂. Which rules are equivalent?",
+"type": "MCQ",
+"options": [
+"S → β₁ | β₂, A → α₁A | α₂A | λ",
+"S → β₁ | β₂ | β₁A | β₂A, A → α₁A | α₂A",
+"S → β₁ | β₂, A → α₁A | α₂A",
+"S → β₁ | β₂ | β₁A | β₂A, A → α₁A | α₂A | λ"
+],
+"answer": 3,
+"solution": [
+"The original rule produces β₁ or β₂ followed by any number of α₁ and α₂.",
+"S must therefore be able to continue with A (β₁A | β₂A), and A must be able to stop (λ). Only the last option has both."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p2 Q23"
+},
+{
+"id": "net-2013-06-p2-25",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper II",
+"year": 2013,
+"subject": "cd",
+"topic": "parsing-top-down",
+"marks": 2,
+"neg": 0,
+"q": "For a non-recursive predictive parser: S1: First(α) = {t | α ⇒* tβ for some string β}. S2: Follow(X) = {a | S ⇒* αXaβ for some strings α and β}. Which is correct?",
+"type": "MCQ",
+"options": [
+"Both are incorrect",
+"S1 is incorrect, S2 is correct",
+"S1 is correct, S2 is incorrect",
+"Both are correct"
+],
+"answer": 3,
+"solution": [
+"These are the definitions: First holds the terminals with which strings from α can begin, Follow the terminals that can stand directly after X."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p2 Q25"
+},
+{
+"id": "net-2013-12-p2-30",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2013 Paper II",
+"year": 2013,
+"subject": "cd",
+"topic": "parsing-top-down",
+"marks": 2,
+"neg": 0,
+"q": "Which derivation does a top-down parser follow while it reads the input from left to right?",
+"type": "MCQ",
+"options": [
+"Leftmost derivation",
+"Leftmost derivation in reverse",
+"Rightmost derivation in reverse",
+"Rightmost derivation"
+],
+"answer": 0,
+"solution": [
+"LL = Left-to-right scan, Leftmost derivation. Bottom-up (LR) parsers trace a rightmost derivation in reverse."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-12-p2 Q30"
+},
+{
+"id": "net-2014-06-p2-6",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper II",
+"year": 2014,
+"subject": "cd",
+"topic": "parsing-top-down",
+"marks": 2,
+"neg": 0,
+"q": "A grammar is LL(1) if for any two rules A → α | β which conditions hold? I. First(α) and First(β) have no terminal in common. II. Not both α and β can derive λ. III. If β derives λ, First(α) and Follow(A) have nothing in common.",
+"type": "MCQ",
+"options": [
+"I and II",
+"I and III",
+"II and III",
+"I, II and III"
+],
+"answer": 3,
+"solution": [
+"With all three the next input symbol always decides which rule to use."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p2 Q6"
+},
+{
+"id": "net-2014-06-p2-7",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper II",
+"year": 2014,
+"subject": "cd",
+"topic": "parsing-top-down",
+"marks": 2,
+"neg": 0,
+"q": "What is enough to turn any context-free grammar into an LL(1) grammar?",
+"type": "MCQ",
+"options": [
+"Removing left recursion",
+"Left factoring",
+"Removing left recursion and left factoring",
+"None of these"
+],
+"answer": 3,
+"solution": [
+"Some context-free languages have no LL(1) grammar at all, for example {aⁿbⁿ} ∪ {aⁿb²ⁿ}. So no method works for every grammar."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p2 Q7"
+}
+]

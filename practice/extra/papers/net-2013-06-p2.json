@@ -1,0 +1,857 @@
+{
+ "group": "net",
+ "label": "UGC NET CS June 2013 Paper II",
+ "year": 2013,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper J-87-13-II, ugcnetonline.in; official final key",
+ "skipped": {
+  "9": "program misprinted; the key (8) does not follow from it"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "What does COCOMO stand for?",
+   "options": [
+    "COmposite COst MOdel",
+    "COnstructive COst MOdel",
+    "COnstructive COmposite MOdel",
+    "COmprehensive COnstruction MOdel"
+   ],
+   "answer": 1,
+   "solution": [
+    "Constructive Cost Model, by Barry Boehm (1981). It estimates effort and time from the size of the software."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Match the software properties with their meanings.<table><tr><td>a. Good quality</td><td>i. Does not fail for a given time in a given environment</td></tr><tr><td>b. Correctness</td><td>ii. Meets the functional requirements</td></tr><tr><td>c. Predictable</td><td>iii. Meets functional and non-functional requirements</td></tr><tr><td>d. Reliable</td><td>iv. The process is under statistical control</td></tr></table>",
+   "options": [
+    "a-iii, b-ii, c-iv, d-i",
+    "a-ii, b-iii, c-iv, d-i",
+    "a-i, b-ii, c-iv, d-iii",
+    "a-i, b-ii, c-iii, d-iv"
+   ],
+   "answer": 0,
+   "solution": [
+    "Reliable = no failure for a given time (i). Correct = functional requirements met (ii).",
+    "Good quality is more than correctness: the non-functional requirements count too (iii). Statistical control makes a process predictable (iv)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "What do lines of code (LOC) and function points (FP) measure when software cost is estimated?",
+   "options": [
+    "Length of the code",
+    "Size of the software",
+    "Functionality of the software",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Both are size measures: LOC counts the code, FP counts the functions for the user. Effort is then calculated from the size."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "What should a good software design have?",
+   "options": [
+    "High coupling, high cohesion",
+    "High coupling, low cohesion",
+    "Low coupling, high cohesion",
+    "Low coupling, low cohesion"
+   ],
+   "answer": 2,
+   "solution": [
+    "Low coupling: modules depend little on each other. High cohesion: each module does one job. Then a change stays local."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "A flow graph G has n nodes and e edges. What is its cyclomatic complexity?",
+   "options": [
+    "e + n − 2",
+    "e − n + 2",
+    "e + n + 2",
+    "e − n − 2"
+   ],
+   "answer": 1,
+   "solution": [
+    "V(G) = e − n + 2. It is also the number of decisions + 1, and gives the number of independent paths to test."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What are x and y after this code?<pre>int x = 1, y = 0;\ny = x++;</pre>",
+   "options": [
+    "2, 1",
+    "2, 2",
+    "1, 1",
+    "1, 2"
+   ],
+   "answer": 0,
+   "solution": [
+    "x++ gives the old value first (y = 1) and then raises x to 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "ds",
+   "t": "arrays-address-calculation",
+   "q": "How many values does the array A(−1..m, 1..m) hold?",
+   "options": [
+    "m",
+    "m²",
+    "m(m + 1)",
+    "m(m + 2)"
+   ],
+   "answer": 3,
+   "solution": [
+    "First index: m − (−1) + 1 = m + 2 values. Second index: m values. Together m(m + 2)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What is the value of the C expression (1 &amp; 2) + (3 / 4)?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "1 &amp; 2: 01 AND 10 = 0. 3 / 4 is integer division: 0. The sum is 0."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "dbms",
+   "t": "dbms-vs-file-system",
+   "q": "Which of these is not a type of database management system?",
+   "options": [
+    "Hierarchical",
+    "Network",
+    "Relational",
+    "Sequential"
+   ],
+   "answer": 3,
+   "solution": [
+    "Sequential is a way to organise a file. The other three are data models of DBMSs."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "dbms",
+   "t": "three-schema-architecture",
+   "q": "The managers' salaries must not be visible to users of the employee data. At which level is this hiding done?",
+   "options": [
+    "Conceptual level",
+    "Physical level",
+    "External level",
+    "Logical level"
+   ],
+   "answer": 2,
+   "solution": [
+    "The external level consists of views. A view without the salary column hides it from its users."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "dbms",
+   "t": "dbms-vs-file-system",
+   "q": "What is characteristic of a network schema?",
+   "options": [
+    "It allows only one-to-many relationships",
+    "It allows many-to-many relationships",
+    "It stores data in a database",
+    "It stores data in a relation"
+   ],
+   "answer": 1,
+   "solution": [
+    "In the network model a record can have several parents, so many-to-many relationships are possible. The hierarchical model allows only one parent."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "Which normal form is considered adequate for usual database design?",
+   "options": [
+    "2NF",
+    "3NF",
+    "4NF",
+    "5NF"
+   ],
+   "answer": 1,
+   "solution": [
+    "3NF can always be reached with a lossless and dependency-preserving decomposition, and it removes most redundancy."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "dbms",
+   "t": "relational-model-keys",
+   "q": "D₁, D₂, …, Dₙ are domains of the relational model. A relation is a table that is a subset of what?",
+   "options": [
+    "D₁ + D₂ + … + Dₙ",
+    "D₁ × D₂ × … × Dₙ",
+    "D₁ ∪ D₂ ∪ … ∪ Dₙ",
+    "D₁ − D₂ − … − Dₙ"
+   ],
+   "answer": 1,
+   "solution": [
+    "Every row takes one value from each domain, so all possible rows form the Cartesian product. A relation is a subset of it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "cn",
+   "t": "tcp-udp",
+   "q": "Which address is used to deliver a message to the right application program on a host?",
+   "options": [
+    "Port",
+    "IP",
+    "Logical",
+    "Physical"
+   ],
+   "answer": 0,
+   "solution": [
+    "The IP address finds the host, the port number the process on it. The MAC address is used only on one link."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cn",
+   "t": "network-security",
+   "q": "In which substitution cipher is a plaintext character always replaced by the same ciphertext character?",
+   "options": [
+    "Polyalphabetic",
+    "Monoalphabetic",
+    "Transpositional",
+    "Multialphabetic"
+   ],
+   "answer": 1,
+   "solution": [
+    "Monoalphabetic (for example the Caesar cipher): one-to-one. It can be broken by counting letter frequencies."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "To which class does the IP address 190.255.254.254 belong?",
+   "options": [
+    "Class A",
+    "Class B",
+    "Class C",
+    "Class D"
+   ],
+   "answer": 1,
+   "solution": [
+    "Class B covers first octets from 128 to 191."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "cn",
+   "t": "network-layer-routing",
+   "q": "A network with 4800 routers uses three-layer hierarchical routing. Which choice gives the smallest routing tables?",
+   "options": [
+    "10 clusters, 24 regions, 20 routers",
+    "12 clusters, 20 regions, 20 routers",
+    "16 clusters, 12 regions, 25 routers",
+    "15 clusters, 16 regions, 20 routers"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each router needs an entry for every router of its region, every other region of its cluster and every other cluster: about (routers) + (regions − 1) + (clusters − 1).",
+    "This gives 52, 50, 51 and 49 entries: the last choice is the smallest."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "cn",
+   "t": "ip-fragmentation",
+   "q": "Which IPv4 header field tells the destination to which datagram an arriving fragment belongs?",
+   "options": [
+    "Identification",
+    "Fragment offset",
+    "Time to live",
+    "Header checksum"
+   ],
+   "answer": 0,
+   "solution": [
+    "All fragments of one datagram carry the same identification number. The offset says where the fragment belongs inside it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "L₁ = L(a*baa*) and L₂ = L(ab*). Which regular expression describes the right quotient L₁ / L₂?",
+   "options": [
+    "a*b",
+    "a*baa*",
+    "a*ba*",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "x is in L₁ / L₂ if x·y is in L₁ for some y in ab*. Words of L₁ end with a, so y must be just a.",
+    "Taking one a off a*baa* leaves a*ba*."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "G₁: S₁ → AB | aaB, A → a | Aa, B → b.<br>G₂: S₂ → aS₂bS₂ | bS₂aS₂ | λ.<br>Which statement is correct?",
+   "options": [
+    "G₁ is ambiguous, G₂ is not",
+    "Both are ambiguous",
+    "G₁ is not ambiguous, G₂ is",
+    "Neither is ambiguous"
+   ],
+   "answer": 1,
+   "solution": [
+    "G₁: aab comes from aaB and also from AB with A → Aa → aa.",
+    "G₂: abab can be a(λ)b(ab) or a(ba)b(λ). So both are ambiguous."
+   ],
+   "check": "two derivations given for each grammar; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "cd",
+   "t": "parsing-bottom-up",
+   "q": "Grammar: S₁ → Sc, S → SA | A, A → aSb | ab. In the rightmost derivation S₁ ⇒ Sc ⇒ SAc ⇒ SaSbc, what is the handle of the right sentential form SaSbc?",
+   "options": [
+    "SaS",
+    "bc",
+    "Sbc",
+    "aSb"
+   ],
+   "answer": 3,
+   "solution": [
+    "The handle is the part made by the last step. That step used A → aSb, so aSb is reduced back to A first."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "Remove the left recursion from S → Sα₁ | Sα₂ | β₁ | β₂. Which rules are equivalent?",
+   "options": [
+    "S → β₁ | β₂, A → α₁A | α₂A | λ",
+    "S → β₁ | β₂ | β₁A | β₂A, A → α₁A | α₂A",
+    "S → β₁ | β₂, A → α₁A | α₂A",
+    "S → β₁ | β₂ | β₁A | β₂A, A → α₁A | α₂A | λ"
+   ],
+   "answer": 3,
+   "solution": [
+    "The original rule produces β₁ or β₂ followed by any number of α₁ and α₂.",
+    "S must therefore be able to continue with A (β₁A | β₂A), and A must be able to stop (λ). Only the last option has both."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "toc",
+   "t": "dfa-design",
+   "q": "An NFA has start state p and final state r.<table><tr><th></th><th>a</th><th>b</th></tr><tr><td>p</td><td>–</td><td>q</td></tr><tr><td>q</td><td>r</td><td>s</td></tr><tr><td>r</td><td>r</td><td>s</td></tr><tr><td>s</td><td>r</td><td>s</td></tr></table>What is the smallest number of states of an equivalent DFA, if the trap state is not counted?",
+   "options": [
+    "5",
+    "4",
+    "3",
+    "2"
+   ],
+   "answer": 2,
+   "solution": [
+    "q and s have the same moves and both are non-final, so they are merged.",
+    "Left are p, {q, s} and r: 3 states. (With the trap state for the missing move of p it would be 4.) The language is b(a|b)*a."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "For a non-recursive predictive parser: S1: First(α) = {t | α ⇒* tβ for some string β}. S2: Follow(X) = {a | S ⇒* αXaβ for some strings α and β}. Which is correct?",
+   "options": [
+    "Both are incorrect",
+    "S1 is incorrect, S2 is correct",
+    "S1 is correct, S2 is incorrect",
+    "Both are correct"
+   ],
+   "answer": 3,
+   "solution": [
+    "These are the definitions: First holds the terminals with which strings from α can begin, Follow the terminals that can stand directly after X."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "ds",
+   "t": "hashing",
+   "q": "An open-address hash table has load factor α &lt; 1. What is the expected number of probes in a successful search (uniform hashing)?",
+   "options": [
+    "At most (1/α) ln((1 − α)/α)",
+    "At most (1/α) ln(1/(1 − α))",
+    "At least (1/α) ln(1/(1 − α))",
+    "At least (1/α) ln(α/(1 − α))"
+   ],
+   "answer": 1,
+   "solution": [
+    "At most (1/α) ln(1/(1 − α)). For a half-full table this is about 1.39 probes.",
+    "An unsuccessful search needs at most 1/(1 − α)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "dbms",
+   "t": "indexing-bplus-trees",
+   "q": "A B-tree has height h and minimum degree t. How much CPU time does an insertion need?",
+   "options": [
+    "O(h log t)",
+    "O(t log h)",
+    "O(t²h)",
+    "O(th)"
+   ],
+   "answer": 3,
+   "solution": [
+    "One path of h levels is visited, and in each node up to 2t − 1 keys are searched, moved or split: O(t) per level, O(th) in total."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "ds",
+   "t": "heaps-priority-queues",
+   "q": "How long does it take to build a heap from a list of n numbers?",
+   "options": [
+    "O(log n)",
+    "O(n)",
+    "O(n log n)",
+    "O(n²)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Bottom-up build-heap: most nodes are near the leaves and sink only a little. The sum is O(n)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "ds",
+   "t": "expression-trees",
+   "q": "What is the value of the postfix expression 8 3 4 + − 3 8 2 / + * 2 $ 3 + ($ is power)?",
+   "options": [
+    "17",
+    "131",
+    "64",
+    "52"
+   ],
+   "answer": 3,
+   "solution": [
+    "3 + 4 = 7, 8 − 7 = 1. 8 / 2 = 4, 3 + 4 = 7. 1 · 7 = 7.",
+    "7² = 49, 49 + 3 = 52."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "ds",
+   "t": "heaps-priority-queues",
+   "q": "S1: In a priority queue the order of the elements decides the result of the basic operations. S2: The elements may be complex structures that are ordered by one or several fields. Which is correct?",
+   "options": [
+    "Both are incorrect",
+    "S1 is correct, S2 is incorrect",
+    "S1 is incorrect, S2 is correct",
+    "Both are correct"
+   ],
+   "answer": 3,
+   "solution": [
+    "delete removes the smallest (or largest) element, so the order decides (S1). The elements can be records with a priority field (S2)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "dw",
+   "t": "data-warehouse-olap",
+   "q": "What is a collection of information from many sources, stored under one uniform schema at one place?",
+   "options": [
+    "Data mining",
+    "Metadata",
+    "Data warehouse",
+    "Database"
+   ],
+   "answer": 2,
+   "solution": [
+    "This is the definition of a data warehouse. It is kept for analysis and holds long-term data."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "dw",
+   "t": "data-mining",
+   "q": "What is the correcting and preprocessing of data called?",
+   "options": [
+    "Data streaming",
+    "Data cleaning",
+    "Data mining",
+    "Data storming"
+   ],
+   "answer": 1,
+   "solution": [
+    "Data cleaning fills missing values, corrects errors and removes duplicates before the data is used."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "cn",
+   "t": "network-security",
+   "q": "RSA uses p = 3, q = 11, n = 33 and d = 7. Letters are numbered A = 1 … Z = 26. What is the ciphertext of SUZANNE?",
+   "options": [
+    "BUTAEEZ",
+    "SUZANNE",
+    "XYZABCD",
+    "ABCDXYZ"
+   ],
+   "answer": 0,
+   "solution": [
+    "φ(n) = 2 · 10 = 20, so e = 3 (3 · 7 = 21 ≡ 1 mod 20). C = M³ mod 33.",
+    "S = 19 → 28 (28 − 26 = 2, B), U = 21 → 21 (U), Z = 26 → 20 (T), A → 1 (A), N = 14 → 5 (E), E = 5 → 26 (Z): BUTAEEZ."
+   ],
+   "check": "computed letter by letter; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "What kind of relation is \"divides\" on the set of positive integers?",
+   "options": [
+    "Symmetric and transitive",
+    "Antisymmetric and transitive",
+    "Symmetric only",
+    "Transitive only"
+   ],
+   "answer": 1,
+   "solution": [
+    "If a | b and b | a then a = b: antisymmetric. If a | b and b | c then a | c: transitive. It is also reflexive, so it is a partial order."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "algo",
+   "t": "asymptotic-notation",
+   "q": "Give the best big-O estimates for (n log n + n²)(n³ + 2) and (n! + 2ⁿ)(n³ + log(n² + 1)).",
+   "options": [
+    "O(n⁵ + 2n²) and O(n³ · n!)",
+    "O(n⁵) and O(n³ · 2ⁿ)",
+    "O(n⁵) and O(n³ · n!)",
+    "O(n⁵ + 2n²) and O(n³ · 2ⁿ)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Keep the largest term of each bracket: n² · n³ = n⁵.",
+    "n! grows faster than 2ⁿ, and n³ faster than the logarithm: n³ · n!."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "A test has 100 true/false questions. An answer may also be left blank. In how many ways can the test be answered?",
+   "options": [
+    "<sup>100</sup>P<sub>2</sub>",
+    "<sup>100</sup>C<sub>2</sub>",
+    "2<sup>100</sup>",
+    "3<sup>100</sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each question has 3 possibilities (true, false, blank), independent of the others: 3¹⁰⁰."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "Which connected simple graph has exactly one spanning tree?",
+   "options": [
+    "Complete graph",
+    "Hamiltonian graph",
+    "Euler graph",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "Only a tree has exactly one spanning tree: itself. Every graph with a cycle has at least three."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "A graph has N vertices, M edges and C connected components. How many edges must be removed to get a spanning forest?",
+   "options": [
+    "M + N − C",
+    "M − N − C",
+    "M − N + C",
+    "M + N + C"
+   ],
+   "answer": 2,
+   "solution": [
+    "A spanning forest has N − C edges. So M − (N − C) = M − N + C edges go."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "maths",
+   "t": "logic",
+   "q": "Which compound proposition is true exactly when two of p, q, r are true?",
+   "options": [
+    "(p ∨ q ∧ ¬r) ∨ (p ∧ q ∧ r) ∧ (¬p ∧ q ∨ r)",
+    "(p ∧ q ∨ r) ∧ (p ∧ q ∧ r) ∨ (¬q ∧ ¬p ∧ ¬r)",
+    "(p ∧ q ∧ ¬r) ∨ (p ∧ ¬q ∧ r) ∨ (¬p ∧ q ∧ r)",
+    "(p ∨ r ∧ q) ∨ (p ∧ q ∧ r) ∨ (¬p ∧ q ∧ r)"
+   ],
+   "answer": 2,
+   "solution": [
+    "Write one term for each choice of the false variable: r false, q false, p false. Join them with OR."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "maths",
+   "t": "logic",
+   "q": "∃! means \"there is exactly one\". What are the truth values of ∃!x P(x) → ∃x P(x) and ∃!x ¬P(x) → ¬∀x P(x)?",
+   "options": [
+    "True and false",
+    "False and true",
+    "False and false",
+    "True and true"
+   ],
+   "answer": 3,
+   "solution": [
+    "If exactly one x has the property, then at least one has it: true.",
+    "If there is an x with ¬P(x), then P does not hold for all x: true."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "How many different Boolean functions of 4 variables are there?",
+   "options": [
+    "2<sup>4</sup>",
+    "2<sup>8</sup>",
+    "2<sup>12</sup>",
+    "2<sup>16</sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "The truth table has 2⁴ = 16 rows, and each row can be 0 or 1: 2¹⁶ = 65,536 functions."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "The operator s is defined by 1 s 1 = 1, 1 s 0 = 0, 0 s 1 = 0, 0 s 0 = 1. When is (x s y) s z = x s (y s z)?",
+   "options": [
+    "Never",
+    "Always",
+    "Sometimes",
+    "Only when x, y and z are all true"
+   ],
+   "answer": 1,
+   "solution": [
+    "s is XNOR (equal → 1). XNOR is associative, so both sides are always equal."
+   ],
+   "check": "all 8 cases; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "What is the decimal value of the 7-bit two's complement number 1101010?",
+   "options": [
+    "−42",
+    "−22",
+    "−21",
+    "−106"
+   ],
+   "answer": 1,
+   "solution": [
+    "The first bit counts −64: −64 + 32 + 8 + 2 = −22."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "According to Bernstein's conditions, processes P₁, …, Pₖ can run in parallel if and only if …",
+   "options": [
+    "Pᵢ ∥ Pⱼ for all i ≠ j",
+    "Pᵢ ∥ Pⱼ for all i = j + 1",
+    "Pᵢ ∥ Pⱼ for all i &lt; j",
+    "Pᵢ ∥ Pⱼ for all i &gt; j"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every pair must satisfy the conditions: neither writes what the other reads or writes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "A mobile phone moves from one cell to another, and the base station hands the connection to the cell with the stronger signal. What is this called?",
+   "options": [
+    "Handoff",
+    "Mobile switching",
+    "Mobile routing",
+    "Cell switching"
+   ],
+   "answer": 0,
+   "solution": [
+    "Handoff (handover). In a soft handoff the phone is connected to both cells for a moment; in a hard handoff it switches at once."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "os",
+   "t": "process-states-schedulers",
+   "q": "A memory manager swaps a process partly out of memory. Of which scheduling is this an example?",
+   "options": [
+    "Short-term scheduling",
+    "Long-term scheduling",
+    "Medium-term scheduling",
+    "Mutual exclusion"
+   ],
+   "answer": 2,
+   "solution": [
+    "The medium-term scheduler swaps processes out and in to control how many are in memory."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "os",
+   "t": "disk-scheduling",
+   "q": "The disk head is at 32. Requests: 98, 37, 14, 124, 65, 67. How many cylinders does it move with FCFS?",
+   "options": [
+    "310",
+    "324",
+    "320",
+    "321"
+   ],
+   "answer": 3,
+   "solution": [
+    "66 + 61 + 23 + 110 + 59 + 2 = 321."
+   ],
+   "check": "simulated; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "os",
+   "t": "virtual-memory-page-faults",
+   "q": "A page fault takes 10 ms to serve, a normal memory access 20 ns. One page fault happens per 10⁶ accesses. What is the effective access time?",
+   "options": [
+    "21 ns",
+    "23 ns",
+    "30 ns",
+    "35 ns"
+   ],
+   "answer": 2,
+   "solution": [
+    "10 ms = 10⁷ ns. Spread over 10⁶ accesses this is 10 ns per access. 20 + 10 = 30 ns."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "What does this Unix command line do?<pre>sort &lt; in &gt; temp; head -30 &lt; temp; rm temp</pre>",
+   "options": [
+    "Sorts temp, prints 30 lines of it and deletes it",
+    "Sorts temp, removes 30 lines and deletes it",
+    "Sorts the file in into temp, prints the first 30 lines of temp and removes temp",
+    "Sorts temp, prints 30 lines on the terminal and removes it"
+   ],
+   "answer": 2,
+   "solution": [
+    "&lt; in gives the input file, &gt; temp the output file. head prints the first 30 lines, rm deletes temp. The file in is not changed."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "os",
+   "t": "file-systems",
+   "q": "What does the Unix command <code>mv</code> change when a file is renamed inside one file system?",
+   "options": [
+    "The inode",
+    "The inode number",
+    "The directory entry",
+    "The directory entry and the inode"
+   ],
+   "answer": 2,
+   "solution": [
+    "The name is stored in the directory, not in the inode. The data and the inode number stay as they are."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

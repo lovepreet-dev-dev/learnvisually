@@ -78,5 +78,31 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:ibps-so-2023-mains Q29"
+},
+{
+"id": "net-2013-06-p3-8",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"marks": 2,
+"neg": 0,
+"q": "Employee(name, sex, salary, deptname). What does this query return?<pre>SELECT deptname FROM Employee\nWHERE sex = 'M'\nGROUP BY deptname\nHAVING AVG(salary) &gt; (SELECT AVG(salary) FROM Employee);</pre>",
+"type": "MCQ",
+"options": [
+"Departments whose average salary is above the company average",
+"Departments whose average salary is below the company average",
+"Departments whose average salary equals the company average",
+"Departments in which the average salary of the male employees is above the company average"
+],
+"answer": 3,
+"solution": [
+"WHERE keeps only male employees before grouping, so AVG in HAVING is the average of the men of the department.",
+"The subquery has no WHERE: it is the average of all employees."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p3 Q8"
 }
 ]

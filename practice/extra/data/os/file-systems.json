@@ -50,5 +50,156 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:ibps-so-2023-mains Q16"
+},
+{
+"id": "net-2013-06-p2-50",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper II",
+"year": 2013,
+"subject": "os",
+"topic": "file-systems",
+"marks": 2,
+"neg": 0,
+"q": "What does the Unix command <code>mv</code> change when a file is renamed inside one file system?",
+"type": "MCQ",
+"options": [
+"The inode",
+"The inode number",
+"The directory entry",
+"The directory entry and the inode"
+],
+"answer": 2,
+"solution": [
+"The name is stored in the directory, not in the inode. The data and the inode number stay as they are."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p2 Q50"
+},
+{
+"id": "net-2013-06-p3-64",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "os",
+"topic": "file-systems",
+"marks": 2,
+"neg": 0,
+"q": "A Unix file system has 1 KB blocks and 4-byte disk addresses. An inode has 10 direct entries and one single, one double and one triple indirect entry. What is the approximate maximum file size?",
+"type": "MCQ",
+"options": [
+"30 GB",
+"64 GB",
+"16 GB",
+"1 GB"
+],
+"answer": 2,
+"solution": [
+"One block holds 1024 / 4 = 256 = 2⁸ addresses.",
+"The triple indirect entry dominates: 2²⁴ blocks · 2¹⁰ bytes = 2³⁴ bytes = 16 GB."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p3 Q64"
+},
+{
+"id": "net-2013-12-p2-49",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2013 Paper II",
+"year": 2013,
+"subject": "os",
+"topic": "file-systems",
+"marks": 2,
+"neg": 0,
+"q": "How much space does the bitmap of free blocks need for a 1.3 GB disk with 512-byte blocks?",
+"type": "MCQ",
+"options": [
+"332.8 KB",
+"83.6 KB",
+"266.2 KB",
+"256.6 KB"
+],
+"answer": 0,
+"solution": [
+"1.3 · 2³⁰ / 512 = 1.3 · 2²¹ blocks, one bit each: 1.3 · 2¹⁸ bytes = 332.8 KB."
+],
+"verified": "computed; agrees with the key",
+"src": "paper:net-2013-12-p2 Q49"
+},
+{
+"id": "net-2013-12-p3-72",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2013 Paper III",
+"year": 2013,
+"subject": "os",
+"topic": "file-systems",
+"marks": 2,
+"neg": 0,
+"q": "What is the directory structure of the Unix file system?",
+"type": "MCQ",
+"options": [
+"Hierarchical directory",
+"Tree-structured directory",
+"Directed acyclic graph",
+"General graph"
+],
+"answer": 2,
+"solution": [
+"Hard links let one file appear in several directories, so it is more than a tree. Links to directories are forbidden, so there are no cycles."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-12-p3 Q72"
+},
+{
+"id": "net-2014-06-p2-34",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper II",
+"year": 2014,
+"subject": "os",
+"topic": "file-systems",
+"marks": 2,
+"neg": 0,
+"q": "Match the file allocation methods.<table><tr><td>a. Contiguous</td><td>i. Supports very large files</td></tr><tr><td>b. Linked</td><td>ii. Only good for sequential access</td></tr><tr><td>c. Indexed</td><td>iii. Fewest disk seeks to read a file</td></tr><tr><td>d. Multilevel indexed</td><td>iv. Wastes the most space for pointers (a whole index block per file)</td></tr></table>",
+"type": "MCQ",
+"options": [
+"a-iii, b-iv, c-ii, d-i",
+"a-iii, b-ii, c-iv, d-i",
+"a-i, b-ii, c-iv, d-iii",
+"a-i, b-iv, c-ii, d-iii"
+],
+"answer": 1,
+"solution": [
+"Contiguous: one seek. Linked: follow the chain. Indexed: an index block even for a tiny file. Multilevel: index of indexes."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p2 Q34"
+},
+{
+"id": "net-2014-06-p3-37",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper III",
+"year": 2014,
+"subject": "os",
+"topic": "file-systems",
+"marks": 2,
+"neg": 0,
+"q": "Where does the Unix file system keep the list of free disk blocks?",
+"type": "MCQ",
+"options": [
+"I-node",
+"Boot block",
+"Superblock",
+"File allocation table"
+],
+"answer": 2,
+"solution": [
+"The superblock contains the size of the file system, the free blocks and the free inodes."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p3 Q37"
 }
 ]

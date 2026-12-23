@@ -24,5 +24,338 @@
 ],
 "verified": "solved here",
 "src": "paper:ibps-so-2012 Q42"
+},
+{
+"id": "net-2013-06-p2-21",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper II",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "G₁: S₁ → AB | aaB, A → a | Aa, B → b.<br>G₂: S₂ → aS₂bS₂ | bS₂aS₂ | λ.<br>Which statement is correct?",
+"type": "MCQ",
+"options": [
+"G₁ is ambiguous, G₂ is not",
+"Both are ambiguous",
+"G₁ is not ambiguous, G₂ is",
+"Neither is ambiguous"
+],
+"answer": 1,
+"solution": [
+"G₁: aab comes from aaB and also from AB with A → Aa → aa.",
+"G₂: abab can be a(λ)b(ab) or a(ba)b(λ). So both are ambiguous."
+],
+"verified": "two derivations given for each grammar; agrees with the key",
+"src": "paper:net-2013-06-p2 Q21"
+},
+{
+"id": "net-2013-06-p3-36",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "The grammar S → aSb | SS | λ generates which language? (v is any prefix of w; nₐ and n_b count letters.)",
+"type": "MCQ",
+"options": [
+"nₐ(w) = n_b(w) and nₐ(v) ≥ n_b(v)",
+"nₐ(w) = n_b(w) and nₐ(v) ≤ n_b(v)",
+"nₐ(w) ≠ n_b(w) and nₐ(v) ≥ n_b(v)",
+"nₐ(w) ≠ n_b(w) and nₐ(v) ≤ n_b(v)"
+],
+"answer": 0,
+"solution": [
+"Read a as \"(\" and b as \")\": the grammar makes the balanced brackets. There are equally many of both, and no prefix has more closing than opening ones."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p3 Q36"
+},
+{
+"id": "net-2013-06-p3-37",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "When is a pushdown automaton deterministic? s1: δ(q, a, b) has at most one element. s2: if δ(q, λ, b) is not empty, then δ(q, c, b) is empty for every input symbol c.",
+"type": "MCQ",
+"options": [
+"Only s1 is needed",
+"Only s2 is needed",
+"Both s1 and s2 are needed",
+"Neither is needed"
+],
+"answer": 2,
+"solution": [
+"There must never be a choice: not between two moves for the same input (s1), and not between a λ-move and reading a symbol (s2)."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p3 Q37"
+},
+{
+"id": "net-2013-06-p3-38",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "For every context-free grammar there is an algorithm that parses w in a number of steps proportional to …",
+"type": "MCQ",
+"options": [
+"ln |w|",
+"|w|",
+"|w|²",
+"|w|³"
+],
+"answer": 3,
+"solution": [
+"CYK (for grammars in Chomsky normal form) and Earley's algorithm need O(|w|³)."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p3 Q38"
+},
+{
+"id": "net-2013-06-p3-40",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "s1: Context-sensitive languages are closed under intersection, concatenation, λ-free substitution and inverse homomorphism. s2: Context-free languages are closed under complement, substitution and homomorphism. Which is correct?",
+"type": "MCQ",
+"options": [
+"Both are correct",
+"s1 is correct, s2 is not",
+"s1 is not correct, s2 is",
+"Both are incorrect"
+],
+"answer": 1,
+"solution": [
+"s2 fails because context-free languages are not closed under complement. s1 lists closure properties of the context-sensitive languages."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-06-p3 Q40"
+},
+{
+"id": "net-2013-12-p3-40",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Pumping lemma for context-free languages: every long word w (|w| ≥ m) can be split into uvxyz so that all uvⁱxyⁱz are in L. Which conditions hold?",
+"type": "MCQ",
+"options": [
+"|vxy| ≤ m and |vy| ≤ 1",
+"|vxy| ≤ m and |vy| ≥ 1",
+"|vxy| ≥ m and |vy| ≤ 1",
+"|vxy| ≥ m and |vy| ≥ 1"
+],
+"answer": 1,
+"solution": [
+"The pumped part lies in a window of at most m symbols, and v and y are not both empty.",
+"If |vy| could be 0, nothing would be pumped and the lemma would say nothing."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-12-p3 Q40"
+},
+{
+"id": "net-2013-12-p3-41",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Dec 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which grammar in Greibach normal form generates {aⁿbⁿ⁺¹ | n ≥ 0}?",
+"type": "MCQ",
+"options": [
+"S → aSB, B → bB | λ",
+"S → aSB, B → bB | b",
+"S → aSB | b, B → b",
+"S → aSb | b"
+],
+"answer": 2,
+"solution": [
+"In Greibach normal form every rule starts with one terminal, followed only by variables. That rules out the last option.",
+"S → aSB | b with B → b: n times a, then the b of S, then n times b: aⁿbⁿ⁺¹. The first two never end, because S always produces S."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-12-p3 Q41"
+},
+{
+"id": "net-2013-09-p3-17",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Which regular grammar generates L = {aⁿbᵐ | n and m are even}?",
+"type": "MCQ",
+"options": [
+"S → aSb | S₁, S₁ → bS₁a | λ",
+"S → aaS | S₁, S₁ → bSb | λ",
+"S → aSb | S₁, S₁ → S₁ab | λ",
+"S → aaS | S₁, S₁ → bbS₁ | λ"
+],
+"answer": 3,
+"solution": [
+"S → aaS makes pairs of a's, then S₁ → bbS₁ makes pairs of b's.",
+"It is right-linear: every rule has at most one variable, at the right end. The other grammars are not regular."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p3 Q17"
+},
+{
+"id": "net-2013-09-p3-18",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Productions: S → aA | aBB, A → aaA | λ, B → bB | bbC, C → B. What language does this grammar generate?",
+"type": "MCQ",
+"options": [
+"An even number of a's",
+"An odd number of a's",
+"An even number of a's followed by an odd number of b's",
+"An odd number of a's followed by an even number of b's"
+],
+"answer": 1,
+"solution": [
+"B and C never end in terminals only, so S → aBB is useless.",
+"S → aA with A → aaA | λ gives a, aaa, aaaaa, …: an odd number of a's."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p3 Q18"
+},
+{
+"id": "net-2013-09-p3-19",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "A nondeterministic PDA with start state q₀ and final state q₂ has the moves δ(q₀, a, z) = {(q₁, a), (q₂, λ)}, δ(q₁, b, a) = {(q₁, b)}, δ(q₁, b, b) = {(q₁, b)}, δ(q₁, a, b) = {(q₂, λ)}. Which language does it accept?",
+"type": "MCQ",
+"options": [
+"L(abb*a)",
+"{a} ∪ L(abb*a)",
+"L(ab*a)",
+"{a} ∪ L(ab*a)"
+],
+"answer": 1,
+"solution": [
+"After the first a it may go straight to q₂: the word a.",
+"Or it goes to q₁, needs at least one b (then b is on the stack), and ends with a: abb*a."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p3 Q19"
+},
+{
+"id": "net-2013-09-p3-20",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper III",
+"year": 2013,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "What is the language L = {aⁿbⁿaᵐbᵐ | n ≥ 0, m ≥ 0}?",
+"type": "MCQ",
+"options": [
+"Context-free but not linear",
+"Context-free and linear",
+"Neither context-free nor linear",
+"Not context-free but linear"
+],
+"answer": 0,
+"solution": [
+"S → AA, A → aAb | λ generates it, so it is context-free.",
+"Two independent pairs need two variables side by side, which a linear grammar does not allow."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2013-09-p3 Q20"
+},
+{
+"id": "net-2014-06-p3-74",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper III",
+"year": 2014,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Match the grammars.<table><tr><td>a. Chomsky normal form</td><td>i. S → bSS | aS | c</td></tr><tr><td>b. Greibach normal form</td><td>ii. S → aSb | ab</td></tr><tr><td>c. S-grammar</td><td>iii. S → AS | a, A → SA | b</td></tr><tr><td>d. LL grammar</td><td>iv. S → aBSB, B → b</td></tr></table>",
+"type": "MCQ",
+"options": [
+"a-iv, b-iii, c-i, d-ii",
+"a-iv, b-iii, c-ii, d-i",
+"a-iii, b-iv, c-i, d-ii",
+"a-iii, b-iv, c-ii, d-i"
+],
+"answer": 2,
+"solution": [
+"CNF: two variables or one terminal. GNF: a terminal followed by variables.",
+"S-grammar: as GNF, and each pair (variable, first terminal) occurs only once. S → aSb | ab is LL(2)."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p3 Q74"
+},
+{
+"id": "net-2014-06-p3-75",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper III",
+"year": 2014,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "L₁ = {aⁿbⁿ | n &gt; 1} ∪ {a}, L₂ = {w C wᴿ | w ∈ {a, b}*}. Which is true?",
+"type": "MCQ",
+"options": [
+"Neither is deterministic",
+"L₁ is not deterministic, L₂ is",
+"L₁ is deterministic, L₂ is not",
+"Both are deterministic"
+],
+"answer": 3,
+"solution": [
+"L₁: after one a the PDA can accept, and it goes on counting if more a's come. L₂: the C marks the middle. No guessing is needed in either case."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p3 Q75"
 }
 ]

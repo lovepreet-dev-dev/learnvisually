@@ -1,0 +1,688 @@
+{
+ "group": "net",
+ "label": "UGC NET CS June 2014 Paper II",
+ "year": 2014,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper J-87-14-II, ugcnetonline.in; official final key",
+ "skipped": {
+  "9": "no option generates the language",
+  "13": "same question as Sep 2013 Paper II Q28",
+  "15": "same question as IBPS 2013 Q39",
+  "19": "same question as June 2013 Paper II Q40",
+  "20": "same question as June 2013 Paper II Q39",
+  "21": "needs the figures",
+  "22": "exponents misprinted",
+  "23": "option leaves out the case m = n = 2",
+  "27": "wording of the statements overlaps",
+  "46": "same question as June 2013 Paper II Q11",
+  "48": "key describes a primary index, not a clustering index"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "Which propagation do infrared signals use for short distances in a closed room?",
+   "options": [
+    "Ground",
+    "Sky",
+    "Line of sight",
+    "Space"
+   ],
+   "answer": 2,
+   "solution": [
+    "Infrared does not pass through walls, so sender and receiver must see each other (or a reflecting surface). It also does not disturb the next room."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Which address does a bridge look at?",
+   "options": [
+    "Physical address",
+    "Network address",
+    "Data link service address",
+    "Application address"
+   ],
+   "answer": 0,
+   "solution": [
+    "A bridge works on layer 2 and forwards frames by their physical (MAC) addresses."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "What are the minimum and maximum frame lengths of 10 Mbps Ethernet?",
+   "options": [
+    "64 and 128 bytes",
+    "128 and 1518 bytes",
+    "1518 and 3036 bytes",
+    "64 and 1518 bytes"
+   ],
+   "answer": 3,
+   "solution": [
+    "64 bytes are needed so that a collision is noticed while the station is still sending. 1518 = 1500 bytes of data + 18 bytes of header and CRC."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A signal has 3000 bps, and each signal unit carries 6 bits. What is the baud rate?",
+   "options": [
+    "500 baud",
+    "1000 baud",
+    "3000 baud",
+    "18,000 baud"
+   ],
+   "answer": 0,
+   "solution": [
+    "3000 / 6 = 500 signal units per second."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Match the layers with their jobs.<table><tr><td>a. Physical</td><td>i. Gives access to network resources</td></tr><tr><td>b. Data link</td><td>ii. Moves packets from source to destination</td></tr><tr><td>c. Network</td><td>iii. Process-to-process delivery of messages</td></tr><tr><td>d. Transport</td><td>iv. Transmits the bit stream</td></tr><tr><td>e. Application</td><td>v. Forms frames</td></tr></table>",
+   "options": [
+    "a-iv, b-v, c-ii, d-iii, e-i",
+    "a-v, b-iv, c-i, d-ii, e-iii",
+    "a-i, b-iii, c-ii, d-v, e-iv",
+    "a-i, b-ii, c-iv, d-iii, e-v"
+   ],
+   "answer": 0,
+   "solution": [
+    "Bits → frames → packets → segments between processes → services for the user."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "A grammar is LL(1) if for any two rules A → α | β which conditions hold? I. First(α) and First(β) have no terminal in common. II. Not both α and β can derive λ. III. If β derives λ, First(α) and Follow(A) have nothing in common.",
+   "options": [
+    "I and II",
+    "I and III",
+    "II and III",
+    "I, II and III"
+   ],
+   "answer": 3,
+   "solution": [
+    "With all three the next input symbol always decides which rule to use."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "What is enough to turn any context-free grammar into an LL(1) grammar?",
+   "options": [
+    "Removing left recursion",
+    "Left factoring",
+    "Removing left recursion and left factoring",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "Some context-free languages have no LL(1) grammar at all, for example {aⁿbⁿ} ∪ {aⁿb²ⁿ}. So no method works for every grammar."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "cd",
+   "t": "parsing-bottom-up",
+   "q": "Which conflicts can a shift-reduce parser have?",
+   "options": [
+    "Only shift-reduce conflicts",
+    "Only reduce-reduce conflicts",
+    "Both shift-reduce and reduce-reduce conflicts",
+    "Shift-handle and reduce-handle conflicts"
+   ],
+   "answer": 2,
+   "solution": [
+    "Shift-reduce: read on or reduce? Reduce-reduce: by which of two rules?"
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "States p, q, r, s. Which regular grammar generates all words over {a, b} with an even number of a's and an even number of b's?",
+   "options": [
+    "p → aq | br | λ, q → bs | ap, r → as | bp, s → ar | bq; p and s are initial and final",
+    "p → aq | br, q → bs | ap, r → as | bp, s → ar | bq; p and s are initial and final",
+    "p → aq | br | λ, q → bs | ap, r → as | bp, s → ar | bq; p is initial and final",
+    "p → aq | br, q → bs | ap, r → as | bp, s → ar | bq; p is initial and final"
+   ],
+   "answer": 2,
+   "solution": [
+    "p = both even, q = a odd, r = b odd, s = both odd. The word may end only in p, so exactly p needs the rule p → λ."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "se",
+   "t": "quality-management",
+   "q": "What does KPA mean in the Capability Maturity Model?",
+   "options": [
+    "Key Process Area",
+    "Key Product Area",
+    "Key Principal Area",
+    "Key Performance Area"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each CMM level (from 2 on) has key process areas that must be fulfilled, for example requirements management at level 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "se",
+   "t": "quality-management",
+   "q": "Which of these is NOT a technique against the risk of unrealistic schedules and budgets?",
+   "options": [
+    "Detailed cost and schedule estimation from several sources",
+    "Design to cost",
+    "Incremental development",
+    "Information hiding"
+   ],
+   "answer": 3,
+   "solution": [
+    "Information hiding is a design principle; it helps when requirements change, not with the budget."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "How many complexity adjustment factors does function point analysis have?",
+   "options": [
+    "10",
+    "12",
+    "14",
+    "20"
+   ],
+   "answer": 2,
+   "solution": [
+    "14 questions, each rated from 0 to 5. CAF = 0.65 + 0.01 · (sum of the ratings)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "maths",
+   "t": "logic",
+   "q": "How many different truth tables of compound propositions with the two variables p and q are there?",
+   "options": [
+    "2",
+    "4",
+    "8",
+    "16"
+   ],
+   "answer": 3,
+   "solution": [
+    "4 rows, each true or false: 2⁴ = 16."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "A Boolean function F is self-dual if F(x₁, …, xₙ) is the complement of F(x₁′, …, xₙ′). How many self-dual functions of degree n are there?",
+   "options": [
+    "2ⁿ",
+    "2^(2ⁿ)",
+    "(2²)ⁿ",
+    "2^(2ⁿ⁻¹)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The 2ⁿ rows form 2ⁿ⁻¹ pairs of opposite inputs. In each pair one value can be chosen freely, the other is then fixed."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "Which statement about two's complement is NOT correct? i. The two's complement of 0 is 0. ii. The leftmost bit cannot be used to express a quantity in the ordinary way. iii. An n-bit word has 2ⁿ⁻¹ positive integers, 2ⁿ⁺¹ negative integers and one 0. iv. The information is in the 1s of positive and in the 0s of negative numbers.",
+   "options": [
+    "i and iv",
+    "i and ii",
+    "iii",
+    "iv"
+   ],
+   "answer": 2,
+   "solution": [
+    "An n-bit word has 2ⁿ⁻¹ − 1 positive numbers, 2ⁿ⁻¹ negative numbers and one zero: together 2ⁿ."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "algo",
+   "t": "asymptotic-notation",
+   "q": "What are the usual big-O estimates of n! and log n!?",
+   "options": [
+    "O(n!) and O(n log n)",
+    "O(nⁿ) and O(n log n)",
+    "O(n!) and O(log n!)",
+    "O(nⁿ) and O(log n!)"
+   ],
+   "answer": 1,
+   "solution": [
+    "n! = 1·2·…·n ≤ n·n·…·n = nⁿ. Taking the logarithm: log n! ≤ n log n."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many cards must be drawn from a 52-card deck to be sure of having (i) aces of two suits, (ii) two aces, (iii) two cards of the same kind (rank), (iv) two cards of the same suit?",
+   "options": [
+    "50, 50, 14, 5",
+    "51, 51, 15, 7",
+    "52, 52, 14, 5",
+    "51, 51, 14, 5"
+   ],
+   "answer": 0,
+   "solution": [
+    "(i), (ii): all 48 other cards may come first, then 2 aces: 50.",
+    "(iii): 13 ranks, so 14 cards. (iv): 4 suits, so 5 cards (pigeonhole principle)."
+   ],
+   "check": "(iv) is worded as \"two cards of two different kinds\" in the paper; 5 is the answer for the same suit; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "Match the mobile technologies.<table><tr><td>a. GPRS</td><td>i. Integrated digital radio standard</td></tr><tr><td>b. GSM</td><td>ii. 3G mobile technology</td></tr><tr><td>c. UMTS</td><td>iii. Nine schemes for modulation and error correction</td></tr><tr><td>d. EDGE</td><td>iv. Mobile packet data service</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-ii, d-i",
+    "a-iv, b-i, c-ii, d-iii",
+    "a-ii, b-iii, c-iv, d-i",
+    "a-ii, b-i, c-iv, d-iii"
+   ],
+   "answer": 1,
+   "solution": [
+    "GSM = 2G voice, GPRS = packet data on GSM (2.5G), EDGE = faster GPRS, UMTS = 3G."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "ai",
+   "t": "language-planning",
+   "q": "What is a software agent?",
+   "options": [
+    "Software developed for a given task",
+    "A program that can act on behalf of the user to do a task",
+    "Open source software for a given task",
+    "All of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "An agent works on its own for its user, for example it watches prices and buys when they fall."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "ai",
+   "t": "machine-learning",
+   "q": "Match the tasks with a method.<table><tr><td>a. Classification</td><td>i. Principal component analysis</td></tr><tr><td>b. Clustering</td><td>ii. Branch and bound</td></tr><tr><td>c. Feature extraction</td><td>iii. K-nearest neighbour</td></tr><tr><td>d. Feature selection</td><td>iv. K-means</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-ii, d-i",
+    "a-iv, b-iii, c-i, d-ii",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iv, b-iii, c-ii, d-i"
+   ],
+   "answer": 2,
+   "solution": [
+    "Extraction builds new features from the old ones (PCA); selection picks a subset of them (a search, for example branch and bound)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "is",
+   "t": "ecommerce-mis-erp",
+   "q": "SET is a specification for protecting credit card payments on the internet. What does it stand for?",
+   "options": [
+    "Secure Electronic Transaction",
+    "Secular Enterprise for Transaction",
+    "Security Electronic Transmission",
+    "Secured Electronic Termination"
+   ],
+   "answer": 0,
+   "solution": [
+    "Developed by Visa and MasterCard in 1996. It was too complicated; today TLS and 3-D Secure are used."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "os",
+   "t": "paging-tlb",
+   "q": "The TLB hit ratio is 70 %, a TLB search takes 30 ns and a memory access 100 ns. What is the effective access time?",
+   "options": [
+    "91 ns",
+    "69 ns",
+    "200 ns",
+    "160 ns"
+   ],
+   "answer": 3,
+   "solution": [
+    "0.7 · (30 + 100) + 0.3 · (30 + 100 + 100) = 91 + 69 = 160 ns."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "os",
+   "t": "multilevel-queues",
+   "q": "Match the scheduling methods.<table><tr><td>a. Multilevel feedback queue</td><td>i. Time slicing</td></tr><tr><td>b. FCFS</td><td>ii. Criteria for moving processes between queues</td></tr><tr><td>c. Shortest process next</td><td>iii. Batch processing</td></tr><tr><td>d. Round robin</td><td>iv. Exponential smoothing</td></tr></table>",
+   "options": [
+    "a-i, b-iii, c-ii, d-iv",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iii, b-i, c-iv, d-i",
+    "a-ii, b-iii, c-iv, d-i"
+   ],
+   "answer": 3,
+   "solution": [
+    "Shortest process next must guess the next burst: exponential smoothing of the earlier bursts."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "os",
+   "t": "bankers-algorithm",
+   "q": "R1, R2, R3 have 10, 5 and 7 instances; available now: (3, 3, 2).<table><tr><th></th><th>Allocation</th><th>Max</th></tr><tr><td>P0</td><td>0 1 0</td><td>7 5 3</td></tr><tr><td>P1</td><td>2 0 0</td><td>3 2 2</td></tr><tr><td>P2</td><td>3 0 2</td><td>9 0 2</td></tr><tr><td>P3</td><td>2 1 1</td><td>2 2 2</td></tr><tr><td>P4</td><td>0 0 2</td><td>4 3 3</td></tr></table>P1 asks for (1, 0, 2). What is the state after granting it?",
+   "options": [
+    "Ready state",
+    "Safe state",
+    "Blocked state",
+    "Unsafe state"
+   ],
+   "answer": 1,
+   "solution": [
+    "Available becomes (2, 3, 0). P1 needs (0, 2, 0) and can finish → (5, 3, 2); then P3 → (7, 4, 3); then P4, P0 and P2. So the state is safe."
+   ],
+   "check": "order checked by hand; the paper misprints P4's allocation as 0 2 2; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "os",
+   "t": "file-systems",
+   "q": "Match the file allocation methods.<table><tr><td>a. Contiguous</td><td>i. Supports very large files</td></tr><tr><td>b. Linked</td><td>ii. Only good for sequential access</td></tr><tr><td>c. Indexed</td><td>iii. Fewest disk seeks to read a file</td></tr><tr><td>d. Multilevel indexed</td><td>iv. Wastes the most space for pointers (a whole index block per file)</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-ii, d-i",
+    "a-iii, b-ii, c-iv, d-i",
+    "a-i, b-ii, c-iv, d-iii",
+    "a-i, b-iv, c-ii, d-iii"
+   ],
+   "answer": 1,
+   "solution": [
+    "Contiguous: one seek. Linked: follow the chain. Indexed: an index block even for a tiny file. Multilevel: index of indexes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "os",
+   "t": "linux-unix",
+   "q": "Which shell command prints onetwothree?",
+   "options": [
+    "<code>for val; do echo -n $val; done &lt; one two three</code>",
+    "<code>for one two three; do echo -n -; done</code>",
+    "<code>for n in one two three; do echo -n $n; done</code>",
+    "<code>for n in one two three {echo -n $n}</code>"
+   ],
+   "answer": 2,
+   "solution": [
+    "The loop variable n takes each word in turn, and echo -n prints without a line break."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "algo",
+   "t": "merge-sort",
+   "q": "Merge sort has finished its two recursive calls but has not merged yet. What is true?",
+   "options": [
+    "The elements form a heap",
+    "The elements in each half are sorted among themselves",
+    "All elements of the first half are ≤ all elements of the second half",
+    "All of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each half is sorted on its own. How the halves compare with each other is found out only in the merge step."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "The characters α, β, γ, δ, σ have the probabilities 0.12, 0.40, 0.15, 0.08, 0.25. What is the average code length of an optimal code?",
+   "options": [
+    "1.7",
+    "2.15",
+    "3.4",
+    "3.8"
+   ],
+   "answer": 1,
+   "solution": [
+    "Huffman: 0.08 + 0.12 = 0.20; + 0.15 = 0.35; + 0.25 = 0.60; + 0.40 = 1.",
+    "Lengths: β 1, σ 2, γ 3, α 4, δ 4. Average: 0.4 + 0.5 + 0.45 + 0.48 + 0.32 = 2.15 bits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "ds",
+   "t": "hashing",
+   "q": "Searching in a hash table takes O(1) in the ____ case, in a direct-address table in the ____ case.",
+   "options": [
+    "worst, average",
+    "worst, worst",
+    "average, worst",
+    "best, average"
+   ],
+   "answer": 2,
+   "solution": [
+    "In hashing many keys can fall into one slot (worst case O(n)). In direct addressing every key has its own slot, so O(1) always holds."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "algo",
+   "t": "asymptotic-notation",
+   "q": "An algorithm runs two modules one after the other with the complexities h(n) and g(n). What is its complexity?",
+   "options": [
+    "min(h(n), g(n))",
+    "max(h(n), g(n))",
+    "h(n) + g(n) exactly, never simpler",
+    "h(n) · g(n)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The sum h(n) + g(n) is at most twice the larger one, so in O-notation the larger one counts: O(max(h, g))."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "ds",
+   "t": "stacks-queues",
+   "q": "The brackets of (()(())(())) are checked with a stack. How many opening brackets are on the stack at most?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 1,
+   "solution": [
+    "The deepest nesting is ( ( ( : 3."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "Match the storage classes of C.<table><tr><td>a. auto</td><td>i. The scope of the variable is global</td></tr><tr><td>b. register</td><td>ii. The value persists between function calls</td></tr><tr><td>c. static</td><td>iii. In memory and local to its block</td></tr><tr><td>d. extern</td><td>iv. Kept in CPU registers</td></tr></table>",
+   "options": [
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iii, b-iv, c-ii, d-i",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iv, b-iii, c-i, d-ii"
+   ],
+   "answer": 1,
+   "solution": [
+    "A static local variable is created once and keeps its value. register is only a wish to the compiler."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What is really passed when an array is given to a C function?",
+   "options": [
+    "The address of a copy of the array",
+    "The values of its elements",
+    "The base address of the array",
+    "The number of elements"
+   ],
+   "answer": 2,
+   "solution": [
+    "The address of the first element. That is why the function must be told the length separately."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C statement do?<pre>while (87) printf(\"computer\");</pre>",
+   "options": [
+    "Prints computer 87 times",
+    "Prints nothing",
+    "Prints computer once",
+    "Prints computer without end"
+   ],
+   "answer": 3,
+   "solution": [
+    "Every value except 0 is true, so the condition 87 never becomes false."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "oop",
+   "t": "cpp",
+   "q": "For what can a friend function be used in C++?",
+   "options": [
+    "To avoid arguments between classes",
+    "To give access to classes without source code",
+    "To let one class access an unrelated class",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "A friend is no member but may use the private members. One function can be a friend of two unrelated classes and so connect them."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "Which value does a program return to the operating system after a successful run?",
+   "options": [
+    "0",
+    "1",
+    "−1",
+    "None"
+   ],
+   "answer": 0,
+   "solution": [
+    "0 = success; any other number is an error code."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "Which statement is false?",
+   "options": [
+    "Every relation with two attributes is in BCNF",
+    "A relation in which every key has only one attribute is in 2NF",
+    "A prime attribute can be transitively dependent on a key in a 3NF relation",
+    "A prime attribute can be transitively dependent on a key in a BCNF relation"
+   ],
+   "answer": 3,
+   "solution": [
+    "In BCNF every determinant is a super key, so no transitive dependency is left, not even for prime attributes. 3NF allows it for prime attributes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "dbms",
+   "t": "candidate-keys",
+   "q": "R(A, B, C, D, E, F) with C → F, E → A, EC → D, A → B. Which of these is a key?",
+   "options": [
+    "CD",
+    "EC",
+    "AE",
+    "AC"
+   ],
+   "answer": 1,
+   "solution": [
+    "E and C are on no right side, so they are in every key. EC⁺ = E, C, F, A, D, B: all attributes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "dbms",
+   "t": "plsql-triggers-tcl",
+   "q": "Match the terms.<table><tr><td>a. DDL / DCL</td><td>i. LOCK TABLE</td></tr><tr><td>b. DML</td><td>ii. COMMIT</td></tr><tr><td>c. TCL</td><td>iii. Natural difference</td></tr><tr><td>d. Binary operation</td><td>iv. REVOKE</td></tr></table>",
+   "options": [
+    "a-ii, b-i, c-iii, d-iv",
+    "a-i, b-ii, c-iv, d-iii",
+    "a-iii, b-ii, c-i, d-iv",
+    "a-iv, b-i, c-ii, d-iii"
+   ],
+   "answer": 3,
+   "solution": [
+    "The paper counts REVOKE as DDL; most books call it DCL. COMMIT controls transactions, difference needs two relations."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

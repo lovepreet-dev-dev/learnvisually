@@ -76,5 +76,81 @@
 ],
 "verified": "solved here",
 "src": "paper:ibps-so-2012 Q26"
+},
+{
+"id": "net-2013-06-p2-47",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2013 Paper II",
+"year": 2013,
+"subject": "os",
+"topic": "disk-scheduling",
+"marks": 2,
+"neg": 0,
+"q": "The disk head is at 32. Requests: 98, 37, 14, 124, 65, 67. How many cylinders does it move with FCFS?",
+"type": "MCQ",
+"options": [
+"310",
+"324",
+"320",
+"321"
+],
+"answer": 3,
+"solution": [
+"66 + 61 + 23 + 110 + 59 + 2 = 321."
+],
+"verified": "simulated; agrees with the key",
+"src": "paper:net-2013-06-p2 Q47"
+},
+{
+"id": "net-2013-09-p2-46",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS Sep 2013 Paper II",
+"year": 2013,
+"subject": "os",
+"topic": "disk-scheduling",
+"marks": 2,
+"neg": 0,
+"q": "A disk with 200 tracks gets these requests:<table><tr><th>Track</th><td>12</td><td>85</td><td>40</td><td>100</td><td>75</td></tr><tr><th>Arrival (ms)</th><td>65</td><td>80</td><td>110</td><td>100</td><td>175</td></tr></table>It is now 160 ms, the head is at track 65 and last moved towards higher tracks. One track takes 1 ms. What are the seek times with shortest seek first and with LOOK?",
+"type": "MCQ",
+"options": [
+"144 and 123 ms",
+"143 and 123 ms",
+"149 and 124 ms",
+"256 and 186 ms"
+],
+"answer": 1,
+"solution": [
+"SSF: 65 → 85 (time 180, now 75 has arrived) → 75 → 100 → 40 → 12: 20 + 10 + 25 + 60 + 28 = 143.",
+"LOOK: 65 → 85 → 100 → 75 → 40 → 12: 35 + 88 = 123."
+],
+"verified": "worked out by hand with the arrival times; agrees with the key",
+"src": "paper:net-2013-09-p2 Q46"
+},
+{
+"id": "net-2014-06-p3-36",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2014 Paper III",
+"year": 2014,
+"subject": "os",
+"topic": "disk-scheduling",
+"marks": 2,
+"neg": 0,
+"q": "Which statement about disk scheduling is NOT true?",
+"type": "MCQ",
+"options": [
+"SSTF performs better than FCFS",
+"The disk requests are not influenced by the file allocation method",
+"Keeping directories and index blocks in memory reduces head movement",
+"SCAN and C-SCAN are less likely to cause starvation"
+],
+"answer": 1,
+"solution": [
+"A contiguous file needs requests close together; a linked file can be spread over the whole disk. So the allocation method does matter."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:net-2014-06-p3 Q36"
 }
 ]
