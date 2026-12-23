@@ -77,10 +77,13 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 5. ISRO and UGC NET papers (year-labelled) for topic sets and subject tests, then other exams.
 (No self-written practice questions — PYQs only.)
 
+## 5b · Extra exams (user, 2026-12-23 evening)
+"Improve our catalogue of CS questions; add SBI SO IT and NET CSE papers; make extra sets for these questions for each topic; also cover
+extra topics that do not appear in GATE." → practice/extra/: UGC NET and SBI / IBPS SO IT questions as own sets below the GATE sets of each
+topic; topics GATE does not ask get their own pages. Never in the GATE sets, blueprint or mocks. Queue: ROADMAP P8.
+
 ## 6 · Schedule (task `gate-pyq-practice`, set up 2026-12-22)
-- Night exception (user, 2026-12-22 21:42): the night windows until 2026-12-23 10:30 IST run from the START of the window.
-- Cron every 15 min; a run starts only if the current 5-hour window ends within 60 min (get_usage resetsIn ≤ 60)
-  and its usage is < 80 %; stops (commit, log) as soon as it reaches 80 %. Proposed extra guard: weekly < 85 %.
+- Since 2026-12-23 evening (user): runs in every 5-hour window from its start until 80 % is used (weekly guard 85 %). Cron every 15 min.
 - The old task `learnvisually-cs-pages` (new explainer pages) should be paused/replaced.
 - Push live only with push-ok.txt (as now).
 

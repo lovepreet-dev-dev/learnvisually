@@ -53,28 +53,28 @@
 "src": "paper:ibps-so-2026-prelims Q87"
 },
 {
-"id": "net-2013-09-p3-25",
+"id": "net-2012-12-p2-50",
 "group": "net",
 "exam": "UGC NET",
-"label": "UGC NET CS Sep 2013 Paper III",
-"year": 2013,
+"label": "UGC NET CS Dec 2012 Paper II",
+"year": 2012,
 "subject": "dbms",
 "topic": "sql-joins",
 "marks": 2,
 "neg": 0,
-"q": "What does this query find?<pre>SELECT DISTINCT T.branch_name\nFROM branch T, branch S\nWHERE T.assets &gt; S.assets AND S.branch_city = 'Mumbai';</pre>",
+"q": "Position(posting_no, skill). Which query returns every pair of different postings that need the same skill exactly once?",
 "type": "MCQ",
 "options": [
-"Branches with greater assets than some branch in Mumbai",
-"Branches with greater assets than all branches in Mumbai",
-"The branch with the greatest assets in Mumbai",
-"Any branch with greater assets than any other branch"
+"SELECT p.posting_no, p.posting_no FROM position p WHERE p.skill = p.skill AND p.posting_no &lt; p.posting_no",
+"SELECT p1.posting_no, p2.posting_no FROM position p1, position p2 WHERE p1.skill = p2.skill",
+"SELECT p1.posting_no, p2.posting_no FROM position p1, position p2 WHERE p1.skill = p2.skill AND p1.posting_no &lt; p2.posting_no",
+"SELECT p1.posting_no, p2.posting_no FROM position p1, position p2 WHERE p1.skill = p2.skill AND p1.posting_no = p2.posting_no"
 ],
-"answer": 0,
+"answer": 2,
 "solution": [
-"T is in the result as soon as there is one Mumbai branch S with smaller assets: \"greater than some\". For \"all\" you would need &gt; ALL (…)."
+"A self join with two aliases. The condition &lt; removes the pair of a posting with itself and keeps only one of (a, b) and (b, a)."
 ],
 "verified": "solved here; agrees with the key",
-"src": "paper:net-2013-09-p3 Q25"
+"src": "paper:net-2012-12-p2 Q50"
 }
 ]

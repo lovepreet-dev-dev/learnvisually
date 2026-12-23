@@ -151,18 +151,16 @@ FROM (SELECT Borrower, Bank_Manager FROM Loan_Records) AS S
 </section>
 <section class="lvt-set lvt-x" id="set-net-1" data-set="net-1" data-name="NET set 1" data-marking="With UGC NET marking (2 marks each, no negative marks)" aria-labelledby="set-net-1-h">
 <h2 id="set-net-1-h">UGC NET Computer Science — set 1 <span class="lvp-muted">· 1 question</span></h2>
-<article class="lvt-q" id="q-net-2013-09-p3-25" data-id="net-2013-09-p3-25" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2" data-neg="0">
-<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">UGC NET CS Sep 2013 Paper III</span><span class="lvt-tag">MCQ · 2 marks</span></header>
-<div class="lvt-qtext">What does this query find?<pre>SELECT DISTINCT T.branch_name
-FROM branch T, branch S
-WHERE T.assets &gt; S.assets AND S.branch_city = 'Mumbai';</pre></div>
+<article class="lvt-q" id="q-net-2012-12-p2-50" data-id="net-2012-12-p2-50" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2" data-neg="0">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">UGC NET CS Dec 2012 Paper II</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Position(posting_no, skill). Which query returns every pair of different postings that need the same skill exactly once?</div>
 <ol class="lvt-opts">
-<li><label><input type="radio" name="a-net-2013-09-p3-25" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Branches with greater assets than some branch in Mumbai</span></label></li>
-<li><label><input type="radio" name="a-net-2013-09-p3-25" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Branches with greater assets than all branches in Mumbai</span></label></li>
-<li><label><input type="radio" name="a-net-2013-09-p3-25" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">The branch with the greatest assets in Mumbai</span></label></li>
-<li><label><input type="radio" name="a-net-2013-09-p3-25" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Any branch with greater assets than any other branch</span></label></li>
+<li><label><input type="radio" name="a-net-2012-12-p2-50" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">SELECT p.posting_no, p.posting_no FROM position p WHERE p.skill = p.skill AND p.posting_no &lt; p.posting_no</span></label></li>
+<li><label><input type="radio" name="a-net-2012-12-p2-50" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">SELECT p1.posting_no, p2.posting_no FROM position p1, position p2 WHERE p1.skill = p2.skill</span></label></li>
+<li><label><input type="radio" name="a-net-2012-12-p2-50" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">SELECT p1.posting_no, p2.posting_no FROM position p1, position p2 WHERE p1.skill = p2.skill AND p1.posting_no &lt; p2.posting_no</span></label></li>
+<li><label><input type="radio" name="a-net-2012-12-p2-50" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">SELECT p1.posting_no, p2.posting_no FROM position p1, position p2 WHERE p1.skill = p2.skill AND p1.posting_no = p2.posting_no</span></label></li>
 </ol>
-<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>T is in the result as soon as there is one Mumbai branch S with smaller assets: "greater than some". For "all" you would need &gt; ALL (…).</li></ol></details>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>A self join with two aliases. The condition &lt; removes the pair of a posting with itself and keeps only one of (a, b) and (b, a).</li></ol></details>
 </article>
 <div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit NET set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
 </section>

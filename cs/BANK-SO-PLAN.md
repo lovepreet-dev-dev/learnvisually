@@ -1,3 +1,5 @@
+> **Replaced on 2026-12-23 (evening):** the user asked for extra sets per topic instead. Bank questions now live in practice/extra/ and show as "Bank SO IT" sets on the practice topic pages; the dropdown below is not built. Kept for its source notes.
+
 # Bank SO IT questions (IBPS SO IT + SBI SO IT) — plan
 
 Asked by the user on 2026-12-23. Runs inside the scheduled task `gate-pyq-practice`, AFTER the GATE work.

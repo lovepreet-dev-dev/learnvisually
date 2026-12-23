@@ -74,6 +74,19 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
   URL Submission: 100 URLs (hub, stats, 12 subjects, 86 largest topic pages) → "100 URLs submitted". Next days: request
   indexing for more topic pages on Google (~10/day) and submit the remaining 35 topic pages on Bing (100/day quota).
 
+## Extra exams: UGC NET CS, SBI / IBPS SO IT (since 2026-12-23)
+- Source `practice/extra/papers/<name>.json` (one file per paper; each question has subject, topic, reworded text, options, answer, own solution,
+  how it was checked; `skipped` lists left-out numbers with the reason). `order.json` = papers in the order added (append only, so sets never change);
+  `titles.json` = names of subjects / topics GATE does not have (se, sec, oop, web, dw, cloud, ai, cg, or, is …).
+- Build: `python3 practice/tools/build_extra.py && python3 practice/tools/build_topic_pages.py` → `practice/extra/data/` (generated) and the pages:
+  on `practice/<s>/<t>.html` the sets `#set-net-1`, `#set-bank-1` … follow the GATE sets; own marking per exam (`data-neg`).
+  These questions never enter `practice/data`, the blueprint or the mocks.
+- Add a paper: write a short Python file with `paper_lib.Paper` (docstring there): it reads options / keys, compares every answer with the key and lists
+  missing numbers. `split_columns.py` makes one-column text from a paper PDF, `sims.py` has simulators (paging, RR, disk, transportation …),
+  `extra_dupes.py` lists look-alikes. Papers and official keys: `~/.claude/scheduled-tasks/gate-pyq-practice/net-papers/` and `bank-so-papers/` (READMEs there).
+- Checks: `node practice/tools/check_topic_pages.js`, `node practice/tools/extra_check.mjs [outdir] [--all]` (answers and submits sets in headless Chrome,
+  compares scores by hand calculation, redo-wrong, hub, stats, 375 px dark).
+
 ## Key decisions
 - CS pages do not load the ML `site-nav.js` (it is driven by the ML catalog); `cs.js` has its own topbar/theme toggle
   using the same `mls-theme` localStorage key.

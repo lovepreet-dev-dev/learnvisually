@@ -1,0 +1,690 @@
+{
+ "group": "net",
+ "label": "UGC NET CS June 2012 Paper II",
+ "year": 2012,
+ "marks": 2,
+ "neg": 0,
+ "source": "official paper J-87-12-II, ugcnetonline.in; official final key",
+ "skipped": {
+  "3": "unclear wording",
+  "4": "key (5) contradicts the four colour theorem",
+  "9": "FoxPro command",
+  "10": "FoxPro command",
+  "14": "options misprinted",
+  "15": "same question as IBPS 2013 Q23",
+  "21": "unclear wording",
+  "26": "key wrong; question already in the GATE sets",
+  "34": "key disputed",
+  "41": "options misprinted",
+  "42": "depends on the source book"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "ds",
+   "t": "expression-trees",
+   "q": "With which structure is the postfix expression A B + C D − * evaluated?",
+   "options": [
+    "Stack",
+    "Tree",
+    "Queue",
+    "Linked list"
+   ],
+   "answer": 0,
+   "solution": [
+    "Operands are pushed; an operator pops two operands and pushes the result."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "ds",
+   "t": "tree-from-traversals",
+   "q": "The postorder traversal of a binary tree is D E B F C A. Which of these preorder traversals fits (B has two children, C one)?",
+   "options": [
+    "A B F C D E",
+    "A D B F E C",
+    "A B D E C F",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "The root A comes last in postorder. B with the children D and E, and C with the child F give A B D E C F.",
+    "Without the extra information postorder alone would not fix the tree."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "What connects networks that use different technologies?",
+   "options": [
+    "Packets",
+    "Switches",
+    "Bridges",
+    "Routers"
+   ],
+   "answer": 3,
+   "solution": [
+    "A router works on the network layer and can have a different kind of link on each side, for example Ethernet and DSL."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "Which layer of the TCP/IP model does a router not need for forwarding packets?",
+   "options": [
+    "Application layer",
+    "Physical layer",
+    "Internet layer",
+    "Network interface layer"
+   ],
+   "answer": 0,
+   "solution": [
+    "A router works up to the internet layer. The application layer is needed only on the end systems."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "dbms",
+   "t": "locking-2pl",
+   "q": "Two users want to update the same record at the same time. What prevents this?",
+   "options": [
+    "Jamming",
+    "Password",
+    "Documentation",
+    "Record lock"
+   ],
+   "answer": 3,
+   "solution": [
+    "The first transaction gets an exclusive lock; the second must wait. Otherwise one update could be lost."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "ds",
+   "t": "bst-operations",
+   "q": "What is true for a binary search tree (equal keys go to the right)?",
+   "options": [
+    "All items in the left subtree are less than the root",
+    "All items in the right subtree are greater than or equal to the root",
+    "Each subtree is itself a binary search tree",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "All three belong to the definition."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "dbms",
+   "t": "indexing-bplus-trees",
+   "q": "Why are B+ trees preferred to binary trees in databases?",
+   "options": [
+    "Disks are larger than memory",
+    "Disk access is much slower than memory access",
+    "Disk transfer rates are lower than memory rates",
+    "Disks are more reliable than memory"
+   ],
+   "answer": 1,
+   "solution": [
+    "One disk block holds a node with hundreds of keys, so the tree has only 3 or 4 levels: few slow disk accesses."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "dbms",
+   "t": "transactions-acid",
+   "q": "What does a transaction manager do?",
+   "options": [
+    "Keeps a log of transactions",
+    "Keeps before and after images",
+    "Controls concurrency",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is responsible for the ACID properties: recovery (log, images) and isolation (concurrency control)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "dbms",
+   "t": "indexing-bplus-trees",
+   "q": "In which tree are all leaves on the same level?",
+   "options": [
+    "Binary tree",
+    "B-tree",
+    "AVL tree",
+    "Expression tree"
+   ],
+   "answer": 1,
+   "solution": [
+    "A B-tree grows at the root when it is full, so all leaves always have the same depth."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cn",
+   "t": "delays-switching",
+   "q": "In which circuit switching is the data delayed because it is stored in and read from RAM?",
+   "options": [
+    "Space division",
+    "Time division",
+    "Virtual",
+    "Packet"
+   ],
+   "answer": 1,
+   "solution": [
+    "A time-slot interchange writes the slots into memory and reads them in another order. A space-division switch connects paths directly."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "cn",
+   "t": "network-layer-routing",
+   "q": "In which routing method do all routers have the same database?",
+   "options": [
+    "Distance vector",
+    "Link state",
+    "Link vector",
+    "Dijkstra method"
+   ],
+   "answer": 1,
+   "solution": [
+    "Every router floods the state of its links, so all of them know the same map and calculate their routes with Dijkstra's algorithm."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A 9600 bps signal is modulated with 16-level PSK. What is the modulation rate?",
+   "options": [
+    "2400 baud",
+    "1200 baud",
+    "4800 baud",
+    "9600 baud"
+   ],
+   "answer": 0,
+   "solution": [
+    "16 levels carry 4 bits per signal unit: 9600 / 4 = 2400."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "In which Fast Ethernet standard can the distance between station and hub be 2000 metres?",
+   "options": [
+    "100Base-TX",
+    "100Base-FX",
+    "100Base-T4",
+    "100Base-T1"
+   ],
+   "answer": 1,
+   "solution": [
+    "F stands for fibre. The copper versions reach 100 metres."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "se",
+   "t": "process-models",
+   "q": "What is the main aim of software engineering?",
+   "options": [
+    "To produce a program",
+    "To produce software",
+    "To stay within the budget",
+    "To produce software within the budget and the schedule"
+   ],
+   "answer": 3,
+   "solution": [
+    "Good software, on time and at the planned cost: all three together."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "se",
+   "t": "testing",
+   "q": "What does validation ask?",
+   "options": [
+    "Are we building the product right?",
+    "Are we building the right product?",
+    "Are the fields checked?",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Validation: does it do what the customer needs? Verification: does it follow the specification (built right)?"
+   ],
+   "check": "solved here; agrees with the key",
+   "also": [
+    "UGC NET CS June 2012 Paper III"
+   ]
+  },
+  {
+   "no": 23,
+   "s": "se",
+   "t": "quality-management",
+   "q": "A process is under statistical control. What is it then?",
+   "options": [
+    "Maintainable",
+    "Measurable",
+    "Predictable",
+    "Verifiable"
+   ],
+   "answer": 2,
+   "solution": [
+    "Its results vary only within known limits, so the next result can be predicted."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "What is the aim in function-oriented design?",
+   "options": [
+    "Minimise cohesion, maximise coupling",
+    "Maximise cohesion, minimise coupling",
+    "Maximise both",
+    "Minimise both"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each module does one job (high cohesion) and depends little on others (low coupling)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "Which metric does not depend on the programming language?",
+   "options": [
+    "Lines of code",
+    "Function count (function points)",
+    "Number of tokens",
+    "All of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Function points count what the user gets. The same program needs very different numbers of lines in assembly and in Python."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "ds",
+   "t": "tree-traversals",
+   "q": "In which tree does the inorder traversal give a sorted list?",
+   "options": [
+    "Any binary tree",
+    "Binary search tree",
+    "Heap",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Left (smaller), root, right (larger) on every level gives increasing order."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "Which two basic functions does Mobile IP have?",
+   "options": [
+    "Route discovery and registration",
+    "Agent discovery and registration",
+    "IP binding and registration",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "The mobile node finds a home or foreign agent and registers its current care-of address. Packets are then tunnelled to it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "os",
+   "t": "cpu-scheduling-basics",
+   "q": "When does preemptive scheduling suspend a running process?",
+   "options": [
+    "Before its CPU time slice expires (or when it expires), without its consent",
+    "To let starving processes run",
+    "When it asks for I/O",
+    "To avoid a collision"
+   ],
+   "answer": 0,
+   "solution": [
+    "Preemptive: the CPU can be taken away at any time. When a process asks for I/O it gives the CPU up itself."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "os",
+   "t": "round-robin",
+   "q": "How does the average turnaround time of round robin change when the time quantum grows?",
+   "options": [
+    "It increases",
+    "It decreases",
+    "It stays the same",
+    "It varies irregularly"
+   ],
+   "answer": 3,
+   "solution": [
+    "It depends on how the bursts fit the quantum. The curve goes up and down."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "os",
+   "t": "deadlock-conditions-rag",
+   "q": "Which deadlock condition says that a resource is used on a non-shareable basis?",
+   "options": [
+    "Mutual exclusion",
+    "Hold and wait",
+    "No preemption",
+    "Circular wait"
+   ],
+   "answer": 0,
+   "solution": [
+    "Only one process at a time can use the resource, for example a printer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "coa",
+   "t": "cache-memory",
+   "q": "For which programs are cached and interleaved memory suited best? (i) Cache for small loops, (ii) interleaving for small loops, (iii) interleaving for long sequential code, (iv) cache for long sequential code",
+   "options": [
+    "(i) and (ii)",
+    "(i) and (iii)",
+    "(iv) and (ii)",
+    "(iv) and (iii)"
+   ],
+   "answer": 1,
+   "solution": [
+    "A small loop stays completely in the cache. Long sequential code reads one word from each memory module in turn, so interleaving helps."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "Page trace 4, 3, 2, 1, 4, 3, 5, 4, 3, 2, 1, 5 with FIFO and 4 frames. How many of the 12 references are page faults?",
+   "options": [
+    "8",
+    "9",
+    "10",
+    "12"
+   ],
+   "answer": 2,
+   "solution": [
+    "10 faults. With only 3 frames there are 9: this is Belady's anomaly."
+   ],
+   "check": "simulated; the paper says \"percentage\" but its key is the number of faults; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "An integer needs two bytes. What is the largest signed value?",
+   "options": [
+    "2¹⁶ − 1",
+    "2¹⁵ − 1",
+    "2¹⁶",
+    "2¹⁵"
+   ],
+   "answer": 1,
+   "solution": [
+    "One bit is the sign: 2¹⁵ − 1 = 32,767."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Which logic family is suited best for high-speed operation?",
+   "options": [
+    "TTL",
+    "ECL",
+    "MOS",
+    "CMOS"
+   ],
+   "answer": 1,
+   "solution": [
+    "In ECL the transistors never go into saturation, so they switch very fast, but it needs much power."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "What are interrupts called that are started by an instruction?",
+   "options": [
+    "Internal",
+    "External",
+    "Hardware",
+    "Software"
+   ],
+   "answer": 3,
+   "solution": [
+    "A software interrupt, for example INT n or SYSCALL, used to call the operating system."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does <code>printf(\"%c\", 100);</code> do in C?",
+   "options": [
+    "Prints 100",
+    "Prints the character with the ASCII code 100",
+    "Prints garbage",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "ASCII code 100 is the letter d."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "Which technique does Bluetooth use for sending in both directions?",
+   "options": [
+    "Time division multiplexing",
+    "Frequency division multiplexing",
+    "Time division duplex",
+    "Frequency division duplex"
+   ],
+   "answer": 2,
+   "solution": [
+    "Master and slave send in turn in slots of 625 µs, and the frequency hops after each slot."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "toc",
+   "t": "decidability",
+   "q": "I. Recursive languages are closed under complement. II. Recursively enumerable languages are closed under union. III. Recursively enumerable languages are closed under complement. Which are true?",
+   "options": [
+    "I only",
+    "I and II",
+    "I and III",
+    "II and III"
+   ],
+   "answer": 1,
+   "solution": [
+    "II: run both machines at the same time and accept if one accepts. III is false: the complement of the halting problem is not recursively enumerable."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "se",
+   "t": "quality-management",
+   "q": "On what does the reliability of software depend directly?",
+   "options": [
+    "Quality of the design",
+    "Number of errors present",
+    "Experience of the engineers",
+    "User requirements"
+   ],
+   "answer": 1,
+   "solution": [
+    "Fewer remaining errors in the used parts mean fewer failures."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "is",
+   "t": "ecommerce-mis-erp",
+   "q": "Which of these is not an e-commerce application?",
+   "options": [
+    "Home banking",
+    "Buying stocks",
+    "Holding an auction",
+    "Evaluating an employee"
+   ],
+   "answer": 3,
+   "solution": [
+    "E-commerce means buying, selling and paying over a network. Evaluating staff is an internal HR task."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "Which satellite-based system determines a person's position?",
+   "options": [
+    "Bluetooth",
+    "WAP",
+    "Short Message Service",
+    "Global Positioning System"
+   ],
+   "answer": 3,
+   "solution": [
+    "A GPS receiver measures the signal times of at least four satellites."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "What belongs to a complete microcomputer system?",
+   "options": [
+    "Microprocessor",
+    "Memory",
+    "Peripheral equipment",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "CPU, memory and input/output together make the computer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "is",
+   "t": "computer-basics",
+   "q": "Where does a computer add and compare data?",
+   "options": [
+    "Hard disk",
+    "Floppy disk",
+    "CPU chip",
+    "Memory chip"
+   ],
+   "answer": 2,
+   "solution": [
+    "In the arithmetic logic unit (ALU) of the CPU."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "For what was a simple pipelining strategy first used in processors?",
+   "options": [
+    "Instruction execution",
+    "Instruction prefetch",
+    "Instruction decoding",
+    "Instruction manipulation"
+   ],
+   "answer": 1,
+   "solution": [
+    "While one instruction is executed, the next one is already fetched into a buffer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "ds",
+   "t": "arrays-address-calculation",
+   "q": "Which of these is a linear data structure?",
+   "options": [
+    "Strings",
+    "Lists",
+    "Queues",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "In all of them each element has one predecessor and one successor."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "ds",
+   "t": "tree-terminology",
+   "q": "Which data structure represents hierarchical relationships?",
+   "options": [
+    "Deque",
+    "Priority queue",
+    "Tree",
+    "All of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Parent and children, as in a family tree or a folder structure."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}
