@@ -71,6 +71,9 @@ def qno_marks(title, ga_last=False, old=None):
     return n, None
 
 
+CONFLICTS = []
+
+
 def load_pool():
     pool = {}
     for f in glob.glob(os.path.join(POOL, "raw", "*.json")):
@@ -87,12 +90,21 @@ def load_pool():
             opts = q.get("opts") or []
             text = q.get("q", "") + " " + " ".join(o.get("html", "") for o in opts if isinstance(o, dict))
             m2 = re.search(r"\b([12])[- ]?mark", q.get("title", ""), re.I)
+            tm = int(m2.group(1)) if m2 else None
+            if "2026" in slug:  # GATE 2026 rows often tag the marks inside the stem: "[GATE 2026 || SET-2 MCQ || 1-mark]"
+                m3 = re.search(r"\(?\b([12])[- ]?marks?\b\s*\)?\s*\]?\s*$", strip(q.get("q", "")).replace("–", "-"), re.I)
+                if m3:
+                    qm = int(m3.group(1))
+                    if tm is None:
+                        tm = qm
+                    elif tm != qm:  # title and stem disagree: keep the title (frozen mocks use it), list it for a hand check
+                        CONFLICTS.append(f"{q.get('id')} {slug}: title {tm} mark(s), stem {qm} mark(s)")
             rows.append({"id": str(q.get("id")), "title": q.get("title", ""), "n": n, "marks": mk,
-                         "tmarks": int(m2.group(1)) if m2 else None, "tok": tokens(text)})
+                         "tmarks": tm, "tok": tokens(text)})
         for r in rows:  # duplicate numbers → not trustworthy
             if slug not in NUMBERED_PAPERS | GA_LAST_PAPERS | set(OLD_PAPERS) or nums[r["n"]] > 1:
                 r["marks"] = None
-            if r["tmarks"]:  # the title itself states the marks (GATE 2026 quizzes)
+            if r["tmarks"]:  # the title (or a 2026 stem tag) states the marks (GATE 2026 quizzes)
                 r["marks"] = r["tmarks"]
         pool[slug] = rows
     return pool
@@ -283,6 +295,9 @@ def main():
         json.dump(index, fh, indent=1)
     with open(os.path.join(ROOT, "practice", "tools", "marks-unknown.txt"), "w") as fh:
         fh.write("# GATE questions whose marks could not be read from the paper (marks: null)\n" + "\n".join(unknown) + "\n")
+    with open(os.path.join(ROOT, "practice", "tools", "marks-conflicts.txt"), "w") as fh:
+        fh.write("# GATE 2026 pool rows whose GfG title and stem tag give different marks (title kept; check against the official paper)\n"
+                 + "\n".join(sorted(set(CONFLICTS))) + "\n")
     with open(os.path.join(ROOT, "practice", "tools", "pool-unmatched.txt"), "w") as fh:
         fh.write("# bank items not matched to a pool row (no qno/marks)\n" + "\n".join(unmatched) + "\n")
     tot = sum(i["count"] for i in index)

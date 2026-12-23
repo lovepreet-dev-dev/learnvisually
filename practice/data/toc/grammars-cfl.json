@@ -111,6 +111,33 @@
 "verified": "argued from closure properties / pumping arguments and by expanding the grammars on small strings; compared with the GATE key"
 },
 {
+"id": "gatecs-2025-s1-144486",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "toc",
+"topic": "grammars-cfl",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Over {a, b, c}, with m, n natural numbers:<br>L1 = { a<sup>m</sup> b<sup>m</sup> c<sup>m+n</sup> | m, n ≥ 1 }<br>L2 = { a<sup>m</sup> b<sup>n</sup> c<sup>m+n</sup> | m, n ≥ 1 }<br>Which statement is correct?",
+"options": [
+"Both L1 and L2 are context-free",
+"L1 is context-free, L2 is not",
+"L1 is not context-free, L2 is context-free",
+"Neither is context-free"
+],
+"answer": 2,
+"solution": [
+"L2: write c<sup>m+n</sup> as c<sup>n</sup>c<sup>m</sup>; a PDA pushes for every a and b and pops one per c — nested matching, so L2 is context-free.",
+"L1 needs #a = #b and also #c &gt; #a: two linked comparisons on the same count. Pumping a<sup>p</sup>b<sup>p</sup>c<sup>p+1</sup> breaks one of them, so L1 is not context-free."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 45,
+"verified": "reasoned (PDA for L2, pumping argument for L1); compared with the GATE key"
+},
+{
 "id": "gatecs-2024-s1-78681",
 "exam": "GATE CS",
 "label": "GATE CS 2024 Set 1",

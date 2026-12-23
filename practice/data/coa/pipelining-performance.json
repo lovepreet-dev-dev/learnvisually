@@ -8,8 +8,8 @@
 "subject": "coa",
 "topic": "pipelining-performance",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 1,
+"negative": 0.3333,
 "q": "Which dependence between register operands of different instructions can cause a data hazard in a pipeline (the true dependence)?",
 "options": [
 "Read-after-read",
@@ -33,7 +33,7 @@
 "subject": "coa",
 "topic": "pipelining-performance",
 "type": "NAT",
-"marks": null,
+"marks": 2,
 "negative": 0,
 "q": "In a pipelined processor the EX stage does the memory read for LOAD and the work of arithmetic/logic instructions. The clock cycle is 1 ns and latch delays are negligible. For a 100-instruction program P:<table class=\"tbl\"><tr><th>Instruction</th><th>t<sub>EX</sub> (ns)</th><th>Count</th></tr><tr><td>LOAD</td><td>1.8</td><td>15</td></tr><tr><td>IMUL</td><td>1.5</td><td>10</td></tr><tr><td>IDIV</td><td>2.5</td><td>5</td></tr><tr><td>FADD</td><td>1.7</td><td>10</td></tr><tr><td>FSUB</td><td>1.7</td><td>5</td></tr><tr><td>FMUL</td><td>2.8</td><td>15</td></tr><tr><td>FDIV</td><td>3.2</td><td>5</td></tr><tr><td>all others</td><td>&lt; 1.0</td><td>35</td></tr></table>For how many clock cycles is the pipeline stalled by structural hazards in the EX stage?",
 "nat": [
@@ -56,7 +56,7 @@
 "subject": "coa",
 "topic": "pipelining-performance",
 "type": "NAT",
-"marks": null,
+"marks": 2,
 "negative": 0,
 "q": "A non-pipelined unit at 1.6 GHz takes 5 cycles per instruction on average. A pipelined version aimed at 1 instruction per cycle but runs only at 1.2 GHz, and 30 % of instructions stall for 2 cycles. What is the speed-up of the pipelined design (two decimals)?",
 "nat": [
@@ -911,6 +911,34 @@
 "src": "gfg:gate-cs-2008-gq",
 "qno": 36,
 "verified": "reasoned from pipeline hazard rules; compared with the GATE key"
+},
+{
+"id": "gatecs-2008-6388",
+"exam": "GATE CS",
+"label": "GATE CS 2008",
+"year": 2008,
+"set": null,
+"subject": "coa",
+"topic": "pipelining-performance",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "In an instruction pipeline, what is the earliest point at which the <b>data</b> TLB can be accessed?",
+"options": [
+"Before effective-address calculation starts",
+"During effective-address calculation",
+"After effective-address calculation has completed",
+"After the data cache lookup has completed"
+],
+"answer": 2,
+"solution": [
+"The data TLB translates the virtual address of the operand.",
+"That address is known only once the effective-address calculation is finished.",
+"So the earliest access is after effective-address calculation completes (and before the data cache lookup in a physically addressed cache)."
+],
+"src": "gfg:gate-cs-2008-gq",
+"qno": 38,
+"verified": "reasoned from the pipeline order; compared with the GATE key"
 },
 {
 "id": "gatecs-2008-7295",

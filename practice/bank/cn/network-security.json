@@ -168,6 +168,47 @@
    ],
    "src": "gfg:gate-it-2007-2-gq",
    "verified": "reasoned from hash / block-cipher properties; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2019",
+   "year": 2019,
+   "pool": "9260",
+   "q": "In an RSA system the public modulus is n = 3007 and φ(n) = 2880 (Euler's totient). What is the prime factor of n that is greater than 50?",
+   "nat": [
+    97,
+    97
+   ],
+   "solution": [
+    "n = pq and φ(n) = (p − 1)(q − 1) = pq − (p + q) + 1, so p + q = 3007 − 2880 + 1 = 128.",
+    "p and q are the roots of t² − 128t + 3007 = 0 → t = 31 or 97.",
+    "Check: 31 × 97 = 3007. The factor above 50 is 97."
+   ],
+   "src": "gfg:gate-cs-2019",
+   "verified": "factor search by script /private/tmp/pyqr11/chk.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "set": "2",
+   "pool": "6603",
+   "q": "Machine Q reaches web server H through three routers: Q — R1 — R2 — R3 — H. Q downloads a file from H over HTTP, and the session is encrypted at the <b>session layer</b> with DES (shared key). An intruder can only sniff traffic at R2. Which of these can it learn?<br>[I1] the URL of the file Q downloads<br>[I2] the TCP port numbers at Q and H<br>[I3] the IP addresses of Q and H<br>[I4] the link-layer (MAC) addresses of Q and H",
+   "options": [
+    "Only I1 and I2",
+    "Only I1",
+    "Only I2 and I3",
+    "Only I3 and I4"
+   ],
+   "answer": 2,
+   "solution": [
+    "Session-layer encryption hides everything above it — the HTTP request, so the URL (I1) is not visible.",
+    "TCP and IP headers sit below the session layer and travel in clear, so ports (I2) and IP addresses (I3) can be read at R2.",
+    "Link-layer addresses change hop by hop: at R2 the frames carry the MAC addresses of R1/R3 and R2, not those of Q and H, so I4 is not learnt.",
+    "Answer: only I2 and I3."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "reasoned from the OSI layering; compared with the GATE key"
   }
  ]
 }

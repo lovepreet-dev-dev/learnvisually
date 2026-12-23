@@ -2401,6 +2401,72 @@
     "0.125 0.25"
    ],
    "answer": 2
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2026 Set 2",
+   "year": 2026,
+   "set": "2",
+   "pool": "215782",
+   "q": "In the run-time environment of a C program, which of these is stored on the <b>heap</b>?",
+   "options": [
+    "A static variable declared inside a function",
+    "An array of integers declared inside a function",
+    "An array of integers created with malloc()",
+    "The return address of a function"
+   ],
+   "answer": 2,
+   "solution": [
+    "A static local variable lives in the static data segment.",
+    "An ordinary array declared inside a function is on the stack (in that call's frame).",
+    "Memory returned by malloc() comes from the heap.",
+    "A return address is pushed on the stack."
+   ],
+   "src": "gfg:gate-2026-pyqs-technical-question-set-2",
+   "verified": "reasoned from the C memory layout; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "set": "1",
+   "pool": "13854",
+   "q": "What happens when this program runs?<pre>#include &lt;stdio.h&gt;\nint main() {\n    int a = 6;\n    int b = 0;\n    while (a &lt; 10) {\n        a = a / 12 + 1;\n        a += b;\n    }\n    printf(\"%d\", a);\n    return 0;\n}</pre>",
+   "options": [
+    "It gets stuck in an infinite loop",
+    "It prints 9",
+    "It prints 10",
+    "It prints 6"
+   ],
+   "answer": 0,
+   "solution": [
+    "First pass: a = 6/12 + 1 = 0 + 1 = 1 (integer division), then a += 0 keeps 1.",
+    "Every later pass gives 1/12 + 1 = 1 again, so a stays 1 &lt; 10 forever.",
+    "The loop never ends; nothing is printed."
+   ],
+   "src": "gfg:gate-cse-2024-2",
+   "verified": "compiled and run with clang (/private/tmp/pyqr11/a.c, loop counter shows a stays 1); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2004",
+   "year": 2004,
+   "pool": "4156",
+   "q": "What does this algorithm compute approximately (m &gt; 1, e &gt; 0)?<pre>x = m;\ny = 1;\nwhile (x - y &gt; e) {\n    x = (x + y) / 2;\n    y = m / x;\n}\nprint(x);</pre>",
+   "options": [
+    "log m",
+    "m²",
+    "m<sup>1/2</sup>",
+    "m<sup>1/3</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "The product x · y stays equal to m all the time (y = m / x).",
+    "x is replaced by the average of x and y, so x and y close in on each other from both sides of the number whose square is m.",
+    "This is the Babylonian (Newton) square-root method: x → √m."
+   ],
+   "src": "gfg:gate-cs-2004-gq",
+   "verified": "run for m = 10 by script /private/tmp/pyqr11/chk.py (3.16227766 = √10); compared with the GATE key"
   }
  ]
 }
