@@ -111,6 +111,12 @@ Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks
 - [ ] GATE IT 2004–2008: compare the bank with gfg-originals/GATE200xIT.pdf (2005 IT is a scan) and add what is missing
 - [ ] marks for 1996–2002 from gfg-originals/GATE1996–2002.pdf section headers (sizes differ: 1998 Q.1 has 35 one-mark questions; 2001/2002 = 25 one-mark + 2-mark section + 5-mark descriptive) — match each bank item to its section
 
+## P7 · Topic practice pages (user 2026-12-23 — after extraction; see PRACTICE-PLAN §9)
+- [ ] static page per subtopic practice/<s>/<t>.html (SEO meta, sets of 10 listed, sitemap)
+- [ ] practice mode in a set: per-question "Show answer & explanation" + Submit → score /10 + wrong list
+- [ ] stats page: solved / left, topics covered / remaining, accuracy per subject/topic
+- [ ] AGENTS.md: steps for the user to submit sitemap to Google Search Console + Brave
+
 ## P6 · Later
 - [ ] ISRO and UGC NET year-labelled papers (official PDFs + keys)
 

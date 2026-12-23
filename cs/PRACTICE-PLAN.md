@@ -77,3 +77,13 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
   and its usage is < 80 %; stops (commit, log) as soon as it reaches 80 %. Proposed extra guard: weekly < 85 %.
 - The old task `learnvisually-cs-pages` (new explainer pages) should be paused/replaced.
 - Push live only with push-ok.txt (as now).
+
+## 9 · Next phase — topic practice pages (user, 2026-12-23; start after the question extraction)
+- One static, indexable page per subtopic: `practice/<subject>/<topic>.html` (own <title>, meta description,
+  canonical, JSON-LD; questions + sets rendered so crawlers see the topic's PYQ list), linked from a GATE practice
+  section that lists every subject → subtopic. All pages in sitemap.xml. Search Console / Brave Search submission is
+  done by the user (needs their accounts) — write the steps in AGENTS.md.
+- On a topic page: PYQs in sets of 10 (Set 1, Set 2 …). In a set: pick an option per question; a "Show answer &
+  explanation" button under every question; or answer all 10 and press Submit → score out of 10 + which were wrong.
+- Progress in the browser (localStorage, existing lv-practice- keys) for now; later accounts. Stats page: questions
+  solved / left, topics covered / remaining, accuracy per subject and topic, history.
