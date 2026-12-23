@@ -16,6 +16,9 @@ Marks rules (from the paper's question number):
 They are used only for papers whose numbering checks out (all GA questions sit in the GA block, numbers unique);
 otherwise "marks": null and the question is listed in practice/tools/marks-unknown.txt.
 
+Marks that the pool cannot give come from practice/tools/official_marks.json (built by official_marks.py from the
+official master question papers); such records carry "marks_src".
+
 Run from the repo root:  python3 practice/tools/build_bank.py [POOL_DIR]
 """
 import glob, html, json, os, re, sys, hashlib, collections
@@ -272,6 +275,18 @@ def main():
             r.pop("qno", None)
             if r["exam"].startswith("GATE"):
                 unknown.append(f"{r['id']} {r['label']} {r['subject']}/{r['topic']} (pool row clash)")
+    # marks read from the OFFICIAL master question papers (practice/tools/official_marks.py) fill what the pool can't
+    offp = os.path.join(ROOT, "practice", "tools", "official_marks.json")
+    official = json.load(open(offp)) if os.path.exists(offp) else {}
+    filled = set()
+    for recs in banks.values():
+        for r in recs:
+            o = official.get(r["id"])
+            if o and r["marks"] is None and id(r) not in drop:
+                r["marks"], r["negative"] = o["marks"], neg(r["type"], o["marks"])
+                r["marks_src"] = f"{o['paper']} {o['qno']}"
+                filled.add(r["id"])
+    unknown = [u for u in unknown if u.split()[0] not in filled]
     for key in list(banks):
         banks[key] = [r for r in banks[key] if id(r) not in drop]
         for r in banks[key]:

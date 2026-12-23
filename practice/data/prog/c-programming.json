@@ -274,8 +274,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 1,
+"negative": 0.3333,
 "q": "What happens when this program runs?<pre>#include &lt;stdio.h&gt;\nint main() {\n    int a = 6;\n    int b = 0;\n    while (a &lt; 10) {\n        a = a / 12 + 1;\n        a += b;\n    }\n    printf(\"%d\", a);\n    return 0;\n}</pre>",
 "options": [
 "It gets stuck in an infinite loop",
@@ -291,7 +291,8 @@
 ],
 "src": "gfg:gate-cse-2024-2",
 "qno": 5,
-"verified": "compiled and run with clang (/private/tmp/pyqr11/a.c, loop counter shows a stays 1); compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqr11/a.c, loop counter shows a stays 1); compared with the GATE key",
+"marks_src": "GATE CS 2024 Set 1 (official master paper) CS Q.18"
 },
 {
 "id": "gatecs-2024-s2-13980",
@@ -302,8 +303,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "What is the output?<pre>double a[2] = {20.0, 25.0}, *p, *q;\np = a;\nq = p + 1;\nprintf(&quot;%d,%d&quot;, (int)(q - p), (int)(*q - *p));</pre>",
 "options": [
 "4,8",
@@ -317,7 +318,8 @@
 ],
 "src": "gfg:gate-cse-2024-set-2",
 "qno": 11,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2024 Set 2 (official master paper) CS Q.36"
 },
 {
 "id": "gatecs-2024-s2-78728",
@@ -328,8 +330,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 1,
+"negative": 0.3333,
 "q": "Arguments are evaluated right to left. What is printed?<pre>int g(int p) { printf(&quot;%d&quot;, p); return p; }\nint h(int q) { printf(&quot;%d&quot;, q); return q; }\nvoid f(int x, int y) { g(x); h(y); }\nint main() { f(g(10), h(20)); }</pre>",
 "options": [
 "20101020",
@@ -343,7 +345,8 @@
 ],
 "src": "gfg:gate-cse-2024-set-2",
 "qno": 65,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t2.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2024 Set 2 (official master paper) CS Q.13"
 },
 {
 "id": "gatecs-2023-12044",
@@ -1408,7 +1411,7 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "NAT",
-"marks": null,
+"marks": 1,
 "negative": 0,
 "q": "What does this program print?<pre>void f1(int a, int b) { int c; c = a; a = b; b = c; }\nvoid f2(int *a, int *b) { int c; c = *a; *a = *b; *b = c; }\nint main()\n{\n    int a = 4, b = 5, c = 6;\n    f1(a, b);\n    f2(&amp;b, &amp;c);\n    printf(&quot;%d&quot;, c - a - b);\n    return 0;\n}</pre>",
 "nat": [
@@ -1421,7 +1424,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-1-gq",
 "qno": 21,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 1 (official master paper) CS Q.34"
 },
 {
 "id": "gatecs-2015-s1-4177",
@@ -1458,8 +1462,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "x starts at address 2000 and an int takes 4 bytes. What does this print?<pre>unsigned int x[4][3] = {{1,2,3},{4,5,6},{7,8,9},{10,11,12}};\nprintf(&quot;%u, %u, %u&quot;, x + 3, *(x + 3), *(x + 2) + 3);</pre>",
 "options": [
 "2036, 2036, 2036",
@@ -1474,7 +1478,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-1-gq",
 "qno": 45,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 1 (official master paper) CS Q.62"
 },
 {
 "id": "gatecs-2015-s2-2769",
@@ -1485,7 +1490,7 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "NAT",
-"marks": null,
+"marks": 2,
 "negative": 0,
 "q": "What is printed?<pre>int *A, stkTop;\nint stkFunc(int opcode, int val)\n{\n    static int size = 0, stkTop = 0;\n    switch (opcode) {\n    case -1: size = val; break;\n    case 0:  if (stkTop &lt; size) A[stkTop++] = val; break;\n    default: if (stkTop) return A[--stkTop];\n    }\n    return -1;\n}\nint main()\n{\n    int B[20];\n    A = B;\n    stkTop = -1;\n    stkFunc(-1, 10);\n    stkFunc(0, 5);\n    stkFunc(0, 10);\n    printf(&quot;%d\\n&quot;, stkFunc(1, 0) + stkFunc(1, 0));\n}</pre>",
 "nat": [
@@ -1498,7 +1503,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-2-gq",
 "qno": 1,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 2 (official master paper) CS Q.52"
 },
 {
 "id": "gatecs-2015-s2-3885",
@@ -1509,8 +1515,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 1,
+"negative": 0.3333,
 "q": "What does foo print for the input \"ABCD EFGH\"?<pre>void foo(char *a)\n{\n    if (*a &amp;&amp; *a != &#x27; &#x27;) {\n        foo(a + 1);\n        putchar(*a);\n    }\n}</pre>",
 "options": [
 "ABCD EFGH",
@@ -1524,7 +1530,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-2-gq",
 "qno": 9,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 2 (official master paper) CS Q.21"
 },
 {
 "id": "gatecs-2015-s2-4417",
@@ -1535,7 +1542,7 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "NAT",
-"marks": null,
+"marks": 1,
 "negative": 0,
 "q": "What does fun(5) return?<pre>int fun(int n)\n{\n    int x = 1, k;\n    if (n == 1) return x;\n    for (k = 1; k &lt; n; ++k)\n        x = x + fun(k) * fun(n - k);\n    return x;\n}</pre>",
 "nat": [
@@ -1547,7 +1554,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-2-gq",
 "qno": 15,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 2 (official master paper) CS Q.24"
 },
 {
 "id": "gatecs-2015-s3-3890",
@@ -1558,8 +1566,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 1,
+"negative": 0.3333,
 "q": "What does this print?<pre>char s1[7] = &quot;1234&quot;, *p;\np = s1 + 2;\n*p = &#x27;0&#x27;;\nprintf(&quot;%s&quot;, s1);</pre>",
 "options": [
 "12",
@@ -1573,7 +1581,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-3-gq",
 "qno": 7,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 3 (official master paper) CS Q.11"
 },
 {
 "id": "gatecs-2015-s3-4028",
@@ -1584,7 +1593,7 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "NAT",
-"marks": null,
+"marks": 2,
 "negative": 0,
 "q": "How many times is printf executed?<pre>int i, j, k = 0;\nj = 2 * 3 / 4 + 2.0 / 5 + 8 / 5;\nk -= --j;\nfor (i = 0; i &lt; 5; i++) {\n    switch (i + k) {\n    case 1:\n    case 2: printf(&quot;\\n%d&quot;, i + k);\n    case 3: printf(&quot;\\n%d&quot;, i + k);\n    default: printf(&quot;\\n%d&quot;, i + k);\n    }\n}</pre>",
 "nat": [
@@ -1597,7 +1606,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-3-gq",
 "qno": 9,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 3 (official master paper) CS Q.53"
 },
 {
 "id": "gatecs-2015-s3-4168",
@@ -1608,7 +1618,7 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "NAT",
-"marks": null,
+"marks": 2,
 "negative": 0,
 "q": "For k = 4, c = ⟨1, 0, 1, 1⟩, a = 2, n = 8, what does DOSOMETHING return?<pre>DOSOMETHING(c, a, n)\nz ← 1\nfor i ← 0 to k − 1\n    do z ← z² mod n\n    if c[i] = 1\n        then z ← (z × a) mod n\nreturn z</pre>",
 "nat": [
@@ -1620,7 +1630,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-3-gq",
 "qno": 10,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 3 (official master paper) CS Q.63"
 },
 {
 "id": "gatecs-2015-s3-7605",
@@ -1631,7 +1642,7 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "NAT",
-"marks": null,
+"marks": 2,
 "negative": 0,
 "q": "What does this program print?<pre>int f1(void); int f2(void); int f3(void);\nint x = 10;\nint main()\n{\n    int x = 1;\n    x += f1() + f2() + f3() + f2();\n    printf(&quot;%d&quot;, x);\n    return 0;\n}\nint f1() { int x = 25; x++; return x; }\nint f2() { static int x = 50; x++; return x; }\nint f3() { x *= 10; return x; }</pre>",
 "nat": [
@@ -1644,7 +1655,8 @@
 ],
 "src": "gfg:gate-cs-2015-set-3-gq",
 "qno": 63,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2015 Set 3 (official master paper) CS Q.42"
 },
 {
 "id": "gatecs-2014-s1-3291",
@@ -1655,8 +1667,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "How many multiplications does this pseudocode perform?<pre>D = 2\nfor i = 1 to n do\n   for j = i to n do\n      for k = j + 1 to n do\n           D = D * 3</pre>",
 "options": [
 "Half of the product of 3 consecutive integers",
@@ -1671,7 +1683,8 @@
 ],
 "src": "gfg:gate-cs-2014-set-1-gq",
 "qno": 6,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2014 Set 1 (official master paper) CS Q.42"
 },
 {
 "id": "gatecs-2014-s1-4149",
@@ -1682,8 +1695,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "size is the number of elements of E. What does MyX return?<pre>int MyX(int *E, unsigned int size)\n{\n    int Y = 0, Z, i, j, k;\n    for (i = 0; i &lt; size; i++)\n        Y = Y + E[i];\n    for (i = 0; i &lt; size; i++)\n        for (j = i; j &lt; size; j++) {\n            Z = 0;\n            for (k = i; k &lt;= j; k++)\n                Z = Z + E[k];\n            if (Z &gt; Y) Y = Z;\n        }\n    return Y;\n}</pre>",
 "options": [
 "the maximum sum of any sub-array of E",
@@ -1698,7 +1711,8 @@
 ],
 "src": "gfg:gate-cs-2014-set-1-gq",
 "qno": 10,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2014 Set 1 (official master paper) CS Q.41"
 },
 {
 "id": "gatecs-2014-s1-7404",
@@ -1709,8 +1723,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 1,
+"negative": 0.3333,
 "q": "Which statement about this program is TRUE?<pre>#include &lt;stdio.h&gt;\nmain()\n{\n    int i;\n    int *pi = &amp;i;\n    scanf(&quot;%d&quot;, pi);\n    printf(&quot;%d\\n&quot;, i + 5);\n}</pre>",
 "options": [
 "Compilation fails",
@@ -1724,7 +1738,8 @@
 ],
 "src": "gfg:gate-cs-2014-set-1-gq",
 "qno": 56,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2014 Set 1 (official master paper) CS Q.10"
 },
 {
 "id": "gatecs-2014-s2-4001",
@@ -1735,8 +1750,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 1,
+"negative": 0.3333,
 "q": "n and p are unsigned int. We want p = C(n, 3). For large n, which statement is most likely to compute it correctly?",
 "options": [
 "p = n * (n-1) * (n-2) / 6;",
@@ -1751,7 +1766,8 @@
 ],
 "src": "gfg:gate-cs-2014-set-2-gq",
 "qno": 8,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2014 Set 2 (official master paper) CS Q.11"
 },
 {
 "id": "gatecs-2014-s2-4415",
@@ -1762,8 +1778,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "Which is TRUE for this function?<pre>int f(int j) {\n    int i = 50;\n    int k;\n    if (i == j) {\n        printf(&quot;something&quot;);\n        k = f(i);\n        return 0;\n    }\n    else return 0;\n}</pre>",
 "options": [
 "It returns 0 for all j",
@@ -1777,7 +1793,8 @@
 ],
 "src": "gfg:gate-cs-2014-set-2-gq",
 "qno": 12,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2014 Set 2 (official master paper) CS Q.42"
 },
 {
 "id": "gatecs-2014-s2-7415",
@@ -1788,7 +1805,7 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "NAT",
-"marks": null,
+"marks": 1,
 "negative": 0,
 "q": "What does func(435) return?<pre>int func(int num)\n{\n    int count = 0;\n    while (num) {\n        count++;\n        num &gt;&gt;= 1;\n    }\n    return count;\n}</pre>",
 "nat": [
@@ -1800,7 +1817,8 @@
 ],
 "src": "gfg:gate-cs-2014-set-2-gq",
 "qno": 62,
-"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key"
+"verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
+"marks_src": "GATE CS 2014 Set 2 (official master paper) CS Q.10"
 },
 {
 "id": "gatecs-2014-s3-4322",
@@ -1811,8 +1829,8 @@
 "subject": "prog",
 "topic": "c-programming",
 "type": "MCQ",
-"marks": null,
-"negative": null,
+"marks": 2,
+"negative": 0.6667,
 "q": "A tree is stored in leftmost-child / right-sibling form. What does DoSomething(root) return?<pre>typedef struct treeNode* treeptr;\nstruct treeNode { treeptr leftMostChild, rightSibling; };\nint DoSomething(treeptr tree)\n{\n    int value = 0;\n    if (tree != NULL) {\n        if (tree-&gt;leftMostChild == NULL)\n            value = 1;\n        else\n            value = DoSomething(tree-&gt;leftMostChild);\n        value = value + DoSomething(tree-&gt;rightSibling);\n    }\n    return value;\n}</pre>",
 "options": [
 "number of internal nodes",
@@ -1830,7 +1848,8 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c/t.c) or traced by hand; compared with the GATE key",
 "also": [
 "ds/tree-terminology"
-]
+],
+"marks_src": "GATE CS 2014 Set 3 (official master paper) CS Q.41"
 },
 {
 "id": "gatecs-2013-4699",

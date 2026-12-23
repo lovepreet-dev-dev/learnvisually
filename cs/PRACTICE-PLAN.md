@@ -27,6 +27,7 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
 - Official papers with answer keys: GATE (IIT organising sites), ISRO Scientist/Engineer CS (isro.gov.in),
   UGC NET (NTA papers + final keys). Year labels come only from these papers.
 - The GfG year-wise GATE quizzes already downloaded (to find + locate questions; text is reworded).
+- Official GATE papers found (2026-12-23): IISc GATE 2024 media library (2014, 2019–2024), IITR GATE 2025 and IITG GATE 2026 sites, and Internet Archive copies of the official IITKGP/IITK archives (2007–2022, 2015 all shifts). Saved with a README in `~/.claude/scheduled-tasks/gate-pyq-practice/official-papers/`; `practice/tools/official_marks.py` reads them for marks and for the list of questions still missing. No official copies exist online for 1996–2002.
 - NOT used: GATE Overflow (blocks automated access — we don't get around it), coaching books / test-series PDFs /
   scanned books (copyrighted; an ad-supported site must not republish them).
 - **Only real previous-year questions (user, 2026-12-22: "no extra questions, only PYQs").** No self-written practice
