@@ -516,6 +516,69 @@
    ],
    "src": "gfg:gate-it-2006-gq",
    "verified": "figure downloaded, viewed and redrawn as text/table; checked by script (/private/tmp/pyqdl/chk/check*.py: truth tables, K-map cover check, flip-flop simulation) and matches the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "7480",
+   "q": "A 16-bit floating-point format: bit 15 = sign s, bits 14–9 = exponent e (6 bits), bits 8–0 = mantissa m (9 bits), all read as unsigned binary. The value represented is<pre>(−1)<sup>s</sup> × (1 + m × 2<sup>−9</sup>) × 2<sup>e − 31</sup>   if e ≠ 111111\n0                                  otherwise</pre>What is the largest gap between two successive representable real numbers?",
+   "options": [
+    "2<sup>−40</sup>",
+    "2<sup>−9</sup>",
+    "2<sup>22</sup>",
+    "2<sup>31</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "For a fixed exponent, neighbouring numbers differ by one step of m: 2<sup>−9</sup> × 2<sup>e − 31</sup>.",
+    "The gap is largest for the largest allowed exponent, e = 111110 = 62 (e = 63 is reserved).",
+    "Largest gap = 2<sup>−9</sup> × 2<sup>62 − 31</sup> = 2<sup>22</sup>."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "pool": "5589",
+   "q": "16-bit format: bit 15 = sign, bits 14–8 = exponent in excess-64 (7 bits), bits 7–0 = mantissa (8 bits), a pure fraction in sign-magnitude form. Without normalising and without rounding, what is the hexadecimal pattern of 0.239 × 2<sup>13</sup>?",
+   "options": [
+    "0D 24",
+    "0D 4D",
+    "4D 0D",
+    "4D 3D"
+   ],
+   "answer": 3,
+   "solution": [
+    "Mantissa: 0.239 × 256 = 61.18 → keep 8 bits by truncating: 00111101 = 3D.",
+    "Exponent: 13 + 64 = 77 = 1001101; sign 0.",
+    "0 1001101 00111101 = 0100 1101 0011 1101 = 4D 3D."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "pool": "5590",
+   "q": "16-bit format: bit 15 = sign, bits 14–8 = exponent in excess-64 (7 bits), bits 7–0 = mantissa (8 bits), a pure fraction in sign-magnitude form. For the normalised form, the mantissa has an implicit 1 before the binary point, and only 0s are shifted in. What is the normalised pattern of 0.239 × 2<sup>13</sup>?",
+   "options": [
+    "0A 20",
+    "11 34",
+    "4D D0",
+    "4A E8"
+   ],
+   "answer": 3,
+   "solution": [
+    "Unnormalised mantissa: 0.00111101 × 2<sup>13</sup> = 1.11101 × 2<sup>10</sup> (shift left 3, padding with 0s).",
+    "Stored fraction (after the implicit 1): 11101000; exponent 10 + 64 = 74 = 1001010; sign 0.",
+    "0 1001010 11101000 = 0100 1010 1110 1000 = 4A E8."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
   }
  ]
 }

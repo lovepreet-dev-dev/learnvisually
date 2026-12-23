@@ -859,6 +859,128 @@
    "src": "gfg:gate-cse-2024-2",
    "verified": "timing computed in python (stage-by-stage pipeline simulation where needed); compared with the GATE key",
    "pool": "13870"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "pool": "4820",
+   "q": "A 4-stage pipeline of purely combinational stages S1–S4 with delays 5, 6, 11 and 8 ns; a pipeline register (delay 1 ns) follows every stage, including the last. Under ideal steady-state conditions, about how much faster is it than the non-pipelined version?",
+   "options": [
+    "4.0",
+    "2.5",
+    "1.1",
+    "3.0"
+   ],
+   "answer": 1,
+   "solution": [
+    "Non-pipelined: 5 + 6 + 11 + 8 = 30 ns per instruction (no pipeline registers).",
+    "Pipelined clock = slowest stage + register = 11 + 1 = 12 ns; in steady state one instruction finishes per clock.",
+    "Speed-up ≈ 30 / 12 = 2.5."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "pool": "144636",
+   "q": "A program runs 6.4 × 10<sup>8</sup> instructions in 6.3 s:<table><tr><td><b>Type</b></td><td><b>CPI</b></td><td><b>Instructions</b></td></tr><tr><td>Branch</td><td>2</td><td>2.25 × 10<sup>8</sup></td></tr><tr><td>Load</td><td>5</td><td>1.20 × 10<sup>8</sup></td></tr><tr><td>Store</td><td>4</td><td>1.65 × 10<sup>8</sup></td></tr><tr><td>Arithmetic</td><td>3</td><td>1.30 × 10<sup>8</sup></td></tr></table>What is the clock cycle time in nanoseconds (to one decimal place)?",
+   "nat": [
+    3.0,
+    3.0
+   ],
+   "solution": [
+    "Cycles = 2(2.25) + 5(1.20) + 4(1.65) + 3(1.30) = 4.5 + 6.0 + 6.6 + 3.9 = 21.0 × 10<sup>8</sup>.",
+    "Cycle time = 6.3 s / (21 × 10<sup>8</sup>) = 3 × 10<sup>−9</sup> s = 3.0 ns."
+   ],
+   "src": "gfg:gate-cs-2025-set-2",
+   "verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "pool": "5970",
+   "q": "With internal data forwarding (R1, R2, R3 are registers, M[100] is a memory word), the sequence<pre>R1 → M[100]\nM[100] → R2\nM[100] → R3</pre>can be replaced by which sequence?",
+   "options": [
+    "R1 → R3; R2 → M[100]",
+    "M[100] → R2; R1 → R2; R1 → R3",
+    "R1 → M[100]; R2 → R3",
+    "R1 → R2; R1 → R3; R1 → M[100]"
+   ],
+   "answer": 3,
+   "solution": [
+    "After the first move, M[100] holds R1's value, so the two reads of M[100] just copy R1.",
+    "Forwarding sends R1 straight to R2 and R3 and still writes it to M[100]: R1 → R2, R1 → R3, R1 → M[100].",
+    "The other choices leave a register or the memory word with a different value."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "figure viewed and redrawn as text; reasoned step by step; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "7872",
+   "q": "A 4-stage pipeline (IF, ID, EX, WB). P, Q, R, S, T are in R0–R4. X = (S − R × (P + Q)) / T is computed as<pre>ADD   R5, R0, R1   ; R5 ← R0 + R1\nMUL   R6, R2, R5   ; R6 ← R2 × R5\nSUB   R5, R3, R6   ; R5 ← R3 − R6\nDIV   R6, R5, R4   ; R6 ← R5 / R4\nSTORE R6, X        ; X ← R6</pre>How many RAW, WAR and WAW dependences does it have, in that order?",
+   "options": [
+    "2, 2, 4",
+    "3, 2, 3",
+    "4, 2, 2",
+    "3, 3, 2"
+   ],
+   "answer": 2,
+   "solution": [
+    "RAW: ADD→MUL (R5), MUL→SUB (R6), SUB→DIV (R5), DIV→STORE (R6) = 4.",
+    "WAR: MUL reads R5 then SUB writes it; SUB reads R6 then DIV writes it = 2.",
+    "WAW: ADD and SUB both write R5; MUL and DIV both write R6 = 2."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "dependences listed by a python script; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "7873",
+   "q": "Same pipeline and code as before:<pre>ADD   R5, R0, R1\nMUL   R6, R2, R5\nSUB   R5, R3, R6\nDIV   R6, R5, R4\nSTORE R6, X</pre>IF, ID and WB take 1 cycle each; EX takes 1 cycle for ADD, SUB and STORE and 3 cycles for MUL and DIV. Operands are forwarded from EX to ID. How many clock cycles does the whole sequence take?",
+   "options": [
+    "10",
+    "12",
+    "14",
+    "16"
+   ],
+   "answer": 1,
+   "solution": [
+    "ADD: IF 1, ID 2, EX 3, WB 4. MUL: ID 3 (R5 forwarded), EX 4–6, WB 7.",
+    "SUB waits for R6: ID 6, EX 7, WB 8. DIV waits for R5: ID 7, EX 8–10, WB 11.",
+    "STORE waits for R6: ID 10, EX 11, WB 12 → 12 cycles."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "pipeline simulated in python (EX→ID forwarding within the cycle); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2007",
+   "year": 2007,
+   "pool": "8224",
+   "q": "Required gaps (latency, in cycles) between an instruction producing a result and one using it:<table><tr><td><b>Producer</b></td><td><b>Consumer</b></td><td><b>Latency</b></td></tr><tr><td>ALU operation</td><td>ALU operation</td><td>2</td></tr><tr><td>ALU operation</td><td>Store</td><td>2</td></tr><tr><td>Load</td><td>ALU operation</td><td>1</td></tr><tr><td>Load</td><td>Store</td><td>0</td></tr></table><pre>Load  R1, Loc1\nLoad  R2, Loc2\nAdd   R1, R2, R1   ; R1 ← R1 + R2\nDec   R2\nDec   R1\nMpy   R1, R2, R3   ; R3 ← R1 × R2\nStore R3, Loc3</pre>Each instruction takes one cycle. How many cycles does the code take?",
+   "options": [
+    "7",
+    "10",
+    "13",
+    "14"
+   ],
+   "answer": 2,
+   "solution": [
+    "Loads in cycles 1 and 2. Add needs R2 one cycle after its load → cycle 4; Dec R2 → cycle 5.",
+    "Dec R1 needs Add's R1 two cycles later → cycle 7. Mpy needs Dec R1 two cycles later → cycle 10.",
+    "Store needs R3 two cycles after Mpy → cycle 13."
+   ],
+   "src": "gfg:gate-it-2007-2-gq",
+   "verified": "schedule simulated in python; compared with the GATE key"
   }
  ]
 }

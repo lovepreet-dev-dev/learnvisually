@@ -1172,6 +1172,79 @@
    "src": "gfg:gate-cs-2025-set-2",
    "verified": "reasoned from cache organisation rules; compared with the GATE key",
    "pool": "144546"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2016 Set 2",
+   "year": 2016,
+   "pool": "6455",
+   "q": "A file system caches disk blocks in memory. Miss rate versus cache size:<table><tr><td><b>Cache (MB)</b></td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td></tr><tr><td><b>Miss rate</b></td><td>80 %</td><td>60 %</td><td>40 %</td><td>35 %</td><td>30 %</td><td>25 %</td><td>20 %</td><td>15 %</td></tr></table>Reading a block takes 1 ms from the cache and 10 ms from the disk; checking the cache costs nothing, and cache sizes come in multiples of 10 MB. What is the smallest cache size (in MB) that gives an average read latency below 6 ms?",
+   "nat": [
+    30,
+    30
+   ],
+   "solution": [
+    "Average = (1 − m) × 1 + m × 10 = 1 + 9m &lt; 6 → m &lt; 0.556.",
+    "20 MB gives 60 % (too high); 30 MB gives 40 % → average 4.6 ms. Answer 30."
+   ],
+   "src": "gfg:gate-cs-2016-set-2-gq",
+   "verified": "graph read off and tabulated; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2017 Set 2",
+   "year": 2017,
+   "pool": "8593",
+   "q": "Read times and hit ratios:<table><tr><td><b>Cache</b></td><td><b>Read time (ns)</b></td><td><b>Hit ratio</b></td></tr><tr><td>I-cache</td><td>2</td><td>0.8</td></tr><tr><td>D-cache</td><td>2</td><td>0.9</td></tr><tr><td>L2 cache</td><td>8</td><td>0.9</td></tr></table>Main memory takes 90 ns. The caches are direct mapped, use referred-word-first and write-back, and no block is ever dirty. 60 % of reads are instruction fetches and 40 % operand fetches. What is the average read time in ns (to 2 decimal places)?",
+   "nat": [
+    4.71,
+    4.73
+   ],
+   "solution": [
+    "Instruction fetch: 2 + 0.2 × 8 + 0.2 × 0.1 × 90 = 5.4 ns.",
+    "Operand fetch: 2 + 0.1 × 8 + 0.1 × 0.1 × 90 = 3.7 ns.",
+    "Average = 0.6 × 5.4 + 0.4 × 3.7 = 4.72 ns."
+   ],
+   "src": "gfg:gate-cs-2017-set-2-gq",
+   "verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "pool": "144497",
+   "q": "Two-level cache: L1 hit rate 95 %, access 10 ns; L2 hit rate 85 %, access time 20 ns (this already includes the L1 miss penalty); main memory access 200 ns (including the L1 and L2 miss penalties), always a hit. What is the average memory access time in ns (to 2 decimal places)?",
+   "nat": [
+    11.85,
+    11.85
+   ],
+   "solution": [
+    "Because each time already includes the earlier misses: AMAT = 0.95 × 10 + 0.05 × 0.85 × 20 + 0.05 × 0.15 × 200.",
+    "= 9.5 + 0.85 + 1.5 = 11.85 ns."
+   ],
+   "src": "gfg:gate-cs-2025-set-1",
+   "verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2006",
+   "year": 2006,
+   "pool": "6459",
+   "q": "Caches (main memory is word-addressed with 30-bit addresses):<table><tr><td></td><td><b>Capacity</b></td><td><b>Mapping</b></td><td><b>Block</b></td></tr><tr><td>I-cache</td><td>4K words</td><td>direct</td><td>4 words</td></tr><tr><td>D-cache</td><td>4K words</td><td>2-way set associative</td><td>4 words</td></tr><tr><td>L2 cache</td><td>64K words</td><td>4-way set associative</td><td>16 words</td></tr></table>What is the tag-memory size of the I-cache, D-cache and L2 cache?",
+   "options": [
+    "1K × 18-bit, 1K × 19-bit, 4K × 16-bit",
+    "1K × 16-bit, 1K × 19-bit, 4K × 18-bit",
+    "1K × 16-bit, 512 × 18-bit, 1K × 16-bit",
+    "1K × 18-bit, 512 × 18-bit, 1K × 18-bit"
+   ],
+   "answer": 0,
+   "solution": [
+    "I-cache: 1K lines, 10 index + 2 offset bits → tag 18; 1K × 18.",
+    "D-cache: 1K lines in 512 sets → 9 index + 2 offset → tag 19; 1K × 19.",
+    "L2: 4K lines in 1K sets → 10 index + 4 offset → tag 16; 4K × 16."
+   ],
+   "src": "gfg:gate-it-2006-gq",
+   "verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
   }
  ]
 }

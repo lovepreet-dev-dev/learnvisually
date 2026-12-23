@@ -77,6 +77,38 @@
 "verified": "field widths / opcode space counted in python; compared with the GATE key"
 },
 {
+"id": "gatecs-2025-s1-144463",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MSQ",
+"marks": 1,
+"negative": 0,
+"q": "Partial data path: registers RA, RB and RZ are 32 bits. Mux_A chooses between RA and a 32-bit immediate; Mux_B chooses between RB and a 32-bit immediate; the two mux outputs feed the ALU (controlled by ALU-control lines) and the result goes to RZ. Which statements about arithmetic with this data path are correct?",
+"options": [
+"It can do arithmetic on two registers",
+"It can do arithmetic on one register and one immediate value",
+"It can do arithmetic on two immediate values",
+"It can do arithmetic only on one register and one immediate value"
+],
+"answer": [
+0,
+1,
+2
+],
+"solution": [
+"Both muxes pick a register → RA op RB.",
+"One mux picks a register, the other an immediate → register op immediate.",
+"Both muxes pick their immediates → immediate op immediate. So the first three hold and the 'only' statement is false."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 27,
+"verified": "figure viewed and redrawn as text; reasoned step by step; compared with the GATE key"
+},
+{
 "id": "gatecs-2025-s1-144475",
 "exam": "GATE CS",
 "label": "GATE CS 2025 Set 1",
@@ -154,6 +186,59 @@
 "verified": "field widths / opcode space counted in python; compared with the GATE key"
 },
 {
+"id": "gatecs-2023-12050",
+"exam": "GATE CS",
+"label": "GATE CS 2023",
+"year": 2023,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "C code and its assembly with unknown operands U1–U4 (byte-addressable memory, int is 32 bits):<pre>int a[10], b[10], i;\nfor (i = 0; i &lt; 10; i++)\n    a[i] = b[i] * 8;\n\n; r1–r5 are 32-bit registers; r1 = 0, r2 = 10\n; r3, r4 = base addresses of a, b\nL01: jeq r1, r2, end   ; if (r1 == r2) goto end\nL02: lw  r5, 0(r4)     ; r5 ← Memory[r4 + 0]\nL03: shl r5, r5, U1    ; r5 ← r5 &lt;&lt; U1\nL04: sw  r5, 0(r3)     ; Memory[r3 + 0] ← r5\nL05: add r3, r3, U2    ; r3 ← r3 + U2\nL06: add r4, r4, U3\nL07: add r1, r1, 1\nL08: jmp U4            ; goto U4\nL09: end</pre>Which choice gives (U1, U2, U3, U4)?",
+"options": [
+"(8, 4, 1, L02)",
+"(3, 4, 4, L01)",
+"(8, 1, 1, L02)",
+"(3, 1, 1, L01)"
+],
+"answer": 1,
+"solution": [
+"Multiplying by 8 is a left shift by 3: U1 = 3.",
+"Each int is 4 bytes, so both array pointers advance by 4: U2 = U3 = 4.",
+"The loop must re-test i == 10 each time, so it jumps back to L01: U4 = L01."
+],
+"src": "gfg:gate-cse-2023-6",
+"qno": 40,
+"verified": "figure viewed and redrawn as text; reasoned step by step; compared with the GATE key"
+},
+{
+"id": "gatecs-2021-s1-6592",
+"exam": "GATE CS",
+"label": "GATE CS 2021 Set 1",
+"year": 2021,
+"set": 1,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "Program (byte-addressable memory, starts at address 1000, all numbers decimal):<table><tr><td><b>Instruction</b></td><td><b>Meaning</b></td><td><b>Size (bytes)</b></td></tr><tr><td>MOV R1, (5000)</td><td>R1 ← MEMORY[5000]</td><td>4</td></tr><tr><td>MOV R2, (R3)</td><td>R2 ← MEMORY[R3]</td><td>4</td></tr><tr><td>ADD R2, R1</td><td>R2 ← R1 + R2</td><td>2</td></tr><tr><td>MOV (R3), R2</td><td>MEMORY[R3] ← R2</td><td>4</td></tr><tr><td>INC R3</td><td>R3 ← R3 + 1</td><td>2</td></tr><tr><td>DEC R1</td><td>R1 ← R1 − 1</td><td>2</td></tr><tr><td>BNZ 1004</td><td>branch to address 1004 if not zero</td><td>2</td></tr><tr><td>HALT</td><td>stop</td><td>1</td></tr></table>MEMORY[5000] = 10, R3 = 3000, and every location 3000 … 3010 holds 50. After the program ends, what does location 3010 hold?",
+"nat": [
+50,
+50
+],
+"solution": [
+"Address 1004 is the second instruction, so the loop is MOV R2,(R3) … BNZ, run with R1 = 10, 9, …, 1 (BNZ tests the result of DEC R1).",
+"Each pass adds R1 to MEMORY[R3] and moves R3 on: locations 3000 … 3009 become 60, 59, …, 51.",
+"The loop stops after 10 passes, before R3 reaches 3010, so location 3010 still holds 50."
+],
+"src": "gfg:gate-cs-2021-set-1-2",
+"qno": 65,
+"verified": "program simulated in python (/private/tmp/pyqcd/chk/check2.py); compared with the GATE key"
+},
+{
 "id": "gatecs-2020-6591",
 "exam": "GATE CS",
 "label": "GATE CS 2020",
@@ -176,6 +261,33 @@
 "src": "gfg:gate-cs-2020",
 "qno": 54,
 "verified": "field widths / opcode space counted in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2020-9158",
+"exam": "GATE CS",
+"label": "GATE CS 2020",
+"year": 2020,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "Data path: one bus connects MAR, MDR, IR, PC, registers R0–R7, TEMP1 (an ALU input latch) and TEMP2 (the ALU output latch); the ALU's other input comes straight from the bus. To run <code>R0 ← R1 + R2</code> these steps are used (r = read, w = write; PC is incremented as needed):<br>1. R2<sub>r</sub>, TEMP1<sub>r</sub>, ALU<sub>add</sub>, TEMP2<sub>w</sub><br>2. R1<sub>r</sub>, TEMP1<sub>w</sub><br>3. PC<sub>r</sub>, MAR<sub>w</sub>, MEM<sub>r</sub><br>4. TEMP2<sub>r</sub>, R0<sub>w</sub><br>5. MDR<sub>r</sub>, IR<sub>w</sub><br>In which order must they run?",
+"options": [
+"2, 1, 4, 5, 3",
+"1, 2, 4, 3, 5",
+"3, 5, 2, 1, 4",
+"3, 5, 1, 2, 4"
+],
+"answer": 2,
+"solution": [
+"Fetch first: PC → MAR and read memory (3), then MDR → IR (5).",
+"Then R1 → TEMP1 (2), then R2 on the bus with TEMP1 into the ALU, sum into TEMP2 (1), then TEMP2 → R0 (4): 3, 5, 2, 1, 4."
+],
+"src": "gfg:gate-cs-2020",
+"qno": 14,
+"verified": "figure viewed and redrawn as text; reasoned step by step; compared with the GATE key"
 },
 {
 "id": "gatecs-2018-6499",
@@ -250,6 +362,30 @@
 "src": "gfg:gate-cs-2017-set-1-gq",
 "qno": 38,
 "verified": "field widths / opcode space counted in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2017-s1-8661",
+"exam": "GATE CS",
+"label": "GATE CS 2017 Set 1",
+"year": 2017,
+"set": 1,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "A RISC machine has 4-byte instructions. Branches use PC-relative addressing with a byte offset measured from the address of the <i>next</i> instruction.<pre>i:    add R2, R3, R4\ni+1:  sub R5, R6, R7\ni+2:  cmp R1, R9, R10\ni+3:  beq R1, Offset</pre>If the branch target is instruction i, what is the decimal value of Offset?",
+"nat": [
+-16,
+-16
+],
+"solution": [
+"Take i at byte 0: the instructions sit at 0, 4, 8 and 12, so the instruction after the branch is at 16.",
+"Target = next + Offset → 0 = 16 + Offset → Offset = −16."
+],
+"src": "gfg:gate-cs-2017-set-1-gq",
+"qno": 41,
+"verified": "computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
 },
 {
 "id": "gatecs-2016-s2-6450",
@@ -531,6 +667,34 @@
 "verified": "reasoned; compared with the GATE key"
 },
 {
+"id": "gatecs-2005-6418",
+"exam": "GATE CS",
+"label": "GATE CS 2005",
+"year": 2005,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "CPU data path: one shared bus connects IR, PC, MAR, MDR and the GPRs; the ALU takes inputs from latches S and T (loaded from the bus) and puts its result back on the bus. The ALU, bus and registers have the same width, and every increment (PC or GPR) is done by the ALU. A memory read takes two cycles: one to load MAR, the next to load MDR from the memory bus.<br>The two-word instruction <code>call Rn, sub</code> means <code>Rn ← PC + 1; PC ← M[PC]</code>, and PC was already incremented while fetching the first word. What is the minimum number of clock cycles for its execute phase?",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 1,
+"solution": [
+"Cycle 1: PC goes on the bus into MAR and into the ALU latch at the same time.",
+"Cycle 2: the ALU's PC + 1 goes over the bus into Rn, while memory loads MDR from the memory bus (it does not need the internal bus).",
+"Cycle 3: MDR → PC. Total 3 cycles."
+],
+"src": "gfg:gate-cs-2005-gq",
+"qno": 79,
+"verified": "figure viewed and redrawn as text; reasoned step by step; compared with the GATE key"
+},
+{
 "id": "gatecs-2004-7459",
 "exam": "GATE CS",
 "label": "GATE CS 2004",
@@ -609,6 +773,34 @@
 "src": "gfg:gate-cs-2004-gq",
 "qno": 64,
 "verified": "field widths / opcode space counted in python; compared with the GATE key"
+},
+{
+"id": "gatecs-2004-7473",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A microprogrammed control unit: each 26-bit microinstruction has a 13-bit micro-operation field, a next-address field X and a MUX-select field Y. The MUX chooses one of 8 status bits; its output decides whether the control address register is loaded from X or simply incremented. How many bits do X and Y have, and how many words does the control memory hold?",
+"options": [
+"10, 3, 1024",
+"8, 5, 256",
+"5, 8, 2048",
+"10, 3, 512"
+],
+"answer": 0,
+"solution": [
+"Selecting one of 8 status bits needs Y = log<sub>2</sub> 8 = 3 bits.",
+"X = 26 − 13 − 3 = 10 bits.",
+"A 10-bit next address reaches 2<sup>10</sup> = 1024 control-memory words."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 67,
+"verified": "figure viewed and redrawn as text/table; computed by a python script in /private/tmp/pyqcd/chk/check2.py; compared with the GATE key"
 },
 {
 "id": "gatecs-2003-7504",
@@ -926,6 +1118,61 @@
 "src": "gfg:gate-it-2006-gq",
 "qno": 39,
 "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key"
+},
+{
+"id": "gateit-2006-7843",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A data path counts the 1s in a 32-bit word that holds an unsigned <i>even</i> integer. The word sits in a shift register (control signal shift_left); a k-bit counter (control signal reset_counter) is incremented whenever the shift register's most significant bit is 1; load_output copies the counter to the output. The microprogram is BEGIN (reset_counter, shift_left, load_output) = (1, 0, 0), then I<sub>1</sub> … I<sub>n</sub> (unknown), then END = (0, 0, 1). What are the counter width k, the number n of missing microinstructions, and the control word of I<sub>2</sub> … I<sub>n</sub>?",
+"options": [
+"32, 5, 010",
+"5, 32, 010",
+"5, 31, 011",
+"5, 31, 010"
+],
+"answer": 3,
+"solution": [
+"An even number has LSB 0, so it has at most 31 ones: a 5-bit counter (0–31) is enough.",
+"Only bits 31 … 1 can be 1, so 31 steps of 'count if MSB = 1, then shift left' are needed: n = 31.",
+"In those steps the counter is not reset and the output is not loaded, only the register shifts: control word 010."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 41,
+"verified": "figure viewed and redrawn as text; reasoned step by step; compared with the GATE key"
+},
+{
+"id": "gateit-2005-6444",
+"exam": "GATE IT",
+"label": "GATE IT 2005",
+"year": 2005,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A hardwired CPU uses control signals S1–S10 in time steps T1–T5 for instructions I1–I4:<table><tr><td></td><td><b>T1</b></td><td><b>T2</b></td><td><b>T3</b></td><td><b>T4</b></td><td><b>T5</b></td></tr><tr><td><b>I1</b></td><td>S1, S3, S5</td><td>S2, S4, S6</td><td>S1, S7</td><td>S10</td><td>S3, S8</td></tr><tr><td><b>I2</b></td><td>S1, S3, S5</td><td>S8, S9, S10</td><td>S5, S6, S7</td><td>S6</td><td>S10</td></tr><tr><td><b>I3</b></td><td>S1, S3, S5</td><td>S7, S8, S10</td><td>S2, S6, S9</td><td>S10</td><td>S1, S3</td></tr><tr><td><b>I4</b></td><td>S1, S3, S5</td><td>S2, S6, S7</td><td>S5, S10</td><td>S6, S9</td><td>S10</td></tr></table>Which pair of expressions generates S5 and S10? ((I<sub>j</sub> + I<sub>k</sub>)·T<sub>n</sub> means: in step T<sub>n</sub> when the instruction is I<sub>j</sub> or I<sub>k</sub>.)",
+"options": [
+"S5 = T1 + I2·T3; S10 = (I1 + I3)·T4 + (I2 + I4)·T5",
+"S5 = T1 + (I2 + I4)·T3; S10 = (I1 + I3)·T4 + (I2 + I4)·T5",
+"S5 = T1 + (I2 + I4)·T3; S10 = (I2 + I3 + I4)·T2 + (I1 + I3)·T4 + (I2 + I4)·T5",
+"S5 = T1 + (I2 + I4)·T3; S10 = (I2 + I3)·T2 + I4·T3 + (I1 + I3)·T4 + (I2 + I4)·T5"
+],
+"answer": 3,
+"solution": [
+"S5 appears in T1 for every instruction and in T3 for I2 and I4: S5 = T1 + (I2 + I4)·T3.",
+"S10 appears in T2 for I2, I3; in T3 for I4; in T4 for I1, I3; in T5 for I2, I4 — exactly the last option."
+],
+"src": "gfg:gate-it-2005-gq",
+"qno": 45,
+"verified": "table redrawn; signal occurrences collected by a python script; compared with the GATE key"
 },
 {
 "id": "gateit-2005-6445",
