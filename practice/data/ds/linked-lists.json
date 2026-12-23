@@ -26,6 +26,31 @@
 "verified": "reasoned from the data-structure operations; compared with the GATE key"
 },
 {
+"id": "gatecs-2025-s1-144511",
+"exam": "GATE CS",
+"label": "GATE CS 2025 Set 1",
+"year": 2025,
+"set": 1,
+"subject": "ds",
+"topic": "linked-lists",
+"type": "NAT",
+"marks": 2,
+"negative": 0,
+"q": "<pre>typedef struct list {\n    int data;\n    struct list *next;\n} LIST;</pre>Two lists exist: L1 = 1 → 7 → 12 → 3 → 9 → 5 → 11 → 15 → 8 (9 nodes) and L2 = 1 → 11 → 6 → 9 → 15 → 12 → 4 (7 nodes). This code then runs:<pre>int find(int query, LIST *list) {\n    while (list != NULL) {\n        if (list-&gt;data == query) return 1;\n        list = list-&gt;next;\n    }\n    return 0;\n}\n/* in main: */\nptr1 = L1; ptr2 = L2;\nwhile (ptr1-&gt;next != NULL) {\n    query = ptr1-&gt;next-&gt;data;\n    if (find(query, L2))\n        ptr1-&gt;next = ptr1-&gt;next-&gt;next;\n    else\n        ptr1 = ptr1-&gt;next;\n}</pre>How many nodes does L1 have afterwards?",
+"nat": [
+5,
+5
+],
+"solution": [
+"The loop unlinks every node after the head whose value occurs in L2; the head itself is never tested.",
+"12, 9, 11 and 15 are in L2 → removed; 7, 3, 5, 8 stay.",
+"L1 = 1 → 7 → 3 → 5 → 8: 5 nodes."
+],
+"src": "gfg:gate-cs-2025-set-1",
+"qno": 62,
+"verified": "compiled and run with clang (/private/tmp/pyqr11/l.c); compared with the GATE key"
+},
+{
 "id": "gatecs-2023-12023",
 "exam": "GATE CS",
 "label": "GATE CS 2023",
@@ -53,6 +78,33 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gatecs-2022-3211",
+"exam": "GATE CS",
+"label": "GATE CS 2022",
+"year": 2022,
+"set": null,
+"subject": "ds",
+"topic": "linked-lists",
+"type": "MCQ",
+"marks": 1,
+"negative": 0.3333,
+"q": "A singly linked list 1 → 2 → 3 → 4 must be reversed to 4 → 3 → 2 → 1. Which is TRUE about the time of algorithms that do this using O(1) extra space?",
+"options": [
+"The best algorithm takes Θ(n) time in the worst case",
+"The best algorithm takes Θ(n log n) time in the worst case",
+"The best algorithm takes Θ(n²) time in the worst case",
+"A singly linked list cannot be reversed in O(1) space"
+],
+"answer": 0,
+"solution": [
+"Walk the list once with three pointers (prev, cur, next) and turn each next pointer around: O(n) time, O(1) space.",
+"Every node's pointer must change, so Ω(n) time is needed: the best is Θ(n)."
+],
+"src": "gfg:gate-cs-2022-23",
+"qno": 15,
+"verified": "reasoned; compared with the GATE key"
+},
+{
 "id": "gatecs-2010-4872",
 "exam": "GATE CS",
 "label": "GATE CS 2010",
@@ -78,6 +130,34 @@
 "src": "gfg:gate-cs-2010-gq",
 "qno": 36,
 "verified": "reasoned from the data-structure operations; compared with the GATE key"
+},
+{
+"id": "gatecs-2004-7464",
+"exam": "GATE CS",
+"label": "GATE CS 2004",
+"year": 2004,
+"set": null,
+"subject": "ds",
+"topic": "linked-lists",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A queue is stored as a circular singly linked list and accessed through one pointer p. To which node should p point so that both enqueue and dequeue take constant time?",
+"options": [
+"The rear node",
+"The front node",
+"Not possible with a single pointer",
+"The node after the front"
+],
+"answer": 0,
+"solution": [
+"If p points to the rear node, the front is p->next.",
+"Enqueue: insert the new node after p and move p to it — O(1).",
+"Dequeue: remove p->next — O(1). Pointing at the front would need a walk to find the rear."
+],
+"src": "gfg:gate-cs-2004-gq",
+"qno": 36,
+"verified": "reasoned; compared with the GATE key"
 },
 {
 "id": "gatecs-1997-3189",

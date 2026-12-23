@@ -339,6 +339,53 @@
    ],
    "src": "gfg:gate-2026-pyqs-technical-question-set-2",
    "verified": "all four options simulated by script /private/tmp/pyqr11/chk.py; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "pool": "3212",
+   "q": "Queue Q1 holds 1, 2, 3, 4 (1 at the head) and queue Q2 is empty, both of capacity 4. Only Enqueue(Q, x) and Dequeue(Q) are allowed, and no other storage. The goal is Q2 = 4, 3, 2, 1 (4 at the head) with Q1 empty. What is the minimum number of Enqueue operations on <b>Q1</b> needed?",
+   "options": [
+    "12",
+    "9",
+    "4",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Move elements to Q2 one at a time and rotate Q2 itself: move 1 → Q2 = [1]; move 2 and rotate Q2 once → [2, 1]; move 3, rotate twice → [3, 2, 1]; move 4, rotate three times → [4, 3, 2, 1].",
+    "Rotations only dequeue from and enqueue into Q2, so Q1 never receives an Enqueue: 0."
+   ],
+   "src": "gfg:gate-cs-2022-23",
+   "verified": "reasoned (sequence traced by hand); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 2",
+   "year": 2024,
+   "set": "2",
+   "pool": "14017",
+   "q": "Stack S1 (capacity 4) holds 100, 200, 300, 400 with 400 on top; stack S2 (capacity 2) is empty. Allowed operations: PushToS2 (pop S1, push on S2), PushToS1 (pop S2, push on S1), and Output (pop S1 and print). No pop from an empty stack and no push onto a full one. Which output sequences are possible?",
+   "options": [
+    "100, 200, 400, 300",
+    "200, 300, 400, 100",
+    "400, 200, 100, 300",
+    "300, 200, 400, 100"
+   ],
+   "answer": [
+    1,
+    2,
+    3
+   ],
+   "solution": [
+    "Search all operation sequences (only S1's top can be printed).",
+    "200, 300, 400, 100: move 400 and 300 to S2, print 200, move 300 back and print it, move 400 back and print it, print 100 ✓.",
+    "400, 200, 100, 300: print 400, move 300 to S2, print 200, print 100, move 300 back and print ✓. 300, 200, 400, 100: move 400 to S2, print 300, print 200, move 400 back, print 400, print 100 ✓.",
+    "100 first would need 400, 300, 200 parked in S2, which holds only 2 — impossible."
+   ],
+   "src": "gfg:gate-cse-2024-set-2",
+   "verified": "all reachable outputs enumerated by BFS (/private/tmp/pyqr11/st.py); compared with the GATE key"
   }
  ]
 }
