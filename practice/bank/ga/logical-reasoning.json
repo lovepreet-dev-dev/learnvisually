@@ -857,6 +857,92 @@
    ],
    "src": "official:gate2026.iitg.ac.in CS2 GA Q.9 (grids redrawn as text)",
    "verified": "solved here (figure read from the official paper and redrawn; grid counts / degree argument checked by script) and compared with the official answer key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2024 Set 1",
+   "year": 2024,
+   "q": "Some equal squares are drawn on the two sides of the dashed line AB. What is the smallest number of squares that must be added so that AB becomes a line of symmetry of the whole figure? (In the left group, the place just below the top square is empty.)<br><svg viewBox=\"0 0 320 130\" width=\"320\" height=\"130\" role=\"img\" aria-label=\"Unit squares on both sides of the dashed line AB\"><polyline points=\"20,60 300,60\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\"/><text x=\"35\" y=\"50\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">A</text><text x=\"285\" y=\"50\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">B</text><rect x=\"80\" y=\"60\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"110\" y=\"90\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"110\" y=\"30\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"60\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"90\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"60\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg>",
+   "options": [
+    "6",
+    "4",
+    "5",
+    "7"
+   ],
+   "answer": 0,
+   "solution": [
+    "Reflect every square in AB and see which mirror squares are missing.",
+    "Left group: the one square above AB has no partner below it, and the two squares below AB have none above: 3 squares to add.",
+    "Right group: all three squares lie below AB, so all three need a mirror square above: 3 squares.",
+    "Total 3 + 3 = 6."
+   ],
+   "src": "official:GATE CS 2024 Set 1 GA Q10",
+   "marks": 2,
+   "verified": "reasoned here, checked by script (enumeration), figure redrawn from the paper; agrees with the official key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 2",
+   "year": 2025,
+   "q": "A river has 7 segments P, Q, R, S, T, U and V, which cut the land into 5 zones Z1–Z5 as sketched. All the zones have to be connected with as few bridges as possible, each bridge crossing one segment. Which choice does this?<br><svg viewBox=\"0 0 420 240\" width=\"420\" height=\"240\" role=\"img\" aria-label=\"River with segments P Q R S T U V and land zones Z1 to Z5\"><polyline points=\"0,130 70,125 135,105\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><polyline points=\"135,105 200,100 260,120\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><polyline points=\"135,105 160,60 230,5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><polyline points=\"260,120 210,165 145,235\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><polyline points=\"260,120 325,115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><polyline points=\"325,115 370,85 420,45\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><polyline points=\"325,115 370,150 420,180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/><text x=\"50\" y=\"112\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">P</text><text x=\"192\" y=\"122\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Q</text><text x=\"200\" y=\"55\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">R</text><text x=\"212\" y=\"195\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">S</text><text x=\"292\" y=\"104\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">T</text><text x=\"365\" y=\"65\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">V</text><text x=\"365\" y=\"175\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">U</text><text x=\"80\" y=\"55\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Z2</text><text x=\"300\" y=\"45\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Z3</text><text x=\"400\" y=\"120\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Z4</text><text x=\"295\" y=\"190\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Z5</text><text x=\"95\" y=\"185\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Z1</text></svg>",
+   "options": [
+    "Bridges on P, Q and T",
+    "Bridges on P, Q, S and T",
+    "Bridges on Q, R, T and V",
+    "Bridges on P, Q, S, U and V"
+   ],
+   "answer": 2,
+   "solution": [
+    "Treat zones as vertices and segments as edges: P = Z1–Z2, Q = Z1–Z3, R = Z2–Z3, S = Z1–Z5, T = Z3–Z5, U = Z4–Z5, V = Z3–Z4.",
+    "Connecting 5 vertices needs at least 4 edges (a spanning tree).",
+    "Q, R, T, V join Z1, Z2, Z5 and Z4 to Z3, so everything is connected with 4 bridges.",
+    "P, Q, T and P, Q, S, T never reach Z4; P, Q, S, U, V connects all zones but uses 5 bridges."
+   ],
+   "src": "official:GATE CS 2025 Set 2 GA Q10",
+   "marks": 2,
+   "verified": "reasoned here, checked by script (enumeration), figure redrawn from the paper; agrees with the official key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2022",
+   "year": 2022,
+   "q": "A player holds two letter plates, A and D, and must pick one set of three more plates to make a five-letter palindrome (a word that reads the same in both directions). All five plates are used exactly once, and a plate may be turned in its own plane. In the sets below, some plates are lying upside down. Which set works?",
+   "options": [
+    "D, D (upside down), J",
+    "R, A (upside down), R (upside down)",
+    "Z, E (upside down), D",
+    "I, L (upside down), Y"
+   ],
+   "answer": 1,
+   "solution": [
+    "Turning a plate by 180° puts an upside-down letter upright, so only the letters matter.",
+    "A five-letter palindrome needs two matching pairs and one middle letter.",
+    "A, D + R, A, R has the pairs A, A and R, R with D in the middle: ARDRA or RADAR.",
+    "A, D + D, D, J has only one pair of D's plus A, D, J; A, D + Z, E, D has only the pair D, D; A, D + I, L, Y has no pair."
+   ],
+   "src": "official:GATE CS 2022 GA Q5",
+   "marks": 1,
+   "verified": "reasoned here, checked by script (enumeration), figure redrawn from the paper; agrees with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2025 Set 1",
+   "year": 2025,
+   "q": "Use the campus map (north is at the top). Which statement is correct?<br><svg viewBox=\"0 0 410 300\" width=\"410\" height=\"300\" role=\"img\" aria-label=\"Campus map with two crossing roads; north is up\"><polyline points=\"150,5 150,125 10,125\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polyline points=\"180,5 180,125 330,125\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polyline points=\"10,150 150,150 150,290\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polyline points=\"330,150 180,150 180,290\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><rect x=\"25\" y=\"30\" width=\"110\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"80\" y=\"52\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Library</text><rect x=\"25\" y=\"75\" width=\"110\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"80\" y=\"97\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Physics Lab</text><rect x=\"195\" y=\"30\" width=\"110\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"250\" y=\"52\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Canteen</text><rect x=\"195\" y=\"75\" width=\"110\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"250\" y=\"97\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Hospital</text><rect x=\"25\" y=\"165\" width=\"110\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"80\" y=\"187\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Hostels</text><rect x=\"25\" y=\"210\" width=\"110\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"80\" y=\"232\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Classrooms</text><rect x=\"195\" y=\"165\" width=\"110\" height=\"34\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"250\" y=\"187\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">Chemistry Lab</text><text x=\"80\" y=\"143\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">5th Cross Road</text><text transform=\"translate(170,65) rotate(-90)\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">1st Main Road</text><polyline points=\"360,215 360,275\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><polyline points=\"330,245 390,245\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><text x=\"360\" y=\"210\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">N</text><text x=\"360\" y=\"290\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">S</text><text x=\"322\" y=\"250\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">W</text><text x=\"397\" y=\"250\" font-family=\"inherit\" font-size=\"15\" fill=\"currentColor\" text-anchor=\"middle\">E</text></svg>",
+   "options": [
+    "The library lies to the northwest of the canteen.",
+    "The hospital lies to the east of the chemistry lab.",
+    "The chemistry lab lies to the southeast of the physics lab.",
+    "The classrooms and the canteen are next to each other."
+   ],
+   "answer": 2,
+   "solution": [
+    "The physics lab is northwest of the crossing and the chemistry lab is southeast of it, so the chemistry lab is southeast of the physics lab.",
+    "The library is directly west of the canteen; the hospital is north of the chemistry lab; the classrooms (southwest) and the canteen (northeast) are on opposite sides of the crossing."
+   ],
+   "src": "official:GATE CS 2025 Set 1 GA Q5",
+   "marks": 1,
+   "verified": "read from the map (redrawn from the paper); agrees with the official key"
   }
  ]
 }
