@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cache memory: mapping, tags, hit/miss, AMAT GATE PYQs (65 questions, 1999–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 65 GATE CSE previous year questions on Cache memory: mapping, tags, hit/miss, AMAT (Computer Organization, 1999–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/coa/cache-memory.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Cache memory: mapping, tags, hit/miss, AMAT GATE PYQs (65 questions, 1999–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 65 GATE CSE previous year questions on Cache memory: mapping, tags, hit/miss, AMAT (Computer Organization, 1999–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/coa/cache-memory.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cache memory: mapping, tags, hit/miss, AMAT GATE PYQs (65 questions, 1999–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 65 GATE CSE previous year questions on Cache memory: mapping, tags, hit/miss, AMAT (Computer Organization, 1999–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Cache memory: mapping, tags, hit/miss, AMAT — GATE CSE previous year questions", "about": "Cache memory: mapping, tags, hit/miss, AMAT", "educationalLevel": "GATE CSE", "numberOfQuestions": 65, "url": "https://www.learnvisually.fun/practice/coa/cache-memory.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Computer Organization", "item": "https://www.learnvisually.fun/practice/coa/"}, {"@type": "ListItem", "position": 3, "name": "Cache memory: mapping, tags, hit/miss, AMAT", "item": "https://www.learnvisually.fun/practice/coa/cache-memory.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="coa" data-lvt-t="cache-memory" data-lvt-title="Cache memory: mapping, tags, hit/miss, AMAT">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Computer Organization</a> › <span aria-current="page">Cache memory: mapping, tags, hit/miss, AMAT</span></nav>
+<h1>Cache memory: mapping, tags, hit/miss, AMAT — GATE previous year questions</h1>
+<p class="lvt-lede">All 65 GATE CSE questions on <b>Cache memory: mapping, tags, hit/miss, AMAT</b> from 1999–2026 (13 one-mark, 49 two-mark, 3 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-3" data-set="3">Set 3<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-4" data-set="4">Set 4<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-5" data-set="5">Set 5<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-6" data-set="6">Set 6<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-7" data-set="7">Set 7<span class="lvt-setn">5 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gateit-2008-6468" data-id="gateit-2008-6468" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE IT 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same cache (1 MB memory, 1-byte words, 128-word blocks, 8 KB, 4-way). When the CPU reads location 0C795H, what is in the TAG field of the cache line used?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2008-6468" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">000011000</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6468" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">110001111</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6468" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">00011000</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6468" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">110010101</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>0C795H = 0000 1100 0111 1001 0101; the tag is the top 9 bits: 000011000.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s1-13872" data-id="gatecs-2024-s1-13872" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [1, 2]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2024 Set 1</span><span class="lvt-tag">MSQ · 2 marks</span></header>
+<div class="lvt-qtext">WBC is a write-back and WTC a write-through set-associative cache, both with LRU, connected to main memory. Which statements are TRUE?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13872" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">A read miss in WBC never evicts a dirty block</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13872" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">A read miss in WTC never triggers a write-back of a block to main memory</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13872" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">A write hit in WBC can change a block's dirty bit</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13872" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">A write miss in WTC always writes the victim block to memory before loading the missed block</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B), (C)</p><ol><li>(a) false — the victim can be dirty. (b) true — WTC blocks are never dirty.</li><li>(c) true — the first write to a clean block sets its dirty bit. (d) false — WTC victims need no write-back.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s2-8593" data-id="gatecs-2017-s2-8593" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [4.71, 4.73]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Read times and hit ratios:<table><tr><td><b>Cache</b></td><td><b>Read time (ns)</b></td><td><b>Hit ratio</b></td></tr><tr><td>I-cache</td><td>2</td><td>0.8</td></tr><tr><td>D-cache</td><td>2</td><td>0.9</td></tr><tr><td>L2 cache</td><td>8</td><td>0.9</td></tr></table>Main memory takes 90 ns. The caches are direct mapped, use referred-word-first and write-back, and no block is ever dirty. 60 % of reads are instruction fetches and 40 % operand fetches. What is the average read time in ns (to 2 decimal places)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 3" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 4.71 to 4.73</p><ol><li>Instruction fetch: 2 + 0.2 × 8 + 0.2 × 0.1 × 90 = 5.4 ns.</li><li>Operand fetch: 2 + 0.1 × 8 + 0.1 × 0.1 × 90 = 3.7 ns.</li><li>Average = 0.6 × 5.4 + 0.4 × 3.7 = 4.72 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s2-6455" data-id="gatecs-2016-s2-6455" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [30, 30]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2016 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A file system caches disk blocks in memory. Miss rate versus cache size:<table><tr><td><b>Cache (MB)</b></td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td><td>60</td><td>70</td><td>80</td></tr><tr><td><b>Miss rate</b></td><td>80 %</td><td>60 %</td><td>40 %</td><td>35 %</td><td>30 %</td><td>25 %</td><td>20 %</td><td>15 %</td></tr></table>Reading a block takes 1 ms from the cache and 10 ms from the disk; checking the cache costs nothing, and cache sizes come in multiples of 10 MB. What is the smallest cache size (in MB) that gives an average read latency below 6 ms?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 4" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 30</p><ol><li>Average = (1 − m) × 1 + m × 10 = 1 + 9m &lt; 6 → m &lt; 0.556.</li><li>20 MB gives 60 % (too high); 30 MB gives 40 % → average 4.6 ms. Answer 30.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s2-8597" data-id="gatecs-2017-s2-8597" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">In a two-level cache, L1 and L2 access times are 1 and 8 cycles; the L2 miss penalty to main memory is 18 cycles. The L1 miss rate is twice the L2 miss rate, and the average memory access time is 2 cycles. What are the L1 and L2 miss rates?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2017-s2-8597" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0.111 and 0.056</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8597" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">0.056 and 0.111</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8597" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">0.0892 and 0.1784</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8597" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">0.1784 and 0.0892</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>AMAT = 1 + m1(8 + 18·m2) = 2 with m1 = 2m2 → 36m2² + 16m2 − 1 = 0.</li><li>m2 = (−16 + 20)/72 = 0.056, m1 = 0.111.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s2-144626" data-id="gatecs-2025-s2-144626" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [4.0, 4.0]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2025 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A system has L1 and L2 caches and main memory. L1 access time 1 ns with 90 % hit rate; L2 hit rate 80 %, miss penalty from L2 to L1 is 10 ns, and from main memory to L2 is 100 ns. What is the average memory access time in ns (1 decimal place)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 6" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 4.0</p><ol><li>AMAT = 1 + 0.1 × (10 + 0.2 × 100) = 1 + 0.1 × 30 = 4.0 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-6416" data-id="gatecs-2005-6416" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A 32 KB direct-mapped cache has 32-byte blocks and the CPU produces 32-bit addresses. How many bits are needed for the cache index and for the tag?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-6416" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">10, 17</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6416" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">10, 22</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6416" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">15, 17</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6416" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">5, 17</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Lines = 32 K / 32 = 1024 → 10 index bits; offset 5 bits.</li><li>Tag = 32 − 10 − 5 = 17.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s2-6453" data-id="gatecs-2016-s2-6453" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [24, 24]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2016 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Physical addresses are 40 bits. How many bits is the tag field of a 512 KB 8-way set-associative cache?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 8" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 24</p><ol><li>Index + offset bits = log₂(512 K / 8) = 16, whatever the block size.</li><li>Tag = 40 − 16 = 24.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s1-212099" data-id="gatecs-2026-s1-212099" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2026 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Physical address space 2³² bytes, cache 2²³ bytes, block 128 bytes. The cache can be direct mapped (tag M bits) or K-way set associative with K = 2<sup>L</sup>, L ∈ {1, 2, 3} (tag N bits). Which is true?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2026-s1-212099" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">N = M + L</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-212099" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">N = M − L</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-212099" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">N = M + K</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-212099" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">N = M − K</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Going from direct mapped to K-way divides the number of sets by K = 2<sup>L</sup>: the index loses L bits.</li><li>Those L bits move into the tag: N = M + L.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2020-6589" data-id="gatecs-2020-6589" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A 32-bit-word computer has 16 MB of byte-addressable memory and a 64 KB, 4-way set-associative cache with 256-byte blocks. Addresses: A1 = 0x42C8A4, A2 = 0x546888, A3 = 0x6A289C, A4 = 0x5E4880. Which is TRUE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2020-6589" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">A1 and A4 map to different sets</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-6589" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">A2 and A3 map to the same set</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-6589" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">A3 and A4 map to the same set</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-6589" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">A1 and A3 map to the same set</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Sets = 64 K / (4 × 256) = 64 → 6 index bits above an 8-bit offset.</li><li>Sets: A1 = 8, A2 = 40, A3 = 40, A4 = 8 → only (b) is true.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–20</span></h2>
+<article class="lvt-q" id="q-gatecs-2020-6588" data-id="gatecs-2020-6588" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [13.5, 13.5]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">A 1 MB direct-mapped cache has 256-byte blocks, 3 ns access time and 94 % hit rate. On a miss the first word of the block takes 20 ns to arrive and each further word 5 ns; words are 64 bits. What is the average memory access time in ns (1 decimal place)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 11" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 13.5</p><ol><li>A block has 256 / 8 = 32 words → miss penalty 20 + 31 × 5 = 175 ns.</li><li>AMAT = 3 + 0.06 × 175 = 13.5 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s2-6430" data-id="gatecs-2015-s2-6430" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [14, 14]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 2015 Set 2</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">A read takes 50 ns on a cache miss and 5 ns on a hit, and 80 % of reads hit. What is the average read access time in ns?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 12" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 14</p><ol><li>0.8 × 5 + 0.2 × 50 = 4 + 10 = 14 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2019-9254" data-id="gatecs-2019-9254" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [160, 160]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE CS 2019</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A single-level cache has 8-word blocks with 4-byte words, and memory runs on a 60 MHz clock. On a miss the controller takes 1 cycle to accept the address, 3 cycles to fetch all 8 words, then sends them at 1 word per cycle. For a stream of reads, what is the maximum memory bandwidth in 10⁶ bytes/s?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 13" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 160</p><ol><li>One block = 1 + 3 + 8 = 12 cycles for 32 bytes.</li><li>32 / 12 × 60 × 10⁶ = 160 × 10⁶ bytes/s.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s3-6433" data-id="gatecs-2015-s3-6433" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 2015 Set 3</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Byte-addressable memory of 2²⁰ bytes, 16-byte blocks and a direct-mapped cache with 2¹² lines. Two consecutive bytes have addresses E201F and E2020 (hex). What are the tag and line number (hex) for E201F?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s3-6433" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">E, 201</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6433" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">F, 201</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6433" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">E, E20</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6433" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2, 01F</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>20 bits = tag 4 | line 12 | offset 4 → E201F splits as E | 201 | F.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2006-6458" data-id="gateit-2006-6458" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE IT 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A cache line is 64 bytes. Main memory has 32 ns latency and 1 GB/s bandwidth. How long does it take to fetch a whole line?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2006-6458" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">32 ns</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-6458" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">64 ns</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-6458" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">96 ns</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-6458" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">128 ns</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Transfer = 64 bytes / 10⁹ B/s = 64 ns, plus 32 ns latency = 96 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2006-6459" data-id="gateit-2006-6459" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE IT 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Caches (main memory is word-addressed with 30-bit addresses):<table><tr><td></td><td><b>Capacity</b></td><td><b>Mapping</b></td><td><b>Block</b></td></tr><tr><td>I-cache</td><td>4K words</td><td>direct</td><td>4 words</td></tr><tr><td>D-cache</td><td>4K words</td><td>2-way set associative</td><td>4 words</td></tr><tr><td>L2 cache</td><td>64K words</td><td>4-way set associative</td><td>16 words</td></tr></table>What is the tag-memory size of the I-cache, D-cache and L2 cache?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2006-6459" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1K × 18-bit, 1K × 19-bit, 4K × 16-bit</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-6459" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1K × 16-bit, 1K × 19-bit, 4K × 18-bit</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-6459" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1K × 16-bit, 512 × 18-bit, 1K × 16-bit</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-6459" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1K × 18-bit, 512 × 18-bit, 1K × 18-bit</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>I-cache: 1K lines, 10 index + 2 offset bits → tag 18; 1K × 18.</li><li>D-cache: 1K lines in 512 sets → 9 index + 2 offset → tag 19; 1K × 19.</li><li>L2: 4K lines in 1K sets → 10 index + 4 offset → tag 16; 4K × 16.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2022-10406" data-id="gatecs-2022-10406" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 1, 3]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2022</span><span class="lvt-tag">MSQ · 2 marks</span></header>
+<div class="lvt-qtext">A 2 KB direct-mapped data cache has 64-byte blocks; physical address space 64 KB; word = 16 bits. Words P, Q, R, S are read in the order PQRSPQRS… 10 times (40 accesses), starting with an empty cache. Their first bytes are at 0xA248, 0xC28A, 0xCA8A and 0xA262. Which statements are TRUE?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2022-10406" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Every access to S is a hit</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-10406" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Once P is in the cache it is never evicted</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-10406" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">At the end only R and S are in the cache</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-10406" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Every access to R evicts Q</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (B), (D)</p><ol><li>16-bit address = tag 5 | line 5 | offset 6. P and S are in the same block (line 9), so S always hits and P is never evicted.</li><li>Q and R both map to line 2 with different tags: each R evicts Q (and each Q evicts R).</li><li>At the end the cache holds the P/S block and R → (c) is false.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2005-3771" data-id="gateit-2005-3771" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE IT 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A 2-way set-associative cache has 4 sets (8 blocks); main memory has 128 blocks. Starting with none of the job's blocks cached, the references are 0 5 3 9 7 0 16 55 with LRU. Which blocks are in the cache at the end?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2005-3771" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0 3 5 7 16 55</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3771" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">0 3 5 7 9 16 55</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3771" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">0 5 7 9 16 55</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3771" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">3 5 7 9 16 55</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Set = block mod 4: set 0 {0, 16}, set 1 {5, 9}, set 3 {3, 7} → 55 (set 3) evicts 3, the LRU one.</li><li>Final: 0 5 7 9 16 55.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s1-8676" data-id="gatecs-2017-s1-8676" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [14, 14]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE CS 2017 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A cache of N words with B-word blocks has a 10-bit tag when direct mapped. How many tag bits does it have as a 16-way set-associative cache?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 19" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 14</p><ol><li>16-way divides the number of sets by 16 = 2⁴: the index loses 4 bits and the tag gains them → 14.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2007-6391" data-id="gatecs-2007-6391" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A 4-way set-associative cache has 128 lines of 64 words each. The CPU makes 20-bit word addresses. How many bits are in the TAG, SET and WORD fields?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-6391" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">9, 6, 5</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6391" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">7, 7, 6</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6391" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">7, 5, 8</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6391" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">9, 5, 6</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Sets = 128 / 4 = 32 → 5 bits; word = 6 bits; tag = 20 − 11 = 9.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-3" data-set="3" aria-labelledby="set-3-h">
+<h2 id="set-3-h">Set 3 <span class="lvp-muted">· questions 21–30</span></h2>
+<article class="lvt-q" id="q-gatecs-2007-6397" data-id="gatecs-2007-6397" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q21</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same machine and array as above (direct-mapped, 32 lines × 64 bytes, 50 × 50 bytes from 1100H, read twice). Which cache lines get new blocks during the second pass?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-6397" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Lines 4 to 11</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6397" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Lines 4 to 12</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6397" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Lines 0 to 7</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6397" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Lines 0 to 8</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Only blocks 68 … 75 and 100 … 107 are reloaded in the second pass; both groups map to lines 4 … 11.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2009-4966" data-id="gatecs-2009-4966" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q22</span><span class="lvt-tag">GATE CS 2009</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A 4-way set-associative cache (initially empty) has 16 blocks; main memory has 256 blocks. Requests: 0, 255, 1, 4, 3, 8, 133, 159, 216, 129, 63, 8, 48, 32, 73, 92, 155. With LRU, which block is NOT in the cache at the end?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2009-4966" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4966" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">8</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4966" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">129</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4966" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">216</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>4 sets; set = block mod 4.</li><li>Set 0 gets 0, 4, 8, 216, 48, 32, 92 — LRU throws out 0, 4 and 216 (8 was re-used).</li><li>3, 8 and 129 are still present; 216 is not.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2007-6396" data-id="gatecs-2007-6396" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q23</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Byte-addressable memory of 2¹⁶ bytes; a direct-mapped data cache of 32 lines × 64 bytes, initially empty. A 50 × 50 array of bytes starts at address 1100H and the whole array is read twice (nothing else touches the cache in between). How many data-cache misses happen in total?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-6396" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">40</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6396" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">50</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6396" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">56</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6396" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">59</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>The array occupies bytes 1100H … 1100H + 2499 = memory blocks 68 … 107 (40 blocks) → 40 misses on the first pass.</li><li>Blocks map to line (block mod 32): 100 … 107 land on lines 4 … 11 and push out 68 … 75.</li><li>Second pass: 68 … 75 miss again (8) and then 100 … 107 miss again (8). Total 40 + 16 = 56.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s1-8670" data-id="gatecs-2017-s1-8670" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [76, 76]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q24</span><span class="lvt-tag">GATE CS 2017 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A 2-way set-associative LRU cache has 256 blocks, initially empty. Conflict misses are misses caused by blocks competing for the same set; compulsory misses are first-time accesses. The block sequence (0, 128, 256, 128, 0, 128, 256, 128, 1, 129, 257, 129, 1, 129, 257, 129) is repeated 10 times. How many conflict misses are there?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 24" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 76</p><ol><li>128 sets; 0, 128, 256 share set 0 and 1, 129, 257 share set 1.</li><li>First round: 6 compulsory + 4 conflict misses; every later round 8 conflict misses.</li><li>4 + 9 × 8 = 76 (simulated).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-6407" data-id="gatecs-2006-6407" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q25</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A cache has 64-byte blocks. Main memory has k banks, each c bytes wide; consecutive c-byte chunks go to consecutive banks (wrapping round). All k banks can be read in parallel, but two reads of the same bank are serialised. Each round of parallel access first decodes the bank numbers, taking k/2 ns, and one bank access takes 80 ns. With c = 2 and k = 24, how long does it take to fetch the cache block that starts at address 0?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-6407" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">92 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6407" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">104 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6407" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">172 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6407" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">184 ns</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>One round brings 24 × 2 = 48 bytes, so a 64-byte block needs 2 rounds.</li><li>Each round = 24/2 + 80 = 92 ns → 184 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-6409" data-id="gatecs-2006-6409" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q26</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Two caches of 32 KB with 32-byte blocks and 32-bit addresses: one 2-way set associative, one direct mapped. A 2-to-1 multiplexer takes 0.6 ns and a k-bit comparator k/10 ns. h1 is the hit latency of the set-associative cache. What is h1?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-6409" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2.4 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6409" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2.3 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6409" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1.8 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6409" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1.7 ns</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>2-way: 1024 lines / 2 = 512 sets → 9 index bits, 5 offset bits → tag 18 bits.</li><li>Compare 18 bits (1.8 ns), then choose the way with the 2-to-1 mux (0.6 ns) → 2.4 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-7291" data-id="gatecs-2008-7291" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q27</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same cache and array as above. Which element has the same cache index (set) as ARR[0][0]?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-7291" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">ARR[0][4]</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-7291" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">ARR[4][0]</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-7291" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">ARR[0][5]</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-7291" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">ARR[5][0]</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>The set index is address bits 4 … 14, so addresses 2¹⁵ = 32 KB apart share a set.</li><li>One row is 1024 × 8 = 8 KB, so ARR[4][0] is exactly 32 KB after ARR[0][0].</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2013-4709" data-id="gatecs-2013-4709" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q28</span><span class="lvt-tag">GATE CS 2013</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A computer has 46-bit virtual and 32-bit physical addresses with a three-level page table in which each table occupies exactly one page and PTEs are 32 bits (so pages are 8 KB). Its 1 MB, 16-way set-associative cache is virtually indexed and physically tagged, with 64-byte blocks. What is the minimum number of page colours needed so that no two synonyms map to different cache sets?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2013-4709" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4709" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4709" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">8</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4709" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">16</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Sets = 1 MB / (16 × 64) = 1024 → index + offset = 10 + 6 = 16 bits.</li><li>The page offset covers only 13 bits, so 3 index bits come from the virtual page number → 2³ = 8 colours.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s2-6594" data-id="gatecs-2021-s2-6594" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q29</span><span class="lvt-tag">GATE CS 2021 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A two-level inclusive hierarchy L1, L2 (L2 larger). S1: read misses in a write-through L1 never cause write-backs of dirty lines to L2. S2: write-allocate must be used with write-through caches and no-write-allocate with write-back caches. Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2021-s2-6594" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">S1 true, S2 false</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-6594" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">S1 false, S2 true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-6594" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Both true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-6594" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Both false</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>A write-through L1 never holds dirty lines, so S1 is true.</li><li>Any pairing of allocate policy and write policy is possible (the usual pairing is the opposite of S2) → S2 false.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-6385" data-id="gatecs-2008-6385" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q30</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">For inclusion (L1 contents ⊆ L2) to hold in a two-level cache hierarchy, which are necessary?<br>I. L1 is write-through. II. L2 is write-through. III. L2 has higher associativity than L1. IV. L2 is at least as large as L1.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-6385" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">IV only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6385" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">I and IV only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6385" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">I, III and IV only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6385" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">I, II, III and IV</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Only size is essential: L2 must be able to hold everything L1 holds.</li><li>Write policies and associativity can be anything if the controller evicts from L1 whatever leaves L2.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 3</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-4" data-set="4" aria-labelledby="set-4-h">
+<h2 id="set-4-h">Set 4 <span class="lvp-muted">· questions 31–40</span></h2>
+<article class="lvt-q" id="q-gatecs-2013-4682" data-id="gatecs-2013-4682" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q31</span><span class="lvt-tag">GATE CS 2013</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A k-way set-associative cache has v sets of k lines; the lines of set s come before those of set s + 1. Main-memory block j can go into which cache lines?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2013-4682" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(j mod v)·k to (j mod v)·k + (k − 1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4682" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(j mod v) to (j mod v) + (k − 1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4682" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(j mod k) to (j mod k) + (v − 1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4682" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(j mod k)·v to (j mod k)·v + (v − 1)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Block j belongs to set j mod v, whose k lines are numbered from (j mod v)·k.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-6389" data-id="gatecs-2008-6389" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q32</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A machine has a 2-way set-associative data cache of 64 KB with 16-byte blocks, 32-bit (virtual) addresses and 4 KB pages. A program runs<pre>double ARR[1024][1024];   /* 8-byte doubles, row-major */
+for (i = 0; i < 1024; i++)
+    for (j = 0; j < 1024; j++)
+        ARR[i][j] = 0.0;</pre>ARR starts at the beginning of virtual page 0xFF000; the cache starts empty, no prefetching, and only ARR is referenced. What is the total size of the tags in the cache directory?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-6389" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">32 Kbits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6389" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">34 Kbits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6389" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">64 Kbits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6389" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">68 Kbits</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Lines = 64 K / 16 = 4096; sets = 2048 → 11 index bits; offset 4 → tag = 32 − 15 = 17 bits.</li><li>4096 × 17 = 68 Kbits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2022-10385" data-id="gatecs-2022-10385" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [0.85, 0.85]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q33</span><span class="lvt-tag">GATE CS 2022</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">A cache has hit rate 0.8, access latency 10 ns and miss penalty 100 ns. An optimisation raises the access latency to 15 ns (miss penalty unchanged). What is the minimum hit rate (two decimals) after it, so that the average access time does not grow?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 33" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 0.85</p><ol><li>Before: 0.8·10 + 0.2·100 = 28 ns.</li><li>After: 15h + 100(1 − h) ≤ 28 → h ≥ 72/85 = 0.847 → 0.85.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-6390" data-id="gatecs-2008-6390" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q34</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same cache and program (2-way, 64 KB, 16-byte blocks; ARR[1024][1024] of doubles set to 0 row by row). What is the cache hit ratio of the initialisation loop?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-6390" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0%</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6390" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">25%</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6390" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">50%</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6390" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">75%</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>A 16-byte block holds 2 doubles: the first write to each block misses, the second hits → 50%.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s2-8609" data-id="gatecs-2017-s2-8609" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [18, 18]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q35</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Byte-addressable memory of 2³² bytes, 32-byte blocks, and a direct-mapped cache with 512 lines. How many bits is the tag?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 35" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 18</p><ol><li>Offset 5, index 9 → tag = 32 − 14 = 18.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s1-144474" data-id="gatecs-2025-s1-144474" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q36</span><span class="lvt-tag">GATE CS 2025 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">1 MB of main memory, 16 KB cache, 20-bit byte addresses, 16-byte blocks, direct mapping. How many bits are needed to store all the tags?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2025-s1-144474" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">6 × 2¹⁰</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s1-144474" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">8 × 2¹⁰</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s1-144474" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2¹²</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s1-144474" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2¹⁴</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Lines = 16 K / 16 = 2¹⁰; tag = 20 − 14 = 6 bits.</li><li>Total = 6 × 2¹⁰ bits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s1-144497" data-id="gatecs-2025-s1-144497" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [11.85, 11.85]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q37</span><span class="lvt-tag">GATE CS 2025 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Two-level cache: L1 hit rate 95 %, access 10 ns; L2 hit rate 85 %, access time 20 ns (this already includes the L1 miss penalty); main memory access 200 ns (including the L1 and L2 miss penalties), always a hit. What is the average memory access time in ns (to 2 decimal places)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 37" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 11.85</p><ol><li>Because each time already includes the earlier misses: AMAT = 0.95 × 10 + 0.05 × 0.85 × 20 + 0.05 × 0.15 × 200.</li><li>= 9.5 + 0.85 + 1.5 = 11.85 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s3-3743" data-id="gatecs-2014-s3-3743" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [1.68, 1.68]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q38</span><span class="lvt-tag">GATE CS 2014 Set 3</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Access times: read hit 1 ns, read miss 5 ns, write hit 2 ns, write miss 10 ns. A run makes 100 instruction fetches, 60 operand reads and 40 operand writes, with hit ratio 0.9. What is the average memory access time in ns?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 38" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 1.68</p><ol><li>Reads (160): 0.9·1 + 0.1·5 = 1.4 ns each → 224 ns. Writes (40): 0.9·2 + 0.1·10 = 2.8 ns each → 112 ns.</li><li>336 / 200 = 1.68 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2007-8220" data-id="gateit-2007-8220" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q39</span><span class="lvt-tag">GATE IT 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A direct-mapped cache has 8 blocks (0–7). Requests: 3, 5, 2, 8, 0, 63, 9, 16, 20, 17, 25, 18, 30, 24, 2, 63, 5, 82, 17, 24. Which block is NOT in the cache at the end?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2007-8220" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-8220" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">18</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-8220" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">20</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-8220" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">30</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Line = block mod 8. Line 2 ends with 82 (18 → 2 → 82), so 18 is gone.</li><li>3 (line 3), 20 (line 4) and 30 (line 6) are never replaced afterwards.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s1-7409" data-id="gatecs-2014-s1-7409" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q40</span><span class="lvt-tag">GATE CS 2014 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A sequence of N block accesses contains n distinct blocks. Between two consecutive accesses to the same block there are at most k distinct other blocks. What is the miss ratio with an LRU cache of associativity A ≥ k?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s1-7409" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">n/N</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-7409" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1/N</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-7409" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1/A</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-7409" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">k/n</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>With A ≥ k, a block is never evicted before it is used again, so only the n first-time (compulsory) misses happen → n/N.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 4</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-5" data-set="5" aria-labelledby="set-5-h">
+<h2 id="set-5-h">Set 5 <span class="lvp-muted">· questions 41–50</span></h2>
+<article class="lvt-q" id="q-gatecs-2011-4822" data-id="gatecs-2011-4822" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q41</span><span class="lvt-tag">GATE CS 2011</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">An 8 KB direct-mapped write-back cache has 32-byte blocks; addresses are 32 bits. For each block the controller keeps 1 valid bit, 1 modified bit and the minimum number of tag bits. How much memory does this metadata need in total?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2011-4822" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">4864 bits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2011-4822" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">6144 bits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2011-4822" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">6656 bits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2011-4822" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">5376 bits</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Lines = 8 K / 32 = 256 → 8 index bits; offset 5; tag = 19.</li><li>(19 + 2) × 256 = 5376 bits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2018-6501" data-id="gatecs-2018-6501" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q42</span><span class="lvt-tag">GATE CS 2018</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Physical address space = 2<sup>P</sup> bytes, word = 2<sup>W</sup> bytes, cache capacity = 2<sup>N</sup> bytes, block = 2<sup>M</sup> words. For a K-way set-associative cache, how long is the tag field (bits)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2018-6501" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">P − N − log₂K</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-6501" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">P − N + log₂K</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-6501" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">P − N − M − W − log₂K</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-6501" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">P − N − M − W + log₂K</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Index + offset together address one way of the cache: N − log₂K bits.</li><li>Tag = P − (N − log₂K) = P − N + log₂K.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s2-144558" data-id="gatecs-2025-s2-144558" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q43</span><span class="lvt-tag">GATE CS 2025 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A direct-mapped cache uses 4 tag bits and 12 index bits; each block is one byte and nothing else is stored per block. What are the sizes of main memory and of the cache (byte addressable)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2025-s2-144558" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">64 KB and 4 KB</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144558" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">128 KB and 16 KB</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144558" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">64 KB and 8 KB</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144558" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">128 KB and 6 KB</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Address = 4 + 12 + 0 = 16 bits → 64 KB of memory.</li><li>Cache = 2¹² blocks × 1 byte = 4 KB.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s2-9153" data-id="gatecs-2021-s2-9153" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [2, 2]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q44</span><span class="lvt-tag">GATE CS 2021 Set 2</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">A set-associative cache of 2 KB has 64-byte blocks and 32-bit byte addresses. The tag is 22 bits. What is the associativity?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 44" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 2</p><ol><li>Offset 6, tag 22 → index 4 bits → 16 sets.</li><li>Lines = 2 K / 64 = 32 → 32 / 16 = 2-way.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s2-6401" data-id="gatecs-2014-s2-6401" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [20, 20]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q45</span><span class="lvt-tag">GATE CS 2014 Set 2</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">A 4-way set-associative cache of 16 KB uses 8-word blocks; a word is 32 bits and the physical address space is 4 GB. How many bits are in the TAG field?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 45" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 20</p><ol><li>Block = 32 bytes; lines = 512; sets = 128 → 7 index bits; offset 5 bits.</li><li>Tag = 32 − 12 = 20.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s2-6403" data-id="gatecs-2014-s2-6403" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q46</span><span class="lvt-tag">GATE CS 2014 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">If a cache's associativity is doubled while its capacity and block size stay the same, which is guaranteed NOT to change?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s2-6403" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Width of the tag comparator</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6403" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Width of the set-index decoder</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6403" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Width of the way-selection multiplexer</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6403" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Width of the processor-to-memory data bus</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Sets halve: the index loses a bit, the tag gains one, the way mux doubles. The memory data bus has nothing to do with associativity.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s2-6402" data-id="gatecs-2014-s2-6402" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q47</span><span class="lvt-tag">GATE CS 2014 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">About the cache block (line) size, which statement is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s2-6402" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">A smaller block gives better spatial locality</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6402" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">A smaller block gives a smaller tag and lower tag overhead</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6402" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">A smaller block gives a larger tag and a lower hit time</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6402" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">A smaller block has a lower miss penalty</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Less data has to be brought in on a miss, so the miss penalty drops.</li><li>Smaller blocks mean more lines and more tag storage; they exploit spatial locality less.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s2-144546" data-id="gatecs-2025-s2-144546" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q48</span><span class="lvt-tag">GATE CS 2025 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which of these is part of a processor's instruction set architecture?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2025-s2-144546" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">The size of the cache</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144546" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">The clock frequency</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144546" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">The number of cache levels</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144546" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">The total number of registers</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>The ISA is what a programmer/compiler sees: instructions, registers, addressing modes. Cache sizes and clock speed are implementation details.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2019-9213" data-id="gatecs-2019-9213" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q49</span><span class="lvt-tag">GATE CS 2019</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A fully associative cache of 16 KB has 16-byte blocks; memory is byte addressable with 32-bit addresses. How many bits are needed for the tag and the index?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2019-9213" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">24 and 0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9213" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">28 and 4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9213" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">24 and 4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9213" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">28 and 0</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Fully associative: no index. Offset 4 bits → tag 28.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s1-8644" data-id="gatecs-2017-s1-8644" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [0.05, 0.05]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q50</span><span class="lvt-tag">GATE CS 2017 Set 1</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">In a two-level cache hierarchy an application makes 1.4 memory accesses per instruction. The L1 miss rate is 0.1 and L2 has 7 misses per 1000 instructions. What is the L2 miss rate (two decimal places)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 50" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 0.05</p><ol><li>Per 1000 instructions: 1400 accesses, 140 reach L2, 7 miss there.</li><li>L2 (local) miss rate = 7 / 140 = 0.05.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 5</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-6" data-set="6" aria-labelledby="set-6-h">
+<h2 id="set-6-h">Set 6 <span class="lvp-muted">· questions 51–60</span></h2>
+<article class="lvt-q" id="q-gatecs-2006-6412" data-id="gatecs-2006-6412" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q51</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same cache, array and loops P1 (A[i][j]) and P2 (A[j][i]) as above. What is M1 / M2?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-6412" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6412" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1/16</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6412" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1/8</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6412" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">16</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>P2 jumps a whole row (4 KB) each step, and 512 rows map onto only 8 different lines per column chunk, so every access misses: M2 = 262144.</li><li>M1 / M2 = 16384 / 262144 = 1/16.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2001-6423" data-id="gatecs-2001-6423" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q52</span><span class="lvt-tag">GATE CS 2001</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Several words are put into one cache block to</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2001-6423" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">exploit temporal locality</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-6423" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">exploit spatial locality</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-6423" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">reduce the miss penalty</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-6423" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">none of these</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>A multi-word block brings the neighbours of the word that was asked for — useful because programs soon use nearby addresses (spatial locality).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-6411" data-id="gatecs-2006-6411" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q53</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A CPU has a 32 KB direct-mapped cache with 128-byte blocks. A is a 512 × 512 array of 8-byte elements (row-major). Two loops:<pre>P1: for (i = 0; i < 512; i++)
+      for (j = 0; j < 512; j++)
+        x += A[i][j];
+
+P2: for (i = 0; i < 512; i++)
+      for (j = 0; j < 512; j++)
+        x += A[j][i];</pre>Each starts with A not in the cache (i, j, x in registers). M1 and M2 are their miss counts. What is M1?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-6411" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6411" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2048</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6411" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">16384</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6411" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">262144</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>P1 walks the array in memory order. A block holds 128 / 8 = 16 elements, so only the first element of each block misses.</li><li>M1 = 512 × 512 / 16 = 16384.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s1-3870" data-id="gatecs-2021-s1-3870" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [17, 17]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q54</span><span class="lvt-tag">GATE CS 2021 Set 1</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">Byte-addressable memory of 2³² bytes and a 32 KB direct-mapped cache with 64-byte blocks. How many bits is the tag?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 54" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 17</p><ol><li>Index + offset = log₂(32 K) = 15 → tag = 32 − 15 = 17.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-2909" data-id="gatecs-2012-2909" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q55</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A 256 KB, 4-way set-associative, write-back data cache has 32-byte blocks. Addresses are 32 bits. Each tag-directory entry holds the tag plus 2 valid bits, 1 modified bit and 1 replacement bit. How many bits does the tag field of an address have?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-2909" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">11</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2909" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">14</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2909" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">16</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2909" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">27</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Lines = 256 K / 32 = 8192; sets = 8192 / 4 = 2048 → 11 index bits. Offset = 5 bits.</li><li>Tag = 32 − 11 − 5 = 16.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-6437" data-id="gateit-2004-6437" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q56</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Access times: L1 1 ns, L2 10 ns, main memory 500 ns; L1 and L2 hit rates 0.8 and 0.9. Ignoring search time within the caches, what is the average access time?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-6437" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">13.0 ns</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6437" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">12.8 ns</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6437" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">12.6 ns</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6437" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">12.4 ns</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>0.8 × 1 + 0.2 × 0.9 × 10 + 0.2 × 0.1 × 500 = 0.8 + 1.8 + 10 = 12.6 ns.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-2927" data-id="gatecs-2012-2927" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q57</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same cache: 256 KB, 4-way set-associative, write-back, 32-byte blocks, 32-bit addresses; each directory entry = tag + 2 valid + 1 modified + 1 replacement bit. What is the size of the cache tag directory?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-2927" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">160 Kbits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2927" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">136 bits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2927" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">40 Kbits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2927" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">32 bits</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Tag = 16 bits (previous question), so one entry = 16 + 4 = 20 bits.</li><li>8192 lines × 20 bits = 160 Kbits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2022-6597" data-id="gatecs-2022-6597" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 1, 3]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q58</span><span class="lvt-tag">GATE CS 2022</span><span class="lvt-tag">MSQ · marks not on record</span></header>
+<div class="lvt-qtext">WB and WT are set-associative LRU caches; WB is write-back and WT is write-through. Which statements are FALSE?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2022-6597" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Every block in WB and WT has a dirty bit</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-6597" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Every write hit in WB transfers data from the cache to main memory</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-6597" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Evicting a block from WT never transfers data from the cache to main memory</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-6597" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">A read miss in WB never evicts a dirty block</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (B), (D)</p><ol><li>(a) false — WT needs no dirty bit. (b) false — WB writes memory only on eviction.</li><li>(c) true — WT memory is always up to date. (d) false — the victim of a read miss can be dirty.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-3765" data-id="gateit-2004-3765" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q59</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A fully associative cache has 8 blocks (numbered 0–7). Requests: 4, 3, 25, 8, 19, 6, 25, 8, 16, 35, 45, 22, 8, 3, 16, 25, 7. With LRU, which cache block holds memory block 7 at the end?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-3765" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-3765" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">5</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-3765" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">6</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-3765" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">7</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Fill blocks 0–7 in order: 4 3 25 8 19 6 16 35 (25 and 8 were hits).</li><li>45 replaces 4 (block 0), 22 replaces 3 (block 1), 8 hits, 3 replaces 19 (block 4), 16 hits, 25 hits, 7 replaces 6 → block 5.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1999-6470" data-id="gatecs-1999-6470" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q60</span><span class="lvt-tag">GATE CS 1999</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Main memory has 2cm blocks and the cache has 2c blocks. With 2-way set-associative mapping, block k of main memory maps to which set?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1999-6470" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(k mod m)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-6470" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(k mod c)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-6470" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(k mod 2c)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-6470" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(k mod 2cm)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>2c blocks in sets of 2 → c sets, so block k goes to set k mod c.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 6</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-7" data-set="7" aria-labelledby="set-7-h">
+<h2 id="set-7-h">Set 7 <span class="lvp-muted">· questions 61–65</span></h2>
+<article class="lvt-q" id="q-gatecs-2026-s2-212100" data-id="gatecs-2026-s2-212100" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 1]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q61</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">MSQ · 2 marks</span></header>
+<div class="lvt-qtext">A 4 KB direct-mapped cache has 16-byte blocks; physical memory is 16 MB (1 word = 1 byte). Words P, Q, R, S are accessed in the order P, Q, R, S, P, Q, R, S, … 10 times (40 references), starting with an empty cache. Addresses: P = 0x845B32, Q = 0x845B26, R = 0x845B36, S = 0x846B32. Which statements are true?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2026-s2-212100" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Every access to P is a miss</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s2-212100" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Every access to R is a hit</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s2-212100" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Every access to Q is a miss</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s2-212100" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">After its first access, every access to S is a hit</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (B)</p><ol><li>24-bit address = tag 12 | line 8 | offset 4. P and R are in the same block (tag 845, line B3); Q is line B2; S is line B3 with tag 846.</li><li>P misses (S evicted it), R then hits in P's block, S misses and evicts it again — every time. Q misses once, then always hits.</li><li>So (a) and (b) are true.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s2-212102" data-id="gatecs-2026-s2-212102" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [128, 128]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q62</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A system has 1 MB of physical memory, word = 1 byte, and a direct-mapped cache with blocks numbered from 0. The word at physical address 0xA2C28 maps to cache block number 176 (decimal). What is the largest possible cache size in KB?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 62" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 128</p><ol><li>The cache block number is the address bits just above the offset, taken over (index bits). 176 = 000 1011 0000 needs its bits to match the address bits.</li><li>0xA2C28 = 1010 0010 1100 0010 1000. With a 6-bit offset, the next 11 bits are 000 1011 0000 = 176; that is the largest split that works.</li><li>Cache = 2<sup>11 + 6</sup> = 2¹⁷ bytes = 128 KB (checked by trying every offset/index split).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2008-6467" data-id="gateit-2008-6467" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q63</span><span class="lvt-tag">GATE IT 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A 4-way set-associative cache: 1 MB of main memory, 1-byte words, 128-word blocks, 8 KB cache. How many bits are in the TAG, SET and WORD fields?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2008-6467" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">7, 6, 7</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6467" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">8, 5, 7</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6467" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">8, 6, 6</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6467" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">9, 4, 7</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Lines = 8 K / 128 = 64; sets = 16 → 4 bits; word = 7 bits; tag = 20 − 11 = 9.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2004-7472" data-id="gatecs-2004-7472" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q64</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A small 2-way set-associative cache has 4 blocks and uses LRU. How many misses does the block-address sequence 8, 12, 0, 12, 8 cause?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-7472" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7472" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7472" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7472" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">5</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>2 sets; 8, 12, 0 are all even → all in set 0.</li><li>8 miss, 12 miss, 0 miss (evicts 8), 12 hit, 8 miss → 4 misses.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2023-12071" data-id="gatecs-2023-12071" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [19, 19]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q65</span><span class="lvt-tag">GATE CS 2023</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">An 8-way set-associative 64 KB cache is used with 32-bit addresses split into TAG, INDEX and BLOCK OFFSET. How many TAG bits are there?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 65" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 19</p><ol><li>Index + offset = log₂(64 K / 8) = 13 bits whatever the block size.</li><li>Tag = 32 − 13 = 19.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 7</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Computer Organization topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

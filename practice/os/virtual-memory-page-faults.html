@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Memory &amp; Page Faults GATE PYQs (17 questions, 1997–2020) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 17 GATE CSE previous year questions on Virtual Memory &amp; Page Faults (Operating Systems, 1997–2020) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/os/virtual-memory-page-faults.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Virtual Memory &amp; Page Faults GATE PYQs (17 questions, 1997–2020) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 17 GATE CSE previous year questions on Virtual Memory &amp; Page Faults (Operating Systems, 1997–2020) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/os/virtual-memory-page-faults.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Virtual Memory &amp; Page Faults GATE PYQs (17 questions, 1997–2020) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 17 GATE CSE previous year questions on Virtual Memory &amp; Page Faults (Operating Systems, 1997–2020) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Virtual Memory & Page Faults — GATE CSE previous year questions", "about": "Virtual Memory & Page Faults", "educationalLevel": "GATE CSE", "numberOfQuestions": 17, "url": "https://www.learnvisually.fun/practice/os/virtual-memory-page-faults.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Operating Systems", "item": "https://www.learnvisually.fun/practice/os/"}, {"@type": "ListItem", "position": 3, "name": "Virtual Memory & Page Faults", "item": "https://www.learnvisually.fun/practice/os/virtual-memory-page-faults.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="os" data-lvt-t="virtual-memory-page-faults" data-lvt-title="Virtual Memory &amp; Page Faults">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Operating Systems</a> › <span aria-current="page">Virtual Memory &amp; Page Faults</span></nav>
+<h1>Virtual Memory &amp; Page Faults — GATE previous year questions</h1>
+<p class="lvt-lede">All 17 GATE CSE questions on <b>Virtual Memory &amp; Page Faults</b> from 1997–2020 (6 one-mark, 5 two-mark, 6 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-learn">New to this topic? <a href="../../cs/os/virtual-memory-page-faults.html">Learn Virtual Memory &amp; Page Faults visually</a> first.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">7 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gatecs-2011-3730" data-id="gatecs-2011-3730" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2011</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Page-fault service time is 10 ms and the average memory access time is 20 ns. If one page fault happens every 10<sup>6</sup> memory accesses, what is the effective memory access time?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2011-3730" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">21 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2011-3730" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">30 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2011-3730" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">23 ns</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2011-3730" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">35 ns</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Fault rate = 10<sup>−6</sup>; 10 ms = 10<sup>7</sup> ns.</li><li>20 + 10<sup>−6</sup> × 10<sup>7</sup> = 20 + 10 = <b>30 ns</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2001-3757" data-id="gatecs-2001-3757" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2001</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Where does swap space reside?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2001-3757" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">RAM</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-3757" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Disk</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-3757" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">ROM</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-3757" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">On-chip cache</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Swap space is an area on disk (a partition or a file) that holds pages pushed out of RAM.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2001-3755" data-id="gatecs-2001-3755" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2001</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Which statement is FALSE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2001-3755" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Virtual memory translates a program's address space into the physical address space</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-3755" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Virtual memory lets a program be larger than primary memory</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-3755" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Virtual memory increases the degree of multiprogramming</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-3755" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Virtual memory reduces context-switching overhead</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Virtual memory does translation, lets programs exceed RAM and lets more programs be resident — but it doesn't make context switches cheaper (switching address spaces and TLB flushes add cost).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2000-3760" data-id="gatecs-2000-3760" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Servicing a page fault takes 10 ms on average and a memory access takes 1 µs. With a 99.99% hit ratio, the average memory access time is</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2000-3760" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1.9999 ms</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-3760" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1 ms</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-3760" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">9.999 µs</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-3760" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1.9999 µs</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>0.9999 × 1 µs + 0.0001 × 10,000 µs = 0.9999 + 1 = <b>1.9999 µs</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-7429" data-id="gatecs-2005-7429" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">What is swap space on the disk used for?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-7429" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Saving temporary HTML pages</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7429" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Saving process data (pages moved out of RAM)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7429" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Storing the super-block</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7429" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Storing device drivers</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Swap holds pages (or whole processes) that were moved out of main memory, to be brought back later.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2004-3746" data-id="gatecs-2004-3746" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">The minimum number of page frames that must be given to a running process is determined by</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-3746" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">the instruction set architecture</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3746" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">the page size</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3746" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">the physical memory size</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3746" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">the number of processes in memory</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>One instruction may touch several pages (the instruction itself, operands, indirect addresses) and must be able to complete, so the worst case of the instruction set fixes the minimum.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2018-3795" data-id="gatecs-2018-3795" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2018</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">With demand paging, a memory access takes M units on average if the page is in memory and D units if it causes a page fault. The measured average access time is X units. What is the page-fault rate?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2018-3795" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(D − M) / (X − M)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-3795" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(X − M) / (D − M)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-3795" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(D − X) / (D − M)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-3795" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(X − M) / (D − X)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>X = (1 − r)M + rD → X − M = r(D − M) → r = (X − M) / (D − M) (checked with sample numbers).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2003-3749" data-id="gatecs-2003-3749" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2003</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Which is NOT an advantage of shared, dynamically linked libraries over statically linked ones?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2003-3749" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Smaller executable files</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-3749" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Fewer page faults overall in the system</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-3749" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Faster program start-up</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-3749" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Existing programs need not be re-linked to use newer library versions</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Dynamic linking does work at load/run time (finding libraries, resolving symbols), so start-up is slower, not faster.</li><li>The others are real advantages: one shared copy in memory means smaller files and fewer page faults, and an updated library is picked up automatically.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2007-3777" data-id="gateit-2007-3777" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE IT 2007</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A pure demand-paging system has 100-byte pages, and memory holds only one page. When address x faults, bytes x to x + 99 are loaded. The program produces the addresses 0100, 0200, 0430, 0499, 0510, 0530, 0560, 0120, 0220, 0240, 0260, 0320, 0410. How many page faults occur?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2007-3777" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-3777" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-3777" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">7</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-3777" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">8</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Faults load windows starting at the faulting address: 100 (→100–199), 200 (→200–299), 430 (→430–529: 499, 510 hit), 530 (→530–629: 560 hits), 120 (→120–219), 220 (→220–319: 240, 260 hit), 320 (→320–419: 410 hits).</li><li>That is 7 faults (checked by simulation).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2007-8239" data-id="gateit-2007-8239" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE IT 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A demand-paging system takes 100 time units to service a page fault and 300 time units when the replaced page is dirty. A memory access takes 1 time unit. The probability of a page fault is p, and when a fault happens the probability that the page is dirty is also p. The measured average access time is 3 time units. What is p?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2007-8239" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0.0194</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-8239" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">0.233</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-8239" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">0.514</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-8239" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">0.981</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Average fault cost = (1 − p) × 100 + p × 300 = 100 + 200p.</li><li>3 = 1 + p(100 + 200p) → 200p² + 100p − 2 = 0 → p ≈ <b>0.0194</b> (solved numerically).</li><li>(The GfG copy prints this option as 0.194, which looks like a lost zero.)</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–17</span></h2>
+<article class="lvt-q" id="q-gateit-2008-3780" data-id="gateit-2008-3780" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE IT 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Match the page-table flag bits with their purposes:<br>I. Dirty &nbsp; II. R/W &nbsp; III. Reference &nbsp; IV. Valid<br>a. Page initialisation &nbsp; b. Write-back policy &nbsp; c. Page protection &nbsp; d. Page replacement policy</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2008-3780" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">I-d, II-a, III-b, IV-c</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-3780" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">I-b, II-c, III-a, IV-d</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-3780" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">I-c, II-d, III-a, IV-b</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-3780" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">I-b, II-c, III-d, IV-a</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Dirty → only modified pages are written back (b). R/W → protection (c). Reference → used by replacement algorithms like clock/LRU approximations (d). Valid → whether the page has been brought in/initialised (a).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2020-3868" data-id="gatecs-2020-3868" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [154.5, 154.5]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A paging system has a 1-level page table in main memory and a TLB. A memory access takes 100 ns, a TLB lookup 20 ns, and each page transfer to or from disk 5000 ns. TLB hit ratio 95%, page-fault rate 10%; for 20% of faults a dirty page must be written back before the needed page is read. TLB update time is negligible. What is the average memory access time in ns (1 decimal place)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 12" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 154.5</p><ol><li>TLB hit: 20 + 100 = 120 ns.</li><li>TLB miss (5%): 20 + page table 100 + then: no fault (90%) → data 100; fault (10%) → 5000 + 100, or 2 × 5000 + 100 if dirty (20%).</li><li>0.95 × 120 + 0.05 × [20 + 0.9 × 200 + 0.1 × (0.8 × 5100 + 0.2 × 10100)] = <b>154.5 ns</b> (computed in a script, the standard model for this question).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-3745" data-id="gatecs-2006-3745" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A computer has 32-bit virtual and 32-bit physical addresses. Since both spaces are the same size, the OS designers remove virtual memory entirely. Which is true?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-3745" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Efficient multi-user support is no longer possible</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-3745" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">The processor cache can be organised more efficiently</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-3745" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Hardware support for memory management is no longer needed</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-3745" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">CPU scheduling can be made more efficient</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>With no virtual memory there is no address translation, so the MMU / paging hardware isn't needed (C).</li><li>Multi-user support is still possible (e.g. with partitions), and caches and scheduling don't depend on it.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1998-6477" data-id="gatecs-1998-6477" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">An instruction takes i µs, and a page fault adds j µs. If on average a page fault occurs every k instructions, the effective instruction time is</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1998-6477" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">i + j/k</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-6477" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">i + j × k</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-6477" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(i + j) / k</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-6477" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(i + j) × k</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Every instruction costs i, and the fault cost j is shared by k instructions → i + j/k.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1999-3784" data-id="gatecs-1999-3784" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE CS 1999</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Which are advantages of virtual memory?<br>a) Faster memory access on average.<br>b) Processes can get protected address spaces.<br>c) The linker can assign addresses independent of where the program is loaded in physical memory.<br>d) Programs larger than physical memory can run.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1999-3784" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">a and b</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-3784" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">b and c</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-3784" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">b and d</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-3784" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">All of the above</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>b: each process gets its own address space, checked by the hardware. d: only the needed pages must be in RAM.</li><li>a is false — translation and page faults make access slower, not faster. c is possible without virtual memory too (relocation / base registers), so it isn't counted as its advantage.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-7430" data-id="gatecs-2005-7430" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Adding more RAM to a computer usually makes it faster because:</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-7430" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">virtual memory increases</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7430" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">larger RAMs are faster</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7430" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">fewer page faults occur</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7430" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">fewer segmentation faults occur</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>More frames hold more of each process's pages in memory.</li><li>So fewer references miss and fewer page faults (disk reads) happen.</li><li>RAM size does not change the virtual address space, RAM speed, or segmentation faults (those are program errors).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1997-3789" data-id="gatecs-1997-3789" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 1997</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">What is the dirty bit of a page-table entry for?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1997-3789" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">It avoids needless writes to the paging device</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-3789" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">It keeps LRU information</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-3789" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">It makes the page read-only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-3789" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">None of these</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>The hardware sets the dirty (modified) bit when the page is written.</li><li>On eviction, a clean page can simply be dropped (the disk copy is still valid); only dirty pages are written back — saving disk writes.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Operating Systems topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

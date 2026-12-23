@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>fork() &amp; IPC GATE PYQs (8 questions, 1996–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 8 GATE CSE previous year questions on fork() &amp; IPC (Operating Systems, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/os/fork-ipc.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="fork() &amp; IPC GATE PYQs (8 questions, 1996–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 8 GATE CSE previous year questions on fork() &amp; IPC (Operating Systems, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/os/fork-ipc.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="fork() &amp; IPC GATE PYQs (8 questions, 1996–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 8 GATE CSE previous year questions on fork() &amp; IPC (Operating Systems, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "fork() & IPC — GATE CSE previous year questions", "about": "fork() & IPC", "educationalLevel": "GATE CSE", "numberOfQuestions": 8, "url": "https://www.learnvisually.fun/practice/os/fork-ipc.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Operating Systems", "item": "https://www.learnvisually.fun/practice/os/"}, {"@type": "ListItem", "position": 3, "name": "fork() & IPC", "item": "https://www.learnvisually.fun/practice/os/fork-ipc.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="os" data-lvt-t="fork-ipc" data-lvt-title="fork() &amp; IPC">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Operating Systems</a> › <span aria-current="page">fork() &amp; IPC</span></nav>
+<h1>fork() &amp; IPC — GATE previous year questions</h1>
+<p class="lvt-lede">All 8 GATE CSE questions on <b>fork() &amp; IPC</b> from 1996–2026 (2 one-mark, 5 two-mark, 1 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-learn">New to this topic? <a href="../../cs/os/fork-ipc.html">Learn fork() &amp; IPC visually</a> first.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">8 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–8</span></h2>
+<article class="lvt-q" id="q-gatecs-2024-s1-13867" data-id="gatecs-2024-s1-13867" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2024 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Assume every system call succeeds.<pre>int x = 3;
+while (x &gt; 0) {
+  fork();
+  printf("hello");
+  wait(NULL);
+  x--;
+}</pre>How many times is printf executed in total?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2024-s1-13867" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">11</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13867" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">12</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13867" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">13</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13867" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">14</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Every process alive at the top of an iteration forks, and both copies print once. Processes at the start of iterations 1, 2, 3: 1, 2, 4 → prints 2 + 4 + 8 = <b>14</b>.</li><li>wait() only changes the order of the output, not how many lines there are (a real fork test printed 14).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2019-9227" data-id="gatecs-2019-9227" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [31, 31]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2019</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext"><pre>int main() {
+  int i;
+  for (i = 0; i &lt; 10; i++)
+    if (i % 2 == 0) fork();
+  return 0;
+}</pre>How many child processes are created in total?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 2" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 31</p><ol><li>fork() runs only for i = 0, 2, 4, 6, 8 — five times, each doubling the processes: 2<sup>5</sup> = 32.</li><li>Children = 32 − 1 = <b>31</b> (confirmed by running the same loop with real fork).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-2956" data-id="gatecs-2008-2956" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A process runs <code>for (i = 0; i &lt; n; i++) fork();</code>. How many child processes are created in total?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-2956" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">n</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-2956" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2<sup>n</sup> − 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-2956" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2<sup>n</sup></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-2956" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2<sup>n+1</sup> − 1</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Each fork doubles the number of processes, so after n forks there are 2<sup>n</sup> processes.</li><li>All but the original are children: 2<sup>n</sup> − 1 (a real fork test gives 1, 3, 7, 15 for n = 1…4).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-2892" data-id="gatecs-2012-2892" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A process runs <code>fork(); fork(); fork();</code>. How many child processes are created in total?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-2892" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2892" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2892" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">7</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2892" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">8</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>1 → 2 → 4 → 8 processes after the three forks.</li><li>Children = 8 − 1 = <b>7</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-2973" data-id="gateit-2004-2973" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A process runs <code>for (i = 1; i &lt;= n; i++) fork();</code>. How many new processes are created?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-2973" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">n</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-2973" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">n(n + 1)/2</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-2973" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2<sup>n</sup> − 1</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-2973" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">3<sup>n</sup> − 1</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>n forks, each doubling the count → 2<sup>n</sup> processes, of which 2<sup>n</sup> − 1 are new.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1996-4100" data-id="gatecs-1996-4100" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 1996</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Constructs: <code>fork L</code> starts a new process at label L; <code>join V</code> decrements V by 1 and terminates the calling process unless V has become 0.<pre>   N = 2; M = 2;
+   fork L3;
+   fork L4;
+   S1;
+L1: join N;
+   S3;
+L2: join M;
+   S5;
+L3: S2; goto L1;
+L4: S4; goto L2;</pre>Which precedence graph does this program implement?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1996-4100" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">S1 → S3, S2 → S3, S3 → S5, S4 → S5</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-4100" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">S1 → S2 → S3 → S4 → S5 (one chain)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-4100" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">S1 → S3, S2 → S4, S3 → S5, S4 → S5</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-4100" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">S1 → S5, S2 → S5, S3 → S5, S4 → S5</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Three flows start together: main (S1), one at L3 (S2), one at L4 (S4). The main flow and the S2 flow both reach join N: the first to arrive dies, the second continues to S3 → S3 needs S1 and S2.</li><li>The S3 flow and the S4 flow meet at join M in the same way → S5 needs S3 and S4. So the edges are S1→S3, S2→S3, S3→S5, S4→S5.</li><li>(The 1996 question asked to draw the graph; it is given here as a choice.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-7439" data-id="gatecs-2005-7439" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext"><pre>if (fork() == 0) { a = a + 5; printf("%d, %p\n", a, &amp;a); }
+else             { a = a − 5; printf("%d, %p\n", a, &amp;a); }</pre>Let u, v be the values printed by the parent and x, y those printed by the child. Which is TRUE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-7439" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">u = x + 10 and v = y</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7439" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">u = x + 10 and v ≠ y</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7439" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">u + 10 = x and v = y</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7439" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">u + 10 = x and v ≠ y</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>fork() returns 0 in the child, so the child adds 5 and the parent subtracts 5: x = a + 5, u = a − 5 → u + 10 = x.</li><li>The child is a copy of the parent's address space, so &amp;a is the same <i>virtual</i> address in both (the physical pages differ after copy-on-write) → v = y.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s1-221521" data-id="gatecs-2026-s1-221521" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [4, 4]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2026 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Assume fork() always succeeds.<pre>int main() {
+  int i;
+  for (i = 0; i &lt; 3; i++) {
+    if (fork() == 0) continue;
+    break;
+  }
+  printf("Hello!");
+  return 0;
+}</pre>How many times is printf executed?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 8" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 4</p><ol><li>After each fork the parent breaks out and prints; only the child goes on to the next iteration. So the loop builds a chain: original → child → grandchild → great-grandchild.</li><li>The last child finishes the loop (i = 3) and prints too: 1 + 3 = <b>4</b> prints (confirmed with real fork).</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Operating Systems topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

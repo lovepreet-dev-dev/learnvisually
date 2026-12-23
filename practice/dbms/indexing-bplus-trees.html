@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indexing &amp; B+ Trees GATE PYQs (27 questions, 1997–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 27 GATE CSE previous year questions on Indexing &amp; B+ Trees (DBMS, 1997–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/dbms/indexing-bplus-trees.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Indexing &amp; B+ Trees GATE PYQs (27 questions, 1997–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 27 GATE CSE previous year questions on Indexing &amp; B+ Trees (DBMS, 1997–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/dbms/indexing-bplus-trees.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Indexing &amp; B+ Trees GATE PYQs (27 questions, 1997–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 27 GATE CSE previous year questions on Indexing &amp; B+ Trees (DBMS, 1997–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Indexing & B+ Trees — GATE CSE previous year questions", "about": "Indexing & B+ Trees", "educationalLevel": "GATE CSE", "numberOfQuestions": 27, "url": "https://www.learnvisually.fun/practice/dbms/indexing-bplus-trees.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "DBMS", "item": "https://www.learnvisually.fun/practice/dbms/"}, {"@type": "ListItem", "position": 3, "name": "Indexing & B+ Trees", "item": "https://www.learnvisually.fun/practice/dbms/indexing-bplus-trees.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="dbms" data-lvt-t="indexing-bplus-trees" data-lvt-title="Indexing &amp; B+ Trees">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">DBMS</a> › <span aria-current="page">Indexing &amp; B+ Trees</span></nav>
+<h1>Indexing &amp; B+ Trees — GATE previous year questions</h1>
+<p class="lvt-lede">All 27 GATE CSE questions on <b>Indexing &amp; B+ Trees</b> from 1997–2026 (12 one-mark, 9 two-mark, 6 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-learn">New to this topic? <a href="../../cs/dbms/indexing-bplus-trees.html">Learn Indexing &amp; B+ Trees visually</a> first.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-3" data-set="3">Set 3<span class="lvt-setn">7 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gatecs-1999-4255" data-id="gatecs-1999-4255" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 1999</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Which statement is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1999-4255" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">B-trees are for storing data on disk and B+ trees for main memory</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-4255" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Range queries are faster on B+ trees</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-4255" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">B-trees are for primary indexes and B+ trees for secondary indexes</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-4255" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">The height of a B+ tree does not depend on the number of records</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Both B-trees and B+ trees are designed for disk, and either can serve primary or secondary indexes.</li><li>In a B+ tree all keys are in the leaves, which are linked in order, so a range query finds the first key and walks along the leaves — faster than a B-tree.</li><li>Tree height grows (logarithmically) with the number of records.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2010-4858" data-id="gatecs-2010-4858" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2010</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">In a B<sup>+</sup> tree a node holds at most 5 keys. What is the minimum number of keys in any non-root node?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2010-4858" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2010-4858" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2010-4858" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2010-4858" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">4</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>At most 5 keys → at most 6 pointers (order 6). Non-root nodes must be at least half full: ⌈6/2⌉ = 3 pointers → <b>2</b> keys.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1997-5252" data-id="gatecs-1997-5252" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 1997</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">A B<sup>+</sup> tree of order d: internal nodes have d to 2d keys (M keys → M + 1 children); the root has 1 to 2d keys; all leaves at the same depth h. Find (a) the number of keys in internal nodes of a tree with l leaves, (b) the maximum number of internal nodes in an order-4 tree with 52 leaves, (c) the minimum number of leaves for order d and height h.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1997-5252" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(a) l + 1, (b) 8, (c) 2(d + 1)^(h−1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-5252" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(a) l − 1, (b) 13, (c) 2(d + 1)^(h−1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-5252" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(a) l − 1, (b) 17, (c) 2(d − 1)^(h−1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-5252" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(a) l − 1, (b) 9, (c) 2(d − 1)^(h+1)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>(a) Each internal key separates two subtrees; l leaves need l − 1 separators in total.</li><li>(b) Most internal nodes = each as small as allowed (5 children): ⌊52/5⌋ = 10 nodes above the leaves, ⌊10/5⌋ = 2 above them, then a root with 2 children → 13.</li><li>(c) Fewest leaves: root with 2 children, every other internal node with d + 1 → 2(d + 1)^(h−1).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2007-4244" data-id="gatecs-2007-4244" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">The order of a B<sup>+</sup> tree leaf is the maximum number of (value, record pointer) pairs it holds. Block 1 KB, record pointer 7 bytes, value 9 bytes, block pointer 6 bytes. What is the leaf order?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-4244" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">63</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-4244" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">64</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-4244" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">67</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-4244" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">68</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>A leaf holds n pairs plus one pointer to the next leaf: 16n + 6 ≤ 1024 → n = ⌊1018/16⌋ = <b>63</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s2-4254" data-id="gatecs-2016-s2-4254" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2016 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">B<sup>+</sup> trees are called balanced because</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2016-s2-4254" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">every root-to-leaf path has the same length</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-4254" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">root-to-leaf path lengths differ by at most 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-4254" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">sibling internal nodes' child counts differ by at most 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-4254" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">leaf record counts differ by at most 1</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>All leaves are at the same depth, so <b>every root-to-leaf path is equally long</b> — any search costs the same number of node reads.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s2-5271" data-id="gatecs-2021-s2-5271" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [698, 698]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2021 Set 2</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">A file of 1,50,000 student records sits on a disk with 4096-byte blocks, sorted on RollNo. An index on the candidate key ANum (12 bytes) stores (ANum, 7-byte record pointer) for every record; no entry spans blocks. How many blocks does the index file need? (numerical)</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 6" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 698</p><ol><li>Entry = 12 + 7 = 19 bytes → ⌊4096/19⌋ = 215 entries per block.</li><li>The file is sorted on RollNo, not ANum, so the index is dense: 1,50,000 entries → ⌈150000/215⌉ = <b>698</b> blocks.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2019-9225" data-id="gatecs-2019-9225" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2019</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which statement about a B<sup>+</sup> tree index on a relational table is NOT correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2019-9225" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">It is height-balanced</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9225" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Non-leaf nodes have pointers to data records</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9225" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Keys in each node are kept sorted</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9225" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Each leaf has a pointer to the next leaf</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>In a B<sup>+</sup> tree only the <b>leaves</b> point to records; internal nodes hold keys and child pointers to guide the search. (Record pointers in internal nodes is a B-tree feature.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-7290" data-id="gatecs-2008-7290" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A file has 16384 records of 32 bytes, ordered on a non-key field, unspanned, in 1024-byte blocks; block pointers are 10 bytes. A secondary index on the 6-byte key field is stored as a multi-level index. How many blocks are in the first and second index levels?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-7290" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">8 and 0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-7290" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">128 and 6</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-7290" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">256 and 4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-7290" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">512 and 5</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>A secondary index is dense: 16384 entries of 6 + 10 = 16 bytes → 64 per block → 16384/64 = <b>256</b> first-level blocks.</li><li>Second level: one entry per first-level block → 256 entries → 256/64 = <b>4</b> blocks.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-8ef26996" data-id="gatecs-2025-8ef26996" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [33, 33]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2025 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">In a B⁺-tree each node holds at most four keys. A root-to-leaf path is A = (49, 77, 83, –), B = (7, 19, 33, 44), C = (20*, 22*, 25*, 26*) (* = data entries in a leaf). A pointer between keys k₁ and k₂ leads to keys in [k₁, k₂), and when a leaf is created its smallest key is copied up into the parent. A record with key 23 is inserted. What is the smallest key in the parent of the leaf that contains 25*?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 9" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 33</p><ol><li>23 belongs in leaf C, which is full: 20, 22, 23, 25, 26 split into (20, 22, 23) and (25, 26); 25 is copied up into B.</li><li>B = (7, 19, 25, 33, 44) now overflows and splits; the middle key 25 moves up to A, leaving (7, 19) and (33, 44).</li><li>The leaf (25, 26) covers [25, 33), so it hangs from the node (33, 44): smallest key 33. (Splitting the leaf as (20, 22) | (23, 25, 26) also gives 33.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2013-157635" data-id="gatecs-2013-157635" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 2013</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">An index is clustered if</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2013-157635" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">it is on fields that form a candidate key</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-157635" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">it is on fields that include the primary key</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-157635" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">the data records are stored in the same order as the index entries</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-157635" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">the data records are not stored in the order of the index entries</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Clustered = the file's physical order follows the index order. Whether the field is a key is a separate matter.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–20</span></h2>
+<article class="lvt-q" id="q-gatecs-2000-7589" data-id="gatecs-2000-7589" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">B<sup>+</sup> trees are preferred to binary trees in databases because</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2000-7589" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">disks hold more than memory</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-7589" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">disk access is much slower than memory access</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-7589" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">disk transfer rates are lower than memory transfer rates</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-7589" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">disks are more reliable than memory</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Every node visited may cost a disk access, which is far slower than memory. A wide B<sup>+</sup> tree needs very few node visits per search.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s2-8615" data-id="gatecs-2017-s2-8615" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [52, 52]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A B<sup>+</sup> tree has 8-byte search keys, 512-byte blocks and 2-byte block pointers. What is the maximum order (children per internal node)? (numerical)</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 12" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 52</p><ol><li>p pointers and p − 1 keys must fit: 2p + 8(p − 1) ≤ 512 → 10p ≤ 520 → p = <b>52</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s1-5249" data-id="gatecs-2015-s1-5249" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE CS 2015 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A file is organized so that its records are stored in the same order as (or close to) the entries of some index. That index is called</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s1-5249" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Dense</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-5249" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Sparse</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-5249" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Clustered</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-5249" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Unclustered</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Record order following index order is the definition of a <b>clustered</b> index.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-5269" data-id="gatecs-2008-5269" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A clustering index is defined on fields that are</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-5269" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">non-key and ordering</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-5269" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">non-key and non-ordering</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-5269" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">key and ordering</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-5269" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">key and non-ordering</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>The file is physically ordered on the field (ordering), and the field isn't unique (non-key) — one index entry per distinct value points to the first block holding it.</li><li>An ordering <i>key</i> field gets a <b>primary</b> index instead.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-7773" data-id="gateit-2004-7773" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A <b>B-tree</b> of order p (max tree pointers per node) indexes key K. K is 10 bytes, block 512 bytes, data pointer 8 bytes, block pointer 5 bytes. What is the largest p for which a node fits in one block?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-7773" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">20</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-7773" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">22</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-7773" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">23</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-7773" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">32</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>A B-tree node stores p block pointers and p − 1 (key, data pointer) pairs: 5p + 18(p − 1) ≤ 512 → 23p ≤ 530 → p = <b>23</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2002-4246" data-id="gatecs-2002-4246" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">A B<sup>+</sup> tree index is built on STUDENT.Name; names are 8 bytes, blocks 512 bytes, index pointers 4 bytes. What is the best degree (pointers per node)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2002-4246" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">16</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-4246" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">42</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-4246" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">43</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-4246" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">44</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>n pointers + (n − 1) keys: 4n + 8(n − 1) ≤ 512 → 12n ≤ 520 → n = <b>43</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2020-4131" data-id="gatecs-2020-4131" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [4, 4]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A B<sup>+</sup> tree index on a disk with 4 KB blocks; search key 12 bytes, every pointer 8 bytes. One million records, one record per block; nothing is cached. What is the minimum number of disk accesses to retrieve a record? (numerical)</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 17" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 4</p><ol><li>Internal fan-out p: 8p + 12(p − 1) ≤ 4096 → p = 205. Leaf: 204 (key, pointer) pairs + next-leaf pointer.</li><li>Leaves: ⌈10⁶/204⌉ = 4902; next level ⌈4902/205⌉ = 24; then 1 root → 3 index levels.</li><li>3 index blocks + 1 data block = <b>4</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s2-4247" data-id="gatecs-2015-s2-4247" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE CS 2015 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A B<sup>+</sup> tree of order 1: root [9]; its children [5] and [13 | 17]; leaves, left to right and linked: [1 3] [5 7] [9 11] [13 15] [17]. What is the minimum number of nodes (root included) fetched to answer "all records with 7 ≤ key &lt; 15"?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s2-4247" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s2-4247" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">5</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s2-4247" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">6</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s2-4247" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">7</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Search for 7: root [9] → [5] → leaf [5 7] — 3 nodes.</li><li>Follow leaf links: [9 11] (4th), [13 15] (5th) — 15 is not &lt; 15, so stop.</li><li>Total <b>5</b>. (The lab's range query on this tree gives the same count.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s2-14001" data-id="gatecs-2024-s2-14001" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 1]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE CS 2024 Set 2</span><span class="lvt-tag">MSQ · 1 mark</span></header>
+<div class="lvt-qtext">Which file organizations are I/O efficient for a full <b>scan</b> of the file? (more than one may be correct)</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2024-s2-14001" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Sorted file</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s2-14001" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Heap file</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s2-14001" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Unclustered tree index</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s2-14001" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Unclustered hash index</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (B)</p><ol><li>A scan reads every record. Sorted and heap files store records packed in blocks, so a scan reads each block once.</li><li>Going through an unclustered index visits records in index order, which jumps between data blocks — up to one I/O per record. Answer: sorted and heap.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-7433" data-id="gatecs-2005-7433" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">What is a key reason for preferring B<sup>+</sup> trees over binary search trees for indexing database relations?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-7433" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Relations have many records</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7433" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Relations are sorted on the primary key</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7433" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">B<sup>+</sup> trees need less memory</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7433" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Data moves between disk and memory in blocks</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>A disk read always brings a whole block. A B<sup>+</sup> node fills a block with hundreds of keys, so the tree is only a few levels deep — few block reads per search.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-3" data-set="3" aria-labelledby="set-3-h">
+<h2 id="set-3-h">Set 3 <span class="lvp-muted">· questions 21–27</span></h2>
+<article class="lvt-q" id="q-gatecs-2004-4251" data-id="gatecs-2004-4251" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q21</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">The order of a B<sup>+</sup> tree internal node is its maximum number of children. Child pointer 6 bytes, search key 14 bytes, block 512 bytes. What is the order?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-4251" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">24</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-4251" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">25</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-4251" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">26</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-4251" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">27</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>6p + 14(p − 1) ≤ 512 → 20p ≤ 526 → p = <b>26</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1998-5251" data-id="gatecs-1998-5251" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q22</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">A database file has 5 records, in this order:<table><tr><td><b>Name</b></td><td><b>Age</b></td><td><b>Occupation</b></td><td><b>Category</b></td></tr><tr><td>Rama</td><td>27</td><td>CON</td><td>A</td></tr><tr><td>Abdul</td><td>22</td><td>ENG</td><td>A</td></tr><tr><td>Jeniffer</td><td>28</td><td>DOC</td><td>B</td></tr><tr><td>Maya</td><td>32</td><td>SER</td><td>D</td></tr><tr><td>Dev</td><td>24</td><td>MUS</td><td>C</td></tr></table>An index file for it contains the record numbers 1, 3, 2, 5, 4 (in that order). On which field is the index built?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1998-5251" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Age</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-5251" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Name</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-5251" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Occupation</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-5251" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Category</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>The index lists records in sorted order of the key field.</li><li>Occupation sorted: CON (1), DOC (3), ENG (2), MUS (5), SER (4) → 1, 3, 2, 5, 4 ✓.</li><li>Age gives 2, 5, 1, 3, 4; Name gives 2, 5, 3, 4, 1; Category has ties.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s1-13852" data-id="gatecs-2024-s1-13852" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q23</span><span class="lvt-tag">GATE CS 2024 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">In a B<sup>+</sup> tree, the rule that every node must be at least half full is relaxed for</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2024-s1-13852" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">all leaf nodes</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13852" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">only the root node</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13852" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">all internal nodes</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13852" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">only the leftmost leaf</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Only the <b>root</b> may hold fewer: a root that is a leaf can have a single key, and an internal root needs just 2 children.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2006-7855" data-id="gateit-2006-7855" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q24</span><span class="lvt-tag">GATE IT 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Search key 9 bytes, block 512 bytes, record pointer 7 bytes, block pointer 6 bytes. What is the largest possible order of a non-leaf B<sup>+</sup> tree node?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2006-7855" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">23</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7855" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">24</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7855" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">34</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7855" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">44</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Non-leaf nodes hold only block pointers and keys: 6p + 9(p − 1) ≤ 512 → 15p ≤ 521 → p = <b>34</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s3-4248" data-id="gatecs-2015-s3-4248" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q25</span><span class="lvt-tag">GATE CS 2015 Set 3</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A B<sup>+</sup> tree has 12-byte keys, 1024-byte blocks, 10-byte record pointers and 8-byte block pointers. What is the maximum number of keys in a non-leaf node?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s3-4248" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">49</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-4248" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">50</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-4248" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">51</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-4248" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">52</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>A non-leaf node with k keys has k + 1 block pointers: 12k + 8(k + 1) ≤ 1024 → 20k ≤ 1016 → k = <b>50</b>. (Record pointers live only in leaves.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s2-215471" data-id="gatecs-2026-s2-215471" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q26</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">An index is <i>dense</i> if it has an entry for every search-key value in the file, otherwise <i>sparse</i>.<br>S1: A hash index must be dense.<br>S2: A B<sup>+</sup> tree index can be sparse.<br>Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2026-s2-215471" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Both S1 and S2 are true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215471" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Both are false</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215471" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">S1 true, S2 false</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215471" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">S1 false, S2 true</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>A hash index finds a key by hashing it; a key with no entry can't be located by "nearest smaller entry", so every search-key value needs an entry — dense.</li><li>A B<sup>+</sup> tree built on a file that is sorted on the key can keep one entry per block (the block's first key) — sparse is possible. Both true.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2023-12073" data-id="gatecs-2023-12073" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [6, 6]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q27</span><span class="lvt-tag">GATE CS 2023</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">An ordered file has 25,000 fixed-length records of 100 bytes; the primary key is 15 bytes. Records don't span blocks. A primary index (one entry = block-anchor key + 5-byte block pointer per data block) is also stored as an ordered, block-aligned file. Block size 1024 bytes. Binary search over b index blocks takes ⌈log₂ b⌉ block accesses. In the worst case, how many block accesses are needed to find the data block that may hold a given key? (numerical)</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 27" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 6</p><ol><li>Data: ⌊1024/100⌋ = 10 records per block → 2500 data blocks → 2500 index entries.</li><li>Index entry = 15 + 5 = 20 bytes → ⌊1024/20⌋ = 51 per block → ⌈2500/51⌉ = 50 index blocks.</li><li>Binary search: ⌈log₂ 50⌉ = <b>6</b> block accesses identify the data block.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 3</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More DBMS topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

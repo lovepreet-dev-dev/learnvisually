@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shortest Paths: Dijkstra &amp; Bellman–Ford GATE PYQs (14 questions, 1996–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 14 GATE CSE previous year questions on Shortest Paths: Dijkstra &amp; Bellman–Ford (Algorithms, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/algo/shortest-paths-dijkstra.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Shortest Paths: Dijkstra &amp; Bellman–Ford GATE PYQs (14 questions, 1996–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 14 GATE CSE previous year questions on Shortest Paths: Dijkstra &amp; Bellman–Ford (Algorithms, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/algo/shortest-paths-dijkstra.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shortest Paths: Dijkstra &amp; Bellman–Ford GATE PYQs (14 questions, 1996–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 14 GATE CSE previous year questions on Shortest Paths: Dijkstra &amp; Bellman–Ford (Algorithms, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Shortest Paths: Dijkstra & Bellman–Ford — GATE CSE previous year questions", "about": "Shortest Paths: Dijkstra & Bellman–Ford", "educationalLevel": "GATE CSE", "numberOfQuestions": 14, "url": "https://www.learnvisually.fun/practice/algo/shortest-paths-dijkstra.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Algorithms", "item": "https://www.learnvisually.fun/practice/algo/"}, {"@type": "ListItem", "position": 3, "name": "Shortest Paths: Dijkstra & Bellman–Ford", "item": "https://www.learnvisually.fun/practice/algo/shortest-paths-dijkstra.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="algo" data-lvt-t="shortest-paths-dijkstra" data-lvt-title="Shortest Paths: Dijkstra &amp; Bellman–Ford">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Algorithms</a> › <span aria-current="page">Shortest Paths: Dijkstra &amp; Bellman–Ford</span></nav>
+<h1>Shortest Paths: Dijkstra &amp; Bellman–Ford — GATE previous year questions</h1>
+<p class="lvt-lede">All 14 GATE CSE questions on <b>Shortest Paths: Dijkstra &amp; Bellman–Ford</b> from 1996–2026 (4 one-mark, 8 two-mark, 2 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-learn">New to this topic? <a href="../../cs/algo/shortest-paths-dijkstra.html">Learn Shortest Paths: Dijkstra &amp; Bellman–Ford visually</a> first.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">14 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–14</span></h2>
+<article class="lvt-q" id="q-gatecs-2026-s1-215834" data-id="gatecs-2026-s1-215834" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2026 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">G is undirected with integer edge weights; s is a vertex. d<sub>k</sub>(u) is the weight of a lightest s → u path with <b>at most k edges</b> (∞ if none). S1: for every k ≥ 0 and u, d<sub>k+1</sub>(u) ≤ d<sub>k</sub>(u). S2: for every edge (u, v) on a shortest s → v path and every k ≥ 0, d<sub>k</sub>(u) ≤ d<sub>k</sub>(v). Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2026-s1-215834" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Only S1 is true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-215834" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Only S2 is true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-215834" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Both are true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-215834" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Neither is true</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>S1: allowing one more edge only adds candidate paths, so the minimum can't go up — true (this is exactly Bellman–Ford's round-by-round improvement).</li><li>S2 fails: let s–v weigh 10 directly, and the shortest path to v be s–a–b–u–v with weights 1 each (total 4). With k = 1: d<sub>1</sub>(u) = ∞ (u needs 3 edges) but d<sub>1</sub>(v) = 10.</li><li><b>Only S1.</b></li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s1-4602" data-id="gatecs-2016-s1-4602" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [12, 12]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2016 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">An undirected graph on vertices 0, 1, 2, 3 has edge weights given by the matrix below (W<sub>ij</sub> = weight of edge {i, j}). What is the largest integer x for which the edge of weight x lies on at least one shortest path between some pair of vertices? (Numerical answer.)<pre>      0  1  2  3
+  0 [ 0  2  8  5 ]
+  1 [ 2  0  5  8 ]
+  2 [ 8  5  0  x ]
+  3 [ 5  8  x  0 ]</pre></div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 2" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 12</p><ol><li>The x-edge joins 2 and 3. Without it, the best 2–3 route is 2 → 1 → 0 → 3 = 5 + 2 + 5 = 12 (2–0–3 and 2–1–3 cost 13).</li><li>For any other pair, using the x-edge costs at least as much as going around it, so the edge is useful only while x ≤ 12.</li><li>At x = 12 it ties and is still on <i>a</i> shortest path; at 13 it is on none. Answer <b>12</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-7377" data-id="gatecs-2006-7377" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">To make Dijkstra's shortest-path algorithm run in linear time on <b>unweighted</b> graphs, which data structure should replace the priority queue?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-7377" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Queue</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-7377" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Stack</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-7377" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Heap</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-7377" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">B-tree</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>With all weights 1, vertices are discovered in non-decreasing order of distance, so a plain FIFO <b>queue</b> already gives the minimum — Dijkstra becomes BFS, O(V + E).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s2-215836" data-id="gatecs-2026-s2-215836" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">G is a weighted <b>DAG</b> with n vertices and m edges, and s a source. What is the worst-case time of the fastest algorithm for the shortest-path lengths from s to every reachable vertex?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2026-s2-215836" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(m + n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215836" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Θ(m + n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215836" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(nm)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215836" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(n<sup>3</sup>)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Topologically sort (Θ(m + n)), then relax each vertex's outgoing edges in that order — every edge once, and negative weights are fine because there are no cycles.</li><li>Total <b>Θ(m + n)</b>; no priority queue needed.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1996-3433" data-id="gatecs-1996-3433" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [84, 84]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 1996</span><span class="lvt-tag">NAT · marks not on record</span></header>
+<div class="lvt-qtext">Dijkstra's algorithm is run from A on this directed graph. What is the cost of the shortest path from A to E? (Part c of a 3-part question.)<br><span class="pyq-edges">Edges: A→B 6, A→C 90, A→F 70, B→D 41, C→B 12, C→F 10, D→C 12, E→A 2, E→B 22, E→C 60, E→D 50, F→E 15</span></div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 5" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 84</p><ol><li>Dijkstra finalises A (0), B (6), D (6 + 41 = 47), C (47 + 12 = 59, better than 90), F (59 + 10 = 69, better than 70), E (69 + 15 = 84).</li><li>So the vertices are finalised in the order A, B, D, C, F, E (part a), the path is A → B → D → C → F → E (part b), and its cost is <b>84</b> (part c).</li><li>(The figure's weights were written with a slashed zero, e.g. 9∅ = 90.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2013-4681" data-id="gatecs-2013-4681" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2013</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">What is the time complexity of the Bellman–Ford single-source algorithm on a complete graph with n vertices?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2013-4681" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(n<sup>2</sup>)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4681" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Θ(n<sup>2</sup> log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4681" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(n<sup>3</sup>)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4681" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(n<sup>3</sup> log n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Bellman–Ford does |V| − 1 rounds, each relaxing all |E| edges: Θ(V·E).</li><li>A complete graph has E = Θ(n²), so Θ(n · n²) = <b>Θ(n³)</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2003-4598" data-id="gatecs-2003-4598" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2003</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">G = (V, E) is undirected and G<sub>1</sub> = (V<sub>1</sub>, E<sub>1</sub>) is a subgraph. Every edge of E<sub>1</sub> gets weight 0 and every other edge weight 1. A single-source shortest-path algorithm is run from some vertex v<sub>1</sub> ∈ V<sub>1</sub>. What can always be inferred from the computed costs?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2003-4598" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">The number of edges on the shortest paths from v<sub>1</sub> to all vertices</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-4598" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Whether G<sub>1</sub> is connected</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-4598" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Whether V<sub>1</sub> forms a clique in G</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-4598" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Whether G<sub>1</sub> is a tree</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>A vertex x of V<sub>1</sub> has cost 0 exactly when it can be reached using only weight-0 edges, i.e. edges of G<sub>1</sub>.</li><li>So G<sub>1</sub> is connected ⇔ every vertex of V<sub>1</sub> has cost 0 — <b>B</b>.</li><li>Costs say nothing about edge counts (0-weight edges are free), cliques or cycles inside G<sub>1</sub>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2009-4596" data-id="gatecs-2009-4596" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2009</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Which statements about the Bellman–Ford algorithm are correct? P: it always finds a negative-weight cycle if one exists. Q: it finds whether any negative-weight cycle is reachable from the source.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2009-4596" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">P only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4596" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Q only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4596" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Both P and Q</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4596" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Neither</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Bellman–Ford relaxes paths starting at the source; after |V| − 1 rounds, an edge that can still be relaxed proves a negative cycle <b>reachable from the source</b> (Q true).</li><li>A negative cycle in a part of the graph the source can't reach is never touched (P false).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-4597" data-id="gatecs-2005-4597" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">G is undirected with positive edge weights. With a binary heap, Dijkstra's single-source algorithm runs in:</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-4597" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">O(|V|<sup>2</sup>)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-4597" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">O(|E| + |V| log |V|)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-4597" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">O(|V| log |V|)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-4597" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">O((|E| + |V|) log |V|)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>|V| extract-min operations and up to |E| decrease-key operations, each O(log |V|) on a binary heap.</li><li>Total <b>O((|E| + |V|) log |V|)</b>. (O(|E| + |V| log |V|) needs a Fibonacci heap; O(|V|²) is the array version.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2020-4608" data-id="gatecs-2020-4608" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">G = (V, E) is directed with real weights w. For a function f: V → ℝ define w′(u, v) = w(u, v) + f(u) − f(v). Complete the sentence so it is true: "The shortest paths in G under w are shortest paths under w′ too, ____."</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2020-4608" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">for every f: V → ℝ</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-4608" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">if and only if f(u) is positive for every u</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-4608" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">if and only if f(u) is negative for every u</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-4608" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">if and only if f(u) is the distance from s to u after adding a new vertex s with 0-weight edges to every vertex</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Along a path v<sub>0</sub> → … → v<sub>k</sub>, the f terms telescope: w′(path) = w(path) + f(v<sub>0</sub>) − f(v<sub>k</sub>).</li><li>Every path between the same two endpoints shifts by the same amount, so the ranking of paths — and the shortest ones — never changes, <b>for every f</b>.</li><li>Option D is Johnson's choice of f (it also makes all w′ ≥ 0), but it is not the 'only if' condition.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2020-7181" data-id="gatecs-2020-7181" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Several routes lead from node 1 to node 2. Edge costs (₹) are shown; a, b, c, d, e, f are toll booths — the toll is ₹200 at a and e and ₹100 at the others. Which route is cheapest?<br><span class="pyq-edges">Edges: 1→a 200, 1→b 300, 1→f 100, a→c 100, a→2 200, c→2 100, b→2 200, b→d 0, d→e 100, f→b 0, f→e 100, e→2 200</span></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2020-7181" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1 – a – c – 2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-7181" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1 – f – b – 2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-7181" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1 – b – 2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-7181" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1 – f – e – 2</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Add each booth's toll to the cost of the edge entering it (a node cost becomes an edge cost — a standard trick before running Dijkstra).</li><li>1–a–c–2: 200 + 100 + 100 + tolls 200 + 100 = 700. 1–f–b–2: 100 + 0 + 200 + tolls 100 + 100 = <b>500</b>. 1–b–2: 300 + 200 + 100 = 600. 1–f–e–2: 100 + 100 + 200 + 100 + 200 = 700.</li><li>Checking every route (also 1–a–2 = 600 and 1–f–b–d–e–2 = 900), the cheapest is <b>1 – f – b – 2</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-2913" data-id="gatecs-2012-2913" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Dijkstra's algorithm runs from S; a vertex's path is updated only when a <b>strictly</b> shorter path is found. Several shortest S–T paths exist. Which one is reported?<br><span class="pyq-edges">Edges: S→A 4, S→B 3, S→D 7, B→S 3, B→D 4, A→C 1, C→D 3, C→E 1, C→G 2, D→E 1, D→F 5, D→T 3, E→T 4, G→E 2, G→T 3, T→F 5</span></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-2913" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">S D T</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2913" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">S B D T</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2913" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">S A C D T</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2913" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">S A C E T</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Finalised: S 0, B 3, A 4, C 5 (via A), E 6 (via C). D gets 7 straight from S; B→D (3 + 4) and C→D (5 + 3) are not strictly better.</li><li>When E (6) is finalised it sets T = 6 + 4 = 10. Later D (7 + 3) and G (7 + 3) also give 10 — not strictly shorter, so T keeps parent E.</li><li>Reported path: <b>S A C E T</b> (cost 10; same result for every tie order).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2007-4604" data-id="gateit-2007-4604" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE IT 2007</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">An undirected graph has positive edge weights, and uv is one of its edges. The shortest path from source s to u weighs 53 and to v weighs 65. Which is always true?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2007-4604" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">weight(u, v) &lt; 12</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-4604" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">weight(u, v) ≤ 12</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-4604" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">weight(u, v) &gt; 12</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-4604" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">weight(u, v) ≥ 12</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Going to u and then across the edge is one way to reach v, so d(v) ≤ d(u) + w(u, v): 65 ≤ 53 + w.</li><li>Hence <b>w(u, v) ≥ 12</b> (equality when the edge lies on a shortest path to v).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2004-7468" data-id="gatecs-2004-7468" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Dijkstra's algorithm runs from P on this directed graph. In which order are vertices finalised?<br><span class="pyq-edges">Edges: P→Q 1, P→S 6, P→T 7, Q→R 1, Q→S 4, R→S 2, R→U 1, S→T 3, S→U 2, T→U 2</span></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-7468" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">P, Q, R, S, T, U</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7468" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">P, Q, R, U, S, T</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7468" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">P, Q, R, U, T, S</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7468" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">P, Q, T, R, U, S</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>P = 0 → Q = 1 → R = 2 (via Q).</li><li>From R: U = 3, S = min(6, 1 + 4, 2 + 2) = 4. U (3) is smaller, so U comes next, then S (4).</li><li>T = min(7, 4 + 3) = 7 last. Order <b>P, Q, R, U, S, T</b>.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Algorithms topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

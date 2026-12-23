@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bottom-up (LR) parsing, conflicts &amp; yacc GATE PYQs (27 questions, 1998–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 27 GATE CSE previous year questions on Bottom-up (LR) parsing, conflicts &amp; yacc (Compiler Design, 1998–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/cd/parsing-bottom-up.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Bottom-up (LR) parsing, conflicts &amp; yacc GATE PYQs (27 questions, 1998–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 27 GATE CSE previous year questions on Bottom-up (LR) parsing, conflicts &amp; yacc (Compiler Design, 1998–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/cd/parsing-bottom-up.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bottom-up (LR) parsing, conflicts &amp; yacc GATE PYQs (27 questions, 1998–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 27 GATE CSE previous year questions on Bottom-up (LR) parsing, conflicts &amp; yacc (Compiler Design, 1998–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Bottom-up (LR) parsing, conflicts & yacc — GATE CSE previous year questions", "about": "Bottom-up (LR) parsing, conflicts & yacc", "educationalLevel": "GATE CSE", "numberOfQuestions": 27, "url": "https://www.learnvisually.fun/practice/cd/parsing-bottom-up.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Compiler Design", "item": "https://www.learnvisually.fun/practice/cd/"}, {"@type": "ListItem", "position": 3, "name": "Bottom-up (LR) parsing, conflicts & yacc", "item": "https://www.learnvisually.fun/practice/cd/parsing-bottom-up.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="cd" data-lvt-t="parsing-bottom-up" data-lvt-title="Bottom-up (LR) parsing, conflicts &amp; yacc">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Compiler Design</a> › <span aria-current="page">Bottom-up (LR) parsing, conflicts &amp; yacc</span></nav>
+<h1>Bottom-up (LR) parsing, conflicts &amp; yacc — GATE previous year questions</h1>
+<p class="lvt-lede">All 27 GATE CSE questions on <b>Bottom-up (LR) parsing, conflicts &amp; yacc</b> from 1998–2026 (13 one-mark, 10 two-mark, 4 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-3" data-set="3">Set 3<span class="lvt-setn">7 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gatecs-2006-6101" data-id="gatecs-2006-6101" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Grammar<pre>S → S * E
+S → E
+E → F + E
+E → F
+F → id</pre>LR(0) items: (i) S → S * .E   (ii) E → F . + E   (iii) E → F + .E<br>Which two of them are in the same canonical item set?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-6101" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(i) and (ii)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6101" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(ii) and (iii)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6101" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(i) and (iii)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6101" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">None of these</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>(i) is a kernel item of goto(·, *), (ii) of goto(·, F), (iii) of goto(·, +) — three different states, and none of them is added by closure of the others (closure adds only items with the dot at the start).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s3-6126" data-id="gatecs-2015-s3-6126" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2015 Set 3</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Among SLR, canonical LR and LALR, which pair names the easiest method to implement and the most powerful method, in that order?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s3-6126" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">SLR, LALR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6126" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Canonical LR, LALR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6126" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">SLR, canonical LR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6126" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">LALR, canonical LR</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>SLR uses the small LR(0) automaton plus FOLLOW sets — the simplest. Canonical LR(1) accepts the most grammars.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s3-6127" data-id="gatecs-2015-s3-6127" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2015 Set 3</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Grammar G: S → F | H, F → p | c, H → d | c (S, F, H non-terminals). S1: an LL(1) parser can parse every string of G. S2: an LR(1) parser can parse every string of G. Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s3-6127" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Only S1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6127" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Only S2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6127" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Both</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6127" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Neither</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>The string c has two parse trees (S → F → c and S → H → c): G is ambiguous.</li><li>No ambiguous grammar is LL(1) or LR(1).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1999-6130" data-id="gatecs-1999-6130" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 1999</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Which is the most powerful of these parsing methods?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1999-6130" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">LL(1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-6130" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Canonical LR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-6130" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">SLR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-6130" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">LALR</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Power: LR(0) < SLR(1) < LALR(1) < canonical LR(1); LL(1) is weaker than LR(1).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s2-8588" data-id="gatecs-2017-s2-8588" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which statements are correct?<br>I. Canonical LR is more powerful than SLR.<br>II. SLR is more powerful than LALR.<br>III. SLR is more powerful than canonical LR.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2017-s2-8588" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">I only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8588" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">II only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8588" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">III only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8588" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">II and III only</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>CLR > LALR > SLR > LR(0), so only I holds.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2003-6114" data-id="gatecs-2003-6114" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2003</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">The SLR parser for G has n1 states and the LALR parser for G has n2 states. Then</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2003-6114" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">n1 is necessarily less than n2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6114" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">n1 is necessarily equal to n2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6114" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">n1 is necessarily greater than n2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6114" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">none of these</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>LALR merges LR(1) states with equal cores, which gives exactly the LR(0) collection that SLR uses → n1 = n2 always.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s2-6166" data-id="gatecs-2021-s2-6166" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [8, 8]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2021 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Augmented grammar with terminals {#, @, &lt;, &gt;, a, b, c}:<pre>S' → S
+S  → S # c S | S S | S @ | < S > | a | b | c</pre>I<sub>0</sub> = CLOSURE({S' → .S}). How many items are in GOTO(GOTO(I<sub>0</sub>, &lt;), &lt;)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 7" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 8</p><ol><li>GOTO(I<sub>0</sub>, &lt;) has kernel S → &lt; . S &gt;; GOTO of that on &lt; has the same kernel again.</li><li>Closure adds all 7 S-productions with the dot at the start → 1 + 7 = 8 items.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2019-9252" data-id="gatecs-2019-9252" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [5, 5]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2019</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Augmented grammar<pre>S' → S
+S  → < L > | id
+L  → L , S | S</pre>I<sub>0</sub> = CLOSURE({S' → .S}). How many items are in GOTO(I<sub>0</sub>, &lt;)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 8" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 5</p><ol><li>Kernel: S → &lt; . L &gt;. Closure adds L → .L , S, L → .S, S → .&lt; L &gt;, S → .id.</li><li>5 items.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2004-6111" data-id="gatecs-2004-6111" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which rules violate the requirements of an operator grammar? (P, Q, R non-terminals; r, s, t terminals)<br>1. P → Q R  2. P → Q s R  3. P → ε  4. P → Q t R r</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-6111" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-6111" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1 and 3 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-6111" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2 and 3 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-6111" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">3 and 4 only</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>An operator grammar has no ε-productions and no two adjacent non-terminals.</li><li>Rule 1 has Q R side by side, rule 3 is ε. Rules 2 and 4 are fine.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s1-6102" data-id="gatecs-2014-s1-6102" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 2014 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A canonical item set contains S → L . &gt; R and Q → R . . On input symbol &lt; the set has</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s1-6102" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">a shift-reduce and a reduce-reduce conflict</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-6102" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">a shift-reduce conflict but no reduce-reduce conflict</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-6102" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">a reduce-reduce conflict but no shift-reduce conflict</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-6102" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">neither conflict</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>The only shift is on &gt; and there is only one reduce item, so on &lt; there is at most one action — no conflict.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–20</span></h2>
+<article class="lvt-q" id="q-gatecs-1998-6131" data-id="gatecs-1998-6131" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Which statement is true?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1998-6131" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">SLR is more powerful than LALR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-6131" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">LALR is more powerful than canonical LR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-6131" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Canonical LR is more powerful than LALR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-6131" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">SLR, canonical LR and LALR have the same power</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Grammar classes: SLR(1) ⊂ LALR(1) ⊂ LR(1) (canonical).</li><li>So canonical LR is more powerful than LALR; the others reverse or flatten the order.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s2-215613" data-id="gatecs-2026-s2-215613" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Canonical LR(0) parsing of (terminals a, b, c; start S)<pre>S → A C B
+A → a A | ε
+C → c C | ε
+B → b B | b</pre>How many shift-reduce conflicts are there in the LR(0) ACTION table?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2026-s2-215613" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215613" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215613" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s2-215613" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">5</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>LR(0) puts a reduce in every column of a state with a complete item, so every state that has both A → . (or C → .) and a shift item clashes.</li><li>Building the automaton gives 5 such states: I<sub>0</sub> (A → . vs shift a), the state after A (C → . vs shift c), after a (A → . vs shift a), after c (C → . vs shift c), and after b (B → b. vs shift b) → 5.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s2-13981" data-id="gatecs-2024-s2-13981" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE CS 2024 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">SLR parser for the augmented grammar (terminals a, b, c, d, #, @):<pre>S' → S
+S  → S S | A a | b A c | B c | b B a
+A  → d #
+B  → @</pre>I<sub>0</sub> = CLOSURE({S' → .S}). How many items are in GOTO(I<sub>0</sub>, S)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2024-s2-13981" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">6</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13981" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">8</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13981" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">7</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13981" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">9</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Kernel: S' → S. and S → S . S.</li><li>Closure of S → S . S adds the 5 S-productions, then A → .d# and B → .@ → 2 + 5 + 2 = 9.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-6107" data-id="gatecs-2005-6107" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Grammar E → E + n | E × n | n. For the sentence n + n × n, which are the handles of the right-sentential forms in the reduction?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-6107" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">n, E + n and E + n × n</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6107" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">n, E + n and E + E × n</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6107" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">n, n + n and n + n × n</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6107" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">n, E + n and E × n</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>n + n × n → (handle n) E + n × n → (handle E + n) E × n → (handle E × n) E.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2013-4677" data-id="gatecs-2013-4677" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE CS 2013</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A grammar has no ε-productions and no unit productions (A → ε, A → B). At most how many reduce moves does a bottom-up parser make on a string of n tokens?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2013-4677" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">n/2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4677" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">n − 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4677" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2n − 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4677" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2ⁿ</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Each reduction shortens the sentential form by at least one symbol; going from n symbols down to the single start symbol takes at most n − 1 reductions.</li><li>The question counts A → a as a unit production too, so every reduction replaces at least two symbols by one (GATE key: n − 1).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-6108" data-id="gatecs-2005-6108" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">For the grammar S → ( S ) | a, let n1, n2, n3 be the numbers of states of the SLR(1), LR(1) and LALR(1) parsers. Which holds?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-6108" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">n1 < n2 < n3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6108" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">n1 = n3 < n2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6108" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">n1 = n2 = n3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6108" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">n1 ≥ n3 ≥ n2</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>SLR and LALR both have one state per LR(0) core: 6.</li><li>LR(1) splits states by lookahead (inside and outside brackets): 10. So n1 = n3 < n2.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-6109" data-id="gatecs-2005-6109" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">This grammar with value rules is given to yacc (an LALR(1) generator):<pre>E → number        E.val = number.val
+  | E '+' E       E(1).val = E(2).val + E(3).val
+  | E '×' E       E(1).val = E(2).val × E(3).val</pre>What does yacc do with it?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-6109" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Detects and removes the recursion</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6109" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Detects a reduce-reduce conflict and resolves it</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6109" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Detects a shift-reduce conflict and resolves it in favour of shift</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6109" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Detects a shift-reduce conflict and resolves it in favour of reduce</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>The grammar is ambiguous: after E + E with + or × next, the parser can shift or reduce → S-R conflicts.</li><li>yacc's default (without %left/%right) is to shift.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2022-10381" data-id="gatecs-2022-10381" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [5, 5]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE CS 2022</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">Augmented grammar with terminals {+, *, (, ), id}:<pre>S' → S
+S  → S + R | R
+R  → R * P | P
+P  → ( S ) | id</pre>I<sub>0</sub> is the set {S' → S., S → S. + R}. How many items does goto(closure(I<sub>0</sub>), +) contain?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 18" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 5</p><ol><li>Kernel S → S + . R; closure adds R → .R * P, R → .P, P → .( S ), P → .id → 5 items.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2013-4697" data-id="gatecs-2013-4697" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE CS 2013</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Two LR(1) item sets:<pre>X → c.X, c/d        X → c.X, $
+X → .cX, c/d        X → .cX, $
+X → .d,  c/d        X → .d,  $</pre>Which statements about merging them in the LALR parser are FALSE?<br>1. They cannot be merged since the lookaheads differ.<br>2. They can be merged but give an S-R conflict.<br>3. They can be merged but give an R-R conflict.<br>4. They cannot be merged since goto on c leads to two different sets.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2013-4697" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4697" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4697" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1 and 4 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2013-4697" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1, 2, 3 and 4</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Same core → LALR merges them (1 false); their goto-targets also have equal cores and are merged too (4 false).</li><li>The merged set has no complete item, so no reduce at all — no S-R or R-R conflict (2, 3 false). All four are false.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s1-6163" data-id="gatecs-2021-s1-6163" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 2021 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">S1: every SLR(1) grammar is unambiguous, but some unambiguous grammars are not SLR(1). S2: for every context-free grammar there is a parser taking at most O(n³) time on a string of length n. Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2021-s1-6163" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">S1 true, S2 false</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-6163" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">S1 false, S2 true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-6163" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Both true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-6163" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Both false</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>S1: a conflict-free LR table gives one derivation per string; and e.g. the classic L = R grammar is unambiguous but not SLR. True.</li><li>S2: CYK (after CNF) or Earley parse any CFG in O(n³). True.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-3" data-set="3" aria-labelledby="set-3-h">
+<h2 id="set-3-h">Set 3 <span class="lvp-muted">· questions 21–27</span></h2>
+<article class="lvt-q" id="q-gatecs-2019-9215" data-id="gatecs-2019-9215" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q21</span><span class="lvt-tag">GATE CS 2019</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which derivation do LR parsers use?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2019-9215" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Leftmost</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9215" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Leftmost in reverse</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9215" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Rightmost</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2019-9215" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Rightmost in reverse</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>An LR parser reduces handles from left to right, which traces a rightmost derivation backwards.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-6110" data-id="gatecs-2005-6110" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q22</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Same grammar as above (E → number | E '+' E | E '×' E, value rules), with yacc's default conflict resolution, so an LALR(1) parser is generated. For 3 × 2 + 1, which precedence/associativity does the parser realise?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-6110" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Equal precedence, left associative; value 7</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6110" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Equal precedence, right associative; value 9</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6110" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">× higher than +, both left associative; value 7</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6110" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">+ higher than ×, both left associative; value 9</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Always shifting means the parser never reduces early: everything groups to the right with no precedence → 3 × (2 + 1) = 9.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-6097" data-id="gatecs-2008-6097" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q23</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">An LALR(1) parser for G can have shift-reduce conflicts if and only if</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-6097" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">the SLR(1) parser for G has S-R conflicts</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6097" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">the LR(1) parser for G has S-R conflicts</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6097" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">the LR(0) parser for G has S-R conflicts</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6097" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">the LALR(1) parser for G has R-R conflicts</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Merging states with the same core unions only lookaheads of reduce items; shift actions depend on the core alone. So a merged state has an S-R conflict exactly when one of the LR(1) states had it.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-6096" data-id="gatecs-2008-6096" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q24</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which describes a handle (in LR parsing) best?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-6096" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">The position in a sentential form where the next shift or reduce happens</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6096" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">The non-terminal whose production is used in the next reduction</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6096" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">A production that may be used for a reduction in some future step, with the position of the next shift/reduce</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6096" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">The production p used for the next reduction, together with the position in the sentential form where p's right side is found</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>A handle is a right side that matches a substring AND whose reduction is one step of the reverse rightmost derivation — so it is the production plus its position.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2020-6161" data-id="gatecs-2020-6161" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [7, 7]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q25</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">Grammar S → a S B | d, B → b. How many reductions does a bottom-up parser make while accepting <code>aaadbbb</code>?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 25" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 7</p><ol><li>d → S (1); then three times b → B and a S B → S (3 + 3).</li><li>Total 7.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s1-13853" data-id="gatecs-2024-s1-13853" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [2, 3]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q26</span><span class="lvt-tag">GATE CS 2024 Set 1</span><span class="lvt-tag">MSQ · 1 mark</span></header>
+<div class="lvt-qtext">Which of these are bottom-up parsers?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13853" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">LL(1) parser</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13853" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Predictive parser</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13853" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Shift-reduce parser</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13853" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">LR parser</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C), (D)</p><ol><li>Shift-reduce parsing builds the tree from the leaves up, and LR parsers are shift-reduce parsers.</li><li>LL(1) and predictive parsers are top-down.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s1-6123" data-id="gatecs-2015-s1-6123" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q27</span><span class="lvt-tag">GATE CS 2015 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">In shift-reduce parsing, which is true in every valid state?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s1-6123" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Viable prefixes appear only at the bottom of the stack</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-6123" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Viable prefixes appear only at the top of the stack</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-6123" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">The stack contents are always a viable prefix</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-6123" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">The stack never holds a viable prefix</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>By definition a viable prefix is a prefix of a right-sentential form that can sit on the stack; a correct shift-reduce parser keeps the stack a viable prefix at all times.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 3</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Compiler Design topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

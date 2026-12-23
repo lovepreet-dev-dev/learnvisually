@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flow control: stop-and-wait &amp; sliding window GATE PYQs (24 questions, 2003–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 24 GATE CSE previous year questions on Flow control: stop-and-wait &amp; sliding window (Computer Networks, 2003–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/cn/flow-control-sliding-window.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Flow control: stop-and-wait &amp; sliding window GATE PYQs (24 questions, 2003–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 24 GATE CSE previous year questions on Flow control: stop-and-wait &amp; sliding window (Computer Networks, 2003–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/cn/flow-control-sliding-window.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Flow control: stop-and-wait &amp; sliding window GATE PYQs (24 questions, 2003–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 24 GATE CSE previous year questions on Flow control: stop-and-wait &amp; sliding window (Computer Networks, 2003–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Flow control: stop-and-wait & sliding window — GATE CSE previous year questions", "about": "Flow control: stop-and-wait & sliding window", "educationalLevel": "GATE CSE", "numberOfQuestions": 24, "url": "https://www.learnvisually.fun/practice/cn/flow-control-sliding-window.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Computer Networks", "item": "https://www.learnvisually.fun/practice/cn/"}, {"@type": "ListItem", "position": 3, "name": "Flow control: stop-and-wait & sliding window", "item": "https://www.learnvisually.fun/practice/cn/flow-control-sliding-window.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="cn" data-lvt-t="flow-control-sliding-window" data-lvt-title="Flow control: stop-and-wait &amp; sliding window">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Computer Networks</a> › <span aria-current="page">Flow control: stop-and-wait &amp; sliding window</span></nav>
+<h1>Flow control: stop-and-wait &amp; sliding window — GATE previous year questions</h1>
+<p class="lvt-lede">All 24 GATE CSE questions on <b>Flow control: stop-and-wait &amp; sliding window</b> from 2003–2026 (3 one-mark, 21 two-mark), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">14 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gatecs-2003-3076" data-id="gatecs-2003-3076" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2003</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Host A sends data to host B over a full-duplex link using a sliding-window protocol; both the send and receive windows hold 5 packets. Every data packet (A → B only) is 1000 bytes and takes 50 µs to transmit. Acknowledgements (B → A only) are tiny, so their transmission time is negligible. The one-way propagation delay is 200 µs. What is the highest throughput A can achieve?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2003-3076" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">7.69 × 10<sup>6</sup> bytes per second</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-3076" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">11.11 × 10<sup>6</sup> bytes per second</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-3076" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">12.33 × 10<sup>6</sup> bytes per second</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-3076" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">15.00 × 10<sup>6</sup> bytes per second</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>One cycle = transmit the first packet + the packet travels + its ACK comes back = 50 + 200 + 200 = 450 µs.</li><li>The window (5 × 50 = 250 µs of sending) is used up before the first ACK returns, so A sends 5 packets per 450 µs.</li><li>Throughput = 5 × 1000 B / 450 µs ≈ 11.11 × 10<sup>6</sup> bytes per second.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s2-8599" data-id="gatecs-2017-s2-8599" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Hosts X and Y are 10,000 km apart on a single 10<sup>6</sup> bits/s link; signals travel at 2 × 10<sup>8</sup> m/s. X sends a 50,000-byte file as one message. If the transmission delay is p ms and the propagation delay q ms, what are p and q?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2017-s2-8599" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">p = 50 and q = 100</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8599" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">p = 50 and q = 400</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8599" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">p = 100 and q = 50</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8599" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">p = 400 and q = 50</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>p = 400,000 bits / 10<sup>6</sup> bits/s = 0.4 s = 400 ms.</li><li>q = 10<sup>7</sup> m / 2×10<sup>8</sup> m/s = 0.05 s = 50 ms.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2009-3058" data-id="gatecs-2009-3058" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2009</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same link as before: 1000-bit frames, 10<sup>6</sup> bps duplex, 25 ms propagation, sequence numbers of i = 5 bits. A sliding window with sender window 2<sup>i</sup> is used and ACKs are always piggybacked on data frames. After sending 2<sup>i</sup> frames, at least how long must the sender wait before sending the next frame? (Closest choice, ignore processing time.)</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2009-3058" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">16 ms</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-3058" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">18 ms</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-3058" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">20 ms</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-3058" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">22 ms</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Window = 32 frames → sending them takes 32 ms.</li><li>First ACK: frame 1 ends at 1 ms, arrives at 26 ms; the piggybacking frame takes 1 ms to send and 25 ms to come back → 52 ms.</li><li>Wait = 52 − 32 = 20 ms.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2008-3093" data-id="gateit-2008-3093" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE IT 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Two ground stations are connected by a 1 Mbps satellite link; the satellite is at 36,504 km altitude and signals travel at 3 × 10<sup>8</sup> m/s. Using go-back-127 with negligible ACKs and no errors, what packet size gives 25% channel utilisation?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2008-3093" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">120 bytes</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-3093" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">60 bytes</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-3093" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">240 bytes</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-3093" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">90 bytes</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Station → satellite → station = 73,008 km → T<sub>p</sub> = 0.24336 s.</li><li>127·T<sub>t</sub> / (T<sub>t</sub> + 2T<sub>p</sub>) = 0.25 → T<sub>t</sub> = 0.12168 / 126.75 ≈ 0.96 ms.</li><li>Packet = 0.96 ms × 1 Mbps = 960 bits = 120 bytes.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2009-3057" data-id="gatecs-2009-3057" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2009</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">1000-bit frames are sent over a 10<sup>6</sup> bps duplex link with 25 ms propagation time. Frames are sent back to back so that the link is packed as full as possible. What is the minimum number of bits i needed to number the frames distinctly?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2009-3057" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">i = 2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-3057" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">i = 3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-3057" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">i = 4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-3057" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">i = 5</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>One frame takes 1000 / 10<sup>6</sup> = 1 ms to transmit.</li><li>In 25 ms of propagation, 25 frames are on the link at once.</li><li>⌈log<sub>2</sub> 25⌉ = 5 bits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2006-7862" data-id="gateit-2006-7862" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE IT 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">On a wireless link each packet is in error with probability 0.2, independently. Stop-and-wait is used. On average, how many transmissions are needed to deliver 100 packets?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2006-7862" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">100</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7862" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">125</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7862" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">150</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7862" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">200</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Attempts per packet follow a geometric distribution with success 0.8 → mean 1 / 0.8 = 1.25.</li><li>100 × 1.25 = 125.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2023-12027" data-id="gatecs-2023-12027" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2023</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Two hosts on a point-to-point link use stop-and-wait. In which case is the link utilisation lowest?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2023-12027" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Lower link length and lower transmission rate</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2023-12027" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Longer link length and higher transmission rate</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2023-12027" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Shorter link length and higher transmission rate</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2023-12027" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Shorter link length and lower transmission rate</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Utilisation = 1 / (1 + 2a) with a = T<sub>p</sub> / T<sub>t</sub>.</li><li>A longer link raises T<sub>p</sub>; a higher rate lowers T<sub>t</sub>. Both make a larger, so utilisation is lowest for a long, fast link.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-7767" data-id="gateit-2004-7767" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A 20 kbps satellite link has 400 ms propagation delay. Go-back-N with n = 10 is used and frames are 100 bytes. What is the highest data rate possible?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-7767" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">5 kbps</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-7767" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">10 kbps</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-7767" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">15 kbps</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-7767" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">20 kbps</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>T<sub>t</sub> = 800 bits / 20 kbps = 40 ms; one cycle ≈ 40 + 2 × 400 = 840 ms.</li><li>10 frames (8000 bits) per 840 ms ≈ 9.5 kbps → about 10 kbps.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s1-221516" data-id="gatecs-2026-s1-221516" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2026 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A sliding-window protocol runs over a lossless link with window W frames; each frame is 1000 bits (header included). Bandwidth is 100 kbps (1 k = 10³), one-way propagation delay is 100 ms, processing times are zero and ACKs take no time to transmit. What is the smallest W that gives 100 % link utilisation?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2026-s1-221516" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">10</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-221516" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">21</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-221516" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">20</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-221516" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">11</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Transmission time T<sub>t</sub> = 1000 / 10⁵ = 10 ms; propagation T<sub>p</sub> = 100 ms.</li><li>The sender stays busy until the first ACK returns: W · T<sub>t</sub> ≥ T<sub>t</sub> + 2T<sub>p</sub> = 210 ms.</li><li>W ≥ 21 frames.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s1-3164" data-id="gatecs-2021-s1-3164" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [51, 51]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 2021 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A sliding window protocol runs over a full-duplex, error-free link: processing times are negligible, the sender always has frames, data frames are 2000 bits, ACK frames 10 bits, the link runs at 10<sup>6</sup> bits/s each way and one-way propagation delay is 100 ms. What is the smallest sender window (in frames, rounded to the nearest integer) that gives 50% link utilisation?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 10" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 51</p><ol><li>Data frame: 2 ms. ACK: 0.01 ms. One cycle = 2 + 100 + 0.01 + 100 = 202.01 ms.</li><li>W × 2 / 202.01 = 0.5 → W = 50.50 → 51 frames.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–24</span></h2>
+<article class="lvt-q" id="q-gatecs-2015-s2-6687" data-id="gatecs-2015-s2-6687" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [12, 12]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE CS 2015 Set 2</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">A 10<sup>6</sup> bits/s link carries 1000-byte packets. ACK transmission time is negligible, ACK propagation equals data propagation and processing is negligible. Stop-and-wait efficiency is exactly 25%. What is the one-way propagation delay in ms?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 11" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 12</p><ol><li>T<sub>t</sub> = 8000 bits / 10<sup>6</sup> = 8 ms.</li><li>8 / (8 + 2T<sub>p</sub>) = 0.25 → 8 + 2T<sub>p</sub> = 32 → T<sub>p</sub> = 12 ms.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s2-221479" data-id="gatecs-2026-s2-221479" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [30, 30]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A link-layer protocol is designed for two hosts joined by a lossless 3000 km link of 10<sup>8</sup> bit/s; propagation takes 5 ns per metre. Every data byte has its own sequence number. N is the least number of sequence-number bits such that (i) numbers do not wrap around within 60 s, and (ii) the link can be fully used. What is N?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 12" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 30</p><ol><li>(i) 60 s at 1.25 × 10<sup>7</sup> bytes/s = 7.5 × 10<sup>8</sup> bytes; 2<sup>29</sup> ≈ 5.4 × 10<sup>8</sup> is too few, 2<sup>30</sup> ≈ 1.07 × 10<sup>9</sup> is enough.</li><li>(ii) RTT = 2 × 15 ms = 30 ms; bytes in flight = 1.25 × 10<sup>7</sup> × 0.03 = 3.75 × 10<sup>5</sup> &lt; 2<sup>19</sup>, a weaker need.</li><li>N = max(30, 19) = 30.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-6738" data-id="gateit-2004-6738" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">In a sliding window ARQ scheme the sender window is N and the receiver window is M. What is the minimum number of distinct sequence numbers needed for correct operation?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-6738" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">min(M, N)</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6738" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">max(M, N)</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6738" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">M + N</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6738" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">MN</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>After the receiver accepts a window and its ACKs are lost, the sender may resend old frames while the receiver expects new ones.</li><li>Old (N) and new (M) frames must never share a number → at least M + N numbers.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-6607" data-id="gatecs-2006-6607" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Station A must send 9 packets to B using a sliding window of size 3 with go-back-N. All packets are ready at once. Every 5th packet that A transmits is lost (ACKs are never lost). How many packet transmissions does A make in total?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-6607" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">12</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6607" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">14</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6607" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">16</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6607" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">18</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Send 1–7 (the 5th transmission, packet 5, is lost; 6 and 7 still go out). Time-out → resend 5, 6, 7 (the 10th transmission, packet 7, is lost).</li><li>Window slides after 5, 6: send 8, 9. Time-out → resend 7, 8, 9 (the 15th transmission, packet 9, is lost). Resend 9.</li><li>7 + 3 + 2 + 3 + 1 = 16 transmissions (simulated).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s1-3065" data-id="gatecs-2014-s1-3065" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [5, 5]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE CS 2014 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Selective repeat is used with 1 KB frames on a 1.5 Mbps link with one-way latency 50 ms. For 60% link utilisation, what is the minimum number of bits in the sequence number field?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 15" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 5</p><ol><li>T<sub>t</sub> = 8192 / 1.5×10<sup>6</sup> ≈ 5.46 ms; cycle = T<sub>t</sub> + 100 ms.</li><li>Window W with W·T<sub>t</sub> / (T<sub>t</sub> + 100) ≥ 0.6 → W ≥ 11.59 → 12 frames.</li><li>Selective repeat needs 2W = 24 sequence numbers → 5 bits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s2-144555" data-id="gatecs-2025-s2-144555" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2025 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Stop-and-wait between two nodes: 3000-bit frames, 2000 bps channel, 100 ms propagation delay, negligible processing and ACK size. Which value is closest to the channel utilisation (%)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2025-s2-144555" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">88.23</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144555" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">93.75</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144555" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">85.44</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s2-144555" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">66.67</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>T<sub>t</sub> = 3000 / 2000 = 1.5 s; round-trip propagation = 0.2 s.</li><li>Utilisation = 1.5 / 1.7 ≈ 88.24%.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s2-3092" data-id="gatecs-2016-s2-3092" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [4, 4]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2016 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A 128 × 10<sup>3</sup> bits/s satellite link has one-way propagation delay 150 ms. Selective repeat sends 1 KB frames; ACK transmission time is ignored. What is the minimum number of sequence-number bits for 100% utilisation?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 17" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 4</p><ol><li>T<sub>t</sub> = 8192 / 128000 = 64 ms.</li><li>Frames per cycle = 1 + 2·150/64 ≈ 5.69 → window of 6.</li><li>Selective repeat needs 2 × 6 = 12 numbers → 4 bits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2005-3086" data-id="gateit-2005-3086" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE IT 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A channel runs at 4 kbps with 20 ms one-way propagation delay and uses stop-and-wait; ACK transmission time is negligible. For at least 50% efficiency, what is the smallest frame size?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2005-3086" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">80 bytes</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3086" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">80 bits</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3086" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">160 bytes</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3086" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">160 bits</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>T<sub>t</sub> / (T<sub>t</sub> + 40 ms) ≥ 0.5 → T<sub>t</sub> ≥ 40 ms.</li><li>Frame ≥ 4000 bits/s × 0.04 s = 160 bits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2007-3063" data-id="gatecs-2007-3063" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Stations M and N are L km apart. Every frame is K bits long, the propagation delay is t seconds per km and the channel carries R bits per second. Processing delay is negligible. With a sliding-window protocol, what is the minimum number of bits needed in the sequence-number field for maximum utilisation?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-3063" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">⌈log<sub>2</sub>((2LtR + 2K) / K)⌉</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-3063" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">⌈log<sub>2</sub>(2LtR / K)⌉</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-3063" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">⌈log<sub>2</sub>((2LtR + K) / K)⌉</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-3063" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">⌈log<sub>2</sub>((2LtR + K) / 2K)⌉</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Propagation delay T<sub>p</sub> = Lt; transmission time T<sub>t</sub> = K / R.</li><li>For full utilisation the window must cover one round trip: W = (T<sub>t</sub> + 2T<sub>p</sub>) / T<sub>t</sub> = 1 + 2LtR / K = (2LtR + K) / K frames.</li><li>Distinct sequence numbers needed = W, so bits = ⌈log<sub>2</sub>((2LtR + K) / K)⌉.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s1-3089" data-id="gatecs-2016-s1-3089" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [2500, 2500]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 2016 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Stop-and-wait ARQ: frames of 1000 bytes sent at 80 kbps; ACKs of 100 bytes sent back at 8 kbps; one-way propagation delay 100 ms (1 kbps = 1000 bits/s). With no losses, what is the sender's throughput in bytes/second?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 20" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 2500</p><ol><li>Frame: 8000 / 80000 = 0.1 s. ACK: 800 / 8000 = 0.1 s. Propagation both ways: 0.2 s.</li><li>One frame per 0.4 s → 1000 / 0.4 = 2500 bytes/s.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s3-6691" data-id="gatecs-2015-s3-6691" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [8, 8]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q21</span><span class="lvt-tag">GATE CS 2015 Set 3</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Two systems 8000 km apart are linked at 500 × 10<sup>6</sup> bits/s; signals travel at 4 × 10<sup>6</sup> m/s. A go-back-N protocol must use the full capacity; packets average 10<sup>7</sup> bits and processing is negligible. What is the minimum size, in bits, of the sequence number field?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 21" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 8</p><ol><li>T<sub>p</sub> = 8×10<sup>6</sup> / 4×10<sup>6</sup> = 2 s; T<sub>t</sub> = 10<sup>7</sup> / 5×10<sup>8</sup> = 0.02 s.</li><li>Window for full use = 1 + 2T<sub>p</sub>/T<sub>t</sub> = 201 packets.</li><li>Go-back-N needs window + 1 = 202 numbers → ⌈log<sub>2</sub> 202⌉ = 8 bits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-3069" data-id="gatecs-2006-3069" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q22</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Station A sends 32-byte packets to station B with a sliding window protocol. The round-trip delay is 80 ms and the bottleneck bandwidth is 128 kbps. What is the best window size for A?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-3069" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">20</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-3069" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">40</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-3069" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">160</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-3069" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">320</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Transmission time of one packet = 256 bits / 128 kbps = 2 ms.</li><li>To keep the pipe full, the window must cover a whole round trip: 80 / 2 = 40 packets (41 if the packet's own 2 ms is added — the nearest option is 40).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2006-7858" data-id="gateit-2006-7858" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q23</span><span class="lvt-tag">GATE IT 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Sending one fixed-size packet takes 1 time unit. A window flow-control protocol with window N packets is used; each packet produces an ACK or NAK whose transmission time is negligible, and the round-trip time is N units. At a time i > N, if only ACKs have arrived so far, what is the goodput seen at the sender (packets per unit time)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2006-7858" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1 − N/i</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7858" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">i/(N + i)</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7858" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7858" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1 − e<sup>i/N</sup></span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>By time i the sender has sent i packets, but those sent in the last N units are not yet acknowledged.</li><li>Acknowledged = i − N, so goodput = (i − N) / i = 1 − N/i.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-6683" data-id="gatecs-2005-6683" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q24</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">With n-bit sequence numbers, what is the largest window that the selective reject (selective repeat) protocol can use?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-6683" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2<sup>n</sup></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6683" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2<sup>n−1</sup></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6683" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2<sup>n</sup> − 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6683" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2<sup>n−2</sup></span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Sender and receiver windows must not overlap in sequence space, so the window can be at most half of the 2<sup>n</sup> numbers.</li><li>Max window = 2<sup>n−1</sup>.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Computer Networks topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

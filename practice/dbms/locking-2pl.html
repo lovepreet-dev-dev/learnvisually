@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Locking &amp; 2PL GATE PYQs (6 questions, 1999–2024) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 6 GATE CSE previous year questions on Locking &amp; 2PL (DBMS, 1999–2024) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/dbms/locking-2pl.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Locking &amp; 2PL GATE PYQs (6 questions, 1999–2024) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 6 GATE CSE previous year questions on Locking &amp; 2PL (DBMS, 1999–2024) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/dbms/locking-2pl.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Locking &amp; 2PL GATE PYQs (6 questions, 1999–2024) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 6 GATE CSE previous year questions on Locking &amp; 2PL (DBMS, 1999–2024) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Locking & 2PL — GATE CSE previous year questions", "about": "Locking & 2PL", "educationalLevel": "GATE CSE", "numberOfQuestions": 6, "url": "https://www.learnvisually.fun/practice/dbms/locking-2pl.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "DBMS", "item": "https://www.learnvisually.fun/practice/dbms/"}, {"@type": "ListItem", "position": 3, "name": "Locking & 2PL", "item": "https://www.learnvisually.fun/practice/dbms/locking-2pl.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="dbms" data-lvt-t="locking-2pl" data-lvt-title="Locking &amp; 2PL">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">DBMS</a> › <span aria-current="page">Locking &amp; 2PL</span></nav>
+<h1>Locking &amp; 2PL — GATE previous year questions</h1>
+<p class="lvt-lede">All 4 GATE CSE questions on <b>Locking &amp; 2PL</b> from 1999–2024 (2 one-mark, 1 two-mark, 1 marks not on record), plus 2 UGC NET / ISRO questions, reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-learn">New to this topic? <a href="../../cs/dbms/locking-2pl.html">Learn Locking &amp; 2PL visually</a> first.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">6 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–6</span></h2>
+<article class="lvt-q" id="q-ugcnet-2006-755e4f93" data-id="ugcnet-2006-755e4f93" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">UGC NET CS Dec 2006 (options reconstructed)</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">The two-phase locking protocol in a DBMS is</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-ugcnet-2006-755e4f93" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">a concurrency mechanism that is deadlock-free</span></label></li>
+<li><label><input type="radio" name="a-ugcnet-2006-755e4f93" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">a concurrency mechanism that is not deadlock-free</span></label></li>
+<li><label><input type="radio" name="a-ugcnet-2006-755e4f93" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">a recovery mechanism</span></label></li>
+<li><label><input type="radio" name="a-ugcnet-2006-755e4f93" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">a mechanism that lets a transaction lock again after unlocking</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>2PL guarantees serializability but <b>not</b> freedom from deadlock: two transactions can each hold a lock the other needs while still in their growing phases.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1999-5219" data-id="gatecs-1999-5219" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 1999</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Schedule (time order): 1 T1 read A · 2 T2 read B · 3 T1 write A · 4 T2 read A · 5 T2 write A · 6 T2 write B · 7 T1 read B · 8 T1 write B. Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1999-5219" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Serializable, and can occur under 2PL</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-5219" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Serializable, but cannot occur under 2PL</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-5219" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Not serializable, but can occur under 2PL</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1999-5219" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Not serializable, and cannot occur under 2PL</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>A: T1 writes A (3) before T2 reads it (4) → T1 → T2. B: T2 writes B (6) before T1 reads it (7) → T2 → T1. Cycle → <b>not serializable</b>.</li><li>2PL only ever produces conflict-serializable schedules, so this one <b>cannot occur</b> under 2PL.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s1-5214" data-id="gatecs-2016-s1-5214" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2016 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A transaction T needs objects O1 … Ok. It (1) takes exclusive locks on O1 … Ok in increasing order of their addresses, (2) does all its reads and writes, (3) releases all locks. This protocol</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2016-s1-5214" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">guarantees serializability and deadlock-freedom</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s1-5214" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">guarantees neither</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s1-5214" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">guarantees serializability but not deadlock-freedom</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s1-5214" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">guarantees deadlock-freedom but not serializability</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>All locks are taken before any is released → it is two-phase locking → <b>serializable</b>.</li><li>Everyone locks in the same global order (increasing address), so a cycle "T1 holds a low item and waits for a high one held by T2, which waits for a lower one" can't form → <b>deadlock-free</b>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s2-14002" data-id="gatecs-2024-s2-14002" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 2, 3]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2024 Set 2</span><span class="lvt-tag">MSQ · 1 mark</span></header>
+<div class="lvt-qtext">Which statements about the two-phase locking (2PL) protocol are TRUE? (more than one may be correct)</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2024-s2-14002" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2PL permits only serializable schedules</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s2-14002" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Under 2PL a transaction always locks an item just before each operation and releases it just after that operation</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s2-14002" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Under 2PL, once a transaction releases any lock it cannot obtain any new lock</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s2-14002" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Deadlock is possible under 2PL</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (C), (D)</p><ol><li>(C) is the definition: a growing phase, then a shrinking phase with no new locks.</li><li>(A) follows from it: ordering transactions by their lock points gives an equivalent serial schedule, so every 2PL schedule is conflict serializable.</li><li>(D) T1 holds A and waits for B while T2 holds B and waits for A — basic 2PL does nothing to prevent this.</li><li>(B) is wrong: lock-use-unlock around every single operation would let a transaction lock again after unlocking, which 2PL forbids.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-ugcnet-2017-fd10e166" data-id="ugcnet-2017-fd10e166" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">UGC NET CS June 2017</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Which statement is FALSE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-ugcnet-2017-fd10e166" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Two-phase locking suffers from deadlock</span></label></li>
+<li><label><input type="radio" name="a-ugcnet-2017-fd10e166" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Timestamp-ordering protocols suffer from more aborts</span></label></li>
+<li><label><input type="radio" name="a-ugcnet-2017-fd10e166" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Timestamp-ordering protocols suffer from cascading rollbacks whereas 2PL does not</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>(A) true: basic 2PL can deadlock. (B) true: timestamp ordering rejects late operations by aborting.</li><li>(C) false: basic 2PL also allows cascading rollback, since a transaction may release an X lock before it commits and others may read that data.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-5211" data-id="gateit-2004-5211" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which level of locking gives the highest degree of concurrency in a relational database?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-5211" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Page</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-5211" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Table</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-5211" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Row</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-5211" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Page, table and row locking all give the same concurrency</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>The finer the lock, the fewer transactions it blocks. A row lock blocks only users of that row; a page lock blocks every row on the page; a table lock blocks the whole table. <b>Row</b> wins (at the cost of managing more locks).</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More DBMS topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

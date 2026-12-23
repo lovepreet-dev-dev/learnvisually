@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GROUP BY &amp; HAVING GATE PYQs (9 questions, 2004–2021) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 9 GATE CSE previous year questions on GROUP BY &amp; HAVING (DBMS, 2004–2021) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/dbms/sql-group-by-having.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="GROUP BY &amp; HAVING GATE PYQs (9 questions, 2004–2021) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 9 GATE CSE previous year questions on GROUP BY &amp; HAVING (DBMS, 2004–2021) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/dbms/sql-group-by-having.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GROUP BY &amp; HAVING GATE PYQs (9 questions, 2004–2021) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 9 GATE CSE previous year questions on GROUP BY &amp; HAVING (DBMS, 2004–2021) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "GROUP BY & HAVING — GATE CSE previous year questions", "about": "GROUP BY & HAVING", "educationalLevel": "GATE CSE", "numberOfQuestions": 9, "url": "https://www.learnvisually.fun/practice/dbms/sql-group-by-having.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "DBMS", "item": "https://www.learnvisually.fun/practice/dbms/"}, {"@type": "ListItem", "position": 3, "name": "GROUP BY & HAVING", "item": "https://www.learnvisually.fun/practice/dbms/sql-group-by-having.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="dbms" data-lvt-t="sql-group-by-having" data-lvt-title="GROUP BY &amp; HAVING">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">DBMS</a> › <span aria-current="page">GROUP BY &amp; HAVING</span></nav>
+<h1>GROUP BY &amp; HAVING — GATE previous year questions</h1>
+<p class="lvt-lede">All 9 GATE CSE questions on <b>GROUP BY &amp; HAVING</b> from 2004–2021 (2 one-mark, 7 two-mark), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-learn">New to this topic? <a href="../../cs/dbms/sql-group-by-having.html">Learn GROUP BY &amp; HAVING visually</a> first.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">9 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–9</span></h2>
+<article class="lvt-q" id="q-gateit-2008-5160" data-id="gateit-2008-5160" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE IT 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Student(school_id, sch_roll_no, sname, saddress), School(school_id, sch_name, sch_address, sch_phone), Enrolment(school_id, sch_roll_no, erollno, examname), ExamResult(erollno, examname, marks). What does this query output?<pre class="sq-code">SELECT sch_name, COUNT(*)
+FROM School C, Enrolment E, ExamResult R
+WHERE E.school_id = C.school_id
+  AND E.examname = R.examname AND E.erollno = R.erollno
+  AND R.marks = 100
+  AND S.school_id IN (SELECT school_id FROM Student
+                      GROUP BY school_id
+                      HAVING COUNT(*) &gt; 200)
+GROUP BY school_id;</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2008-5160" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">For each school with more than 200 students appearing in exams, its name and the number of 100s scored by its students</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-5160" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">For each school with more than 200 students, its name and the number of 100s scored by its students</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-5160" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">For each school with more than 200 students, its name and the number of its students who scored 100 in at least one exam</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-5160" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Nothing — the query has an error</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>sch_name is in SELECT but the groups are formed by school_id only, and it is not inside an aggregate — standard SQL rejects this.</li><li>Also the alias S is used (S.school_id) but no table in FROM is named S, and school_id in GROUP BY is ambiguous (C and E both have it).</li><li>So the query does not run: it has an error.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s2-5159" data-id="gatecs-2016-s2-5159" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2016 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">water_schemes(scheme_no, district_name, capacity) holds: (1, Ajmer, 20), (1, Bikaner, 10), (2, Bikaner, 10), (3, Bikaner, 20), (1, Churu, 10), (2, Churu, 20), (1, Dungargarh, 10). How many rows does this query return?<pre class="sq-code">WITH total(name, capacity) AS
+  (SELECT district_name, SUM(capacity)
+   FROM water_schemes GROUP BY district_name),
+ total_avg(capacity) AS
+  (SELECT AVG(capacity) FROM total)
+SELECT name
+FROM total, total_avg
+WHERE total.capacity &gt;= total_avg.capacity;</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2016-s2-5159" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-5159" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-5159" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-5159" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">4</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>total: Ajmer 20, Bikaner 40, Churu 30, Dungargarh 10.</li><li>total_avg: (20 + 40 + 30 + 10) / 4 = 25.</li><li>Totals ≥ 25: Bikaner and Churu → 2 rows.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s2-5189" data-id="gatecs-2021-s2-5189" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2021 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">emp(empId, name, gender, salary, deptId); empId is the key and every employee is in exactly one department. For each department, the query below gives the number of female employees whose salary is greater than the average salary of …<pre class="sq-code">SELECT deptId, COUNT(*)
+FROM emp
+WHERE gender = 'female'
+  AND salary &gt; (SELECT AVG(salary) FROM emp)
+GROUP BY deptId;</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2021-s2-5189" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">employees in the same department</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-5189" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">employees in the company</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-5189" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">female employees in the same department</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-5189" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">female employees in the company</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>The subquery is not correlated (it never mentions the outer row) and has no WHERE, so it is the average over the whole emp table.</li><li>The outer WHERE about gender filters the outer rows only. So it is the average of all employees in the company.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2004-5198" data-id="gatecs-2004-5198" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Employee(name, sex, salary, deptName). The query below returns the departments in which …<pre class="sq-code">SELECT deptName
+FROM Employee
+WHERE sex = 'M'
+GROUP BY deptName
+HAVING AVG(salary) &gt; (SELECT AVG(salary) FROM Employee);</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-5198" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">the average salary is more than the company's average salary</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-5198" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">the average salary of male employees is more than the average salary of all male employees in the company</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-5198" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">the average salary of male employees is more than the average salary of employees in the same department</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-5198" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">the average salary of male employees is more than the company's average salary</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>WHERE runs before grouping, so each bucket holds only that department's men: HAVING's AVG(salary) is the men's average in that department.</li><li>The subquery has no WHERE and no correlation: it is the average over ALL employees of the company.</li><li>So: departments whose male average beats the company average. (Lab example "GATE 2004": only Y, although Z has the higher overall department average.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s1-5154" data-id="gatecs-2015-s1-5154" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [2, 2]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2015 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Student(Roll_No, Student_Name) = (1, Raj), (2, Rohit), (3, Raj). Performance(Roll_No, Course, Marks) = (1, Math, 80), (1, English, 70), (2, Math, 75), (3, English, 80), (2, Physics, 65), (3, Math, 80). How many rows does this query return?<pre class="sq-code">SELECT S.Student_Name, SUM(P.Marks)
+FROM Student S, Performance P
+WHERE S.Roll_No = P.Roll_No
+GROUP BY S.Student_Name;</pre></div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 5" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 2</p><ol><li>The join gives each mark with its student's name.</li><li>Grouping is by NAME, and rolls 1 and 3 are both called Raj, so they share a bucket: Raj = 80 + 70 + 80 + 80 = 310, Rohit = 75 + 65 = 140.</li><li>2 rows (checked in sqlite3 and the lab).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s1-8639" data-id="gatecs-2017-s1-8639" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [2.6, 2.6]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2017 Set 1</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">EMP(EmpId, EmpName, DeptName) has 13 employees: 4 in department AA, 3 in AB, 3 in AC, 2 in AD and 1 in AE. A query builds EC(DeptName, Num) = <code>SELECT DeptName, COUNT(EmpId) FROM EMP GROUP BY DeptName</code> and then outputs <code>AVG(EC.Num)</code>. What is the output? <i>(The paper wrote this as one nested query; this is its meaning.)</i></div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 6" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 2.6</p><ol><li>EC has one row per department: 4, 3, 3, 2, 1.</li><li>AVG over those 5 rows = 13 / 5 = 2.6 — the average number of employees per department.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2019-9261" data-id="gatecs-2019-9261" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [5, 5]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2019</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">Student(Roll_no, Student_name) = (1, Amit), (2, Priya), (3, Vinit), (4, Rohan), (5, Smita). Performance(Roll_no, Subject_code, Marks), key (Roll_no, Subject_code) = (1, A, 86), (1, B, 95), (1, C, 90), (2, A, 89), (2, C, 92), (3, C, 80). How many rows does this query return?<pre class="sq-code">SELECT S.Student_name, SUM(P.Marks)
+FROM Student S, Performance P
+WHERE P.Marks &gt; 84
+GROUP BY S.Student_name;</pre></div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 7" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 5</p><ol><li>There is no condition linking S and P, so FROM gives the full cross product (5 × 6 = 30 rows).</li><li>WHERE keeps the 5 marks above 84 — for EVERY student: 5 × 5 = 25 rows.</li><li>Grouping by name gives 5 buckets (all names differ), each summing 86 + 95 + 90 + 89 + 92 = 452. Answer: 5 rows.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-157669" data-id="gatecs-2012-157669" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which statements about an SQL query are TRUE?<br>P: A query may have a HAVING clause even without a GROUP BY clause.<br>Q: A query may have a HAVING clause only if it has a GROUP BY clause.<br>R: Every attribute in the GROUP BY clause must appear in the SELECT clause.<br>S: Not every attribute in the GROUP BY clause needs to appear in the SELECT clause.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-157669" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">P and R</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-157669" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">P and S</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-157669" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Q and R</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-157669" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Q and S</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Without GROUP BY, the whole table is treated as one group and HAVING tests that group — so P is true and Q is false. (Lab example "GATE 2012".)</li><li>The rule runs the other way: SELECT columns must be grouped or aggregated, but a grouped column need not be printed (<code>SELECT COUNT(*) FROM emp GROUP BY dept</code> is fine). So S is true, R false.</li><li>Answer: P and S.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-5145" data-id="gatecs-2006-5145" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">account(customer, balance): customer is the key, no NULLs. Customers are to be ranked by decreasing balance; ties share a rank and the next ranks are skipped (two richest customers both get rank 1, nobody gets rank 2).<pre class="sq-code">-- Query 1
+SELECT A.customer, COUNT(B.customer)
+FROM account A, account B
+WHERE A.balance &lt;= B.balance
+GROUP BY A.customer;
+
+-- Query 2
+SELECT A.customer, 1 + COUNT(B.customer)
+FROM account A, account B
+WHERE A.balance &lt; B.balance
+GROUP BY A.customer;</pre>Statements: 1. Query 1 and Query 2 give the same row set for some databases but not all. 2. Both queries implement the specification correctly. 3. Query 1 is correct but Query 2 is not. 4. Neither query is correct. 5. A pure relational ranking query is faster than scanning in decreasing balance order and assigning ranks through ODBC. Which two statements are correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-5145" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2 and 5</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5145" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1 and 3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5145" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1 and 4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5145" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">3 and 5</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Query 1 counts customers with balance ≥ mine, including tied ones: two customers tied at the top both get 2 instead of 1. Wrong.</li><li>Query 2 counts strictly richer customers + 1 — the right number — but the richest customers have NO row with a richer partner, so WHERE removes all their pairs and they vanish from the result. Wrong too. So 4 is true, 2 and 3 false.</li><li>The two can agree, e.g. on an empty table (both empty), yet differ on most data (balances 500, 500, 300, 100: Query 1 → A 2, B 2, C 3, D 4; Query 2 → only C 3, D 4). So 1 is true.</li><li>5 is false: the self-join is quadratic; a single sorted scan is O(n log n). Answer: 1 and 4.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More DBMS topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

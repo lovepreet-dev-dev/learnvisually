@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers GATE PYQs (27 questions, 1996–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 27 GATE CSE previous year questions on Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers (Compiler Design, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/cd/parsing-top-down.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers GATE PYQs (27 questions, 1996–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 27 GATE CSE previous year questions on Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers (Compiler Design, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/cd/parsing-top-down.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers GATE PYQs (27 questions, 1996–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 27 GATE CSE previous year questions on Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers (Compiler Design, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Top-down parsing, FIRST/FOLLOW & grammars for parsers — GATE CSE previous year questions", "about": "Top-down parsing, FIRST/FOLLOW & grammars for parsers", "educationalLevel": "GATE CSE", "numberOfQuestions": 27, "url": "https://www.learnvisually.fun/practice/cd/parsing-top-down.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Compiler Design", "item": "https://www.learnvisually.fun/practice/cd/"}, {"@type": "ListItem", "position": 3, "name": "Top-down parsing, FIRST/FOLLOW & grammars for parsers", "item": "https://www.learnvisually.fun/practice/cd/parsing-top-down.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="cd" data-lvt-t="parsing-top-down" data-lvt-title="Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Compiler Design</a> › <span aria-current="page">Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers</span></nav>
+<h1>Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers — GATE previous year questions</h1>
+<p class="lvt-lede">All 27 GATE CSE questions on <b>Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers</b> from 1996–2026 (7 one-mark, 16 two-mark, 4 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-3" data-set="3">Set 3<span class="lvt-setn">7 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gatecs-2006-6104" data-id="gatecs-2006-6104" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">For the grammar S → F R, R → S | ε, F → id, what are the predictive-table entries M[S, id] and M[R, $]?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-6104" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">{S → FR} and {R → ε}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6104" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">{S → FR} and {}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6104" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">{S → FR} and {R → *S}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-6104" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">{F → id} and {R → ε}</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>FIRST(FR) = {id} → M[S, id] = S → FR.</li><li>FOLLOW(R) = FOLLOW(S) = {$} → M[R, $] = R → ε.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s1-215611" data-id="gatecs-2026-s1-215611" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [2]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2026 Set 1</span><span class="lvt-tag">MSQ · 1 mark</span></header>
+<div class="lvt-qtext">Which statement(s) are true?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2026-s1-215611" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">An LL(1) parser uses backtracking</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s1-215611" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">An LL(1) grammar must be left recursive</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s1-215611" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">An LL(1) grammar must be left factored</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s1-215611" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">LL(1) parsers are more powerful than SLR parsers</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>LL(1) is predictive: one lookahead picks the production, no backtracking (a false).</li><li>Left recursion makes a grammar non-LL(1) (b false). Two alternatives with a common prefix give the same FIRST entry, so an LL(1) grammar is left factored (c true).</li><li>Every LL(1) grammar is LR(1) but not every LL(1) grammar is SLR, and there are SLR grammars that are not LL(1); LL(1) is not 'more powerful' (d false).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2003-6113" data-id="gatecs-2003-6113" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2003</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which of these is enough to convert an <b>arbitrary</b> context-free grammar into an LL(1) grammar?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2003-6113" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Removing left recursion alone</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6113" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Left-factoring the grammar alone</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6113" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Removing left recursion and left-factoring the grammar</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6113" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">None of these</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Removing left recursion and left-factoring remove two common obstacles, but not all of them.</li><li>An ambiguous grammar stays ambiguous after both steps, and no ambiguous grammar is LL(1); some context-free languages (e.g. inherently ambiguous ones, or {aⁿbⁿ} ∪ {aⁿcⁿ}) have no LL(1) grammar at all.</li><li>So none of the listed steps suffices.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s2-8596" data-id="gatecs-2017-s2-8596" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Grammar G:<pre>E → E - T | T
+T → T + F | F
+F → ( E ) | id</pre>Which grammar is NOT left recursive but equivalent to G?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2017-s2-8596" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext"><pre>E → E - T | T
+T → T + F | F
+F → ( E ) | id</pre></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8596" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext"><pre>E → T E'
+E' → - T E' | ε
+T → T + F | F
+F → ( E ) | id</pre></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8596" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext"><pre>E → T X
+X → - T X | ε
+T → F Y
+Y → + F Y | ε
+F → ( E ) | id</pre></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8596" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext"><pre>E → T X | ( T X )
+X → - T X | + T X | ε
+T → id</pre></span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Remove left recursion from both E and T: A → Aα | β becomes A → βA', A' → αA' | ε.</li><li>(c) does exactly that. (a) is G itself, (b) still has T → T + F, (d) changes the language (e.g. it loses nested brackets like ((id))).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2003-6117" data-id="gatecs-2003-6117" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2003</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">For the grammar S → C C, C → c C | d, which is true?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2003-6117" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">It is LL(1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6117" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">It is SLR(1) but not LL(1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6117" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">It is LALR(1) but not SLR(1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6117" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">It is LR(1) but not LALR(1)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>C's two alternatives start with c and d — disjoint FIRST sets, no ε → LL(1) table has no clash.</li><li>(It is also LR(0), SLR, LALR and LR(1).)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2003-6116" data-id="gatecs-2003-6116" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2003</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">For the grammar<pre>S  → i E t S S' | a
+S' → e S | ε
+E  → b</pre>what are the predictive-parse-table entries M[S', e] and M[S', $]?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2003-6116" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">{S' → e S} and {S' → ε}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6116" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">{S' → e S} and {}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6116" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">{S' → ε} and {S' → ε}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-6116" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">{S' → e S, S' → ε} and {S' → ε}</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>FIRST(eS) = {e} → S' → eS goes into M[S', e].</li><li>FOLLOW(S') = FOLLOW(S) = {e, $}, so S' → ε goes into M[S', e] and M[S', $].</li><li>M[S', e] has two entries (the dangling-else conflict), M[S', $] = {S' → ε}.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s2-6103" data-id="gatecs-2014-s2-6103" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2014 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Grammar with operators * and +:<pre>S → T * P
+T → U | T * U
+P → Q + P | Q
+Q → id
+U → id</pre>Which is TRUE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s2-6103" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">+ is left associative, * is right associative</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6103" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">+ is right associative, * is left associative</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6103" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Both are right associative</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6103" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Both are left associative</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>T → T * U is left recursive → * groups to the left.</li><li>P → Q + P is right recursive → + groups to the right.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2019-9229" data-id="gatecs-2019-9229" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [31, 31]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2019</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">Grammar:<pre>S → A a
+A → B D
+B → b | ε
+D → d | ε</pre>Give each terminal an index: a = 3, b = 2, d = 1, $ = 0. Find FOLLOW(B) and write the indexes of its symbols as one number with the digits in descending order (for example, {a, b, d, $} would be written 3210).</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 8" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 31</p><ol><li>B is followed by D in A → BD, so FOLLOW(B) gets FIRST(D) − ε = {d}.</li><li>D can vanish, so FOLLOW(B) also gets FOLLOW(A); A is followed by a in S → Aa, so FOLLOW(A) = {a}.</li><li>FOLLOW(B) = {a, d} → indexes 3 and 1 → 31.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-6106" data-id="gatecs-2005-6106" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Why is the grammar A → AA | (A) | ε not suitable for predictive parsing?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-6106" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">It is ambiguous</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6106" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">It is left-recursive</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6106" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">It is right-recursive</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-6106" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">It is an operator grammar</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>A → AA with A → ε lets even the empty string have infinitely many parse trees, so the grammar is ambiguous — no predictive parser can work for it, even after removing left recursion.</li><li>(It is also left recursive, but ambiguity is the fundamental reason; the GATE key is (a).)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2000-6121" data-id="gatecs-2000-6121" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">A top-down parser reads the input left to right. Which derivation does it trace?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2000-6121" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Leftmost derivation</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-6121" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Leftmost derivation in reverse</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-6121" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Rightmost derivation</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2000-6121" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Rightmost derivation in reverse</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Top-down parsers always expand the leftmost non-terminal first → leftmost derivation (bottom-up parsers trace a rightmost derivation in reverse).</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–20</span></h2>
+<article class="lvt-q" id="q-gatecs-2025-s1-144487" data-id="gatecs-2025-s1-144487" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 3]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE CS 2025 Set 1</span><span class="lvt-tag">MSQ · 2 marks</span></header>
+<div class="lvt-qtext">While computing FIRST and FOLLOW for top-down parsing, which statement(s) are TRUE?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2025-s1-144487" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">For a production A → ε, ε is added to FIRST(A)</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s1-144487" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">The end marker $ is added to FIRST(S), S the start symbol</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s1-144487" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">For a production A → ε, ε is added to FOLLOW(A)</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s1-144487" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">The end marker $ is added to FOLLOW(S), S the start symbol</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (D)</p><ol><li>ε ∈ FIRST(A) when A ⇒ ε (a true). $ goes into FOLLOW(start) (d true).</li><li>FOLLOW sets never contain ε, and $ is never in a FIRST set (b, c false).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2007-6100" data-id="gatecs-2007-6100" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">P: every regular grammar is LL(1). Q: every regular set has an LR(1) grammar. Which is TRUE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-6100" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Both P and Q are true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6100" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">P is true and Q is false</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6100" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">P is false and Q is true</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6100" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Both P and Q are false</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>P false: a regular grammar can be ambiguous or have a FIRST clash, e.g. S → aS | a.</li><li>Q true: every regular language has a DFA, and a DFA gives an LL(1) (hence LR(1)) grammar.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s2-7936" data-id="gatecs-2016-s2-7936" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE CS 2016 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Two grammars are meant to generate one C-style array declaration with at least one dimension, e.g. <code>int a[10][3];</code> Start symbol D; terminals int ; id [ ] num.<pre>G1: D → int L ;
+    L → id [ E
+    E → num ]
+    E → num ] [ E
+
+G2: D → int L ;
+    L → id E
+    E → E [ num ]
+    E → [ num ]</pre>Which grammars generate such declarations correctly?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2016-s2-7936" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Both G1 and G2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-7936" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Only G1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-7936" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Only G2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-7936" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Neither</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>G1: id [ num ] [ num ] … — each E closes one bracket and may open the next. ✓</li><li>G2: E → E [num] | [num] gives one or more [num]. ✓ Both give exactly id followed by ≥ 1 [num].</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1996-6140" data-id="gatecs-1996-6140" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 1996</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">The grammar S → if id then S | if id then S else S | id := id is ambiguous because</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1996-6140" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">'if a then if b then c := d' has two parse trees</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-6140" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">leftmost and rightmost derivations of 'if a then if b then c := d' give different parse trees</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-6140" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">'if a then if b then c := d else c := f' has more than two parse trees</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-6140" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">'if a then if b then c := d else c := f' has two parse trees</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>With two ifs and one else, the else can belong to either if (the 'dangling else').</li><li>So 'if a then if b then c := d else c := f' has exactly two parse trees; without an else there is only one.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s2-144610" data-id="gatecs-2025-s2-144610" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [2, 3]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE CS 2025 Set 2</span><span class="lvt-tag">MSQ · 2 marks</span></header>
+<div class="lvt-qtext">Two grammars (terminals if, then, else, a, b, c):<pre>G1: S → if E then S | if E then S else S | a
+    E → b
+G2: S → if E then S | M
+    M → if E then M else S | c
+    E → b</pre>Which option(s) are CORRECT?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2025-s2-144610" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">G1 is not LL(1) and G2 is LL(1)</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s2-144610" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">G1 is LL(1) and G2 is not LL(1)</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s2-144610" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">G1 and G2 are both not LL(1)</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s2-144610" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">G1 and G2 are both ambiguous</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C), (D)</p><ol><li>Both have two S-alternatives starting with <code>if</code> → FIRST clash → neither is LL(1).</li><li>G1 is the dangling-else grammar: <code>if b then if b then a else a</code> has 2 trees.</li><li>G2 is still ambiguous: <code>if b then if b then c else if b then c else c</code> has 2 parse trees (found by counting parse trees for all short strings).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s1-6165" data-id="gatecs-2021-s1-6165" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2021 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Context-free grammar with terminals {a, b, c, d, f}:<pre>S → d a T | R f
+T → a S | b a T | ε
+R → c a T R | ε</pre>Partly filled LL(1) table (numbered cells ① – ④ are to be found):<table><tr><td></td><td><b>a</b></td><td><b>b</b></td><td><b>c</b></td><td><b>d</b></td><td><b>f</b></td><td><b>$</b></td></tr><tr><td><b>S</b></td><td></td><td></td><td>①</td><td>S → daT</td><td>②</td><td></td></tr><tr><td><b>T</b></td><td>T → aS</td><td>T → baT</td><td>③</td><td></td><td>T → ε</td><td>④</td></tr><tr><td><b>R</b></td><td></td><td></td><td>R → caTR</td><td></td><td>R → ε</td><td></td></tr></table>Which choice fills the numbered cells correctly (“blank” = empty cell)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2021-s1-6165" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">① S → Rf · ② S → Rf · ③ T → ε · ④ T → ε</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-6165" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">① blank · ② S → Rf · ③ T → ε · ④ T → ε</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-6165" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">① S → Rf · ② blank · ③ blank · ④ T → ε</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-6165" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">① blank · ② S → Rf · ③ blank · ④ blank</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>FIRST(R) = {c, ε}, so FIRST(Rf) = {c, f}: S → Rf goes in cells ① and ②.</li><li>FOLLOW(S) = {$} ∪ FOLLOW(T) (from T → aS). FOLLOW(T) = FOLLOW(S) ∪ FIRST(R) − ε ∪ FOLLOW(R) (from S → daT and R → caTR) = {c, f, $}, with FOLLOW(R) = {f}.</li><li>So T → ε goes under c, f and $: cells ③ and ④ both hold T → ε.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2001-6120" data-id="gatecs-2001-6120" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2001</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Which statement is FALSE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2001-6120" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">An unambiguous grammar has the same leftmost and rightmost derivation</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-6120" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">An LL(1) parser is a top-down parser</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-6120" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">LALR is more powerful than SLR</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2001-6120" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">An ambiguous grammar can never be LR(k) for any k</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Unambiguous means one parse tree per string; that tree still has a different leftmost and rightmost derivation (unless the string is trivial). So (a) is false.</li><li>(b), (c), (d) are true.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2005-5856" data-id="gateit-2005-5856" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE IT 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Grammar E → E + E | ( E * E ) | id (terminals id, (, +, ), *). Which string has more than one parse tree?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2005-5856" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">id + id + id + id</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5856" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">id + (id * (id * id))</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5856" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(id * (id * id)) + id</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5856" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">((id * id + id) * id)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>E → E + E has no rule for grouping, so a chain of + can be bracketed in several ways — (a) is ambiguous.</li><li>* always comes with its own brackets, so (b), (c) have one tree; (d) also has one tree: the inner part is ( id * E ) with E = id + id, and that is wrapped in ( E * id ).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2005-5857" data-id="gateit-2005-5857" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE IT 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same grammar E → E + E | ( E * E ) | id. How many parse trees does id + id + id + id have?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2005-5857" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">5</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5857" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5857" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5857" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Three + operators, any bracketing: the number of binary trees with 4 leaves = Catalan(3) = 5.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s2-14010" data-id="gatecs-2024-s2-14010" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 2024 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Grammar (start S, terminals a, b, c, d):<pre>S → A a A b | B b B a
+A → c S | ε
+B → d S | ε</pre>Partly filled LL(1) table:<table class="tbl"><tr><th></th><th>a</th><th>b</th><th>c</th><th>d</th><th>$</th></tr><tr><th>S</th><td>S → AaAb</td><td>S → BbBa</td><td>(1)</td><td>(2)</td><td></td></tr><tr><th>A</th><td>A → ε</td><td>(3)</td><td>A → cS</td><td></td><td></td></tr><tr><th>B</th><td>(4)</td><td>B → ε</td><td></td><td>B → dS</td><td></td></tr></table>Which option fills cells (1)–(4) correctly ('blank' = empty)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2024-s2-14010" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(1) S → AaAb (2) S → BbBa (3) A → ε (4) B → ε</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-14010" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(1) S → BbBa (2) S → AaAb (3) A → ε (4) B → ε</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-14010" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(1) S → AaAb (2) S → BbBa (3) blank (4) blank</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-14010" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(1) S → BbBa (2) S → AaAb (3) blank (4) blank</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>FIRST(AaAb) = {c, a}, FIRST(BbBa) = {d, b} → (1) = S → AaAb, (2) = S → BbBa.</li><li>FOLLOW(A) = {a, b} (A is followed by a and by b) → (3) = A → ε. FOLLOW(B) = {b, a} → (4) = B → ε.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-3" data-set="3" aria-labelledby="set-3-h">
+<h2 id="set-3-h">Set 3 <span class="lvp-muted">· questions 21–27</span></h2>
+<article class="lvt-q" id="q-gatecs-2017-s1-8643" data-id="gatecs-2017-s1-8643" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q21</span><span class="lvt-tag">GATE CS 2017 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">For the grammar<pre>P → x Q R S
+Q → y z | z
+R → w | ε
+S → y</pre>what is FOLLOW(Q)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2017-s1-8643" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">{R}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s1-8643" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">{w}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s1-8643" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">{w, y}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s1-8643" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">{w, $}</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Q is followed by R S. FIRST(R) = {w, ε}; because R can vanish, FIRST(S) = {y} is added.</li><li>FOLLOW(Q) = {w, y}.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s2-6129" data-id="gatecs-2016-s2-6129" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q22</span><span class="lvt-tag">GATE CS 2016 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Which grammar has no left recursion (neither direct nor indirect)? (ε = empty string)</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2016-s2-6129" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">S → AB; A → Aa | b; B → c</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-6129" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">S → Ab | Bb | c; A → Bd | ε; B → e</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-6129" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">S → Aa | B; A → Bb | Sc | ε; B → d</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2016-s2-6129" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">S → Aa | Bb | c; A → Bd | ε; B → Ae | ε</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>(A) A → Aa is direct left recursion.</li><li>(C) S → Aa and A → Sc give S ⇒ Aa ⇒ Sca: indirect left recursion.</li><li>(D) A → Bd and B → Ae give A ⇒ Bd ⇒ Aed: indirect left recursion.</li><li>(B) A starts with B or vanishes, B starts with e, and S's alternatives start with A, B or c — no chain leads back to the same non-terminal, so (B) is free of left recursion.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-2926" data-id="gatecs-2012-2926" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q23</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same grammar and table as the previous question:<pre>S → a A b B | b A a B | ε
+A → S
+B → S</pre><table><tr><td></td><td><b>a</b></td><td><b>b</b></td><td><b>$</b></td></tr><tr><td><b>S</b></td><td>E1</td><td>E2</td><td>S → ε</td></tr><tr><td><b>A</b></td><td>A → S</td><td>A → S</td><td>error</td></tr><tr><td><b>B</b></td><td>B → S</td><td>B → S</td><td>E3</td></tr></table>Which entries belong in E1, E2 and E3?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-2926" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">E1: S → aAbB, A → S; E2: S → bAaB, B → S; E3: B → S</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2926" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">E1: S → aAbB, S → ε; E2: S → bAaB, S → ε; E3: S → ε</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2926" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">E1: S → aAbB, S → ε; E2: S → bAaB, S → ε; E3: B → S</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2926" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">E1: A → S, S → ε; E2: B → S, S → ε; E3: B → S</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Row S only holds S-productions. S → aAbB goes under a, S → bAaB under b.</li><li>S → ε goes under every symbol of FOLLOW(S) = {a, b, $}, so E1 and E2 each get two entries (the grammar is not LL(1)).</li><li>Row B: B → S goes under FIRST(S) − ε and, because S can vanish, under FOLLOW(B) = {a, b, $}; so E3 = B → S.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-2925" data-id="gatecs-2012-2925" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q24</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Grammar (ε = empty string, $ = end of input):<pre>S → a A b B | b A a B | ε
+A → S
+B → S</pre>A partly filled LL(1) table for it, with three cells still to fill (E1, E2, E3):<table><tr><td></td><td><b>a</b></td><td><b>b</b></td><td><b>$</b></td></tr><tr><td><b>S</b></td><td>E1</td><td>E2</td><td>S → ε</td></tr><tr><td><b>A</b></td><td>A → S</td><td>A → S</td><td>error</td></tr><tr><td><b>B</b></td><td>B → S</td><td>B → S</td><td>E3</td></tr></table>Which FIRST and FOLLOW sets are correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-2925" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">FIRST(A) = FIRST(B) = {a, b, ε}; FOLLOW(A) = {a, b}; FOLLOW(B) = {a, b, $}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2925" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">FIRST(A) = {a, b, $}; FIRST(B) = {a, b, ε}; FOLLOW(A) = {a, b}; FOLLOW(B) = {$}</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2925" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">FIRST(A) = FIRST(B) = {a, b, ε}; FOLLOW(A) = {a, b}; FOLLOW(B) = ∅</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2925" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">FIRST(A) = FIRST(B) = {a, b}; FOLLOW(A) = {a, b}; FOLLOW(B) = {a, b}</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>FIRST(S) = {a, b, ε} (S can start with a, with b, or vanish). A → S and B → S, so FIRST(A) = FIRST(B) = {a, b, ε}.</li><li>A is followed by b in S → aAbB and by a in S → bAaB, so FOLLOW(A) = {a, b}.</li><li>B ends both long S-rules, so FOLLOW(B) ⊇ FOLLOW(S); and S ends B → S and A → S, so FOLLOW(S) ⊇ FOLLOW(A) ∪ FOLLOW(B). With $ in FOLLOW(S): FOLLOW(S) = FOLLOW(B) = {a, b, $}.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s1-13884" data-id="gatecs-2024-s1-13884" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q25</span><span class="lvt-tag">GATE CS 2024 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A grammar (start S, terminals a, b, c, d, f) has three missing productions (1), (2), (3):<pre>S → d a T | (1)
+T → a S | b T | (2)
+R → (3) | ε</pre>Known: FIRST(S) = {c, d, f}, FIRST(T) = {a, b, ε}, FIRST(R) = {c, ε}, FOLLOW(S) = FOLLOW(T) = {c, f, $}, FOLLOW(R) = {f}. Which option fills them correctly?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2024-s1-13884" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(1) S → R f  (2) T → ε  (3) R → c T R</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13884" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(1) S → f R  (2) T → ε  (3) R → c T R</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13884" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(1) S → f R  (2) T → c T  (3) R → c R</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13884" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(1) S → R f  (2) T → c T  (3) R → c R</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>c ∉ FIRST(T) but ε is → (2) must be T → ε (rules out c, d).</li><li>FOLLOW(R) = {f} needs R to be followed by f: S → R f. Then FIRST(S) = {d} ∪ {c, f} ✓.</li><li>With R → c T R: c and f can follow T, and FOLLOW(T) = FOLLOW(S) = {c, f, $} ✓.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2007-6098" data-id="gatecs-2007-6098" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q26</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which one of these is a top-down parser?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-6098" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Recursive-descent parser</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6098" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Operator-precedence parser</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6098" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">LR(k) parser</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6098" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">LALR(k) parser</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Recursive descent expands from the start symbol downward (leftmost derivation). The other three are bottom-up shift-reduce parsers.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2007-6099" data-id="gatecs-2007-6099" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q27</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Grammar (terminals a, b, i, t, e):<pre>S  → i C t S S1 | a
+S1 → e S | ε
+C  → b</pre>Why is it NOT LL(1)?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-6099" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">It is left recursive</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6099" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">It is right recursive</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6099" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">It is ambiguous</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-6099" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">It is not context-free</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>This is the dangling-else grammar: <code>i b t i b t a e a</code> has two parse trees (the e can belong to either i).</li><li>Its LL(1) table gets two entries in M[S1, e]; an ambiguous grammar is never LL(1). Right recursion by itself is no problem.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 3</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Compiler Design topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

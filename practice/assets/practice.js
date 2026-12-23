@@ -140,14 +140,14 @@
           var btns = "", sets = e.count <= 10 ? 1 : Math.floor(e.count / 10) + (e.count % 10 >= 5 ? 1 : 0);
           for (var k = 1; k <= sets; k++) {
             var key = "set:" + s + "/" + e.topic + "/" + k, b = bestFor(key);
-            btns += '<a class="lvp-set' + (b ? " done" : "") + '" href="test.html?mode=set&s=' + s + "&t=" + e.topic + "&n=" + k + '">Set ' + k +
+            btns += '<a class="lvp-set' + (b ? " done" : "") + '" href="' + s + "/" + e.topic + ".html#set-" + k + '">Set ' + k +
               (b ? ' <span class="lvp-setpct">' + pct(Math.max(0, b.total), b.max) + "%</span>" : "") + "</a>";
           }
           var name = esc(e.title || topicTitle(s, e.topic));
-          html += '<li><div class="lvp-topic-name">' + (e.page ? '<a href="../cs/' + s + "/" + e.topic + '.html">' + name + "</a>" : "<b>" + name + "</b>") +
-            '<span class="lvp-muted">' + e.count + " PYQs" + (e.page ? "" : " · questions only") + "</span></div><div class=\"lvp-setrow\">" + btns + "</div></li>";
+          html += '<li><div class="lvp-topic-name"><a href="' + s + "/" + e.topic + '.html">' + name + "</a>" +
+            '<span class="lvp-muted">' + e.count + " PYQs" + (e.page ? ' · <a href="../cs/' + s + "/" + e.topic + '.html">learn the topic</a>' : "") + "</span></div><div class=\"lvp-setrow\">" + btns + "</div></li>";
         });
-        html += "</ul></details>";
+        html += '<li class="lvp-subjlink"><a href="' + s + '/index.html">All ' + esc(subjectTitle(s)) + " topics on one page →</a></li></ul></details>";
       });
       host.innerHTML = html;
     }).catch(function (e) { $("#lvp-sets").innerHTML = '<p class="lvp-err">Could not load the question bank (' + esc(e.message) + ").</p>"; });

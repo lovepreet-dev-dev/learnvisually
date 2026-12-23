@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TCP &amp; UDP: connections, sequence numbers, sockets GATE PYQs (23 questions, 2004–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 23 GATE CSE previous year questions on TCP &amp; UDP: connections, sequence numbers, sockets (Computer Networks, 2004–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/cn/tcp-udp.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="TCP &amp; UDP: connections, sequence numbers, sockets GATE PYQs (23 questions, 2004–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 23 GATE CSE previous year questions on TCP &amp; UDP: connections, sequence numbers, sockets (Computer Networks, 2004–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/cn/tcp-udp.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TCP &amp; UDP: connections, sequence numbers, sockets GATE PYQs (23 questions, 2004–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 23 GATE CSE previous year questions on TCP &amp; UDP: connections, sequence numbers, sockets (Computer Networks, 2004–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "TCP & UDP: connections, sequence numbers, sockets — GATE CSE previous year questions", "about": "TCP & UDP: connections, sequence numbers, sockets", "educationalLevel": "GATE CSE", "numberOfQuestions": 23, "url": "https://www.learnvisually.fun/practice/cn/tcp-udp.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Computer Networks", "item": "https://www.learnvisually.fun/practice/cn/"}, {"@type": "ListItem", "position": 3, "name": "TCP & UDP: connections, sequence numbers, sockets", "item": "https://www.learnvisually.fun/practice/cn/tcp-udp.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="cn" data-lvt-t="tcp-udp" data-lvt-title="TCP &amp; UDP: connections, sequence numbers, sockets">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Computer Networks</a> › <span aria-current="page">TCP &amp; UDP: connections, sequence numbers, sockets</span></nav>
+<h1>TCP &amp; UDP: connections, sequence numbers, sockets — GATE previous year questions</h1>
+<p class="lvt-lede">All 23 GATE CSE questions on <b>TCP &amp; UDP: connections, sequence numbers, sockets</b> from 2004–2026 (16 one-mark, 7 two-mark), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">13 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gatecs-2025-s1-144443" data-id="gatecs-2025-s1-144443" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [1, 3]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2025 Set 1</span><span class="lvt-tag">MSQ · 1 mark</span></header>
+<div class="lvt-qtext">In TCP's three-way handshake the three segments are P1, P2, P3 in order. Which statements about their header flags are true?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2025-s1-144443" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">P3: SYN = 1, ACK = 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s1-144443" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">P2: SYN = 1, ACK = 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s1-144443" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">P2: SYN = 0, ACK = 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s1-144443" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">P1: SYN = 1</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B), (D)</p><ol><li>P1 is the SYN (SYN = 1).</li><li>P2 is the SYN-ACK (SYN = 1, ACK = 1).</li><li>P3 is the plain ACK (SYN = 0, ACK = 1).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s1-13861" data-id="gatecs-2024-s1-13861" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [1, 2]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2024 Set 1</span><span class="lvt-tag">MSQ · 1 mark</span></header>
+<div class="lvt-qtext">TCP client P connects to server Q. N<sub>P</sub> is the sequence number in P's SYN; N<sub>Q</sub> is the ACK number in Q's SYN-ACK. Which statements are correct?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13861" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">N<sub>P</sub> is always 0 for a new connection</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13861" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">N<sub>Q</sub> = N<sub>P</sub> + 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13861" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">N<sub>P</sub> is chosen randomly by P</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2024-s1-13861" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">N<sub>Q</sub> = N<sub>P</sub></span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B), (C)</p><ol><li>The initial sequence number is chosen (pseudo-)randomly, not always 0.</li><li>The SYN consumes one sequence number, so Q acknowledges N<sub>P</sub> + 1.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-6792" data-id="gatecs-2008-6792" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">What is the largest amount of data the application layer can hand to TCP below it in one go?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-6792" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Any size</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6792" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2<sup>16</sup> bytes − size of the TCP header</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6792" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2<sup>16</sup> bytes</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6792" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1500 bytes</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>TCP offers a byte stream: it cuts whatever the application writes into segments itself.</li><li>So there is no fixed limit on what the application passes down (2<sup>16</sup> limits an IP datagram, 1500 bytes an Ethernet frame).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s1-6686" data-id="gatecs-2015-s1-6686" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2015 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Two hosts transfer a large file over TCP. Which statements are FALSE?<br>1. If a segment has sequence number m, the next segment always has m + 1.<br>2. If the estimated RTT is t s, the retransmission timeout is always ≥ t s.<br>3. The advertised window never changes during the connection.<br>4. Unacknowledged bytes at the sender never exceed the advertised window.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s1-6686" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">3 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-6686" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1 and 3 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-6686" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1 and 4 only</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s1-6686" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2 and 4 only</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>1 is false: sequence numbers count bytes, so the next segment is m + (bytes in the segment).</li><li>3 is false: the receiver advertises a new window as its buffer fills and empties.</li><li>2 and 4 are true (RTO is set above the RTT estimate; the sender stays within the window).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2022-10412" data-id="gatecs-2022-10412" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [33, 33]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2022</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">TCP runs over a 1 Gbps link with maximum segment lifetime (MSL) 60 s. What is the minimum number of sequence-number bits so that the sequence space does not wrap around within one MSL?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 5" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 33</p><ol><li>Bytes sent in 60 s = 60 × 10<sup>9</sup> / 8 = 7.5 × 10<sup>9</sup>.</li><li>log<sub>2</sub>(7.5 × 10<sup>9</sup>) ≈ 32.8 → 33 bits.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2018-6699" data-id="gatecs-2018-6699" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [34, 34]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2018</span><span class="lvt-tag">NAT · 1 mark</span></header>
+<div class="lvt-qtext">A long-lived TCP session runs at 1 Gbps end to end and starts with sequence number 1234. At least how many seconds (rounded to the nearest integer) pass before the same sequence number can come up again?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 6" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 34</p><ol><li>TCP numbers bytes with 32 bits → 2<sup>32</sup> bytes before wrap-around.</li><li>1 Gbps = 1.25 × 10<sup>8</sup> bytes/s → 2<sup>32</sup> / 1.25×10<sup>8</sup> ≈ 34.36 s → 34.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s3-6605" data-id="gatecs-2014-s3-6605" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2014 Set 3</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Each host on an IPv4 network has a battery-backed clock with 1-second resolution and must create up to 1000 unique IDs per second. Every host has a globally unique IPv4 address. A 50-bit globally unique ID is designed. After how many seconds do a host's IDs wrap around?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s3-6605" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">128</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s3-6605" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">64</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s3-6605" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">256</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s3-6605" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">512</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>32 of the 50 bits hold the host's IPv4 address; 18 bits are left.</li><li>1000 IDs per second need 10 bits (2<sup>10</sup> = 1024).</li><li>8 bits remain for the time → 2<sup>8</sup> = 256 s.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2023-12058" data-id="gatecs-2023-12058" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2023</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">You design a reliable byte-stream protocol 'myTCP' for a 100 Mbps network with 150 ms RTT and a maximum segment lifetime of 2 minutes. Which sequence-number field length is NOT valid?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2023-12058" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">30 bits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2023-12058" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">32 bits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2023-12058" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">34 bits</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2023-12058" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">36 bits</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Bytes that can be sent in 120 s = 120 × 10<sup>8</sup> / 8 = 1.5 × 10<sup>9</sup>.</li><li>log<sub>2</sub>(1.5 × 10<sup>9</sup>) ≈ 30.5 → at least 31 bits are needed, so 30 bits is too few.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2007-6695" data-id="gateit-2007-6695" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE IT 2007</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A TCP sender with no outstanding ACKs sends two segments back to back with sequence numbers 230 and 290. The first is lost and the second arrives. X = bytes of data in the first segment, Y = the ACK number the receiver sends. What are X and Y?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2007-6695" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">60 and 290</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-6695" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">230 and 291</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-6695" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">60 and 231</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-6695" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">60 and 230</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>The first segment holds bytes 230…289 → X = 60.</li><li>The receiver still waits for byte 230, so its (duplicate) ACK carries Y = 230.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2007-6694" data-id="gateit-2007-6694" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE IT 2007</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">About the TCP retransmission timeout: (i) it is fixed for the whole connection to the RTT measured during connection set-up; (ii) it is set by a suitable RTT-estimation algorithm; (iii) it is set to twice the one-way propagation delay. Which holds?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2007-6694" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(i) false, (ii) and (iii) true</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-6694" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(i) and (iii) false, (ii) true</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-6694" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(i) and (ii) false, (iii) true</span></label></li>
+<li><label><input type="radio" name="a-gateit-2007-6694" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(i), (ii) and (iii) false</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>RTT changes with load and route, so TCP keeps estimating it (smoothed RTT + variance) and sets the timeout from that: (ii) true.</li><li>A fixed value from set-up, or 2 × propagation delay (queuing ignored), would not work: (i) and (iii) false.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–23</span></h2>
+<article class="lvt-q" id="q-gatecs-2026-s1-221503" data-id="gatecs-2026-s1-221503" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE CS 2026 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">About a TCP connection between a client and a server, which statement is true?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2026-s1-221503" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Client and server use a two-way handshake before data transfer</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-221503" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">The server cannot start closing the connection before the client does</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-221503" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">A TCP connection is half-duplex</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-221503" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Client and server can start closing the connection at the same time</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>TCP opens with a three-way handshake and is full-duplex (A, C false).</li><li>Either side may send FIN first (B false); both may send FIN at once — the simultaneous close is part of TCP's state machine (D true).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-6621" data-id="gateit-2004-6621" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">In TCP, a unique sequence number is given to each …</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-6621" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">byte</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6621" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">word</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6621" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">segment</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-6621" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">message</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>TCP numbers every byte of the stream; a segment's sequence number is that of its first byte.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s2-6689" data-id="gatecs-2015-s2-6689" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE CS 2015 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A TCP connection has bandwidth 1048560 bits/s. Let α be the RTT (ms, rounded) beyond which the window scale option is needed, and β the largest window possible with window scaling. What are α and β?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s2-6689" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">63 ms, 65535 × 2<sup>14</sup></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s2-6689" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">63 ms, 65535 × 2<sup>16</sup></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s2-6689" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">500 ms, 65535 × 2<sup>14</sup></span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s2-6689" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">500 ms, 65535 × 2<sup>16</sup></span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Without scaling the window is at most 65535 bytes = 524280 bits.</li><li>Pipe = bandwidth × RTT exceeds that when RTT > 524280 / 1048560 s = 0.5 s → α = 500 ms.</li><li>The scale shift is at most 14 → β = 65535 × 2<sup>14</sup>.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2008-6696" data-id="gateit-2008-6696" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE IT 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Which statements are TRUE? (S1) TCP does both congestion control and flow control. (S2) UDP does congestion control but not flow control. (S3) Fast retransmit deals with congestion but not flow control. (S4) Slow start deals with both congestion and flow control.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2008-6696" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">S1, S2 and S3 only</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6696" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">S1 and S3 only</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6696" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">S3 and S4 only</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6696" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">S1, S3 and S4 only</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>S1 true (congestion window + advertised window). S2 false — UDP does neither.</li><li>S3 true — it reacts to loss signals (3 duplicate ACKs). S4 false — slow start is purely congestion control.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2008-6697" data-id="gateit-2008-6697" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE IT 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">In TCP's three-way handshake (client SYN → server SYN + ACK → client ACK), which statements are TRUE?<br>(S1) If the server's SYN + ACK is lost, the connection is not established.<br>(S2) If the client's final ACK is lost, the connection cannot be established.<br>(S3) With no loss the server goes LISTEN → SYN_RCVD → SYN_SENT → ESTABLISHED.<br>(S4) With no loss the server goes LISTEN → SYN_RCVD → ESTABLISHED.</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2008-6697" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">S2 and S3 only</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6697" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">S1 and S4</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6697" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">S1 and S3</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-6697" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">S2 and S4</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Without the SYN + ACK the client never completes the handshake: S1 true.</li><li>A lost final ACK is recovered — the client's first data segment also carries the ACK, so the connection still gets established: S2 false.</li><li>The server never passes through SYN_SENT (that is the client's state): S3 false, S4 true.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s2-6681" data-id="gatecs-2014-s2-6681" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2014 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which socket API call turns an unconnected active TCP socket into a passive (listening) socket?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s2-6681" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">connect</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6681" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">bind</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6681" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">listen</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-6681" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">accept</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>listen() marks the socket as passive, ready to accept incoming connections.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2008-6677" data-id="gatecs-2008-6677" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2008</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which system call causes a SYN segment to be sent?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2008-6677" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">socket</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6677" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">bind</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6677" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">listen</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2008-6677" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">connect</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>socket, bind and listen only set up local state; connect starts the three-way handshake by sending SYN.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s1-8632" data-id="gatecs-2017-s1-8632" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE CS 2017 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">A TCP client finishes sending and calls close: a FIN goes to the server, the server's TCP replies with an ACK, and the client receives it. In which state (RFC 793) does the client now wait for the server's FIN?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2017-s1-8632" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">LAST-ACK</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s1-8632" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">TIME-WAIT</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s1-8632" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">FIN-WAIT-1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s1-8632" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">FIN-WAIT-2</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>After sending FIN the client is in FIN-WAIT-1; when its FIN is ACKed it moves to FIN-WAIT-2 and waits there for the server's FIN.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s2-6722" data-id="gatecs-2021-s2-6722" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE CS 2021 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">In TCP's three-way handshake between P and Q, X and Y are the random 32-bit initial sequence numbers of P and Q. P sends a segment with SYN = 1, SEQ = X, ACK bit = 0, and Q accepts. What does Q's reply header contain?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2021-s2-6722" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">SYN = 1, SEQ = X+1, ACK bit = 0, ACK number = Y, FIN = 0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-6722" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">SYN = 0, SEQ = X+1, ACK bit = 0, ACK number = Y, FIN = 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-6722" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">SYN = 1, SEQ = Y, ACK bit = 1, ACK number = X+1, FIN = 0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-6722" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">SYN = 1, SEQ = Y, ACK bit = 1, ACK number = X, FIN = 0</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Q's reply is the SYN-ACK: SYN = 1 with Q's own number SEQ = Y.</li><li>It acknowledges P's SYN (which uses one sequence number): ACK bit = 1, ACK number = X + 1; FIN = 0.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2018-6700" data-id="gatecs-2018-6700" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 2018</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Match each field with its length in bits.<br>P. UDP header's port number &nbsp; Q. Ethernet MAC address &nbsp; R. IPv6 Next Header &nbsp; S. TCP header's sequence number<br>I. 48 &nbsp; II. 8 &nbsp; III. 32 &nbsp; IV. 16</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2018-6700" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">P–III, Q–IV, R–II, S–I</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-6700" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">P–II, Q–I, R–IV, S–III</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-6700" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">P–IV, Q–I, R–II, S–III</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2018-6700" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">P–IV, Q–I, R–III, S–II</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Port numbers are 16 bits (P–IV).</li><li>A MAC address is 48 bits (Q–I).</li><li>IPv6 Next Header is 8 bits (R–II).</li><li>TCP sequence number is 32 bits (S–III).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s2-13973" data-id="gatecs-2024-s2-13973" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q21</span><span class="lvt-tag">GATE CS 2024 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Node X has a TCP connection to Y; packets go through IP router R, and Ethernet switch S is the first switch between X and R. For a packet from X to Y, what is true about its destination addresses as it leaves X?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2024-s2-13973" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">The destination MAC address is Y's</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13973" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">The destination IP address is R's</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13973" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">The destination IP address is Y's</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13973" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">The destination MAC address is S's</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>The IP destination stays Y end to end.</li><li>The MAC destination is the next IP hop, router R (a switch has no MAC address as a frame destination) — so neither Y's nor S's MAC.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s3-6690" data-id="gatecs-2015-s3-6690" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q22</span><span class="lvt-tag">GATE CS 2015 Set 3</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Statements: I. TCP connections are full duplex. II. TCP has no selective-acknowledgement option. III. TCP connections are message streams. Which are correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s3-6690" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Only I</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6690" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Only I and II</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6690" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Only II and III</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-6690" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">All of I, II and III</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>I: true — both sides send at the same time.</li><li>II: false — TCP has the SACK option.</li><li>III: false — TCP is a byte stream; message boundaries are not kept.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s1-6723" data-id="gatecs-2021-s1-6723" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 1, 2]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q23</span><span class="lvt-tag">GATE CS 2021 Set 1</span><span class="lvt-tag">MSQ · 2 marks</span></header>
+<div class="lvt-qtext">A TCP server listens on port P on host S and a client is connected to it. While the connection is open, S crashes and reboots. The client does not use keepalive. Which behaviours are possible?</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2021-s1-6723" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">A client waiting to receive a packet may wait forever</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2021-s1-6723" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">The server application on S can listen on P again after the reboot</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2021-s1-6723" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">If the client sends a packet after the reboot, it gets a RST segment</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2021-s1-6723" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">If the client sends a packet after the reboot, it gets a FIN segment</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (B), (C)</p><ol><li>(A) A client only waiting to receive gets nothing, and without keepalive it may wait forever.</li><li>(B) After reboot the server program can listen on P again.</li><li>(C) A segment for the old connection reaches a TCP that has no record of it → it answers with RST.</li><li>(D) FIN is only sent on an orderly close, not after a crash → not possible.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Computer Networks topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

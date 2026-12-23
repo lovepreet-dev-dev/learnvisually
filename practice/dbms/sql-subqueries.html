@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Subqueries GATE PYQs (18 questions, 2005–2025) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 18 GATE CSE previous year questions on SQL Subqueries (DBMS, 2005–2025) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/dbms/sql-subqueries.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="SQL Subqueries GATE PYQs (18 questions, 2005–2025) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 18 GATE CSE previous year questions on SQL Subqueries (DBMS, 2005–2025) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/dbms/sql-subqueries.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SQL Subqueries GATE PYQs (18 questions, 2005–2025) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 18 GATE CSE previous year questions on SQL Subqueries (DBMS, 2005–2025) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "SQL Subqueries — GATE CSE previous year questions", "about": "SQL Subqueries", "educationalLevel": "GATE CSE", "numberOfQuestions": 18, "url": "https://www.learnvisually.fun/practice/dbms/sql-subqueries.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "DBMS", "item": "https://www.learnvisually.fun/practice/dbms/"}, {"@type": "ListItem", "position": 3, "name": "SQL Subqueries", "item": "https://www.learnvisually.fun/practice/dbms/sql-subqueries.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="dbms" data-lvt-t="sql-subqueries" data-lvt-title="SQL Subqueries">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">DBMS</a> › <span aria-current="page">SQL Subqueries</span></nav>
+<h1>SQL Subqueries — GATE previous year questions</h1>
+<p class="lvt-lede">All 18 GATE CSE questions on <b>SQL Subqueries</b> from 2005–2025 (3 one-mark, 15 two-mark), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-learn">New to this topic? <a href="../../cs/dbms/sql-subqueries.html">Learn SQL Subqueries visually</a> first.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">8 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gatecs-2007-5142" data-id="gatecs-2007-5142" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">employee(empId, name, department, salary); department 5 has more than one employee. We want the employees who earn more than <b>everyone</b> in department 5.<br>Q1: SELECT e.empId FROM employee e WHERE NOT EXISTS (SELECT * FROM employee s WHERE s.department = '5' AND s.salary &gt;= e.salary)<br>Q2: SELECT e.empId FROM employee e WHERE e.salary &gt; ANY (SELECT DISTINCT salary FROM employee s WHERE s.department = '5')<br>Which is true for any employee table?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-5142" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Q1 is the correct query</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-5142" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Q2 is the correct query</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-5142" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Q1 and Q2 give the same answer</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-5142" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Neither is correct</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Q1: there is no department-5 employee earning as much as e or more — so e earns more than all of them. Correct.</li><li>Q2: &gt; ANY only needs e to beat the <b>lowest</b> salary of department 5. Wrong.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s1-144500" data-id="gatecs-2025-s1-144500" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [26, 26]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2025 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">player(pid, pname, age) = (1 Jasprit 31), (2 Atharva 24), (3 Ishan 26), (4 Axar 30). coach(cid, cname) = (101 Ricky), (102 Mark), (103 Trevor). team(tid, tname, city, cid) = (10 MI Mumbai 102), (20 DC Delhi 101), (30 PK Mohali 103). members(pid, tid) = (1, 10), (2, 30), (3, 10), (4, 20). What does this return?<br><code>SELECT MIN(P.age) FROM player P WHERE P.pid IN (SELECT M.pid FROM team T, coach C, members M WHERE C.cname = 'Mark' AND T.cid = C.cid AND M.tid = T.tid)</code></div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 2" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 26</p><ol><li>Mark is coach 102, who coaches team 10 (MI). Members of team 10: pids 1 and 3.</li><li>Their ages are 31 and 26, so MIN = <b>26</b> (lab preset 'GATE 2025').</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s3-5155" data-id="gatecs-2015-s3-5155" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2015 Set 3</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Cinema(theater, address, capacity). Which ending makes <code>SELECT P1.address FROM Cinema P1 …</code> always return the addresses of the theatres with the maximum capacity?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s3-5155" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">WHERE P1.capacity &gt;= ALL (SELECT P2.capacity FROM Cinema P2)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-5155" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">WHERE P1.capacity &gt;= ANY (SELECT P2.capacity FROM Cinema P2)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-5155" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">WHERE P1.capacity &gt; ALL (SELECT MAX(P2.capacity) FROM Cinema P2)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-5155" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">WHERE P1.capacity &gt; ANY (SELECT MAX(P2.capacity) FROM Cinema P2)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>&gt;= ALL: at least as large as every capacity, i.e. equal to the maximum. Correct, and ties are all returned.</li><li>&gt;= ANY is true for everyone (each row is &gt;= itself). (C) and (D) need to be strictly greater than the maximum — never true.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2010-4859" data-id="gatecs-2010-4859" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2010</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Passenger(pid, pname, age) = (0, Sachin, 65), (1, Rahul, 66), (2, Sourav, 67), (3, Anil, 69). Reservation(pid, class, tid) = (0, AC, 8200), (1, AC, 8201), (2, SC, 8201), (5, AC, 8203), (1, SC, 8204), (3, AC, 8202). Which pids does this return?<br><code>SELECT pid FROM Reservation WHERE class = 'AC' AND EXISTS (SELECT * FROM Passenger WHERE age &gt; 65 AND Passenger.pid = Reservation.pid)</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2010-4859" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1, 0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2010-4859" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">1, 2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2010-4859" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">1, 3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2010-4859" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1, 5</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>AC reservations: pids 0, 1, 5, 3.</li><li>pid 0: Sachin is 65, not &gt; 65 → no. pid 1: Rahul 66 → yes. pid 5: no such passenger → no. pid 3: Anil 69 → yes.</li><li>Answer <b>1, 3</b> (lab preset 'GATE 2010').</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s2-144625" data-id="gatecs-2025-s2-144625" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 2, 3]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2025 Set 2</span><span class="lvt-tag">MSQ · 2 marks</span></header>
+<div class="lvt-qtext">Students(rollno, name, age, cgpa), Courses(courseno, cname, credits), Enrolled(rollno, courseno, grade). Which queries return the names of the students enrolled in course 1470? (Select all that apply.)</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2025-s2-144625" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">SELECT S.name FROM Students S WHERE EXISTS (SELECT * FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno);</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s2-144625" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">SELECT S.name FROM Students S WHERE SIZEOF (SELECT * FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno) &gt; 0;</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s2-144625" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">SELECT S.name FROM Students S WHERE 0 &lt; (SELECT COUNT(*) FROM Enrolled E WHERE E.courseno = 1470 AND E.rollno = S.rollno);</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2025-s2-144625" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">SELECT S.name FROM Students S NATURAL JOIN Enrolled E WHERE E.courseno = 1470;</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (C), (D)</p><ol><li>A: correlated EXISTS — correct. C: correlated COUNT &gt; 0 — the same test, correct.</li><li>D: Students and Enrolled share only rollno, so the natural join pairs each student with their enrolments; filtering course 1470 gives the names — correct.</li><li>B: SQL has no SIZEOF function, so it is not a valid query.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-5147" data-id="gatecs-2005-5147" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">book(title, price) holds books, no two with the same price. What does this query list?<br><code>SELECT title FROM book AS B WHERE (SELECT COUNT(*) FROM book AS T WHERE T.price &gt; B.price) &lt; 5</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-5147" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Titles of the four most expensive books</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-5147" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Title of the fifth cheapest book</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-5147" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Title of the fifth most expensive book</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-5147" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Titles of the five most expensive books</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>For each book B the correlated subquery counts the books that cost more than B.</li><li>The most expensive book has 0 dearer books, the 5th most expensive has 4, the 6th has 5.</li><li>Count &lt; 5 keeps ranks 1 to 5: the <b>five most expensive</b> books. (Lab preset 'GATE 2005' shows it on seven books.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2009-4987" data-id="gatecs-2009-4987" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2009</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Suppliers(sid, sname, city, street), Parts(pid, pname, color), Catalog(sid, pid, cost); all non-empty. How is this query best described?<br><code>SELECT S.sname FROM Suppliers S WHERE S.sid NOT IN (SELECT C.sid FROM Catalog C WHERE C.pid NOT IN (SELECT P.pid FROM Parts P WHERE P.color &lt;&gt; 'blue'))</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2009-4987" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Names of all suppliers who have supplied a non-blue part</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4987" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Names of all suppliers who have not supplied a non-blue part</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4987" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Names of all suppliers who have supplied only blue parts</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4987" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Names of all suppliers who have not supplied only blue parts</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Innermost: the ids of non-blue parts. Middle: catalog rows whose part is <b>not</b> non-blue, i.e. blue parts → suppliers who supply some blue part.</li><li>Outer: suppliers <b>not</b> in that list — suppliers who supplied no blue part at all. (Checked in MiniSQL: a supplier with only red parts and one with no parts are returned; 'only blue' and 'blue + red' suppliers are not.)</li><li>Every supplier returned has certainly not supplied only blue parts, which is the official key (D). A, B and C each fail on one of those suppliers.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2022-10408" data-id="gatecs-2022-10408" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2022</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Student(sNo, sName, dNo) = (S01 James D01), (S02 Rocky D01), (S03 Jackson D02), (S04 Jane D01), (S05 Milli D02). Course(cNo, cName, dNo) = (C11 DS D01), (C12 OS D01), (C21 DE D02), (C22 PT D02), (C23 CV D03). Register(sNo, cNo) = (S01 C11), (S01 C12), (S02 C11), (S03 C21), (S03 C22), (S03 C23), (S04 C11), (S04 C12), (S05 C11), (S05 C21). How many rows does this return?<br><code>SELECT * FROM Student AS S WHERE NOT EXISTS (SELECT cNo FROM Course WHERE dNo = 'D01' EXCEPT SELECT cNo FROM Register WHERE sNo = S.sNo)</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2022-10408" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2022-10408" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2022-10408" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2022-10408" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">0</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>D01 courses: C11, C12. For each student, the inner query lists the D01 courses they did <b>not</b> register for.</li><li>S01 and S04 registered for both → empty → kept. S02 misses C12, S03 misses both, S05 misses C12.</li><li><b>2</b> rows (lab preset 'GATE 2022').</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-5193" data-id="gatecs-2006-5193" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">enrolled(student, course) has key (student, course); paid(student, amount) has key student. No NULLs, no foreign keys.<br>Q1: SELECT student FROM enrolled WHERE student IN (SELECT student FROM paid)<br>Q2: SELECT student FROM paid WHERE student IN (SELECT student FROM enrolled)<br>Q3: SELECT E.student FROM enrolled E, paid P WHERE E.student = P.student<br>Q4: SELECT student FROM paid WHERE EXISTS (SELECT * FROM enrolled WHERE enrolled.student = paid.student)<br>Which statement is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-5193" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">All four return identical row sets for every database</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5193" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Q2 and Q4 always return identical row sets, but some databases make Q1 and Q2 differ</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5193" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Some databases make Q3 return strictly fewer rows than Q2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5193" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Some databases make Q4 hit an integrity violation at run time</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Q2 and Q4 both return each paid student once if they are enrolled in anything: always identical.</li><li>Q1 returns a student once <b>per course</b> (enrolled has one row per course), so a student in two courses appears twice in Q1 but once in Q2.</li><li>Q3 also has one row per enrolment, so it is never smaller than Q2. A SELECT cannot violate integrity.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2006-7879" data-id="gateit-2006-7879" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE IT 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Drivers(did, dname, rating, age): 22 Karthikeyan, 29 Salman, 31 Boris, 32 Amoldt, 58 Schumacher, 64 Sachin, 71 Senna, 74 Sachin, 85 Rahul, 95 Ralph. Cars(cid, cname, colour): 101 Renault blue, 102 Renault red, 103 Ferrari green, 104 Jaguar red. Reserves(did, cid): (22, 101), (22, 102), (22, 103), (22, 104), (31, 102), (31, 103), (31, 104), (64, 101), (64, 102), (74, 103). What is the output?<br><code>SELECT D.dname FROM Drivers D WHERE D.did IN (SELECT R.did FROM Cars C, Reserves R WHERE R.cid = C.cid AND C.colour = 'red' INTERSECT SELECT R.did FROM Cars C, Reserves R WHERE R.cid = C.cid AND C.colour = 'green')</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2006-7879" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Karthikeyan, Boris</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7879" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Sachin, Salman</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7879" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Karthikeyan, Boris, Sachin</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7879" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Schumacher, Senna</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Reserved a red car (102 or 104): 22, 31, 64. Reserved the green car 103: 22, 31, 74.</li><li>Both: 22 and 31 → <b>Karthikeyan, Boris</b>. The two Sachins have different ids (64 red only, 74 green only).</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–18</span></h2>
+<article class="lvt-q" id="q-gateit-2006-7880" data-id="gateit-2006-7880" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE IT 2006</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Same three tables as the previous question — Drivers(did, dname, rating, age): 22, 29, 31, 32, 58, 64, 71, 74, 85, 95 (stored in ascending did order); Cars(cid, cname, colour): 101 blue, 102 red, 103 green, 104 red (ascending cid); Reserves(did, cid): (22, 101), (22, 102), (22, 103), (22, 104), (31, 102), (31, 103), (31, 104), (64, 101), (64, 102), (74, 103). There is no index.<br><code>SELECT D.dname FROM Drivers D WHERE D.did IN (SELECT R.did FROM Cars C, Reserves R WHERE R.cid = C.cid AND C.colour = 'red' INTERSECT SELECT R.did FROM Cars C, Reserves R WHERE R.cid = C.cid AND C.colour = 'green')</code><br>Let n be the number of comparisons when this query is executed optimally, a tuple being located by its primary key with linear search. In which range does n lie?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2006-7880" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">36 – 40</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7880" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">44 – 48</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7880" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">60 – 64</span></label></li>
+<li><label><input type="radio" name="a-gateit-2006-7880" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">100 – 104</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Red part: scan Cars once (4 comparisons) → red cars 102 and 104. For each red car scan Reserves (2 × 10 = 20) → drivers {22, 31, 64}.</li><li>Green part: scan Cars (4) → car 103; scan Reserves (10) → drivers {22, 31, 74}.</li><li>INTERSECT: look each green driver up in {22, 31, 64}: 22 found at try 1, 31 at try 2, 74 not found after 3 → 6 comparisons → {22, 31}.</li><li>Fetch names by linear search on did in Drivers: 22 at position 1, 31 at position 3 → 4 comparisons.</li><li>n = 4 + 20 + 4 + 10 + 6 + 4 = 48 (44 if Cars is scanned only once for both colours) → the range 44 – 48.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2017-s2-8616" data-id="gatecs-2017-s2-8616" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [7, 7]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">top_scorer(player, country, goals) = Klose Germany 16, Ronaldo Brazil 15, G Müller Germany 14, Fontaine France 13, Pelé Brazil 12, Klinsmann Germany 11, Kocsis Hungary 11, Batistuta Argentina 10, Cubillas Peru 10, Lato Poland 10, Lineker England 10, T Müller Germany 10, Rahn Germany 10. How many rows does this return?<br><code>SELECT ta.player FROM top_scorer AS ta WHERE ta.goals &gt; ALL (SELECT tb.goals FROM top_scorer AS tb WHERE tb.country = 'Spain') AND ta.goals &gt; ANY (SELECT tc.goals FROM top_scorer AS tc WHERE tc.country = 'Germany')</code></div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 12" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 7</p><ol><li>No Spanish player: &gt; ALL of an empty list is TRUE for all.</li><li>&gt; ANY of Germany's goals (16, 14, 11, 10, 10) = more than 10 goals.</li><li>Klose, Ronaldo, G Müller, Fontaine, Pelé, Klinsmann, Kocsis → <b>7</b> (lab preset 'GATE 2017').</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2020-9660" data-id="gatecs-2020-9660" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Suppliers(sno, sname, location) = S1, S2, S3. Catalogue(sno, pno, cost) = (S1, P1, 150), (S1, P2, 50), (S1, P3, 100), (S2, P4, 200), (S2, P5, 250), (S3, P1, 250), (S3, P2, 150), (S3, P5, 300), (S3, P4, 250). How many rows does this return?<br><code>SELECT s.sno, s.sname FROM Suppliers s, Catalogue c WHERE s.sno = c.sno AND cost &gt; (SELECT AVG(cost) FROM Catalogue WHERE pno = 'P4' GROUP BY pno)</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2020-9660" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-9660" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">5</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-9660" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-9660" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>P4 costs 200 and 250: average 225. The subquery is not correlated, so it runs once.</li><li>Catalogue rows with cost &gt; 225: (S2, P5, 250), (S3, P1, 250), (S3, P5, 300), (S3, P4, 250).</li><li>No DISTINCT, so all <b>4</b> joined rows are returned (S3 three times).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s1-5143" data-id="gatecs-2014-s1-5143" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 2014 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">employees(emp-id, first-name, last-name, hire-date, dept-id, salary) and departments(dept-id, dept-name, manager-id, location-id). To list the last names and hire dates of the latest hires in each department at location 1700, this is run:<br><code>SELECT last-name, hire-date FROM employees WHERE (dept-id, hire-date) IN (SELECT dept-id, MAX(hire-date) FROM employees JOIN departments USING(dept-id) WHERE location-id = 1700 GROUP BY dept-id)</code><br>What happens?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s1-5143" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">It runs but gives a wrong result</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-5143" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">It runs and gives the correct result</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-5143" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">It fails because of the pairwise (two-column) comparison</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s1-5143" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">It fails because GROUP BY cannot be used with a join inside a subquery</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>The subquery returns one (dept-id, latest hire-date) pair per department at location 1700.</li><li>A row-value IN compares both columns together, which standard SQL (and Oracle, where this question comes from) allows. Each employee hired on their department's latest date is listed: correct.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s2-5144" data-id="gatecs-2014-s2-5144" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE CS 2014 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">SQL relations may contain duplicate tuples. Which query <b>always</b> gives the same answer as <code>SELECT * FROM R WHERE a IN (SELECT S.a FROM S)</code>?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s2-5144" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">SELECT R.* FROM R, S WHERE R.a = S.a</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-5144" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">SELECT DISTINCT R.* FROM R, S WHERE R.a = S.a</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-5144" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">SELECT R.* FROM R, (SELECT DISTINCT a FROM S) AS S1 WHERE R.a = S1.a</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-5144" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">SELECT R.* FROM R, S WHERE R.a = S.a AND IS UNIQUE R</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>IN returns every R row (with R's own duplicates) once if its a appears in S.</li><li>(A) repeats an R row for every matching S row. (B) also removes R's own duplicates. (D) is not valid SQL.</li><li>(C) joins with the distinct a-values of S, so each R row matches at most once: identical to IN (lab preset 'GATE 2014').</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s3-5192" data-id="gatecs-2014-s3-5192" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2014 Set 3</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">employee(empId, empName, empDept) and customer(custId, custName, salesRepId, rating); salesRepId refers to empId, and every employee has at least one customer. What does this return?<br><code>SELECT empName FROM employee E WHERE NOT EXISTS (SELECT custId FROM customer C WHERE C.salesRepId = E.empId AND C.rating &lt;&gt; 'GOOD')</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s3-5192" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Employees with at least one customer rated GOOD</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s3-5192" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Employees with at most one customer rated GOOD</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s3-5192" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Employees with no customer rated GOOD</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s3-5192" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Employees all of whose customers are rated GOOD</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>The subquery lists E's customers whose rating is not GOOD.</li><li>NOT EXISTS keeps E when there is no such customer — every one of E's customers is GOOD (and E has at least one).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-2940" data-id="gatecs-2012-2940" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A(id, name, age) = (12, Arun, 60), (15, Shreya, 24), (99, Rohit, 11). B(id, name, age) = (15, Shreya, 24), (25, Hari, 40), (98, Rohit, 20), (99, Rohit, 11). (A third table C is not used.) How many rows does this return?<br><code>SELECT A.id FROM A WHERE A.age &gt; ALL (SELECT B.age FROM B WHERE B.name = 'arun')</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-2940" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2940" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">3</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2940" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">0</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2940" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">1</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>B has no row named arun, so the subquery returns an empty list.</li><li>&gt; ALL of an empty list is TRUE, so every row of A qualifies: <b>3</b> rows (lab preset 'GATE 2012').</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2005-5158" data-id="gateit-2005-5158" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE IT 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Supply(supplierid, itemcode) and Inventory(itemcode, warehouse, stocklevel). For the Nagpur warehouse, what does this query find?<br><code>SELECT DISTINCT STMP.supplierid FROM Supply AS STMP WHERE NOT UNIQUE (SELECT ITMP.supplierid FROM Inventory, Supply AS ITMP WHERE STMP.supplierid = ITMP.supplierid AND ITMP.itemcode = Inventory.itemcode AND Inventory.warehouse = 'Nagpur')</code></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2005-5158" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Suppliers who do not supply any item</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5158" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Suppliers who supply exactly one item</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5158" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Suppliers who supply one or more items</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-5158" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Suppliers who supply two or more items</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>For a supplier, the subquery returns that supplier's id once for every item they supply that is stocked in Nagpur.</li><li>UNIQUE is TRUE when the result has no duplicate rows; NOT UNIQUE needs a duplicate, i.e. the id appears at least twice.</li><li>So the supplier supplies <b>two or more</b> items kept at Nagpur.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More DBMS topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>

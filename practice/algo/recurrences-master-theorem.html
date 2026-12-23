@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recurrences &amp; Master Theorem GATE PYQs (36 questions, 1996–2026) with solutions | Learn Visually</title>
+    <!-- meta:start -->
+    <meta name="description" content="Practise all 36 GATE CSE previous year questions on Recurrences &amp; Master Theorem (Algorithms, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta name="author" content="Learn Visually" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/practice/algo/recurrences-master-theorem.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Learn Visually" />
+    <meta property="og:title" content="Recurrences &amp; Master Theorem GATE PYQs (36 questions, 1996–2026) with solutions | Learn Visually" />
+    <meta property="og:description" content="Practise all 36 GATE CSE previous year questions on Recurrences &amp; Master Theorem (Algorithms, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <meta property="og:url" content="https://www.learnvisually.fun/practice/algo/recurrences-master-theorem.html" />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Recurrences &amp; Master Theorem GATE PYQs (36 questions, 1996–2026) with solutions | Learn Visually" />
+    <meta name="twitter:description" content="Practise all 36 GATE CSE previous year questions on Recurrences &amp; Master Theorem (Algorithms, 1996–2026) in sets of 10. Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up." />
+    <!-- meta:end -->
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Quiz", "name": "Recurrences & Master Theorem — GATE CSE previous year questions", "about": "Recurrences & Master Theorem", "educationalLevel": "GATE CSE", "numberOfQuestions": 36, "url": "https://www.learnvisually.fun/practice/algo/recurrences-master-theorem.html", "inLanguage": "en", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "Learn Visually", "url": "https://www.learnvisually.fun"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practice", "item": "https://www.learnvisually.fun/practice/"}, {"@type": "ListItem", "position": 2, "name": "Algorithms", "item": "https://www.learnvisually.fun/practice/algo/"}, {"@type": "ListItem", "position": 3, "name": "Recurrences & Master Theorem", "item": "https://www.learnvisually.fun/practice/algo/recurrences-master-theorem.html"}]}]}</script>
+    <script>
+      (function () {
+        try {
+          var s = localStorage.getItem("mls-theme");
+          var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+      })();
+    </script>
+    <link rel="stylesheet" href="../../assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="../../cs/assets/cs.css?v=20261217a" />
+    <link rel="stylesheet" href="../../practice/assets/practice.css?v=20261223b" />
+    <script defer src="../../cs/assets/cs-catalog.js?v=20261217y9"></script>
+    <script defer src="../../cs/assets/cs.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/practice-core.js?v=20261222a"></script>
+    <script defer src="../../practice/assets/topic.js?v=20261223b"></script>
+  </head>
+
+  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="algo" data-lvt-t="recurrences-master-theorem" data-lvt-title="Recurrences &amp; Master Theorem">
+    <div class="site-shell">
+      <section class="section lvt-page">
+<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Algorithms</a> › <span aria-current="page">Recurrences &amp; Master Theorem</span></nav>
+<h1>Recurrences &amp; Master Theorem — GATE previous year questions</h1>
+<p class="lvt-lede">All 36 GATE CSE questions on <b>Recurrences &amp; Master Theorem</b> from 1996–2026 (8 one-mark, 19 two-mark, 9 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-learn">New to this topic? <a href="../../cs/algo/recurrences-master-theorem.html">Learn Recurrences &amp; Master Theorem visually</a> first.</p>
+<nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-3" data-set="3">Set 3<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-4" data-set="4">Set 4<span class="lvt-setn">6 Q</span></a></nav>
+<section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
+<h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
+<article class="lvt-q" id="q-gatecs-2004-7476" data-id="gatecs-2004-7476" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q1</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">What is the time complexity of the following function (n &gt; 0)?<pre>int recursive(int n) {
+  if (n == 1) return 1;
+  else return recursive(n - 1) + recursive(n - 1);
+}</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-7476" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">O(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7476" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">O(n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7476" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">O(n²)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-7476" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">O(2ⁿ)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Two calls on n − 1: T(n) = 2T(n − 1) + 1 → 2ⁿ − 1 calls (recursive(10) makes 1023).</li><li>So O(2ⁿ). Storing recursive(n − 1) once and doubling it would make it O(n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2002-4358" data-id="gatecs-2002-4358" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">The solution of T(2ᵏ) = 3T(2ᵏ⁻¹) + 1 with T(1) = 1 is</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2002-4358" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2ᵏ</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-4358" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(3ᵏ⁺¹ − 1)/2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-4358" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">3^(log₂k)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-4358" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2^(log₃k)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Write U(k) = T(2ᵏ): U(k) = 3U(k − 1) + 1, U(0) = 1.</li><li>U(k) = 3ᵏ + (1 + 3 + … + 3ᵏ⁻¹) = 3ᵏ + (3ᵏ − 1)/2 = (3ᵏ⁺¹ − 1)/2. Check k = 1: 3·1 + 1 = 4 = (9 − 1)/2 ✓.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2003-4357" data-id="gatecs-2003-4357" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q3</span><span class="lvt-tag">GATE CS 2003</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">T(1) = 1 and T(n + 1) = T(n) + ⌊√(n + 1)⌋ for all n ≥ 1. What is T(m²) for m ≥ 1?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2003-4357" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">(m/6)(21m − 39) + 4</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-4357" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">(m/6)(4m² − 3m + 5)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-4357" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">(m/2)(m^2.5 − 11m + 20) − 5</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2003-4357" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">(m/6)(5m³ − 34m² + 137m − 104) + 5/6</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>(The recurrence is an image in the original.) T(m²) = Σ_{k=1..m²} ⌊√k⌋. The value ⌊√k⌋ = j for the 2j + 1 numbers k = j², …, (j+1)² − 1, and = m only for k = m².</li><li>Sum = Σ_{j=1..m−1} j(2j + 1) + m = (m/6)(4m² − 3m + 5). Check m = 2: T(4) = 1 + 1 + 1 + 2 = 5 and (2/6)(16 − 6 + 5) = 5 ✓ (checked up to m = 7).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2004-3596" data-id="gatecs-2004-3596" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">A program takes a balanced binary search tree with n leaves and computes g(x) for every node x. Computing g(x) costs min(leaves in x's left subtree, leaves in x's right subtree). What is the worst-case time?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-3596" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3596" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Θ(n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3596" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(n²)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3596" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(n² log n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>At the root the cost is about n/2; then the two children each cost about n/4, and so on: T(n) = 2T(n/2) + n/2.</li><li>Every level of the tree costs about n/2 and there are log n levels → Θ(n log n). (For n = 1024 the total is 5120 = (n/2)·log₂ n.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s1-215830" data-id="gatecs-2026-s1-215830" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2026 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">For n &gt; 1: T₁(n) = 4T₁(n/2) + T₂(n) and T₂(n) = 5T₂(n/4) + Θ(log₂ n), with T₁(n) = T₂(n) = 1 for n ≤ 1. Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2026-s1-215830" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T₁(n) = Θ(n²)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-215830" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T₁(n) = Θ(n² log₂ n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-215830" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T₁(n) = Θ(n^(log₄5))</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2026-s1-215830" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T₁(n) = Θ(n^(log₄5) · log₂ n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>T₂: a = 5, b = 4, n^(log₄5) ≈ n^1.161 beats log n → case 1: T₂(n) = Θ(n^1.161).</li><li>T₁: a = 4, b = 2, n^(log₂4) = n². f(n) = T₂(n) = n^1.161 is polynomially smaller → case 1: T₁(n) = Θ(n²).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2014-s2-4355" data-id="gatecs-2014-s2-4355" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q6</span><span class="lvt-tag">GATE CS 2014 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">With T(1) = 1, what is the solution of T(n) = 2T(n/2) + log n?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2014-s2-4355" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-4355" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Θ(n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-4355" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(n²)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2014-s2-4355" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(log n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>a = 2, b = 2 → n^(log₂2) = n. f(n) = log n = O(n^(1−ε)) → case 1.</li><li>T(n) = Θ(n): the many leaves win over the small log n work per call.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-3293" data-id="gatecs-2005-3293" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q7</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">The same foo as above is changed to store foo(i) for 0 ≤ i &lt; n as soon as each is computed (memoisation), which cuts the time a lot. What is the space complexity now?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-3293" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">O(1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-3293" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">O(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-3293" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">O(n!)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-3293" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">O(nⁿ)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>The table holds n values → O(n), and the call stack is still at most O(n) deep.</li><li>Total O(n). (In fact foo(n) = 2ⁿ⁻¹ for n ≥ 1, so a running sum would even give O(1) — but the stored-values version asked about is O(n).)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-3292" data-id="gatecs-2005-3292" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q8</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext"><pre>double foo(int n) {
+  int i; double sum;
+  if (n == 0) return 1.0;
+  sum = 0.0;
+  for (i = 0; i &lt; n; i++) sum += foo(i);
+  return sum;
+}</pre>What is the space complexity of foo?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-3292" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">O(1)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-3292" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">O(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-3292" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">O(n!)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-3292" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">O(nⁿ)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Space = deepest chain of active calls × space per call. foo(n) → foo(n − 1) → … → foo(0): depth n + 1, each frame O(1).</li><li>So O(n) stack space, even though the time is exponential (T(n) = Σ T(i) + n ≈ 2ⁿ).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2002-7573" data-id="gatecs-2002-7573" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Procedure A(n): if n ≤ 2 return 1, else return A(⌈√n⌉). Its running time is best described by</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2002-7573" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">O(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-7573" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">O(log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-7573" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">O(log log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2002-7573" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">O(1)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>One call on √n plus O(1): T(n) = T(√n) + 1.</li><li>n = 2ᵐ → S(m) = S(m/2) + 1 = Θ(log m) = Θ(log log n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1997-4366" data-id="gatecs-1997-4366" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 1997</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">T(1) = 1 and T(n) = 2T(⌊n/2⌋) + √n for n ≥ 2. Which is true?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1997-4366" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = O(√n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-4366" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = O(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-4366" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = O(log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1997-4366" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">None of these</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>a = 2, b = 2 → n^(log₂2) = n. f(n) = √n = n^0.5 is polynomially smaller → case 1.</li><li>T(n) = Θ(n), so O(n) holds (and O(√n), O(log n) do not).</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 1</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-2" data-set="2" aria-labelledby="set-2-h">
+<h2 id="set-2-h">Set 2 <span class="lvp-muted">· questions 11–20</span></h2>
+<article class="lvt-q" id="q-gatecs-1998-3314" data-id="gatecs-1998-3314" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q11</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">What does fun(95) return?<pre>function fun(x: integer): integer;
+begin
+  if x &gt; 100 then fun := x - 10
+  else fun := fun(fun(x + 11))
+end;</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1998-3314" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">89</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-3314" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">90</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-3314" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">91</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-3314" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">92</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>This is McCarthy's 91 function: for every x ≤ 101 it returns 91.</li><li>E.g. fun(95) → fun(fun(106)) = fun(96) → … → fun(101) = 91.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1998-3315" data-id="gatecs-1998-3315" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q12</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">Solve xₙ = 2xₙ₋₁ − 1 for n &gt; 1, with x₁ = 2. (The paper asked for the solution; it is given here as a choice.)</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1998-3315" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">xₙ = 2ⁿ⁻¹ + 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-3315" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">xₙ = 2ⁿ − 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-3315" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">xₙ = 2ⁿ</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1998-3315" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">xₙ = n + 1</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Subtract the fixed point 1: xₙ − 1 = 2(xₙ₋₁ − 1), and x₁ − 1 = 1.</li><li>So xₙ − 1 = 2ⁿ⁻¹ and xₙ = 2ⁿ⁻¹ + 1 (x₂ = 3, x₃ = 5, x₁₀ = 513).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2009-4969" data-id="gatecs-2009-4969" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q13</span><span class="lvt-tag">GATE CS 2009</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">T(n) = n if n ≤ 3, otherwise T(n) = T(n/3) + cn. What is the time complexity?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2009-4969" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4969" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Θ(n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4969" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(n²)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2009-4969" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(n² log n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>a = 1, b = 3 → n^(log₃1) = n⁰ = 1. f(n) = cn is polynomially bigger, and a·f(n/3) = cn/3 ≤ (1/3)·cn → case 3.</li><li>T(n) = Θ(n). (Unrolled: cn(1 + 1/3 + 1/9 + …) &lt; 1.5cn.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2008-4365" data-id="gateit-2008-4365" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE IT 2008</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">When n = 2^(2k) for some k ≥ 0, the recurrence T(n) = √2·T(n/2) + √n, T(1) = 1 evaluates to</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2008-4365" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">√n (log n + 1)</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-4365" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">√n log n</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-4365" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">√n log √n</span></label></li>
+<li><label><input type="radio" name="a-gateit-2008-4365" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">n log √n</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>a = √2, b = 2 → n^(log₂√2) = n^(1/2) = √n = f(n): master case 2 → Θ(√n log n).</li><li>Exactly: T(n)/√n = T(n/2)/√(n/2) + 1, so T(n)/√n = log₂ n + 1 → T(n) = √n(log n + 1). Check n = 4: √2·T(2) + 2 = √2(√2 + √2) + 2 = 6 = 2·(2 + 1) ✓.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2020-4375" data-id="gatecs-2020-4375" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE CS 2020</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">For parameters a and b that are both ω(1): T(n) = T(n^(1/a)) + 1 and T(b) = 1. Then T(n) is</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2020-4375" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(log_a log_b n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-4375" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Θ(log_ab n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-4375" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(log_b log_a n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2020-4375" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(log₂ log₂ n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>After k steps the argument is n^(1/aᵏ). Stop when n^(1/aᵏ) = b, i.e. log_b n = aᵏ, i.e. k = log_a(log_b n).</li><li>T(n) = k + 1 = Θ(log_a log_b n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2022-10403" data-id="gatecs-2022-10403" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 1, 2]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2022</span><span class="lvt-tag">MSQ · 2 marks</span></header>
+<div class="lvt-qtext">f(1) = 1; f(2n) = 2f(n) − 1 and f(2n + 1) = 2f(n) + 1 for n ≥ 1. Which statements are TRUE? (more than one may be correct)</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2022-10403" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">f(2ⁿ − 1) = 2ⁿ − 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-10403" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">f(2ⁿ) = 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-10403" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">f(5·2ⁿ) = 2ⁿ⁺¹ + 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2022-10403" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">f(2ⁿ + 1) = 2ⁿ + 1</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (B), (C)</p><ol><li>Reading the binary digits of the argument: each 1-bit doubles and adds 1, each 0-bit doubles and subtracts 1.</li><li>2ⁿ − 1 = 11…1 → stays 2ⁿ − 1 ✓. 2ⁿ = 10…0 → 1, 1, 1, … ✓. 5·2ⁿ: f(5) = 2f(2) + 1 = 3, then each 0-bit: 3 → 5 → 9 → … = 2ⁿ⁺¹ + 1 ✓.</li><li>f(2ⁿ + 1) = 2f(2ⁿ⁻¹) + 1 = 3 for n ≥ 2, not 2ⁿ + 1 ✗ (checked for n = 1…11 by computing f).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2015-s3-4418" data-id="gatecs-2015-s3-4418" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2015 Set 3</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">How many times is get() invoked in total (including the first call) when main() calls get(6)?<pre>void get(int n) {
+  if (n &lt; 1) return;
+  get(n - 1);
+  get(n - 3);
+  printf("%d", n);
+}</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2015-s3-4418" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">15</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-4418" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">25</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-4418" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">35</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2015-s3-4418" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">45</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Let C(n) be the number of invocations: C(n) = 1 for n &lt; 1, else C(n) = 1 + C(n − 1) + C(n − 3).</li><li>C(0) = C(−1) = C(−2) = 1, C(1) = 3, C(2) = 5, C(3) = 7, C(4) = 11, C(5) = 17, C(6) = 1 + 17 + 7 = 25 (same count by running it).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s2-13986" data-id="gatecs-2024-s2-13986" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE CS 2024 Set 2</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">T(0) = 1, T(1) = 2 and T(n) = 5T(n − 1) − 6T(n − 2) for n ≥ 2. Which statement is TRUE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2024-s2-13986" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = Θ(n·2ⁿ)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13986" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = Θ(2ⁿ)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13986" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = Θ(3ⁿ)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s2-13986" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = Θ(n·3ⁿ)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Characteristic equation x² − 5x + 6 = 0 → roots 2 and 3, so T(n) = A·2ⁿ + B·3ⁿ.</li><li>T(0) = A + B = 1, T(1) = 2A + 3B = 2 → B = 0, A = 1. So T(n) = 2ⁿ exactly (T(14) = 16384 = 2¹⁴) → Θ(2ⁿ).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-05544a12" data-id="gatecs-2016-05544a12" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [198, 198]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE CS 2016 Set 1</span><span class="lvt-tag">NAT · marks not on record</span></header>
+<div class="lvt-qtext">a₁ = 8 and aₙ = 6n² + 2n + aₙ₋₁. If a₉₉ = K × 10⁴, what is K?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 19" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 198</p><ol><li>Unroll: aₙ = 8 + Σ_{i=2..n}(6i² + 2i) = Σ_{i=1..n}(6i² + 2i) (the i = 1 term is exactly 8).</li><li>= 6·n(n+1)(2n+1)/6 + n(n+1) = n(n+1)(2n+2) = 2n(n+1)².</li><li>a₉₉ = 2·99·100² = 1,980,000 = 198 × 10⁴ → K = 198 (also checked by iterating).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s2-215831" data-id="gatecs-2026-s2-215831" data-q='{&quot;type&quot;: &quot;MSQ&quot;, &quot;answer&quot;: [0, 1]}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 2026 Set 2</span><span class="lvt-tag">MSQ · 1 mark</span></header>
+<div class="lvt-qtext">Which recurrence(s) can describe an algorithm whose running time is O(n)? (T(1) = 1 in each; more than one may be correct)</div>
+<p class="lvp-muted lvt-hint">More than one option may be correct.</p>
+<ol class="lvt-opts">
+<li><label><input type="checkbox" name="a-gatecs-2026-s2-215831" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = T(n − 1) + 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s2-215831" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = 2T(n/2) + 1</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s2-215831" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = 2T(n/2) + n</span></label></li>
+<li><label><input type="checkbox" name="a-gatecs-2026-s2-215831" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = T(n − 1) + n</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A), (B)</p><ol><li>T(n − 1) + 1 = n → Θ(n). ✓</li><li>2T(n/2) + 1: n^(log₂2) = n beats the constant → case 1, Θ(n). ✓ (exactly 2n − 1 for n a power of 2)</li><li>2T(n/2) + n is merge sort, Θ(n log n) — not O(n). T(n − 1) + n = n(n + 1)/2 = Θ(n²).</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 2</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-3" data-set="3" aria-labelledby="set-3-h">
+<h2 id="set-3-h">Set 3 <span class="lvp-muted">· questions 21–30</span></h2>
+<article class="lvt-q" id="q-gatecs-2017-s2-8611" data-id="gatecs-2017-s2-8611" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q21</span><span class="lvt-tag">GATE CS 2017 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">T(n) = 2T(√n) + 1 for n &gt; 2, and T(n) = 2 for 0 &lt; n ≤ 2. What is T(n) in Θ notation?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2017-s2-8611" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(log log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8611" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Θ(log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8611" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(√n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2017-s2-8611" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>(The recurrence is an image in the original.) Put n = 2ᵐ and S(m) = T(2ᵐ): S(m) = 2S(m/2) + 1.</li><li>Master case 1 on S: S(m) = Θ(m). So T(n) = Θ(m) = Θ(log n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s1-4373" data-id="gatecs-2021-s1-4373" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q22</span><span class="lvt-tag">GATE CS 2021 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">T(n) = T(n/2) + T(2n/5) + 7n for n &gt; 0, T(0) = 1. Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2021-s1-4373" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = Θ(n^(5/2))</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-4373" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = Θ(n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-4373" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = Θ(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s1-4373" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = Θ((log n)^(5/2))</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>(The original question gives the recurrence as a picture; it is written out here.)</li><li>Recursion tree: level 0 costs 7n, level 1 costs 7n(1/2 + 2/5) = 0.9·7n, level k costs 0.9ᵏ·7n — a shrinking geometric series.</li><li>Total ≤ 7n/(1 − 0.9) = 70n, and ≥ 7n → Θ(n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2005-3303" data-id="gateit-2005-3303" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q23</span><span class="lvt-tag">GATE IT 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">T(n) = 2T(n/2) + √n for n ≥ 2 and T(1) = 1. Which statement is TRUE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2005-3303" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = Θ(log n)</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3303" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = Θ(√n)</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3303" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = Θ(n)</span></label></li>
+<li><label><input type="radio" name="a-gateit-2005-3303" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = Θ(n log n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>n^(log₂2) = n and √n = O(n^(1 − ε)) with ε = 1/2 → case 1.</li><li>T(n) = Θ(n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2006-5956" data-id="gatecs-2006-5956" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q24</span><span class="lvt-tag">GATE CS 2006</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">T(n) = 2T(⌈√n⌉) + 1, T(1) = 1. Which is true?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2006-5956" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = Θ(log log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5956" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = Θ(log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5956" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = Θ(√n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2006-5956" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = Θ(n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>(The recurrence is an image in the original.) n = 2ᵐ, S(m) = T(2ᵐ): S(m) = 2S(m/2) + 1 → Θ(m).</li><li>T(n) = Θ(log n). Compare: T(√n) + 1 (one call) would be only Θ(log log n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2026-s1-215629" data-id="gatecs-2026-s1-215629" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [65536, 65536]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q25</span><span class="lvt-tag">GATE CS 2026 Set 1</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext"><pre>int bar(int n) { if (n == 1) return 0; else return 1 + bar(n / 2); }
+int foo(int n) { if (n == 1) return 1; else return 1 + foo(bar(n)); }</pre>What is the smallest positive integer n for which foo(n) returns 5?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 25" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 65536</p><ol><li>bar(n) = ⌊log₂ n⌋ (it counts halvings down to 1). foo(n) = 1 + foo(⌊log₂ n⌋), and foo(1) = 1.</li><li>foo(n) = 2 needs bar(n) = 1 → smallest n = 2. foo = 3 needs bar(n) = 2 → n = 4. foo = 4 needs bar(n) = 4 → n = 16. foo = 5 needs bar(n) = 16 → n = 2¹⁶ = 65536.</li><li>(A brute-force search over n gives the same 65536.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2004-3296" data-id="gatecs-2004-3296" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q26</span><span class="lvt-tag">GATE CS 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">T(1) = 1 and T(n) = 2T(n − 1) + n for n ≥ 2. T(n) equals</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2004-3296" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2ⁿ⁺¹ − n − 2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3296" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">2ⁿ − n</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3296" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">2ⁿ⁺¹ − 2n − 2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2004-3296" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">2ⁿ + n</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Check small values: T(1) = 1, T(2) = 4, T(3) = 11. Option A: 4 − 1 − 2 = 1, 8 − 2 − 2 = 4, 16 − 3 − 2 = 11 ✓.</li><li>Proof: T(n) + n + 2 = 2(T(n − 1) + (n − 1) + 2), so T(n) + n + 2 = 2ⁿ⁻¹·4 = 2ⁿ⁺¹. (Checked for n = 1…19.)</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-1996-4368" data-id="gatecs-1996-4368" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q27</span><span class="lvt-tag">GATE CS 1996</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<div class="lvt-qtext">T(1) = 2 and T(n) = 3T(n/4) + n. Then T(n) is:</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-1996-4368" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">O(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-4368" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">O(log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-4368" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">O(n<sup>3/4</sup>)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-1996-4368" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">None of the above</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Master theorem: a = 3, b = 4, n<sup>log₄3</sup> ≈ n<sup>0.79</sup>, which grows slower than f(n) = n.</li><li>Case 3 (and 3·(n/4) ≤ c·n with c = ¾ &lt; 1): T(n) = Θ(n), so O(n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2021-s2-4374" data-id="gatecs-2021-s2-4374" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q28</span><span class="lvt-tag">GATE CS 2021 Set 2</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">For constants a ≥ 1 and b &gt; 1, T(n) = a·T(n/b) + f(n) on the non-negative integers. Which statement is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2021-s2-4374" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">If f(n) = n log₂ n, then T(n) = Θ(n log₂ n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-4374" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">If f(n) = n / log₂ n, then T(n) = Θ(log₂ n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-4374" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">If f(n) = O(n^(log_b a − ε)) for some ε &gt; 0, then T(n) = Θ(n^(log_b a))</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2021-s2-4374" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">If f(n) = Θ(n^(log_b a)), then T(n) = Θ(n^(log_b a))</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>(The options appear as an image in the original; they are written out here.)</li><li>C is master-theorem case 1 exactly.</li><li>D is wrong: that is case 2, which gives Θ(n^(log_b a)·log n). A depends on a and b (2T(n/2) + n log n is Θ(n log² n)). B is wrong: T(n) is at least f(n) = n/log n.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gateit-2004-4362" data-id="gateit-2004-4362" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q29</span><span class="lvt-tag">GATE IT 2004</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Match each algorithm with its recurrence.<br>P. Binary search · Q. Merge sort · R. Quick sort · S. Towers of Hanoi<br>I. T(n) = T(n − k) + T(k) + cn · II. T(n) = 2T(n − 1) + 1 · III. T(n) = 2T(n/2) + cn · IV. T(n) = T(n/2) + 1</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gateit-2004-4362" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">P-II, Q-III, R-IV, S-I</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-4362" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">P-IV, Q-III, R-I, S-II</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-4362" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">P-III, Q-II, R-IV, S-I</span></label></li>
+<li><label><input type="radio" name="a-gateit-2004-4362" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">P-IV, Q-II, R-I, S-III</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>Binary search: one half + O(1) → IV. Merge sort: two halves + linear merge → III.</li><li>Quick sort: the pivot splits into k and n − k, partition is linear → I. Hanoi: two moves of n − 1 discs + 1 → II.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2012-2897" data-id="gatecs-2012-2897" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q30</span><span class="lvt-tag">GATE CS 2012</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">Which recurrence gives the optimal running time for the Towers of Hanoi with n discs?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2012-2897" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = 2T(n − 2) + 2</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2897" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = 2T(n − 1) + n</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2897" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = 2T(n/2) + 1</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2012-2897" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = 2T(n − 1) + 1</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Move the top n − 1 discs to the spare peg (T(n − 1)), move the biggest disc (1 move), move the n − 1 discs on top of it (T(n − 1)).</li><li>T(n) = 2T(n − 1) + 1 → 2ⁿ − 1 moves.</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 3</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<section class="lvt-set" id="set-4" data-set="4" aria-labelledby="set-4-h">
+<h2 id="set-4-h">Set 4 <span class="lvp-muted">· questions 31–36</span></h2>
+<article class="lvt-q" id="q-gatecs-2007-7363" data-id="gatecs-2007-7363" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q31</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">What is the time complexity of<pre>int DoSomething(int n) {
+  if (n &lt;= 2) return 1;
+  else return DoSomething(floor(sqrt(n))) + n;
+}</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-7363" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-7363" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Θ(n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-7363" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-7363" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(log log n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>The “+ n” is one addition — O(1) time, it is part of the returned value, not of the cost.</li><li>T(n) = T(√n) + 1. With n = 2ᵐ: S(m) = S(m/2) + 1 = Θ(log m) → T(n) = Θ(log log n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2007-7362" data-id="gatecs-2007-7362" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q32</span><span class="lvt-tag">GATE CS 2007</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">Let n ≥ m. How many recursive calls does this function make?<pre>int gcd(n, m) {
+  if (n % m == 0) return m;
+  n = n % m;
+  return gcd(m, n);
+}</pre></div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2007-7362" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Θ(log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-7362" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">Ω(n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-7362" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">Θ(log log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2007-7362" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">Θ(√n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Euclid's algorithm: after two calls the larger argument at least halves (n mod m &lt; n/2).</li><li>The worst case is two consecutive Fibonacci numbers (Lamé): gcd(832040, 514229) makes 27 calls ≈ log_φ n. So Θ(log n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2016-s2-4364" data-id="gatecs-2016-s2-4364" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [2.31, 2.33]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q33</span><span class="lvt-tag">GATE CS 2016 Set 2</span><span class="lvt-tag">NAT · 2 marks</span></header>
+<div class="lvt-qtext">A recursive function A(n) is given as a flowchart (all statements except the recursive calls take O(1)). Following the flowchart: start → call A(n/2) → decision 1: one branch calls A(n/2) and returns; the other calls A(n/2), A(n/2) → decision 2: one branch returns; the other calls A(n/2) → decision 3: one branch calls A(n/2) and returns, the other returns. If the worst-case time is O(n^α), what is the least possible α (to two decimals)?</div>
+<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 33" /></label>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 2.31 to 2.33</p><ol><li>(The flowchart is redrawn here in words.) The worst path makes the most calls: A(n/2) at the start, two on the right branch of decision 1, one before decision 3 and one on its left branch → 5 calls of size n/2.</li><li>T(n) = 5T(n/2) + O(1) → master case 1: Θ(n^(log₂5)), log₂5 ≈ 2.32.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2005-7438" data-id="gatecs-2005-7438" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 2}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q34</span><span class="lvt-tag">GATE CS 2005</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">T(n) = 2T(n/2) + n with T(0) = T(1) = 1. Which statement is FALSE?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2005-7438" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = O(n²)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7438" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = Θ(n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7438" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = Ω(n²)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2005-7438" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = O(n log n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Master case 2: T(n) = Θ(n log n). So O(n log n) and O(n²) (a loose upper bound) are true.</li><li>Ω(n²) would need T to grow at least like n² — false.</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2024-s1-13880" data-id="gatecs-2024-s1-13880" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q35</span><span class="lvt-tag">GATE CS 2024 Set 1</span><span class="lvt-tag">MCQ · 2 marks</span></header>
+<div class="lvt-qtext">T(n) = √n · T(√n) + n for n &gt; 1, T(1) = 1. Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2024-s1-13880" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = Θ(n log log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13880" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = Θ(n² log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13880" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = Θ(n log n)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2024-s1-13880" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = Θ(n² log log n)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Divide by n: T(n)/n = T(√n)/√n + 1. With S(n) = T(n)/n this is S(n) = S(√n) + 1.</li><li>Square-rooting reaches a constant after log log n steps, so S(n) = Θ(log log n) and T(n) = Θ(n log log n).</li></ol></details>
+</article>
+<article class="lvt-q" id="q-gatecs-2025-s1-144440" data-id="gatecs-2025-s1-144440" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
+<header class="lvt-qhead"><span class="lvt-qno">Q36</span><span class="lvt-tag">GATE CS 2025 Set 1</span><span class="lvt-tag">MCQ · 1 mark</span></header>
+<div class="lvt-qtext">T(n) = 2T(n − 1) + n·2ⁿ for n &gt; 0, T(0) = 1. Which is correct?</div>
+<ol class="lvt-opts">
+<li><label><input type="radio" name="a-gatecs-2025-s1-144440" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">T(n) = Θ(n²·2ⁿ)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s1-144440" value="1" /><span class="lvt-letter">B</span><span class="lvt-otext">T(n) = Θ(n·2ⁿ)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s1-144440" value="2" /><span class="lvt-letter">C</span><span class="lvt-otext">T(n) = Θ((log n)²·2ⁿ)</span></label></li>
+<li><label><input type="radio" name="a-gatecs-2025-s1-144440" value="3" /><span class="lvt-letter">D</span><span class="lvt-otext">T(n) = Θ(4ⁿ)</span></label></li>
+</ol>
+<details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Divide by 2ⁿ: put S(n) = T(n)/2ⁿ. Then S(n) = S(n − 1) + n, S(0) = 1.</li><li>So S(n) = 1 + n(n + 1)/2 and T(n) = 2ⁿ·(1 + n(n + 1)/2) = Θ(n²·2ⁿ). (Computed: T(40)/(40²·2⁴⁰) ≈ 0.51.)</li></ol></details>
+</article>
+<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set 4</button><button type="button" class="button lvt-reset">Clear answers</button></div><div class="lvt-result" aria-live="polite"></div>
+</section>
+<p class="lvp-muted lvt-foot">Questions are from the official GATE CSE papers, reworded; answers checked against the official keys. Labels give the paper and year. <a href="index.html">More Algorithms topics</a> · <a href="../stats.html">Your progress</a></p>
+      </section>
+    </div>
+  </body>
+</html>
