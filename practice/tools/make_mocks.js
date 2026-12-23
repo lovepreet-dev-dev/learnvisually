@@ -6,11 +6,13 @@
 var fs = require("fs"), path = require("path"), assert = require("assert");
 var C = require("../assets/practice-core.js");
 var ROOT = path.join(__dirname, "..", ".."), D = path.join(ROOT, "practice", "data");
-var SEED = "lv-gate-mock-v2"; // v2 2026-12-23: official GATE 2026 marks corrected 8 questions (3 were in v1 mocks)
+var SEED = "lv-gate-mock-v3"; // v2 2026-12-23: official GATE 2026 marks corrected 8 questions (3 were in v1 mocks); v2 never went live
+// v3 2026-12-23: blueprint from 18 papers instead of 6 (maths 14, algo 9, toc 8, prog 6 …) and the MCQ/MSQ/NAT mix of the 2021+ papers
+var FIRST_YEAR = 1996; // 1991–1995 papers have no official or published key → topic sets only, not in the mocks
 var bp = JSON.parse(fs.readFileSync(path.join(D, "blueprint.json"), "utf8"));
 var all = [];
 JSON.parse(fs.readFileSync(path.join(D, "index.json"), "utf8")).forEach(function (e) {
-  JSON.parse(fs.readFileSync(path.join(D, e.subject, e.topic + ".json"), "utf8")).forEach(function (q) { all.push(q); });
+  JSON.parse(fs.readFileSync(path.join(D, e.subject, e.topic + ".json"), "utf8")).forEach(function (q) { if (q.year >= FIRST_YEAR) all.push(q); });
 });
 var g = C.generateMocks(all, bp, 10, SEED);
 assert.ok(g.ready, "bank cannot fill the mocks: " + JSON.stringify(g.missing));

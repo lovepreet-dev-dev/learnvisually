@@ -115,7 +115,13 @@ t("frozen mocks.json resolves against the bank: 10 × 65 Q / 100 marks, no repea
   g.mocks.forEach(function (m) {
     assert.strictEqual(m.questions.length, 65);
     assert.strictEqual(m.questions.reduce(function (a, q) { return a + q.marks; }, 0), 100);
-    m.questions.forEach(function (q) { assert.ok(!seen[q.id]); seen[q.id] = 1; });
+    m.questions.forEach(function (q) { assert.ok(!seen[q.id]); seen[q.id] = 1; assert.ok(q.year >= 1996, q.id + " has no published key"); });
+    var n = function (t) { return m.questions.filter(function (q) { return q.type === t; }).length; };
+    assert.ok(n("MSQ") >= 6 && n("NAT") >= 8, "mock " + m.n + " type mix: " + n("MSQ") + " MSQ, " + n("NAT") + " NAT");
+    bp.subjects.forEach(function (s) {
+      var got = m.questions.filter(function (q) { return q.subject === s.id; }).reduce(function (a, q) { return a + q.marks; }, 0);
+      assert.ok(got >= s.marks.min && got <= s.marks.max, "mock " + m.n + " " + s.id + " " + got);
+    });
   });
   var g2 = C.mocksFromFile({ mocks: [{ n: 1, ids: [{ id: "nope" }] }] }, all);
   assert.ok(!g2.ready && g2.missing.nope);

@@ -128,7 +128,7 @@
   /* questions: GATE questions with known marks; returns {ready, missing, mocks:[{n, questions}]} */
   function generateMocks(questions, blueprint, count, seed) {
     count = count || 10;
-    seed = seed || "lv-gate-mock-v2";
+    seed = seed || "lv-gate-mock-v3";
     var pool = {};
     MOCK_SUBJECTS.forEach(function (s) { pool[s] = { 1: [], 2: [] }; });
     questions.forEach(function (q) {
@@ -145,7 +145,7 @@
         [1, 2].forEach(function (m) {
           var need = m === 1 ? plan[s].one : plan[s].two;
           var avail = pool[s][m].filter(function (q) { return !used[q.id]; });
-          var picked = pickByTopic(avail, need, rand);
+          var picked = pickWithTypes(avail, need, s === "ga" ? null : (blueprint.recentTypes || {})[m], count - n + 1, rand);
           if (picked.length < need) missing[s + "/" + m + "-mark"] = (missing[s + "/" + m + "-mark"] || 0) + need - picked.length;
           picked.forEach(function (q) { used[q.id] = true; paper.push(q); });
         });
@@ -173,6 +173,23 @@
   }
 
   /* draw `need` questions: topic chosen with weight ∝ (its count)^0.7, then a random question of that topic */
+  /* Keep the MCQ / MSQ / NAT mix of recent papers: draw how many of the `need` questions are MSQ / NAT, capped by an even
+     share of the stock left for the remaining mocks, then draw the topics inside each type. */
+  function pickWithTypes(avail, need, mix, mocksLeft, rand) {
+    if (!mix) return pickByTopic(avail, need, rand);
+    var out = [], left = need;
+    ["MSQ", "NAT"].forEach(function (t) {
+      var stock = avail.filter(function (q) { return q.type === t; });
+      var want = Math.min(need * (mix[t] || 0), stock.length / mocksLeft);
+      var k = Math.min(left, stock.length, Math.floor(want) + (rand() < want - Math.floor(want) ? 1 : 0));
+      pickByTopic(stock, k, rand).forEach(function (q) { out.push(q); left--; });
+    });
+    var mcq = pickByTopic(avail.filter(function (q) { return q.type === "MCQ"; }), left, rand);
+    out = out.concat(mcq); left -= mcq.length;
+    if (left > 0) out = out.concat(pickByTopic(avail.filter(function (q) { return out.indexOf(q) < 0; }), left, rand));
+    return out;
+  }
+
   function pickByTopic(avail, need, rand) {
     var byT = {}, out = [];
     avail.forEach(function (q) { (byT[q.topic] = byT[q.topic] || []).push(q); });

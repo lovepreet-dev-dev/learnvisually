@@ -3,7 +3,9 @@
 
 Reads only metadata of the pool (question titles = subject | subtopic | question number, option correct flags);
 no question text goes into the output. Marks per question come from the paper's question number on papers whose
-numbering was checked (same lists as build_bank.py); other papers count questions only.
+numbering was checked (same lists as build_bank.py), otherwise from the bank record of the same pool row
+(practice/data, marks read from the official papers — run build_bank.py first). A paper enters the marks statistics
+when at least 90 % of its questions have known marks; the few others count 1.5 marks each ("imputed" in perPaper).
 
 Run from the repo root:  python3 practice/tools/blueprint.py [POOL_DIR]
 """
@@ -51,8 +53,29 @@ def kind_of(q):
     return "MSQ" if sum(1 for o in opts if isinstance(o, dict) and o.get("correct")) > 1 else "MCQ"
 
 
+def bank_marks():
+    """pool row id → (marks, subject), from the built bank (ids end in the pool row id)"""
+    out = {}
+    for f in glob.glob(os.path.join(ROOT, "practice", "data", "*", "*.json")):
+        for r in json.load(open(f)):
+            tail = r["id"].rsplit("-", 1)[-1]
+            if r["exam"].startswith("GATE") and tail.isdigit() and tail != str(r["year"]):
+                out[tail] = (r.get("marks"), r["subject"])
+    return out
+
+
+def recent_types(first=2021):
+    """share of MSQ / NAT among the CS (non-GA) questions of the papers since `first`, per mark class, from the bank"""
+    c = {1: collections.Counter(), 2: collections.Counter()}
+    for f in glob.glob(os.path.join(ROOT, "practice", "data", "*", "*.json")):
+        for r in json.load(open(f)):
+            if r["exam"] == "GATE CS" and (r["year"] or 0) >= first and r["subject"] != "ga" and r["marks"] in (1, 2):
+                c[r["marks"]][r["type"]] += 1
+    return dict({str(m): {k: round(c[m][k] / sum(c[m].values()), 3) for k in ("MCQ", "MSQ", "NAT")} for m in c}, since=first)
+
+
 def main():
-    papers = {}
+    papers, known = {}, bank_marks()
     for f in sorted(glob.glob(os.path.join(POOL, "raw", "*.json"))):
         slug = os.path.basename(f)[:-5]
         m = re.search(r"(20(1[4-9]|2\d))", slug)
@@ -68,9 +91,11 @@ def main():
         numbered = slug in NUMBERED_PAPERS or slug in GA_LAST_PAPERS
         nums = collections.Counter(qno_marks(q["title"])[0] for q in d["questions"])
         cnt, mk = collections.Counter(), collections.Counter()
-        ok = True
+        missing = 0
         for q in d["questions"]:
             sid, sub = subject_of(q["title"])
+            bm, bs = known.get(str(q.get("id")), (None, None))
+            sid = bs or sid  # the bank's subject wins: the mocks draw by it
             if not sid:
                 unknown[q["title"][:60]] += 1
                 sid = "other"
@@ -85,16 +110,19 @@ def main():
                 m1 = int(t.group(1))
             elif not numbered or nums[n] > 1:
                 m1 = None
+            m1 = bm or m1
             if m1 is None:
-                ok = False
+                missing += 1
+                mk[sid] += 1.5
             else:
                 mk[sid] += m1
                 marks_mix[sid][m1] += 1
-        per_paper[slug] = {"questions": dict(cnt), "marks": dict(mk) if ok else None}
+        ok = missing <= 0.1 * len(d["questions"])
+        per_paper[slug] = {"questions": dict(cnt), "marks": dict(mk) if ok else None, "imputed": missing}
     subjects = []
     for sid, title, _ in SUBJECTS:
         qs = [p["questions"].get(sid, 0) for p in per_paper.values() if sum(p["questions"].values()) >= 60]
-        ms = [p["marks"].get(sid, 0) for p in per_paper.values() if p["marks"]]
+        ms = [p["marks"].get(sid, 0) for k, p in per_paper.items() if p["marks"] and not (sid == "ga" and "2026" in k)]
         subjects.append({
             "id": sid, "title": title,
             "questions": {"mean": round(statistics.mean(qs), 1), "min": min(qs), "max": max(qs)},
@@ -123,10 +151,11 @@ def main():
         },
         "computedFrom": {"papers": sorted(per_paper), "note":
                          "question counts from every 2014–2026 GATE CS paper in the pool (2026: technical part only); "
-                         "marks only from papers whose question numbers follow the paper (" +
+                         "marks from the paper's question numbers or the official papers, for papers with at least 90 % known marks (" +
                          str(sum(1 for p in per_paper.values() if p["marks"])) + " papers)."},
         "subjects": subjects,
         "mockTargetMarks": target,
+        "recentTypes": recent_types(),
         "perPaper": per_paper,
     }
     path = os.path.join(ROOT, "practice", "data", "blueprint.json")
