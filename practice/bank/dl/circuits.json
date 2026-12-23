@@ -1737,6 +1737,89 @@
    "marks": 2,
    "src": "official:GATE 2007 IT original paper (scan) Q.40",
    "verified": "checked by script; agrees with the key of the GfG quiz"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2011",
+   "year": 2011,
+   "q": "Three D flip-flops P, Q, R share a clock: D<sub>P</sub> = R, D<sub>Q</sub> = NOR(P, R), D<sub>R</sub> = Q AND R′. All flip-flops are reset to 0 at power-on. How many distinct states PQR does this counter go through?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1,
+   "solution": [
+    "000 → P = 0, Q = NOR(0, 0) = 1, R = 0 → 010.",
+    "010 → 0, 1, 1 → 011. 011 → P = 1, Q = 0, R = 1·0 = 0 → 100. 100 → 0, 0, 0 → 000.",
+    "The cycle has 4 states: 000, 010, 011, 100."
+   ],
+   "src": "gfg:gate-cs-2011-gq",
+   "verified": "figure viewed and redrawn; solved here; agrees with the GATE key",
+   "pool": "4826"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2001",
+   "year": 2001,
+   "q": "Three D flip-flops share a clock: D<sub>0</sub> = Q<sub>1</sub> ⊕ Q<sub>2</sub>, D<sub>1</sub> = Q<sub>0</sub>, D<sub>2</sub> = Q<sub>1</sub>. Initially Q<sub>0</sub> = 1, Q<sub>1</sub> = Q<sub>2</sub> = 0. The state is the number 4Q<sub>2</sub> + 2Q<sub>1</sub> + Q<sub>0</sub>. Which state sequence is correct?",
+   "options": [
+    "1, 3, 4, 6, 7, 5, 2",
+    "1, 2, 5, 3, 7, 6, 4",
+    "1, 2, 7, 3, 5, 6, 4",
+    "1, 6, 5, 7, 2, 3, 4"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each clock shifts the number left by one bit and puts Q₁ ⊕ Q₂ in the lowest place.",
+    "001 → 010 (2) → 101 (5) → 011 (3) → 111 (7) → 110 (6) → 100 (4) → 001.",
+    "Sequence 1, 2, 5, 3, 7, 6, 4."
+   ],
+   "src": "gfg:gate-cs-2001-gq",
+   "verified": "figure viewed and redrawn; solved here; agrees with the GATE key",
+   "pool": "5611"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "q": "A master–slave J-K flip-flop with J = K = 1 has output P. A master–slave D flip-flop on the same clock has D = P and output Q. Initially P = 0 and Q = 1. What are P, Q after three clock cycles?",
+   "options": [
+    "1, 0",
+    "1, 1",
+    "0, 0",
+    "0, 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "With J = K = 1, P toggles on every clock; Q takes the value P had before the clock.",
+    "(0, 1) → (1, 0) → (0, 1) → (1, 0)."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "figure viewed and redrawn; solved here; agrees with the GATE key",
+   "pool": "5614"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 2",
+   "year": 2021,
+   "q": "f(x, y, z) = m<sub>0</sub> + m<sub>1</sub> + m<sub>3</sub> + m<sub>4</sub> + m<sub>5</sub> + m<sub>6</sub>, where m<sub>i</sub> is the i-th minterm (x is the most significant bit). A 4-to-1 multiplexer with select lines s<sub>1</sub> = y, s<sub>0</sub> = z implements f. What are its data inputs I<sub>0</sub>, I<sub>1</sub>, I<sub>2</sub>, I<sub>3</sub>?",
+   "options": [
+    "1, 1, x, x′",
+    "x, 1, x′, 1",
+    "1, 1, x′, x",
+    "x′, 1, x, 1"
+   ],
+   "answer": 0,
+   "solution": [
+    "yz = 00: m₀ and m₄ are both present → 1. yz = 01: m₁ and m₅ → 1.",
+    "yz = 10: m₂ is missing, m₆ present → x. yz = 11: m₃ present, m₇ missing → x′.",
+    "Inputs 1, 1, x, x′."
+   ],
+   "src": "gfg:gate-cs-2021-set-2-2",
+   "verified": "figure viewed and redrawn; solved here; agrees with the GATE key",
+   "pool": "5802"
   }
  ]
 }

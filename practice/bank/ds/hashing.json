@@ -348,6 +348,68 @@
    ],
    "src": "official:gate2026.iitg.ac.in CS2 Q.30",
    "verified": "solved here (script /private/tmp/pyq26/chk.py where numeric) and compared with the official GATE 2026 answer key (IIT Guwahati)"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2009",
+   "year": 2009,
+   "q": "The keys 12, 18, 13, 2, 3, 23, 5, 15 are inserted in this order into an empty hash table of length 10 with h(k) = k mod 10 and linear probing. What does the table look like? (index: key)",
+   "options": [
+    "[0: –, 1: –, 2: 2, 3: 23, 4: –, 5: 15, 6: –, 7: –, 8: 18, 9: –]",
+    "[0: –, 1: –, 2: 12, 3: 13, 4: –, 5: 5, 6: –, 7: –, 8: 18, 9: –]",
+    "[0: –, 1: –, 2: 12, 3: 13, 4: 2, 5: 3, 6: 23, 7: 5, 8: 18, 9: 15]",
+    "[0: –, 1: –, 2: 12, 2, 3: 13, 3, 23, 4: –, 5: 5, 15, 6: –, 7: –, 8: 18, 9: –]"
+   ],
+   "answer": 2,
+   "solution": [
+    "12 → 2, 18 → 8, 13 → 3.",
+    "2: slots 2, 3 are full → 4. 3: 3, 4 full → 5. 23: 3, 4, 5 full → 6. 5: 5, 6 full → 7. 15: 5, 6, 7, 8 full → 9.",
+    "Table: 2: 12, 3: 13, 4: 2, 5: 3, 6: 23, 7: 5, 8: 18, 9: 15. (The last option would be chaining.)"
+   ],
+   "src": "gfg:gate-cs-2009-gq",
+   "verified": "figure viewed and redrawn; checked by script; agrees with the GATE key",
+   "pool": "4970"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2010",
+   "year": 2010,
+   "q": "A hash table of length 10 uses open addressing with h(k) = k mod 10 and linear probing. After 6 keys were inserted into the empty table it looks like this:<table><tr><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr><tr><td></td><td></td><td>42</td><td>23</td><td>34</td><td>52</td><td>46</td><td>33</td><td></td><td></td></tr></table>In which order could the keys have been inserted?",
+   "options": [
+    "46, 42, 34, 52, 23, 33",
+    "34, 42, 23, 52, 33, 46",
+    "46, 34, 42, 23, 52, 33",
+    "42, 46, 33, 23, 34, 52"
+   ],
+   "answer": 2,
+   "solution": [
+    "42, 23, 34 and 46 sit in their home slots. 52 (home 2) went to 5, so 42, 23 and 34 came before it. 33 (home 3) went to 7, so 23, 34, 52 and 46 came before it.",
+    "So 33 is last, and 52 comes after 42, 23, 34. Only 46, 34, 42, 23, 52, 33 fits."
+   ],
+   "src": "gfg:gate-cs-2010-gq",
+   "verified": "figure viewed and redrawn; checked by script; agrees with the GATE key",
+   "pool": "4886"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2021 Set 1",
+   "year": 2021,
+   "q": "Dynamic hashing for 4-bit keys: the 2 least significant bits select an entry of a main table of size 4. The keys of one entry are kept in a binary tree that grows only when there is a collision: first the 3rd least significant bit splits the keys (0 = left, 1 = right), and if keys still collide, the 4th least significant bit splits them. State of the table:<pre>00 : empty\n01 : bit3 = 0 → one key\n     bit3 = 1 → split: bit4 = 0 → one key, bit4 = 1 → one key\n10 : bit3 = 0 → one key ; bit3 = 1 → one key\n11 : one key</pre>(bit3, bit4 = 3rd, 4th least significant bit.) Which insertion sequence (decimal keys) can lead to this state?",
+   "options": [
+    "5, 9, 4, 13, 10, 7",
+    "9, 5, 10, 6, 7, 1",
+    "10, 9, 6, 7, 5, 13",
+    "9, 5, 13, 6, 10, 14"
+   ],
+   "answer": 2,
+   "solution": [
+    "Entry 01 needs both 5 (0101) and 13 (1101), and exactly one of 1 (0001) and 9 (1001).",
+    "Entry 10 needs one of 2, 10 and one of 6, 14; entry 11 one of 3, 7, 11, 15; entry 00 nothing.",
+    "1st: 4 = 0100 falls in entry 00. 2nd: 1 and 9 together, 13 missing. 4th: 6 and 14 together, entry 11 empty. 3rd: 10, 9, 6, 7, 5, 13 fits exactly."
+   ],
+   "src": "gfg:gate-cs-2021-set-1-2",
+   "verified": "figure viewed and redrawn; solved here; agrees with the GATE key",
+   "pool": "3949"
   }
  ]
 }
