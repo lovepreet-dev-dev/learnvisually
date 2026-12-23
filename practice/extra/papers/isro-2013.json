@@ -1,0 +1,1110 @@
+{
+ "group": "isro",
+ "label": "ISRO CS 2013",
+ "year": 2013,
+ "marks": 1,
+ "neg": 0.3333,
+ "source": "GeeksforGeeks quiz of the paper; official paper not checked; key compared with the GeeksforGeeks quiz (not official)",
+ "skipped": {
+  "36": "not a question of this paper",
+  "39": "same question as in another ISRO or NET paper",
+  "60": "same question as in another ISRO or NET paper",
+  "77": "same question as in another ISRO or NET paper",
+  "72": "needs the figure",
+  "16": "wording or key is doubtful, or too trivial",
+  "26": "wording or key is doubtful, or too trivial",
+  "32": "wording or key is doubtful, or too trivial",
+  "51": "wording or key is doubtful, or too trivial",
+  "58": "wording or key is doubtful, or too trivial",
+  "64": "wording or key is doubtful, or too trivial",
+  "66": "wording or key is doubtful, or too trivial",
+  "79": "wording or key is doubtful, or too trivial",
+  "29": "not in the quiz; not checked",
+  "53": "not in the quiz; not checked",
+  "74": "not in the quiz; not checked",
+  "68": "same question as in the GATE or NET set"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "ds",
+   "t": "arrays-address-calculation",
+   "q": "How many elements does the array A(1:8, −5:5, −10:5) have?",
+   "options": [
+    "1200",
+    "1408",
+    "33",
+    "1050"
+   ],
+   "answer": 1,
+   "solution": [
+    "8 × 11 × 16 = 1408."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "ds",
+   "t": "avl-trees",
+   "q": "9, 6, 5, 8, 7, 10 are inserted into an empty AVL tree. How many rotations are needed?",
+   "options": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "After 5: rotate at 9. After 7: rotate at 9 again. After 10: rotate at the root 6.",
+    "Three single rotations."
+   ],
+   "check": "traced step by step; agrees with the key"
+  },
+  {
+   "no": 3,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which knowledge representation supports opportunistic reasoning?",
+   "options": [
+    "Script",
+    "Blackboard",
+    "Production Rules",
+    "Fuzzy Logic"
+   ],
+   "answer": 1,
+   "solution": [
+    "On a blackboard several knowledge sources write partial solutions, and each one steps in when it can help."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "ds",
+   "t": "linked-lists",
+   "q": "What do these steps do?<pre>p = getnode();\ninfo(p) = 10;\nnext(p) = list;\nlist = p;</pre>",
+   "options": [
+    "A pop operation of a stack",
+    "Removing a node",
+    "Inserting a node at the beginning",
+    "Changing an existing node"
+   ],
+   "answer": 2,
+   "solution": [
+    "The new node points to the old first node, and list then points to the new node."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 5,
+   "s": "cd",
+   "t": "parsing-bottom-up",
+   "q": "To which class does shift-reduce parsing belong?",
+   "options": [
+    "bottom up parsing",
+    "top down parsing",
+    "recursive parsing",
+    "predictive parsing"
+   ],
+   "answer": 0,
+   "solution": [
+    "It builds the tree from the leaves to the root: bottom-up."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "How is the left recursion of S → Aa, S → b, A → Ac, A → Sd, A → ε removed?",
+   "options": [
+    "S → Aa, b;  A → bdA';  A' → A'c, A'ba, A, ε",
+    "S → Aa, b;  A → A', bdA';  A' → cA', adA', ε",
+    "S → Aa, b;  A → A'c, A'd;  A' → bdA', cA, ε",
+    "S → Aa, b;  A → cA', adA', bdA';  A' → A, ε"
+   ],
+   "answer": 1,
+   "solution": [
+    "Put S into A → Sd: A → Ac, A → Aad, A → bd, A → ε.",
+    "Then A → bdA' or A', and A' → cA', adA' or ε."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this program print with dynamic scoping and deep binding?<pre>x := 1; y := 2          // global\nprocedure add:  x := x + y\nprocedure second(P):  local x := 2;  P()\nprocedure first:  local y := 3;  second(add)\nfirst();  write(x)</pre>",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "solution": [
+    "Deep binding: add takes the environment in which it was passed, i.e. inside first. There y = 3 and x is the global 1.",
+    "The global x becomes 1 + 3 = 4."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "The number 1102 in base 3 equals 123 in which base?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "solution": [
+    "1102 (base 3) = 27 + 9 + 2 = 38.",
+    "b² + 2b + 3 = 38 gives b = 5."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "An array of 2N elements is 2-ordered and 3-ordered (as in shell sort). How far can an element be from its final sorted position at most?",
+   "options": [
+    "1",
+    "2",
+    "N/2",
+    "2N-1"
+   ],
+   "answer": 0,
+   "solution": [
+    "A[i] ≤ A[i + 2] and A[i] ≤ A[i + 3], so A[i] can be wrong only with its direct neighbour: 1 position."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "cg",
+   "t": "curves-colour-display",
+   "q": "A frame buffer has 8 bits per pixel, and the lookup table has 8 bits each for R, G and B. How large is the table?",
+   "options": [
+    "24 bytes",
+    "1024 bytes",
+    "768 bytes",
+    "256 bytes"
+   ],
+   "answer": 2,
+   "solution": [
+    "2⁸ = 256 entries of 3 bytes = 768 bytes."
+   ],
+   "check": "solved here; key differs: 256 is the number of entries, not of bytes"
+  },
+  {
+   "no": 11,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "The BCD numbers 0x14 and 0x08 are added. What is the BCD result?",
+   "options": [
+    "0x22",
+    "0x1c",
+    "0x16",
+    "results in overflow"
+   ],
+   "answer": 0,
+   "solution": [
+    "14 + 8 = 22, in BCD 0x22. (The binary sum 0x1C is corrected by adding 6.)"
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "Which sorting algorithms have the smallest running time in the best case and in the average case, respectively?",
+   "options": [
+    "Insertion sort; quicksort",
+    "Quicksort; quicksort",
+    "Quicksort; insertion sort",
+    "Insertion sort; insertion sort"
+   ],
+   "answer": 0,
+   "solution": [
+    "Best case: insertion sort with O(n) on a sorted list. Average: quicksort with O(n log n)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "oop",
+   "t": "cpp",
+   "q": "How is a copy constructor of the class MyClass declared?",
+   "options": [
+    "MyClass(const MyClass *arg)",
+    "MyClass(const MyClass &amp;arg)",
+    "MyClass(MyClass arg)",
+    "MyClass(MyClass *arg)"
+   ],
+   "answer": 1,
+   "solution": [
+    "The argument must be a reference; passing by value would call the copy constructor again and again."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "A processor runs at 1 MIPS. A DMA module writes characters from a device with 9600 bps to memory. How much time per second does the processor lose?",
+   "options": [
+    "9.6 ms",
+    "4.8 ms",
+    "2.4 ms",
+    "1.2 ms"
+   ],
+   "answer": 3,
+   "solution": [
+    "9600/8 = 1200 characters per second, each costs one cycle of 1 μs: 1.2 ms."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "A pipeline has a speed-up of 6 at an efficiency of 70 %. How many stages does it have?",
+   "options": [
+    "5",
+    "6",
+    "8",
+    "9"
+   ],
+   "answer": 3,
+   "solution": [
+    "Efficiency = speed-up/stages: 6/0.7 = 8.6, so 9 stages."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "dl",
+   "t": "computer-arithmetic-floating-point",
+   "q": "11000011 and 01001100 are added in two's complement. What are the overflow, carry and zero flags?",
+   "options": [
+    "0, 1, 1",
+    "1, 1, 0",
+    "1, 0, 1",
+    "0, 1, 0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Sum: 1 0000 1111. The carry is 1, the result is not 0.",
+    "A negative plus a positive number never overflows."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "How many check bits does a Hamming code for 16 data bits need to correct single errors and to detect double errors?",
+   "options": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "answer": 1,
+   "solution": [
+    "2<sup>r</sup> ≥ 16 + r + 1 gives r = 5. One more overall parity bit detects double errors: 6."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "A 19.2 kbps line sends characters of 7 bits + parity asynchronously, with 1 start and 1 stop bit. How many characters per second are possible?",
+   "options": [
+    "192",
+    "240",
+    "1920",
+    "1966"
+   ],
+   "answer": 2,
+   "solution": [
+    "10 bits per character: 19,200/10 = 1920."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "What is IEEE 1394 also called?",
+   "options": [
+    "RS-232",
+    "USB",
+    "Firewire",
+    "PCI"
+   ],
+   "answer": 2,
+   "solution": [
+    "FireWire, a fast serial bus for cameras and disks."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "cn",
+   "t": "network-security",
+   "q": "ISRO is encrypted with C(M) = (7M + 13) mod 26, A = 0, …, Z = 25. What is the result?",
+   "options": [
+    "RJCH",
+    "QIBG",
+    "GQPM",
+    "XPIN"
+   ],
+   "answer": 0,
+   "solution": [
+    "I = 8 → 69 mod 26 = 17 = R. S = 18 → 139 mod 26 = 9 = J. R = 17 → 132 mod 26 = 2 = C. O = 14 → 111 mod 26 = 7 = H."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "What is 42.75 in binary?",
+   "options": [
+    "101010.110",
+    "100110.101",
+    "101010.101",
+    "100110.110"
+   ],
+   "answer": 0,
+   "solution": [
+    "42 = 101010, 0.75 = 0.110."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "dbms",
+   "t": "isolation-levels-mvcc",
+   "q": "Which is the highest isolation level of transactions?",
+   "options": [
+    "Serializable",
+    "Repeated Read",
+    "Committed Read",
+    "Uncommitted Read"
+   ],
+   "answer": 0,
+   "solution": [
+    "Serializable: the result is as if the transactions ran one after the other."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "dbms",
+   "t": "sql-subqueries",
+   "q": "What does this query return?<pre>(SELECT C.pid FROM Suppliers S, Catalog C\n WHERE S.sid = C.sid)\nMINUS\n(SELECT C.pid FROM Suppliers S, Catalog C\n WHERE S.sname &lt;&gt; 'sachin' AND S.sid = C.sid)</pre>",
+   "options": [
+    "Parts supplied by all except sachin",
+    "Parts supplied only by sachin",
+    "All parts supplied by sachin",
+    "Parts supplied by somebody other than sachin"
+   ],
+   "answer": 1,
+   "solution": [
+    "All supplied parts minus those that somebody else than sachin supplies. What remains is supplied only by sachin."
+   ],
+   "check": "solved here; the join condition of the first part is misprinted in the source; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "BOOK has the FDs ISBN → Title, ISBN → Publisher and Publisher → Address. In which normal form is it?",
+   "options": [
+    "First Normal Form",
+    "Second Normal Form",
+    "Third Normal Form",
+    "BCNF"
+   ],
+   "answer": 1,
+   "solution": [
+    "The key ISBN is a single attribute, so 2NF holds.",
+    "Address depends on the key only through Publisher: not 3NF."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "dbms",
+   "t": "hashing",
+   "q": "A formula turns the key of a record into its physical location. What kind of file is this?",
+   "options": [
+    "Hashed file",
+    "B-Tree file",
+    "Indexed file",
+    "Sequential file"
+   ],
+   "answer": 0,
+   "solution": [
+    "A hashed file."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "Which is NOT a service model of cloud computing?",
+   "options": [
+    "Infrastructure as a service",
+    "Architecture as a service",
+    "Software as a service",
+    "Platform as a service"
+   ],
+   "answer": 1,
+   "solution": [
+    "The models are IaaS, PaaS and SaaS."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "dl",
+   "t": "circuits",
+   "q": "A three-stage binary counter shows 1. What does it show after 9 pulses?",
+   "options": [
+    "1",
+    "2",
+    "9",
+    "10"
+   ],
+   "answer": 1,
+   "solution": [
+    "It counts modulo 8: (1 + 9) mod 8 = 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "cg",
+   "t": "raster-algorithms",
+   "q": "Which shading model interpolates the intensity along the scan line?",
+   "options": [
+    "Gouraud shading",
+    "Phong shading",
+    "Constant shading",
+    "Flat shading"
+   ],
+   "answer": 0,
+   "solution": [
+    "Gouraud interpolates intensities, Phong interpolates normals, flat shading uses one colour."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "When does the 8086 instruction JNBE (jump if not below or equal) jump?",
+   "options": [
+    "CF = 0 or ZF = 0",
+    "ZF = 0 and SF = 1",
+    "CF = 0 and ZF = 0",
+    "CF = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "\"Above\": no borrow and not equal: CF = 0 and ZF = 0."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "How often does this loop run?<pre>A1: MOV AL, 00H\n    INC AL\n    JNZ A1</pre>",
+   "options": [
+    "1",
+    "255",
+    "256",
+    "Will not come out of the loop"
+   ],
+   "answer": 3,
+   "solution": [
+    "The jump goes back to the MOV, so AL is 1 at every test. It never becomes 0."
+   ],
+   "check": "solved here; key differs: 256 would be right only if the jump went to INC AL"
+  },
+  {
+   "no": 35,
+   "s": "coa",
+   "t": "microprocessors",
+   "q": "At which address does the service routine for the TRAP interrupt of the 8085 start?",
+   "options": [
+    "3CH",
+    "34H",
+    "74H",
+    "24H"
+   ],
+   "answer": 3,
+   "solution": [
+    "TRAP = RST 4.5: 4.5 × 8 = 36 = 24H."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "Which field is added at the physical layer of Ethernet and is not a part of the frame?",
+   "options": [
+    "preamble",
+    "CRC",
+    "address",
+    "location"
+   ],
+   "answer": 0,
+   "solution": [
+    "The preamble (56 bits 1010…) wakes up the receiver and gives it the clock."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "What does a layer-2 Ethernet switch give?",
+   "options": [
+    "Different collision domains, one broadcast domain",
+    "Different collision domains, different broadcast domains",
+    "One collision domain, one broadcast domain",
+    "One collision domain, different broadcast domains"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every port is its own collision domain, but broadcasts go to all ports (without VLANs)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "cn",
+   "t": "flow-control-sliding-window",
+   "q": "A frame takes 20 ns to transmit and 30 ns to propagate. What is the efficiency of stop-and-wait?",
+   "options": [
+    "20%",
+    "25%",
+    "40%",
+    "66%"
+   ],
+   "answer": 1,
+   "solution": [
+    "20/(20 + 2 × 30) = 25 %."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "Which addressing mode does IPv6 not have?",
+   "options": [
+    "unicast addressing",
+    "multicast addressing",
+    "broadcast addressing",
+    "anycast addressing"
+   ],
+   "answer": 2,
+   "solution": [
+    "Broadcast is replaced by multicast (for example ff02::1, all nodes)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "The subnet mask is 255.224.0.0. Which class is it, and how many subnets are possible?",
+   "options": [
+    "Class A, 3",
+    "Class A, 8",
+    "Class B, 3",
+    "Class B, 32"
+   ],
+   "answer": 1,
+   "solution": [
+    "The first byte is the class A network part. 224 = 11100000: 3 bits, 8 subnets."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "cn",
+   "t": "tcp-congestion-control",
+   "q": "Which algorithm turns bursty traffic into traffic with a fixed rate?",
+   "options": [
+    "solid bucket algorithm",
+    "spanning tree algorithm",
+    "hocken helm algorithm",
+    "leaky bucket algorithm"
+   ],
+   "answer": 3,
+   "solution": [
+    "The leaky bucket: whatever pours in, it drips out at a constant rate."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "What can a packet-filtering firewall do?",
+   "options": [
+    "Deny certain users the access to a service",
+    "Keep worms and viruses out",
+    "Forbid some files over FTP",
+    "Block some hosts from accessing the network"
+   ],
+   "answer": 3,
+   "solution": [
+    "It sees addresses and ports only, so it can block hosts. Users, viruses and file names are visible only at higher layers."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "cn",
+   "t": "network-security",
+   "q": "Which algorithm has a Feistel structure?",
+   "options": [
+    "Advanced Encryption Standard",
+    "RSA public key cryptographic algorithm",
+    "Data Encryption Standard",
+    "RC4"
+   ],
+   "answer": 2,
+   "solution": [
+    "DES: 16 rounds that work on one half and then swap. AES is a substitution–permutation network."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "cn",
+   "t": "tcp-udp",
+   "q": "What is the data unit of the transport layer called?",
+   "options": [
+    "segment",
+    "message",
+    "datagram",
+    "frame"
+   ],
+   "answer": 0,
+   "solution": [
+    "Segment. Network layer: datagram; data link layer: frame."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 47,
+   "s": "maths",
+   "t": "linear-algebra",
+   "q": "What can the Gauss–Seidel method solve?",
+   "options": [
+    "Linear algebraic equations",
+    "Linear and non-linear algebraic equations",
+    "Linear differential equations",
+    "Linear and non-linear differential equations"
+   ],
+   "answer": 0,
+   "solution": [
+    "Systems of linear equations, by repeated improvement of an estimate."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "maths",
+   "t": "calculus",
+   "q": "What is the least value of f(x) = 2x² − 8x − 3 on [0, 5]?",
+   "options": [
+    "-15",
+    "7",
+    "-11",
+    "-3"
+   ],
+   "answer": 2,
+   "solution": [
+    "f'(x) = 4x − 8 = 0 at x = 2: f(2) = 8 − 16 − 3 = −11."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "os",
+   "t": "round-robin",
+   "q": "In which order are the processes completed with round robin and a quantum of 2 ms?<pre>     Arrival  Burst\nP1      0       4\nP2      2       2\nP3      3       1</pre>",
+   "options": [
+    "P1, P2, P3",
+    "P2, P1, P3",
+    "P3, P2, P1",
+    "P2, P3, P1"
+   ],
+   "answer": 1,
+   "solution": [
+    "P1 0–2, P2 2–4 (done), P1 4–6 (done), P3 6–7.",
+    "At time 2 P2 is already in the queue when P1 goes to its end; P3 comes at time 3."
+   ],
+   "check": "solved here; key differs: P1 is in the queue before P3 arrives"
+  },
+  {
+   "no": 50,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "The speed of a DVD drive is given in multiples of …",
+   "options": [
+    "150 KB/s",
+    "1.38 MB/s",
+    "300 KB/s",
+    "2.40 MB/s"
+   ],
+   "answer": 1,
+   "solution": [
+    "1× DVD is about 1.38 MB/s, 1× CD is 150 KB/s."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "os",
+   "t": "cpu-scheduling-basics",
+   "q": "How many different schedules exist for n processes on one processor (without preemption)?",
+   "options": [
+    "n",
+    "n<sup>2</sup>",
+    "n!",
+    "2<sup>n</sup>"
+   ],
+   "answer": 2,
+   "solution": [
+    "Any order is possible: n!."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "os",
+   "t": "paging-tlb",
+   "q": "8 pages of 1024 words are mapped into 32 frames. How many bits do the physical and the logical address have?",
+   "options": [
+    "5, 3",
+    "10, 10",
+    "15, 13",
+    "15, 15"
+   ],
+   "answer": 2,
+   "solution": [
+    "Physical: 5 + 10 = 15. Logical: 3 + 10 = 13."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "os",
+   "t": "paging-tlb",
+   "q": "A 64-bit machine has 2 GB RAM and 8 KB pages. How many entries does an inverted page table have?",
+   "options": [
+    "2<sup>18</sup>",
+    "2<sup>20</sup>",
+    "2<sup>33</sup>",
+    "2<sup>51</sup>"
+   ],
+   "answer": 0,
+   "solution": [
+    "One entry per frame: 2<sup>31</sup>/2<sup>13</sup> = 2<sup>18</sup>."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "os",
+   "t": "deadlock-conditions-rag",
+   "q": "Which is NOT a necessary condition for a deadlock?",
+   "options": [
+    "Mutual exclusion",
+    "Reentrancy",
+    "Hold and wait",
+    "No pre-emption"
+   ],
+   "answer": 1,
+   "solution": [
+    "Mutual exclusion, hold and wait, no preemption and circular wait are needed. Reentrancy is a property of code."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "os",
+   "t": "bankers-algorithm",
+   "q": "5 instances of type 1 and 4 of type 2 exist. In which state is the system?<pre>      Type 1       Type 2\n     Used Max     Used Max\nP1    1    2       1    3\nP2    1    3       1    2\nP3    2    4       1    4</pre>",
+   "options": [
+    "Safe or unsafe, depending on the sequence",
+    "Safe",
+    "Unsafe",
+    "Deadlock"
+   ],
+   "answer": 2,
+   "solution": [
+    "Free: 5 − 4 = 1 and 4 − 3 = 1.",
+    "Needs: P1 (1, 2), P2 (2, 1), P3 (2, 3). Nobody can be sure to finish: unsafe."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "os",
+   "t": "process-states-schedulers",
+   "q": "In which state is a process after it starts an I/O operation?",
+   "options": [
+    "ready",
+    "blocked",
+    "idle",
+    "running"
+   ],
+   "answer": 1,
+   "solution": [
+    "Blocked: it waits for the end of the operation."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "A program takes 100 s on one CPU; 20 % of it is strictly sequential. What are the best times on 2 and on 4 CPUs?",
+   "options": [
+    "55 and 45 seconds",
+    "80 and 20 seconds",
+    "75 and 25 seconds",
+    "60 and 40 seconds"
+   ],
+   "answer": 3,
+   "solution": [
+    "20 + 80/2 = 60 s and 20 + 80/4 = 40 s."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "What does this C code print?<pre>double pi = 3.1415926535;\nint a = 1, i;\nfor (i = 0; i &lt; 3; i++)\n  if (a = cos(pi * i / 2)) printf(\"%d \", 1);\n  else printf(\"%d \", 0);</pre>",
+   "options": [
+    "0 0 0",
+    "0 1 0",
+    "1 0 1",
+    "1 1 1"
+   ],
+   "answer": 2,
+   "solution": [
+    "a gets the whole-number part of cos 0 = 1, cos(π/2) ≈ 0 and cos π = −1.",
+    "Non-zero counts as true: 1 0 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 63,
+   "s": "oop",
+   "t": "java",
+   "q": "What does this Java code print?<pre>int x = 0, y = 0;\nfor (int z = 0; z &lt; 5; z++) {\n  if ((++x &gt; 2) || (++y &gt; 2)) x++;\n}\nSystem.out.println(x + \" \" + y);</pre>",
+   "options": [
+    "8 2",
+    "8 5",
+    "8 3",
+    "5 3"
+   ],
+   "answer": 0,
+   "solution": [
+    "z = 0, 1: x and y grow to 2, no condition true.",
+    "From z = 2 on, ++x &gt; 2 is true, so ++y is skipped, and x grows by 2 each time: 4, 6, 8. Result 8 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 65,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "A module's flow graph has 17 edges and 13 nodes. What is its cyclomatic complexity?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "answer": 2,
+   "solution": [
+    "17 − 13 + 2 = 6."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 67,
+   "s": "se",
+   "t": "testing",
+   "q": "Which testing method simulates faults?",
+   "options": [
+    "unit testing",
+    "beta testing",
+    "stress testing",
+    "mutation testing"
+   ],
+   "answer": 3,
+   "solution": [
+    "Mutation testing puts small errors into the program and checks whether the tests find them."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 69,
+   "s": "os",
+   "t": "semaphores",
+   "q": "How can priority inversion be solved?",
+   "options": [
+    "Temporarily raise the priority of the lower-priority process",
+    "Use fixed priorities",
+    "Make the kernel preemptive",
+    "Let the lower-priority process complete its whole job"
+   ],
+   "answer": 0,
+   "solution": [
+    "Priority inheritance: the low-priority process that holds the resource gets the high priority until it releases it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 70,
+   "s": "maths",
+   "t": "probability",
+   "q": "P(A) = 0.5 and P(B) = 1. What are P(A | B) and P(B | A)?",
+   "options": [
+    "0.5, 0.25",
+    "0.25, 0.5",
+    "0.5, 1",
+    "1, 0.5"
+   ],
+   "answer": 2,
+   "solution": [
+    "B is certain, so knowing B changes nothing: 0.5. And B happens whatever A does: 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 71,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many diagonals does an octagon have?",
+   "options": [
+    "14",
+    "20",
+    "21",
+    "28"
+   ],
+   "answer": 1,
+   "solution": [
+    "C(8, 2) − 8 = 28 − 8 = 20."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 73,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many elements does the power set of {{A, B}, C} have?",
+   "options": [
+    "7",
+    "8",
+    "3",
+    "4"
+   ],
+   "answer": 3,
+   "solution": [
+    "The set has two elements, {A, B} and C: 2² = 4."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 75,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "How many edges does a complete graph with n vertices have?",
+   "options": [
+    "n * (n-1) / 2",
+    "n * (n+1) / 2",
+    "n<sup>2</sup>",
+    "n * (n+1)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every pair of vertices is joined: n(n − 1)/2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 76,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Which gate detects an overflow in two's complement addition?",
+   "options": [
+    "OR gate",
+    "AND gate",
+    "NAND gate",
+    "XOR gate"
+   ],
+   "answer": 3,
+   "solution": [
+    "Overflow = carry into the sign bit XOR carry out of it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 78,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "What is the simplest form of x(A, B, C, D) = Σ(7, 8, 9, 10, 11, 12, 13, 14, 15)?",
+   "options": [
+    "A + A'BCD",
+    "AB + CD",
+    "A + BCD",
+    "ABC + D"
+   ],
+   "answer": 2,
+   "solution": [
+    "8–15 give A. 7 and 15 give BCD."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 80,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which voltages mean logic low (0) and logic high (1) in RS-232?",
+   "options": [
+    "Low 0 to 1.8 V, high 2 to 5 V",
+    "Low −15 to −3 V, high 3 to 15 V",
+    "Low 3 to 15 V, high −3 to −15 V",
+    "Low 2 to 5 V, high 0 to 1.8 V"
+   ],
+   "answer": 2,
+   "solution": [
+    "The levels are inverted: 0 is +3 to +15 V, 1 is −3 to −15 V."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}

@@ -990,5 +990,131 @@
 ],
 "verified": "solved here; key differs: 10000H + E000H = 1E000H",
 "src": "paper:isro-2011 Q37"
+},
+{
+"id": "isro-2013-33",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2013",
+"year": 2013,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 1,
+"neg": 0.3333,
+"q": "When does the 8086 instruction JNBE (jump if not below or equal) jump?",
+"type": "MCQ",
+"options": [
+"CF = 0 or ZF = 0",
+"ZF = 0 and SF = 1",
+"CF = 0 and ZF = 0",
+"CF = 0"
+],
+"answer": 2,
+"solution": [
+"\"Above\": no borrow and not equal: CF = 0 and ZF = 0."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2013 Q33"
+},
+{
+"id": "isro-2013-34",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2013",
+"year": 2013,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 1,
+"neg": 0.3333,
+"q": "How often does this loop run?<pre>A1: MOV AL, 00H\n    INC AL\n    JNZ A1</pre>",
+"type": "MCQ",
+"options": [
+"1",
+"255",
+"256",
+"Will not come out of the loop"
+],
+"answer": 3,
+"solution": [
+"The jump goes back to the MOV, so AL is 1 at every test. It never becomes 0."
+],
+"verified": "solved here; key differs: 256 would be right only if the jump went to INC AL",
+"src": "paper:isro-2013 Q34"
+},
+{
+"id": "isro-2013-35",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2013",
+"year": 2013,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 1,
+"neg": 0.3333,
+"q": "At which address does the service routine for the TRAP interrupt of the 8085 start?",
+"type": "MCQ",
+"options": [
+"3CH",
+"34H",
+"74H",
+"24H"
+],
+"answer": 3,
+"solution": [
+"TRAP = RST 4.5: 4.5 × 8 = 36 = 24H."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2013 Q35"
+},
+{
+"id": "isro-2015-60",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2015",
+"year": 2015,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 1,
+"neg": 0.3333,
+"q": "What is in the flag register of the 8085 at the end?<pre>SUB A\nMVI B, 01H\nDCR B\nHLT</pre>",
+"type": "MCQ",
+"options": [
+"(54)<sub>H</sub>",
+"(00)<sub>H</sub>",
+"(01)<sub>H</sub>",
+"(45)<sub>H</sub>"
+],
+"answer": 0,
+"solution": [
+"B becomes 0: Z = 1, P = 1, AC = 1, S = 0, and CY stays 0.",
+"S Z – AC – P – CY = 0101 0100 = 54H."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2015 Q60"
+},
+{
+"id": "isro-2017-05-20",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS May 2017",
+"year": 2017,
+"subject": "coa",
+"topic": "microprocessors",
+"marks": 1,
+"neg": 0.3333,
+"q": "Which 8085 interrupt cannot be masked?",
+"type": "MCQ",
+"options": [
+"RST 5.5",
+"RST 7.5",
+"TRAP",
+"RST 5.5 and RST 7.5"
+],
+"answer": 2,
+"solution": [
+"TRAP."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-05 Q20"
 }
 ]

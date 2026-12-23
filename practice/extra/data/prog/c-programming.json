@@ -1882,5 +1882,510 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:isro-2011 Q63"
+},
+{
+"id": "isro-2013-7",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2013",
+"year": 2013,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this program print with dynamic scoping and deep binding?<pre>x := 1; y := 2          // global\nprocedure add:  x := x + y\nprocedure second(P):  local x := 2;  P()\nprocedure first:  local y := 3;  second(add)\nfirst();  write(x)</pre>",
+"type": "MCQ",
+"options": [
+"2",
+"3",
+"4",
+"5"
+],
+"answer": 2,
+"solution": [
+"Deep binding: add takes the environment in which it was passed, i.e. inside first. There y = 3 and x is the global 1.",
+"The global x becomes 1 + 3 = 4."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2013 Q7"
+},
+{
+"id": "isro-2013-62",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2013",
+"year": 2013,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C code print?<pre>double pi = 3.1415926535;\nint a = 1, i;\nfor (i = 0; i &lt; 3; i++)\n  if (a = cos(pi * i / 2)) printf(\"%d \", 1);\n  else printf(\"%d \", 0);</pre>",
+"type": "MCQ",
+"options": [
+"0 0 0",
+"0 1 0",
+"1 0 1",
+"1 1 1"
+],
+"answer": 2,
+"solution": [
+"a gets the whole-number part of cos 0 = 1, cos(π/2) ≈ 0 and cos π = −1.",
+"Non-zero counts as true: 1 0 1."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2013 Q62"
+},
+{
+"id": "isro-2014-3",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2014",
+"year": 2014,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C code print?<pre>#define SQR(x) (x * x)\nint b = 4;\nint a = SQR(b + 2);\nprintf(\"%d\", a);</pre>",
+"type": "MCQ",
+"options": [
+"14",
+"36",
+"18",
+"20"
+],
+"answer": 0,
+"solution": [
+"The macro only replaces text: b + 2 * b + 2 = 4 + 8 + 2 = 14."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2014 Q3"
+},
+{
+"id": "isro-2014-32",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2014",
+"year": 2014,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C code print?<pre>int shifty = 0570;\nshifty = shifty &gt;&gt; 4;\nshifty = shifty &lt;&lt; 6;\nprintf(\"%o\", shifty);</pre>",
+"type": "MCQ",
+"options": [
+"15c0",
+"4300",
+"5700",
+"2700"
+],
+"answer": 3,
+"solution": [
+"0570 = 101 111 000. Shift right by 4: 10111 = 027.",
+"Shift left by 6 adds two octal zeros: 2700."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2014 Q32"
+},
+{
+"id": "isro-2014-38",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2014",
+"year": 2014,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "How many lines does this C program print?<pre>float i = 2.0, j = 1.0, sum = 0.0;\nwhile (i / j &gt; 0.001) {\n  j += j;\n  sum = sum + (i / j);\n  printf(\"%f\\n\", sum);\n}</pre>",
+"type": "MCQ",
+"options": [
+"8",
+"9",
+"10",
+"11"
+],
+"answer": 3,
+"solution": [
+"j doubles: the test is true for j = 1, 2, 4, …, 1024 (2/1024 &gt; 0.001), and false for 2048: 11 rounds."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2014 Q38"
+},
+{
+"id": "isro-2014-47",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2014",
+"year": 2014,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "Which single C statement does the same as y = y + 1; z = x + y; x = x + 1; ?",
+"type": "MCQ",
+"options": [
+"z = x + y + 2;",
+"z = (x++) + (++y);",
+"z = (x++) + (y++);",
+"z = (x++) + (++y) + 1;"
+],
+"answer": 1,
+"solution": [
+"y is increased before its use (++y), x after its use (x++)."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2014 Q47"
+},
+{
+"id": "isro-2015-67",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2015",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "When is s2 executed?<pre>if (a &gt; b)\nif (b &gt; c)\ns1;\nelse s2;</pre>",
+"type": "MCQ",
+"options": [
+"a &lt;= b",
+"b &gt; c",
+"b &gt;= c and a &lt;= b",
+"a &gt; b and b &lt;= c"
+],
+"answer": 3,
+"solution": [
+"The else belongs to the nearest if. So a &gt; b must be true and b &gt; c false."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2015 Q67"
+},
+{
+"id": "isro-2015-68",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2015",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "n is 3. What does the C statement a[++n] = n++; do?",
+"type": "MCQ",
+"options": [
+"assigns 3 to a[5]",
+"assigns 4 to a[5]",
+"assigns 4 to a[4]",
+"what is assigned is compiler dependent"
+],
+"answer": 3,
+"solution": [
+"n is changed twice in one statement without a fixed order: undefined behaviour, so the result depends on the compiler."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2015 Q68"
+},
+{
+"id": "isro-2015-69",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2015",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C program print?<pre>void inc() {\n  static int x;\n  printf(\"%d\", ++x);\n}\nint main() { inc(); inc(); inc(); }</pre>",
+"type": "MCQ",
+"options": [
+"012",
+"123",
+"Three unpredictable numbers",
+"111"
+],
+"answer": 1,
+"solution": [
+"A static variable starts with 0 and keeps its value between the calls: 123."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2015 Q69"
+},
+{
+"id": "isro-2015-70",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2015",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What is j at the end?<pre>i = 6720; j = 4;\nwhile ((i % j) == 0) {\n  i = i / j;\n  j = j + 1;\n}</pre>",
+"type": "MCQ",
+"options": [
+"4",
+"8",
+"9",
+"6720"
+],
+"answer": 2,
+"solution": [
+"6720/4 = 1680, /5 = 336, /6 = 56, /7 = 8, /8 = 1.",
+"1 % 9 is not 0: j = 9."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2015 Q70"
+},
+{
+"id": "isro-2015-71",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2015",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does **c = 5 do here?<pre>int a, *b = &amp;a, **c = &amp;b;\na = 4;\n**c = 5;</pre>",
+"type": "MCQ",
+"options": [
+"It does not change a",
+"It assigns the address of c to a",
+"It assigns the value of b to a",
+"It assigns 5 to a"
+],
+"answer": 3,
+"solution": [
+"c points to b, and b points to a: a becomes 5."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2015 Q71"
+},
+{
+"id": "isro-2015-74",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2015",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this loop print?<pre>for (i = 0; i &lt; 10; ++i) printf(\"%d\", i &amp; 1);</pre>",
+"type": "MCQ",
+"options": [
+"0101010101",
+"0111111111",
+"0000000000",
+"1111111111"
+],
+"answer": 0,
+"solution": [
+"i &amp; 1 is the last bit: 0 for even, 1 for odd numbers."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2015 Q74"
+},
+{
+"id": "isro-2015-79",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2015",
+"year": 2015,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What is the final x in main with call by value and with call by reference?<pre>void foo(int x, int y) { x += y; y += x; }\nint main() { int x = 5.5; foo(x, x); }</pre>",
+"type": "MCQ",
+"options": [
+"5 and 16",
+"5 and 12",
+"5 and 20",
+"12 and 20"
+],
+"answer": 2,
+"solution": [
+"5.5 is cut to 5. By value nothing changes: 5.",
+"By reference both names are the same variable: 5 + 5 = 10, 10 + 10 = 20."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2015 Q79"
+},
+{
+"id": "isro-2016-17",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2016",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C code print?<pre>int k = 5;\nint *p = &amp;k;\nint **m = &amp;p;\nprintf(\"%d %d %d\", k, *p, **m);</pre>",
+"type": "MCQ",
+"options": [
+"5 5 5",
+"5 5 junk",
+"5 junk junk",
+"Compile-time error"
+],
+"answer": 0,
+"solution": [
+"All three expressions mean the variable k."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2016 Q17"
+},
+{
+"id": "isro-2016-22",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS 2016",
+"year": 2016,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C program print on a little-endian machine?<pre>short a = 320;\nchar *ptr = (char *)&amp;a;\nprintf(\"%d\", *ptr);</pre>",
+"type": "MCQ",
+"options": [
+"1",
+"320",
+"64",
+"Compilation error"
+],
+"answer": 2,
+"solution": [
+"320 = 0140H. The low byte 40H = 64 comes first."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2016 Q22"
+},
+{
+"id": "isro-2017-05-52",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS May 2017",
+"year": 2017,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "How does this C function exchange the values of two variables a and b?<pre>void swap(int x, int y) {\n  int tmp = x;\n  x = y;\n  y = tmp;\n}</pre>",
+"type": "MCQ",
+"options": [
+"With the call swap(a, b)",
+"With the call swap(&amp;a, &amp;b)",
+"Not at all, because it returns no value",
+"Not at all, because the parameters are passed by value"
+],
+"answer": 3,
+"solution": [
+"It cannot: C passes copies. swap needs pointers and the call swap(&amp;a, &amp;b)."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-05 Q52"
+},
+{
+"id": "isro-2017-05-53",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS May 2017",
+"year": 2017,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C statement declare?<pre>int (*f)(int *);</pre>",
+"type": "MCQ",
+"options": [
+"A function that takes an integer pointer and returns an integer",
+"A function that takes an integer and returns an integer pointer",
+"A pointer to a function that takes an integer pointer and returns an integer",
+"A function that takes an integer pointer and returns a function pointer"
+],
+"answer": 2,
+"solution": [
+"The brackets bind * to f: f is a pointer to a function (int*) → int."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-05 Q53"
+},
+{
+"id": "isro-2017-05-61",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS May 2017",
+"year": 2017,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C code do with an unsigned 16-bit number?<pre>for (i = 0; i &lt; 16; i++)\n  printf(\"%d\", (num &lt;&lt; i &amp; 1 &lt;&lt; 15) ? 1 : 0);</pre>",
+"type": "MCQ",
+"options": [
+"It prints all even bits",
+"It prints all odd bits",
+"It prints the number in binary",
+"None of these"
+],
+"answer": 2,
+"solution": [
+"In round i, bit 15 − i is moved to position 15 and tested: all bits are printed, the highest first."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-05 Q61"
+},
+{
+"id": "isro-2017-05-62",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS May 2017",
+"year": 2017,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What does this C program print?<pre>int tmp = 20;\nvoid func() {\n  static int tmp = 10;\n  printf(\"%d \", tmp);\n}\nint main() {\n  printf(\"%d \", tmp);\n  func();\n  printf(\"%d \", tmp);\n}</pre>",
+"type": "MCQ",
+"options": [
+"20 10 10",
+"20 10 20",
+"20 20 20",
+"10 10 10"
+],
+"answer": 1,
+"solution": [
+"The local static tmp hides the global one only inside func."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-05 Q62"
+},
+{
+"id": "isro-2017-05-69",
+"group": "isro",
+"exam": "ISRO",
+"label": "ISRO CS May 2017",
+"year": 2017,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 1,
+"neg": 0.3333,
+"q": "What are malloc and calloc used for?",
+"type": "MCQ",
+"options": [
+"Dynamic memory allocation",
+"Static memory allocation",
+"Both dynamic and static memory allocation",
+"None of the above"
+],
+"answer": 0,
+"solution": [
+"They take memory from the heap at run time: dynamic allocation."
+],
+"verified": "solved here; agrees with the key",
+"src": "paper:isro-2017-05 Q69"
 }
 ]

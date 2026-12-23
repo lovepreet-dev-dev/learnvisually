@@ -127,12 +127,12 @@ Work in bulk (whole papers); do not spend a run on single hard questions. How to
 - [x] store + builder + extra sets on topic pages + hub + stats + browser check (practice/extra, build_extra.py, extra_check.mjs)
 - [x] IBPS SO IT 2012, 2013, 2022, 2023, 2024, 2025, 2026 prelims and SBI SO IT 2015 (392 questions)
 - [x] UGC NET CS with official final keys: June 2012, Dec 2012, June 2013, Sep 2013, Dec 2013, June 2014 (Papers II + III)
-- [ ] UGC NET CS without an official key (solve and check each, compare with other published keys): Dec 2014, June 2015, Dec 2015, July 2016, Jan 2017, Nov 2017 (II only), July 2018 — papers are in TASK FOLDER/net-papers (text in txt/*.col.txt)
+- [x] UGC NET CS without an official key: Dec 2014, June 2015, Dec 2015, July 2016, Aug 2016, Jan 2017, Nov 2017, July 2018, Dec 2018 (16 papers, 889 questions). Every question solved here; keys compared with the GeeksforGeeks quizzes (many of their keys are wrong — see "key differs" in `check`)
 - [ ] UGC NET CS Paper II, June 2009 – Dec 2011 (6 papers, same folder)
-- [ ] UGC NET CS Dec 2018 onward (NTA): find papers + final keys (ugcnet.nta.nic.in refuses automated access; look for other copies)
+- [ ] UGC NET CS June 2019 onward (NTA; Dec 2018 is done): find papers + final keys (ugcnet.nta.nic.in refuses automated access; look for other copies)
 - [ ] SBI SO IT: find papers with options for 2016–2025 (recall lists without options cannot become set questions; they show which topics are asked)
 - [ ] IBPS SO IT mains of the 2017–2021 cycles
-- [ ] ISRO Scientist/Engineer CS papers + keys (group "isro" is ready in the builder)
+- [x] ISRO CS 2007, 2008, 2009, 2011, 2013, 2014, 2015, 2016, May 2017, Dec 2017, 2018, 2020 (12 papers, 649 questions; questions that repeat a GATE question are skipped). Only from the GeeksforGeeks quizzes: open = official papers + keys to compare, figure questions, ISRO 2023+
 - [ ] thin non-GATE topics (under 5 questions) → more papers: see practice/extra/data/index.json
 
 ## P6 · Later

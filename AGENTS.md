@@ -84,6 +84,11 @@ section under `cs/` for GATE CS / UGC NET / bank SO IT aspirants, built from the
 - Add a paper: write a short Python file with `paper_lib.Paper` (docstring there): it reads options / keys, compares every answer with the key and lists
   missing numbers. `split_columns.py` makes one-column text from a paper PDF, `sims.py` has simulators (paging, RR, disk, transportation …),
   `extra_dupes.py` lists look-alikes. Papers and official keys: `~/.claude/scheduled-tasks/gate-pyq-practice/net-papers/` and `bank-so-papers/` (READMEs there).
+- Third source (2026-12-23): GeeksforGeeks year-wise UGC NET / ISRO quizzes, saved in `net-papers/gfg/raw/<slug>.json` (25 papers). Read them with
+  `python3 practice/tools/show_gfg.py <raw.json> [from] [to]`; `Paper(..., gfg="<raw.json>")` takes options + key from the file. Careful: the keys are not official
+  and often wrong (solve everything; `differs="why"`), and some rows were REPLACED by the site with invented questions — compare with the official paper text
+  when there is one, and skip generic beginner questions that do not fit the paper. An option string is split at " | ": pass a list if an option contains it.
+- ISRO marking: 1 mark, −1/3 (group "isro").
 - Checks: `node practice/tools/check_topic_pages.js`, `node practice/tools/extra_check.mjs [outdir] [--all]` (answers and submits sets in headless Chrome,
   compares scores by hand calculation, redo-wrong, hub, stats, 375 px dark).
 
