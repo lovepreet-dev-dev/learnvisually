@@ -613,6 +613,34 @@
 "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key"
 },
 {
+"id": "gatecs-2006-7384",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A new instruction <code>bbs reg, pos, label</code> (branch on bit set) jumps to label if bit number pos of the 32-bit register reg is 1 (bits numbered 0 – 31, bit 0 least significant). On a CPU without bbs it is emulated as<pre>temp ← reg AND mask\nbranch to label if temp ≠ 0</pre>How must mask be formed?",
+"options": [
+"mask ← 0x1 &lt;&lt; pos",
+"mask ← 0xffffffff &lt;&lt; pos",
+"mask ← pos",
+"mask ← 0xf"
+],
+"answer": 0,
+"solution": [
+"AND with the mask must keep only bit pos of reg and clear all the others.",
+"So the mask must have a single 1 at position pos: 1 shifted left by pos places.",
+"0xffffffff &lt;&lt; pos keeps bits above pos too; 'pos' itself and 0xf are unrelated bit patterns. Answer: mask ← 0x1 &lt;&lt; pos."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 43,
+"verified": "reasoned: only a single-bit mask isolates bit pos; compared with the GATE key"
+},
+{
 "id": "gatecs-2005-6414",
 "exam": "GATE CS",
 "label": "GATE CS 2005",
@@ -1120,6 +1148,34 @@
 "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key"
 },
 {
+"id": "gateit-2006-7842",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Memory words 1000, 1001 and 1020 hold 18, 1 and 16 before this program runs:<pre>MOVI    Rs, 1           ; Rs ← 1\nLOAD    Rd, 1000(Rs)    ; Rd ← M[1000 + Rs]\nADDI    Rd, 1000        ; Rd ← Rd + 1000\nSTOREI  0(Rd), 20       ; M[0 + Rd] ← 20</pre>What is true after it runs?",
+"options": [
+"Memory location 1000 has value 20",
+"Memory location 1020 has value 20",
+"Memory location 1021 has value 20",
+"Memory location 1001 has value 20"
+],
+"answer": 3,
+"solution": [
+"Rs = 1, so LOAD reads M[1001] = 1 into Rd.",
+"ADDI makes Rd = 1001.",
+"STOREI writes 20 into M[1001]. Answer: memory location 1001 holds 20."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 40,
+"verified": "simulated by script /private/tmp/pyqr12/chk/check.py; compared with the GATE key"
+},
+{
 "id": "gateit-2006-7843",
 "exam": "GATE IT",
 "label": "GATE IT 2006",
@@ -1200,5 +1256,33 @@
 "src": "gfg:gate-it-2005-gq",
 "qno": 49,
 "verified": "reasoned from ISA and control-unit definitions; compared with the GATE key"
+},
+{
+"id": "gateit-2004-6439",
+"exam": "GATE IT",
+"label": "GATE IT 2004",
+"year": 2004,
+"set": null,
+"subject": "coa",
+"topic": "instructions-addressing-control",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A CPU has only three instructions. The control signals active in each time step are:<br>I1: T1 Ain, Bout, Cin · T2 PCout, Bin · T3 Zout, Ain · T4 Bin, Cout · T5 End<br>I2: T1 Cin, Bout, Din · T2 Aout, Bin · T3 Zout, Ain · T4 Bin, Cout · T5 End<br>I3: T1 Din, Aout · T2 Ain, Bout · T3 Zout, Ain · T4 Dout, Ain · T5 End<br>Which logic function generates the hardwired control signal Ain?",
+"options": [
+"T1·I1 + T2·I3 + T4·I3 + T3",
+"(T1 + T2 + T3)·I3 + T1·I1",
+"(T1 + T2)·I1 + (T2 + T4)·I3 + T3",
+"(T1 + T2)·I2 + (T1 + T3)·I1 + T3"
+],
+"answer": 0,
+"solution": [
+"Ain is active in: I1·T1, I1·T3, I2·T3, I3·T2, I3·T3, I3·T4.",
+"Every instruction raises Ain in T3, and there are only three instructions, so those three terms merge into T3.",
+"Ain = T1·I1 + T2·I3 + T4·I3 + T3."
+],
+"src": "gfg:gate-it-2004-3-gq",
+"qno": 49,
+"verified": "all four options compared with the signal table for every (instruction, step) by script /private/tmp/pyqr12/chk/check.py; compared with the GATE key"
 }
 ]

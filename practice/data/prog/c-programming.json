@@ -2206,6 +2206,34 @@
 "verified": "compiled and run with clang (/private/tmp/pyqcn/c6/a.c); compared with the GATE key"
 },
 {
+"id": "gatecs-2006-7246",
+"exam": "GATE CS",
+"label": "GATE CS 2006",
+"year": 2006,
+"set": null,
+"subject": "prog",
+"topic": "c-programming",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "A language passes every parameter <b>by reference</b> (like FORTRAN):<pre>subroutine swap(ix, iy)\n    it = ix\nL1: ix = iy\nL2: iy = it\nend\n\nia = 3\nib = 8\ncall swap(ia, ib + 5)\nprint *, ia, ib\nend</pre>S1: the compiler creates a temporary unnamed cell, sets it to 13 and passes its address to swap.<br>S2: running the code gives a run-time error at L1.<br>S3: running the code gives a run-time error at L2.<br>S4: the program prints 13 and 8.<br>S5: the program prints 13 and −2.<br>Exactly which statements are correct?",
+"options": [
+"S1 and S2",
+"S1 and S4",
+"S3",
+"S1 and S5"
+],
+"answer": 1,
+"solution": [
+"ib + 5 is an expression, not a variable, so it has no address of its own: the compiler evaluates it into a temporary cell (13) and passes that cell's address (S1 true).",
+"In swap: it = 3; ix (= ia) becomes 13; iy (the temporary cell) becomes 3 — writing into a temporary is legal, so no run-time error (S2, S3 false).",
+"ia = 13 and ib was never touched, so 13 and 8 are printed (S4 true, S5 false). Answer: S1 and S4."
+],
+"src": "gfg:gate-cs-2006-gq",
+"qno": 56,
+"verified": "traced by hand (call by reference with a temporary for the expression argument); compared with the GATE key"
+},
+{
 "id": "gatecs-2006-7391",
 "exam": "GATE CS",
 "label": "GATE CS 2006",

@@ -1309,6 +1309,49 @@
    ],
    "src": "gfg:gate-cs-2025-set-2",
    "verified": "reasoned (closure properties); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "pool": "6122",
+   "q": "Expression grammar:<pre>E → E * F | F + E | F\nF → F − F | id</pre>Which statement is true?",
+   "options": [
+    "* has higher precedence than +",
+    "− has higher precedence than *",
+    "+ and − have the same precedence",
+    "+ has higher precedence than *"
+   ],
+   "answer": 1,
+   "solution": [
+    "The operator nearer the bottom of the parse tree is applied first, i.e. binds tighter.",
+    "− is produced only inside F, below every E-level operator, so − binds tighter than both * and +.",
+    "* and + are both produced at the E level (one left-recursive, one right-recursive), so they have the same precedence but different associativity.",
+    "Answer: − has higher precedence than *."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "parse trees of id * id − id and id + id − id drawn by hand; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 1999",
+   "year": 1999,
+   "pool": "5973",
+   "q": "L<sub>D</sub> is the set of languages accepted by pushdown automata by final state, and L<sub>F</sub> the set accepted by empty stack. Which is true?",
+   "options": [
+    "L<sub>D</sub> = L<sub>F</sub>",
+    "L<sub>D</sub> ⊃ L<sub>F</sub>",
+    "L<sub>D</sub> ⊂ L<sub>F</sub>",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "Any PDA accepting by final state can be turned into one accepting by empty stack (on reaching a final state, pop everything), using a new bottom marker so the stack never empties early.",
+    "Conversely, a PDA accepting by empty stack becomes one accepting by final state: push a new bottom marker first and move to a final state when that marker is uncovered.",
+    "So both classes are exactly the context-free languages: L<sub>D</sub> = L<sub>F</sub>."
+   ],
+   "src": "gfg:gate-cs-1999",
+   "verified": "standard PDA conversion constructions; compared with the GATE key"
   }
  ]
 }

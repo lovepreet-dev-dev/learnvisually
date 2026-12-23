@@ -439,6 +439,36 @@
 "verified": "solved and checked when the topic page was built (GATE key via GfG quiz)"
 },
 {
+"id": "gateit-2006-7880",
+"exam": "GATE IT",
+"label": "GATE IT 2006",
+"year": 2006,
+"set": null,
+"subject": "dbms",
+"topic": "sql-subqueries",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "Same three tables as the previous question — Drivers(did, dname, rating, age): 22, 29, 31, 32, 58, 64, 71, 74, 85, 95 (stored in ascending did order); Cars(cid, cname, colour): 101 blue, 102 red, 103 green, 104 red (ascending cid); Reserves(did, cid): (22, 101), (22, 102), (22, 103), (22, 104), (31, 102), (31, 103), (31, 104), (64, 101), (64, 102), (74, 103). There is no index.<br><code>SELECT D.dname FROM Drivers D WHERE D.did IN (SELECT R.did FROM Cars C, Reserves R WHERE R.cid = C.cid AND C.colour = 'red' INTERSECT SELECT R.did FROM Cars C, Reserves R WHERE R.cid = C.cid AND C.colour = 'green')</code><br>Let n be the number of comparisons when this query is executed optimally, a tuple being located by its primary key with linear search. In which range does n lie?",
+"options": [
+"36 – 40",
+"44 – 48",
+"60 – 64",
+"100 – 104"
+],
+"answer": 1,
+"solution": [
+"Red part: scan Cars once (4 comparisons) → red cars 102 and 104. For each red car scan Reserves (2 × 10 = 20) → drivers {22, 31, 64}.",
+"Green part: scan Cars (4) → car 103; scan Reserves (10) → drivers {22, 31, 74}.",
+"INTERSECT: look each green driver up in {22, 31, 64}: 22 found at try 1, 31 at try 2, 74 not found after 3 → 6 comparisons → {22, 31}.",
+"Fetch names by linear search on did in Drivers: 22 at position 1, 31 at position 3 → 4 comparisons.",
+"n = 4 + 20 + 4 + 10 + 6 + 4 = 48 (44 if Cars is scanned only once for both colours) → the range 44 – 48."
+],
+"src": "gfg:gate-it-2006-gq",
+"qno": 85,
+"verified": "comparison count simulated by script /private/tmp/pyqr12/chk/check.py; compared with the GATE key"
+},
+{
 "id": "gateit-2005-5158",
 "exam": "GATE IT",
 "label": "GATE IT 2005",

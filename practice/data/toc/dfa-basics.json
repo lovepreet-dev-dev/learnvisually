@@ -1692,6 +1692,35 @@
 "verified": "languages compared on all strings up to length 7 (/private/tmp/pyqr11/p8233.py); compared with the GATE key"
 },
 {
+"id": "gateit-2007-8252",
+"exam": "GATE IT",
+"label": "GATE IT 2007",
+"year": 2007,
+"set": null,
+"subject": "toc",
+"topic": "dfa-basics",
+"type": "MCQ",
+"marks": 2,
+"negative": 0.6667,
+"q": "R = (a + b)* (aa + bb) (a + b)*. Which NFA (start S0, only accepting state S3; edges listed as from –symbols→ to) recognises L(R)?<br>(A) S0 –a,b→ S0, S0 –a→ S1, S0 –b→ S2, S1 –b→ S2, S2 –a→ S1, S1 –a→ S3, S2 –b→ S3, S3 –a,b→ S3<br>(B) S0 –a→ S1, S0 –b→ S2, S1 –a,b→ S1, S2 –a,b→ S2, S1 and S2 joined by an a-edge and a b-edge, S1 –a→ S3, S2 –b→ S3 (no edges out of S3)<br>(C) as (B), the two middle edges labelled the other way round<br>(D) as (C), with S1 –a→ S3 and S2 –b→ S3 (no edges out of S3)",
+"options": [
+"A",
+"B",
+"C",
+"D"
+],
+"answer": 0,
+"solution": [
+"In (A), S1 is entered only on an a and S2 only on a b, so S3 can be reached only by reading aa (S1 –a→ S3) or bb (S2 –b→ S3).",
+"The loop on S0 allows any prefix and the loop on S3 any suffix, so (A) accepts exactly the strings with aa or bb somewhere: L(R).",
+"(B), (C), (D) have a loop on all symbols at S1, so they accept 'aba' (S0 –a→ S1 –b→ S1 –a→ S3), which has neither aa nor bb. They also cannot read anything after reaching S3, so 'aab' is lost.",
+"Answer: (A)."
+],
+"src": "gfg:gate-it-2007-2-gq",
+"qno": 71,
+"verified": "(A) compared with the regular expression on every string up to length 8, and 'aba' run on (B)-style machines, by script /private/tmp/pyqr12/chk/check.py; compared with the GATE key"
+},
+{
 "id": "gateit-2007-8254",
 "exam": "GATE IT",
 "label": "GATE IT 2007",
