@@ -730,6 +730,167 @@
    ],
    "src": "gfg:gate-cs-2016-set-2-gq",
    "verified": "counter-example checked in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2012",
+   "year": 2012,
+   "pool": "2895",
+   "q": "Which formula translates “Some real numbers are rational”?",
+   "options": [
+    "∃x (real(x) ∨ rational(x))",
+    "∀x (real(x) → rational(x))",
+    "∃x (real(x) ∧ rational(x))",
+    "∃x (rational(x) → real(x))"
+   ],
+   "answer": 2,
+   "solution": [
+    "“Some A are B” means at least one thing is both A and B: ∃x (A(x) ∧ B(x)).",
+    "(A) only needs something real or rational; (D) is true as soon as anything is not rational; (B) says all reals are rational."
+   ],
+   "src": "gfg:gate-2012-gq",
+   "verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2013",
+   "year": 2013,
+   "pool": "4689",
+   "q": "With F(x): x is my friend and P(x): x is perfect, which formula says “None of my friends are perfect”?",
+   "options": [
+    "∃x (F(x) ∧ ¬P(x))",
+    "∃x (¬F(x) ∧ P(x))",
+    "∃x (¬F(x) ∧ ¬P(x))",
+    "¬∃x (F(x) ∧ P(x))"
+   ],
+   "answer": 3,
+   "solution": [
+    "“None of my friends are perfect” = there is no x that is my friend and perfect: ¬∃x (F(x) ∧ P(x)).",
+    "Only (D) agrees with it in every model (checked on all models with a 2-element domain)."
+   ],
+   "src": "gfg:gate-cs-2013-gq",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check4.py: truth tables / small models / numpy / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "pool": "6947",
+   "q": "Which formula is true exactly when two of p, q, r are true?",
+   "options": [
+    "((p ↔ q) ∧ r) ∨ (p ∧ q ∧ ¬r)",
+    "(¬(p ↔ q) ∧ r) ∨ (p ∧ q ∧ ¬r)",
+    "((p → q) ∧ r) ∨ (p ∧ q ∧ ¬r)",
+    "(¬(p ↔ q) ∧ r) ∧ (p ∧ q ∧ ¬r)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Exactly two true means: r true and exactly one of p, q true (¬(p ↔ q) ∧ r), or r false and both p, q true (p ∧ q ∧ ¬r).",
+    "That is option (B); the truth table confirms it on all 8 rows."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check4.py: truth tables / small models / numpy / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 1",
+   "year": 2014,
+   "pool": "7056",
+   "q": "glitters(x): x glitters; gold(x): x is gold. Which formula says “Not all that glitters is gold”?",
+   "options": [
+    "∀x (glitters(x) ⇒ ¬gold(x))",
+    "∀x (gold(x) ⇒ glitters(x))",
+    "∃x (gold(x) ∧ ¬glitters(x))",
+    "∃x (glitters(x) ∧ ¬gold(x))"
+   ],
+   "answer": 3,
+   "solution": [
+    "The sentence is ¬∀x (glitters(x) ⇒ gold(x)).",
+    "Pushing the negation in: ∃x ¬(¬glitters(x) ∨ gold(x)) = ∃x (glitters(x) ∧ ¬gold(x))."
+   ],
+   "src": "gfg:gate-cs-2014-set-1-gq",
+   "verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 2",
+   "year": 2014,
+   "pool": "6948",
+   "q": "Which expression is NOT a tautology?",
+   "options": [
+    "((a → b) ∧ (b → c)) → (a → c)",
+    "(a ↔ c) → (¬b → (a ∧ c))",
+    "(a ∧ b ∧ c) → (c ∨ a)",
+    "a → (b → a)"
+   ],
+   "answer": 1,
+   "solution": [
+    "(A) is the chain rule, (C) and (D) always hold.",
+    "(B) fails for a = b = c = false: a ↔ c is true, ¬b is true, but a ∧ c is false."
+   ],
+   "src": "gfg:gate-cs-2014-set-2-gq",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check4.py: truth tables / small models / numpy / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "pool": "6949",
+   "q": "Which formula says “not all rainy days are cold”?",
+   "options": [
+    "∀d (Rainy(d) ∧ ¬Cold(d))",
+    "∀d (¬Rainy(d) → Cold(d))",
+    "∃d (¬Rainy(d) → Cold(d))",
+    "∃d (Rainy(d) ∧ ¬Cold(d))"
+   ],
+   "answer": 3,
+   "solution": [
+    "¬∀d (Rainy(d) → Cold(d)) = ∃d ¬(Rainy(d) → Cold(d)) = ∃d (Rainy(d) ∧ ¬Cold(d)).",
+    "(A) claims every day is rainy and not cold; (B) and (C) talk about non-rainy days."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2015 Set 1",
+   "year": 2015,
+   "pool": "6964",
+   "q": "Which formula is NOT equivalent to p ↔ q?",
+   "options": [
+    "(¬p ∨ q) ∧ (p ∨ ¬q)",
+    "(¬p ∨ q) ∧ (q → p)",
+    "(¬p ∧ q) ∨ (p ∧ ¬q)",
+    "(¬p ∧ ¬q) ∨ (p ∧ q)"
+   ],
+   "answer": 2,
+   "solution": [
+    "(A) and (B) are (p → q) ∧ (q → p); (D) lists the two rows where p and q agree.",
+    "(C) lists the rows where they differ — that is exclusive or, the negation of p ↔ q."
+   ],
+   "src": "gfg:gate-cs-2015-set-1-gq",
+   "verified": "checked by a python script (/private/tmp/pyqcd/chk/check4.py: truth tables / small models / numpy / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2014 Set 3",
+   "year": 2014,
+   "pool": "4227",
+   "q": "2CNFSAT = { Φ | Φ is a satisfiable propositional formula in CNF with at most two literals per clause }. For example (x<sub>1</sub> ∨ x<sub>2</sub>) ∧ (x<sub>1</sub> ∨ ¬x<sub>3</sub>) ∧ (x<sub>2</sub> ∨ x<sub>4</sub>) is in 2CNFSAT. The decision problem 2CNFSAT is",
+   "options": [
+    "NP-complete",
+    "solvable in polynomial time by reduction to directed graph reachability",
+    "solvable in constant time since every instance is satisfiable",
+    "NP-hard but not NP-complete"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each clause (a ∨ b) gives implications ¬a → b and ¬b → a in an implication graph on the literals.",
+    "Φ is unsatisfiable exactly when some x and ¬x reach each other — a reachability / strongly-connected-components check, done in polynomial time.",
+    "Not every instance is satisfiable: (x) ∧ (¬x)."
+   ],
+   "src": "gfg:gate-cs-2014-set-3-gq",
+   "verified": "reasoned (implication graph); compared with the GATE key"
   }
  ]
 }
