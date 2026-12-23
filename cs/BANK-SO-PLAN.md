@@ -37,10 +37,12 @@ Status and run log stay in `practice/ROADMAP.md` (section "P7 · Bank SO IT").
 - Papers already collected: `~/.claude/scheduled-tasks/gate-pyq-practice/bank-so-papers/` — read its README.md first
   (what each file is, rejected sources, known bad questions, gaps still to search).
 - IBPS and SBI do not publish question papers, so all bank questions are memory-based and must say so.
-- Rules as for GATE: real questions only; reword; keep numbers and options; own solution; solve it yourself (script for
+- Rules as for GATE: reword; keep numbers and options; own solution; solve it yourself (script for
   numericals and code); compare with the key when there is one; unsure → leave out and log. Never invent a year or options.
 - Any source is allowed (user, 2026-12-23), so `sbi-2015-scan` (50 SBI questions from scanned book pages) is in use:
   reworded, own solutions, the scan itself is never published.
+- Unverified questions (Prepp papers, "expected" questions) may be used since 2026-12-23, labelled "Practice (unverified)" with no
+  exam or year, listed after the real recalled questions.
 - The same question in two sittings → one card with both labels.
 
 ## Steps
