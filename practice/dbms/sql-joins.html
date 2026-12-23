@@ -43,7 +43,7 @@
       <section class="section lvt-page">
 <nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">DBMS</a> › <span aria-current="page">SQL Joins</span></nav>
 <h1>SQL Joins — GATE previous year questions</h1>
-<p class="lvt-lede">All 7 GATE CSE questions on <b>SQL Joins</b> from 1998–2018 (1 one-mark, 3 two-mark, 3 marks not on record), plus 1 UGC NET / ISRO question, reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-lede">All 7 GATE CSE questions on <b>SQL Joins</b> from 1998–2018 (1 one-mark, 5 two-mark, 1 marks not on record), plus 1 UGC NET / ISRO question, reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
 <p class="lvt-learn">New to this topic? <a href="../../cs/dbms/sql-joins.html">Learn SQL Joins visually</a> first.</p>
 <nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">8 Q</span></a></nav>
 <section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
@@ -62,8 +62,8 @@ WHERE T.assets &gt; S.assets
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (B)</p><ol><li>The self join pairs each branch T with each Mumbai branch S and keeps the pair if T is richer than that one S.</li><li>One such S is enough, so it means "greater than some Mumbai branch". A Mumbai branch itself can appear (M2 = 300 beats M1 = 100 in the lab example).</li><li>"Greater than all" needs <code>T.assets &gt; ALL (SELECT assets … WHERE branch_city = 'Mumbai')</code>.</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-2000-5150" data-id="gatecs-2000-5150" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-2000-5150" data-id="gatecs-2000-5150" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">Relations r(w, x) and s(y, z). When is the result of <code>SELECT DISTINCT w, x FROM r, s</code> guaranteed to equal r?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2000-5150" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">r has no duplicate rows and s is non-empty</span></label></li>
@@ -89,8 +89,8 @@ WHERE Students.Roll_number = Grades.Roll_number
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>The two equality conditions join each grade with its student and its course; the other two keep only Korth's courses and grade A.</li><li>A student is printed as soon as ONE such joined row exists — the query never compares against all of Korth's courses.</li><li>So it means "an A in at least one course taught by Korth". "Every course" would need division / double NOT EXISTS.</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-1998-5162" data-id="gatecs-1998-5162" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-1998-5162" data-id="gatecs-1998-5162" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q4</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">FREQUENTS(student, parlor) — the parlors each student visits; SERVES(parlor, ice_cream) — what each parlor serves; LIKES(student, ice_cream) — what each student likes. Which query prints the students who frequent at least one parlor that serves some ice-cream they like? <i>(The original asked you to write the query; the options are ours.)</i></div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-1998-5162" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext"><code>SELECT DISTINCT F.student FROM FREQUENTS F, SERVES S, LIKES L WHERE F.parlor = S.parlor AND S.ice_cream = L.ice_cream AND F.student = L.student</code></span></label></li>

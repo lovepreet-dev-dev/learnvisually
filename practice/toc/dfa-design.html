@@ -43,7 +43,7 @@
       <section class="section lvt-page">
 <nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Theory of Computation</a> › <span aria-current="page">DFA Design</span></nav>
 <h1>DFA Design — GATE previous year questions</h1>
-<p class="lvt-lede">All 31 GATE CSE questions on <b>DFA Design</b> from 1998–2025 (5 one-mark, 20 two-mark, 6 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-lede">All 31 GATE CSE questions on <b>DFA Design</b> from 1998–2025 (5 one-mark, 26 two-mark), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
 <p class="lvt-learn">New to this topic? <a href="../../cs/toc/dfa-design.html">Learn DFA Design visually</a> first.</p>
 <nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-3" data-set="3">Set 3<span class="lvt-setn">11 Q</span></a></nav>
 <section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
@@ -187,8 +187,8 @@
 <label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 14" /></label>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 3</p><ol><li>'Ends with 10': remember how much of 10 the end of the input matches — nothing, '1', or '10'.</li><li><b>3</b> states (ends-with pattern of length m needs m + 1).</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-2002-5833" data-id="gatecs-2002-5833" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-2002-5833" data-id="gatecs-2002-5833" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q15</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">A machine with output: arc label x/y means input bit x and 2-bit output y. Start A.<table><tr><th>state</th><th>on 0</th><th>on 1</th></tr><tr><td>→ A</td><td>A, out 00</td><td>B, out 01</td></tr><tr><td>B</td><td>A, out 01</td><td>C, out 10</td></tr><tr><td>C</td><td>A, out 01</td><td>C, out 10</td></tr></table>What does it compute?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2002-5833" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">The sum of the present and the previous input bit</span></label></li>
@@ -198,8 +198,8 @@
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>In A the previous bit was 0 (or nothing yet); in B and C it was 1.</li><li>Check every arc: A on 1 → 0 + 1 = 01; B on 1 → 1 + 1 = 10; C on 0 → 1 + 0 = 01; A on 0 → 00. Always previous + present, written as 2 bits (checked by program on all inputs up to length 8).</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-2002-5834" data-id="gatecs-2002-5834" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-2002-5834" data-id="gatecs-2002-5834" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">The smallest finite automaton accepting {x | the length of x is divisible by 3} has</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2002-5834" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2 states</span></label></li>
@@ -220,8 +220,8 @@
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>B = '…b', C = '…ba', D = '…bab': the states remember how much of bab is matched at the end, and D can be left again — an ends-with DFA.</li><li>bb has an even number of b's but is rejected (rules out A); baba contains bab but ends in C (rules out B); ab has no aba but is rejected (rules out D). Answer: ends with bab (checked by program).</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-2001-5837" data-id="gatecs-2001-5837" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE CS 2001</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-2001-5837" data-id="gatecs-2001-5837" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE CS 2001</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">A DFA over {a, b} accepts the strings whose number of a's is divisible by 6 and whose number of b's is divisible by 8. What is the minimum number of states?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2001-5837" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">8</span></label></li>
@@ -231,14 +231,14 @@
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Track (number of a's mod 6, number of b's mod 8): 6 × 8 = 48 combinations.</li><li>Any two different pairs can be told apart by adding the right number of a's and b's, so all 48 states are needed.</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-1998-5886" data-id="gatecs-1998-5886" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [5, 5]}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">NAT · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-1998-5886" data-id="gatecs-1998-5886" data-q='{&quot;type&quot;: &quot;NAT&quot;, &quot;nat&quot;: [5, 5]}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q19</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">NAT · 2 marks</span></header>
 <div class="lvt-qtext">(Originally a design question.) A minimal DFA reads a binary string as a number (leading zeros ignored; ε counts as 0) and accepts when the number is divisible by 5. How many states does it have?</div>
 <label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" aria-label="Your numerical answer for question 19" /></label>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> 5</p><ol><li>Keep the remainder mod 5. Reading bit b turns remainder r into (2r + b) mod 5.</li><li>Remainders 0…4 are all reachable and all behave differently, so the minimal DFA has <b>5</b> states, with remainder 0 as both start and final (checked by program).</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-1998-5883" data-id="gatecs-1998-5883" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-1998-5883" data-id="gatecs-1998-5883" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q20</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">L = binary strings whose last two symbols are equal. How many states does the minimal DFA for L have?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-1998-5883" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">2</span></label></li>
@@ -309,8 +309,8 @@
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>Any 1 sends it back to q0; it is in q2 only right after two or more 0s in a row at the end.</li><li>Test strings: 0 is rejected (rules out A, B); 001 is rejected (rules out D). Answer: ends with 00.</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-2000-5841" data-id="gatecs-2000-5841" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q28</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-2000-5841" data-id="gatecs-2000-5841" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q28</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">L is a regular language over {a} whose minimal DFA has exactly two states. What can be said?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2000-5841" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">L must be {aⁿ | n odd}</span></label></li>

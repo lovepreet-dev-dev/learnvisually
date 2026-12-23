@@ -43,7 +43,7 @@
       <section class="section lvt-page">
 <nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Operating Systems</a> › <span aria-current="page">Semaphores</span></nav>
 <h1>Semaphores — GATE previous year questions</h1>
-<p class="lvt-lede">All 19 GATE CSE questions on <b>Semaphores</b> from 1997–2026 (2 one-mark, 13 two-mark, 4 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-lede">All 19 GATE CSE questions on <b>Semaphores</b> from 1997–2026 (4 one-mark, 14 two-mark, 1 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
 <p class="lvt-learn">New to this topic? <a href="../../cs/os/semaphores.html">Learn Semaphores visually</a> first.</p>
 <nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">9 Q</span></a></nav>
 <section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
@@ -60,8 +60,8 @@ decr() { wait(s); X = X − 1; signal(s); }</pre>5 threads call incr once and 3 
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>I-1 is a real mutex, so every update counts: V1 = 10 + 5 − 3 = 12.</li><li>I-2 lets two threads in at once, so updates can be lost (X = X + 1 is read, add, write). Worst case: every increment is overwritten by a decrement working on an older value → V2 = 10 − 3 = 7.</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-1997-7646" data-id="gatecs-1997-7646" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 1997</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-1997-7646" data-id="gatecs-1997-7646" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 1997</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">Processes P1 … P9 each run: <code>repeat P(mutex); critical section; V(mutex); forever</code>. P10 is the same but does V(mutex) instead of P(mutex) on entry. mutex starts at 1. What is the largest number of processes that can be inside the critical section at the same moment?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-1997-7646" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">1</span></label></li>
@@ -96,7 +96,7 @@ P2: repeat forever { P(X); Compute; V(X); }</pre>I. P1 can starve. II. P2 can st
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>P2 can starve: P1 does V then its own P every time, grabbing the value back before P2 is scheduled.</li><li>P1 can starve: if P2 is fast, after P1's V, P2 takes X, and P1 then waits on P(X) while P2 keeps doing P/V around its compute and winning the value each time.</li></ol></details>
 </article>
 <article class="lvt-q" id="q-gatecs-2000-7592" data-id="gatecs-2000-7592" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<header class="lvt-qhead"><span class="lvt-qno">Q5</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · 1 mark</span></header>
 <div class="lvt-qtext">m[0] … m[4] are binary semaphores (mutexes) and P[0] … P[4] are processes. Each P[i] runs:<pre>wait(m[i]); wait(m[(i + 1) mod 4]);
 ...
 release(m[i]); release(m[(i + 1) mod 4]);</pre>This could cause</div>
@@ -149,7 +149,7 @@ P2: wait(S2); release(S0);</pre>How many times will P0 print '0'?</div>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>P0 prints once, then wakes P1 and P2; each of them can release S0 once.</li><li>If both release S0 before P0 waits again, the binary S0 just stays 1 → only one more print (2 total). If P0 consumes the first release before the second, it prints 3 times. Exploring all interleavings gives 2 or 3 → 'at least twice'.</li></ol></details>
 </article>
 <article class="lvt-q" id="q-gatecs-1998-7663" data-id="gatecs-1998-7663" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<header class="lvt-qhead"><span class="lvt-qno">Q9</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · 1 mark</span></header>
 <div class="lvt-qtext">A counting semaphore starts at 10. Then 6 P (wait) and 4 V (signal) operations complete on it. Its value is now</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-1998-7663" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0</span></label></li>

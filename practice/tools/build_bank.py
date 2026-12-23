@@ -46,6 +46,13 @@ OLD_PAPERS = {
     "gate-cs-2006-gq": (20, 85), "gate-cs-2007-gq": (20, 85), "gate-cs-2008-gq": (20, 85),
     "gate-it-2006-gq": (20, 85), "gate-it-2007-2-gq": (20, 85), "gate-it-2008-gq": (20, 85),
     "gate-cs-2009-gq": (20, 60),
+    # 1996–2002 (2026-12-23): section sizes from the original papers ("(25 x 1 = 25)", "ONE MARKS QUESTIONS (1-25)",
+    # "TWO MARKS QUESTIONS (24-49)" …); GfG numbering checked against tesseract placements of each question in the
+    # paper (practice/tools/old_marks.py): 1996 / 1997 / 1999 / 2000 / 2001 / 2002 agree on every placed question.
+    # Numbers past the two-mark part are Section B (5-mark descriptive) → marks unknown. 1998 is NOT here: its GfG
+    # numbering does not follow the paper, so its marks come from OCR placements in official_marks.json.
+    "gate-cs-1996": (25, 50), "gate-cs-1997": (25, 50), "gate-cs-1999": (25, 50),
+    "gate-cs-2000-gq": (23, 49), "gate-cs-2001-gq": (25, 50), "gate-cs-2002-gq": (25, 50),
 }
 
 

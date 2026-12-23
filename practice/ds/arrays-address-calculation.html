@@ -43,7 +43,7 @@
       <section class="section lvt-page">
 <nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Data Structures</a> › <span aria-current="page">Arrays &amp; Address Calculation</span></nav>
 <h1>Arrays &amp; Address Calculation — GATE previous year questions</h1>
-<p class="lvt-lede">All 20 GATE CSE questions on <b>Arrays &amp; Address Calculation</b> from 1998–2025 (6 one-mark, 9 two-mark, 5 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-lede">All 20 GATE CSE questions on <b>Arrays &amp; Address Calculation</b> from 1998–2025 (8 one-mark, 12 two-mark), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
 <p class="lvt-learn">New to this topic? <a href="../../cs/ds/arrays-address-calculation.html">Learn Arrays &amp; Address Calculation visually</a> first.</p>
 <nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">10 Q</span></a></nav>
 <section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
@@ -64,8 +64,8 @@ t5 = X[t4]</pre>Which declaration of X matches?</div>
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>The byte offset is 1024·i + 32·j + 4·k. The step for the last index k is the element size: 4 bytes → X holds ints.</li><li>Row-major: step(j) = 4 × (size of 3rd dimension) = 32 → 3rd dimension = 8.</li><li>step(i) = 32 × (size of 2nd dimension) = 1024 → 2nd dimension = 32. The 1st dimension never appears in the offset.</li><li>So <b>int X[32][32][8]</b> fits (the first size is free, and 32 works).</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-2002-7570" data-id="gatecs-2002-7570" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-2002-7570" data-id="gatecs-2002-7570" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 1}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q2</span><span class="lvt-tag">GATE CS 2002</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">In C, <code>char a[100][100];</code> is stored from address 0 in byte-addressable memory. What is the address of <code>a[40][50]</code>?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2002-7570" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">4040</span></label></li>
@@ -215,8 +215,8 @@ for (i = 0; i &lt; 3; i++) {
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (C)</p><ol><li>X[0][i] = 0 + i = i and X[i][0] = i + 0 = i, so Y = 0, 1, …, n − 1 in both → S1 true.</li><li>C stores X row by row: X[0][0], X[0][1], … are neighbours → S2 true.</li><li>X[i][0] for i = 0, 1, … are a whole row (n elements) apart → S3 false. Answer: <b>only S1 and S2</b>.</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-1998-3664" data-id="gatecs-1998-3664" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-1998-3664" data-id="gatecs-1998-3664" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 1998</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">An array is declared as <code>A: array [1 … 10] [1 … 15] of integer</code>. Each integer takes one memory location, the array is stored in <b>row-major</b> order and its first element sits at location 100. What is the address of A[i][j]?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-1998-3664" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">15i + j + 84</span></label></li>
@@ -238,7 +238,7 @@ for (i = 0; i &lt; 3; i++) {
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>A is an array of 10 pointers. A[2] is a pointer variable — assignable (I ✓). A[2][3] is the int that pointer reaches — assignable (II ✓).</li><li>B[1] is a whole row, an array of 10 ints. An array name is not a modifiable lvalue in C, so <code>B[1] = …</code> is an error (III ✗).</li><li>B[2][3] is one int (IV ✓). Answer: <b>I, II and IV only</b>.</li></ol></details>
 </article>
 <article class="lvt-q" id="q-gatecs-1999-3304" data-id="gatecs-1999-3304" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 1999</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<header class="lvt-qhead"><span class="lvt-qno">Q16</span><span class="lvt-tag">GATE CS 1999</span><span class="lvt-tag">MCQ · 1 mark</span></header>
 <div class="lvt-qtext">n numbers in an array must be rearranged so that all negative values come before all positive ones. What is the minimum number of exchanges needed in the worst case?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-1999-3304" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">n − 1</span></label></li>
@@ -248,8 +248,8 @@ for (i = 0; i &lt; 3; i++) {
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (D)</p><ol><li>Scan from both ends and swap each misplaced pair: each exchange fixes two elements.</li><li>The worst case (all positives first) needs ⌊n/2⌋ exchanges — not n − 1, n or n + 1.</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-2000-4163" data-id="gatecs-2000-4163" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-2000-4163" data-id="gatecs-2000-4163" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">reverse(s, i, j) reverses s[i..j] (both ends included). For 1 ≤ k ≤ n, what does this do to s[1..n]?<pre>reverse(s, 1, k);
 reverse(s, k + 1, n);
 reverse(s, 1, n);</pre></div>
@@ -262,7 +262,7 @@ reverse(s, 1, n);</pre></div>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>Write s = AB with |A| = k. The first two calls give AᴿBᴿ; reversing all of it gives (AᴿBᴿ)ᴿ = BA.</li><li>BA is s rotated left by k (e.g. 1…8, k = 3 → 4 5 6 7 8 1 2 3).</li></ol></details>
 </article>
 <article class="lvt-q" id="q-gatecs-2000-4161" data-id="gatecs-2000-4161" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<header class="lvt-qhead"><span class="lvt-qno">Q18</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · 1 mark</span></header>
 <div class="lvt-qtext">An n × n array has v[i, j] = i − j for 1 ≤ i, j ≤ n. What is the sum of all its elements?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2000-4161" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">0</span></label></li>

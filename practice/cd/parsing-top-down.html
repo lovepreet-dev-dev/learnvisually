@@ -43,7 +43,7 @@
       <section class="section lvt-page">
 <nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › <a href="index.html">Compiler Design</a> › <span aria-current="page">Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers</span></nav>
 <h1>Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers — GATE previous year questions</h1>
-<p class="lvt-lede">All 27 GATE CSE questions on <b>Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers</b> from 1996–2026 (7 one-mark, 16 two-mark, 4 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
+<p class="lvt-lede">All 27 GATE CSE questions on <b>Top-down parsing, FIRST/FOLLOW &amp; grammars for parsers</b> from 1996–2026 (9 one-mark, 17 two-mark, 1 marks not on record), reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open <i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> for your score. Your scores stay in this browser.</p>
 <nav class="lvt-setnav" aria-label="Question sets"><a class="lvp-set" href="#set-1" data-set="1">Set 1<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-2" data-set="2">Set 2<span class="lvt-setn">10 Q</span></a><a class="lvp-set" href="#set-3" data-set="3">Set 3<span class="lvt-setn">7 Q</span></a></nav>
 <section class="lvt-set" id="set-1" data-set="1" aria-labelledby="set-1-h">
 <h2 id="set-1-h">Set 1 <span class="lvp-muted">· questions 1–10</span></h2>
@@ -165,7 +165,7 @@ D → d | ε</pre>Give each terminal an index: a = 3, b = 2, d = 1, $ = 0. Find 
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>A → AA with A → ε lets even the empty string have infinitely many parse trees, so the grammar is ambiguous — no predictive parser can work for it, even after removing left recursion.</li><li>(It is also left recursive, but ambiguity is the fundamental reason; the GATE key is (a).)</li></ol></details>
 </article>
 <article class="lvt-q" id="q-gatecs-2000-6121" data-id="gatecs-2000-6121" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<header class="lvt-qhead"><span class="lvt-qno">Q10</span><span class="lvt-tag">GATE CS 2000</span><span class="lvt-tag">MCQ · 1 mark</span></header>
 <div class="lvt-qtext">A top-down parser reads the input left to right. Which derivation does it trace?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2000-6121" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">Leftmost derivation</span></label></li>
@@ -221,8 +221,8 @@ G2: D → int L ;
 </ol>
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>G1: id [ num ] [ num ] … — each E closes one bracket and may open the next. ✓</li><li>G2: E → E [num] | [num] gives one or more [num]. ✓ Both give exactly id followed by ≥ 1 [num].</li></ol></details>
 </article>
-<article class="lvt-q" id="q-gatecs-1996-6140" data-id="gatecs-1996-6140" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 1996</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<article class="lvt-q" id="q-gatecs-1996-6140" data-id="gatecs-1996-6140" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 3}' data-marks="2">
+<header class="lvt-qhead"><span class="lvt-qno">Q14</span><span class="lvt-tag">GATE CS 1996</span><span class="lvt-tag">MCQ · 2 marks</span></header>
 <div class="lvt-qtext">The grammar S → if id then S | if id then S else S | id := id is ambiguous because</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-1996-6140" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">'if a then if b then c := d' has two parse trees</span></label></li>
@@ -262,7 +262,7 @@ R → c a T R | ε</pre>Partly filled LL(1) table (numbered cells ① – ④ ar
 <details class="lvt-ans"><summary>Show answer &amp; explanation</summary><p class="lvt-correct"><b>Answer:</b> (A)</p><ol><li>FIRST(R) = {c, ε}, so FIRST(Rf) = {c, f}: S → Rf goes in cells ① and ②.</li><li>FOLLOW(S) = {$} ∪ FOLLOW(T) (from T → aS). FOLLOW(T) = FOLLOW(S) ∪ FIRST(R) − ε ∪ FOLLOW(R) (from S → daT and R → caTR) = {c, f, $}, with FOLLOW(R) = {f}.</li><li>So T → ε goes under c, f and $: cells ③ and ④ both hold T → ε.</li></ol></details>
 </article>
 <article class="lvt-q" id="q-gatecs-2001-6120" data-id="gatecs-2001-6120" data-q='{&quot;type&quot;: &quot;MCQ&quot;, &quot;answer&quot;: 0}' data-marks="1">
-<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2001</span><span class="lvt-tag">MCQ · marks not on record</span></header>
+<header class="lvt-qhead"><span class="lvt-qno">Q17</span><span class="lvt-tag">GATE CS 2001</span><span class="lvt-tag">MCQ · 1 mark</span></header>
 <div class="lvt-qtext">Which statement is FALSE?</div>
 <ol class="lvt-opts">
 <li><label><input type="radio" name="a-gatecs-2001-6120" value="0" /><span class="lvt-letter">A</span><span class="lvt-otext">An unambiguous grammar has the same leftmost and rightmost derivation</span></label></li>
