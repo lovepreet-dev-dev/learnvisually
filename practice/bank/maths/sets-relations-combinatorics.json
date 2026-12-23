@@ -1519,6 +1519,109 @@
    ],
    "src": "gfg:gate-cs-2015-set-3-gq",
    "verified": "checked over all pairs of subsets in python; compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "5392",
+   "q": "Alphabet Σ = {a, b, c, d, e} with g(a) = 3, g(b) = 5, g(c) = 7, g(d) = 9, g(e) = 11. p<sub>i</sub> is the i-th prime (p<sub>1</sub> = 2).<br>For a string s = a<sub>1</sub>a<sub>2</sub>…a<sub>n</sub>: f(s) = ∏<sub>i=1</sub><sup>n</sup> p<sub>i</sub><sup>g(a<sub>i</sub>)</sup>.<br>For a sequence ⟨s<sub>1</sub>, …, s<sub>n</sub>⟩ of non-empty strings: h = ∏<sub>i=1</sub><sup>n</sup> p<sub>i</sub><sup>f(s<sub>i</sub>)</sup>.<br>Which number is h of some sequence of strings?",
+   "options": [
+    "2<sup>7</sup>·3<sup>7</sup>·5<sup>7</sup>",
+    "2<sup>8</sup>·3<sup>8</sup>·5<sup>8</sup>",
+    "2<sup>9</sup>·3<sup>9</sup>·5<sup>9</sup>",
+    "2<sup>10</sup>·5<sup>10</sup>·7<sup>10</sup>"
+   ],
+   "answer": 1,
+   "solution": [
+    "Each exponent in h must itself be an f-value, and every f-value is even (it contains 2<sup>g(a<sub>1</sub>)</sup>) and at least 2³ = 8.",
+    "7 and 9 are odd, and 10 = 2·5 is not of the form 2<sup>odd</sup>·…; (D) also skips the prime 3.",
+    "f(\"a\") = 2³ = 8, so the sequence ⟨a, a, a⟩ gives 2<sup>8</sup>·3<sup>8</sup>·5<sup>8</sup>."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2003",
+   "year": 2003,
+   "pool": "6368",
+   "q": "m identical balls go into n distinct bags, m ≥ kn (k a natural number ≥ 1). In how many ways can this be done if every bag gets at least k balls?",
+   "options": [
+    "C(m − k, n − 1)",
+    "C(m − kn + n − 1, n − 1)",
+    "C(m − 1, n − k)",
+    "C(m − kn + n + k − 2, n − k)"
+   ],
+   "answer": 1,
+   "solution": [
+    "First put k balls in each bag (kn balls, one way).",
+    "Spread the other m − kn balls freely over n bags: stars and bars gives C(m − kn + n − 1, n − 1).",
+    "The script compared this with direct counting for small m, n, k."
+   ],
+   "src": "gfg:gate-cs-2003-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "pool": "5507",
+   "q": "H<sub>1</sub>, H<sub>2</sub>, … are the harmonic numbers (H<sub>n</sub> = 1 + 1/2 + … + 1/n). For n ≥ 1, Σ<sub>j=1</sub><sup>n</sup> H<sub>j</sub> equals",
+   "options": [
+    "nH<sub>n+1</sub> − (n + 1)",
+    "(n + 1)H<sub>n</sub> − n",
+    "nH<sub>n</sub> − n",
+    "(n + 1)H<sub>n+1</sub> − (n + 1)"
+   ],
+   "answer": 1,
+   "solution": [
+    "Swap the order: Σ<sub>j=1</sub><sup>n</sup> Σ<sub>i≤j</sub> 1/i = Σ<sub>i=1</sub><sup>n</sup> (n − i + 1)/i = (n + 1)H<sub>n</sub> − n.",
+    "Check n = 1: H<sub>1</sub> = 1 = 2·1 − 1 ✓ (exact fractions checked up to n = 14)."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "pool": "5380",
+   "q": "The Hasse diagram of the poset ({a, b, c, d, e}, ≤): e is at the bottom, a at the top, and b, c, d are three incomparable elements in the middle, each above e and below a. The poset is",
+   "options": [
+    "not a lattice",
+    "a lattice but not a distributive lattice",
+    "a distributive lattice but not a Boolean algebra",
+    "a Boolean algebra"
+   ],
+   "answer": 1,
+   "solution": [
+    "Every pair has a unique join and meet (two middle elements: join a, meet e), so it is a lattice.",
+    "Distributivity fails: b ∧ (c ∨ d) = b ∧ a = b, but (b ∧ c) ∨ (b ∧ d) = e ∨ e = e.",
+    "(This five-element lattice is called M<sub>3</sub>; checked on all triples by script.)"
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2005",
+   "year": 2005,
+   "pool": "6223",
+   "q": "G(x) = 1/(1 − x)² = Σ<sub>i=0</sub><sup>∞</sup> g(i)x<sup>i</sup>, where |x| &lt; 1. What is g(i)?",
+   "options": [
+    "i",
+    "i + 1",
+    "2i",
+    "2<sup>i</sup>"
+   ],
+   "answer": 1,
+   "solution": [
+    "1/(1 − x) = 1 + x + x² + …; differentiating gives 1/(1 − x)² = 1 + 2x + 3x² + …",
+    "So the coefficient of x<sup>i</sup> is i + 1."
+   ],
+   "src": "gfg:gate-cs-2005-gq",
+   "verified": "figure viewed and redrawn as text; reasoned; compared with the GATE key"
   }
  ]
 }

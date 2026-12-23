@@ -1211,6 +1211,111 @@
    ],
    "src": "gfg:gate-cs-2015-set-3-gq",
    "verified": "checked by a python script (/private/tmp/pyqcd/chk/check4.py: truth tables / small models / numpy / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE CS",
+   "label": "GATE CS 2000",
+   "year": 2000,
+   "pool": "5498",
+   "q": "Find the determinant of<pre>[   2    0    0    0 ]\n[   8    1    7    2 ]\n[   2    0    2    0 ]\n[   9    0    6    1 ]</pre>",
+   "options": [
+    "4",
+    "20",
+    "0",
+    "5"
+   ],
+   "answer": 0,
+   "solution": [
+    "Row 1 has a single non-zero entry, 2, in column 1: det = 2 × det of the 3 × 3 minor [[1, 7, 2], [0, 2, 0], [0, 6, 1]].",
+    "That minor has only 1 in its first column: det = 1 × (2 × 1 − 0 × 6) = 2.",
+    "So det = 2 × 2 = 4."
+   ],
+   "src": "gfg:gate-cs-2000-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "pool": "5506",
+   "q": "Which x, y, z solve the system below?<pre>  x + 2y + 3z = 6\n  x + 3y + 4z = 8\n 2x + 2y + 3z = 12</pre>",
+   "options": [
+    "x = 6, y = 3, z = 2",
+    "x = 12, y = 3, z = −4",
+    "x = 6, y = 6, z = −4",
+    "x = 12, y = −3, z = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "Subtract eq. 1 from eq. 2: y + z = 2. Subtract eq. 1 from eq. 3: x = 6.",
+    "Put x = 6 in eq. 1: 2y + 3z = 0; with y = 2 − z: 4 + z = 0, so z = −4 and y = 6.",
+    "Check eq. 3: 12 + 12 − 12 = 12 ✓."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "pool": "6239",
+   "q": "A is the n × n tridiagonal matrix with 3 on the main diagonal, 1 just above and just below it, and 0 everywhere else:<pre>[ 3 1 0 0 … 0 0 ]\n[ 1 3 1 0 … 0 0 ]\n[ 0 1 3 1 … 0 0 ]\n[ …             ]\n[ 0 0 0 … 1 3 1 ]\n[ 0 0 0 … 0 1 3 ]</pre>What is det A? (r<sub>±</sub> written as fractions, √ = square root)",
+   "options": [
+    "((5+√3)/2)<sup>n−1</sup>·(5√3+7)/(2√3) + ((5−√3)/2)<sup>n−1</sup>·(5√3−7)/(2√3)",
+    "((7+√5)/2)<sup>n−1</sup>·(7√5+3)/(2√5) + ((7−√5)/2)<sup>n−1</sup>·(7√5−3)/(2√5)",
+    "((3+√7)/2)<sup>n−1</sup>·(3√7+5)/(2√7) + ((3−√7)/2)<sup>n−1</sup>·(3√7−5)/(2√7)",
+    "((3+√5)/2)<sup>n−1</sup>·(3√5+7)/(2√5) + ((3−√5)/2)<sup>n−1</sup>·(3√5−7)/(2√5)"
+   ],
+   "answer": 3,
+   "solution": [
+    "Expanding along the first row gives D<sub>n</sub> = 3D<sub>n−1</sub> − D<sub>n−2</sub>, with D<sub>1</sub> = 3, D<sub>2</sub> = 8.",
+    "The characteristic equation x² = 3x − 1 has roots (3 ± √5)/2, so only (D) can fit.",
+    "Quick check with n = 2: (D) gives 8 = 3·3 − 1·1 (A, B, C give other values). The script matched (D) for n = 1…6 (3, 8, 21, 55, 144, 377)."
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2004",
+   "year": 2004,
+   "pool": "7764",
+   "q": "X = [[a, 1], [−a² + a − 1, 1 − a]] and X² − X + I = O (I = identity, O = zero matrix). What is X<sup>−1</sup>?",
+   "options": [
+    "[[1 − a, −1], [a², a]]",
+    "[[1 − a, −1], [a² − a + 1, a]]",
+    "[[−a, 1], [−a² + a − 1, a − 1]]",
+    "[[a² − a + 1, a], [1, 1 − a]]"
+   ],
+   "answer": 1,
+   "solution": [
+    "From X² − X + I = O: X(I − X) = I, so X<sup>−1</sup> = I − X.",
+    "I − X = [[1 − a, −1], [a² − a + 1, a]] — option (B).",
+    "(The script checked X² − X + I = O and the inverse for several values of a.)"
+   ],
+   "src": "gfg:gate-it-2004-3-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
+  },
+  {
+   "exam": "GATE IT",
+   "label": "GATE IT 2005",
+   "year": 2005,
+   "pool": "6245",
+   "q": "Find the determinant of<pre>[   0    1    0    2 ]\n[  -1    1    1    3 ]\n[   0    0    0    1 ]\n[   1   -2    0    1 ]</pre>",
+   "options": [
+    "−1",
+    "0",
+    "1",
+    "2"
+   ],
+   "answer": 0,
+   "solution": [
+    "Column 3 has a single non-zero entry, 1, in row 2 (sign (−1)<sup>2+3</sup> = −1): det = −det of [[0, 1, 2], [0, 0, 1], [1, −2, 1]].",
+    "Expand that along column 1: only the 1 in row 3 remains, det = 1 × (1·1 − 2·0) = 1.",
+    "So det A = −1."
+   ],
+   "src": "gfg:gate-it-2005-gq",
+   "verified": "checked by a python script (/private/tmp/pyqr10/c1.py: numpy / truth tables / small models / brute force); compared with the GATE key"
   }
  ]
 }
