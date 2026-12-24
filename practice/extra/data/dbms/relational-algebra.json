@@ -201,5 +201,134 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2019-06-p2 Q18"
+},
+{
+"id": "net-2022-01-p2-56",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "relational-algebra",
+"marks": 2,
+"neg": 0,
+"q": "STUDENT(Rollno, Name, Courseno) has 5 rows, COURSE(Courseno, Coursename, Capacity) has 3. Rollno and Courseno are the primary keys; Coursename is unique. R = STUDENT × COURSE. What are the degree of R, the cardinality of R, the foreign key of STUDENT and the foreign key of COURSE?",
+"type": "MCQ",
+"options": [
+"15, 6, Courseno, none",
+"6, 15, none, Courseno",
+"15, 6, none, Courseno",
+"6, 15, Courseno, none"
+],
+"answer": 3,
+"solution": [
+"Degree 3 + 3 = 6, cardinality 5 · 3 = 15.",
+"STUDENT.Courseno refers to COURSE; COURSE refers to nothing."
+],
+"verified": "solved here; two options of the paper were identical, so one was changed",
+"src": "paper:net-2022-01-p2 Q56"
+},
+{
+"id": "net-2022-10-p2-91",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "relational-algebra",
+"marks": 2,
+"neg": 0,
+"q": "Sailors S(sid, sname, rating, age), Boats B(bid, bname, color), Reserves R(sid, bid, day). Which queries give the names of the sailors who reserved boat 103?<br>Q1: π<sub>sname</sub>((σ<sub>bid=103</sub> Boats) ⋈ Sailors)<br>Q2: π<sub>sname</sub>(σ<sub>bid=103</sub>(Reserves ⋈ Sailors))<br>Q3: π<sub>sname</sub>((σ<sub>bid=103</sub> Reserves) ⋈ Sailors)",
+"type": "MCQ",
+"options": [
+"Q1 and Q3",
+"Q2 and Q3",
+"Only Q3",
+"Only Q2"
+],
+"answer": 1,
+"solution": [
+"Q1 leaves out Reserves. Boats and Sailors have no common attribute, so all sailors appear."
+],
+"verified": "solved here",
+"src": "paper:net-2022-10-p2 Q91"
+},
+{
+"id": "net-2022-10-p2-92",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "relational-algebra",
+"marks": 2,
+"neg": 0,
+"q": "Sailors S(sid, sname, rating, age), Boats B(bid, bname, color), Reserves R(sid, bid, day). Which queries give the names of the sailors who reserved a red boat?<br>Q1: π<sub>sname</sub>((σ<sub>color=red</sub> Boats) ⋈ Reserves ⋈ Sailors)<br>Q2: π<sub>sname</sub>(π<sub>sid</sub>((π<sub>bid</sub> σ<sub>color=red</sub> Boats) ⋈ Reserves) ⋈ Sailors)<br>Q3: π<sub>sname</sub>((σ<sub>color=red</sub> Reserves) ⋈ Boats ⋈ Sailors)",
+"type": "MCQ",
+"options": [
+"Q1 and Q2",
+"Q2 and Q3",
+"Only Q1",
+"Only Q2"
+],
+"answer": 0,
+"solution": [
+"Q2 is Q1 with smaller intermediate results.",
+"Q3 is wrong: Reserves has no color."
+],
+"verified": "solved here",
+"src": "paper:net-2022-10-p2 Q92"
+},
+{
+"id": "net-2022-10-p2-93",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "relational-algebra",
+"marks": 2,
+"neg": 0,
+"q": "Sailors S(sid, sname, rating, age), Boats B(bid, bname, color), Reserves R(sid, bid, day). Which query gives the sids of the sailors over 20 who have NOT reserved a red boat?",
+"type": "MCQ",
+"options": [
+"π<sub>sid</sub>(σ<sub>age&gt;20</sub> Sailors) − π<sub>sid</sub>((σ<sub>color=red</sub> Boats) ⋈ Reserves ⋈ Sailors)",
+"π<sub>sid</sub>(σ<sub>color≠red ∧ age&gt;20</sub>(Boats ⋈ Sailors ⋈ Reserves))",
+"π<sub>sid</sub>(σ<sub>age&lt;20</sub> Sailors) − π<sub>sid</sub>((σ<sub>color=red</sub> Boats) ⋈ Reserves ⋈ Sailors)",
+"π<sub>sid</sub>(σ<sub>age&gt;20</sub> Sailors) ∩ π<sub>sid</sub>((σ<sub>color=red</sub> Boats) ⋈ Reserves ⋈ Sailors)"
+],
+"answer": 0,
+"solution": [
+"All sailors over 20 minus those with a red boat.",
+"B gives sailors with some boat of another colour, who may also have a red one."
+],
+"verified": "solved here",
+"src": "paper:net-2022-10-p2 Q93"
+},
+{
+"id": "net-2022-10-p2-94",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "relational-algebra",
+"marks": 2,
+"neg": 0,
+"q": "Sailors S(sid, sname, rating, age), Boats B(bid, bname, color), Reserves R(sid, bid, day). Red = σ<sub>color=red</sub> Boats and Green = σ<sub>color=green</sub> Boats. Which query gives the names of the sailors who reserved a red AND a green boat?",
+"type": "MCQ",
+"options": [
+"π<sub>sname</sub>((π<sub>sid</sub>(Red ⋈ Reserves) ∩ π<sub>sid</sub>(Green ⋈ Reserves)) ⋈ Sailors)",
+"π<sub>sname</sub>((Red ∩ Green) ⋈ Reserves ⋈ Sailors)",
+"π<sub>sname</sub>(σ<sub>color=red</sub>(Green) ⋈ Reserves ⋈ Sailors)",
+"π<sub>sname</sub>((σ<sub>color=red ∧ color=green</sub> Boats) ⋈ Reserves ⋈ Sailors)"
+],
+"answer": 0,
+"solution": [
+"The sids of both groups are intersected.",
+"No single boat is red and green, so B, C and D are empty."
+],
+"verified": "solved here; the wrong options were tidied up",
+"src": "paper:net-2022-10-p2 Q94"
 }
 ]

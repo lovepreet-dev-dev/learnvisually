@@ -1652,5 +1652,210 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2020-11-p2 Q44"
+},
+{
+"id": "net-2022-01-p2-36",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Match the productions with the kind of grammar.<pre>a. S → XY, X → 0, X → 1\nb. S → aS | bSS | c\nc. S → AB, A → 0A | 1A | 0, B → 0A\nd. S → aAbc, Ab → bA, Ac → Bbcc, bB → Bb, aB → aaA</pre>i. Greibach normal form, ii. context-sensitive, iii. Chomsky normal form, iv. simple grammar (s-grammar)",
+"type": "MCQ",
+"options": [
+"a-iii, b-i, c-iv, d-ii",
+"a-iii, b-ii, c-i, d-iv",
+"a-iii, b-iv, c-i, d-ii",
+"a-iv, b-iii, c-i, d-ii"
+],
+"answer": 2,
+"solution": [
+"a: only A → BC and A → terminal: Chomsky.",
+"b: each pair (variable, first terminal) occurs once: s-grammar.",
+"d: two symbols on the left side: context-sensitive.",
+"c is left for Greibach."
+],
+"verified": "solved here; c is not strictly in Greibach form (S → AB), but no other option fits a, b and d",
+"src": "paper:net-2022-01-p2 Q36"
+},
+{
+"id": "net-2022-01-p2-39",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "A pushdown automaton starts in q0 with z on the stack.<pre>q0: reads a or b and pushes it (whatever is on top)\nq0: without input, top a or b → q1, stack unchanged\nq1: reads a with a on top → pop;  reads b with b on top → pop\nq1: without input, top z → final state q2</pre>Which language does it accept?",
+"type": "MCQ",
+"options": [
+"{w : n<sub>a</sub>(w) ≤ n<sub>b</sub>(w), w ∈ {a, b}⁺}",
+"{w : n<sub>a</sub>(w) = n<sub>b</sub>(w), w ∈ {a, b}⁺}",
+"{w : n<sub>b</sub>(w) ≤ n<sub>a</sub>(w), w ∈ {a, b}⁺}",
+"{ww<sup>R</sup> : w ∈ {a, b}⁺}"
+],
+"answer": 3,
+"solution": [
+"It pushes the first half, guesses the middle, and compares the second half with the stack: the reverse order."
+],
+"verified": "solved here",
+"src": "paper:net-2022-01-p2 Q39"
+},
+{
+"id": "net-2022-01-p2-49",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "I: Context-free languages are closed under homomorphism.<br>II: Context-free languages are closed under reversal.<br>Which is true?",
+"type": "MCQ",
+"options": [
+"Both",
+"Neither",
+"Only I",
+"Only II"
+],
+"answer": 0,
+"solution": [
+"I: replace each terminal in the grammar by its image. II: reverse every right side."
+],
+"verified": "solved here",
+"src": "paper:net-2022-01-p2 Q49"
+},
+{
+"id": "net-2022-01-p2-51",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "L1 = {0<sup>n</sup>1<sup>n</sup>0<sup>m</sup>}, L2 = {0<sup>n</sup>1<sup>m</sup>0<sup>m</sup>}, L3 = {0<sup>n</sup>1<sup>n</sup>0<sup>n</sup>} with n, m ≥ 1. Which statements are true?<br>A. L3 = L1 ∩ L2<br>B. L1 and L2 are context-free, L3 is not<br>C. L1 and L2 are not context-free, L3 is<br>D. L1 is a subset of L3",
+"type": "MCQ",
+"options": [
+"A and C",
+"A and D",
+"Only A",
+"A and B"
+],
+"answer": 3,
+"solution": [
+"One stack can compare two neighbouring blocks, but not three.",
+"This shows that context-free languages are not closed under intersection."
+],
+"verified": "solved here",
+"src": "paper:net-2022-01-p2 Q51"
+},
+{
+"id": "net-2022-01-p2-66",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "S → XY, X → 0X | 1X | 0, Y → Y0 | Y1 | 0. What is true for every string of this grammar?",
+"type": "MCQ",
+"options": [
+"It has at least one 1",
+"It has no equal neighbours",
+"It ends with 0",
+"It has at least two 0s"
+],
+"answer": 3,
+"solution": [
+"X ends with 0 and Y starts with 0, so every string contains 00."
+],
+"verified": "solved here",
+"src": "paper:net-2022-01-p2 Q66"
+},
+{
+"id": "net-2022-10-p2-34",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "S → AB | CA, B → BC | AB, A → a, C → aB | b. Which reduced grammar is equivalent?",
+"type": "MCQ",
+"options": [
+"S → CA; A → a; C → b",
+"S → CA, S → B; B → BA, B → B; A → a; C → aB, C → b",
+"S → CA, S → B; B → BC; A → a; C → aB, C → b",
+"S → AB, S → AC; B → BC, B → BA; A → a; C → aB, C → b"
+],
+"answer": 0,
+"solution": [
+"Every production of B contains B again, so B never gives a terminal string.",
+"All productions with B are dropped."
+],
+"verified": "solved here",
+"src": "paper:net-2022-10-p2 Q34"
+},
+{
+"id": "net-2022-10-p2-61",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "Match the grammar types with the automata.<table><tr><td>a. Type 0</td><td>i. Finite automaton</td></tr><tr><td>b. Type 1</td><td>ii. Turing machine</td></tr><tr><td>c. Type 2</td><td>iii. Linear bounded automaton</td></tr><tr><td>d. Type 3</td><td>iv. Pushdown automaton</td></tr></table>",
+"type": "MCQ",
+"options": [
+"a-iii, b-iv, c-ii, d-i",
+"a-ii, b-iii, c-iv, d-i",
+"a-iii, b-iv, c-i, d-ii",
+"a-ii, b-iii, c-i, d-iv"
+],
+"answer": 1,
+"solution": [
+"Type 0: recursively enumerable, 1: context-sensitive, 2: context-free, 3: regular."
+],
+"verified": "solved here",
+"src": "paper:net-2022-10-p2 Q61"
+},
+{
+"id": "net-2022-10-p2-67",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "toc",
+"topic": "grammars-cfl",
+"marks": 2,
+"neg": 0,
+"q": "I: Context-free languages are closed under homomorphism.<br>II: Context-free languages are closed under complement.<br>Which is true?",
+"type": "MCQ",
+"options": [
+"Both",
+"Neither",
+"Only I",
+"Only II"
+],
+"answer": 2,
+"solution": [
+"They are closed under union but not under intersection, so complement would contradict De Morgan."
+],
+"verified": "solved here",
+"src": "paper:net-2022-10-p2 Q67"
 }
 ]

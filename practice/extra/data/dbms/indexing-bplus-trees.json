@@ -502,5 +502,82 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2019-12-p2 Q17"
+},
+{
+"id": "net-2022-01-p2-13",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "indexing-bplus-trees",
+"marks": 2,
+"neg": 0,
+"q": "A B<sup>+</sup> tree has blocks of 1024 bytes, keys of 10 bytes, record pointers of 9 bytes and block pointers of 8 bytes. K is the order of an internal node (pointers) and L the order of a leaf (key–pointer pairs). What is (K, L)?",
+"type": "MCQ",
+"options": [
+"(34, 31)",
+"(50, 52)",
+"(57, 53)",
+"(60, 64)"
+],
+"answer": 2,
+"solution": [
+"Internal: 8K + 10(K − 1) ≤ 1024 → K = 57.",
+"Leaf: L(10 + 9) + 8 ≤ 1024 → L = 53."
+],
+"verified": "computed by script",
+"src": "paper:net-2022-01-p2 Q13"
+},
+{
+"id": "net-2022-01-p2-23",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "indexing-bplus-trees",
+"marks": 2,
+"neg": 0,
+"q": "A file of R records is ordered on its key field and fills B blocks. About how many block accesses does a binary search need?",
+"type": "MCQ",
+"options": [
+"B/2",
+"log<sub>2</sub> B",
+"B + R",
+"B"
+],
+"answer": 1,
+"solution": [
+"The search halves the number of blocks each time, so it depends on B and not on R."
+],
+"verified": "solved here",
+"src": "paper:net-2022-01-p2 Q23"
+},
+{
+"id": "net-2022-10-p2-51",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "indexing-bplus-trees",
+"marks": 2,
+"neg": 0,
+"q": "A B-tree has n ≥ 1 keys, height h (root at height 0) and minimum degree t ≥ 2. What is always true?",
+"type": "MCQ",
+"options": [
+"h ≤ log<sub>t</sub>((n + 1)/2)",
+"h ≥ log<sub>t</sub>((n + 1)/2)",
+"h ≤ log<sub>t</sub>((n − 1)/2)",
+"h ≥ log<sub>t</sub>(n − 1)"
+],
+"answer": 0,
+"solution": [
+"The root has at least 1 key, all other nodes t − 1. At depth i there are at least 2t<sup>i−1</sup> nodes.",
+"n ≥ 1 + (t − 1) Σ 2t<sup>i−1</sup> = 2t<sup>h</sup> − 1."
+],
+"verified": "solved here; the signs of the options are lost in the text and were written anew",
+"src": "paper:net-2022-10-p2 Q51"
 }
 ]

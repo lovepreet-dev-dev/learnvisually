@@ -123,5 +123,133 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2020-11-p2 Q53"
+},
+{
+"id": "net-2022-10-p2-68",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "cn",
+"topic": "flow-control-sliding-window",
+"marks": 2,
+"neg": 0,
+"q": "A 64 kbps satellite channel (about 270 ms one way) sends 512-byte frames; the acknowledgements are very short. What is the largest throughput with window size 15?",
+"type": "MCQ",
+"options": [
+"32 kbps",
+"48 kbps",
+"64 kbps",
+"70 kbps"
+],
+"answer": 2,
+"solution": [
+"A frame takes 64 ms, the round trip 540 ms: 15 frames could give 15 · 4096 / 0.604 s ≈ 102 kbps.",
+"This is more than the channel can carry, so the limit is 64 kbps."
+],
+"verified": "computed by script; the propagation time is not in the paper and was added",
+"src": "paper:net-2022-10-p2 Q68"
+},
+{
+"id": "net-2022-10-p2-96",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "cn",
+"topic": "flow-control-sliding-window",
+"marks": 2,
+"neg": 0,
+"q": "A trunk of 3000 km runs at 1.536 Mbps with a propagation time of 6 μs per km. Frames of 64 bytes are sent with a sliding window protocol. The sequence number has 6 bits (go-back-N). What is the efficiency?",
+"type": "MCQ",
+"options": [
+"0.587",
+"0.875",
+"0.578",
+"0.50"
+],
+"answer": 2,
+"solution": [
+"T<sub>t</sub> = 512 / 1.536 = 333.33 μs, T<sub>p</sub> = 18,000 μs.",
+"Window 2⁶ − 1 = 63; 1 + 2T<sub>p</sub>/T<sub>t</sub> = 109.",
+"63 / 109 = 0.578."
+],
+"verified": "computed by script",
+"src": "paper:net-2022-10-p2 Q96"
+},
+{
+"id": "net-2022-10-p2-97",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "cn",
+"topic": "flow-control-sliding-window",
+"marks": 2,
+"neg": 0,
+"q": "A trunk of 3000 km runs at 1.536 Mbps with a propagation time of 6 μs per km. Frames of 64 bytes are sent with a sliding window protocol. The sequence number has 6 bits (go-back-N). What is the largest throughput in Mbps?",
+"type": "MCQ",
+"options": [
+"0.768",
+"0.678",
+"0.901",
+"0.887"
+],
+"answer": 3,
+"solution": [
+"Efficiency 63/109 = 0.578, times 1.536 Mbps = 0.887 Mbps."
+],
+"verified": "computed by script",
+"src": "paper:net-2022-10-p2 Q97"
+},
+{
+"id": "net-2022-10-p2-99",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "cn",
+"topic": "flow-control-sliding-window",
+"marks": 2,
+"neg": 0,
+"q": "A trunk of 3000 km runs at 1.536 Mbps with a propagation time of 6 μs per km. Frames of 64 bytes are sent with a sliding window protocol. How many bits must the sequence number have at least for full efficiency (go-back-N)?",
+"type": "MCQ",
+"options": [
+"6",
+"7",
+"5",
+"4"
+],
+"answer": 1,
+"solution": [
+"The window must be 109, so at least 110 numbers are needed: 2⁷ = 128."
+],
+"verified": "solved here",
+"src": "paper:net-2022-10-p2 Q99"
+},
+{
+"id": "net-2022-10-p2-100",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS October 2022 Paper II",
+"year": 2022,
+"subject": "cn",
+"topic": "flow-control-sliding-window",
+"marks": 2,
+"neg": 0,
+"q": "A trunk of 3000 km runs at 1.536 Mbps with a propagation time of 6 μs per km. Frames of 64 bytes are sent with a sliding window protocol. Which window size gives the maximum efficiency?",
+"type": "MCQ",
+"options": [
+"108",
+"109",
+"55",
+"56"
+],
+"answer": 1,
+"solution": [
+"1 + 2T<sub>p</sub>/T<sub>t</sub> = 1 + 36,000 / 333.33 = 109."
+],
+"verified": "solved here",
+"src": "paper:net-2022-10-p2 Q100"
 }
 ]

@@ -281,5 +281,31 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2019-12-p2 Q56"
+},
+{
+"id": "net-2022-01-p2-63",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS January 2022 Paper II",
+"year": 2022,
+"subject": "dbms",
+"topic": "sql-group-by-having",
+"marks": 2,
+"neg": 0,
+"q": "STUDENT(Rollno, Name, courseno), COURSE(courseno, coursename, capacity); coursename is unique. Which queries give the name of each course with its number of students?<pre>A. SELECT coursename, COUNT(*) 'total'\n   FROM STUDENT NATURAL JOIN COURSE GROUP BY coursename;\nB. SELECT C.coursename, COUNT(*) 'total'\n   FROM STUDENT S, COURSE C\n   WHERE S.courseno = C.courseno GROUP BY coursename;\nC. SELECT coursename, COUNT(*) 'total' FROM COURSE C\n   WHERE courseno IN (SELECT courseno FROM STUDENT);</pre>",
+"type": "MCQ",
+"options": [
+"A and B",
+"Only A",
+"Only B",
+"Only C"
+],
+"answer": 0,
+"solution": [
+"A and B are the same join, grouped by course.",
+"C has no GROUP BY and counts courses, not students."
+],
+"verified": "solved here",
+"src": "paper:net-2022-01-p2 Q63"
 }
 ]
