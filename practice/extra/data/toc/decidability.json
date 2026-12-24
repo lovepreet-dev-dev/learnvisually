@@ -780,5 +780,156 @@
 ],
 "verified": "solved here",
 "src": "paper:net-2023-06-p2 Q61"
+},
+{
+"id": "net-2023-03-p2-16",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS March 2023 Paper II",
+"year": 2023,
+"subject": "toc",
+"topic": "decidability",
+"marks": 2,
+"neg": 0,
+"q": "What is the transition function of a Turing machine with k tapes?",
+"type": "MCQ",
+"options": [
+"δ : 2<sup>Q</sup> × Γ<sup>k</sup> → 2<sup>Q</sup> × Γ<sup>k</sup> × {L, R, S}<sup>k</sup>",
+"δ : Q × Q × Γ<sup>k</sup> → Q × Q × Γ<sup>k</sup> × {L, R, S}<sup>k</sup>",
+"δ : Q × Γ<sup>k</sup> → Q × Γ<sup>k</sup> × {L, R, S}<sup>k</sup>",
+"δ : Q × Γ<sup>k</sup> × 2<sup>Q</sup> → Q × Γ<sup>k</sup> × 2<sup>Q</sup> × {L, R, S}<sup>k</sup>"
+],
+"answer": 2,
+"solution": [
+"It reads one symbol per tape and writes, on every tape, one symbol and a move."
+],
+"verified": "solved here",
+"src": "paper:net-2023-03-p2 Q16"
+},
+{
+"id": "net-2023-03-p2-89",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS March 2023 Paper II",
+"year": 2023,
+"subject": "toc",
+"topic": "decidability",
+"marks": 2,
+"neg": 0,
+"q": "A Turing machine for {a<sup>n</sup>b<sup>m</sup>c<sup>n</sup>d<sup>m</sup> : n, m ≥ 1} marks a's with X1, c's with X2, b's with Y1 and d's with Y2. Part of its table (state, symbol → new state, written symbol, move):<pre>q0: a → q1 X1 R    X1 → M2\nq1: a → q1 a R     b → q1 b R    c → M1        X2 → q1 X2 R\nq2: a → q2 a L     b → q2 b L    X1 → q3 X1 R  X2 → q2 X2 L\nq3: a → M3         b → q4 Y1 R   X2 → q6 X2 R\nq4: b → q4 b R     d → q5 Y2 L   X2 → M5       Y2 → q4 Y2 R\nq5: b → q5 b L     X2 → q5 X2 L  Y1 → M4       Y2 → q5 Y2 L\nq6: X2 → q6 X2 R   Y2 → q7 Y2 R\nq7: Y2 → q7 Y2 R   blank → qf</pre>What is M1?",
+"type": "MCQ",
+"options": [
+"(q2, X2, R)",
+"(q2, X2, L)",
+"(q3, X2, L)",
+"Error"
+],
+"answer": 1,
+"solution": [
+"The c is marked, and the machine goes back to the left to the last X1."
+],
+"verified": "machine completed and simulated by script on all strings up to length 7 and on longer ones of the right shape",
+"src": "paper:net-2023-03-p2 Q89"
+},
+{
+"id": "net-2023-03-p2-90",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS March 2023 Paper II",
+"year": 2023,
+"subject": "toc",
+"topic": "decidability",
+"marks": 2,
+"neg": 0,
+"q": "A Turing machine for {a<sup>n</sup>b<sup>m</sup>c<sup>n</sup>d<sup>m</sup> : n, m ≥ 1} marks a's with X1, c's with X2, b's with Y1 and d's with Y2. Part of its table (state, symbol → new state, written symbol, move):<pre>q0: a → q1 X1 R    X1 → M2\nq1: a → q1 a R     b → q1 b R    c → M1        X2 → q1 X2 R\nq2: a → q2 a L     b → q2 b L    X1 → q3 X1 R  X2 → q2 X2 L\nq3: a → M3         b → q4 Y1 R   X2 → q6 X2 R\nq4: b → q4 b R     d → q5 Y2 L   X2 → M5       Y2 → q4 Y2 R\nq5: b → q5 b L     X2 → q5 X2 L  Y1 → M4       Y2 → q5 Y2 L\nq6: X2 → q6 X2 R   Y2 → q7 Y2 R\nq7: Y2 → q7 Y2 R   blank → qf</pre>What is M2?",
+"type": "MCQ",
+"options": [
+"(q1, X1, R)",
+"(q1, a, R)",
+"(q2, X1, R)",
+"Error"
+],
+"answer": 3,
+"solution": [
+"q0 is left after the first a and never entered again, so it never sees X1."
+],
+"verified": "machine completed and simulated by script on all strings up to length 7 and on longer ones of the right shape",
+"src": "paper:net-2023-03-p2 Q90"
+},
+{
+"id": "net-2023-03-p2-91",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS March 2023 Paper II",
+"year": 2023,
+"subject": "toc",
+"topic": "decidability",
+"marks": 2,
+"neg": 0,
+"q": "A Turing machine for {a<sup>n</sup>b<sup>m</sup>c<sup>n</sup>d<sup>m</sup> : n, m ≥ 1} marks a's with X1, c's with X2, b's with Y1 and d's with Y2. Part of its table (state, symbol → new state, written symbol, move):<pre>q0: a → q1 X1 R    X1 → M2\nq1: a → q1 a R     b → q1 b R    c → M1        X2 → q1 X2 R\nq2: a → q2 a L     b → q2 b L    X1 → q3 X1 R  X2 → q2 X2 L\nq3: a → M3         b → q4 Y1 R   X2 → q6 X2 R\nq4: b → q4 b R     d → q5 Y2 L   X2 → M5       Y2 → q4 Y2 R\nq5: b → q5 b L     X2 → q5 X2 L  Y1 → M4       Y2 → q5 Y2 L\nq6: X2 → q6 X2 R   Y2 → q7 Y2 R\nq7: Y2 → q7 Y2 R   blank → qf</pre>What is M3?",
+"type": "MCQ",
+"options": [
+"(q1, X1, L)",
+"(q4, X1, R)",
+"(q1, X1, R)",
+"Error"
+],
+"answer": 2,
+"solution": [
+"The next a is marked and the search for its c begins again."
+],
+"verified": "machine completed and simulated by script on all strings up to length 7 and on longer ones of the right shape",
+"src": "paper:net-2023-03-p2 Q91"
+},
+{
+"id": "net-2023-03-p2-92",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS March 2023 Paper II",
+"year": 2023,
+"subject": "toc",
+"topic": "decidability",
+"marks": 2,
+"neg": 0,
+"q": "A Turing machine for {a<sup>n</sup>b<sup>m</sup>c<sup>n</sup>d<sup>m</sup> : n, m ≥ 1} marks a's with X1, c's with X2, b's with Y1 and d's with Y2. Part of its table (state, symbol → new state, written symbol, move):<pre>q0: a → q1 X1 R    X1 → M2\nq1: a → q1 a R     b → q1 b R    c → M1        X2 → q1 X2 R\nq2: a → q2 a L     b → q2 b L    X1 → q3 X1 R  X2 → q2 X2 L\nq3: a → M3         b → q4 Y1 R   X2 → q6 X2 R\nq4: b → q4 b R     d → q5 Y2 L   X2 → M5       Y2 → q4 Y2 R\nq5: b → q5 b L     X2 → q5 X2 L  Y1 → M4       Y2 → q5 Y2 L\nq6: X2 → q6 X2 R   Y2 → q7 Y2 R\nq7: Y2 → q7 Y2 R   blank → qf</pre>What is M4?",
+"type": "MCQ",
+"options": [
+"(q6, Y1, R)",
+"(q3, Y1, R)",
+"(q4, Y1, L)",
+"(q3, Y1, L)"
+],
+"answer": 1,
+"solution": [
+"Back at the last Y1 the machine must look for the next b, which q3 does.",
+"When no b is left, q3 sees X2 and goes to q6 for the final check."
+],
+"verified": "machine completed and simulated by script on all strings up to length 7 and on longer ones of the right shape; the source gives (q6, Y1, R), but then abbcdd is rejected",
+"src": "paper:net-2023-03-p2 Q92"
+},
+{
+"id": "net-2023-03-p2-93",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS March 2023 Paper II",
+"year": 2023,
+"subject": "toc",
+"topic": "decidability",
+"marks": 2,
+"neg": 0,
+"q": "A Turing machine for {a<sup>n</sup>b<sup>m</sup>c<sup>n</sup>d<sup>m</sup> : n, m ≥ 1} marks a's with X1, c's with X2, b's with Y1 and d's with Y2. Part of its table (state, symbol → new state, written symbol, move):<pre>q0: a → q1 X1 R    X1 → M2\nq1: a → q1 a R     b → q1 b R    c → M1        X2 → q1 X2 R\nq2: a → q2 a L     b → q2 b L    X1 → q3 X1 R  X2 → q2 X2 L\nq3: a → M3         b → q4 Y1 R   X2 → q6 X2 R\nq4: b → q4 b R     d → q5 Y2 L   X2 → M5       Y2 → q4 Y2 R\nq5: b → q5 b L     X2 → q5 X2 L  Y1 → M4       Y2 → q5 Y2 L\nq6: X2 → q6 X2 R   Y2 → q7 Y2 R\nq7: Y2 → q7 Y2 R   blank → qf</pre>What is M5?",
+"type": "MCQ",
+"options": [
+"(q4, X2, R)",
+"(q5, X2, R)",
+"(q5, X2, L)",
+"Error"
+],
+"answer": 0,
+"solution": [
+"q4 runs to the right over the marked c's to the first d."
+],
+"verified": "machine completed and simulated by script on all strings up to length 7 and on longer ones of the right shape",
+"src": "paper:net-2023-03-p2 Q93"
 }
 ]
