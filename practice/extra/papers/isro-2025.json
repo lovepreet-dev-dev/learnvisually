@@ -1,0 +1,1143 @@
+{
+ "group": "isro",
+ "label": "ISRO CS 2025",
+ "year": 2025,
+ "marks": 1,
+ "neg": 0.3333,
+ "source": "official test booklet (set A) and revised final answer key, isro.gov.in; no key found, solved here",
+ "skipped": {
+  "3": "excluded from the evaluation by ISRO",
+  "50": "excluded from the evaluation by ISRO",
+  "75": "excluded from the evaluation by ISRO",
+  "13": "two answers accepted in the official key",
+  "19": "two answers accepted in the official key",
+  "20": "two answers accepted in the official key",
+  "54": "two answers accepted in the official key",
+  "72": "two answers accepted in the official key",
+  "80": "same question as ISRO CS 2023 Q57",
+  "5": "the official key is doubtful (5: 11 inner regions; 29; 47: a serial run gives exactly this result; 64: two options are right)",
+  "29": "the official key is doubtful (5: 11 inner regions; 29; 47: a serial run gives exactly this result; 64: two options are right)",
+  "47": "the official key is doubtful (5: 11 inner regions; 29; 47: a serial run gives exactly this result; 64: two options are right)",
+  "64": "the official key is doubtful (5: 11 inner regions; 29; 47: a serial run gives exactly this result; 64: two options are right)",
+  "66": "figure options too close to describe",
+  "48": "same question as in the GATE set (GATE IT 2008)"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "ds",
+   "t": "tree-traversals",
+   "q": "A binary tree has the root a with the children b and c; b has d and e; d has the left child h; e has i and j; c has f and g; g has the left child k. What is the inorder traversal?",
+   "options": [
+    "a b d h e i j c f g k",
+    "h d i j e b f k g c a",
+    "h d b i e j a f c k g",
+    "h d b e i j a f c k g"
+   ],
+   "answer": 2,
+   "solution": [
+    "Left of a: h d, b, i e j. Right of a: f, c, k g."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "On what is Huffman coding based?",
+   "options": [
+    "Randomization of the symbols",
+    "Partitioning of the symbols by keys",
+    "Hashing of the symbols",
+    "Frequencies of the symbols"
+   ],
+   "answer": 3,
+   "solution": [
+    "Frequent symbols get short codes, rare ones long codes."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 4,
+   "s": "algo",
+   "t": "greedy-algorithms",
+   "q": "What is true for a greedy algorithm?",
+   "options": [
+    "It does not optimize anything",
+    "It makes the locally best choice for a criterion",
+    "It searches all possible solutions",
+    "It is obviously correct"
+   ],
+   "answer": 1,
+   "solution": [
+    "It never takes a decision back. That the result is optimal must be proved for each problem."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "A graph has the edges ae, af, bf, bh, cg, ch, de, dg, ef, eg, fg, fh, gh. What is its chromatic number?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 0,
+   "solution": [
+    "a, e, f form a triangle, so at least 3.",
+    "e = 1, f = 2, g = 3, h = 1, a = 3, b = 3, c = 2, d = 2 works."
+   ],
+   "check": "computed by script; the figure is given as an edge list; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "After three iterations {10, 5, 16, 2, 8, 9} has become {2, 5, 10, 16, 8, 9}. Which sorting method was it?",
+   "options": [
+    "Bubble sort",
+    "Selection sort",
+    "Insertion sort",
+    "All of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "The first four elements are sorted, the rest is untouched: insertion sort.",
+    "Selection sort would give 2 5 8 …, bubble sort would have the largest elements at the end."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "cn",
+   "t": "network-security",
+   "q": "16 persons talk with AES, with a separate key for every pair. How many keys are needed?",
+   "options": [
+    "120",
+    "256",
+    "32",
+    "216"
+   ],
+   "answer": 0,
+   "solution": [
+    "16 · 15 / 2 = 120."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "cn",
+   "t": "network-security",
+   "q": "What does NOT use a key?",
+   "options": [
+    "Symmetric ciphers",
+    "Generating a message digest",
+    "Generating a message authentication code",
+    "Key exchange algorithms"
+   ],
+   "answer": 1,
+   "solution": [
+    "A digest such as SHA-256 is a plain hash of the message. A message authentication code adds a secret key."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "cn",
+   "t": "network-security",
+   "q": "Match the security services.<table><tr><td>a. Non-repudiation</td><td>i. Protection of data from unauthorized disclosure</td></tr><tr><td>b. Data integrity</td><td>ii. Prevention of unauthorized use of a resource</td></tr><tr><td>c. Data confidentiality</td><td>iii. Protection against a party denying that it took part in a communication</td></tr><tr><td>d. Access control</td><td>iv. Assurance that the data are exactly as they were sent</td></tr></table>",
+   "options": [
+    "a-iii, b-i, c-ii, d-iv",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-i, b-iii, c-iv, d-ii",
+    "a-iii, b-ii, c-i, d-iv"
+   ],
+   "answer": 1,
+   "solution": [
+    "Non-repudiation is reached with digital signatures."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "In which attack is a user talked into giving away personal data?",
+   "options": [
+    "Eavesdropping",
+    "SQL injection",
+    "Phishing",
+    "Website defacement"
+   ],
+   "answer": 2,
+   "solution": [
+    "A false message or website looks like the bank or another trusted sender."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 12,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Which one does NOT encrypt the data it sends?",
+   "options": [
+    "HTTPS",
+    "SNMPv3",
+    "DNS with DNSSEC",
+    "SFTP"
+   ],
+   "answer": 2,
+   "solution": [
+    "DNSSEC signs the answers, so forged ones are noticed, but everybody can still read them."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Against which one does a firewall protect?",
+   "options": [
+    "Dumpster diving",
+    "Physical theft",
+    "Shoulder surfing",
+    "Network scanning"
+   ],
+   "answer": 3,
+   "solution": [
+    "The other three happen in the real world, not in the network."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "cn",
+   "t": "network-security",
+   "q": "Which standard defines the format of certificates in a public key infrastructure?",
+   "options": [
+    "X.25",
+    "X.509",
+    "IEEE 802.11",
+    "IEEE 802.3"
+   ],
+   "answer": 1,
+   "solution": [
+    "X.25 is an old packet network, 802.11 Wi-Fi and 802.3 Ethernet."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which one is NOT a type of AI agent?",
+   "options": [
+    "Simple agent",
+    "Unity-based agent",
+    "Learning agent",
+    "Goal-based agent"
+   ],
+   "answer": 1,
+   "solution": [
+    "Russell and Norvig: simple reflex, model-based, goal-based, utility-based and learning agents."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "ai",
+   "t": "machine-learning",
+   "q": "What is an advantage of artificial intelligence?",
+   "options": [
+    "It finds business trends and so helps with decisions",
+    "It helps to analyse cyber security incidents",
+    "It learns to solve pattern recognition problems",
+    "All of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "All three find patterns in large amounts of data."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "ai",
+   "t": "machine-learning",
+   "q": "For what can a decision tree be used?",
+   "options": [
+    "Only classification",
+    "Only regression",
+    "Classification and regression",
+    "Neither"
+   ],
+   "answer": 2,
+   "solution": [
+    "A leaf holds either a class or a number (CART: classification and regression trees)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "What does elasticity mean in cloud computing?",
+   "options": [
+    "Computing resources can be scaled up and down",
+    "Jobs run in parallel",
+    "Systems are highly available",
+    "The response time is minimal"
+   ],
+   "answer": 0,
+   "solution": [
+    "Resources are added when the load grows and given back when it falls."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "P: runs on the physical hardware. Q: hosted hypervisor. R: runs on the operating system of the host. S: bare-metal hypervisor. Which describes which type?",
+   "options": [
+    "Type 1: P and Q, type 2: R and S",
+    "Type 1: P and S, type 2: Q and R",
+    "Type 1: R and S, type 2: P and Q",
+    "Type 1: R and Q, type 2: P and S"
+   ],
+   "answer": 1,
+   "solution": [
+    "Type 1: VMware ESXi, Xen. Type 2: VirtualBox, VMware Workstation."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 23,
+   "s": "dw",
+   "t": "data-mining",
+   "q": "Which one is NOT one of the characteristics of big data?",
+   "options": [
+    "Velocity",
+    "Visualization",
+    "Volume",
+    "Variety"
+   ],
+   "answer": 1,
+   "solution": [
+    "The V's are volume, velocity and variety, later also veracity and value."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 24,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "What is the main purpose of the Hadoop Distributed File System?",
+   "options": [
+    "Compressing files",
+    "Storing data in memory",
+    "Storing relational data",
+    "Storing large files across many machines"
+   ],
+   "answer": 3,
+   "solution": [
+    "Files are cut into large blocks (128 MB), and each block is kept on several machines."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "Which big data tool is made for real-time stream processing?",
+   "options": [
+    "Hadoop",
+    "Apache Flink",
+    "Splunk",
+    "ERDPlus"
+   ],
+   "answer": 1,
+   "solution": [
+    "Hadoop MapReduce works on stored data in batches. Splunk searches logs, ERDPlus draws diagrams."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "What is used for unstructured data in a big data environment?",
+   "options": [
+    "In-memory database",
+    "Relational database",
+    "NoSQL database",
+    "SQL database"
+   ],
+   "answer": 2,
+   "solution": [
+    "It needs no fixed schema."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "Match the kinds of data.<table><tr><td>a. Structured</td><td>i. Text files, images, videos</td></tr><tr><td>b. Semi-structured</td><td>ii. Data in a fixed format</td></tr><tr><td>c. Unstructured</td><td>iii. XML, JSON</td></tr></table>",
+   "options": [
+    "a-ii, b-iii, c-i",
+    "a-ii, b-i, c-iii",
+    "a-i, b-iii, c-ii",
+    "a-iii, b-ii, c-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "XML and JSON carry their structure in tags and names inside the data."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 28,
+   "s": "toc",
+   "t": "strings-languages",
+   "q": "Which constant matches the regular expression 0x[0-9A-F]+ completely?",
+   "options": [
+    "0x4C5",
+    "0x50b",
+    "04A",
+    "0x"
+   ],
+   "answer": 0,
+   "solution": [
+    "0x50b has a small b, 04A has no x, and 0x has no digit after it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 30,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "Which part of a compiler receives the tokens?",
+   "options": [
+    "Lexical analyser",
+    "Parser",
+    "Preprocessor",
+    "Assembler"
+   ],
+   "answer": 1,
+   "solution": [
+    "The lexer makes the tokens, the parser builds the tree from them."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "cd",
+   "t": "parsing-bottom-up",
+   "q": "Which tool generates a parser from a grammar in BNF?",
+   "options": [
+    "lex",
+    "yacc",
+    "ed",
+    "gdb"
+   ],
+   "answer": 1,
+   "solution": [
+    "lex makes the lexer, ed is an editor, gdb a debugger."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "What does a string of an ambiguous grammar have that makes it ambiguous?<br>(i) two different parse trees<br>(ii) two leftmost derivations<br>(iii) two rightmost derivations<br>(iv) a leftmost derivation that differs from the rightmost one",
+   "options": [
+    "(i), (ii) and (iii)",
+    "Only (i)",
+    "(i) and (iv)",
+    "(ii), (iii) and (iv)"
+   ],
+   "answer": 0,
+   "solution": [
+    "(i), (ii) and (iii) always come together. (iv) happens in unambiguous grammars too."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "S → A | B, A → aAb | c, B → bBd | e. Which string can be generated?",
+   "options": [
+    "accbb",
+    "aacbb",
+    "abaed",
+    "aaebb"
+   ],
+   "answer": 1,
+   "solution": [
+    "A gives a<sup>n</sup>cb<sup>n</sup>, B gives b<sup>n</sup>ed<sup>n</sup>. aacbb has n = 2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "oop",
+   "t": "cpp",
+   "q": "int *ptr; ptr = new int[4]; Which statement after this may crash the program?",
+   "options": [
+    "ptr++;",
+    "ptr += 3;",
+    "ptr[4] = 0x16;",
+    "ptr = nullptr;"
+   ],
+   "answer": 2,
+   "solution": [
+    "The valid indexes are 0 to 3; ptr[4] writes outside the memory.",
+    "The others only change the pointer."
+   ],
+   "check": "solved here; the paper writes null in the last option; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "The default gateway of a computer is set wrongly. To which OSI layer does this problem belong?",
+   "options": [
+    "Layer 2",
+    "Layer 5",
+    "Layer 3",
+    "Layer 4"
+   ],
+   "answer": 2,
+   "solution": [
+    "The gateway is an IP address, and routing is the work of the network layer."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "cn",
+   "t": "network-security",
+   "q": "Two offices want confidentiality and integrity for their traffic, and the internal private IP addresses must be hidden too. Which IPsec configuration do they need?",
+   "options": [
+    "AH in tunnel mode",
+    "ESP in transport mode",
+    "ESP in tunnel mode",
+    "AH in transport mode"
+   ],
+   "answer": 2,
+   "solution": [
+    "ESP encrypts (AH only authenticates), and tunnel mode puts the whole original packet with its addresses inside."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "The valid code words are A = 00000, B = 01110 and C = 11000. Errors are corrected by the smallest Hamming distance. 01000 arrives. What happens?",
+   "options": [
+    "It is corrected to A",
+    "It is corrected to B",
+    "It is corrected to C",
+    "The error cannot be corrected"
+   ],
+   "answer": 3,
+   "solution": [
+    "The distances are 1 to A, 2 to B and 1 to C. A and C are equally near, so no decision is possible."
+   ],
+   "check": "computed by script; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "cn",
+   "t": "network-security",
+   "q": "RSA with p = 11, q = 13 and the private key d = 7. Which one can be the public key e?",
+   "options": [
+    "103",
+    "143",
+    "21",
+    "19"
+   ],
+   "answer": 0,
+   "solution": [
+    "φ = 120. 7 · 103 = 721 = 6 · 120 + 1."
+   ],
+   "check": "computed by script; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "cn",
+   "t": "ip-fragmentation",
+   "q": "A host firewall blocks all incoming ICMP packets. What can happen?",
+   "options": [
+    "Nothing",
+    "Path MTU discovery fails",
+    "Slow start fails",
+    "Congestion control fails"
+   ],
+   "answer": 1,
+   "solution": [
+    "Routers report \"fragmentation needed\" by ICMP. If this is lost, the sender never learns the right packet size."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "cn",
+   "t": "tcp-congestion-control",
+   "q": "A link has 8,192,000 bps, and an acknowledgement comes back after 32 ms. Which window size uses the link fully?",
+   "options": [
+    "65536 bytes",
+    "8192 bytes",
+    "16384 bytes",
+    "32768 bytes"
+   ],
+   "answer": 3,
+   "solution": [
+    "Bandwidth · delay = 8,192,000 · 0.032 = 262,144 bits = 32,768 bytes."
+   ],
+   "check": "computed by script; the paper only says latency, the official key takes 32 ms as the round trip; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "cn",
+   "t": "ip-addressing-subnetting",
+   "q": "A has the address 10.0.0.126, B has 10.0.0.131, both with the mask 255.255.255.192. Which statement is true?",
+   "options": [
+    "10.0.0.x must be allocated by IANA",
+    "This mask is not allowed for class A addresses",
+    "A router is needed between A and B",
+    "A and B are in a multicast group"
+   ],
+   "answer": 2,
+   "solution": [
+    "Blocks of 64: A is in 10.0.0.64–127, B in 10.0.0.128–191.",
+    "10.x addresses are private and free to use."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "What is a characteristic of NoSQL databases?",
+   "options": [
+    "They enforce a strict schema",
+    "They support only the relational model",
+    "They are queried only with SQL",
+    "They support a flexible schema"
+   ],
+   "answer": 3,
+   "solution": [
+    "Documents of one collection can have different fields."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "dbms",
+   "t": "sql-nulls-views",
+   "q": "Which statement about database views is true?",
+   "options": [
+    "They always store a second copy of the data",
+    "They can restrict access to sensitive columns",
+    "They cannot be queried like tables",
+    "They can never be updated"
+   ],
+   "answer": 1,
+   "solution": [
+    "A view without the salary column can be given to users who must not see salaries.",
+    "Normal views store only the query, and simple ones can be updated."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "dbms",
+   "t": "foreign-keys-integrity",
+   "q": "One author has many books, each book has one author. Where should the foreign key be?",
+   "options": [
+    "In the table books",
+    "In the table authors",
+    "In both tables",
+    "In a separate linking table"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each book then holds one author_id. In authors there would be a list of books in one row."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "dbms",
+   "t": "indexing-bplus-trees",
+   "q": "users(userid, country, city, street) has 50 million rows and an index on (country, city, street). For which query is this index least useful?",
+   "options": [
+    "WHERE country = 'IN'",
+    "WHERE street = 'MG Road'",
+    "WHERE country = 'IN' AND city = 'Pune' AND street = 'MG Road'",
+    "WHERE country = 'IN' AND city = 'Pune'"
+   ],
+   "answer": 1,
+   "solution": [
+    "The index is sorted by country first. Without the country, the matching streets are spread over the whole index."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 46,
+   "s": "dbms",
+   "t": "weak-entity-er-to-tables",
+   "q": "A and B are entities with simple single-valued attributes. R1 is one-to-many, R2 many-to-many between them. What is the smallest number of tables?",
+   "options": [
+    "4",
+    "2",
+    "6",
+    "3"
+   ],
+   "answer": 3,
+   "solution": [
+    "A, B (with a foreign key for R1) and a table for R2."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "(0.11101)<sub>2</sub> = (0.90xy5)<sub>10</sub>. What are x and y?",
+   "options": [
+    "x = 2, y = 6",
+    "x = 6, y = 2",
+    "x = 9, y = 8",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "0.5 + 0.25 + 0.125 + 0.03125 = 0.90625."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "dl",
+   "t": "number-systems",
+   "q": "A = 11111010 and B = 00001010 are 8-bit two's complement numbers. What is A · B?",
+   "options": [
+    "10011100",
+    "10100101",
+    "11000100",
+    "11010101"
+   ],
+   "answer": 2,
+   "solution": [
+    "−6 · 10 = −60. 60 = 00111100, inverted plus 1: 11000100."
+   ],
+   "check": "computed by script; agrees with the key"
+  },
+  {
+   "no": 52,
+   "s": "dl",
+   "t": "boolean-algebra-minimization",
+   "q": "Which Karnaugh map shows X′Y′Z′ + X′YZ′?",
+   "options": [
+    "1 only in the rows X′Y′ and X′Y of the column Z′",
+    "1 only in the rows X′Y′ and X′Y of the column Z",
+    "1 at X′YZ and at XY′Z′",
+    "1 at X′Y′Z and at X′YZ"
+   ],
+   "answer": 0,
+   "solution": [
+    "Both terms have X′ and Z′: the rows X′Y′ and X′Y in the column Z′.",
+    "Together they give X′Z′."
+   ],
+   "check": "solved here; the maps are described in words; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "dl",
+   "t": "circuits",
+   "q": "A MOD-16 ripple counter is in the state 1001. How many clock pulses does it need to reach 0000?",
+   "options": [
+    "8",
+    "6",
+    "7",
+    "5"
+   ],
+   "answer": 2,
+   "solution": [
+    "1001 = 9, and 16 − 9 = 7."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "dl",
+   "t": "circuits",
+   "q": "A and B go into a NOR gate. Its output and C go into a NAND gate with the output Y. For which inputs is Y = 0?",
+   "options": [
+    "A = 1, B = 1, C = 0",
+    "A = 1, B = 1, C = 1",
+    "A = 0, B = 0, C = 1",
+    "A = 0, B = 0, C = 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "A NAND gives 0 only if both inputs are 1: C = 1 and NOR(A, B) = 1, so A = B = 0."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "maths",
+   "t": "linear-algebra",
+   "q": "What is the determinant of C?<pre>sin²θ   1   cos²θ\ncos²θ   1   sin²θ\n -3     4     7</pre>",
+   "options": [
+    "7 cos²θ + 3 sin²θ + 1",
+    "4 sin²θ + 3 cos²θ",
+    "7 − 4 sin²θ",
+    "0"
+   ],
+   "answer": 3,
+   "solution": [
+    "Column 1 + column 3 = (1, 1, 4) = column 2. The columns are dependent."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "maths",
+   "t": "linear-algebra",
+   "q": "What is the smallest eigenvalue of A?<pre>4  3  1\n0  6  0\n0  4  7</pre>",
+   "options": [
+    "1",
+    "3",
+    "4",
+    "6"
+   ],
+   "answer": 2,
+   "solution": [
+    "The first column gives the factor (4 − λ), the rest (6 − λ)(7 − λ)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 58,
+   "s": "maths",
+   "t": "calculus",
+   "q": "What is ∫<sub>z=1</sub><sup>2</sup> ∫<sub>y=0</sub><sup>1</sup> ∫<sub>x=−3</sub><sup>3</sup> (2xy − z³) dx dy dz?",
+   "options": [
+    "9",
+    "18",
+    "0",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "2xy is odd in x and gives 0. −z³ gives −6z³.",
+    "∫<sub>1</sub><sup>2</sup> −6z³ dz = −6 · 15/4 = −22.5."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "maths",
+   "t": "logic",
+   "q": "p: the avionics package has power, q: the vehicle is on, r: communication is established. To what is (p ∧ q) → r equivalent?",
+   "options": [
+    "¬r → (p ∧ q)",
+    "p → (q ∧ r)",
+    "¬p ∨ ¬q ∨ r",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "¬(p ∧ q) ∨ r = ¬p ∨ ¬q ∨ r."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many subsets of {1, 2, …, 12} have no two consecutive numbers?",
+   "options": [
+    "144",
+    "377",
+    "610",
+    "89"
+   ],
+   "answer": 1,
+   "solution": [
+    "s(n) = s(n − 1) + s(n − 2) with s(1) = 2 and s(2) = 3: 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377."
+   ],
+   "check": "counted by script; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "A has m elements. How many elements does A<sup>n</sup> have?",
+   "options": [
+    "m × n",
+    "m × m",
+    "n<sup>m</sup>",
+    "m<sup>n</sup>"
+   ],
+   "answer": 3,
+   "solution": [
+    "Each of the n places can take m values."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "maths",
+   "t": "sets-relations-combinatorics",
+   "q": "How many four-letter words without repeated letters can be made from the letters of GAGANYAAN?",
+   "options": [
+    "3024",
+    "192",
+    "64",
+    "24"
+   ],
+   "answer": 3,
+   "solution": [
+    "There are only four different letters: G, A, N, Y. 4! = 24."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 63,
+   "s": "os",
+   "t": "race-condition-critical-section",
+   "q": "Several processes change the same data at the same time, and the result depends on the order of the accesses. What is this called?",
+   "options": [
+    "Stack overflow",
+    "Aging",
+    "Race condition",
+    "Buffer overflow"
+   ],
+   "answer": 2,
+   "solution": [
+    "Mutual exclusion prevents it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 65,
+   "s": "os",
+   "t": "process-states-schedulers",
+   "q": "Which transition between process states is NOT possible?",
+   "options": [
+    "Run → ready",
+    "Run → terminated",
+    "Run → waiting",
+    "Waiting → run"
+   ],
+   "answer": 3,
+   "solution": [
+    "After its event a waiting process becomes ready first; only the scheduler makes it run."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 67,
+   "s": "os",
+   "t": "fcfs",
+   "q": "What do the averages become with FCFS (times in ms)?<pre>Process  Arrival  Execution\n  P1        6        24\n  P2        0         3\n  P3        3         3</pre>",
+   "options": [
+    "Turnaround 30, waiting 4.5",
+    "Turnaround 13, waiting 3",
+    "Turnaround 10, waiting 0",
+    "Turnaround 24, waiting 0"
+   ],
+   "answer": 2,
+   "solution": [
+    "P2 0–3, P3 3–6, P1 6–30: nobody waits.",
+    "Turnaround 3, 3 and 24: average 10."
+   ],
+   "check": "simulated by script; agrees with the key"
+  },
+  {
+   "no": 68,
+   "s": "os",
+   "t": "cpu-scheduling-basics",
+   "q": "Time 1 runs from arrival to the start of the execution, time 2 from this start to the finish, time 3 from arrival to the first output, time 4 from arrival to the finish. Which are they (the job runs without a break)?",
+   "options": [
+    "Waiting, run, turnaround, response",
+    "Response, waiting, run, turnaround",
+    "Waiting, run, response, turnaround",
+    "Run, response, waiting, turnaround"
+   ],
+   "answer": 2,
+   "solution": [
+    "Response time ends with the first output, turnaround time with the finish."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 69,
+   "s": "os",
+   "t": "bankers-algorithm",
+   "q": "A system has 10 A, 5 B and 7 C. What is true for this snapshot?<pre>     Allocation    Max     Available\n      A B C       A B C     A B C\nP0    0 1 0       7 5 3     5 4 5\nP1    2 0 0       3 2 2\nP2    3 0 2       9 0 2</pre>",
+   "options": [
+    "It is not in a safe state",
+    "It is blocked",
+    "It is in a safe state",
+    "The requests cannot be granted to all processes"
+   ],
+   "answer": 2,
+   "solution": [
+    "The needs are P0 (7, 4, 3), P1 (1, 2, 2), P2 (6, 0, 0).",
+    "P1 can finish: 7 4 5 is free. Then P2 and P0."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 70,
+   "s": "os",
+   "t": "page-replacement",
+   "q": "How many page faults does optimal replacement have with 3 empty frames for 6, 0, 5, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 5, 2?",
+   "options": [
+    "15",
+    "9",
+    "12",
+    "8"
+   ],
+   "answer": 3,
+   "solution": [
+    "Faults at 6, 0, 5, 2, 3, 4, 0 and 5."
+   ],
+   "check": "simulated by script; agrees with the key"
+  },
+  {
+   "no": 71,
+   "s": "se",
+   "t": "testing",
+   "q": "To what does cyclomatic complexity belong?",
+   "options": [
+    "White-box testing",
+    "Black-box testing",
+    "Grey-box testing",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "It counts the independent paths through the code, so the code must be known."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 73,
+   "s": "se",
+   "t": "quality-management",
+   "q": "The Capability Maturity Model starts with level 1 Initial and ends with level 5 Optimizing. What are levels 2, 3 and 4?",
+   "options": [
+    "Defined, repeatable, managed",
+    "Repeatable, managed, defined",
+    "Repeatable, defined, managed",
+    "Defined, managed, repeatable"
+   ],
+   "answer": 2,
+   "solution": [
+    "Repeatable: basic project management. Defined: a standard process for the organization. Managed: measured with numbers."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 74,
+   "s": "se",
+   "t": "quality-management",
+   "q": "In which order does the risk management of a software project work?",
+   "options": [
+    "Identification → planning → analysis → monitoring",
+    "Planning → identification → analysis → monitoring",
+    "Analysis → identification → planning → monitoring",
+    "Identification → analysis → planning → monitoring"
+   ],
+   "answer": 3,
+   "solution": [
+    "A risk must be known before it is analysed, and analysed before one can plan for it."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 76,
+   "s": "se",
+   "t": "testing",
+   "q": "In the V model, requirements analysis, system design, architecture design and module design stand on the left. Which tests belong to them, in this order?",
+   "options": [
+    "Acceptance, system, integration, unit",
+    "Acceptance, integration, system, unit",
+    "Unit, system, integration, acceptance",
+    "Unit, integration, system, acceptance"
+   ],
+   "answer": 0,
+   "solution": [
+    "Each design level is checked by the test on the same height: the module design by unit tests at the bottom."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 77,
+   "s": "se",
+   "t": "estimation-metrics",
+   "q": "What is the function point value? All 14 complexity adjustment values are average (3).<pre>                 Count  Weight\nUser inputs        30      4\nUser outputs       60      5\nUser enquiries     20      4\nFiles               5     10\nInterfaces          4      7</pre>",
+   "options": [
+    "681.46",
+    "186.46",
+    "816.46",
+    "618.46"
+   ],
+   "answer": 3,
+   "solution": [
+    "120 + 300 + 80 + 50 + 28 = 578.",
+    "578 · (0.65 + 0.01 · 14 · 3) = 578 · 1.07 = 618.46."
+   ],
+   "check": "computed by script; agrees with the key"
+  },
+  {
+   "no": 78,
+   "s": "toc",
+   "t": "strings-languages",
+   "q": "Which expression describes the same language as (a*b)* + (b*a)*?",
+   "options": [
+    "(a*b*) + (b*a*)",
+    "a* + b*",
+    "(a + b)*",
+    "a*b + b*a"
+   ],
+   "answer": 2,
+   "solution": [
+    "(a*b)* is the empty string and all strings that end with b; (b*a)* all that end with a. Together: everything."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 79,
+   "s": "toc",
+   "t": "dfa-design",
+   "q": "A DFA over {a, b} has the start state p, which is not final, and the final states q and r: p –a→ q, p –b→ r, q –b→ q, q –a→ r, r –a,b→ r. How many states does the minimal DFA have?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 1,
+   "solution": [
+    "q and r are never left again and both accept, so they are equivalent.",
+    "The language is all strings except the empty one."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  }
+ ]
+}

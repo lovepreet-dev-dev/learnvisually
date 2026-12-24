@@ -1,0 +1,1171 @@
+{
+ "group": "isro",
+ "label": "ISRO CS 2023",
+ "year": 2023,
+ "marks": 1,
+ "neg": 0.3333,
+ "source": "official test booklet (set A) and revised final answer key, isro.gov.in; no key found, solved here",
+ "skipped": {
+  "4": "excluded from the evaluation by ISRO",
+  "5": "excluded from the evaluation by ISRO",
+  "12": "excluded from the evaluation by ISRO",
+  "23": "excluded from the evaluation by ISRO",
+  "28": "excluded from the evaluation by ISRO",
+  "46": "excluded from the evaluation by ISRO",
+  "3": "two answers accepted in the official key",
+  "47": "two answers accepted in the official key",
+  "63": "two answers accepted in the official key",
+  "79": "two answers accepted in the official key",
+  "24": "same question as in the GATE or ISRO set already in the bank",
+  "30": "same question as in the GATE or ISRO set already in the bank",
+  "52": "same question as in the GATE or ISRO set already in the bank"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "s": "algo",
+   "t": "minimum-spanning-tree",
+   "q": "A graph has the weighted edges AB 1, AC 7, BC 5, BD 4, BE 3, CE 6, DE 2. What are the weight of its minimum spanning tree and the number of edges in it?",
+   "options": [
+    "10 and 3",
+    "11 and 4",
+    "15 and 4",
+    "28 and 7"
+   ],
+   "answer": 1,
+   "solution": [
+    "Kruskal takes AB 1, DE 2, BE 3 and BC 5; BD would close a cycle.",
+    "Sum 11; five vertices always need 4 edges."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 2,
+   "s": "algo",
+   "t": "shortest-paths-dijkstra",
+   "q": "Match the algorithms with their use.<table><tr><td>a. Floyd–Warshall</td><td>i. Shortest path between two vertices</td></tr><tr><td>b. Dijkstra</td><td>ii. Shortest paths from a single source</td></tr><tr><td>c. Kruskal</td><td>iii. Minimum spanning tree</td></tr><tr><td>d. Bellman–Ford</td><td>iv. Shortest paths between all pairs</td></tr></table>",
+   "options": [
+    "a-iii, b-ii, c-iv, d-i",
+    "a-iv, b-i, c-iii, d-ii",
+    "a-i, b-ii, c-iii, d-iv",
+    "a-ii, b-iii, c-i, d-iv"
+   ],
+   "answer": 1,
+   "solution": [
+    "Bellman–Ford also works from a single source and allows negative edges. Dijkstra can stop when the target vertex is reached."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 6,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "How many simple graphs are possible on n labelled vertices?",
+   "options": [
+    "2<sup>n(n−1)/2</sup>",
+    "2<sup>(n−1)/2</sup>",
+    "2<sup>n(n+1)/2</sup>",
+    "2<sup>n(n+1)</sup>"
+   ],
+   "answer": 0,
+   "solution": [
+    "There are n(n − 1)/2 possible edges, and each one is there or not."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 7,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "An ε-NFA for the token id reads one letter and is then in its final state. From there it can read, over ε-moves, a letter or a digit and come back to the final state, again and again. Which regular expression is this?",
+   "options": [
+    "letter (letter | digit)*",
+    "(letter | digit)* letter",
+    "(letter | digit)*",
+    "letter (letter* | digit*)"
+   ],
+   "answer": 0,
+   "solution": [
+    "One letter first, then a loop over letter | digit."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 8,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "E → E + E | E × E | id. How many parse trees does id + id × id have?",
+   "options": [
+    "None",
+    "Exactly one",
+    "Exactly two",
+    "More than two"
+   ],
+   "answer": 2,
+   "solution": [
+    "Either + or × can be the root: the grammar is ambiguous."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 9,
+   "s": "os",
+   "t": "contiguous-memory-allocation",
+   "q": "Which allocation strategy for heap memory makes the best use of spatial locality?",
+   "options": [
+    "Best fit",
+    "First fit",
+    "Next fit",
+    "Last fit"
+   ],
+   "answer": 2,
+   "solution": [
+    "Next fit goes on searching where the last allocation ended, so objects allocated one after the other lie side by side."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 10,
+   "s": "cd",
+   "t": "phases-lexical-runtime",
+   "q": "In which order do the phases of a compiler work?",
+   "options": [
+    "Syntax analysis, lexical analysis, semantic analysis, code optimization, intermediate code generation",
+    "Lexical analysis, syntax analysis, semantic analysis, code optimization, intermediate code generation",
+    "Syntax analysis, lexical analysis, semantic analysis, intermediate code generation, code optimization",
+    "Lexical analysis, syntax analysis, semantic analysis, intermediate code generation, code optimization"
+   ],
+   "answer": 3,
+   "solution": [
+    "Characters → tokens → tree → checked tree → intermediate code → better intermediate code."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 11,
+   "s": "cd",
+   "t": "parsing-top-down",
+   "q": "What does LL(1) stand for?",
+   "options": [
+    "Input from left to right, rightmost derivation, 1 symbol of lookahead",
+    "Input from left to right, leftmost derivation, 1 symbol of lookahead",
+    "Input from left to right, backtracking at most once",
+    "Input from right to left, leftmost derivation, backtracking at most once"
+   ],
+   "answer": 1,
+   "solution": [
+    "First L: input from Left to right. Second L: Leftmost derivation. 1: one symbol of lookahead."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 13,
+   "s": "cn",
+   "t": "mac-ethernet",
+   "q": "A CSMA/CD network has a minimum frame size of 1500 bytes and 1 km of cable without repeaters. Signals travel at 250,000 km/s. What is the data rate?",
+   "options": [
+    "1 Gbps",
+    "100 Mbps",
+    "500 Mbps",
+    "1.5 Gbps"
+   ],
+   "answer": 3,
+   "solution": [
+    "Round trip 2 · 1/250,000 s = 8 μs.",
+    "The smallest frame must last that long: 12,000 bits / 8 μs = 1.5 Gbps."
+   ],
+   "check": "computed by script; agrees with the key"
+  },
+  {
+   "no": 14,
+   "s": "cn",
+   "t": "osi-devices",
+   "q": "A network has 5 layers, and each one adds a header of 6 bytes. The messages have 270 bytes. Which part of the bandwidth goes into headers?",
+   "options": [
+    "5 %",
+    "20 %",
+    "10 %",
+    "15 %"
+   ],
+   "answer": 2,
+   "solution": [
+    "30 bytes of headers in 300 bytes: 10 %."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 15,
+   "s": "cn",
+   "t": "wireless-mobile",
+   "q": "Match the wireless LAN standards with their maximum speeds.<table><tr><td>a. 802.11ac</td><td>i. 7 Gbps</td></tr><tr><td>b. 802.11a/g</td><td>ii. 11 Mbps</td></tr><tr><td>c. 802.11ad</td><td>iii. 54 Mbps</td></tr><tr><td>d. 802.11b</td><td>iv. 3.5 Gbps</td></tr></table>",
+   "options": [
+    "a-iv, b-iii, c-i, d-ii",
+    "a-iv, b-iii, c-ii, d-i",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iii, b-ii, c-i, d-iv"
+   ],
+   "answer": 0,
+   "solution": [
+    "802.11ad works at 60 GHz. The order in time: b (11 Mbps), a/g (54 Mbps), ac, ad."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 16,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which statement is true?",
+   "options": [
+    "Parity and CRC are error-correcting codes",
+    "Parity and LDPC are error-correcting codes",
+    "Reed–Solomon and LDPC are error-correcting codes",
+    "CRC and LDPC are error-correcting codes"
+   ],
+   "answer": 2,
+   "solution": [
+    "Parity and CRC only detect errors. Reed–Solomon (CDs, QR codes) and LDPC (Wi-Fi, 5G) correct them."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 17,
+   "s": "ds",
+   "t": "expression-trees",
+   "q": "What is A * B + C * D in reverse Polish notation?",
+   "options": [
+    "AB*CD*+",
+    "A*BCD*+",
+    "AB*CD+*",
+    "A*B*CD+"
+   ],
+   "answer": 0,
+   "solution": [
+    "AB* and CD* first, then the +."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 18,
+   "s": "coa",
+   "t": "memory-io-interrupts-dma",
+   "q": "What is typical for a vectored interrupt?",
+   "options": [
+    "The branch address is a fixed location in memory",
+    "The interrupting source supplies the branch information",
+    "The branch address comes from a register of the processor",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "The device sends an interrupt vector, which leads to the address of its service routine. With a non-vectored interrupt the address is fixed."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 19,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "A fixed number of instructions is to be run. Which processor architecture is the fastest?",
+   "options": [
+    "ANSA (Advanced Network Systems Architecture)",
+    "Superscalar",
+    "ISA (Instruction Set Architecture)",
+    "All of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "It starts several instructions per clock cycle. ISA only means the instruction set as such."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 20,
+   "s": "coa",
+   "t": "pipelining-performance",
+   "q": "With what can an instruction pipeline be implemented?",
+   "options": [
+    "LIFO buffer",
+    "FIFO buffer",
+    "Stack",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Instructions are fetched into a queue and leave it in the same order."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 21,
+   "s": "coa",
+   "t": "instructions-addressing-control",
+   "q": "What is an operation on data stored in registers called?",
+   "options": [
+    "Macro-operation",
+    "Micro-operation",
+    "Bit operation",
+    "Byte operation"
+   ],
+   "answer": 1,
+   "solution": [
+    "Examples: shift, count, clear, load. One instruction consists of several of them."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 22,
+   "s": "cn",
+   "t": "framing-error-detection",
+   "q": "Which method detects double errors?",
+   "options": [
+    "Odd parity",
+    "Even parity",
+    "CRC",
+    "XOR checksum"
+   ],
+   "answer": 2,
+   "solution": [
+    "Two flipped bits keep every parity the same, and two errors in the same column also escape an XOR checksum. A good CRC polynomial catches all double errors."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 25,
+   "s": "algo",
+   "t": "simple-sorts",
+   "q": "Radix sort puts 6 numbers of 3 decimal digits in order. Each digit of each number is compared with the 10 possible values. At most how many comparisons are needed?",
+   "options": [
+    "120",
+    "180",
+    "210",
+    "360"
+   ],
+   "answer": 1,
+   "solution": [
+    "6 numbers · 3 digits · 10 values = 180."
+   ],
+   "check": "solved here; how to count the comparisons is not said in the paper and was added; agrees with the key"
+  },
+  {
+   "no": 26,
+   "s": "ds",
+   "t": "bst-operations",
+   "q": "A binary search tree has the root 15 with the children 6 and 18; 6 has 3 and 7; 18 has 17 and 20; 3 has 2 and 4; 7 has the right child 13; 13 has the left child 9. What is the inorder predecessor of 15?",
+   "options": [
+    "18",
+    "7",
+    "9",
+    "13"
+   ],
+   "answer": 3,
+   "solution": [
+    "It is the largest key of the left subtree: from 6 always to the right, 7 and 13."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 27,
+   "s": "prog",
+   "t": "c-programming",
+   "q": "p points to an array of integers of 2 bytes each and has the value 200. What is p + 3?",
+   "options": [
+    "206",
+    "203",
+    "212",
+    "204"
+   ],
+   "answer": 0,
+   "solution": [
+    "Pointer arithmetic counts elements: 200 + 3 · 2 = 206."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 29,
+   "s": "algo",
+   "t": "heap-sort",
+   "q": "What is the worst-case time of heapsort for n elements?",
+   "options": [
+    "O(n log n)",
+    "O(log n)",
+    "O(n²)",
+    "O(n)"
+   ],
+   "answer": 0,
+   "solution": [
+    "Building the heap takes O(n), then n removals of O(log n)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 31,
+   "s": "dbms",
+   "t": "sql-joins",
+   "q": "To what is SELECT * FROM R, S equivalent?",
+   "options": [
+    "SELECT * FROM R NATURAL JOIN S",
+    "SELECT * FROM R CROSS JOIN S",
+    "SELECT * FROM R OUTER JOIN S",
+    "SELECT * FROM R INNER JOIN S"
+   ],
+   "answer": 1,
+   "solution": [
+    "The comma gives every pair of rows, the Cartesian product."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 32,
+   "s": "dbms",
+   "t": "sql-subqueries",
+   "q": "Which statement deletes the teachers of all departments in the building CSE? (teacher has dept_name; department has dept_name and building.)",
+   "options": [
+    "DELETE FROM teacher WHERE dept_name IN 'CSE';",
+    "DELETE FROM department WHERE building = 'CSE';",
+    "DELETE FROM teacher WHERE dept_name IN (SELECT dept_name FROM department WHERE building = 'CSE');",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "The subquery finds the departments in the building. B would delete the departments."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 33,
+   "s": "dbms",
+   "t": "transactions-acid",
+   "q": "Durability of a transaction means that its changes stay in the database …",
+   "options": [
+    "except after a crash of the operating system",
+    "except after a disk crash",
+    "except after a power failure",
+    "always, whatever fails"
+   ],
+   "answer": 3,
+   "solution": [
+    "Logs, and copies on other disks, make this possible."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 34,
+   "s": "dbms",
+   "t": "normal-forms",
+   "q": "With what is the fifth normal form concerned?",
+   "options": [
+    "Join dependency",
+    "Domain and key",
+    "Multivalued dependency",
+    "Functional dependency"
+   ],
+   "answer": 0,
+   "solution": [
+    "5NF (project-join normal form): every join dependency follows from the candidate keys. Multivalued dependencies belong to 4NF."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 35,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Which statements are true?<br>(i) A multiplexer selects one of many inputs and passes it to the output.<br>(ii) A 1-to-16 demultiplexer needs four select lines.<br>(iii) An octal-to-binary encoder needs eight OR gates.",
+   "options": [
+    "(i) and (ii)",
+    "(ii) and (iii)",
+    "Only (i)",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "(iii): it needs three OR gates, one per output bit."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 36,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Which delay does an 8-bit serial shift register with a 400 MHz clock give?",
+   "options": [
+    "20 ns",
+    "2.5 μs",
+    "20 μs",
+    "2.5 ns"
+   ],
+   "answer": 0,
+   "solution": [
+    "One period is 2.5 ns, and a bit needs 8 of them: 20 ns."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 37,
+   "s": "dl",
+   "t": "circuits",
+   "q": "How many inputs and outputs does a full adder have?",
+   "options": [
+    "2 inputs, 2 outputs",
+    "2 inputs, 3 outputs",
+    "3 inputs, 2 outputs",
+    "3 inputs, 1 output"
+   ],
+   "answer": 2,
+   "solution": [
+    "A, B and carry in; sum and carry out."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 38,
+   "s": "dl",
+   "t": "circuits",
+   "q": "A goes to both inputs of one NAND gate, B to both inputs of another. Their outputs go into a third NAND gate. What does the circuit compute?",
+   "options": [
+    "XOR",
+    "NAND",
+    "AND",
+    "OR"
+   ],
+   "answer": 3,
+   "solution": [
+    "The first two give A′ and B′. (A′B′)′ = A + B."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 39,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Which gate gives LOW when both inputs are HIGH or both are LOW?",
+   "options": [
+    "AND",
+    "NAND",
+    "XNOR",
+    "XOR"
+   ],
+   "answer": 3,
+   "solution": [
+    "XOR is 1 only for different inputs. XNOR is the opposite."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 40,
+   "s": "dl",
+   "t": "circuits",
+   "q": "Both inputs of a NOR gate, or of a NAND gate, are connected together. Which gate is the result?",
+   "options": [
+    "AND",
+    "XOR",
+    "OR",
+    "NOT"
+   ],
+   "answer": 3,
+   "solution": [
+    "(A + A)′ = A′ and (A · A)′ = A′."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 41,
+   "s": "maths",
+   "t": "linear-algebra",
+   "q": "P is this matrix. What is true for its determinant?<pre>3  2  1  4\n4  0  3  1\n6  4  2  8\n2  5  1  3</pre>",
+   "options": [
+    "It is indeterminate",
+    "It is negative",
+    "It is 0",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Row 3 is twice row 1."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 42,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "Which statements are true?<br>(i) The degrees of all vertices add up to 2e.<br>(ii) The eccentricity of a vertex can never equal the radius of a connected graph.<br>(iii) The girth is the number of edges in the shortest cycle.<br>(iv) A graph with equal degrees is a multigraph.",
+   "options": [
+    "(i), (ii) and (iii)",
+    "(ii), (iii) and (iv)",
+    "(i), (iii) and (iv)",
+    "None of these"
+   ],
+   "answer": 3,
+   "solution": [
+    "The radius is the smallest eccentricity, so (ii) is false. Equal degrees make a graph regular, so (iv) is false.",
+    "Only (i) and (iii) hold, which is no option."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 43,
+   "s": "maths",
+   "t": "graph-theory",
+   "q": "A connected planar graph has 5 faces and 9 vertices. How many edges does it have?",
+   "options": [
+    "14",
+    "16",
+    "12",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Euler: v − e + f = 2, so e = 9 + 5 − 2 = 12."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 44,
+   "s": "maths",
+   "t": "probability",
+   "q": "A bag has 6 blue, 5 white and 4 yellow balls. How probable is it that a random ball is not white?",
+   "options": [
+    "2/3",
+    "1/3",
+    "1/5",
+    "None of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "10 of 15 balls: 2/3."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 45,
+   "s": "algo",
+   "t": "loop-analysis",
+   "q": "How long does the usual multiplication of an m × n matrix by an n × p matrix take?",
+   "options": [
+    "O(m · p)",
+    "O(m · n² · p)",
+    "O(m · n · p²)",
+    "O(m · n · p)"
+   ],
+   "answer": 3,
+   "solution": [
+    "The result has m · p entries, each one a sum of n products."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 48,
+   "s": "os",
+   "t": "threads",
+   "q": "Which multithreading model does Linux use?",
+   "options": [
+    "One user thread to one kernel thread",
+    "Many user threads to one kernel thread",
+    "One user thread to many kernel threads",
+    "Many user threads to many kernel threads"
+   ],
+   "answer": 0,
+   "solution": [
+    "Every user thread is a task of its own, made with clone() and scheduled by the kernel."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 49,
+   "s": "os",
+   "t": "hardware-sync-tsl",
+   "q": "What is the priority inheritance protocol for?",
+   "options": [
+    "It prevents priority inversion only if there are at most two priorities",
+    "It gives mutual exclusion between threads",
+    "It prevents priority inversion and makes the allocation of resources fair",
+    "It lets several threads use any resource at once"
+   ],
+   "answer": 2,
+   "solution": [
+    "A low-priority task that holds a lock gets the priority of the task waiting for it, so that tasks of middle priority cannot hold it up."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 50,
+   "s": "os",
+   "t": "segmentation",
+   "q": "Which program assigns the segment numbers to the segments of a program (code, data, …)?",
+   "options": [
+    "Compiler",
+    "Assembler",
+    "Loader",
+    "Linker"
+   ],
+   "answer": 2,
+   "solution": [
+    "The compiler builds the segments; the loader takes them all and gives them numbers (Silberschatz)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 51,
+   "s": "os",
+   "t": "user-mode-kernel-mode",
+   "q": "Which statement about interrupts is FALSE?",
+   "options": [
+    "Hardware or software can trigger interrupts",
+    "Hardware sends a signal to the CPU over the system bus",
+    "Software triggers them with system calls",
+    "A trap is an interrupt generated by hardware"
+   ],
+   "answer": 3,
+   "solution": [
+    "A trap comes from software: an error such as division by zero, or a system call."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 53,
+   "s": "os",
+   "t": "classic-sync-problems",
+   "q": "In the bounded buffer problem the consumer must wait while the buffer is empty. Which primitive fits best?",
+   "options": [
+    "Spinlock",
+    "Mutex lock",
+    "Semaphore",
+    "Monitor"
+   ],
+   "answer": 2,
+   "solution": [
+    "A counting semaphore full, starting at 0, counts the filled slots; wait(full) blocks at 0. A mutex only protects the access."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 54,
+   "s": "os",
+   "t": "user-mode-kernel-mode",
+   "q": "A user process tries to access memory of the operating system or of another user. What happens?",
+   "options": [
+    "A trap to the operating system",
+    "A context switch",
+    "A page fault",
+    "A call of the dispatcher"
+   ],
+   "answer": 0,
+   "solution": [
+    "The hardware compares each address with base and limit and traps; the operating system treats it as a fatal error."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 55,
+   "s": "toc",
+   "t": "dfa-basics",
+   "q": "A DFA over {a, b} has the start state p, the final state q and a dead state d: p –a→ q, p –b→ d, q –b→ q, q –a→ d. Which language does it accept?",
+   "options": [
+    "ab*",
+    "a*b*",
+    "(ab)*",
+    "a*b"
+   ],
+   "answer": 0,
+   "solution": [
+    "One a first, then any number of b's."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 56,
+   "s": "toc",
+   "t": "dfa-design",
+   "q": "An NFA has the states 1 (start), 2 and 3 (final): 1 –a,b→ 1, 1 –b→ 2, 2 –a,b→ 3. How many states does the minimal DFA have?",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": 1,
+   "solution": [
+    "The second last symbol must be b. The DFA has to remember the last two symbols: 2² = 4 states."
+   ],
+   "check": "solved here; the figure is described in words; agrees with the key"
+  },
+  {
+   "no": 57,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "S → aSb | T, T → bT | b. Which language does this grammar generate?",
+   "options": [
+    "{a<sup>m</sup>b<sup>n</sup> : 0 ≤ m &lt; n}",
+    "{a<sup>m</sup>b<sup>n</sup> : 0 &lt; m &lt; n}",
+    "{a<sup>m</sup>b<sup>n</sup> : 0 &lt; n ≤ m}",
+    "{a<sup>n</sup>b<sup>n</sup> : 0 ≤ n}"
+   ],
+   "answer": 0,
+   "solution": [
+    "The same number of a's and b's outside, and at least one more b in the middle."
+   ],
+   "check": "solved here; agrees with the key",
+   "also": [
+    "ISRO CS 2025"
+   ]
+  },
+  {
+   "no": 58,
+   "s": "toc",
+   "t": "decidability",
+   "q": "Which statement is NOT true?",
+   "options": [
+    "The complement of a recursive language is recursive",
+    "The complement of a recursive language is recursively enumerable",
+    "If a language and its complement are recursively enumerable, it is recursive",
+    "The complement of a recursively enumerable language is recursively enumerable"
+   ],
+   "answer": 3,
+   "solution": [
+    "The halting problem is recursively enumerable, its complement is not."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 59,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "Which statement is FALSE?",
+   "options": [
+    "Regular ∩ context-free is context-free",
+    "Regular ∩ context-free is always regular",
+    "The union of two context-free languages is context-free",
+    "The union of two regular languages is regular"
+   ],
+   "answer": 1,
+   "solution": [
+    "Σ* ∩ {a<sup>n</sup>b<sup>n</sup>} = {a<sup>n</sup>b<sup>n</sup>} is not regular."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 60,
+   "s": "toc",
+   "t": "grammars-cfl",
+   "q": "S → aaSb | T, T → Tb | a. Which statement is true for L(G)?",
+   "options": [
+    "aabbaabb is in L(G), aabb is not",
+    "aaaaabbb is in L(G), aaaabb is not",
+    "aaaabb is in L(G), aabbaabb is not",
+    "aaabb is in L(G), aaaaabbb is not"
+   ],
+   "answer": 1,
+   "solution": [
+    "The words are a<sup>2n+1</sup>b<sup>m</sup> with m ≥ n.",
+    "aaaaabbb: n = 2, m = 3, fits. An even number of a's never fits."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 61,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "Which one is NOT a connective of first-order logic?",
+   "options": [
+    "∧",
+    "∨",
+    "&lt;&gt;",
+    "¬"
+   ],
+   "answer": 2,
+   "solution": [
+    "The connectives are ∧, ∨, ¬, ⇒ and ⇔."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 62,
+   "s": "ai",
+   "t": "knowledge-expert-systems",
+   "q": "What does a hybrid Bayesian network contain?",
+   "options": [
+    "Only continuous variables",
+    "Only discrete variables",
+    "Discrete and discontinuous variables",
+    "Continuous and discrete variables"
+   ],
+   "answer": 3,
+   "solution": [
+    "For example the discrete variable \"subsidy\" and the continuous variable \"price\"."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 64,
+   "s": "oop",
+   "t": "java",
+   "q": "What is the standard Java API for monitoring and managing applications?",
+   "options": [
+    "JVM",
+    "JVN",
+    "JMX",
+    "JMY"
+   ],
+   "answer": 2,
+   "solution": [
+    "Java Management Extensions; resources are represented by MBeans."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 65,
+   "s": "dw",
+   "t": "data-mining",
+   "q": "Which clustering technique does k-means use?",
+   "options": [
+    "Hierarchical",
+    "Partitional",
+    "Divisive",
+    "Agglomerative"
+   ],
+   "answer": 1,
+   "solution": [
+    "It divides the points into k groups at once. Agglomerative and divisive methods build a hierarchy."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 66,
+   "s": "dbms",
+   "t": "nosql-distributed",
+   "q": "What kind of data store is Cassandra?",
+   "options": [
+    "Distributed",
+    "Centralized",
+    "Parallel",
+    "Dumb"
+   ],
+   "answer": 0,
+   "solution": [
+    "The rows are spread over the nodes of a ring and replicated; there is no master."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 67,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "What is a cloud called that only one organization uses, on its own premises?",
+   "options": [
+    "Public cloud",
+    "Private cloud",
+    "Common cloud",
+    "Hybrid cloud"
+   ],
+   "answer": 1,
+   "solution": [
+    "A hybrid cloud joins a private and a public one."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 68,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "A company rents extra capacity for a short time to handle peaks in the load. What is this called?",
+   "options": [
+    "Cloud sharing",
+    "Cloud computing",
+    "Cloud bursting",
+    "Cloud loading"
+   ],
+   "answer": 2,
+   "solution": [
+    "The normal load stays in the private cloud, the peak \"bursts\" into a public one."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 69,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "(i) Virtualization lets several operating systems run on the same hardware at the same time.<br>(ii) With dual boot several operating systems can run at the same time.<br>Which is true?",
+   "options": [
+    "Only (i)",
+    "Only (ii)",
+    "Both",
+    "Neither"
+   ],
+   "answer": 0,
+   "solution": [
+    "With dual boot, one of them is chosen at the start."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 70,
+   "s": "cloud",
+   "t": "cloud-virtualization",
+   "q": "In which kind of virtualization is the guest operating system modified?",
+   "options": [
+    "Full virtualization",
+    "Paravirtualization",
+    "Both",
+    "Neither"
+   ],
+   "answer": 1,
+   "solution": [
+    "It calls the hypervisor directly (hypercalls). With full virtualization the guest does not notice anything."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 71,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "What causes the damage of the Ping of Death?",
+   "options": [
+    "Buffer overflow",
+    "Division by zero",
+    "Missing input sanitization",
+    "Privilege escalation"
+   ],
+   "answer": 0,
+   "solution": [
+    "The fragments add up to more than 65,535 bytes, which overflowed the buffer of old systems."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 72,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "Match the terms.<table><tr><td>a. Encryption</td><td>i. Changing the NIC identifier of a host</td></tr><tr><td>b. MAC cloning</td><td>ii. Finding out the name and version of the operating system</td></tr><tr><td>c. ARP spoofing</td><td>iii. Protecting confidentiality</td></tr><tr><td>d. Fingerprinting</td><td>iv. Poisoning the mapping from IP to MAC addresses</td></tr></table>",
+   "options": [
+    "a-iii, b-i, c-iv, d-ii",
+    "a-i, b-iii, c-iv, d-ii",
+    "a-iii, b-iv, c-i, d-ii",
+    "a-iii, b-ii, c-iv, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "ARP spoofing sends false answers, so that traffic goes to the attacker."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 73,
+   "s": "sec",
+   "t": "firewalls-access-control",
+   "q": "Match the terms.<table><tr><td>a. Ingress filtering</td><td>i. Prevention of data leaks</td></tr><tr><td>b. Egress filtering</td><td>ii. Hiding the identity of systems</td></tr><tr><td>c. NAT</td><td>iii. Keeping track of TCP/IP connections</td></tr><tr><td>d. Stateful firewall</td><td>iv. Keeping out malicious traffic</td></tr></table>",
+   "options": [
+    "a-iv, b-i, c-ii, d-iii",
+    "a-i, b-iii, c-iv, d-ii",
+    "a-iv, b-iii, c-i, d-ii",
+    "a-iii, b-ii, c-iv, d-i"
+   ],
+   "answer": 0,
+   "solution": [
+    "Ingress: traffic coming in. Egress: traffic going out."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 74,
+   "s": "cn",
+   "t": "network-security",
+   "q": "For what is asymmetric encryption NOT suitable?",
+   "options": [
+    "Confidentiality",
+    "Authentication",
+    "Key exchange",
+    "Preventing denial of service"
+   ],
+   "answer": 3,
+   "solution": [
+    "It costs much computing time, which even helps an attacker who wants to overload a server."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 75,
+   "s": "sec",
+   "t": "attacks-malware",
+   "q": "From what does a CAPTCHA protect?",
+   "options": [
+    "Zero-day attacks",
+    "Buffer overflow",
+    "Automated attacks by scripts",
+    "Man-in-the-middle attacks"
+   ],
+   "answer": 2,
+   "solution": [
+    "It tells people from programs."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 76,
+   "s": "se",
+   "t": "testing",
+   "q": "What does MCDC mean in software testing?",
+   "options": [
+    "Multiple Conditions Decision Coverage",
+    "Multiple Coverage Decision Conditions",
+    "Modified Condition Decision Coverage",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Each condition must be shown to change the result of the decision on its own. It is required for critical avionics software (DO-178C, level A)."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 77,
+   "s": "se",
+   "t": "testing",
+   "q": "On what does regression testing focus?",
+   "options": [
+    "Module structure",
+    "Module interfaces",
+    "Software changes",
+    "None of these"
+   ],
+   "answer": 2,
+   "solution": [
+    "Old tests are run again to see whether a change broke something."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 78,
+   "s": "se",
+   "t": "requirements-design",
+   "q": "A HIPO chart (hierarchy, input, process, output) is most closely the same as which one?",
+   "options": [
+    "UML diagram",
+    "Structure chart",
+    "Data flow diagram",
+    "None of these"
+   ],
+   "answer": 1,
+   "solution": [
+    "Its hierarchy chart shows the modules as a tree, like a structure chart."
+   ],
+   "check": "solved here; agrees with the key"
+  },
+  {
+   "no": 80,
+   "s": "dbms",
+   "t": "er-model",
+   "q": "Which view of a system does the entity–relationship model show?",
+   "options": [
+    "Static view",
+    "Functional view",
+    "Dynamic view",
+    "All of these"
+   ],
+   "answer": 0,
+   "solution": [
+    "It shows the data and their relationships, not what happens to them over time."
+   ],
+   "check": "solved here; agrees with the key"
+  }
+ ]
+}
