@@ -633,5 +633,155 @@
 ],
 "verified": "simulated by script; agrees with the key",
 "src": "paper:isro-2025 Q70"
+},
+{
+"id": "net-2023-06-p2-25",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "os",
+"topic": "page-replacement",
+"marks": 2,
+"neg": 0,
+"q": "S1: LRU suffers from Belady's anomaly.<br>S2: Shortest remaining time first can cause starvation.<br>S3: All threads of a process share the stack.<br>Which statements are true?",
+"type": "MCQ",
+"options": [
+"S1, S2 and S3",
+"Only S2",
+"Only S3",
+"None"
+],
+"answer": 1,
+"solution": [
+"LRU is a stack algorithm. Each thread has its own stack; code, data and heap are shared."
+],
+"verified": "solved here",
+"src": "paper:net-2023-06-p2 Q25"
+},
+{
+"id": "net-2023-06-p2-92",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "os",
+"topic": "page-replacement",
+"marks": 2,
+"neg": 0,
+"q": "T has 17 rows and 1024 columns of 32-bit numbers; the memory is word-addressable. The main memory holds 16 pages of 1024 words, with LRU replacement. temp is in a register.<pre>for j = 0 … 1023:\n    temp = 0\n    for i = 0 … 16: temp = temp + T[i][j]\n    print(temp / 17.0)</pre>T is stored row by row (row-major). What is the hit ratio of the main memory?",
+"type": "MCQ",
+"options": [
+"0",
+"1/17",
+"16/17",
+"1"
+],
+"answer": 0,
+"solution": [
+"Every row fills one page. 17 pages are used in turn, but only 16 fit: LRU always throws out the page needed next."
+],
+"verified": "simulated by script; the options 1, 2, 3 of the paper are no possible ratios and were replaced",
+"src": "paper:net-2023-06-p2 Q92"
+},
+{
+"id": "net-2023-06-p2-93",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "os",
+"topic": "page-replacement",
+"marks": 2,
+"neg": 0,
+"q": "T has 17 rows and 1024 columns of 32-bit numbers; the memory is word-addressable. The main memory holds 16 pages of 1024 words, with LRU replacement. temp is in a register.<pre>for j = 0 … 1023:\n    temp = 0\n    for i = 0 … 16: temp = temp + T[i][j]\n    print(temp / 17.0)</pre>T is stored column by column (column-major). What is the hit ratio of the main memory?",
+"type": "MCQ",
+"options": [
+"80 %",
+"95.6 %",
+"97.8 %",
+"99.9 %"
+],
+"answer": 3,
+"solution": [
+"17 page faults in 17,408 accesses: 99.9 %."
+],
+"verified": "simulated by script",
+"src": "paper:net-2023-06-p2 Q93"
+},
+{
+"id": "net-2023-06-p2-94",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "os",
+"topic": "page-replacement",
+"marks": 2,
+"neg": 0,
+"q": "T has 17 rows and 1024 columns of 32-bit numbers; the memory is word-addressable. The main memory holds 16 pages of 1024 words, with LRU replacement. temp is in a register.<pre>for j = 0 … 1023:\n    temp = 0\n    for i = 0 … 16: temp = temp + T[i][j]\n    print(temp / 17.0)</pre>T is stored column by column (column-major). How many page faults happen?",
+"type": "MCQ",
+"options": [
+"14",
+"15",
+"16",
+"17"
+],
+"answer": 3,
+"solution": [
+"The accesses go through the memory in order: 17 · 1024 words are 17 pages."
+],
+"verified": "simulated by script",
+"src": "paper:net-2023-06-p2 Q94"
+},
+{
+"id": "net-2023-06-p2-95",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "os",
+"topic": "page-replacement",
+"marks": 2,
+"neg": 0,
+"q": "T has 17 rows and 1024 columns of 32-bit numbers; the memory is word-addressable. The main memory holds 16 pages of 1024 words, with LRU replacement. temp is in a register.<pre>for j = 0 … 1023:\n    temp = 0\n    for i = 0 … 16: temp = temp + T[i][j]\n    print(temp / 17.0)</pre>T is stored row by row (row-major). How many page faults happen?",
+"type": "MCQ",
+"options": [
+"16,402",
+"17,408",
+"18,208",
+"18,608"
+],
+"answer": 1,
+"solution": [
+"Each of the 17 · 1024 = 17,408 accesses misses."
+],
+"verified": "simulated by script",
+"src": "paper:net-2023-06-p2 Q95"
+},
+{
+"id": "net-2023-06-p2-96",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "os",
+"topic": "page-replacement",
+"marks": 2,
+"neg": 0,
+"q": "T has 17 rows and 1024 columns of 32-bit numbers; the memory is word-addressable. The main memory holds 16 pages of 1024 words, with LRU replacement. temp is in a register.<pre>for j = 0 … 1023:\n    temp = 0\n    for i = 0 … 16: temp = temp + T[i][j]\n    print(temp / 17.0)</pre>What is the ratio of the page faults, row-major to column-major?",
+"type": "MCQ",
+"options": [
+"1024 : 1",
+"1301 : 1",
+"1240 : 1",
+"9107 : 8"
+],
+"answer": 0,
+"solution": [
+"17,408 : 17 = 1024 : 1."
+],
+"verified": "simulated by script",
+"src": "paper:net-2023-06-p2 Q96"
 }
 ]

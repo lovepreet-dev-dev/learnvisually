@@ -2967,5 +2967,130 @@
 ],
 "verified": "solved here; agrees with the key",
 "src": "paper:isro-2023 Q27"
+},
+{
+"id": "net-2023-06-p2-9",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does this program print?<pre>int a, b, c;\na = 0x10;\nb = 010;\nc = a + b;\nprintf(\"%d\", c);</pre>",
+"type": "MCQ",
+"options": [
+"20",
+"24",
+"Garbage",
+"Error"
+],
+"answer": 1,
+"solution": [
+"0x10 is hexadecimal: 16. 010 is octal: 8."
+],
+"verified": "solved here",
+"src": "paper:net-2023-06-p2 Q9"
+},
+{
+"id": "net-2023-06-p2-10",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What does this program print?<pre>struct s1 { char *z; int i; struct s1 *p; };\nstatic struct s1 a[] = { {\"Nagpur\", 1, a + 1},\n                         {\"Raipur\", 2, a + 2},\n                         {\"Kanpur\", 3, a} };\nstruct s1 *ptr = a;\nprintf(\"%s %s %s\\n\", a[0].z, ptr-&gt;z, a[2].p-&gt;z);</pre>",
+"type": "MCQ",
+"options": [
+"Nagpur Raipur Kanpur",
+"Nagpur Nagpur Nagpur",
+"Kanpur Kanpur Kanpur",
+"Error"
+],
+"answer": 1,
+"solution": [
+"ptr points to a[0]. a[2].p is a, so it points to a[0] as well."
+],
+"verified": "solved here; misprints in the code corrected",
+"src": "paper:net-2023-06-p2 Q10"
+},
+{
+"id": "net-2023-06-p2-14",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "p = (int **) malloc(MAXROW * sizeof(int *)); How is this memory released?",
+"type": "MCQ",
+"options": [
+"memfree(int p);",
+"dealloc(p);",
+"malloc(p, 0);",
+"free(p);"
+],
+"answer": 3,
+"solution": [
+"free() takes the pointer that malloc() returned."
+],
+"verified": "solved here",
+"src": "paper:net-2023-06-p2 Q14"
+},
+{
+"id": "net-2023-06-p2-73",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "What happens with this program?<pre>static float a[] = {13.24, 1.5, 4.5, 5.4, 3.5};\nfloat *j, *k;\nj = a;\nk = a + 4;\nj = j * 2;\nk = k / 2;\nprintf(\"%f %f\", *j, *k);</pre>",
+"type": "MCQ",
+"options": [
+"It prints 13.25 4.5",
+"It prints 1.5 3.5",
+"It prints all five numbers",
+"Compile error: illegal use of pointers"
+],
+"answer": 3,
+"solution": [
+"Pointers cannot be multiplied or divided; only adding integers and subtracting are allowed."
+],
+"verified": "solved here",
+"src": "paper:net-2023-06-p2 Q73"
+},
+{
+"id": "net-2023-06-p2-99",
+"group": "net",
+"exam": "UGC NET",
+"label": "UGC NET CS June 2023 Paper II",
+"year": 2023,
+"subject": "prog",
+"topic": "c-programming",
+"marks": 2,
+"neg": 0,
+"q": "typedef int (*(*arrfptr[3])())[10]; arrfptr x; What is x?",
+"type": "MCQ",
+"options": [
+"A pointer",
+"An array of three pointers to int",
+"An array of three function pointers",
+"An error"
+],
+"answer": 2,
+"solution": [
+"From the inside: an array of 3 pointers to functions, each returning a pointer to an array of 10 ints."
+],
+"verified": "solved here; the missing int was added",
+"src": "paper:net-2023-06-p2 Q99"
 }
 ]
