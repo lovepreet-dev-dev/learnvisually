@@ -224,12 +224,49 @@
     list.push(att);
     put("attempts", list);
     var qs = get("questions", {});
+    countAttempt(qs, att);
+    put("questions", qs);
+    changed();
+  }
+  function countAttempt(qs, att) {
     att.items.forEach(function (it) {
       var r = qs[it.id] || (qs[it.id] = { right: 0, wrong: 0, skip: 0, s: it.s, t: it.t });
       r[it.state]++; r.last = it.state; r.at = att.finished; r.s = it.s; r.t = it.t;
     });
-    put("questions", qs);
   }
+  /* per-question results recomputed from the attempts (oldest first); entries of `keep` that no attempt covers stay */
+  function questionsFrom(attempts, keep) {
+    var qs = {};
+    attempts.slice().sort(byFinished).forEach(function (a) { countAttempt(qs, a); });
+    Object.keys(keep || {}).forEach(function (id) { if (!qs[id]) qs[id] = keep[id]; });
+    return qs;
+  }
+  function byFinished(a, b) { return a.finished < b.finished ? -1 : a.finished > b.finished ? 1 : 0; }
+  /* cloud.js sets api.onChange to sync soon after a change; without it nothing happens */
+  function changed() { if (api.onChange) api.onChange(); }
+
+  /* ---------- account sync: what to send, fetch and remove (pure; practice/assets/cloud.js does the requests) ----------
+     base = what this browser and the account agreed on after the last sync: { user, attempts: [ids], bookmarks: [ids] }.
+     In base but gone from the account → removed on another device → remove here. Not in base → new here → send.
+     Attempts missing here are always fetched again (only "Clear all" deletes them), so a damaged browser copy cannot
+     wipe the account; bookmarks missing here were un-starred here, unless the list itself is unreadable (null).
+     A base of another user means someone else used this browser: their synced items are removed here, never sent. */
+  function syncPlan(attempts, marks, base, user, remoteIds, remoteMarks) {
+    function set(list) { var o = {}; (list || []).forEach(function (x) { o[x] = 1; }); return o; }
+    var own = base && base.user === user, readable = !!marks;
+    var bA = set(base && base.attempts), bB = set(base && base.bookmarks), rA = set(remoteIds), rB = set(remoteMarks.map(idOf));
+    var lA = set(attempts.map(idOf)), lB = set((marks || []).map(idOf));
+    return {
+      push: attempts.filter(function (a) { return !rA[a.id] && !bA[a.id]; }),
+      pull: remoteIds.filter(function (id) { return !lA[id]; }),
+      drop: attempts.map(idOf).filter(function (id) { return bA[id] && !rA[id]; }),
+      markAdd: (marks || []).filter(function (b) { return !rB[b.id] && !bB[b.id]; }),
+      markDel: own && readable ? remoteMarks.map(idOf).filter(function (id) { return bB[id] && !lB[id]; }) : [],
+      markPull: remoteMarks.filter(function (b) { return !lB[b.id] && !(own && readable && bB[b.id]); }),
+      markDrop: (marks || []).map(idOf).filter(function (id) { return bB[id] && !rB[id]; })
+    };
+  }
+  function idOf(x) { return x.id; }
   function wrongIds() {
     var qs = get("questions", {});
     return Object.keys(qs).filter(function (id) { return qs[id].last === "wrong"; })
@@ -241,6 +278,7 @@
     b.forEach(function (x, k) { if (x.id === q.id) i = k; });
     if (i >= 0) b.splice(i, 1); else b.push({ id: q.id, s: q.subject, t: q.topic });
     put("bookmarks", b);
+    changed();
     return i < 0;
   }
   function isBookmarked(id) { return bookmarks().some(function (x) { return x.id === id; }); }
@@ -267,7 +305,12 @@
     put("bookmarks", b);
     return have.length;
   }
-  function clearAll() { ["attempts", "questions", "bookmarks", "inprogress"].forEach(function (k) { try { store().removeItem(P + k); } catch (e) { /* ignore */ } }); }
+  function remove(k) { try { store().removeItem(P + k); } catch (e) { /* ignore */ } }
+  function clearAll() {
+    ["attempts", "questions", "bookmarks", "inprogress"].forEach(remove);
+    var base = get("sync", null);
+    if (base) put("sync", { user: base.user, clear: true, attempts: [], bookmarks: [] }); // cloud.js empties the account next
+  }
 
   /* ---------- calculator: safe arithmetic evaluator (no eval) ---------- */
   function calc(expr) {
@@ -309,12 +352,26 @@
     return out;
   }
 
-  return {
+  var api = {
     rng: rng, hashStr: hashStr, shuffle: shuffle,
     isAnswered: isAnswered, isCorrect: isCorrect, marksOf: marksOf, penaltyOf: penaltyOf, score: score,
     topicSets: topicSets, splitMarks: splitMarks, generateMocks: generateMocks, mocksFromFile: mocksFromFile, MOCK_SUBJECTS: MOCK_SUBJECTS,
-    get: get, put: put, saveAttempt: saveAttempt, wrongIds: wrongIds, bookmarks: bookmarks,
+    get: get, put: put, remove: remove, questionsFrom: questionsFrom, syncPlan: syncPlan, byFinished: byFinished, saveAttempt: saveAttempt, wrongIds: wrongIds, bookmarks: bookmarks,
     toggleBookmark: toggleBookmark, isBookmarked: isBookmarked, exportAll: exportAll, importAll: importAll,
     clearAll: clearAll, calc: calc
   };
+  return api;
 });
+
+/* Account sync (cloud.js) is loaded only where it can be needed: on the three pages with the sign-in panel, and on every
+   practice page while signed in. Visitors who never sign in make no request to it from the question pages. */
+(function () {
+  if (typeof document === "undefined" || !document.currentScript) return;
+  var src = document.currentScript.src.replace("practice-core.js", "cloud.js");
+  function load() {
+    var signedIn = !!window.LVPCore.get("auth", null), page = document.body.getAttribute("data-lvp-page");
+    if (!signedIn && ["hub", "stats", "history"].indexOf(page) < 0) return;
+    var s = document.createElement("script"); s.src = src; document.head.appendChild(s);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
+})();

@@ -226,7 +226,7 @@
     var clr = document.createElement("button");
     clr.className = "button lvp-ghost lvp-danger"; clr.type = "button"; clr.textContent = "Clear all progress";
     clr.addEventListener("click", function () {
-      if (confirm("Delete every saved attempt, bookmark and answer from this browser? Export first if you want a copy.")) { C.clearAll(); location.reload(); }
+      if (confirm("Delete every saved attempt, bookmark and answer from this browser" + (C.get("sync", null) ? " and from your account" : "") + "? Export first if you want a copy.")) { C.clearAll(); location.reload(); }
     });
     $("#lvp-io").appendChild(clr);
     var at = C.get("attempts", []).slice().reverse();

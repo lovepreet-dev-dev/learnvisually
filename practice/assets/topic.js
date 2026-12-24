@@ -166,7 +166,7 @@
         "<h2>By subject</h2><div class=\"lvp-scroll\"><table class=\"lvp-table\"><thead><tr><th>Subject</th><th>Solved</th><th>Left</th><th>Topics started</th><th>Accuracy</th></tr></thead><tbody>" +
         rows + "</tbody></table></div>" +
         "<h2>Topics you have not started</h2>" + (rest || "<p>None — every topic has been started.</p>") +
-        '<p class="lvp-muted">Saved only in this browser. <a href="history.html">History, export and import</a>.</p>';
+        '<p class="lvp-muted"><a href="history.html">History, export and import</a>.</p>';
     }).catch(function (e) { host.innerHTML = '<p class="lvp-err">Could not load the topic list (' + esc(e.message) + ").</p>"; });
     function st(v, l) { return '<div class="lvp-stat"><b>' + v + "</b><span>" + l + "</span></div>"; }
   }

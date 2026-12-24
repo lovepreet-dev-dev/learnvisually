@@ -62,7 +62,7 @@ pages for topics/subjects not on the site yet. Existing 98 topic pages stay.
   into sets of 10: Set 1, Set 2 …) · "redo my wrong ones" · bookmarks.
 - Progress: first version keeps history in the browser (localStorage: attempts, right, wrong, unattempted, scores
   over time) with export/import. Real registration (accounts, sync across devices) needs a backend — proposal:
-  Supabase free tier later, only after the user agrees (new service + privacy policy update).
+  Supabase free tier. **Agreed by the user and built 2026-12-24** (Google sign-in; see AGENTS.md "Practice accounts").
 - Hosting: learnvisually.fun is served by **Vercel** (DNS → Vercel, response header `server: Vercel`), deployed from
   the GitHub repo; the `CNAME` file is a GitHub Pages leftover. Vercel can also run serverless functions, so no
   platform move is needed for accounts later.
