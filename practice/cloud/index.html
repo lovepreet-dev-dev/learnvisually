@@ -31,13 +31,14 @@
           var s = localStorage.getItem("mls-theme");
           var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+          if (/"id"|"refs"|true/.test((localStorage.getItem("lv-practice-attempts") || "") + (localStorage.getItem("lv-practice-resume") || "") + (localStorage.getItem("lv-practice-moved-away") || ""))) document.documentElement.classList.add("known");
         } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
       })();
     </script>
-    <link rel="stylesheet" href="../assets/app.css?v=20261226a" />
-    <script defer src="../assets/practice-core.js?v=20261226a"></script>
-    <script defer src="../assets/ui.js?v=20261226a"></script>
-    <script defer src="../assets/pages.js?v=20261226a"></script>
+    <link rel="stylesheet" href="../assets/app.css?v=20261226b" />
+    <script defer src="../assets/practice-core.js?v=20261226b"></script>
+    <script defer src="../assets/ui.js?v=20261226b"></script>
+    <script defer src="../assets/pages.js?v=20261226b"></script>
   </head>
   <body data-lvp-page="subject" data-s="cloud">
     <a class="skip" href="#main">Go to the content</a>
@@ -50,7 +51,7 @@
 <p id="none" class="muted" hidden>No Cloud &amp; Emerging Tech questions for this exam. Choose another exam above.</p></section>
     </div></main>
     <footer class="foot"><div class="wrap">
-<p>GATE and UGC NET questions come from the official papers, reworded. Answers follow the official keys where they exist; none were published for GATE 1991 to 1995, so those are solved here. SBI and IBPS do not publish papers, so bank questions are as candidates recalled them. Every explanation is our own.</p>
+<p>GATE questions come from the official papers. UGC NET and ISRO questions come from the official papers where we have them, otherwise from published collections. SBI and IBPS do not publish papers, so bank questions are as candidates recalled them. All are reworded. Answers follow the official keys where they exist; otherwise they are worked out here. Every explanation is our own.</p>
 <nav aria-label="More"><a href="../index.html">Practice</a> <a href="../mock.html">Mock tests</a> <a href="../stats.html">Progress</a> <a href="https://www.learnvisually.fun/cs/index.html">Computer science lessons</a> <a href="https://www.learnvisually.fun/ml.html">Machine learning lessons</a> <a href="https://www.learnvisually.fun/privacy.html">Privacy</a></nav>
     </div></footer>
   </body>

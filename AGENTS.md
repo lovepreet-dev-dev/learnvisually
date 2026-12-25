@@ -46,10 +46,9 @@ Do not extract new questions, do not redesign content pages, improve explanation
 2. Still to try with a real account: the same progress on a second device, sign-out, and the automatic sync of version site-v3 (tested only in `cloud_test.mjs`).
    Google's page names the app "aezonbcneaszikaktbol.supabase.co": the app name / a custom auth domain would look more trustworthy.
 3. Browser checks: done, all pass on the present version (`browser_check` 48, `extra_check` 14, core 22, sync 8, topic pages).
-4. **Fix what the pre-launch review found** (finished 2026-12-25 after going live): no blocker, 8 major, 30 minor. Fixed so far: 1, 5, 7, 12, 13, 32 and
-   for practice sets 26 and 29; 24 and 21 no longer apply (buttons removed).
-   Details, evidence and suggested fixes: `../PRACTICE-REVIEW.md` in the private wrapper repo `learn_AND_fun`. Fix first: the question list on phones leaves the exam buttons active underneath;
-   two tabs on one test overwrite each other; what is chosen on the www home (exam, goal, mistakes link) does not reach mock.
+4. **Pre-launch review** (`../PRACTICE-REVIEW.md`, private wrapper repo): 38 findings, all handled on branch `fix/review-findings` except two left on purpose:
+   no. 3 (a test half done in the pre-25-December version is not carried over: a one-time case) and no. 36 (about 40 explanations mention "the notes", "the lab" or
+   "GfG", which students cannot see: do it with the explanation work, in the bank sources). Numbers 19, 20, 21 and 24 went away with the export / delete buttons.
 5. Known small things: the streak in the top bar does not refresh after answering the first question on the home page; `pages/algorithm.html?id=k-means`
    is 391 px wide on a 375 px phone (maybe old); not tested on real phones or Safari.
 6. **Search engines (user's accounts):** add `https://mock.learnvisually.fun` in Google Search Console (the verification tag is already on its home page) and submit
@@ -118,7 +117,9 @@ Do not extract new questions, do not redesign content pages, improve explanation
 - Supabase project **learnvisually** (`aezonbcneaszikaktbol`, Mumbai, Free plan). Every schema change = a new file in `supabase/migrations/`,
   applied with `supabase db push --linked` from a scratch copy of `supabase/` (linking writes tool files). Row Level Security: a user reaches only their own rows.
 - `practice_attempts`: every finished set / test with score, time, and per question the state, marks, seconds and **answer given** (`items[].a`).
-  `practice_bookmarks`. `practice_profile` (2026-12-25): exam, daily goal, unfinished sets. Streak, accuracy, weak topics are computed from attempts, not stored.
+  `practice_bookmarks`. `practice_profile` (2026-12-25): exam, daily goal, unfinished sets. Streak, accuracy, weak topics are computed from attempts, not stored; an answer counts
+  on the day it was given (`items[].d`, `state.days`). Values from the account or from www pass `cleanAttempt` / `cleanResume` before a page draws them. If another person signs in
+  on the same browser, unsent work of the first waits under `aside-<user>`.
 - `assets/cloud.js` (plain fetch, no supabase-js — rule 3) syncs on every practice page while signed in; localStorage stays what the pages read, so practice
   works signed out or offline. Rules: `LVPCore.syncPlan` + `mergeResume` (pure, tested). A new attempt field must be added in `toRow`/`fromRow` and as a column.
 - Dashboard settings it depends on (Authentication → URL Configuration): Google provider on, and a redirect URL for each address the app is served from.

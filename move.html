@@ -15,7 +15,7 @@
         if (window.parent === window) { location.replace(MOCK + "/"); return; }
         window.addEventListener("message", function (e) {
           if (e.origin !== MOCK || e.source !== window.parent || e.data !== "taken") return;
-          C.clearAll();
+          C.clearAll(); C.put("moved-away", true); // the home page here then points to where the progress is
           window.parent.postMessage("cleared", MOCK);
         });
         window.parent.postMessage(C.exportAll(), MOCK); // the browser delivers it only if the parent really is MOCK

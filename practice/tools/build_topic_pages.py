@@ -27,7 +27,7 @@ SITE = "https://www.learnvisually.fun"            # the main site: lessons, priv
 PRACTICE_SITE = "https://mock.learnvisually.fun"  # canonical address of the practice app, no slash at the end
 # the picture shown when a link is forwarded (WhatsApp, Telegram …). These apps remember a picture by its address: give a changed one a new name
 SHARE = f"{PRACTICE_SITE}/assets/share-practice.jpg"
-V = "20261226a"
+V = "20261226b"
 EXTRA_DIR = os.path.join(ROOT, "practice", "extra")
 # exams: id → name shown (same ids and names as LVPCore.EXAMS)
 EXAMS = {"gate": "GATE CSE", "net": "UGC NET", "isro": "ISRO", "bank": "Bank SO IT"}
@@ -118,6 +118,7 @@ def head(title, desc, url, assets, ld=None, scripts=("pages.js",), extra="", rob
           var s = localStorage.getItem("mls-theme");
           var d = s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
           document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+          if (/"id"|"refs"|true/.test((localStorage.getItem("lv-practice-attempts") || "") + (localStorage.getItem("lv-practice-resume") || "") + (localStorage.getItem("lv-practice-moved-away") || ""))) document.documentElement.classList.add("known");
         }} catch (e) {{ document.documentElement.setAttribute("data-theme", "light"); }}
       }})();
     </script>
@@ -142,9 +143,9 @@ def footer(app, note=""):
             f'<a href="{SITE}/ml.html">Machine learning lessons</a> <a href="{SITE}/privacy.html">Privacy</a></nav>\n    </div></footer>\n')
 
 
-SOURCES = ("<p>GATE and UGC NET questions come from the official papers, reworded. Answers follow the official keys where they exist; none were "
-           "published for GATE 1991 to 1995, so those are solved here. SBI and IBPS do not publish papers, so bank questions are as candidates recalled them. "
-           "Every explanation is our own.</p>\n")
+SOURCES = ("<p>GATE questions come from the official papers. UGC NET and ISRO questions come from the official papers where we have them, otherwise from "
+           "published collections. SBI and IBPS do not publish papers, so bank questions are as candidates recalled them. All are reworded. Answers follow the "
+           "official keys where they exist; otherwise they are worked out here. Every explanation is our own.</p>\n")
 
 
 def crumbs_ld(items):
@@ -164,7 +165,7 @@ def marks_text(q):  # same words as LV.marks
     m = q.get("marks")
     if not m:
         return "marks not on record"
-    neg = q["neg"] if "neg" in q else (m / 3 if q["type"] == "MCQ" else 0)
+    neg = q["neg"] if "neg" in q else (m / 3 if q["type"] == "MCQ" and not str(q.get("exam", "")).startswith("UGC NET") else 0)
     word = "⅓" if abs(neg - 1 / 3) < .01 else "⅔" if abs(neg - 2 / 3) < .01 else "¼" if neg == .25 else f"{neg:g}"
     return many(m, "mark") + (f", −{word} if wrong" if q["type"] == "MCQ" and neg else ", no negative marks")
 
@@ -389,7 +390,7 @@ def mock_page(subj):
     bars = "\n".join(f'<div><span>{esc(names[s])}</span><span class="bar" aria-hidden="true"><i style="width:{100 * m / top:.0f}%"></i></span>'
                      f'<span class="v num">{m} marks</span></div>' for s, m in target)
     opts = "".join(f'<option value="{s["id"]}">{esc(s["title"])} ({totals(s["topics"])["gate"]})</option>' for s in subj if totals(s["topics"]).get("gate"))
-    items = "\n".join(f'<li><a href="test.html?mode=mock&amp;m={m["n"]}" data-key="mock:{m["n"]}" aria-label="GATE CSE mock {m["n"]}"><span class="dial num">{m["n"]}</span><small class="num">Not taken</small></a></li>' for m in mocks)
+    items = "\n".join(f'<li><a href="test.html?mode=mock&amp;m={m["n"]}" data-key="mock:{m["n"]}"><span class="dial num"><span class="sr">GATE CSE mock </span>{m["n"]}</span><small class="num">Not taken</small></a></li>' for m in mocks)
     main_html = f"""<header class="page-head"><h1>Mock tests</h1>
 <p class="lede">Each full mock has 65 real GATE questions for 100 marks in 180 minutes. Everyone gets the same 10 papers, and no question comes twice.</p></header>
 <section class="sec" style="margin-top:40px"><h2 class="sr">Full GATE CSE mocks</h2>

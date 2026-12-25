@@ -140,9 +140,22 @@ t("streak: counts back from today, or from yesterday while today is empty", func
   assert.strictEqual(C.streak({}, now), 0); var o = {}; o[day(23)] = 3; assert.strictEqual(C.streak(o, now), 0);
 });
 t("days: skipped questions do not count, an unfinished set's answers do", function () {
-  var at = new Date(2026, 11, 25, 9).toISOString(), k = C.dayKey(at), log = {}; log[k] = 9;
-  assert.strictEqual(C.dayCounts([{ finished: at, right: 3, wrong: 2, skipped: 5 }], {})[k], 5);
-  assert.strictEqual(C.dayCounts([{ finished: at, right: 3, wrong: 2, skipped: 5 }], log)[k], 9);
+  var at = new Date(2026, 11, 25, 9).toISOString(), k = C.dayKey(at), y = "2026-12-24", it = [{ state: "right", d: y }, { state: "skip", d: y }, { state: "wrong" }];
+  assert.strictEqual(C.dayCounts([{ finished: at, right: 3, wrong: 2, skipped: 5 }], [])[k], 5);
+  assert.strictEqual(C.dayCounts([{ finished: at, right: 3, wrong: 2, skipped: 5 }], [{ days: { 0: k, 4: k, 5: y } }])[k], 7);
+  var c = C.dayCounts([{ finished: at, right: 1, wrong: 1, skipped: 1, items: it }], []); assert.strictEqual(c[k], 1); assert.strictEqual(c[y], 1);
+});
+t("numbers: only a whole number counts as an answer; old UGC NET questions have no negative marks", function () {
+  var n = { type: "NAT", nat: [5, 5] };
+  ["5-3", "5.0.7", "5-", "-", ".", "", "1e3"].forEach(function (x) { assert.ok(!C.isAnswered(n, x), x); });
+  ["5", "5.", "-5", ".5", " 5 "].forEach(function (x) { assert.ok(C.isAnswered(n, x), x); });
+  assert.strictEqual(C.penaltyOf({ type: "MCQ", exam: "UGC NET CS", marks: 2 }), 0); assert.ok(C.penaltyOf({ type: "MCQ", exam: "GATE CS", marks: 1 }) > .3);
+});
+t("data from outside: odd values are dropped or turned into numbers", function () {
+  var ok = { id: "a", key: "k", title: "T", finished: "2026-12-25T00:00:00Z", right: "<b>", items: [{ id: "q", s: "os", t: "x", state: "right" }, { id: "q", s: "<img>", t: "x", state: "right" }] };
+  var a = C.cleanAttempt(ok); assert.strictEqual(a.right, 0); assert.strictEqual(a.items.length, 1); assert.strictEqual(C.cleanAttempt({ id: "a", finished: ok.finished }), null);
+  var r = C.cleanResume({ x: { at: ok.finished, url: "?a", title: "T", answers: [1, null], refs: [{ s: "os", t: "x" }, { s: "os", t: "x" }], states: ["<img>", "right"] }, y: { at: ok.finished, url: "https://e.example", answers: [], refs: [] } });
+  assert.deepStrictEqual(r.x.states, [null, "right"]); assert.ok(!r.y);
 });
 
 /* ---- real bank: every record valid; report mock readiness ---- */

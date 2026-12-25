@@ -69,7 +69,7 @@
 
   function start() {
     host = $("#run");
-    U.catalog().then(function () {
+    U.moved.then(U.catalog).then(function () { // progress coming over from the main site has to be here first
       if (P.get("mode") === "review") return review(P.get("id"));
       return job().then(function (cfg) {
         cfg.saveKey = cfg.saveKey || cfg.key; cfg.url = "?" + P;
@@ -100,12 +100,24 @@
       items: r.items.map(function (it, i) {
         var x = { id: it.id, s: qs[i].subject, t: qs[i].topic, state: it.state, got: it.got, time: Math.round(st.times[i]) };
         if (st.answers[i] != null) x.a = st.answers[i];
+        if (st.days && st.days[i] && st.days[i] !== C.dayKey(Date.now())) x.d = st.days[i]; // answered on an earlier day
         return x;
       }) };
     Object.keys(extra || {}).forEach(function (k) { a[k] = extra[k]; });
-    C.endResume(cfg.key);
-    C.saveAttempt(a);
+    var stored = C.saveAttempt(a);
+    if (stored) C.endResume(cfg.key); // storage full: the unfinished set stays, so nothing is lost
+    a.unsaved = !stored;
     return a;
+  }
+
+  /* the same set open in two tabs: the one used last wins, the other one stops before it can overwrite newer answers */
+  function onlyHere(cfg, st, stop) {
+    st.run = newId();
+    window.addEventListener("storage", function (e) {
+      if (e.key !== "lv-practice-resume") return;
+      var m = C.resumeAll()[cfg.key];
+      if (m && (m.done || (m.run && m.run !== st.run)) && stop()) message("This is open in another tab", "Continue there, or press Try again to go on here with the newest answers.");
+    });
   }
 
   /* =============== practice: all questions on one page, or one by one ===============
@@ -131,6 +143,7 @@
     document.addEventListener("visibilitychange", function () { if (document.hidden) { track(); keep(); } else last = Date.now(); });
     window.addEventListener("pagehide", keep);
     document.addEventListener("keydown", keys);
+    onlyHere(cfg, st, function () { if (over) return false; over = true; if (watcher) watcher.disconnect(); document.removeEventListener("keydown", keys); return true; });
 
     function open() { return qs.map(function (q, i) { return i; }).filter(function (i) { return st.answers[i] == null && !st.states[i]; }); }
     function track() { if (!over && !st.states[at]) st.times[at] += Math.min((Date.now() - last) / 1000, 600); last = Date.now(); }
@@ -160,7 +173,7 @@
     function mark(i) { // check one question now
       track();
       var s = st.states[i] = C.isCorrect(qs[i], st.answers[i]) ? "right" : "wrong";
-      C.logAnswer(1);
+      (st.days = st.days || {})[i] = C.dayKey(Date.now());
       run = s === "right" ? run + 1 : 0;
       keep(); progress(); buzz(s === "right" ? 12 : [18, 50, 18]);
     }
@@ -232,8 +245,6 @@
       track(); over = true;
       if (watcher) watcher.disconnect();
       document.removeEventListener("keydown", keys);
-      var unseen = st.answers.filter(function (a, i) { return a != null && !st.states[i]; }).length;
-      if (unseen) C.logAnswer(unseen); // checked ones were counted when they were checked
       var prev = U.bests()[cfg.saveKey], r = C.score(qs, st.answers), a = save(cfg, qs, st, r);
       if (view === "one") return setResult(cfg, qs, a, prev, before);
       st.states = r.items.map(function (x) { return x.state; });
@@ -274,7 +285,7 @@
       '<div class="row">' + (missed ? '<button type="button" class="btn btn-ink btn-big" id="fix">Fix ' + (missed === 1 ? "this one" : "these " + missed) + " now</button>" : "") +
       (cfg.next ? '<a class="btn btn-big ' + (missed ? "btn-quiet" : "btn-ink") + '" href="' + cfg.next.url + '">Next: ' + esc(cfg.next.name) + "</a>" : "") +
       '<a class="btn btn-big btn-quiet" href="' + cfg.back + '">' + (cfg.back === HOME ? "Back to practice" : "All sets") + "</a></div>" +
-      (C.get("auth", null) ? "" : '<p class="tip">This score is saved only in this browser. <a href="' + U.BASE + 'stats.html#account">Sign in with Google</a> to keep it and your streak on every device.</p>');
+      (a.unsaved ? '<p class="tip">This score could not be saved, because this browser has no space left for the site. Free some space and open the set again: your answers are still there.</p>' : C.get("auth", null) ? "" : '<p class="tip">This score is saved only in this browser. <a href="' + U.BASE + 'stats.html#account">Sign in with Google</a> to keep it and your streak on every device.</p>');
   }
 
   /* every question with the given answer, the right one and the explanation; filter by result */
@@ -302,7 +313,7 @@
     var gate = qs.every(function (q) { return q.neg == null; });
     host.innerHTML = '<div class="intro"><h1>' + esc(cfg.title) + '</h1><dl class="facts num"><div><dt>questions</dt><dd>' + qs.length + "</dd></div><div><dt>marks</dt><dd>" + marks + "</dd></div><div><dt>minutes</dt><dd>" + cfg.minutes + "</dd></div></dl>" +
       '<h2>How it is marked</h2><ul class="rules">' +
-      (types.MCQ ? "<li><b>" + U.many(types.MCQ, "question") + " with one right option.</b> " + (!neg ? "No negative marks." : gate ? "A wrong answer loses ⅓ of its marks." : "A wrong answer loses " + (qs[0].neg === .25 ? "¼" : "⅓") + " mark.") + "</li>" : "") +
+      (types.MCQ ? "<li><b>" + U.many(types.MCQ, "question") + " with one right option.</b> " + (!neg ? "No negative marks." : gate ? "A wrong answer loses ⅓ of its marks." + (qs.some(function (q) { return q.type === "MCQ" && !C.penaltyOf(q); }) ? " The UGC NET ones have no negative marks." : "") : "A wrong answer loses " + (qs[0].neg === .25 ? "¼" : "⅓") + " mark.") + "</li>" : "") +
       (types.MSQ ? "<li><b>" + U.many(types.MSQ, "question") + " with one or more right options.</b> Full marks only for exactly the right options. No negative marks.</li>" : "") +
       (types.NAT ? "<li><b>" + U.many(types.NAT, "question") + " where you type a number.</b> No negative marks.</li>" : "") +
       "<li>The clock runs until you submit. If you leave, it stops and you can continue later.</li><li>Answers and explanations come after you submit.</li></ul>" +
@@ -320,7 +331,8 @@
       '<div class="exam-grid"><section id="q"></section><aside class="palette" id="palette" aria-label="All questions"><h2>All questions</h2><div class="pal" id="pal"></div><ul class="key" id="key"></ul><button type="button" class="btn btn-ink palbtn" id="palclose" style="margin-top:24px;width:100%">Back to the question</button></aside></div>' +
       '<div class="dock exam-dock"><div class="wrap"><div class="row"><button type="button" class="btn btn-quiet" id="prev" aria-label="Previous question"><span class="lg">Previous</span><span class="sm">Back</span></button><button type="button" class="btn btn-quiet" id="clear">Clear</button></div><div class="row"><button type="button" class="btn btn-quiet" id="rev" aria-label="Mark for review and go to the next question"><span class="lg">Mark for review</span><span class="sm">Mark</span></button><button type="button" class="btn btn-ink" id="next"><span class="lg">Save and next</span><span class="sm">Next</span></button></div></div></div>';
     calculator($("#calcbtn"));
-    function keep() { if (!over) C.saveResume(cfg.key, st); }
+    onlyHere(cfg, st, function () { if (over) return false; over = true; clearInterval(clock); return true; });
+    function keep() { if (over) return; if (shown) commit(); C.saveResume(cfg.key, st); }
     function face() { $("#clock").textContent = U.time(st.left); $("#clock").classList.toggle("low", st.left < 300); }
     function tick() {
       var now = Date.now(), d = (now - last) / 1000; last = now;
@@ -333,18 +345,18 @@
       if (shown) commit(); // whatever was picked is kept, also when jumping with the palette or going back
       shown = true; st.cur = i; st.visited[i] = true; draft = st.answers[i];
       var q = qs[i];
-      $("#q").innerHTML = '<div class="q-meta"><b>Question ' + (i + 1) + " of " + N + "</b><span>" + U.marks(q) + "</span><span>" + esc(q.label) + '</span><span style="margin-left:auto">' + U.starButton(q) + '</span></div><div class="q-text">' + q.q + '</div><div id="ans">' + U.answerHTML(q, { name: "a", value: draft }) + "</div>" +
+      $("#q").innerHTML = '<div class="q-meta"><b tabindex="-1">Question ' + (i + 1) + " of " + N + "</b><span>" + U.marks(q) + "</span><span>" + esc(q.label) + '</span><span style="margin-left:auto">' + U.starButton(q) + '</span></div><div class="q-text">' + q.q + '</div><div id="ans">' + U.answerHTML(q, { name: "a", value: draft }) + "</div>" +
         (q.type === "NAT" ? '<div class="keypad" aria-label="Number keys">' + ["7", "8", "9", "4", "5", "6", "1", "2", "3", "−", "0", ".", "⌫"].map(function (k) { return '<button type="button" data-k="' + k + '"' + (k === "⌫" ? ' aria-label="Delete last digit"' : "") + ">" + k + "</button>"; }).join("") + "</div>" : "");
       U.wireStar($("#q [data-star]"), q);
       U.watchAnswer(q, $("#ans"), function (v) { draft = v; });
       if (q.type === "NAT") $(".keypad").addEventListener("click", function (e) {
         var k = e.target.getAttribute("data-k"), inp = $("#ans input"); if (!k) return;
-        inp.value = k === "⌫" ? inp.value.slice(0, -1) : inp.value + (k === "−" ? "-" : k); draft = U.readAnswer(q, $("#ans"));
+        inp.value = k === "⌫" ? inp.value.slice(0, -1) : k === "−" ? (inp.value[0] === "-" ? inp.value.slice(1) : "-" + inp.value) : inp.value + k; draft = U.readAnswer(q, $("#ans"));
       });
       $("#prev").disabled = i === 0;
       $("#next").innerHTML = i === N - 1 ? "Save" : '<span class="lg">Save and next</span><span class="sm">Next</span>';
       $("#next").setAttribute("aria-label", i === N - 1 ? "Save" : "Save and next");
-      palette(); window.scrollTo(0, 0);
+      palette(); window.scrollTo(0, 0); $("#q .q-meta b").focus({ preventScroll: true });
     }
     function kind(i) { var a = C.isAnswered(qs[i], st.answers[i]); return !st.visited[i] ? "nv" : st.review[i] ? (a ? "revans" : "rev") : a ? "ans" : "nans"; }
     var NAMES = { ans: "Answered", nans: "Not answered", rev: "Marked for review", revans: "Answered and marked", nv: "Not visited" };
@@ -354,25 +366,30 @@
       $("#pal").innerHTML = qs.map(function (q, i) { var k = kind(i); return '<button type="button" class="' + k + (i === st.cur ? " cur" : "") + '" data-i="' + i + '" aria-label="Question ' + (i + 1) + ", " + NAMES[k].toLowerCase() + '">' + (i + 1) + "</button>"; }).join("");
       $("#key").innerHTML = Object.keys(NAMES).map(function (k) { return '<li><i class="' + k + '">' + c[k] + "</i>" + NAMES[k] + "</li>"; }).join("");
     }
-    function drawer(open) { $("#palette").classList.toggle("open", open); $("#palbtn").setAttribute("aria-expanded", String(open)); }
+    function drawer(open) { // on phones the question list covers the test: nothing below it may be reached meanwhile
+      if (open === $("#palette").classList.contains("open")) return;
+      $("#palette").classList.toggle("open", open); $("#palbtn").setAttribute("aria-expanded", String(open));
+      [$(".exam-top"), $("#q"), $(".exam-dock")].forEach(function (x) { x.inert = open; });
+      (open ? $("#pal .cur") : $("#palbtn")).focus({ preventScroll: true });
+    }
+    $("#palette").addEventListener("keydown", function (e) { if (e.key === "Escape") drawer(false); });
     function commit() { st.answers[st.cur] = draft; }
     function move(d) { keep(); var i = st.cur + d; if (i >= 0 && i < N) show(i); else palette(); }
-    $("#palbtn").addEventListener("click", function () { drawer(true); }); $("#palclose").addEventListener("click", function () { drawer(false); });
+    $("#palbtn").addEventListener("click", function () { commit(); palette(); drawer(true); }); $("#palclose").addEventListener("click", function () { drawer(false); });
     $("#pal").addEventListener("click", function (e) { var i = e.target.getAttribute("data-i"); if (i != null) { drawer(false); show(+i); keep(); } });
     $("#next").addEventListener("click", function () { commit(); st.review[st.cur] = false; move(1); });
     $("#rev").addEventListener("click", function () { commit(); st.review[st.cur] = true; move(1); });
     $("#clear").addEventListener("click", function () { draft = null; st.answers[st.cur] = null; st.review[st.cur] = false; show(st.cur); });
     $("#prev").addEventListener("click", function () { move(-1); });
     $("#submit").addEventListener("click", function () {
-      var held = draft != null && st.answers[st.cur] == null, c;
-      if (held) commit();
-      palette(); c = counts();
+      commit(); palette();
+      var c = counts();
       U.ask("Submit the test?", "<table>" + Object.keys(NAMES).map(function (k) { return "<tr><td>" + NAMES[k] + "</td><td>" + c[k] + "</td></tr>"; }).join("") + '</table><p class="muted" style="margin-top:14px">' + U.time(st.left) + " left. You cannot change answers after this.</p>",
         [["Submit", 1, "btn-ink"], ["Keep solving", 0]]).then(function (v) { if (v && !over) finish(false); });
     });
     function finish(timeUp) {
       over = true; clearInterval(clock); window.removeEventListener("pagehide", keep);
-      if (draft != null) commit();
+      commit(); // draft is always what the current question shows, also when it was emptied
       if ($("dialog[open]")) $("dialog[open]").close();
       var r = C.score(qs, st.answers), a = save(cfg, qs, st, r);
       examResult(cfg, qs, a, timeUp);
@@ -393,7 +410,7 @@
     var rows = Object.keys(by).map(function (k) { return by[k]; }).sort(function (x, y) { return (y.max - y.got) - (x.max - x.got); });
     var slow = a.items.map(function (it, i) { return { i: i, t: it.time || 0, s: it.state }; }).filter(function (x) { return x.t > 240 && x.s !== "right"; });
     host.innerHTML = '<div class="finish">' + (timeUp ? '<p class="tip" style="margin:0 0 28px">Time is up. Your answers were submitted as they were.</p>' : "") +
-      '<p class="big">' + U.num(a.total) + "<span>/" + a.max + "</span></p><h1>" + esc(a.title) + "</h1>" + U.strip(a.items.map(function (x) { return x.state; }), "reveal" + (qs.length > 14 ? " many" : "")) +
+      '<p class="big">' + U.num(a.total) + "<span>/" + a.max + "</span></p><h1 tabindex=\"-1\">" + esc(a.title) + "</h1>" + U.strip(a.items.map(function (x) { return x.state; }), "reveal" + (qs.length > 14 ? " many" : "")) +
       '<dl class="facts num"><div><dt>right</dt><dd>' + a.right + "</dd></div><div><dt>wrong</dt><dd>" + a.wrong + "</dd></div><div><dt>not answered</dt><dd>" + a.skipped + "</dd></div><div><dt>accuracy</dt><dd>" + U.pct(a.right, a.right + a.wrong) + "%</dd></div>" + (a.timeUsed ? "<div><dt>time used</dt><dd>" + U.time(a.timeUsed) + "</dd></div>" : "") + "</dl>" +
       (lost > 0 ? "<p>Negative marking took " + U.num(lost) + " marks.</p>" : "") + (slow.length ? "<p>" + U.many(slow.length, "question") + " took over 4 minutes without a right answer: " + slow.slice(0, 6).map(function (x) { return x.i + 1; }).join(", ") + ".</p>" : "") +
       '<div class="row" style="margin-top:28px">' + (a.wrong ? '<a class="btn btn-ink btn-big" href="?mode=wrong">Fix my mistakes</a>' : "") + '<a class="btn btn-quiet btn-big" href="' + cfg.back + '">Back</a></div>' +
@@ -402,6 +419,7 @@
       '<section class="sec"><h2>Solutions</h2><div id="sols"></div></section></div>';
     window.scrollTo(0, 0);
     solutions($("#sols"), qs, a);
+    $(".finish h1").focus({ preventScroll: true });
   }
 
   function review(id) {
@@ -419,7 +437,7 @@
   function calculator(btn) {
     var box = document.createElement("div");
     box.className = "calc"; box.hidden = true; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Calculator");
-    box.innerHTML = '<header>Calculator<button type="button" class="iconbtn" data-c="close" aria-label="Close calculator">' + U.ICON.close + '</button></header><input type="text" aria-label="Sum" autocomplete="off" /><output>0</output><div class="calc-keys">' +
+    box.innerHTML = '<header>Calculator<button type="button" class="iconbtn" data-c="close" aria-label="Close calculator">' + U.ICON.close + '</button></header><input type="text" aria-label="Sum" autocomplete="off"' + (window.matchMedia("(pointer: coarse)").matches ? ' inputmode="none"' : "") + ' /><output>0</output><div class="calc-keys">' +
       ["7", "8", "9", "÷", "sqrt(", "4", "5", "6", "×", "^", "1", "2", "3", "−", "(", "0", ".", "!", "+", ")", "log(", "ln(", "%", "C", "="].map(function (k) { return '<button type="button" data-c="' + k + '">' + (k === "sqrt(" ? "√" : k.replace("(", k.length > 1 ? "" : "(")) + "</button>"; }).join("") + "</div>";
     host.appendChild(box);
     var inp = $("input", box), out = $("output", box);

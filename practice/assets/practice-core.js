@@ -34,7 +34,7 @@
   function isAnswered(q, ans) {
     if (ans == null) return false;
     if (q.type === "MSQ") return Array.isArray(ans) && ans.length > 0;
-    if (q.type === "NAT") return String(ans).trim() !== "" && !isNaN(parseFloat(ans));
+    if (q.type === "NAT") return /^-?(\d+\.?\d*|\.\d+)$/.test(String(ans).trim());
     return typeof ans === "number";
   }
   function isCorrect(q, ans) {
@@ -52,7 +52,7 @@
   /* marks used for scoring: the paper's marks, or 1 when the paper's marks are not on record */
   function marksOf(q) { return q.marks === 2 ? 2 : 1; }
   /* GATE: a wrong MCQ loses a third of its marks. Other exams carry their own penalty in q.neg (UGC NET 0, IBPS SO 1/4). */
-  function penaltyOf(q) { return q.type !== "MCQ" ? 0 : q.neg != null ? q.neg : marksOf(q) / 3; }
+  function penaltyOf(q) { return q.type !== "MCQ" ? 0 : q.neg != null ? q.neg : /^UGC NET/.test(q.exam || q.label || "") ? 0 : marksOf(q) / 3; }
 
   function score(questions, answers) {
     var res = { total: 0, max: 0, right: 0, wrong: 0, skipped: 0, items: [], bySubject: {}, byTopic: {} };
@@ -226,16 +226,17 @@
     return ls;
   }
   function get(k, d) { try { var v = store().getItem(P + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
-  function put(k, v) { try { store().setItem(P + k, JSON.stringify(v)); } catch (e) { /* full or blocked */ } }
+  function put(k, v) { try { store().setItem(P + k, JSON.stringify(v)); return true; } catch (e) { return false; /* full or blocked */ } }
 
   function saveAttempt(att) {
     var list = get("attempts", []);
     list.push(att);
-    put("attempts", list);
+    if (!put("attempts", list)) return false;
     var qs = get("questions", {});
     countAttempt(qs, att);
     put("questions", qs);
     changed();
+    return true;
   }
 
   /* ---------- profile: which exam, how many questions a day (synced; the newer copy wins) ---------- */
@@ -280,14 +281,18 @@
     return Object.keys(m).filter(function (k) { return !m[k].done; }).map(function (k) { return m[k]; }).sort(function (a, b) { return a.at < b.at ? 1 : -1; });
   }
 
-  /* ---------- days: questions answered per local day, streak. Finished attempts are the record (they sync); "daily" also
-     holds what was answered today in a set that is not finished yet. ---------- */
+  /* ---------- days: questions answered per local day, streak. An answer counts on the day it was given: items carry "d" if that
+     is not the day the set was finished, and the checked answers of unfinished sets have their day in state.days. ---------- */
   function dayKey(d) { d = new Date(d); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-  function logAnswer(n) { var log = get("daily", {}), k = dayKey(Date.now()); log[k] = (log[k] || 0) + (n || 1); put("daily", log); }
-  function dayCounts(attempts, log) {
+  function dayCounts(attempts, open) {
     var out = {};
-    attempts.forEach(function (a) { var k = dayKey(a.finished); out[k] = (out[k] || 0) + (+a.right || 0) + (+a.wrong || 0); });
-    Object.keys(log || {}).forEach(function (k) { out[k] = Math.max(out[k] || 0, log[k]); });
+    function add(k, n) { if (n) out[k] = (out[k] || 0) + n; }
+    attempts.forEach(function (a) {
+      var k = dayKey(a.finished), moved = 0;
+      (a.items || []).forEach(function (i) { if (i.d && i.state !== "skip") { add(i.d, 1); moved++; } });
+      add(k, (+a.right || 0) + (+a.wrong || 0) - moved);
+    });
+    (open || []).forEach(function (r) { Object.keys(r.days || {}).forEach(function (i) { add(r.days[i], 1); }); });
     return out;
   }
   /* days in a row with at least one answer; today not being done yet does not break the streak */
@@ -298,7 +303,7 @@
     while (counts[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
     return n;
   }
-  function today() { return dayCounts(get("attempts", []), get("daily", {})); }
+  function today() { return dayCounts(get("attempts", []), openResumes()); }
   function countAttempt(qs, att) {
     att.items.forEach(function (it) {
       var r = qs[it.id] || (qs[it.id] = { right: 0, wrong: 0, skip: 0, s: it.s, t: it.t });
@@ -356,30 +361,62 @@
   function exportAll() {
     return { app: "learnvisually-practice", version: 1, exported: new Date().toISOString(),
       attempts: get("attempts", []), questions: get("questions", {}), bookmarks: get("bookmarks", []),
-      profile: get("profile", null), resume: resumeAll(), daily: get("daily", {}) };
+      profile: get("profile", null), resume: resumeAll() };
+  }
+  /* what comes from another address or from the account is checked before pages draw it: only the expected kinds of values */
+  var SAFE = /^[a-z0-9-]+$/i, STATE = /^(right|wrong|skip)$/;
+  function cleanAttempt(a) {
+    if (!a || typeof a.id !== "string" || !Array.isArray(a.items) || isNaN(Date.parse(a.finished))) return null;
+    ["right", "wrong", "skipped", "total", "max", "timeUsed"].forEach(function (k) { a[k] = +a[k] || 0; });
+    a.key = String(a.key); a.title = String(a.title);
+    a.items = a.items.filter(function (i) { return i && SAFE.test(i.s) && SAFE.test(i.t) && STATE.test(i.state); });
+    a.items.forEach(function (i) { i.id = String(i.id); i.got = +i.got || 0; i.time = +i.time || 0; });
+    return a.items.length ? a : null;
+  }
+  function cleanResume(m) {
+    var out = {};
+    Object.keys(m || {}).forEach(function (k) {
+      var x = m[k];
+      if (!x || isNaN(Date.parse(x.at))) return;
+      if (x.done) { out[k] = { at: x.at, done: true }; return; }
+      if (!Array.isArray(x.answers) || !Array.isArray(x.refs) || x.refs.length !== x.answers.length || String(x.url)[0] !== "?") return;
+      if (!x.refs.every(function (r) { return r && SAFE.test(r.s) && SAFE.test(r.t); })) return;
+      if (x.states) x.states = x.answers.map(function (a, i) { return STATE.test(x.states[i]) ? x.states[i] : null; });
+      x.title = String(x.title); if (x.exam) x.left = +x.left || 0;
+      out[k] = x;
+    });
+    return out;
+  }
+  /* another person signs in on this browser: what the one before had not sent yet waits here until they come back */
+  function setAside(user) {
+    put("aside-" + user, exportAll());
+    ["attempts", "questions", "bookmarks", "resume", "resume-at", "profile", "sync"].forEach(remove);
+  }
+  function takeBack(user) {
+    var x = get("aside-" + user, null);
+    if (!x) return false;
+    remove("aside-" + user); importAll(x);
+    return true;
   }
   function importAll(data) {
     if (!data || data.app !== "learnvisually-practice") throw new Error("Not a Learn Visually practice export");
     var have = get("attempts", []), ids = {};
     have.forEach(function (a) { ids[a.id] = 1; });
-    (data.attempts || []).forEach(function (a) { if (!ids[a.id]) have.push(a); });
+    (data.attempts || []).map(cleanAttempt).forEach(function (a) { if (a && !ids[a.id]) have.push(a); });
     have.sort(function (a, b) { return a.finished < b.finished ? -1 : 1; });
     put("attempts", have);
     var qs = get("questions", {});
     Object.keys(data.questions || {}).forEach(function (id) {
       var x = data.questions[id], y = qs[id];
-      if (!y || (x.at || "") > (y.at || "")) qs[id] = x;
+      if (x && SAFE.test(x.s) && SAFE.test(x.t) && STATE.test(x.last) && (!y || (x.at || "") > (y.at || ""))) qs[id] = x;
     });
     put("questions", qs);
     var b = get("bookmarks", []), bid = {};
     b.forEach(function (x) { bid[x.id] = 1; });
-    (data.bookmarks || []).forEach(function (x) { if (!bid[x.id]) b.push(x); });
+    (data.bookmarks || []).forEach(function (x) { if (x && SAFE.test(x.s) && SAFE.test(x.t) && !bid[x.id]) b.push({ id: String(x.id), s: x.s, t: x.t }); });
     put("bookmarks", b);
     if (data.profile && (data.profile.at || "") > profile().at) put("profile", data.profile);
-    put("resume", mergeResume(resumeAll(), data.resume));
-    var log = get("daily", {});
-    Object.keys(data.daily || {}).forEach(function (k) { log[k] = Math.max(log[k] || 0, data.daily[k]); });
-    put("daily", log);
+    put("resume", mergeResume(resumeAll(), cleanResume(data.resume)));
     changed();
     return have.length;
   }
@@ -436,7 +473,7 @@
     topicSets: topicSets, orderedSets: orderedSets, splitMarks: splitMarks, generateMocks: generateMocks, mocksFromFile: mocksFromFile, MOCK_SUBJECTS: MOCK_SUBJECTS,
     get: get, put: put, remove: remove, questionsFrom: questionsFrom, syncPlan: syncPlan, byFinished: byFinished, saveAttempt: saveAttempt, wrongIds: wrongIds, bookmarks: bookmarks,
     toggleBookmark: toggleBookmark, EXAMS: EXAMS, profile: profile, saveProfile: saveProfile, mergeResume: mergeResume, resumeAll: resumeAll,
-    resumeOf: resumeOf, saveResume: saveResume, endResume: endResume, openResumes: openResumes, dayKey: dayKey, logAnswer: logAnswer, dayCounts: dayCounts,
+    resumeOf: resumeOf, saveResume: saveResume, endResume: endResume, openResumes: openResumes, dayKey: dayKey, cleanAttempt: cleanAttempt, cleanResume: cleanResume, setAside: setAside, takeBack: takeBack, dayCounts: dayCounts,
     streak: streak, today: today, isBookmarked: isBookmarked, exportAll: exportAll, importAll: importAll,
     clearAll: clearAll, calc: calc
   };

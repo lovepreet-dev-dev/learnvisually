@@ -57,7 +57,7 @@ assert.strictEqual(log.length, 0); ok("signed out: nothing is sent");
 
 const A = device("ann"); C = await A.open();
 C.saveAttempt(attempt("a1", "wrong", [0, 2])); C.toggleBookmark({ id: "q9", subject: "os", topic: "x" }); C.saveProfile({ exam: "net", goal: 20 });
-C.saveResume("set:os/x/2", { key: "set:os/x/2", states: ["right", null], answers: [1, null], refs: [] });
+C.saveResume("set:os/x/2", { key: "set:os/x/2", title: "T", url: "?mode=set", states: ["right", null], answers: [1, null], refs: [{ id: "q1", s: "os", t: "x" }, { id: "q2", s: "os", t: "x" }] });
 await A.change();
 assert.deepStrictEqual([db.practice_attempts.length, db.practice_bookmarks.length, db.practice_profile.length], [1, 1, 1]);
 assert.deepStrictEqual(db.practice_attempts[0].items[0].a, [0, 2]); assert.strictEqual(db.practice_attempts[0].items[0].time, 42); assert.strictEqual(db.practice_profile[0].exam, "net");
@@ -76,6 +76,13 @@ down = true; CA.saveAttempt(attempt("a2", "right", 3)); await A.change(); assert
 await A.open(); assert.strictEqual(db.practice_attempts.length, 2); ok("offline answer is kept here and sent at the next page");
 
 const Z = device("bob"); C = await Z.open(); assert.strictEqual(Z.get("attempts"), null); assert.strictEqual(C.profile().exam, "gate"); ok("another user sees none of it");
+
+// Ann's sign-in ran out with an unsent answer; Bob signs in on the same browser, later Ann comes back
+A.set("synced-at", 0); let S = await A.open(); down = true; S.saveAttempt(attempt("a3", "wrong", 0)); await A.change(); down = false;
+A.set("auth", { access: "token-bob", refresh: "r", expires: Date.now() + 1e9, user: { id: "bob", email: "b@x" } }); await A.open();
+assert.ok(!db.practice_attempts.some(r => r.user_id === "bob")); assert.strictEqual((A.get("attempts") || []).length, 0);
+A.set("auth", { access: "token-ann", refresh: "r", expires: Date.now() + 1e9, user: { id: "ann", email: "a@x" } }); await A.open();
+assert.ok(db.practice_attempts.some(r => r.user_id === "ann" && r.id === "a3")); assert.strictEqual(A.get("attempts").length, 3); ok("two people on one browser: nothing is mixed, and an unsent answer waits for its owner");
 
 const CA2 = await A.open(); CA2.clearAll(); await A.open();
 assert.strictEqual(db.practice_attempts.length + db.practice_bookmarks.length, 0); assert.ok(!db.practice_profile.some(r => r.user_id === "ann" && Object.keys(r.resume).length));

@@ -143,7 +143,7 @@
       var far = r.body[0] || null, p = C.get("profile", null), farAt = far && far.settings_at ? new Date(far.settings_at).toISOString() : "";
       var changed = false;
       if (farAt && farAt > ((p && p.at) || "")) { p = { exam: far.exam, goal: far.daily_goal, at: farAt }; C.put("profile", p); changed = true; }
-      var here = C.resumeAll(), both = C.mergeResume(here, far && far.resume);
+      var here = C.resumeAll(), both = C.mergeResume(here, C.cleanResume(far && far.resume));
       if (stable(both) !== stable(here)) { C.put("resume", both); changed = true; }
       var sameSettings = !p || !p.at || p.at === farAt;
       if (sameSettings && stable(both) === stable((far && far.resume) || {})) return changed;
@@ -164,9 +164,11 @@
     return navigator.locks ? navigator.locks.request("lv-practice-sync", syncNow) : syncNow();
   }
   function syncNow() {
-    var token, user, base, plan, pulled = [], remoteIds, remoteMarks, pushed, marked;
+    var switched = false, token, user, base, plan, pulled = [], remoteIds, remoteMarks, pushed, marked;
     return freshToken().then(function (t) {
       token = t; user = C.get("auth").user.id; base = C.get("sync", null);
+      if (base && base.user !== user) { C.setAside(base.user); base = null; switched = true; }
+      if (C.takeBack(user)) switched = true;
       if (!base || !base.clear || base.user !== user) return;
       return call("/rest/v1/practice_attempts?user_id=eq." + user, { method: "DELETE", token: token })
         .then(function () { return call("/rest/v1/practice_bookmarks?user_id=eq." + user, { method: "DELETE", token: token }); })
@@ -186,7 +188,7 @@
         return each(chunks(plan.markDel, 50), function (ids) { return call("/rest/v1/practice_bookmarks?question_id=" + inList(ids), { method: "DELETE", token: token }); });
       }).then(function () {
         return each(chunks(plan.pull, 50), function (ids) {
-          return call("/rest/v1/practice_attempts?select=" + COLS + "&id=" + inList(ids), { token: token }).then(function (r) { pulled = pulled.concat(r.body.map(fromRow)); });
+          return call("/rest/v1/practice_attempts?select=" + COLS + "&id=" + inList(ids), { token: token }).then(function (r) { pulled = pulled.concat(r.body.map(fromRow).map(C.cleanAttempt).filter(Boolean)); });
         });
       }).then(function () {
         // no waiting from here on: read the browser copy again (it may have changed meanwhile) and write the result
@@ -209,7 +211,7 @@
           bookmarks: remoteMarks.map(function (b) { return b.id; }).filter(function (id) { return !gone[id]; }).concat(marked.done.map(function (x) { return x.question_id; })) });
         return syncState(token).then(function (moved) {
           C.put("synced-at", Date.now());
-          return { changed: changed || moved, failed: pushed.failed + marked.failed };
+          return { changed: changed || moved || switched, failed: pushed.failed + marked.failed };
         });
       });
   }

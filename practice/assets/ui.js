@@ -44,7 +44,7 @@
     top.className = "top";
     top.innerHTML = '<div class="wrap"><a class="brand" href="' + BASE + 'index.html"><svg viewBox="0 0 50 20" aria-hidden="true"><g fill="none" stroke="var(--line)" stroke-width="2"><circle cx="9" cy="10" r="7"/><circle cx="41" cy="10" r="7"/></g><circle cx="25" cy="10" r="8" fill="var(--ink)"/></svg>Learn Visually</a>' +
       '<nav class="nav" aria-label="Main">' + nav(false) + "</nav>" +
-      '<div class="top-end"><a class="streak' + (n ? "" : " none") + '" href="' + BASE + 'stats.html">' + (n ? n + "-day streak" : "No streak yet") + "</a>" +
+      '<div class="top-end"><a class="streak' + (n ? "" : " none") + '" href="' + BASE + 'stats.html">' + (n ? '<span class="lg">' + n + '-day streak</span><span class="sm">' + many(n, "day") + "</span>" : "No streak yet") + "</a>" +
       '<button type="button" class="iconbtn" id="theme"></button></div></div>';
     document.body.insertBefore(top, document.body.firstChild);
     var tabs = document.createElement("nav");
@@ -63,8 +63,10 @@
 
   /* ---------- progress saved on the main site (practice lived there until 25 Dec 2026, and its home page still has the first
      question): a browser keeps it per address, so fetch it once through www…/move.html, and again when coming from there ---------- */
+  var arrived, moved = new Promise(function (ok) { arrived = ok; }); // settled when old progress is here, or there is none to wait for
   function fetchOld() {
-    if (location.origin + "/" !== MOCK || (C.get("moved", false) && document.referrer.indexOf(WWW) !== 0)) return;
+    if (location.origin + "/" !== MOCK || (C.get("moved", false) && document.referrer.indexOf(WWW) !== 0)) return arrived();
+    setTimeout(arrived, 2500);
     var f = document.createElement("iframe");
     f.hidden = true; f.title = "Moving your progress"; f.src = WWW + "move.html";
     window.addEventListener("message", function (e) {
@@ -72,6 +74,7 @@
       if (e.data === "cleared") return done(true);
       if (e.data.app !== "learnvisually-practice") return;
       var n = (e.data.attempts || []).length + (e.data.bookmarks || []).length + Object.keys(e.data.resume || {}).length;
+      if (((e.data.profile || {}).at || "") > C.profile().at) n++; // only the exam or the goal was chosen there
       try { if (n) C.importAll(e.data); } catch (err) { return; } // not taken over: it stays on the main site
       C.put("moved", true);
       if (!n) return done(false);
@@ -81,7 +84,7 @@
     var over = false;
     function done(news) {
       if (over) return;
-      over = true; f.remove();
+      over = true; f.remove(); arrived();
       if (news && document.body.getAttribute("data-lvp-page") !== "test") location.reload(); // draw the page with the new numbers
     }
     document.body.appendChild(f);
@@ -152,7 +155,7 @@
   }
 
   /* ---------- drawing ---------- */
-  function bub(cls, i) { return '<i class="bub ' + (cls || "") + '"' + (i == null ? "" : ' style="--i:' + i + '"') + "></i>"; }
+  function bub(cls, i) { return '<i class="bub ' + esc(cls || "") + '"' + (i == null ? "" : ' style="--i:' + i + '"') + "></i>"; }
   function strip(states, cls) { return '<span class="strip ' + (cls || "") + '" aria-hidden="true">' + states.map(function (s, i) { return bub(s, i); }).join("") + "</span>"; }
   var SCRIBBLE = '<svg viewBox="0 0 36 36" aria-hidden="true"><path pathLength="1" d="M7 11 27 6 5 17 32 11 4 23 33 18 7 29 31 25 14 32 25 31"/></svg>';
   function marks(q) {
@@ -216,7 +219,7 @@
     });
   }
 
-  window.LV = { $: $, $$: $$, esc: esc, pct: pct, num: num, many: many, letter: letter, time: time, ICON: ICON, BASE: BASE, WWW: WWW, getJSON: getJSON, catalog: catalog,
+  window.LV = { moved: moved, $: $, $$: $$, esc: esc, pct: pct, num: num, many: many, letter: letter, time: time, ICON: ICON, BASE: BASE, WWW: WWW, getJSON: getJSON, catalog: catalog,
     subjectTitle: subjectTitle, topicTitle: topicTitle, loadTopic: loadTopic, loadExtra: loadExtra, loadRefs: loadRefs, flat: flat, setNames: setNames, questionCount: questionCount,
     setLabel: setLabel, setUrl: setUrl, bests: bests, bub: bub, strip: strip, marks: marks, answerHTML: answerHTML, readAnswer: readAnswer, watchAnswer: watchAnswer, correctText: correctText,
     explainHTML: explainHTML, starButton: starButton, wireStar: wireStar, ask: ask };

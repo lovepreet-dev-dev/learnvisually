@@ -28,13 +28,21 @@
   /* =============== home =============== */
   function home() {
     var data = null;
+    if (C.get("moved-away", false) && !C.get("attempts", []).length) { // on the main site, after the progress went to the practice site
+      $("#now").innerHTML = '<h1>Continue practising</h1><p class="lede">Your sets, streak and goal are on the practice site.</p><div class="row" style="margin-top:28px"><a class="btn btn-ink btn-big" href="' + U.BASE + 'index.html">Open my practice</a></div>';
+      $("#today").hidden = true; $(".streak").hidden = true; shownNow();
+      U.catalog().then(function (cat) { data = cat; exams(sheet); });
+      return;
+    }
     today();
     U.catalog().then(function (cat) {
       data = cat;
       if (C.get("attempts", []).length || C.openResumes().length) now(cat);
       else starter();
+      shownNow();
       exams(sheet);
-    }).catch(function () { starter(); });
+    }).catch(function () { starter(); shownNow(); });
+    function shownNow() { document.documentElement.classList.remove("known"); }
 
     function sheet(exam) {
       var best = U.bests(), html = "";
@@ -208,7 +216,7 @@
     var at = C.get("attempts", []), qs = tried(at), ids = Object.keys(qs), counts = C.today(), total = 0;
     var right = ids.filter(function (k) { return qs[k].last === "right"; }).length;
     Object.keys(counts).forEach(function (k) { total += counts[k]; });
-    $("#facts").innerHTML = "<div><dt>different questions tried</dt><dd>" + ids.length + "</dd></div><div><dt>right on the last try</dt><dd>" + (ids.length ? U.pct(right, ids.length) + "%" : "–") + "</dd></div><div><dt>answers in total</dt><dd>" + total + "</dd></div><div><dt>day streak</dt><dd>" + C.streak(counts) + "</dd></div>";
+    $("#facts").innerHTML = "<div><dt>different questions tried</dt><dd>" + ids.length + "</dd></div><div><dt>right on the last try</dt><dd>" + (ids.length ? U.pct(right, ids.length) + "%" : "–") + "</dd></div><div><dt>answers given</dt><dd>" + total + "</dd></div><div><dt>day streak</dt><dd>" + C.streak(counts) + "</dd></div>";
     calendar(counts);
     if (!at.length) {
       $("#mine").innerHTML = '<section class="sec"><h2>Nothing to measure yet</h2><p class="muted" style="margin:10px 0 22px">Finish one set of 10 and this page will show your weakest topics, time per question and every score.</p><a class="btn btn-ink" href="' + U.BASE + 'index.html">Start a set</a></section>';
