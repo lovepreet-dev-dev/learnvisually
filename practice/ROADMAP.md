@@ -1,7 +1,8 @@
 # GATE practice — queue + run log
 
 Plan: `cs/PRACTICE-PLAN.md`. Statuses: `[ ]` to do · `[~] note` started · `[x] (commit)` done.
-Built by scheduled task `gate-pyq-practice` (state in `~/.claude/scheduled-tasks/gate-pyq-practice/`).
+**PAUSED by the user on 2026-12-25: no new questions for now** (6,600 are enough; the focus is the practice app, see `AGENTS.md`). The scheduled task that
+worked on this list no longer exists; its papers and notes are still in `~/.claude/scheduled-tasks/gate-pyq-practice/`.
 
 ## P1 · Question bank
 - [x] (d2ec3f4) `practice/tools/build_bank.py` — migrates `cs/data/pyq/*.js` + real-exam inline `pyq-data` items into

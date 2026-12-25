@@ -1,5 +1,8 @@
 # GATE CSE practice + mock-test plan (approved by the user 2026-12-22; status in practice/ROADMAP.md)
 
+> The plan of 22 December 2026, kept for its reasons. The practice app was redesigned on 25 December and lives at mock.learnvisually.fun:
+> the current state and next steps are in `AGENTS.md`.
+
 Direction change (user, 2026-12-22): stop writing new explainer pages; make the site the place to PRACTISE GATE CSE.
 Order: 1 extract questions → 2 learn the paper pattern → 3 build the engine → 4 fill existing topics → 5 question-only
 pages for topics/subjects not on the site yet. Existing 98 topic pages stay.

@@ -14,7 +14,9 @@
         var C = window.LVPCore, MOCK = "https://mock.learnvisually.fun";
         if (window.parent === window) { location.replace(MOCK + "/"); return; }
         window.addEventListener("message", function (e) {
-          if (e.origin === MOCK && e.source === window.parent && e.data === "taken") C.clearAll();
+          if (e.origin !== MOCK || e.source !== window.parent || e.data !== "taken") return;
+          C.clearAll();
+          window.parent.postMessage("cleared", MOCK);
         });
         window.parent.postMessage(C.exportAll(), MOCK); // the browser delivers it only if the parent really is MOCK
       })();

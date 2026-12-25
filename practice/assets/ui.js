@@ -68,13 +68,22 @@
     var f = document.createElement("iframe");
     f.hidden = true; f.title = "Moving your progress"; f.src = WWW + "move.html";
     window.addEventListener("message", function (e) {
-      if (e.origin + "/" !== WWW || e.source !== f.contentWindow || !e.data || e.data.app !== "learnvisually-practice") return;
+      if (e.origin + "/" !== WWW || e.source !== f.contentWindow || !e.data) return;
+      if (e.data === "cleared") return done(true);
+      if (e.data.app !== "learnvisually-practice") return;
       var n = (e.data.attempts || []).length + (e.data.bookmarks || []).length + Object.keys(e.data.resume || {}).length;
       try { if (n) C.importAll(e.data); } catch (err) { return; } // not taken over: it stays on the main site
       C.put("moved", true);
-      if (n) f.contentWindow.postMessage("taken", WWW.slice(0, -1));
-      if (n && document.body.getAttribute("data-lvp-page") !== "test") setTimeout(function () { location.reload(); }, 150); else f.remove();
+      if (!n) return done(false);
+      f.contentWindow.postMessage("taken", WWW.slice(0, -1)); // it answers "cleared"; closing the frame before that would leave the old copy there
+      setTimeout(function () { done(true); }, 3000);
     });
+    var over = false;
+    function done(news) {
+      if (over) return;
+      over = true; f.remove();
+      if (news && document.body.getAttribute("data-lvp-page") !== "test") location.reload(); // draw the page with the new numbers
+    }
     document.body.appendChild(f);
   }
 

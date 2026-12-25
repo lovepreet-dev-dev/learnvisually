@@ -1,25 +1,75 @@
-# Learn Visually (learnvisually.fun) — agent context
+# Learn Visually: context for any agent or later session
+
+Read this file first; it is enough to continue the work. `HISTORY.md` has the old run logs, `practice/ROADMAP.md` the question-bank queue (paused).
 
 ## What this is
-Static site served **by Vercel** from `main` of `lovepreet-dev-dev/learnvisually` (learnvisually.fun; the CNAME file is a GitHub
-Pages leftover — **pushing main = going live**). Since 2026-12-25 the site is first of all an **exam question practice platform**
-(`practice/`: GATE CSE, UGC NET, ISRO, bank SO IT; 6,600 questions). The lessons are secondary: Computer Science (`cs/`, built from the
-owner's notes in `~/Desktop/gate notes`, read-only from here) and the original Machine Learning Studio (`ml.html`, `pages/`).
-**User's focus (2026-12-25): design and working of question pages. No new questions, no redesign of content pages, explanations later.**
+An **exam question practice platform** for GATE CSE, UGC NET CS, ISRO CS and bank SO IT: 6,600 past questions (3,040 GATE bank + 3,560 other exams),
+reworded, solved and explained, in 180 topics. Static HTML + vanilla JS, no build step, no framework; accounts through Supabase.
+- **https://mock.learnvisually.fun**: the practice app (folder `practice/`). This is the product.
+- **https://www.learnvisually.fun**: home page (same design, first question, then links to mock) and the older lessons:
+  Computer Science (`cs/`) and the Machine Learning Studio (`ml.html`, `pages/`). `/practice/*` redirects to mock.
+- The user sometimes says "learnably.fun"; the domain is learnvisually.fun.
+
+**User's focus (2026-12-25): the design, feel and working of question pages; students should enjoy it and come back (as with Duolingo).
+Do not extract new questions, do not redesign content pages, improve explanations later (they said they will come back to it).**
 
 ## Five rules
-1. Run: `python3 serve.py` → http://localhost:4173. Tests: `node practice/tools/test_core.js`, `node practice/tools/cloud_test.mjs`,
-   `node practice/tools/check_topic_pages.js`; in headless Chrome: `node practice/tools/browser_check.mjs`, `node practice/tools/extra_check.mjs`.
-   Also `node --check` on every JS file you touched and look at the page (light, dark, 375 px, console clean).
-2. Never touch: `neural/` (prototype provenance), `ad/`, `.git/`.
+1. Run: `python3 serve.py` → http://localhost:4173 (practice app: /practice/). As its own domain: `python3 -m http.server 4180 --directory practice`.
+   Tests: `node practice/tools/test_core.js`, `node practice/tools/cloud_test.mjs`, `node practice/tools/check_topic_pages.js`, and in headless Chrome
+   `node practice/tools/browser_check.mjs [outdir]`, `node practice/tools/extra_check.mjs [outdir] [--all]`. Also `node --check` on every JS file you touched,
+   and look at the page: light, dark, 375 px, console clean.
+2. Never touch: `neural/` (prototype provenance), `ad/`, `.git/`. Never edit generated HTML in `practice/` or the root `index.html` by hand.
 3. Ask before adding a new package or dependency.
-4. Naming/style: kebab-case file names; vanilla JS in IIFEs, no frameworks/build step.
-   Colours only through CSS variables from `assets/styles.css` (no inline hex colours), works in light + dark.
+4. Naming/style: kebab-case file names; vanilla JS in IIFEs, comments explain why.
+   Colours only through CSS variables: `practice/assets/app.css` for the practice app, `assets/styles.css` for lessons; both work in light + dark.
 5. Run the tests before you say it's done.
 
+## Done (state on 2026-12-25)
+- **Design**: every question page rebuilt (home, subject, topic, solver, timed exam, results, review of old attempts, mock tests, progress), light + dark + phone.
+- **Working**: one question at a time with the reason at once; or timed with the GATE palette; keyboard (A–E, 1–5, Enter); continue where you left;
+  "Fix these now" and "Fix N mistakes"; daily goal, streak, bookmarks; weak topics, time per question; choice of exam filters everything.
+- **Supabase**: tables live with Row Level Security, trial-tested for two users and signed-out visitors (all refused as they should). Stored: every attempt with
+  each answer, time and marks; bookmarks; exam, daily goal, unfinished sets.
+- **Live**: merged into `main`, pushed; both domains return 200, redirects checked, the first question answered on www arrived on mock with its streak.
+- **Extraction stopped**: no local or cloud scheduled task exists any more. The bank is as of commit 99cf7c3.
+
+## Remaining (in this order)
+1. **User, needs their login:** Supabase dashboard → project learnvisually → Authentication → URL Configuration → add redirect URL
+   `https://mock.learnvisually.fun/**`. Better also set Site URL to `https://mock.learnvisually.fun/`. Until then Google sign-in from mock probably fails.
+2. **Sign-in was never tried with a real Google account.** After 1: sign in on mock, finish a set, check the row in `practice_attempts`, open a second browser,
+   sign in, see the same progress; "Clear all"; sign out. (The sync rules themselves are tested in `cloud_test.mjs` against an in-memory server.)
+3. **Run `browser_check.mjs` and `extra_check.mjs` to the end.** Both passed on 2026-12-25 before the subdomain wiring (`BASE`/`FILES`, `fetchOld` in `ui.js`,
+   root home links, `move.html`); the run after it was interrupted.
+4. **Pre-launch review was interrupted, nothing was reported.** Three areas to review: scoring and odd input (NAT "-", ".", two tabs, time running out with a dialog
+   open, attempts saved before 2026-12-25); accounts and the two domains (untrusted rows reaching innerHTML, user switch on one browser, token expiry);
+   interface (contrast, 360 px, long code and tables, screen reader, focus after Check). Fix what is serious.
+5. Known small things: the streak in the top bar does not refresh after answering the first question on the home page; `pages/algorithm.html?id=k-means`
+   is 391 px wide on a 375 px phone (maybe old); not tested on real phones or Safari.
+6. **Search engines (user's accounts):** add `https://mock.learnvisually.fun` in Google Search Console (the verification tag is already on its home page) and submit
+   `https://mock.learnvisually.fun/sitemap.xml`; same in Bing. The practice URLs submitted on 23 December were the www ones, which now redirect.
+7. When everything has run well for some days: set `"permanent": true` in `vercel.json` (now 307, so that it can be undone).
+
+## Future (agreed direction, start only when the user asks)
+1. **Explanations.** Measured 2026-12-25: every question has one, but GATE median 35 words, other exams 16 (ISRO 14, UGC NET 16, bank 20). 748 GATE and 2,908 other
+   questions have a single line; only about 14% / 4% say why the wrong options are wrong (rough text search). Suggested order: ISRO + UGC NET one-liners,
+   then General Aptitude and maths, then "why the others are wrong" for MCQs. Shape: the idea in one line, the steps with numbers, why each tempting option fails.
+   Edit the sources (`practice/bank/`, `cs/data/pyq/`, `practice/extra/papers/`), never `practice/data/` or `practice/extra/data/`, then rebuild.
+2. **Content pages** (`cs/`, `pages/`) in the new design: today they keep the old look; an automatic design check lists side stripes and text under 12 px there.
+3. Practice ideas not built: spaced repetition of mistakes, mixed daily set, mocks for UGC NET / ISRO / bank, reminders, "report this question", share a score.
+4. More questions only if the user asks: the open sources are listed in `practice/ROADMAP.md`.
+
+## Deploying
+- GitHub `lovepreet-dev-dev/learnvisually` (public), branch `main`. **Pushing `main` publishes both sites within a minute. Ask the user before pushing.**
+- Vercel team `lovepreet1`, two projects on the same repo: `learnvisualy-github-io` (repo root → www) and `learnvisually-mock` (root directory `practice/` → mock;
+  `practice/.vercelignore` keeps tools and sources out). DNS is at Vercel (wildcard record). `CNAME` is a GitHub Pages leftover.
+- `vercel.json` redirects www `/practice/*` to mock, except `practice/assets/*` and `practice/topics.json`, which the www home page loads.
+- Browsers keep progress per address. `move.html` (www, in a hidden frame opened by `fetchOld()` in `ui.js`) hands the old www progress to mock and then clears it.
+- After changing anything in `practice/assets/`: raise `V` in `build_topic_pages.py` and run it, so browsers fetch the new files.
+- Going back: Vercel → project → Deployments → an older one → "Promote to production".
+
 ## Layout
-- `practice/` — the practice app. **Self-contained: nothing in it may load a file from outside `practice/`** (it is also meant to be the
-  root of its own domain); links to lessons are absolute.
+- `practice/` — the practice app. **Self-contained: nothing in it may load a file from outside `practice/`** (it is the root of
+  mock.learnvisually.fun); links to lessons are absolute.
   All its HTML and the root `index.html` are GENERATED by `python3 practice/tools/build_topic_pages.py` — edit the templates there.
   - `assets/app.css` design system · `assets/ui.js` (`window.LV`: top bar, data loading, bubbles, question + explanation markup) ·
     `assets/pages.js` home / subject / topic / tests / progress · `assets/player.js` `test.html`: practice (one by one, checked at once),
@@ -59,32 +109,21 @@ owner's notes in `~/Desktop/gate notes`, read-only from here) and the original M
   `practice_bookmarks`. `practice_profile` (2026-12-25): exam, daily goal, unfinished sets. Streak, accuracy, weak topics are computed from attempts, not stored.
 - `assets/cloud.js` (plain fetch, no supabase-js — rule 3) syncs on every practice page while signed in; localStorage stays what the pages read, so practice
   works signed out or offline. Rules: `LVPCore.syncPlan` + `mergeResume` (pure, tested). A new attempt field must be added in `toRow`/`fromRow` and as a column.
-- Dashboard settings it depends on: Google provider on, Site URL and redirect URLs for each address the app is served from
-  (`https://www.learnvisually.fun/practice/**`, `http://localhost:4173/practice/**`; the mock subdomain needs its own entry).
+- Dashboard settings it depends on (Authentication → URL Configuration): Google provider on, and a redirect URL for each address the app is served from.
+  **`https://mock.learnvisually.fun/**` still has to be added, see "Remaining" 1.** For local tests: `http://localhost:4173/practice/**`.
 - Free plan: a project with no traffic for about a week is paused; sync then stops (practice does not) until it is restored in the dashboard.
 
 ## Topic pages
 - `practice/<subject>/<topic>.html` + `practice/<subject>/index.html`: the topic's sets on top, below them every question with answer and explanation as static,
   crawlable HTML. GATE sets are split exactly like `LVPCore.topicSets` (FNV hash order; a last set under 5 joins the one before), other exams like `orderedSets`.
-  Run the generator after every `build_bank.py` / `build_extra.py`. It also rewrites the practice blocks of `sitemap.xml` and the links on the `cs/` lessons.
-- **Getting listed (user's step — needs their accounts):** Google Search Console → add property
-  `https://www.learnvisually.fun` (DNS or HTML-tag verification) → Sitemaps → submit `sitemap.xml` → URL Inspection →
-  "Request indexing" for `/practice/` and a few topic pages. Brave Search has no console: it finds pages through links
-  and its crawler; Bing Webmaster Tools (import from Search Console, submit the sitemap) also feeds DuckDuckGo/Yahoo.
-- **Done 2026-12-23 (in the user's signed-in Brave, via Claude in Chrome):** pushed live; Google Search Console (property
-  already verified) — sitemap.xml resubmitted ("submitted successfully"; old Aug entry said "Couldn't fetch"), indexing requested
-  for /practice/, /practice/os/page-replacement.html, /practice/os/ (Google allows ~10 manual requests a day). Brave Search
-  (https://search.brave.com/submit-url, no sign-in, one URL per submit): /practice/ + all 12 subject pages → "Success".
-  Bing Webmaster Tools: site + sitemap imported from Search Console (read-only GSC access granted by the user's choice);
-  URL Submission: 100 URLs (hub, stats, 12 subjects, 86 largest topic pages) → "100 URLs submitted". Next days: request
-  indexing for more topic pages on Google (~10/day) and submit the remaining 35 topic pages on Bing (100/day quota).
+  Run the generator after every `build_bank.py` / `build_extra.py`. It also writes `practice/sitemap.xml`, `robots.txt`, `topics.json` and the practice links on `cs/` lessons.
 
 ## Extra exams: UGC NET CS, SBI / IBPS SO IT (since 2026-12-23)
 - Source `practice/extra/papers/<name>.json` (one file per paper; each question has subject, topic, reworded text, options, answer, own solution,
   how it was checked; `skipped` lists left-out numbers with the reason). `order.json` = papers in the order added (append only, so sets never change);
   `titles.json` = names of subjects / topics GATE does not have (se, sec, oop, web, dw, cloud, ai, cg, or, is …).
 - Build: `python3 practice/tools/build_extra.py && python3 practice/tools/build_topic_pages.py` → `practice/extra/data/` (generated) and the pages:
-  on `practice/<s>/<t>.html` the sets `#set-net-1`, `#set-bank-1` … follow the GATE sets; own marking per exam (`data-neg`).
+  on `practice/<s>/<t>.html` the sets `#set-net-1`, `#set-bank-1` … follow the GATE sets; own marking per exam (`neg` in the data).
   These questions never enter `practice/data`, the blueprint or the mocks.
 - Add a paper: write a short Python file with `paper_lib.Paper` (docstring there): it reads options / keys, compares every answer with the key and lists
   missing numbers. `split_columns.py` makes one-column text from a paper PDF, `sims.py` has simulators (paging, RR, disk, transportation …),
@@ -96,8 +135,6 @@ owner's notes in `~/Desktop/gate notes`, read-only from here) and the original M
 - ISRO marking: 1 mark, −1/3 (group "isro").
 - State 2026-12-23 evening: 2947 questions (UGC NET 1906, ISRO 649, bank 392) from 57 papers in 175 topics. Papers without an official key say so in `source` / `check`.
   Text of the UGC NET papers 2017–2022 (Career Endeavour PDFs) and the last writing helpers: `net-papers/nta/`, `net-papers/work/` in the task folder. Next: `practice/ROADMAP.md` P8.
-- Checks: `node practice/tools/check_topic_pages.js`, `node practice/tools/extra_check.mjs [outdir] [--all]` (answers and submits sets in headless Chrome,
-  compares scores by hand calculation, redo-wrong, hub, stats, 375 px dark).
 
 ## Key decisions
 - CS pages do not load the ML `site-nav.js` (it is driven by the ML catalog); `cs.js` has its own topbar/theme toggle
@@ -110,141 +147,6 @@ owner's notes in `~/Desktop/gate notes`, read-only from here) and the original M
   into topics. Questions are REWORDED (no third-party text or solutions copied), keep the paper's numbers/options, and are
   solved + checked here before going into the bank. GATE Overflow is behind a Cloudflare bot check — not used.
   UGC NET/ISRO/bank papers: still from the notes only; a year-labelled online source is an open item.
-- Built by the scheduled task `learnvisually-cs-pages` (every 30 min, stops near usage limits); it pushes only when
-  `~/.claude/scheduled-tasks/learnvisually-cs-pages/push-ok.txt` exists.
 
-## Status
-- 2026-12-16 R1: cs/ scaffold (roadmap, catalog with 114 topics, shared CSS/JS, hub + 7 subject indexes).
-- 2026-12-16 R2: 13 OS pages built and verified — kernel-shell-system-calls, user-mode-kernel-mode, os-structures,
-  types-of-os, process-and-pcb, process-states-schedulers, context-switch, cpu-scheduling-basics, fcfs, sjf-srtf,
-  priority-scheduling, round-robin, hrrn, multilevel-queues (own MLFQ simulator inline), real-time-scheduling
-  (RM/EDF simulator inline, port of gate-notes youtube/_shared/rt_sched.py) — plus `cs/assets/sched.js`.
-  All commits local; **not pushed** (no push-ok.txt).
-- 2026-12-16 R4 (first half): OS race-condition-critical-section … multilevel-paging (sync, deadlock, threads, fork,
-  memory). Every lab engine was first run in node against the notes' verified answers / GATE answers (e.g. GATE 2013 x = 2,
-  GATE 2003 only option B prints 001100110011, banker GATE 2014 only REQ2, textbook 16 safe sequences, GATE 2015 best fit).
-  Not pushed (no push-ok.txt).
-- R4 (cont.): all 36 OS topics are now built (threads … io-dma added: fork-tree, contiguous allocation, paging/TLB,
-  multilevel paging, segmentation, demand paging, page replacement + Belady chart, working set, disk scheduling, inode
-  calculator, DMA) and DBMS 1–4 (dbms-vs-file-system, three-schema-architecture, er-model, relationships-cardinality).
-  Each page keeps its small engine inline; engines were checked in node against notes/GATE answers before use
-  (e.g. textbook FIFO/LRU/OPT 15/12/9, GATE 2016 LIFO−OPT = 1, GATE 2014 MRU = OPT = 260, disk GATE 2009 = 119,
-  GATE 2016 C-LOOK = 346, inode GATE 2012 = 35 KB, GATE 2019 ≈ 4.0 GB, best-fit GATE 2015 leaves 200 & 300 KB).
-- R5b: DBMS 5 weak-entity-er-to-tables (ER DSL → tables converter; presets match the notes' 3/3/3/6 table counts), checked in
-  the Claude Browser (stepper, PYQs, dark, 375 px, console clean). 41 of 114 pages built.
-- R5c/R6: relational-model-keys, foreign-keys-integrity, relational-algebra, sql-basics, joins-division, sql-joins,
-  sql-group-by-having, toc/strings-languages, toc/dfa-basics, algo/asymptotic-notation, loop-analysis,
-  recurrences-master-theorem built (R6 used 4 parallel helper agents briefed by TASK FOLDER/AGENT-BRIEF.md; the
-  coordinator checked each page in the Claude Browser — lab steps, PYQ card count = bank + inline, console clean — then
-  updated catalog/sitemap/roadmap and committed). GATE PYQ banks (cs/data/pyq/) now on 33/36 OS pages. 53 of 129 pages built.
-- R7 (2026-12-16 evening): 9 pages — toc/dfa-design (pattern → built → Moore-minimised DFA, brute-force check),
-  dbms/tuple-relational-calculus (own TRC parser + row-by-row evaluator with ∃/∀ trace, unsafe-query detection),
-  sql-subqueries and sql-nulls-views (generated with TASK FOLDER/pyq/dbms-sql-kit/gen.py + MiniSQL; frags saved in the kit),
-  functional-dependencies-closure, candidate-keys, minimal-cover-equivalence, normal-forms, lossless-dependency-preserving
-  (inline FD engines: closure, smallest-first key search, minimal cover, per-FD NF classification + partial-dependency
-  scan, chase tableau + preservation test). Every engine was run in node against the notes / fdlib.py / GATE answers first.
-  The FD-family PYQ split is recorded in TASK FOLDER/pyq/assign-dbms.md. 62 of 129 pages built.
-- R8 (2026-12-17 night): 15 pages — all remaining DBMS (transactions-acid, schedules-serializability,
-  recoverability, locking-2pl, timestamp-ordering, deadlock-wait-die-wound-wait, log-based-recovery,
-  isolation-levels-mvcc, indexing-bplus-trees, hashing, NEW query-processing-join-cost) + algo simple-sorts,
-  merge-sort, quick-sort, heap-sort. Each has its own inline engine (2-txn executor with crash/undo log; precedence
-  graph + view-serializability brute force + schedule counter; reads-from/recoverability classifier; 2PL lock manager
-  with 4 variants + deadlock detection; R-TS/W-TS + Thomas rule; wait-die/wound-wait/detection simulator; crash
-  recovery with checkpoint and undo/redo lists; MVCC at 4 isolation levels; B+ tree insert/range query + order
-  calculator; static/extendible hashing; join-cost calculator + block-read player; bar/tree sort steppers).
-  All 77 GATE answers used were reproduced by these engines in node first. The DBMS subject is complete (31 pages).
-  PYQ split recorded in TASK FOLDER/pyq/assign-dbms.md and assign-algo.md. 77 of 130 pages built.
-- R8 skips (left out, key convention-dependent or ambiguous): GATE 2009 B+ tree max leaf splits (3 or 5 by split
-  convention, key 4), GATE IT 2007 strict-2PL lock schemes (option images unclear), GATE 2006 query-plan comparison,
-  GATE IT 2008 radix sort Θ(n log n) (base-dependent), GATE 1999 subjective B-tree derivation.
-- R10 (2026-12-17 morning, no run-log line written): algo/growth-rate-ranking, floyd-warshall.
-- R11 (2026-12-17 11:05–11:45): 7 algo pages — dynamic-programming-intro (Fibonacci call tree with/without memo +
-  subset-sum / 0-1 knapsack / coin-change table filler), lcs (table + arrows + trace + all distinct LCSs + substring
-  mode), matrix-chain (m/s tables by diagonal, every split k listed, Catalan count), minimum-spanning-tree (Kruskal with
-  union-find components / Prim with crossing edges, brute-force MST counter; 42 GATE PYQs, figures redrawn as edge
-  lists), backtracking-branch-bound (N-Queens board + FIFO B&B job-sequencing tree; no GATE question is mainly on it —
-  practice only, says so), sum-of-subsets-graph-colouring (subset tree with both bounds, m-colouring + "find χ"; 16 GATE).
-  Every engine was compared in node with brute force (random cases) and the notes' answers before use. 85 of 130 built.
-- Next: algo/articulation-points-topological-sort, max-flow, then the syllabus algo pages (BFS/DFS, Dijkstra,
-  greedy), DS, TOC, CD, COA; three-schema-architecture backfill done in R9; OS backfill for page-replacement,
-  file-systems, disk-scheduling still open (see cs/ROADMAP.md).
-- Skipped PYQ: GATE 2002 "which test identifies the BCNF vs the 3NF decomposition" (pool key 'lossless-join' is disputed).
-- Open: `<pre>` code inside PYQ cards can widen the page on phones; some pages fix it locally
-  (`.pyq-q pre { white-space: pre-wrap }`, `#pyq .pyq-card * { min-width: 0 }`) — move into cs.css with a version bump.
-- PYQ honesty notes: questions whose year I'm not sure of are labelled "GATE CS (year not verified)" or carry no year;
-  pages without a certain past-paper question say so and use "Practice — exam style".
-- Gotcha: `CS.Stepper` renders once in its constructor — create it only after the data its render() reads exists.
-
-- 2026-12-17 R12: ds/expression-trees committed (left uncommitted by a cut-off run); checked with node --check + headless Chrome only (Claude Browser denied this run — lab stepping, PYQ clicks and dark theme not checked interactively). Next: ds/bst-operations. Not pushed (no push-ok.txt).
-- 2026-12-17 R13: ds/bst-operations (search/insert/delete succ|pred/range stepper, 17 GATE PYQs incl. GATE 2015 successor Q from the ds1 notes) and ds/bst-counting (search-path range checker + insertion-order/Catalan counter, 11 GATE PYQs). Checked: node --check, engines in node vs notes and brute force (all GATE answers reproduced), Claude Browser (labs stepped, PYQ answer + solution, dark, 375 px no overflow, console clean). The BST PYQs already on tree-from-traversals / binary-tree-formulas / growth-rate / recurrences / indexing pages were not duplicated. Stopped at weekly 88 %. Next: ds/arrays-address-calculation. Not pushed (no push-ok.txt).
-## Verified (and how)
-- Engine: node script compared `CSSched.run` with the notes' Python simulator on 21 notebook + GATE cases
-  (Gantt + CT + RT identical); LRTF re-checked on GATE 2006 (avg TAT 13).
-- R4 pages (Claude Browser was refused in the unattended run): verified with headless Chrome driven over CDP by a scratch
-  script (`pagecheck.mjs`, reusing gate-notes youtube/_shared/cdp.mjs): it clicks the lab controls, steps the steppers to
-  the end, reads the logs/results back as text, clicks a PYQ option, collects console errors (`window.__errs`), checks
-  375 px overflow and takes light/dark/mobile screenshots that were looked at. Same coverage as before, no human browser.
-- R2 pages: `node --check` on extracted inline scripts; opened in the Claude Browser at localhost:4173 —
-  labs stepped to the end with numbers compared to the notes' worked examples / GATE answers, PYQ options and
-  solutions clicked, dark theme screenshot, 375 px width has no horizontal overflow, console clean.
-- R7 pages: node --check on extracted inline JS + bank files; Claude Browser at localhost:4173 — every preset stepped to
-  the end and its result read back and compared, PYQ card count = bank + inline, PYQ option/NAT feedback clicked on some
-  pages, dark theme + 375 px (scrollWidth 375) with screenshots, console clean (one NF-page crash found and fixed this way).
-- R8 pages: same as R7 (node engine runs vs notes/GATE first; Claude Browser: presets stepped, PYQ cards = bank +
-  inline, dark + 375 px scrollWidth 375, console clean). Bugs found this way and fixed: hashing SVG quote error,
-  wait-die livelock in the scheduler (fair round-robin), recoverability verdict wording, input widths (cs.css sets
-  `.cs-lab input[type=text]{width:64px}` — pages must override with `.cs-lab .x input[type=text]`).
-- R11 pages: node --check on extracted inline JS + bank files; engines vs brute force in node (subset/knapsack 300 random,
-  LCS all-distinct 200 random, MCM all bracketings, Kruskal = Prim = brute force 200 random graphs, job B&B 300 random,
-  subset tree 300 random); every image-based GATE figure was downloaded, looked at, redrawn and re-solved by script.
-  Claude Browser: presets stepped to the end and compared with notes/GATE answers, PYQ card count = bank + inline,
-  NAT/option feedback clicked, dark + 375 px (scrollWidth = innerWidth), console clean. Bugs found and fixed: Stepper
-  rendered before data (N-Queens), board column collapse, hidden label shown (display:flex beats [hidden]), narrow
-  selects on phones, 3-char vertex-name limit.
-- Not checked: real phones/Safari; keyboard-only use beyond ←/→ in labs; AdSense rendering.
-- Page conventions: each topic page = hero + "Imagine" story + one SVG picture + 1–2 labs (CS.Stepper) +
-  idea cards + why/practical/real-system box + common mistakes (incl. notebook corrections) + recap + PYQs last.
-  Practice questions whose answers come from a lab state that in the solution, so the lab doubles as a check.
-
-## Git
-Work on `main`, one commit per finished page, never rewrite history or force-push.
-
-- 2026-12-22 (gate-pyq-practice run 1): practice/ engine + bank (924 PYQs) + blueprint built and checked in the Claude Browser;
-  topbars got a "Practice" link (cs.js + ML pages), cs.js version bumped to 20261222a everywhere. Not pushed (no push-ok.txt).
-  Same run, later: +54 PYQs (os disk-scheduling/page-replacement/virtual-memory, DS question-only topics) → 978 PYQs.
-  Next: more PYQs per topic (P4), then GA / maths / DL / CN / C question-only topics (P5) so the full mocks can open.
-  After editing any cs/data/pyq bank or practice/bank file: `python3 practice/tools/build_bank.py` (then the tests).
-- 2026-12-22 (gate-pyq-practice run 3, 22:25–): question-only subjects started (P5): Computer Networks 11 topics / 192 PYQs and
-  Digital Logic 3 topics / 108 PYQs in `practice/bank/cn|dl/` → bank 1278 PYQs / 110 topics. Gotchas: two items with the same
-  first 160 chars of `q` in one topic are merged by build_bank (make each question text specific); GfG rows carrying a
-  "(GATE 20xx | MCQ)" tag inside another year's quiz are mislabelled — skipped (practice/tools/skipped.txt).
-  Later in run 3: General Aptitude (ga/ 3 topics, 181), Engineering + Discrete Maths (maths/ 7 topics, ~320), C programming
-  (prog/c-programming, 64) → bank 1818 PYQs / 121 topics. Mocks still blocked by COA, CD, TOC (and a few 2-mark gaps):
-  CD and COA have NO topic pages (cs/cd, cs/coa only have index.html) → their PYQs go into practice/bank/cd|coa/ as
-  question-only topics; TOC got question-only topics decidability + grammars-cfl. End of run 3: 1920 PYQs / 123 topics.
-  Verification scratch scripts live in /private/tmp/pyqcn (not kept); numpy is available via "gate notes/youtube/.venv/bin/python".
-- 2026-12-23 (gate-pyq-practice run 4): CD question-only topics (practice/bank/cd/, 5 topics, 97) and COA (practice/bank/coa/, 4 topics,
-  168) + dl/computer-arithmetic-floating-point (17) → 2202 PYQs / 133 topics. Bank items may carry `"pool": "<GfG row id>"` to pin
-  the pool row (look-alike rows of one paper otherwise match the wrong row and get merged/dropped). Mocks are now blocked mainly by
-  missing paper marks (only 12 papers have trusted question numbers) — short ~32 marked items. Browser check needs the site
-  server: start preview "studio" from a session whose folder is this repo (a session in the notes repo cannot).
-- 2026-12-23 (gate-pyq-practice run 5): **the 10 full mocks are open** (frozen in practice/data/mocks.json, 650 distinct PYQs).
-  Marks for 2003–2009 CS + IT 2004–08 now come from those papers' official layouts (build_bank OLD_PAPERS: 90 Q = 30×1 + 60×2,
-  85 Q = 20×1 + 65×2, 2009 60 Q = 20×1 + 40×2; GfG numbering checked by linked-answer pairs). build_bank no longer drops the
-  second half of linked-answer pairs (dedup on full stem + options) and lists pool-row clashes for hand pinning
-  (`python3 practice/tools/pin_pool.py FILE "text" ROWID`). Helpers: `practice/tools/append_js.py` (add items to a cs page bank,
-  creates it with the header) and `append_bank.py` (question-only topics). New topics: os/file-systems bank (page now loads it),
-  algo/np-completeness, algo/searching (question-only). GfG sometimes turns a NAT into MCQ with made-up options — write it as
-  NAT when the paper had a blank (e.g. 2022 Q62/63). End of run 5: bank 2463 PYQs / 135 topics, 1521 with paper marks;
-  the pool's remaining unused rows are mostly image questions and descriptive / out-of-syllabus ones (see practice/ROADMAP.md P4).
-- 2026-12-23 (gate-pyq-practice run 6): `practice/tools/browser_check.mjs` = headless-Chrome (CDP) end-to-end check — starts serve.py on
-  :4189, runs mock 1 (answer/mark/submit), compares the shown score with a hand calculation, checks history, redo-wrong, 375 px dark.
-  Use it when the Claude Browser preview "studio" is not reachable (sessions opened in the notes repo). First run: all passed.
-- 2026-12-23 (run 7): +49 DL image PYQs (figures viewed, redrawn as K-map/truth tables or described in words, answers by script) →
-  bank 2521 PYQs / 135 topics, 1562 with paper marks (run 8, 2026-12-23: +4 disk-timing → 2525 / 1564; run 9: +18 CD, +23 COA, +56 maths/GA image PYQs → 2622 / 1631; run 10: +32 pre-2011 maths, +22 GA charts/tables, +3 DL image PYQs → 2679 / 1676; run 11: +109 PYQs (TOC/CN/algo/DS/C image rows, text leftovers, 1996–99) and 56 pins → 2788 / 1803; run 12: +11 (DBMS comparison count, TOC NFA figure, COA control/bbs/program, C by-reference, NP, grammars, DL switch) → 2799 / 1812; run 13: GATE CS 2016 Set 2 numbering checked → 1872 with marks; then official papers (IISc/IITR/IITG sites + Internet Archive copies of the IITKGP/IITK archives, saved in ~/.claude/scheduled-tasks/gate-pyq-practice/official-papers/) read by `practice/tools/official_marks.py` → `practice/tools/official_marks.json` → 2332 with marks (records carry "marks_src"); then (user links) every official CS paper 2007–2026 (IIT Madras Drive) + original papers 1991–2008 and official keys 2011–2025 (GfG page) saved in official-papers/iitm and gfg-originals; +47 PYQs from them → bank 2846, marks known 2379; `practice/tools/official_missing.py` lists official questions not in the bank. 2003–2026 + IT 2004–08 are complete except out-of-syllabus (SE/web/numerical), spatial GA puzzles and a few key disagreements (skipped.txt). Later the same day: learn pages link to their practice pages; GATE 2026 marks conflicts fixed from the official papers (mocks re-made, seed lv-gate-mock-v2); 1996–2002 marks from the original papers via `practice/tools/old_marks.py` → 2650 with marks (173 unknown). Open: GATE 1991–1995 (not in any pool, no official keys); most leftover pool rows are unpinned duplicates — check label + topic first). Skips with reasons in practice/tools/skipped.txt.
-- 2026-12-23 (run 14): bank 3025 PYQs / 135 topics, 2761 with paper marks. +136 GATE CS 1991–1995 and +19 GATE IT 2004–08 from the original papers
-  (`src: official:GATE <year> … original paper (scan) Q.n`; no official keys exist before 1996, so these are solved here, shown on topic pages and never used
-  in the mocks), +24 figure questions. `blueprint.py` takes marks + subject from the bank (run build_bank.py first) → 18 papers; `recentTypes` = MCQ/MSQ/NAT shares
-  of the 2021+ papers, used by `pickWithTypes` in practice-core.js. Mocks re-made with seed lv-gate-mock-v3. The pool and the original papers are used up:
-  no GATE item is open since run 16 (last 9 GA spatial figures added → bank 3040; run 15 added 6, figures as inline currentColor SVG inside `q`, lettered shapes + options "Shape A"…); then the Bank SO IT phase (cs/BANK-SO-PLAN.md).
-- 2026-12-23 (run 11): `practice/tools/pin_pool.py` also pins items inside inline `pyq-data` blocks of `cs/<s>/<t>.html` (sets the gfg src and "Set n" from the pool row, keeps the one-item-per-line layout). build_bank reads GATE 2026 stem marks tags; title/stem conflicts keep the title (frozen mocks) and go to `practice/tools/marks-conflicts.txt`. The GfG pool is nearly used up: what is left is software engineering, descriptive 1996–99 rows, 8085/numerical methods and ~40 hard image rows.
+## Working rules
+Work on a branch, then `main`; clear commit messages; never rewrite history or force-push. Update "Done" and "Remaining" above at the end of every session.

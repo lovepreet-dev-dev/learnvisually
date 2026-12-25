@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DATA = os.path.join(ROOT, "practice", "data")
 SITE = "https://www.learnvisually.fun"            # the main site: lessons, privacy, social image
 PRACTICE_SITE = "https://mock.learnvisually.fun"  # canonical address of the practice app, no slash at the end
-V = "20261225a"
+V = "20261225b"
 EXTRA_DIR = os.path.join(ROOT, "practice", "extra")
 # exams: id → name shown (same ids and names as LVPCore.EXAMS)
 EXAMS = {"gate": "GATE CSE", "net": "UGC NET", "isro": "ISRO", "bank": "Bank SO IT"}
