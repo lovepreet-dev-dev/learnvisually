@@ -41,9 +41,10 @@ Do not extract new questions, do not redesign content pages, improve explanation
    sign in, see the same progress; "Clear all"; sign out. (The sync rules themselves are tested in `cloud_test.mjs` against an in-memory server.)
 3. **Run `browser_check.mjs` and `extra_check.mjs` to the end.** Both passed on 2026-12-25 before the subdomain wiring (`BASE`/`FILES`, `fetchOld` in `ui.js`,
    root home links, `move.html`); the run after it was interrupted. The node tests (22 core, 8 sync, topic pages) pass on the final version.
-4. **Pre-launch review was interrupted, nothing was reported.** Three areas to review: scoring and odd input (NAT "-", ".", two tabs, time running out with a dialog
-   open, attempts saved before 2026-12-25); accounts and the two domains (untrusted rows reaching innerHTML, user switch on one browser, token expiry);
-   interface (contrast, 360 px, long code and tables, screen reader, focus after Check). Fix what is serious.
+4. **Fix what the pre-launch review found** (finished 2026-12-25 after going live): no blocker, 8 major, 30 minor; one major is already fixed (85ca427).
+   Details, evidence and suggested fixes: `../PRACTICE-REVIEW.md` in the private wrapper repo `learn_AND_fun`. Fix first: the last answer of a practice set is
+   only saved when "See your score" is pressed; table cells break words on phones; the question list on phones leaves the exam buttons active underneath;
+   two tabs on one test overwrite each other; what is chosen on the www home (exam, goal, mistakes link) does not reach mock.
 5. Known small things: the streak in the top bar does not refresh after answering the first question on the home page; `pages/algorithm.html?id=k-means`
    is 391 px wide on a 375 px phone (maybe old); not tested on real phones or Safari.
 6. **Search engines (user's accounts):** add `https://mock.learnvisually.fun` in Google Search Console (the verification tag is already on its home page) and submit
