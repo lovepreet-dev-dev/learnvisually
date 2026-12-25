@@ -30,7 +30,8 @@ Do not extract new questions, do not redesign content pages, improve explanation
   "Fix these now" and "Fix N mistakes"; daily goal, streak, bookmarks; weak topics, time per question; choice of exam filters everything.
 - **Supabase**: tables live with Row Level Security, trial-tested for two users and signed-out visitors (all refused as they should). Stored: every attempt with
   each answer, time and marks; bookmarks; exam, daily goal, unfinished sets.
-- **Live**: merged into `main`, pushed; both domains return 200, redirects checked, the first question answered on www arrived on mock with its streak.
+- **Live**: merged into `main`, pushed; both domains return 200, redirects checked, the first question answered on www arrived on mock with its
+  streak. The old copy on www stayed at first; fixed in 85ca427 and confirmed on the live sites. Everything is on GitHub, `main` = what is live.
 - **Extraction stopped**: no local or cloud scheduled task exists any more. The bank is as of commit 99cf7c3.
 
 ## Remaining (in this order)
@@ -39,7 +40,7 @@ Do not extract new questions, do not redesign content pages, improve explanation
 2. **Sign-in was never tried with a real Google account.** After 1: sign in on mock, finish a set, check the row in `practice_attempts`, open a second browser,
    sign in, see the same progress; "Clear all"; sign out. (The sync rules themselves are tested in `cloud_test.mjs` against an in-memory server.)
 3. **Run `browser_check.mjs` and `extra_check.mjs` to the end.** Both passed on 2026-12-25 before the subdomain wiring (`BASE`/`FILES`, `fetchOld` in `ui.js`,
-   root home links, `move.html`); the run after it was interrupted.
+   root home links, `move.html`); the run after it was interrupted. The node tests (22 core, 8 sync, topic pages) pass on the final version.
 4. **Pre-launch review was interrupted, nothing was reported.** Three areas to review: scoring and odd input (NAT "-", ".", two tabs, time running out with a dialog
    open, attempts saved before 2026-12-25); accounts and the two domains (untrusted rows reaching innerHTML, user switch on one browser, token expiry);
    interface (contrast, 360 px, long code and tables, screen reader, focus after Check). Fix what is serious.
@@ -47,7 +48,8 @@ Do not extract new questions, do not redesign content pages, improve explanation
    is 391 px wide on a 375 px phone (maybe old); not tested on real phones or Safari.
 6. **Search engines (user's accounts):** add `https://mock.learnvisually.fun` in Google Search Console (the verification tag is already on its home page) and submit
    `https://mock.learnvisually.fun/sitemap.xml`; same in Bing. The practice URLs submitted on 23 December were the www ones, which now redirect.
-7. When everything has run well for some days: set `"permanent": true` in `vercel.json` (now 307, so that it can be undone).
+7. Housekeeping: `feat/practice-platform` (local) and `claude/supabase-practice-progress` (GitHub) are fully merged into `main` and can be deleted.
+8. When everything has run well for some days: set `"permanent": true` in `vercel.json` (now 307, so that it can be undone).
 
 ## Future (agreed direction, start only when the user asks)
 1. **Explanations.** Measured 2026-12-25: every question has one, but GATE median 35 words, other exams 16 (ISRO 14, UGC NET 16, bank 20). 748 GATE and 2,908 other
