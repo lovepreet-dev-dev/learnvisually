@@ -41,10 +41,10 @@ Do not extract new questions, do not redesign content pages, improve explanation
 - **Extraction stopped**: no local or cloud scheduled task exists any more. The bank is as of commit 99cf7c3.
 
 ## Remaining (in this order)
-1. **User, needs their login:** Supabase dashboard → project learnvisually → Authentication → URL Configuration → add redirect URL
-   `https://mock.learnvisually.fun/**`. Better also set Site URL to `https://mock.learnvisually.fun/`. Until then Google sign-in from mock probably fails.
-2. **Sign-in was never tried with a real Google account.** After 1: sign in on mock, finish a set, check the row in `practice_attempts`, open a second browser,
-   sign in, see the same progress; "Clear all"; sign out. (The sync rules themselves are tested in `cloud_test.mjs` against an in-memory server.)
+1. Google sign-in on mock: **works** (2026-12-25). Supabase accepts `https://mock.learnvisually.fun/**` as a return address; a real account signed in and its first
+   set arrived in `practice_attempts` with both answers and times, plus its `practice_profile`. (Google refuses or hinders logins inside Claude's browser pane: use a normal browser.)
+2. Still to try with a real account: the same progress on a second device, sign-out, and the automatic sync of version site-v3 (tested only in `cloud_test.mjs`).
+   Google's page names the app "aezonbcneaszikaktbol.supabase.co": the app name / a custom auth domain would look more trustworthy.
 3. Browser checks: done, all pass on the present version (`browser_check` 48, `extra_check` 14, core 22, sync 8, topic pages).
 4. **Fix what the pre-launch review found** (finished 2026-12-25 after going live): no blocker, 8 major, 30 minor. Fixed so far: 1, 5, 7, 12, 13, 32 and
    for practice sets 26 and 29; 24 and 21 no longer apply (buttons removed).
@@ -122,7 +122,7 @@ Do not extract new questions, do not redesign content pages, improve explanation
 - `assets/cloud.js` (plain fetch, no supabase-js — rule 3) syncs on every practice page while signed in; localStorage stays what the pages read, so practice
   works signed out or offline. Rules: `LVPCore.syncPlan` + `mergeResume` (pure, tested). A new attempt field must be added in `toRow`/`fromRow` and as a column.
 - Dashboard settings it depends on (Authentication → URL Configuration): Google provider on, and a redirect URL for each address the app is served from.
-  **`https://mock.learnvisually.fun/**` still has to be added, see "Remaining" 1.** For local tests: `http://localhost:4173/practice/**`.
+  `https://mock.learnvisually.fun/**` is in place. For local tests: `http://localhost:4173/practice/**`.
 - Free plan: a project with no traffic for about a week is paused; sync then stops (practice does not) until it is restored in the dashboard.
 
 ## Topic pages
