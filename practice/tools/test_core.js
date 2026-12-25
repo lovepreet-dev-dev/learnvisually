@@ -88,6 +88,36 @@ t("topics vary between mocks (some topic in one mock, not in another)", function
   assert.ok(new Set(sets).size > 3);
 });
 
+/* ---- account sync rules (syncPlan) ---- */
+function A(id, state, at) { return { id: id, finished: at || "2026-12-01T00:00:0" + id.slice(1) + "Z", items: [{ id: "q1", s: "os", t: "x", state: state || "right" }] }; }
+function B(id) { return { id: id, s: "os", t: "x" }; }
+function brief(p) { return { push: p.push.map(function (a) { return a.id; }), pull: p.pull, drop: p.drop, markAdd: p.markAdd.map(function (b) { return b.id; }), markDel: p.markDel, markPull: p.markPull.map(function (b) { return b.id; }), markDrop: p.markDrop }; }
+var NONE = { push: [], pull: [], drop: [], markAdd: [], markDel: [], markPull: [], markDrop: [] };
+function plan(want, a, m, base, ra, rm) { assert.deepStrictEqual(brief(C.syncPlan(a, m, base, "me", ra, rm)), Object.assign({}, NONE, want)); }
+t("sync: first sign-in joins browser and account", function () {
+  plan({ push: ["a1"], pull: ["a2"], markAdd: ["b1"], markPull: ["b2"] }, [A("a1")], [B("b1")], null, ["a2"], [B("b2")]);
+});
+t("sync: nothing to do when both agree", function () {
+  plan({}, [A("a1")], [B("b1")], { user: "me", attempts: ["a1"], bookmarks: ["b1"] }, ["a1"], [B("b1")]);
+});
+t("sync: removed on another device is removed here, not sent back", function () {
+  plan({ drop: ["a1"], markDrop: ["b1"], push: ["a2"] }, [A("a1"), A("a2")], [B("b1")], { user: "me", attempts: ["a1"], bookmarks: ["b1"] }, [], []);
+});
+t("sync: bookmark removed here is removed from the account", function () {
+  plan({ markDel: ["b1"] }, [], [], { user: "me", attempts: [], bookmarks: ["b1"] }, [], [B("b1")]);
+});
+t("sync: a lost or damaged browser copy never deletes from the account", function () {
+  plan({ pull: ["a1"], markPull: ["b1"] }, [], null, { user: "me", attempts: ["a1"], bookmarks: ["b1"] }, ["a1"], [B("b1")]);
+});
+t("sync: another person's synced progress is not sent to my account", function () {
+  plan({ drop: ["a1"], markDrop: ["b1"], push: ["a2"], pull: ["a3"], markPull: ["b3"] }, [A("a1"), A("a2")], [B("b1")],
+    { user: "other", attempts: ["a1"], bookmarks: ["b1"] }, ["a3"], [B("b3")]);
+});
+t("question results are recomputed from attempts in time order", function () {
+  var q = C.questionsFrom([A("a2", "wrong"), A("a1", "right")], { q9: { last: "right" }, q1: { last: "skip" } });
+  assert.strictEqual(q.q1.last, "wrong"); assert.strictEqual(q.q1.right + q.q1.wrong, 2); assert.strictEqual(q.q9.last, "right");
+});
+
 /* ---- real bank: every record valid; report mock readiness ---- */
 var idx = JSON.parse(fs.readFileSync(path.join(ROOT, "practice/data/index.json"), "utf8")), all = [], ids = {};
 idx.forEach(function (e) {
