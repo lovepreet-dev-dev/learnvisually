@@ -46,7 +46,7 @@ Do not extract new questions, do not redesign content pages, improve explanation
 2. Still to try with a real account: the same progress on a second device, sign-out, and the automatic sync of version site-v3 (tested only in `cloud_test.mjs`).
    Google's page names the app "aezonbcneaszikaktbol.supabase.co": the app name / a custom auth domain would look more trustworthy.
 3. Browser checks: done, all pass on the present version (`browser_check` 48, `extra_check` 14, core 22, sync 8, topic pages).
-4. **Pre-launch review** (`../PRACTICE-REVIEW.md`, private wrapper repo): 38 findings, all handled on branch `fix/review-findings` except two left on purpose:
+4. **Pre-launch review** (`../PRACTICE-REVIEW.md`, private wrapper repo): 38 findings, all handled (live as `site-v4`) except two left on purpose:
    no. 3 (a test half done in the pre-25-December version is not carried over: a one-time case) and no. 36 (about 40 explanations mention "the notes", "the lab" or
    "GfG", which students cannot see: do it with the explanation work, in the bank sources). Numbers 19, 20, 21 and 24 went away with the export / delete buttons.
 5. Known small things: the streak in the top bar does not refresh after answering the first question on the home page; `pages/algorithm.html?id=k-means`
@@ -73,7 +73,7 @@ Do not extract new questions, do not redesign content pages, improve explanation
 - Browsers keep progress per address. `move.html` (www, in a hidden frame opened by `fetchOld()` in `ui.js`) hands the old www progress to mock and then clears it.
 - After changing anything in `practice/assets/`: raise `V` in `build_topic_pages.py` and run it, so browsers fetch the new files.
 - **Going back to an earlier version.** Restore points are git tags on GitHub: `site-v1` (before 25 December: ML home page, old practice pages), `site-v2` (new design,
-  one question at a time only), `site-v3` (all questions on one page or one by one, new link preview). Add a tag for every bigger change.
+  one question at a time only), `site-v3` (all questions on one page or one by one, new link preview), `site-v4` (review fixes). Add a tag for every bigger change.
   - Fastest, no code: Vercel → each of the two projects → Deployments → the older one → "Promote to production" (or "Instant Rollback").
   - In git, keeping the history: `git restore --source=site-v2 --staged --worktree . && git commit -m "Back to site-v2"`, then push `main`.
   - `site-v1` has no mock subdomain: its practice pages work only under www, so mock would look broken. Students' progress in the browser and in Supabase stays in every case.
