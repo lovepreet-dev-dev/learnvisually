@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Moving your progress | Learn Visually</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <!-- Opened in a hidden frame by mock.learnvisually.fun (practice/assets/ui.js, fetchOld). Hands the practice progress that this
+         browser saved under www.learnvisually.fun to that one address, and removes it here once it says it has it. -->
+    <script src="practice/assets/practice-core.js?v=20261225a"></script>
+    <script>
+      (function () {
+        var C = window.LVPCore, MOCK = "https://mock.learnvisually.fun";
+        if (window.parent === window) { location.replace(MOCK + "/"); return; }
+        window.addEventListener("message", function (e) {
+          if (e.origin === MOCK && e.source === window.parent && e.data === "taken") C.clearAll();
+        });
+        window.parent.postMessage(C.exportAll(), MOCK); // the browser delivers it only if the parent really is MOCK
+      })();
+    </script>
+  </body>
+</html>

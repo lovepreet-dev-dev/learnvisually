@@ -384,7 +384,7 @@
       <article class="guide">
         <header class="guide-hero">
           <div class="breadcrumbs">
-            <a href="../index.html">Home</a>
+            <a href="../ml.html">ML Studio</a>
             <span>/</span>
             <a href="${categoryHref(definition.category)}">${category.title}</a>
             <span>/</span>
@@ -430,7 +430,7 @@
       root.innerHTML = `
         <section class="page-hero algorithm-shell">
           <div class="breadcrumbs">
-            <a href="../index.html">Home</a>
+            <a href="../ml.html">ML Studio</a>
             <span>/</span>
             <a href="${categoryHref(definition.category)}">${category.title}</a>
             <span>/</span>

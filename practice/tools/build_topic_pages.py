@@ -1,37 +1,45 @@
 #!/usr/bin/env python3
-"""Build one static, indexable practice page per subtopic + one page per subject.
+"""Build every page of the practice app as static HTML (the design lives in practice/assets/app.css).
 
-  python3 practice/tools/build_topic_pages.py        (run after build_bank.py)
+  python3 practice/tools/build_topic_pages.py        (run after build_bank.py / build_extra.py)
 
-Writes (all generated — edit this script, not the pages):
-  practice/<subject>/<topic>.html  every PYQ of the topic, in sets of 10 (same split as LVPCore.topicSets), with
-                                   options, answer and step-by-step solution in the HTML (crawlable, works without JS).
-                                   practice/assets/topic.js turns each set into practice mode: pick answers, "Show answer
-                                   & explanation" per question, Submit → score out of the set size + the wrong ones,
-                                   attempt saved in the browser (key set:<s>/<t>/<n>, same as the hub/runner).
-  practice/<subject>/index.html    the subject's topics with question counts and set links.
-  practice/topics.json             list of generated pages (used by sitemap update below).
-  cs/<subject>/<topic>.html        (the "learn" pages) get a static link block to their practice page — in the hero and
-                                   under "Previous year questions" — between <!-- practice-link:start/end --> markers;
-                                   learn pages without a PYQ topic link to their subject's practice page.
-  sitemap.xml                      <url> entries for every generated page are kept between
-                                   <!-- practice-topics:start --> and <!-- practice-topics:end -->.
+Writes (all generated: edit this script, not the pages):
+  index.html + practice/index.html  the home page, from one template: a real first question, the exam choice and the subject sheet.
+                                    The site root also gets the Lessons section, the Search Console tag and the AdSense scripts.
+  practice/<subject>/index.html     the subject's topics with their sets.
+  practice/<subject>/<topic>.html   the topic's sets (GATE sets split as LVPCore.topicSets, other exams as LVPCore.orderedSets) and,
+                                    below, every question with options, answer and explanation (crawlable, works without JS).
+  practice/mock.html, stats.html, test.html, history.html   mock tests, progress, the solver's empty shell, old address of progress.
+  practice/topics.json              subjects and topics with counts (read by practice/assets/ui.js) + the list of pages.
+  cs/<subject>/<topic>.html         (the "learn" pages) get a static link block to their practice page, between
+                                    <!-- practice-link:start/end --> markers.
+  practice/sitemap.xml, robots.txt  for the practice domain (the main site keeps its own sitemap.xml, without practice pages).
+
+A page may only load files inside practice/ (relative) and link outside it with absolute addresses, so that practice/ can be
+served as the root of its own domain, https://mock.learnvisually.fun (a second Vercel project with root directory practice/).
+On the main site /practice/* redirects there (vercel.json), except the files its home page loads. Raise V after changing practice/assets/.
 """
 import glob, html, json, os, re, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DATA = os.path.join(ROOT, "practice", "data")
-SITE = "https://www.learnvisually.fun"
-V = "20261223c"
+SITE = "https://www.learnvisually.fun"            # the main site: lessons, privacy, social image
+PRACTICE_SITE = "https://mock.learnvisually.fun"  # canonical address of the practice app, no slash at the end
+V = "20261225a"
 EXTRA_DIR = os.path.join(ROOT, "practice", "extra")
-# extra exams: id → (name in headings, short name on set buttons, text shown with the score)
-XGROUPS = {"net": ("UGC NET Computer Science", "NET", "With UGC NET marking (2 marks each, no negative marks)"),
-           "bank": ("Bank SO IT — SBI and IBPS", "Bank", "With bank marking (1 mark each, −¼ for a wrong answer)"),
-           "isro": ("ISRO Computer Science", "ISRO", "With ISRO marking (−⅓ for a wrong answer)"),
-           "unverified": ("Practice (unverified)", "Extra", "One mark each, no negative marks")}
+# exams: id → name shown (same ids and names as LVPCore.EXAMS)
+EXAMS = {"gate": "GATE CSE", "net": "UGC NET", "isro": "ISRO", "bank": "Bank SO IT"}
+# extra exams, in the order used in topics.json: id → (long name, short name)
+XGROUPS = {"net": ("UGC NET Computer Science", "NET"), "bank": ("Bank SO IT (SBI and IBPS)", "Bank"),
+           "isro": ("ISRO Computer Science", "ISRO"), "unverified": ("Practice (unverified)", "Extra")}
 EXTRA = {"ga": "General Aptitude", "maths": "Engineering & Discrete Maths", "dl": "Digital Logic",
          "prog": "C Programming", "cn": "Computer Networks"}
 ORDER = ["ga", "maths", "dl", "coa", "prog", "ds", "algo", "toc", "cd", "os", "dbms", "cn"]
+# only on the site root: Search Console ownership (removing it un-verifies the site) and AdSense
+ROOT_HEAD = ('<meta name="google-site-verification" content="8XcYJZqQY--6aCE0Ac1tsZg6eQW9CNWaH0Ir372o58E" />',
+             '<script defer src="./assets/adsense-config.js?v=20260827120000"></script>',
+             '<script defer src="./assets/adsense.js?v=20260827120000"></script>')
+STARTER = ("cn", "application-layer", "gatecs-2026-s2-221471")  # the question on the home page for a first visit
 
 
 def catalog():
@@ -65,19 +73,28 @@ def plain(s, n=None):
     return t if n is None or len(t) <= n else t[:n - 1].rsplit(" ", 1)[0] + "…"
 
 
-def head(title, desc, url, depth, extra_ld):
-    r = "../" * depth
+def many(n, one, more=None):
+    return f"{n:,} {one if n == 1 else more or one + 's'}"
+
+
+def head(title, desc, url, assets, ld=None, scripts=("pages.js",), extra="", robots=""):
+    """assets = relative path from the page to practice/assets/"""
+    ld_tag = f'\n    <script type="application/ld+json">{jsafe(ld)}</script>' if ld else ""
+    js = "".join(f'\n    <script defer src="{assets}{f}?v={V}"></script>' for f in ("practice-core.js", "ui.js") + tuple(scripts))
+    icon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' "
+            "fill='%232335b5'/%3E%3C/svg%3E")
     return f"""<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{esc(title)}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{esc(title)}</title>{extra}
     <!-- meta:start -->
     <meta name="description" content="{esc(desc)}" />
-    <meta name="author" content="Learn Visually" />
-    <meta name="theme-color" content="#0d7a72" />
+    <meta name="author" content="Learn Visually" />{robots}
+    <meta name="theme-color" content="#2335b5" />
     <link rel="canonical" href="{url}" />
+    <link rel="icon" href="{icon}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Learn Visually" />
     <meta property="og:title" content="{esc(title)}" />
@@ -87,8 +104,7 @@ def head(title, desc, url, depth, extra_ld):
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{esc(title)}" />
     <meta name="twitter:description" content="{esc(desc)}" />
-    <!-- meta:end -->
-    <script type="application/ld+json">{json.dumps(extra_ld, ensure_ascii=False)}</script>
+    <!-- meta:end -->{ld_tag}
     <script>
       (function () {{
         try {{
@@ -98,24 +114,35 @@ def head(title, desc, url, depth, extra_ld):
         }} catch (e) {{ document.documentElement.setAttribute("data-theme", "light"); }}
       }})();
     </script>
-    <link rel="stylesheet" href="{r}assets/styles.css?v=20261005180000" />
-    <link rel="stylesheet" href="{r}cs/assets/cs.css?v=20261217a" />
-    <link rel="stylesheet" href="{r}practice/assets/practice.css?v={V}" />
-    <script defer src="{r}cs/assets/cs-catalog.js?v=20261217y9"></script>
-    <script defer src="{r}cs/assets/cs.js?v=20261222a"></script>
-    <script defer src="{r}practice/assets/practice-core.js?v={V}"></script>
-    <script defer src="{r}practice/assets/topic.js?v={V}"></script>
+    <link rel="stylesheet" href="{assets}app.css?v={V}" />{js}
   </head>
 """
 
 
-def crumbs(items):
+def jsafe(x):
+    return json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
+
+
+def page(head_html, name, main, app, attrs="", note=""):
+    """app = relative path from the page to practice/"""
+    return (head_html + f'  <body data-lvp-page="{name}"{attrs}>\n    <a class="skip" href="#main">Go to the content</a>\n'
+            f'    <main id="main"><div class="wrap">\n{main}\n    </div></main>\n' + footer(app, note) + "  </body>\n</html>\n")
+
+
+def footer(app, note=""):
+    return (f'    <footer class="foot"><div class="wrap">\n{note}<nav aria-label="More"><a href="{app}index.html">Practice</a> '
+            f'<a href="{app}mock.html">Mock tests</a> <a href="{app}stats.html">Progress</a> <a href="{SITE}/cs/index.html">Computer science lessons</a> '
+            f'<a href="{SITE}/ml.html">Machine learning lessons</a> <a href="{SITE}/privacy.html">Privacy</a></nav>\n    </div></footer>\n')
+
+
+SOURCES = ("<p>GATE and UGC NET questions come from the official papers, reworded. Answers follow the official keys where they exist; none were "
+           "published for GATE 1991 to 1995, so those are solved here. SBI and IBPS do not publish papers, so bank questions are as candidates recalled them. "
+           "Every explanation is our own.</p>\n")
+
+
+def crumbs_ld(items):
     return {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
-
-
-def kind(q):
-    return "NAT" if q.get("nat") else ("MSQ" if isinstance(q.get("answer"), list) else "MCQ")
 
 
 def answer_text(q):
@@ -123,43 +150,46 @@ def answer_text(q):
         lo, hi = q["nat"][0], q["nat"][-1]
         return f"{lo}" if lo == hi else f"{lo} to {hi}"
     a = q["answer"] if isinstance(q["answer"], list) else [q["answer"]]
-    return ", ".join(f"({chr(65 + k)})" for k in a)
+    return ", ".join(chr(65 + k) for k in a)
+
+
+def marks_text(q):  # same words as LV.marks
+    m = q.get("marks")
+    if not m:
+        return "marks not on record"
+    neg = q["neg"] if "neg" in q else (m / 3 if q["type"] == "MCQ" else 0)
+    word = "⅓" if abs(neg - 1 / 3) < .01 else "⅔" if abs(neg - 2 / 3) < .01 else "¼" if neg == .25 else f"{neg:g}"
+    return many(m, "mark") + (f", −{word} if wrong" if q["type"] == "MCQ" and neg else ", no negative marks")
+
+
+SCRIBBLE = ('<svg viewBox="0 0 36 36" aria-hidden="true"><path pathLength="1" '
+            'd="M7 11 27 6 5 17 32 11 4 23 33 18 7 29 31 25 14 32 25 31"/></svg>')
+
+
+def options_form(q, name):  # an MCQ exactly as LV.answerHTML draws it, so that nothing moves when the script takes over
+    return ('<ul class="opts" role="radiogroup" aria-label="Options">' + "".join(
+        f'<li><label class="opt"><input type="radio" name="{name}" value="{k}" /><span class="obub" aria-hidden="true">{chr(65 + k)}{SCRIBBLE}</span>'
+        f'<span class="otext">{o}</span></label></li>' for k, o in enumerate(q["options"])) + "</ul>")
 
 
 def question_html(q, n):
-    k = kind(q)
-    marks = f"{q['marks']} mark{'s' if q['marks'] == 2 else ''}" if q.get("marks") else "marks not on record"
-    data = {"type": k}
-    if k == "NAT":
-        data["nat"] = q["nat"]
+    h = [f'<article class="lvt-q" id="q-{esc(q["id"])}" data-id="{esc(q["id"])}">',
+         f'<div class="q-meta"><b>Question {n}</b><span>{esc(q["label"])}</span><span>{marks_text(q)}</span></div>',
+         f'<div class="q-text">{q["q"]}</div>']
+    if q["type"] == "NAT":
+        h.append('<p class="note">The answer is a number.</p>')
     else:
-        data["answer"] = q["answer"]
-    h = [f'<article class="lvt-q" id="q-{esc(q["id"])}" data-id="{esc(q["id"])}" data-q=\'{esc(json.dumps(data))}\' '
-         f'data-marks="{q.get("marks") or 1}"' + (f' data-neg="{q["neg"]}"' if "neg" in q else "") + ">",
-         f'<header class="lvt-qhead"><span class="lvt-qno">Q{n}</span><span class="lvt-tag">{esc(q["label"])}</span>'
-         f'<span class="lvt-tag">{k} · {marks}</span></header>',
-         f'<div class="lvt-qtext">{q["q"]}</div>']
-    if k == "NAT":
-        h.append('<label class="lvt-nat">Your answer <input type="text" inputmode="decimal" autocomplete="off" '
-                 f'aria-label="Your numerical answer for question {n}" /></label>')
-    else:
-        typ = "checkbox" if k == "MSQ" else "radio"
-        if k == "MSQ":
-            h.append('<p class="lvp-muted lvt-hint">More than one option may be correct.</p>')
-        h.append('<ol class="lvt-opts">')
-        for i, o in enumerate(q["options"]):
-            h.append(f'<li><label><input type="{typ}" name="a-{esc(q["id"])}" value="{i}" />'
-                     f'<span class="lvt-letter">{chr(65 + i)}</span><span class="lvt-otext">{o}</span></label></li>')
-        h.append("</ol>")
-    sol = "".join(f"<li>{s}</li>" for s in (q.get("solution") or []))
-    h.append(f'<details class="lvt-ans"><summary>Show answer &amp; explanation</summary>'
-             f'<p class="lvt-correct"><b>Answer:</b> {esc(answer_text(q))}</p>'
-             + (f"<ol>{sol}</ol>" if sol else "") + "</details>")
+        if q["type"] == "MSQ":
+            h.append('<p class="note">More than one option may be right.</p>')
+        h.append('<ol class="lvt-opts">' + "".join(f"<li>{o}</li>" for o in q["options"]) + "</ol>")
+    sol = "".join(f"<li>{x}</li>" for x in (q.get("solution") or []))
+    h.append(f'<details class="lvt-ans"><summary>Show the answer</summary><div class="explain"><p><b>Answer: {esc(answer_text(q))}</b></p>'
+             + (f"<ol>{sol}</ol>" if sol else "") + "</div></details>")
     h.append("</article>")
     return "\n".join(h)
 
 
-def cut(items, size=10):  # extra sets keep the order in which papers were added, so older sets never change
+def cut(items, size=10):  # sets of the other exams keep the order in which papers were added (LVPCore.orderedSets)
     sets = [items[i:i + size] for i in range(0, len(items), size)]
     if len(sets) > 1 and len(sets[-1]) < (size + 1) // 2:
         last = sets.pop()
@@ -167,147 +197,244 @@ def cut(items, size=10):  # extra sets keep the order in which papers were added
     return sets
 
 
-def extra_sets(extras):
-    """[(group id, set number, items)] in XGROUPS order"""
-    return [(g, k + 1, st) for g in XGROUPS for k, st in enumerate(cut([q for q in extras if q["group"] == g]))]
+def bubbles(n):
+    return '<span class="strip" aria-hidden="true">' + '<i class="bub"></i>' * n + "</span>"
 
 
-def names_of(extras):
-    have = {q["group"] for q in extras}
-    return " and ".join(n for g, n in (("net", "UGC NET CS"), ("bank", "SBI / IBPS SO IT"), ("isro", "ISRO")) if g in have) or "exam"
+def exam_choice(have, legend):
+    return (f'<fieldset class="exams"><legend class="sr">{legend}</legend>' + "".join(
+        f'<label><input type="radio" name="exam" value="{g}"{" checked" if i == 0 else ""} />{EXAMS[g]}</label>'
+        for i, g in enumerate(g for g in EXAMS if g in have)) + "</fieldset>")
 
 
-def topic_page(s, t, title, stitle, items, cs_page, extras=()):
+def year_span(qs):
+    y = sorted({int(q["year"]) for q in qs if str(q.get("year") or "").isdigit()})
+    return "" if not y else str(y[0]) if len(y) == 1 else f"{y[0]} to {y[-1]}"
+
+
+def join_and(parts):
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def topic_page(s, t, title, stitle, items, learn, extras=()):
     sets = topic_sets(items)
-    years = sorted({int(q["year"]) for q in items if str(q.get("year", "")).isdigit() and str(q.get("exam", "")).startswith("GATE")})
-    yr = f"{years[0]}–{years[-1]}" if len(years) > 1 else (str(years[0]) if years else "")
-    other = sum(not str(q.get("exam", "")).startswith("GATE") for q in items)
-    ng = len(items) - other
-    m1 = sum(q.get("marks") == 1 for q in items)
-    m2 = sum(q.get("marks") == 2 for q in items)
-    n = len(items)
-    xs, xn, xname = extra_sets(extras), len(extras), names_of(extras)
-    url = f"{SITE}/practice/{s}/{t}.html"
-    ptitle = f"{title} GATE PYQs ({n} questions, {yr}) with solutions | Learn Visually"
-    desc = (f"Practise all {n} GATE CSE previous year questions on {title} ({stitle}, {yr}) in sets of 10. "
-            f"Answer, check each answer with a step-by-step explanation, submit for your score. Free, no sign-up.")
-    if xn and n:
-        ptitle = f"{title} PYQs: {n} GATE + {xn} {xname} questions | Learn Visually"
-        desc = (f"Practise {n} GATE CSE and {xn} {xname} previous questions on {title} ({stitle}) in sets of 10. "
-                f"Check each answer with a step-by-step explanation, submit for your score. Free, no sign-up.")
-    elif xn:
-        ptitle = f"{title}: {xn} {xname} questions with solutions | Learn Visually"
-        desc = (f"Practise {xn} {xname} previous questions on {title} ({stitle}) in sets of 10. "
-                f"Check each answer with a step-by-step explanation, submit for your score. Free, no sign-up.")
-    exams = "GATE CSE" if n and not xn else f"GATE CSE, {xname}" if n else xname
+    by_g = {g: [q for q in extras if q["group"] == g] for g in XGROUPS}
+    xs = {g: cut(l) for g, l in by_g.items() if l}
+    n, xn = len(items), len(extras)
+    counts = ([f"{n} GATE"] if n else []) + [f"{len(by_g[g])} {EXAMS.get(g, XGROUPS[g][1])}" for g in xs]
+    url = f"{PRACTICE_SITE}/{s}/{t}.html"
+    span = year_span([q for q in items if str(q.get("exam", "")).startswith("GATE")])
+    ptitle = f"{title}: {join_and(counts)} questions with solutions | Learn Visually"
+    desc = (f"Practise {join_and(counts)} previous year questions on {title} ({stitle}" + (f", GATE {span}" if span else "") +
+            ") in sets of 10. Every answer is checked at once and explained. Free, no sign-up needed.")
+    exams = join_and((["GATE CSE"] if n else []) + [EXAMS.get(g, XGROUPS[g][1]) for g in xs])
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Quiz", "name": f"{title} — {exams} previous year questions", "about": title,
+        {"@type": "Quiz", "name": f"{title}: {exams} previous year questions", "about": title,
          "educationalLevel": exams, "numberOfQuestions": n + xn, "url": url, "inLanguage": "en",
          "isAccessibleForFree": True, "provider": {"@type": "Organization", "name": "Learn Visually", "url": SITE}},
-        crumbs([("Practice", f"{SITE}/practice/"), (stitle, f"{SITE}/practice/{s}/"), (title, url)])]}
-    out = [head(ptitle, desc, url, 2, ld),
-           f'  <body data-cs-root="../../" data-lvt="topic" data-lvt-s="{s}" data-lvt-t="{t}" data-lvt-title="{esc(title)}">',
-           '    <div class="site-shell">', '      <section class="section lvt-page">',
-           f'<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › '
-           f'<a href="index.html">{esc(stitle)}</a> › <span aria-current="page">{esc(title)}</span></nav>',
-           f"<h1>{esc(title)} — {'GATE ' if n else ''}previous year questions</h1>",
-           f'<p class="lvt-lede">GATE papers have not asked this topic. Here are {xn} {esc(xname)} question{"s" if xn > 1 else ""} on '
-           f"<b>{esc(title)}</b>, reworded with our own step-by-step solutions, in sets of up to 10. Your scores stay in this browser.</p>"
-           if not n else f'<p class="lvt-lede">All {ng} GATE CSE questions on <b>{esc(title)}</b> from {yr} '
-           f"({m1} one-mark, {m2} two-mark{', ' + str(ng - m1 - m2) + ' marks not on record' if ng - m1 - m2 > 0 else ''}), "
-           + (f"plus {other} UGC NET / ISRO question{'s' if other > 1 else ''}, " if other else "") + f"reworded with our own step-by-step solutions. Pick a set of 10, answer the questions, open "
-           f"<i>Show answer &amp; explanation</i> under any question, or answer all of them and press <i>Submit</i> "
-           f"for your score. Your scores stay in this browser.</p>"
-           + (f'<p class="lvt-lede">Below the GATE sets: {xn} {esc(xname)} question{"s" if xn > 1 else ""} on the same topic, in their own sets.</p>' if xn else "")]
-    if cs_page:
-        out.append(f'<p class="lvt-learn">New to this topic? <a href="../../cs/{s}/{t}.html">Learn {esc(title)} '
-                   f"visually</a> first.</p>")
-    gate_nav = '<span class="lvt-setgroup">GATE</span>' if xs and sets else ""
-    xnav = ""
-    for g, k, st in xs:
-        xnav += (f'<span class="lvt-setgroup">{esc(XGROUPS[g][0])}</span>' if k == 1 else "") + (
-            f'<a class="lvp-set lvp-xset" href="#set-{g}-{k}" data-set="{g}-{k}">{XGROUPS[g][1]} set {k}<span class="lvt-setn">{len(st)} Q</span></a>')
-    out.append('<nav class="lvt-setnav" aria-label="Question sets">' + gate_nav + "".join(
-        f'<a class="lvp-set" href="#set-{k + 1}" data-set="{k + 1}">Set {k + 1}'
-        f'<span class="lvt-setn">{len(st)} Q</span></a>' for k, st in enumerate(sets)) + xnav + "</nav>")
+        crumbs_ld([("Practice", f"{PRACTICE_SITE}/"), (stitle, f"{PRACTICE_SITE}/{s}/"), (title, url)])]}
+
+    def row(k, st):
+        num = k.split("-")[-1]
+        href = f"../test.html?mode=set&amp;s={s}&amp;t={t}&amp;n={k}"
+        label = f"set {num}" if "-" not in k else f"{EXAMS.get(k.split('-')[0], 'Extra')} set {num}"
+        return (f'<li><div class="sheet-row sheet-set" data-set="{k}"><span class="name">Set {num}</span>{bubbles(len(st))}'
+                f'<span class="acts"><span class="count num">{many(len(st), "question")}</span>'
+                f'<a class="btn btn-ink" href="{href}" aria-label="Start {label}">Start</a></span></div></li>')
+
+    def group(g, name, qs, keyed):
+        yr = year_span(qs)
+        return (f'<section class="setgroup" data-exam="{g}"><h2>{esc(name)}: {many(len(qs), "question")}{", " + yr if yr else ""}</h2>\n'
+                f'<ol class="sheet">' + "\n".join(row(k, st) for k, st in keyed) + "</ol></section>")
+
+    out = [f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Practice</a> / <a href="index.html">{esc(stitle)}</a></nav>',
+           f'<header class="page-head"><h1>{esc(title)}</h1>',
+           f'<p class="lede">Answer one question at a time and see the reason straight away. {"Each set takes" if n + xn > 10 else "It takes"} about 15 minutes, and you can stop anywhere.</p>']
+    if learn:
+        out.append(f'<p style="margin-top:12px"><a href="{SITE}/cs/{s}/{t}.html">Read the lesson first</a> if this topic is new to you.</p>')
+    out.append("</header>")
+    if n:
+        out.append(group("gate", "GATE CSE", items, [(str(i + 1), st) for i, st in enumerate(sets)]))
+    for g, ss in xs.items():
+        out.append(group(g, EXAMS.get(g, XGROUPS[g][0]), by_g[g], [(f"{g}-{i + 1}", st) for i, st in enumerate(ss)]))
+    out.append(f'<section class="reader"><details><summary>Read all {n + xn} questions with answers</summary>')
     qn = 0
-    for k, st in enumerate(sets):
-        out.append(f'<section class="lvt-set" id="set-{k + 1}" data-set="{k + 1}" aria-labelledby="set-{k + 1}-h">')
-        out.append(f'<h2 id="set-{k + 1}-h">Set {k + 1} <span class="lvp-muted">· questions {qn + 1}–{qn + len(st)}</span></h2>')
+    for i, st in enumerate(sets):
+        out.append(f'<section class="lvt-set" id="set-{i + 1}" data-set="{i + 1}"><h3>GATE CSE set {i + 1}</h3>')
         for q in st:
             qn += 1
             out.append(question_html(q, qn))
-        out.append(f'<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit set {k + 1}'
-                   f'</button><button type="button" class="button lvt-reset">Clear answers</button></div>'
-                   f'<div class="lvt-result" aria-live="polite"></div>')
         out.append("</section>")
-    for g, k, st in xs:
-        name = f"{XGROUPS[g][1]} set {k}"
-        out.append(f'<section class="lvt-set lvt-x" id="set-{g}-{k}" data-set="{g}-{k}" data-name="{name}" '
-                   f'data-marking="{XGROUPS[g][2]}" aria-labelledby="set-{g}-{k}-h">')
-        out.append(f'<h2 id="set-{g}-{k}-h">{esc(XGROUPS[g][0])} — set {k} <span class="lvp-muted">· {len(st)} question{"s" if len(st) > 1 else ""}</span></h2>')
-        for i, q in enumerate(st):
-            out.append(question_html(q, i + 1))
-        out.append(f'<div class="lvt-submitbar"><button type="button" class="button primary lvt-submit">Submit {name}'
-                   f'</button><button type="button" class="button lvt-reset">Clear answers</button></div>'
-                   f'<div class="lvt-result" aria-live="polite"></div>')
-        out.append("</section>")
-    foot = []
-    if any(q["group"] == "net" for q in extras):
-        foot.append("UGC NET questions are from the official papers, reworded; answers checked against the official final keys where they exist.")
-    if any(q["group"] == "bank" for q in extras):
-        foot.append("SBI and IBPS do not publish their papers: bank questions are recalled by candidates (memory-based), reworded and solved here.")
-    if foot:
-        out.append(f'<p class="lvp-muted lvt-foot">{" ".join(foot)}</p>')
-    if not n:
-        out.append(f'<p class="lvp-muted lvt-foot"><a href="index.html">More {esc(stitle)} topics</a> · <a href="../stats.html">Your progress</a></p>')
-    else:
-        out.append(f'<p class="lvp-muted lvt-foot">GATE questions are from the official GATE CSE papers, reworded; answers checked '
-               f'against the official keys where they exist (none were published for 1991–1995; those are solved and checked here). Labels give the paper and year. <a href="index.html">More {esc(stitle)} topics</a> · '
-               f'<a href="../stats.html">Your progress</a></p>')
-    out += ["      </section>", "    </div>", "  </body>", "</html>", ""]
-    info = []
-    for g in XGROUPS:
-        c = [len(st) for gg, k, st in xs if gg == g]
-        if c:
-            info.append({"id": g, "short": XGROUPS[g][1], "count": sum(c), "sets": len(c)})
-    return "\n".join(out), len(sets), info
+    for g, ss in xs.items():
+        for i, st in enumerate(ss):
+            out.append(f'<section class="lvt-set lvt-x" id="set-{g}-{i + 1}" data-set="{g}-{i + 1}"><h3>{esc(EXAMS.get(g, XGROUPS[g][0]))} set {i + 1}</h3>')
+            out += [question_html(q, k + 1) for k, q in enumerate(st)]
+            out.append("</section>")
+    out.append("</details></section>")
+    info = [{"id": g, "short": XGROUPS[g][1], "count": len(by_g[g]), "sets": len(ss)} for g, ss in xs.items()]
+    h = head(ptitle, desc, url, "../assets/", ld)
+    return page(h, "topic", "\n".join(out), "../", f' data-s="{s}" data-t="{t}"', SOURCES), len(sets), info
+
+
+def totals(topics):
+    c = {g: 0 for g in EXAMS}
+    for x in topics:
+        c["gate"] += x["count"]
+        for g in x["extra"]:
+            c[g["id"]] = c.get(g["id"], 0) + g["count"]
+    return {g: n for g, n in c.items() if n}
 
 
 def subject_page(s, stitle, topics):
-    url = f"{SITE}/practice/{s}/"
-    n = sum(x["count"] for x in topics)
-    xn = sum(g["count"] for x in topics for g in x["extra"])
-    ptitle = f"{stitle} GATE PYQs by topic ({n} questions) | Learn Visually"
-    if xn:
-        ptitle = f"{stitle} PYQs by topic: " + (f"{n} GATE + " if n else "") + f"{xn} UGC NET / bank SO IT / ISRO | Learn Visually"
-    desc = ("" if n else f"{xn} UGC NET and bank SO IT questions on {stitle}, topic by topic, in sets of 10 with answers and step-by-step "
-            f"solutions. Free practice; scores saved in your browser.") or (f"{n} GATE CSE previous year questions on {stitle}, topic by topic, in sets of 10 with answers and "
-            f"step-by-step solutions. Free practice; scores saved in your browser.")
+    url = f"{PRACTICE_SITE}/{s}/"
+    c = totals(topics)
+    counts = join_and([f"{n:,} {EXAMS.get(g, 'extra').replace(' CSE', '')}" for g, n in c.items()])
+    ptitle = f"{stitle}: {counts} questions by topic | Learn Visually"
+    desc = f"{counts} previous year questions on {stitle} in {many(len(topics), 'topic')}, in sets of 10 with answers and explanations. Free practice, no sign-up needed."
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "CollectionPage", "name": f"{stitle} GATE PYQs by topic", "url": url},
-        crumbs([("Practice", f"{SITE}/practice/"), (stitle, url)])]}
-    out = [head(ptitle, desc, url, 2, ld),
-           f'  <body data-cs-root="../../" data-lvt="subject" data-lvt-subject="{s}">', '    <div class="site-shell">',
-           '      <section class="section lvt-page">',
-           f'<nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="../index.html">GATE practice</a> › '
-           f'<span aria-current="page">{esc(stitle)}</span></nav>',
-           f"<h1>{esc(stitle)} — {'GATE ' if n else ''}PYQs by topic</h1>",
-           f'<p class="lvt-lede">' + " and ".join(([f"{n} GATE"] if n else []) + ([f"{xn} UGC NET / bank SO IT / ISRO"] if xn else [])) +
-           f' previous year questions in {len(topics)} topics. Open a topic to practise its '
-           f"questions in sets of 10.</p>", '<ul class="lvt-topiclist">']
+        {"@type": "CollectionPage", "name": f"{stitle} previous year questions by topic", "url": url},
+        crumbs_ld([("Practice", f"{PRACTICE_SITE}/"), (stitle, url)])]}
+    rows = []
     for x in topics:
-        sets = "".join(f'<a class="lvp-set" href="{x["topic"]}.html#set-{k}" data-key="set:{s}/{x["topic"]}/{k}">Set {k}</a>'
-                       for k in range(1, x["sets"] + 1))
-        sets += "".join(f'<a class="lvp-set lvp-xset" href="{x["topic"]}.html#set-{g["id"]}-{k}" data-key="set:{s}/{x["topic"]}/{g["id"]}-{k}">{g["short"]} {k}</a>'
-                        for g in x["extra"] for k in range(1, g["sets"] + 1))
-        meta = [f'{x["count"]} GATE PYQs · {x["years"]}'] if x["count"] else []
-        meta += [f'{g["count"]} {g["short"]}' for g in x["extra"]]
-        out.append(f'<li><div class="lvp-topic-name"><a href="{x["topic"]}.html">{esc(x["title"])}</a>'
-                   f'<span class="lvp-muted">{" · ".join(meta)}</span></div>'
-                   f'<div class="lvp-setrow">{sets}</div></li>')
-    out += ["</ul>", "      </section>", "    </div>", "  </body>", "</html>", ""]
-    return "\n".join(out)
+        keys = ([("gate", x["count"], x["sets"])] if x["count"] else []) + [(g["id"], g["count"], g["sets"]) for g in x["extra"]]
+        sub = " ".join(f'<span data-n="{g}">{many(n, EXAMS.get(g, "Extra") + " question")}{", " + x["years"].replace("–", " to ") if g == "gate" and x["years"] != "0" else ""}</span>' for g, n, _ in keys)
+        links = "".join(
+            f'<a class="setlink num" href="../test.html?mode=set&amp;s={s}&amp;t={x["topic"]}&amp;n={k}" data-key="set:{s}/{x["topic"]}/{k}" data-exam="{g}" '
+            f'aria-label="{esc(x["title"])}, {EXAMS.get(g, "Extra")} set {i}">Set {i}</a>'
+            for g, _, m in keys for i in range(1, m + 1) for k in [str(i) if g == "gate" else f"{g}-{i}"])
+        rows.append(f'<li><div class="sheet-row sheet-topic"><div><a class="name" href="{x["topic"]}.html">{esc(x["title"])}</a>'
+                    f'<span class="sub num">{sub}</span></div><div class="setlinks">{links}</div></div></li>')
+    test = (f'<a class="btn" id="subject-test" href="../test.html?mode=subject&amp;s={s}&amp;count=20">Timed test, {min(20, c["gate"])} random questions</a>' if c.get("gate") else "")
+    main_html = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Practice</a></nav>\n'
+                 f'<header class="page-head"><h1>{esc(stitle)}</h1><p class="lede">Open a topic, or start one of its sets of 10 straight away.</p></header>\n'
+                 f'<section class="sec" style="margin-top:36px"><div class="sec-head">{exam_choice(c, "Show questions for")}{test}</div>\n'
+                 f'<ul class="sheet">' + "\n".join(rows) + "</ul>\n"
+                 f'<p id="none" class="muted" hidden>No {esc(stitle)} questions for this exam. Choose another exam above.</p></section>')
+    return page(head(ptitle, desc, url, "../assets/", ld), "subject", main_html, "../", f' data-s="{s}"', SOURCES)
+
+
+def sheet_static(subj, app):  # the subject sheet for GATE; pages.js redraws it for the chosen exam and with what is done
+    rows = []
+    for s in subj:
+        c = totals(s["topics"])
+        gate = [t for t in s["topics"] if t["count"]]
+        tops, n = (gate, c["gate"]) if gate else (s["topics"], sum(c.values()))
+        rows.append(f'<li><a class="sheet-row" href="{app}{s["id"]}/index.html"><span class="name">{esc(s["title"])}</span>{bubbles(len(tops))}'
+                    f'<span class="count num">{many(n, "question")}</span></a></li>')
+    return '<ul class="sheet" id="sheet">' + "\n".join(rows) + "</ul>"
+
+
+def home_page(subj, root):
+    app, url = ("practice/", f"{SITE}/") if root else ("", f"{PRACTICE_SITE}/")
+    files = app + "assets/"
+    if root:  # its links go straight to the practice domain; only its scripts and styles come from practice/
+        app = f"{PRACTICE_SITE}/"
+    c = totals([t for s in subj for t in s["topics"]])
+    total = sum(c.values())
+    q = next(x for x in json.load(open(os.path.join(DATA, STARTER[0], STARTER[1] + ".json"))) if x["id"] == STARTER[2])
+    title = "GATE CSE, UGC NET, ISRO and bank SO practice: past questions and mock tests | Learn Visually"
+    desc = (f"{total:,} past questions for GATE CSE, UGC NET, ISRO and bank SO IT, topic by topic in sets of 10, with every answer explained, "
+            "10 full GATE mock tests and your progress saved. Free, no sign-up needed.")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": f"{url}#website", "url": url, "name": "Learn Visually", "description": desc, "inLanguage": "en"},
+        {"@type": "EducationalOrganization", "name": "Learn Visually", "url": f"{SITE}/", "logo": f"{SITE}/assets/og-image.jpg"}]}
+    tags = "".join("\n    " + x for x in (ROOT_HEAD if root else ROOT_HEAD[:1]))  # ownership proof on both domains, ads only on the main one
+    starter = {k: q[k] for k in ("id", "label", "subject", "topic", "type", "marks", "q", "options", "answer", "solution")}
+    main_html = f"""<div class="now">
+<section class="now-main" id="now">
+<h1>Start with one real exam question</h1>
+<p class="lede">{total:,} past questions for GATE CSE, UGC NET, ISRO and bank SO, each one explained. Here is the first.</p>
+<div id="starter" style="margin-top:32px">
+<div class="q-meta"><span>{esc(q["label"])}</span><span>{marks_text(q)}</span></div>
+<div class="q-text">{q["q"]}</div>
+<div id="starter-ans">{options_form(q, "first")}</div>
+<button type="button" class="btn btn-ink btn-big" id="starter-go" style="margin-top:20px" hidden>Check my answer</button>
+</div>
+<script type="application/json" id="starter-data">{jsafe(starter)}</script>
+</section>
+<aside class="today" id="today" aria-label="Today"></aside>
+</div>
+<section class="sec" id="syllabus">
+<div class="sec-head"><h2>Your answer sheet</h2><p>One bubble for each topic. It fills as you finish its sets.</p></div>
+<div style="margin-bottom:14px">{exam_choice(EXAMS, "I am preparing for")}</div>
+{sheet_static(subj, app)}
+</section>
+<section class="sec">
+<div class="sec-head"><div><h2>Sit a full GATE paper</h2><p style="margin-top:10px">10 mock tests of 65 real questions, 100 marks and 3 hours, on a screen that works like the real one. No question comes twice.</p></div>
+<a class="btn" href="{app}mock.html">See the mock tests</a></div>
+</section>"""
+    if root:
+        main_html += """
+<section class="sec">
+<div class="sec-head"><div><h2>Lessons</h2><p style="margin-top:10px">Stuck on an idea? <a href="cs/index.html">Computer science lessons</a> let you step through scheduling, paging, SQL, sorting and more.
+<a href="ml.html">Machine Learning Studio</a> does the same for machine learning.</p></div></div>
+</section>"""
+    return page(head(title, desc, url, files, ld, extra=tags), "home", main_html, app, "", SOURCES)
+
+
+def mock_page(subj):
+    bp = json.load(open(os.path.join(DATA, "blueprint.json")))
+    mocks = json.load(open(os.path.join(DATA, "mocks.json")))["mocks"]
+    names = {s["id"]: s["title"] for s in subj}
+    target = sorted(bp["mockTargetMarks"].items(), key=lambda x: -x[1])
+    top = target[0][1]
+    bars = "\n".join(f'<div><span>{esc(names[s])}</span><span class="bar" aria-hidden="true"><i style="width:{100 * m / top:.0f}%"></i></span>'
+                     f'<span class="v num">{m} marks</span></div>' for s, m in target)
+    opts = "".join(f'<option value="{s["id"]}">{esc(s["title"])} ({totals(s["topics"])["gate"]})</option>' for s in subj if totals(s["topics"]).get("gate"))
+    items = "\n".join(f'<li><a href="test.html?mode=mock&amp;m={m["n"]}" data-key="mock:{m["n"]}" aria-label="GATE CSE mock {m["n"]}"><span class="dial num">{m["n"]}</span><small class="num">Not taken</small></a></li>' for m in mocks)
+    main_html = f"""<header class="page-head"><h1>Mock tests</h1>
+<p class="lede">Each full mock has 65 real GATE questions for 100 marks in 180 minutes. Everyone gets the same 10 papers, and no question comes twice.</p></header>
+<section class="sec" style="margin-top:40px"><h2 class="sr">Full GATE CSE mocks</h2>
+<ol class="mocks">
+{items}
+</ol></section>
+<section class="sec"><div class="sec-head"><div><h2>Test one subject</h2><p style="margin-top:10px">Random GATE questions, 3 minutes each, marked like the real paper.</p></div></div>
+<form class="form" id="test-form" action="test.html"><input type="hidden" name="mode" value="subject" />
+<label>Subject<select id="test-s" name="s">{opts}</select></label>
+<label>Questions<select id="test-n" name="count"><option>10</option><option selected>20</option><option>30</option><option>65</option></select></label>
+<button type="submit" class="btn btn-ink">Start the test</button></form></section>
+<section class="sec"><div class="sec-head"><div><h2>What a mock contains</h2><p style="margin-top:10px">Marks for each subject, taken from the GATE papers of 2014 to 2026. A mock may differ by a mark or two, as real papers do.</p></div></div>
+<div class="bars">
+{bars}
+</div></section>"""
+    url = f"{PRACTICE_SITE}/mock.html"
+    title = "10 full GATE CSE mock tests from real past questions | Learn Visually"
+    desc = ("Ten full GATE CSE mock tests built only from real previous year questions: 65 questions, 100 marks, 180 minutes, with negative marking, "
+            "the real question palette and full solutions. Also timed tests for one subject.")
+    return page(head(title, desc, url, "assets/"), "tests", main_html, "", "", SOURCES)
+
+
+def stats_page():
+    main_html = """<header class="page-head"><h1>Your progress</h1></header>
+<dl class="facts num" id="facts" style="margin-top:32px"></dl>
+<section class="sec" style="margin-top:44px"><h2 style="margin-bottom:16px">Days you practised</h2><div class="cal" id="cal" role="img" tabindex="0"></div></section>
+<div id="mine">
+<section class="sec"><div class="sec-head"><h2>Work on these next</h2></div><div id="weak"></div></section>
+<section class="sec"><div class="sec-head"><h2>By subject</h2></div><div id="subjects"></div></section>
+<section class="sec"><div class="sec-head"><h2>Sets and tests you finished</h2><p>Open one to see your answers again.</p></div><div id="history"></div></section>
+</div>
+<section class="sec" id="account"><h2>Keep your progress</h2></section>
+<section class="sec"><h2>Your data</h2><p class="muted" style="margin:10px 0 18px">Take a copy to another browser, or start over.</p>
+<div class="row"><button type="button" class="btn btn-quiet" id="export">Export a copy</button>
+<input class="sr" type="file" id="import" accept="application/json,.json" /><label class="btn btn-quiet" for="import">Import a copy</label>
+<button type="button" class="btn btn-danger" id="clear">Delete all progress</button></div>
+<p class="err" id="data-note" role="status" style="margin-top:12px"></p></section>"""
+    return page(head("Your progress | Learn Visually", "Your practice progress: streak, weakest topics, accuracy and time per question by subject, and every set and mock test you finished.",
+                     f"{PRACTICE_SITE}/stats.html", "assets/"), "progress", main_html, "")
+
+
+def test_page():
+    return (head("Practice | Learn Visually", "Solve past GATE CSE, UGC NET, ISRO and bank SO questions one at a time with explanations, or as a timed test on a GATE-style screen.",
+                 f"{PRACTICE_SITE}/test.html", "assets/", scripts=("player.js",)) +
+            '  <body data-lvp-page="test">\n    <main id="run" style="padding:0"><p class="wrap muted" style="padding-top:40px">Loading the questions…</p></main>\n'
+            '    <noscript><p class="wrap">Solving needs JavaScript. Every question with its answer is also on its <a href="index.html">topic page</a>.</p></noscript>\n  </body>\n</html>\n')
+
+
+def history_page():  # the old address of the progress page
+    url = f"{PRACTICE_SITE}/stats.html"
+    return ('<!DOCTYPE html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <title>Your progress | Learn Visually</title>\n'
+            f'    <meta name="robots" content="noindex" />\n    <link rel="canonical" href="{url}" />\n    <meta http-equiv="refresh" content="0; url=stats.html" />\n'
+            '  </head>\n  <body><p>This page moved to <a href="stats.html">Your progress</a>.</p></body>\n</html>\n')
 
 
 HERO_RE = re.compile(r"\s*<!-- practice-link:start -->.*?<!-- practice-link:end -->", re.S)
@@ -380,11 +507,12 @@ def main():
         if not items and not extras:  # keep every item (a few UGC NET / ISRO ones too): sets must match LVPCore.topicSets on the hub
             continue
         title = e.get("title") or ttitles.get((s, t)) or t.replace("-", " ").capitalize()
-        page, nsets, info = topic_page(s, t, title, stitles.get(s, s), items, e.get("page", True) is not False, extras)
+        learn = os.path.exists(os.path.join(ROOT, "cs", s, t + ".html"))
+        out, nsets, info = topic_page(s, t, title, stitles.get(s, s), items, learn, extras)
         os.makedirs(os.path.join(ROOT, "practice", s), exist_ok=True)
-        open(os.path.join(ROOT, "practice", s, t + ".html"), "w").write(page)
-        years = sorted({int(q["year"]) for q in items if str(q.get("year", "")).isdigit()}) or [0]
-        by_s.setdefault(s, []).append({"topic": t, "title": title, "count": len(items), "sets": nsets, "extra": info,
+        open(os.path.join(ROOT, "practice", s, t + ".html"), "w").write(out)
+        years = sorted({int(q["year"]) for q in items if str(q.get("year") or "").isdigit()}) or [0]
+        by_s.setdefault(s, []).append({"topic": t, "title": title, "count": len(items), "sets": nsets, "extra": info, "learn": learn,
                                        "years": f"{years[0]}–{years[-1]}" if len(years) > 1 else str(years[0]),
                                        "o": corder.get((s, t), 999)})
         pages.append(f"practice/{s}/{t}.html")
@@ -392,22 +520,31 @@ def main():
         tl.sort(key=lambda x: (x["o"], x["title"]))
         open(os.path.join(ROOT, "practice", s, "index.html"), "w").write(subject_page(s, stitles.get(s, s), tl))
         pages.append(f"practice/{s}/")
-    subj = [{"id": s, "title": stitles.get(s, s), "topics": [{k: x[k] for k in ("topic", "title", "count", "sets") + (("extra",) if x["extra"] else ())} for x in by_s[s]]}
-            for s in sorted(by_s, key=lambda s: ORDER.index(s) if s in ORDER else 99)]
+    subj = [{"id": s, "title": stitles.get(s, s), "topics": by_s[s]} for s in sorted(by_s, key=lambda s: ORDER.index(s) if s in ORDER else 99)]
+    P = os.path.join(ROOT, "practice")
+    for name, text in (("index.html", home_page(subj, False)), ("mock.html", mock_page(subj)), ("stats.html", stats_page()),
+                       ("test.html", test_page()), ("history.html", history_page())):
+        open(os.path.join(P, name), "w").write(text)
+    if os.path.exists(os.path.join(ROOT, "ml.html")):  # until the old ML home has moved there, the site root is not replaced
+        text = home_page(subj, True)
+        open(os.path.join(ROOT, "index.html"), "w").write(text)
+    else:
+        print("ml.html is missing: root index.html not written")
+    subj = [{"id": x["id"], "title": x["title"], "topics": [{k: t[k] for k in ("topic", "title", "count", "sets") + (("extra",) if t["extra"] else ()) + (("learn",) if t["learn"] else ())}
+                                                            for t in x["topics"]]} for x in subj]
     json.dump({"pages": pages, "subjects": subj}, open(os.path.join(ROOT, "practice", "topics.json"), "w"),
               ensure_ascii=False, indent=0)
-    # sitemap block
+    # the practice domain has its own sitemap and robots.txt; the main site's sitemap lists only the main site
+    today = datetime.date.today().isoformat()
+    urls = [f"{PRACTICE_SITE}/", f"{PRACTICE_SITE}/mock.html"] + [f"{PRACTICE_SITE}/{p[len('practice/'):]}" for p in pages]
+    open(os.path.join(P, "sitemap.xml"), "w").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+            f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>{0.9 if i < 2 else 0.7}</priority></url>\n"
+            for i, u in enumerate(urls)) + "</urlset>\n")
+    open(os.path.join(P, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {PRACTICE_SITE}/sitemap.xml\n")
     sm = os.path.join(ROOT, "sitemap.xml")
     raw = open(sm).read()
-    today = datetime.date.today().isoformat()
-    block = "  <!-- practice-topics:start -->\n" + "".join(
-        f"  <url><loc>{SITE}/{p}</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n"
-        for p in pages + ["practice/stats.html"]) + "  <!-- practice-topics:end -->\n"
-    if "<!-- practice-topics:start -->" in raw:
-        raw = re.sub(r"  <!-- practice-topics:start -->.*?<!-- practice-topics:end -->\n", lambda m: block, raw, flags=re.S)
-    else:
-        raw = raw.replace("</urlset>", block + "</urlset>")
-    open(sm, "w").write(raw)
+    open(sm, "w").write(re.sub(r"  <!-- practice-topics:start -->.*?<!-- practice-topics:end -->\n", "", raw, flags=re.S))
     print(f"learn pages linked: {link_learn_pages(by_s, stitles)}")
     print(f"{len(pages)} pages ({sum(len(v) for v in by_s.values())} topics, {len(by_s)} subjects)")
 

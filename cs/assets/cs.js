@@ -48,10 +48,9 @@
     var nav = el("nav", { "class": "nav-links", "aria-label": "Main navigation" });
     var inPractice = /\/practice\//.test(location.pathname);
     nav.innerHTML =
-      '<a href="' + r + 'index.html">Home</a>' +
-      '<a href="' + r + 'pages/introduction.html">Machine Learning</a>' +
+      '<a href="' + r + 'practice/index.html"' + (inPractice ? ' aria-current="page"' : "") + '>Practice</a>' +
       '<a href="' + r + 'cs/index.html"' + (inPractice ? "" : ' aria-current="page"') + '>Computer Science</a>' +
-      '<a href="' + r + 'practice/index.html"' + (inPractice ? ' aria-current="page"' : "") + '>Practice</a>';
+      '<a href="' + r + 'ml.html">Machine Learning</a>';
     bar.appendChild(nav);
     var t = el("button", { "class": "theme-toggle", id: "theme-toggle", type: "button" });
     t.addEventListener("click", function () {

@@ -32,9 +32,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    socketserver.TCPServer.allow_reuse_address = True
+    socketserver.ThreadingTCPServer.allow_reuse_address = True
+    socketserver.ThreadingTCPServer.daemon_threads = True
     try:
-        with socketserver.TCPServer(("", PORT), Handler) as httpd:
+        with socketserver.ThreadingTCPServer(("", PORT), Handler) as httpd:
             print(f"Serving {ROOT}")
             print(f"  →  http://localhost:{PORT}")
             print("Press Ctrl+C to stop.")

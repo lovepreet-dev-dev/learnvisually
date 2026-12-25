@@ -56,7 +56,8 @@
           <kbd>⌘K</kbd>
         </button>
       </div>
-      <a class="sidebar-link sidebar-home${atRoot ? " is-current" : ""}" href="${rootPrefix}index.html">Home</a>
+      <a class="sidebar-link sidebar-home" href="${rootPrefix}practice/index.html">Practise exam questions</a>
+      <a class="sidebar-link sidebar-home${atRoot ? " is-current" : ""}" href="${rootPrefix}ml.html">ML Studio home</a>
       ${catalog.categories
         .map((category) => {
           const entries = catalog.byCategory(category.id);
@@ -199,7 +200,7 @@
           <span>${ordered.length} interactive concepts across ${catalog.categories.length} tracks.</span>
         </div>
         <div class="footer-meta">
-          <span>Static site — no accounts, no build step.</span>
+          <span>Free to use, no account needed.</span>
           <span>Press <kbd>⌘K</kbd> to search from anywhere.</span>
           <span><a href="${rootPrefix}privacy.html">Privacy Policy</a></span>
         </div>
@@ -277,6 +278,15 @@
       searchButton.className = "topbar-search";
       searchButton.id = "topbar-search";
       searchButton.innerHTML = `<span aria-hidden="true">⌕</span><span class="topbar-search-label">Search</span><kbd>⌘K</kbd>`;
+      /* The nav links are hidden on these pages, so practice gets its own button. */
+      const practice = document.createElement("a");
+      practice.className = "button primary topbar-practice";
+      practice.href = `${rootPrefix}practice/index.html`;
+      practice.textContent = "Practice";
+      practice.style.padding = "8px 14px";
+      topbar.querySelector(".brand").style.marginRight = "auto"; // pushes the buttons right, also fine when the bar stacks on phones
+      searchButton.style.marginLeft = "0";
+      topbar.appendChild(practice);
       topbar.appendChild(searchButton);
       topbar.appendChild(buildThemeToggle());
     }

@@ -84,6 +84,15 @@
     return sets;
   }
 
+  /* sets of the other exams keep the order in which papers were added (same as cut() in tools/build_topic_pages.py) */
+  function orderedSets(list, size) {
+    size = size || 10;
+    var sets = [];
+    for (var i = 0; i < list.length; i += size) sets.push(list.slice(i, i + size));
+    if (sets.length > 1 && sets[sets.length - 1].length < Math.ceil(size / 2)) { var last = sets.pop(); sets[sets.length - 1] = sets[sets.length - 1].concat(last); }
+    return sets;
+  }
+
   /* ---------- mock generator ---------- */
   var MOCK_SUBJECTS = ["ga", "maths", "dl", "coa", "prog", "ds", "algo", "toc", "cd", "os", "dbms", "cn"];
 
@@ -228,6 +237,68 @@
     put("questions", qs);
     changed();
   }
+
+  /* ---------- profile: which exam, how many questions a day (synced; the newer copy wins) ---------- */
+  var EXAMS = { gate: "GATE CSE", net: "UGC NET", isro: "ISRO", bank: "Bank SO IT" };
+  function profile() {
+    var p = get("profile", null) || {};
+    return { exam: EXAMS[p.exam] ? p.exam : "gate", goal: p.goal >= 1 && p.goal <= 200 ? Math.round(p.goal) : 10, at: p.at || "" };
+  }
+  function saveProfile(change) {
+    var p = profile();
+    if (change.exam) p.exam = change.exam;
+    if (change.goal) p.goal = change.goal;
+    p.at = new Date().toISOString();
+    put("profile", p); changed();
+    return profile();
+  }
+
+  /* ---------- unfinished sets and tests: { key: state }, one per set. A finished one leaves a small "done" mark, so that
+     another device does not bring it back. ---------- */
+  var KEEP_OPEN = 12, KEEP_DONE_MS = 30 * 864e5;
+  function trimResume(m, now) {
+    var open = [], out = {};
+    Object.keys(m).forEach(function (k) {
+      var x = m[k];
+      if (!x || !x.at) return;
+      if (x.done) { if (now - Date.parse(x.at) < KEEP_DONE_MS) out[k] = x; } else open.push(k);
+    });
+    open.sort(function (a, b) { return m[a].at < m[b].at ? 1 : -1; }).slice(0, KEEP_OPEN).forEach(function (k) { out[k] = m[k]; });
+    return out;
+  }
+  function mergeResume(a, b, now) {
+    var out = {};
+    [a || {}, b || {}].forEach(function (m) { Object.keys(m).forEach(function (k) { if (m[k] && (!out[k] || (m[k].at || "") > (out[k].at || ""))) out[k] = m[k]; }); });
+    return trimResume(out, now == null ? Date.now() : now);
+  }
+  function resumeAll() { return get("resume", {}); }
+  function resumeOf(key) { var x = resumeAll()[key]; return x && !x.done ? x : null; }
+  function saveResume(key, state) { var m = resumeAll(); state.at = new Date().toISOString(); m[key] = state; put("resume", trimResume(m, Date.now())); put("resume-at", Date.now()); }
+  function endResume(key) { var m = resumeAll(); m[key] = { at: new Date().toISOString(), done: true }; put("resume", trimResume(m, Date.now())); put("resume-at", Date.now()); }
+  function openResumes() {
+    var m = resumeAll();
+    return Object.keys(m).filter(function (k) { return !m[k].done; }).map(function (k) { return m[k]; }).sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+  }
+
+  /* ---------- days: questions answered per local day, streak. Finished attempts are the record (they sync); "daily" also
+     holds what was answered today in a set that is not finished yet. ---------- */
+  function dayKey(d) { d = new Date(d); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function logAnswer(n) { var log = get("daily", {}), k = dayKey(Date.now()); log[k] = (log[k] || 0) + (n || 1); put("daily", log); }
+  function dayCounts(attempts, log) {
+    var out = {};
+    attempts.forEach(function (a) { var k = dayKey(a.finished); out[k] = (out[k] || 0) + (+a.right || 0) + (+a.wrong || 0); });
+    Object.keys(log || {}).forEach(function (k) { out[k] = Math.max(out[k] || 0, log[k]); });
+    return out;
+  }
+  /* days in a row with at least one answer; today not being done yet does not break the streak */
+  function streak(counts, now) {
+    var d = new Date(now == null ? Date.now() : now), n = 0;
+    d.setHours(12, 0, 0, 0);
+    if (!counts[dayKey(d)]) d.setDate(d.getDate() - 1);
+    while (counts[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function today() { return dayCounts(get("attempts", []), get("daily", {})); }
   function countAttempt(qs, att) {
     att.items.forEach(function (it) {
       var r = qs[it.id] || (qs[it.id] = { right: 0, wrong: 0, skip: 0, s: it.s, t: it.t });
@@ -284,7 +355,8 @@
   function isBookmarked(id) { return bookmarks().some(function (x) { return x.id === id; }); }
   function exportAll() {
     return { app: "learnvisually-practice", version: 1, exported: new Date().toISOString(),
-      attempts: get("attempts", []), questions: get("questions", {}), bookmarks: get("bookmarks", []) };
+      attempts: get("attempts", []), questions: get("questions", {}), bookmarks: get("bookmarks", []),
+      profile: get("profile", null), resume: resumeAll(), daily: get("daily", {}) };
   }
   function importAll(data) {
     if (!data || data.app !== "learnvisually-practice") throw new Error("Not a Learn Visually practice export");
@@ -303,11 +375,17 @@
     b.forEach(function (x) { bid[x.id] = 1; });
     (data.bookmarks || []).forEach(function (x) { if (!bid[x.id]) b.push(x); });
     put("bookmarks", b);
+    if (data.profile && (data.profile.at || "") > profile().at) put("profile", data.profile);
+    put("resume", mergeResume(resumeAll(), data.resume));
+    var log = get("daily", {});
+    Object.keys(data.daily || {}).forEach(function (k) { log[k] = Math.max(log[k] || 0, data.daily[k]); });
+    put("daily", log);
+    changed();
     return have.length;
   }
   function remove(k) { try { store().removeItem(P + k); } catch (e) { /* ignore */ } }
   function clearAll() {
-    ["attempts", "questions", "bookmarks", "inprogress"].forEach(remove);
+    ["attempts", "questions", "bookmarks", "inprogress", "resume", "resume-at", "daily"].forEach(remove);
     var base = get("sync", null);
     if (base) put("sync", { user: base.user, clear: true, attempts: [], bookmarks: [] }); // cloud.js empties the account next
   }
@@ -355,22 +433,24 @@
   var api = {
     rng: rng, hashStr: hashStr, shuffle: shuffle,
     isAnswered: isAnswered, isCorrect: isCorrect, marksOf: marksOf, penaltyOf: penaltyOf, score: score,
-    topicSets: topicSets, splitMarks: splitMarks, generateMocks: generateMocks, mocksFromFile: mocksFromFile, MOCK_SUBJECTS: MOCK_SUBJECTS,
+    topicSets: topicSets, orderedSets: orderedSets, splitMarks: splitMarks, generateMocks: generateMocks, mocksFromFile: mocksFromFile, MOCK_SUBJECTS: MOCK_SUBJECTS,
     get: get, put: put, remove: remove, questionsFrom: questionsFrom, syncPlan: syncPlan, byFinished: byFinished, saveAttempt: saveAttempt, wrongIds: wrongIds, bookmarks: bookmarks,
-    toggleBookmark: toggleBookmark, isBookmarked: isBookmarked, exportAll: exportAll, importAll: importAll,
+    toggleBookmark: toggleBookmark, EXAMS: EXAMS, profile: profile, saveProfile: saveProfile, mergeResume: mergeResume, resumeAll: resumeAll,
+    resumeOf: resumeOf, saveResume: saveResume, endResume: endResume, openResumes: openResumes, dayKey: dayKey, logAnswer: logAnswer, dayCounts: dayCounts,
+    streak: streak, today: today, isBookmarked: isBookmarked, exportAll: exportAll, importAll: importAll,
     clearAll: clearAll, calc: calc
   };
   return api;
 });
 
-/* Account sync (cloud.js) is loaded only where it can be needed: on the three pages with the sign-in panel, and on every
+/* Account sync (cloud.js) is loaded only where it can be needed: on the pages with a sign-in panel (home, progress), and on every
    practice page while signed in. Visitors who never sign in make no request to it from the question pages. */
 (function () {
   if (typeof document === "undefined" || !document.currentScript) return;
   var src = document.currentScript.src.replace("practice-core.js", "cloud.js");
   function load() {
     var signedIn = !!window.LVPCore.get("auth", null), page = document.body.getAttribute("data-lvp-page");
-    if (!signedIn && ["hub", "stats", "history"].indexOf(page) < 0) return;
+    if (!signedIn && ["home", "progress"].indexOf(page) < 0) return;
     var s = document.createElement("script"); s.src = src; document.head.appendChild(s);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();

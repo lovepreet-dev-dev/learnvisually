@@ -1,4 +1,10 @@
-# Machine Learning Studio
+# Learn Visually
+
+Practice for GATE CSE, UGC NET, ISRO and bank SO IT exams with past questions (`practice/`), plus two
+sets of lessons: Computer Science (`cs/`) and the Machine Learning Studio (`ml.html`, `pages/`).
+How the practice part is built is described in `AGENTS.md`; the rest of this file is about the studio.
+
+## Machine Learning Studio
 
 Interactive pages for learning machine learning. Every concept gets a page with three
 things side by side: a visual you can manipulate, the formula with *your* current numbers
@@ -29,14 +35,15 @@ python3 -m http.server 4173      # built-in, but caches more aggressively
 npx serve .                      # if you would rather use Node
 ```
 
-Opening `index.html` straight from the filesystem mostly works too, but some browsers
+Opening `ml.html` straight from the filesystem mostly works too, but some browsers
 block `file://` pages from loading the sibling scripts, so the server is the reliable
 route.
 
 ## Structure
 
 ```
-index.html              home — live demo, featured questions, full index
+index.html              site home: exam practice (generated, see AGENTS.md)
+ml.html                 studio home — live demo, featured questions, full index
 pages/
   introduction.html     Foundations track
   classification.html   Classification track
@@ -51,7 +58,7 @@ assets/
   common.js             shared utilities: charts, editors, KaTeX, drag
   catalog.js            renders the home and category listings
   site-nav.js           sidebar, search palette, prev/next, footer, theme
-  home-hero.js          the live demo on the landing page
+  home-hero.js          the live demo on ml.html
   home-sections.js      featured questions and the full index
   styles.css            the whole design system
 neural/                 the original Vite prototype the engine was ported from

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Machine Learning Studio</title>
+    <!-- meta:start -->
+    <meta name="description" content="Interactive machine learning concepts — edit the input data, read the formula with your own numbers substituted into it, and step the algorithm one iteration at a time." />
+    <meta name="author" content="Machine Learning Studio" />
+    <meta name="theme-color" content="#0d7a72" />
+    <link rel="canonical" href="https://www.learnvisually.fun/ml.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d7a72'/%3E%3Ccircle cx='10' cy='11' r='3' fill='%23fff'/%3E%3Ccircle cx='22' cy='16' r='3' fill='%23fff'/%3E%3Ccircle cx='10' cy='22' r='3' fill='%23fff'/%3E%3Cpath d='M10 11 L22 16 L10 22' stroke='%23fff' stroke-width='1.6' fill='none' opacity='.75'/%3E%3C/svg%3E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Machine Learning Studio" />
+    <meta property="og:title" content="Machine Learning Studio" />
+    <meta property="og:description" content="Interactive machine learning concepts — edit the input data, read the formula with your own numbers substituted into it, and step the algorithm one iteration at a time." />
+    <meta property="og:url" content="https://www.learnvisually.fun/ml.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Machine Learning Studio" />
+    <meta name="twitter:description" content="Interactive machine learning concepts — edit the input data, read the formula with your own numbers substituted into it, and step the algorithm one iteration at a time." />
+    <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Machine Learning Studio - interactive machine learning concepts you can edit and step through" />
+    <meta name="twitter:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
+    <!-- meta:end -->
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@graph": [
+            {
+                  "@type": "WebSite",
+                  "@id": "https://www.learnvisually.fun/ml.html#website",
+                  "url": "https://www.learnvisually.fun/ml.html",
+                  "name": "Machine Learning Studio",
+                  "description": "Interactive machine learning concepts - edit the input data, read the formula with your own numbers substituted into it, and step the algorithm one iteration at a time.",
+                  "inLanguage": "en",
+                  "publisher": {
+                        "@id": "https://www.learnvisually.fun/ml.html#org"
+                  }
+            },
+            {
+                  "@type": "EducationalOrganization",
+                  "@id": "https://www.learnvisually.fun/ml.html#org",
+                  "name": "Machine Learning Studio",
+                  "url": "https://www.learnvisually.fun/ml.html",
+                  "logo": "https://www.learnvisually.fun/assets/og-image.jpg"
+            },
+            {
+                  "@type": "CollectionPage",
+                  "@id": "https://www.learnvisually.fun/ml.html#webpage",
+                  "url": "https://www.learnvisually.fun/ml.html",
+                  "name": "Machine Learning Studio",
+                  "isPartOf": {
+                        "@id": "https://www.learnvisually.fun/ml.html#website"
+                  },
+                  "about": {
+                        "@type": "Thing",
+                        "name": "Machine learning"
+                  },
+                  "primaryImageOfPage": {
+                        "@type": "ImageObject",
+                        "url": "https://www.learnvisually.fun/assets/og-image.jpg"
+                  }
+            }
+      ]
+}
+    </script>
+
+    <script>
+      /* Set the theme before first paint to avoid a flash of the wrong
+         colours. Explicit choice wins over the OS preference. */
+      (function () {
+        try {
+          var stored = localStorage.getItem("mls-theme");
+          var dark = stored ? stored === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="./assets/styles.css?v=20261005180000" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous" />
+    <script defer src="./assets/adsense-config.js?v=20260827120000"></script>
+    <script defer src="./assets/adsense.js?v=20260827120000"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script defer src="./assets/common.js?v=20261225a"></script>
+    <script defer src="./assets/algorithms.js?v=20261005180000"></script>
+    <script defer src="./assets/catalog.js?v=20260805215655"></script>
+      <script defer src="./assets/home-hero.js?v=20260805215655"></script>
+    <script defer src="./assets/home-sections.js?v=20260805215655"></script>
+    <script defer src="./assets/site-nav.js?v=20261225a"></script>
+  </head>
+  <body data-page="home">
+    <div class="site-shell">
+      <header class="topbar">
+        <div class="brand">Machine Learning Studio</div>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="./practice/index.html">Practice</a>
+          <a href="./index.html">Home</a>
+          <a href="./ml.html">ML Studio</a>
+          <a href="./pages/introduction.html">Foundations</a>
+          <a href="./pages/classification.html">Classification</a>
+          <a href="./pages/graphical-models.html">Graphical Models</a>
+          <a href="./pages/clustering.html">Clustering</a>
+          <a href="./pages/neural.html">Neural Networks</a>
+          <a href="./cs/index.html">Computer Science</a>
+        </nav>
+      </header>
+
+      <section class="hero-live">
+        <div class="hero-copy">
+          <div class="eyebrow">Interactive Algorithm Atlas</div>
+          <h1>Machine learning you can <em>poke</em>.</h1>
+          <p class="lead">
+            The same 21 points, solved four different ways. Click anywhere on it to add a point of your own and
+            watch every method disagree about what you just did.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="./pages/introduction.html">Start from the beginning</a>
+            <a class="button secondary" id="hero-demo-link" href="./pages/algorithm.html?id=k-means">
+              Open this concept
+            </a>
+          </div>
+          <p class="hero-scale">
+            <strong>42</strong> concepts · <strong>every</strong> number editable · <strong>zero</strong> static diagrams
+          </p>
+        </div>
+
+        <figure class="hero-stage" id="hero-stage">
+          <div class="hero-stage-inner">
+            <svg viewBox="0 0 520 400" role="img" tabindex="0"
+                 aria-label="A live demonstration cycling through k-means, the perceptron, k-nearest neighbours and DBSCAN on the same points. Click to add a point; press Enter to change method."></svg>
+            <span class="hero-hint">Click anywhere to add a point</span>
+            <span class="hero-stat" id="hero-demo-stat"></span>
+          </div>
+          <figcaption>
+            <div class="hero-caption-head">
+              <span class="hero-running">Now running</span>
+              <strong id="hero-demo-title">k-means clustering</strong>
+              <button type="button" class="mini-button" id="hero-reset">Reset points</button>
+            </div>
+            <p id="hero-demo-note">
+              Every point joins its nearest centre; every centre moves to the average of its points.
+            </p>
+            <div class="hero-chips" id="hero-demo-chips" role="group" aria-label="Choose a method">
+              <button type="button" class="hero-chip is-active" data-index="0" aria-pressed="true">k-means</button>
+              <button type="button" class="hero-chip" data-index="1" aria-pressed="false">Perceptron</button>
+              <button type="button" class="hero-chip" data-index="2" aria-pressed="false">k-NN</button>
+              <button type="button" class="hero-chip" data-index="3" aria-pressed="false">DBSCAN</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Start with a question</div>
+            <h2>Six things that are stranger than they sound</h2>
+          </div>
+          <p class="section-copy">
+            Each one is a page where the surprise is the point — the algorithm does something you did not expect,
+            and the reason is visible on screen.
+          </p>
+        </div>
+        <div id="home-questions" class="question-grid"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Or follow the syllabus</div>
+            <h2>Five tracks, start to finish</h2>
+          </div>
+          <p class="section-copy">
+            Each track runs in order and every page links to the next, so the whole thing can be read straight
+            through.
+          </p>
+        </div>
+        <div id="home-categories" class="catalog-grid"></div>
+      </section>
+
+      <section class="section index-section">
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Everything</div>
+            <h2>The full index</h2>
+          </div>
+          <p class="section-copy">
+            All 42 concepts. The sidebar carries the same list on every page, and <kbd>⌘K</kbd> searches it from
+            anywhere.
+          </p>
+        </div>
+        <div id="home-index" class="index-grid"></div>
+      </section>
+
+      <p class="footer-note">
+        Every page ends with a deep-dive on intuition, the core mathematics, when to reach for the method, and how
+        it fails. Open one, change something, and watch what breaks — that is usually where the understanding is.
+      </p>
+    </div>
+  </body>
+</html>

@@ -118,6 +118,33 @@ t("question results are recomputed from attempts in time order", function () {
   assert.strictEqual(q.q1.last, "wrong"); assert.strictEqual(q.q1.right + q.q1.wrong, 2); assert.strictEqual(q.q9.last, "right");
 });
 
+/* ---- unfinished sets, days, streak ---- */
+t("resume: newest state of each set wins, a finished set does not come back", function () {
+  var now = Date.parse("2026-12-25T10:00:00Z");
+  var here = { "set:a": { at: "2026-12-25T09:00:00Z", cur: 3 }, "set:b": { at: "2026-12-25T09:30:00Z", done: true } };
+  var far = { "set:a": { at: "2026-12-25T08:00:00Z", cur: 1 }, "set:b": { at: "2026-12-25T08:00:00Z", cur: 5 }, "set:c": { at: "2026-12-24T08:00:00Z", cur: 2 } };
+  var m = C.mergeResume(here, far, now);
+  assert.strictEqual(m["set:a"].cur, 3); assert.ok(m["set:b"].done); assert.strictEqual(m["set:c"].cur, 2);
+  assert.deepStrictEqual(C.mergeResume(far, here, now), m);
+});
+t("resume: old finished marks go, at most 12 open sets stay", function () {
+  var now = Date.parse("2026-12-25T10:00:00Z"), m = { old: { at: "2026-10-01T00:00:00Z", done: true } };
+  for (var i = 10; i < 25; i++) m["s" + i] = { at: "2026-12-24T00:00:" + i + "Z", cur: 0 };
+  var r = C.mergeResume(m, null, now);
+  assert.ok(!r.old); assert.strictEqual(Object.keys(r).length, 12); assert.ok(r.s24 && !r.s10);
+});
+t("streak: counts back from today, or from yesterday while today is empty", function () {
+  var now = new Date(2026, 11, 25, 9), day = function (n) { return C.dayKey(new Date(2026, 11, n, 12)); }, c = {};
+  c[day(24)] = 4; c[day(23)] = 1; c[day(21)] = 9;
+  assert.strictEqual(C.streak(c, now), 2); c[day(25)] = 1; assert.strictEqual(C.streak(c, now), 3);
+  assert.strictEqual(C.streak({}, now), 0); var o = {}; o[day(23)] = 3; assert.strictEqual(C.streak(o, now), 0);
+});
+t("days: skipped questions do not count, an unfinished set's answers do", function () {
+  var at = new Date(2026, 11, 25, 9).toISOString(), k = C.dayKey(at), log = {}; log[k] = 9;
+  assert.strictEqual(C.dayCounts([{ finished: at, right: 3, wrong: 2, skipped: 5 }], {})[k], 5);
+  assert.strictEqual(C.dayCounts([{ finished: at, right: 3, wrong: 2, skipped: 5 }], log)[k], 9);
+});
+
 /* ---- real bank: every record valid; report mock readiness ---- */
 var idx = JSON.parse(fs.readFileSync(path.join(ROOT, "practice/data/index.json"), "utf8")), all = [], ids = {};
 idx.forEach(function (e) {

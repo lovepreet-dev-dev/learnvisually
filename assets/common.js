@@ -861,7 +861,7 @@
 
   const currentPage = document.body.dataset.page;
   const pageToHref = {
-    home: "index.html",
+    home: "ml.html",
     introduction: "introduction.html",
     classification: "classification.html",
     "graphical-models": "graphical-models.html",

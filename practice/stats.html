@@ -2,22 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Your GATE practice progress | Learn Visually</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Your progress | Learn Visually</title>
     <!-- meta:start -->
-    <meta name="description" content="Your GATE CSE practice progress: questions solved and left, topics started and remaining, accuracy per subject. Saved in your browser." />
+    <meta name="description" content="Your practice progress: streak, weakest topics, accuracy and time per question by subject, and every set and mock test you finished." />
     <meta name="author" content="Learn Visually" />
-    <meta name="theme-color" content="#0d7a72" />
-    <link rel="canonical" href="https://www.learnvisually.fun/practice/stats.html" />
+    <meta name="theme-color" content="#2335b5" />
+    <link rel="canonical" href="https://mock.learnvisually.fun/stats.html" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232335b5'/%3E%3C/svg%3E" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Learn Visually" />
-    <meta property="og:title" content="Your GATE practice progress | Learn Visually" />
-    <meta property="og:description" content="Your GATE CSE practice progress: questions solved and left, topics started and remaining, accuracy per subject. Saved in your browser." />
-    <meta property="og:url" content="https://www.learnvisually.fun/practice/stats.html" />
+    <meta property="og:title" content="Your progress | Learn Visually" />
+    <meta property="og:description" content="Your practice progress: streak, weakest topics, accuracy and time per question by subject, and every set and mock test you finished." />
+    <meta property="og:url" content="https://mock.learnvisually.fun/stats.html" />
     <meta property="og:image" content="https://www.learnvisually.fun/assets/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Your GATE practice progress | Learn Visually" />
-    <meta name="twitter:description" content="Your GATE CSE practice progress: questions solved and left, topics started and remaining, accuracy per subject. Saved in your browser." />
+    <meta name="twitter:title" content="Your progress | Learn Visually" />
+    <meta name="twitter:description" content="Your practice progress: streak, weakest topics, accuracy and time per question by subject, and every set and mock test you finished." />
     <!-- meta:end -->
     <script>
       (function () {
@@ -28,17 +29,31 @@
         } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
       })();
     </script>
-    <link rel="stylesheet" href="../assets/styles.css?v=20261005180000" />
-    <link rel="stylesheet" href="../cs/assets/cs.css?v=20261217a" />
-    <link rel="stylesheet" href="assets/practice.css?v=20261223c" />
-    <script defer src="../cs/assets/cs-catalog.js?v=20261217y9"></script>
-    <script defer src="../cs/assets/cs.js?v=20261222a"></script>
-    <script defer src="assets/practice-core.js?v=20261223c"></script>
-    <script defer src="assets/topic.js?v=20261223c"></script>
+    <link rel="stylesheet" href="assets/app.css?v=20261225a" />
+    <script defer src="assets/practice-core.js?v=20261225a"></script>
+    <script defer src="assets/ui.js?v=20261225a"></script>
+    <script defer src="assets/pages.js?v=20261225a"></script>
   </head>
-  <body data-cs-root="../" data-lvp-page="stats" data-lvt="stats">
-    <div class="site-shell">
-      <section class="section"><div class="lvt-page"><nav class="lvt-crumbs" aria-label="Breadcrumb"><a href="index.html">GATE practice</a> › <span aria-current="page">Your progress</span></nav><h1>Your GATE practice progress</h1><div id="lvt-stats"><p class="lvp-muted">Loading…</p></div></div></section>
-    </div>
+  <body data-lvp-page="progress">
+    <a class="skip" href="#main">Go to the content</a>
+    <main id="main"><div class="wrap">
+<header class="page-head"><h1>Your progress</h1></header>
+<dl class="facts num" id="facts" style="margin-top:32px"></dl>
+<section class="sec" style="margin-top:44px"><h2 style="margin-bottom:16px">Days you practised</h2><div class="cal" id="cal" role="img" tabindex="0"></div></section>
+<div id="mine">
+<section class="sec"><div class="sec-head"><h2>Work on these next</h2></div><div id="weak"></div></section>
+<section class="sec"><div class="sec-head"><h2>By subject</h2></div><div id="subjects"></div></section>
+<section class="sec"><div class="sec-head"><h2>Sets and tests you finished</h2><p>Open one to see your answers again.</p></div><div id="history"></div></section>
+</div>
+<section class="sec" id="account"><h2>Keep your progress</h2></section>
+<section class="sec"><h2>Your data</h2><p class="muted" style="margin:10px 0 18px">Take a copy to another browser, or start over.</p>
+<div class="row"><button type="button" class="btn btn-quiet" id="export">Export a copy</button>
+<input class="sr" type="file" id="import" accept="application/json,.json" /><label class="btn btn-quiet" for="import">Import a copy</label>
+<button type="button" class="btn btn-danger" id="clear">Delete all progress</button></div>
+<p class="err" id="data-note" role="status" style="margin-top:12px"></p></section>
+    </div></main>
+    <footer class="foot"><div class="wrap">
+<nav aria-label="More"><a href="index.html">Practice</a> <a href="mock.html">Mock tests</a> <a href="stats.html">Progress</a> <a href="https://www.learnvisually.fun/cs/index.html">Computer science lessons</a> <a href="https://www.learnvisually.fun/ml.html">Machine learning lessons</a> <a href="https://www.learnvisually.fun/privacy.html">Privacy</a></nav>
+    </div></footer>
   </body>
 </html>

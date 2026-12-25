@@ -1,6 +1,7 @@
 /* Optional account for practice progress: Google sign-in + sync with Supabase (project "learnvisually", Mumbai).
    Loaded by practice-core.js. Plain fetch calls, no library. The browser copy (localStorage, lv-practice-*) stays the
-   one the pages read; this file only keeps it and the account equal, so practice works signed out, offline, or with
+   one the pages read; this file only keeps it and the account equal
+   (attempts with every answer and time, bookmarks, exam + daily goal, unfinished sets), so practice works signed out, offline, or with
    Supabase down. Merge rules: LVPCore.syncPlan. Tables + access rules: supabase/migrations/.
    The key below is a publishable one: it is meant to be public, Row Level Security protects the rows. */
 (function () {
@@ -79,7 +80,7 @@
       var s = C.get("auth", null);
       return (s ? call("/auth/v1/logout?scope=local", { method: "POST", token: s.access }).catch(function () { /* the token expires by itself */ }) : Promise.resolve()).then(function () {
         C.remove("auth"); C.remove("synced-at");
-        if (saved) { ["attempts", "questions", "bookmarks", "sync"].forEach(C.remove); location.reload(); }
+        if (saved) { ["attempts", "questions", "bookmarks", "sync", "profile", "resume", "resume-at", "daily"].forEach(C.remove); location.reload(); }
         else say("Signed out. The last sync did not finish, so your progress was kept in this browser.");
       });
     });
@@ -136,6 +137,27 @@
   function chunks(list, n) { var o = []; for (var i = 0; i < list.length; i += n) o.push(list.slice(i, i + n)); return o; }
   function each(list, fn) { return list.reduce(function (p, x) { return p.then(function () { return fn(x); }); }, Promise.resolve()); }
 
+  /* ---------- settings and unfinished sets: one row per user; newer settings win, unfinished sets merge one by one ---------- */
+  function syncState(token) {
+    return call("/rest/v1/practice_profile?select=exam,daily_goal,settings_at,resume", { token: token }).then(function (r) {
+      var far = r.body[0] || null, p = C.get("profile", null), farAt = far && far.settings_at ? new Date(far.settings_at).toISOString() : "";
+      var changed = false;
+      if (farAt && farAt > ((p && p.at) || "")) { p = { exam: far.exam, goal: far.daily_goal, at: farAt }; C.put("profile", p); changed = true; }
+      var here = C.resumeAll(), both = C.mergeResume(here, far && far.resume);
+      if (stable(both) !== stable(here)) { C.put("resume", both); changed = true; }
+      var sameSettings = !p || !p.at || p.at === farAt;
+      if (sameSettings && stable(both) === stable((far && far.resume) || {})) return changed;
+      var now = C.profile();
+      return call("/rest/v1/practice_profile?on_conflict=user_id", { method: "POST", token: token, prefer: "resolution=merge-duplicates,return=minimal",
+        body: { exam: now.exam, daily_goal: now.goal, settings_at: now.at || null, resume: both } }).then(function () { return changed; });
+    });
+  }
+  function stable(x) { // JSON with sorted keys: the database does not keep the order of keys
+    if (Array.isArray(x)) return "[" + x.map(stable).join(",") + "]";
+    if (x && typeof x === "object") return "{" + Object.keys(x).sort().map(function (k) { return JSON.stringify(k) + ":" + stable(x[k]); }).join(",") + "}";
+    return JSON.stringify(x === undefined ? null : x);
+  }
+
   /* ---------- sync ---------- */
   function sync() {
     // one tab at a time, so two tabs never refresh the same token or merge over each other
@@ -148,6 +170,7 @@
       if (!base || !base.clear || base.user !== user) return;
       return call("/rest/v1/practice_attempts?user_id=eq." + user, { method: "DELETE", token: token })
         .then(function () { return call("/rest/v1/practice_bookmarks?user_id=eq." + user, { method: "DELETE", token: token }); })
+        .then(function () { return call("/rest/v1/practice_profile?user_id=eq." + user, { method: "DELETE", token: token }); })
         .then(function () { base = { user: user, attempts: [], bookmarks: [] }; C.put("sync", base); });
     }).then(function () { return readAll(token, "practice_attempts?select=id", "id"); })
       .then(function (r) { remoteIds = r.map(function (x) { return x.id; }); return readAll(token, "practice_bookmarks?select=id:question_id,s:subject,t:topic", "question_id"); })
@@ -184,14 +207,18 @@
         var gone = toSet(plan.markDel);
         C.put("sync", { user: user, attempts: remoteIds.concat(pushed.done.map(function (x) { return x.id; })),
           bookmarks: remoteMarks.map(function (b) { return b.id; }).filter(function (id) { return !gone[id]; }).concat(marked.done.map(function (x) { return x.question_id; })) });
-        C.put("synced-at", Date.now());
-        return { changed: changed, failed: pushed.failed + marked.failed };
+        return syncState(token).then(function (moved) {
+          C.put("synced-at", Date.now());
+          return { changed: changed || moved, failed: pushed.failed + marked.failed };
+        });
       });
   }
   function toSet(list) { var o = {}; list.forEach(function (x) { o[x] = 1; }); return o; }
   function pending() {
     var b = C.get("sync", null), a = C.get("auth", null);
     if (!b || !a || b.user !== a.user.id || b.clear) return true;
+    var synced = C.get("synced-at", 0); // settings or an unfinished set changed since the last sync
+    if (C.get("resume-at", 0) > synced || Date.parse((C.get("profile", null) || {}).at || 0) > synced) return true;
     var A = toSet(b.attempts), M = toSet(b.bookmarks), marks = C.get("bookmarks", []);
     return marks.length !== b.bookmarks.length || marks.some(function (x) { return !M[x.id]; }) || C.get("attempts", []).some(function (x) { return !A[x.id]; });
   }
@@ -199,44 +226,40 @@
     if (!C.get("auth", null)) return;
     say("Syncing…");
     sync().then(function (r) {
-      // these three pages show totals drawn from the old copy; the reload cannot loop, the next sync finds nothing new
-      if (r.changed && panel) { location.reload(); return; }
-      say(r.failed ? r.failed + " item(s) could not be saved to your account; they are still in this browser." : "");
+      // pages that show totals reload once with the new data; it cannot loop, the next sync finds nothing new
+      if (r.changed && (page === "home" || page === "progress")) { location.reload(); return; }
+      say(r.failed ? r.failed + " item(s) could not be saved to your account. They are still in this browser." : "");
     }, function (e) { say(C.get("auth", null) ? "Not synced (" + e.message + "). Your progress is safe in this browser." : e.message); });
   }
 
-  /* ---------- panel (hub, stats, history) ---------- */
+  /* ---------- account panel (progress page) ---------- */
   function button(text, fn, cls) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "button " + (cls || "lvp-ghost"); b.textContent = text;
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn " + (cls || "btn-quiet"); b.textContent = text;
     b.addEventListener("click", fn); return b;
   }
   function say(text) { message = text; draw(); }
   function draw() {
     if (!panel) return;
-    var s = C.get("auth", null), at = C.get("synced-at", 0), text = document.createElement("p"), row = document.createElement("div"), note = document.createElement("p");
+    var s = C.get("auth", null), at = C.get("synced-at", 0), h = document.createElement("h2"), text = document.createElement("p"), row = document.createElement("div"), note = document.createElement("p");
     panel.textContent = "";
-    row.className = "lvp-actions"; note.className = "lvp-muted"; note.setAttribute("role", "status");
+    row.className = "row"; note.className = "note"; note.setAttribute("role", "status");
     if (s) {
-      text.textContent = "Signed in as " + (s.user.email || "your Google account") + ". Your progress is saved in your account.";
+      h.textContent = "Saved to your account";
+      text.textContent = "Signed in as " + (s.user.email || "your Google account") + ". Scores, answers, bookmarks, unfinished sets and your daily goal follow you to every device.";
       row.appendChild(button("Sync now", run)); row.appendChild(button("Sign out", signOut));
       note.textContent = message || (at ? "Last synced " + new Date(at).toLocaleString() + "." : "");
     } else {
-      text.innerHTML = 'Your progress is saved in this browser. Sign in to keep it in an account and use it on every device. <a href="../privacy.html">Privacy</a>';
-      row.appendChild(button("Sign in with Google", signIn, "primary"));
+      h.textContent = "Keep your progress";
+      text.innerHTML = 'Right now it is saved only in this browser. Sign in to keep it safe and continue on any device. <a href="https://www.learnvisually.fun/privacy.html">What we store</a>';
+      row.appendChild(button("Sign in with Google", signIn, "btn-ink"));
       note.textContent = message;
     }
-    panel.appendChild(text); panel.appendChild(row); panel.appendChild(note);
-  }
-  function mount() {
-    var before = document.querySelector({ hub: "#lvp-stats", stats: "#lvt-stats", history: "#lvp-trend" }[page] || "none");
-    if (!before) return;
-    panel = document.createElement("div"); panel.className = "lvp-account";
-    before.parentNode.insertBefore(panel, page === "hub" ? before.nextSibling : before);
-    draw();
+    [h, text, row, note].forEach(function (x) { panel.appendChild(x); });
   }
 
   C.onChange = function () { clearTimeout(timer); timer = setTimeout(run, 1500); };
-  mount();
+  panel = document.getElementById("account");
+  draw();
   finishSignIn().then(function () {
     draw();
     if (C.get("auth", null) && (pending() || Date.now() - C.get("synced-at", 0) > RECHECK)) run();
