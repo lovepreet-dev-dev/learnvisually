@@ -89,7 +89,8 @@ try {
   ok(await T.ev(`JSON.parse(localStorage.getItem("lv-practice-resume"))["mock:1"].done`), "mock: not offered for resuming any more");
   ok(await T.ev(`document.querySelectorAll('.sols > li:not([hidden])').length`) === 4, "mock: solutions open on the 4 wrong ones");
 
-  // fix mistakes: all right this time
+  // fix mistakes, one by one: all right this time
+  await T.ev(`LVPCore.put("view","one")`);
   await T.go("test.html?mode=wrong", `document.querySelector("#check")`);
   const refs = await T.ev(`LVPCore.wrongIds()`); ok(refs.length === 4, "mistakes: 4 to fix");
   for (const r of refs) { await give(T, pick(bank[r.id], true)); await T.click("#check"); ok(await T.ev(`document.querySelector("#dock").classList.contains("ok")`), `mistakes: ${bank[r.id].type} marked correct`); if (r === refs[2]) await T.shot("practice-right"); await T.click("#on"); }
@@ -101,7 +102,7 @@ try {
   let keyWant = 0;
   for (let i = 0; i < sets.length; i++) {
     const q = sets[i], how = i === 1 ? "skip" : i === 2 ? "wrong" : "right";
-    if (how === "skip") await T.click("#dunno");
+    if (how === "skip") { await T.click("#on"); await T.until(`/Question 3/.test(document.querySelector("#q").innerText)`, "Continue without an answer"); continue; }
     else {
       const v = pick(q, how === "right");
       if (q.type === "NAT") { await T.ev(`document.querySelector("#ans input").focus()`); for (const ch of v) await T.key(ch); } else for (const k of [].concat(v)) await T.key(String.fromCharCode(97 + k));
@@ -119,10 +120,24 @@ try {
     } else { await T.ev(`document.querySelector("#on").focus()`); await T.key("Enter"); }
     if (i < sets.length - 1) await T.until(`document.querySelector("#check")`, "the next question");
   }
+  await T.until(`document.querySelector("dialog[open]")`); ok(/1 question has no answer/.test(await T.text("dialog")), "set: says that one has no answer"); await T.click('dialog [data-i="1"]');
   await T.until(`document.querySelector(".finish .big")`); await sleep(900); await T.shot("set-result");
   at = await attempts(); const s = at[at.length - 1];
   ok(s.right === sets.length - 2 && s.wrong === 1 && s.skipped === 1 && Math.abs(s.total - round(keyWant)) < .006, `set by keyboard: ${s.right} right, ${s.total} marks, by hand ${round(keyWant)}`);
   await T.click("#fix"); await T.until(`document.querySelector("#check")`); ok(/Fix your mistakes/.test(await T.text(".solve-body h1")), "set: Fix these now starts");
+
+  // all questions on one page: check two now, submit the rest, everything is shown on the same page
+  const two = await T.ev(`fetch("data/os/page-replacement.json").then(r=>r.json()).then(l=>LVPCore.topicSets(l,10)[1])`);
+  await T.ev(`LVPCore.put("view","list")`); await T.go("test.html?mode=set&s=os&t=page-replacement&n=2", `document.querySelector("#submit")`);
+  const put = (i, v) => T.ev(`(()=>{const v=${JSON.stringify(v)},c=document.querySelector("#lq-${i}"),n=c.querySelector(".nat input");if(n){n.value=v;n.dispatchEvent(new Event("input"))}else for(const k of [].concat(v))c.querySelectorAll(".opts input")[k].click()})()`);
+  let want2 = 0;
+  for (let i = 0; i < two.length - 1; i++) { const good = i % 3 !== 1; await put(i, pick(two[i], good)); want2 += good ? LVmarks(two[i]) : two[i].type === "MCQ" ? -LVmarks(two[i]) / 3 : 0; }
+  await T.click("#lq-0 .lq-check"); await T.click("#lq-1 .lq-check");
+  ok(await T.text("#lq-0 .lq-say") === "Correct" && /^Wrong\. The right answer is/.test(await T.text("#lq-1 .lq-say")) && await T.text("#lq-2 .lq-say") === "", "one page: Check now shows the result of that question only");
+  await T.click("#submit"); await T.until(`document.querySelector("dialog[open]")`); await T.click('dialog [data-i="1"]'); await T.until(`document.querySelector("#end .big")`);
+  at = await attempts(); const l2 = at[at.length - 1];
+  ok(Math.abs(l2.total - round(want2)) < .006 && l2.skipped === 1 && await T.text("#end .big") === `${l2.right}/${two.length}`, `one page: score below the questions, ${l2.total} marks, by hand ${round(want2)}`);
+  ok(await T.ev(`[...document.querySelectorAll(".lq-say")].every(x=>/Correct|right answer/.test(x.innerText)) && document.querySelectorAll(".lq .explain").length`) === two.length, "one page: every question shows its answer and explanation"); await T.shot("one-page");
 
   // the other pages
   await T.go("stats.html", `document.querySelector("#history tr")`);
@@ -146,7 +161,7 @@ try {
 
   // phone, dark
   await T.size(375, 812); await T.ev(`localStorage.setItem("mls-theme","dark")`);
-  for (const [p, ready] of [["index.html", `document.querySelector("#sheet li")`], ["mock.html"], ["stats.html", `document.querySelector("#history")`], ["os/index.html"], ["os/page-replacement.html"], ["test.html?mode=set&s=os&t=page-replacement&n=2", `document.querySelector("#check")`], ["test.html?mode=mock&m=2", `document.querySelector("#start")`]]) {
+  for (const [p, ready] of [["index.html", `document.querySelector("#sheet li")`], ["mock.html"], ["stats.html", `document.querySelector("#history")`], ["os/index.html"], ["os/page-replacement.html"], ["test.html?mode=set&s=os&t=page-replacement&n=2", `document.querySelector("#prog .bub")`], ["test.html?mode=mock&m=2", `document.querySelector("#start")`]]) {
     await T.go(p, ready); if (/mock&m/.test(p)) { await T.click("#start"); await T.until(`document.querySelector("#next")`); const h = await T.ev(`document.querySelector(".exam-dock .wrap").offsetHeight`); ok(h < 100, `phone: the exam buttons stay in one row (${h} px high)`); }
     const w = await T.ev(`[document.documentElement.scrollWidth, document.documentElement.dataset.theme]`); const out = w[0] > 375 ? await T.ev(`[...document.querySelectorAll("body *")].filter(x=>x.getBoundingClientRect().right>376&&!x.closest(".scroll,pre,table,.cal")).slice(0,4).map(x=>x.tagName+"."+x.className+" "+Math.round(x.getBoundingClientRect().right)).join(", ")`) : "";
     ok(w[0] <= 375 && w[1] === "dark", `375 px dark: ${p} is ${w[0]} px wide${out && ": " + out}`); await T.shot("phone-" + p.replace(/\W+/g, "-").slice(0, 40));

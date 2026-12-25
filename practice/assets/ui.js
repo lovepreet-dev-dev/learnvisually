@@ -172,8 +172,8 @@
       '<ul class="opts' + (multi ? " multi" : "") + (done ? " locked" : "") + '" role="' + (multi ? "group" : "radiogroup") + '" aria-label="Options">' + q.options.map(function (t, k) {
         var on = mine.indexOf(k) >= 0, right = want.indexOf(k) >= 0, cls = (on ? " on" : "") + (done ? (right ? " ok" : on ? " no" : "") : "");
         return '<li><label class="opt' + cls + '"><input type="' + (multi ? "checkbox" : "radio") + '" name="' + o.name + '" value="' + k + '"' + (on ? " checked" : "") + (done ? " disabled" : "") + " />" +
-          '<span class="obub" aria-hidden="true">' + (done && right ? "✓" : done && on ? "✕" : letter(k)) + SCRIBBLE + '</span><span class="otext">' + t +
-          (done && (right || on) ? '<span class="tag">' + (right ? (on ? "Your answer, correct" : "Correct answer") : "Your answer") + "</span>" : "") + "</span></label></li>";
+          '<span class="obub" aria-hidden="true">' + (done && right ? "✓" : done && on ? "✕" : letter(k)) + SCRIBBLE + '</span><span class="otext"><span class="sr">' + letter(k) + ". </span>" + t +
+          (done && (right || on) ? '<span class="tag">' + letter(k) + (right ? (on ? ", your answer, is correct" : " is the right answer") : ", your answer, is wrong") + "</span>" : "") + "</span></label></li>";
       }).join("") + "</ul>";
   }
   /* current value of the inputs drawn by answerHTML */

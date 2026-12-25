@@ -48,6 +48,7 @@ const url = (x, more = "") => `test.html?mode=set&s=${x.s}&t=${x.t}&n=${x.g}-${x
 try {
   ok(ALL.length === read("topics.json").subjects.flatMap(s => s.topics.flatMap(t => t.extra || [])).reduce((a, x) => a + x.sets, 0), `${ALL.length} sets listed in topics.json, same as cutting the data`);
   const T = await tab(); await T.size(1100, 1000); let n = 0;
+  await T.go("stats.html", `window.LVPCore`); await T.ev(`LVPCore.put("view","one")`);
   for (const g of ["net", "bank", "isro"]) {
     const full = ALL.filter(x => x.g === g && x.qs.length >= 8);
     for (const [x, timed] of [[full[0], false], [full[Math.floor(full.length / 2)], false], [full[full.length - 1], true]]) {
@@ -56,9 +57,10 @@ try {
       if (timed) { await T.click("#start"); await T.until(`document.querySelector("#next")`); }
       for (let i = 0; i < (timed ? 5 : x.qs.length); i++) {
         const q = x.qs[i]; if (i < 5) { await give(T, pick(q, i < 3)); want += i < 3 ? (q.marks === 2 ? 2 : 1) : -q.neg; }
-        if (timed) await T.click("#next"); else { await T.click(i < 5 ? "#check" : "#dunno"); await T.click("#on"); }
+        if (timed) await T.click("#next"); else { if (i < 5) await T.click("#check"); await T.click("#on"); }
       }
       if (timed) { await T.click("#submit"); await T.until(`document.querySelector("dialog[open]")`); await T.click("dialog .btn-ink"); }
+      else if (x.qs.length > 5) { await T.until(`document.querySelector("dialog[open]")`); await T.click('dialog [data-i="1"]'); }
       await T.until(`document.querySelector(".finish .big")`);
       const a = await T.ev(`JSON.parse(localStorage.getItem("lv-practice-attempts")).pop()`), marks = shown(timed ? await T.text(".finish .big") : (await T.text(".facts dd")));
       ok(Math.abs(marks - round(want)) < .006 && a.total === round(want) && a.right === 3 && a.wrong === 2 && a.items.map(i => i.id).join() === x.qs.map(q => q.id).join() && a.key === `set:${x.s}/${x.t}/${g}-${x.n}`,

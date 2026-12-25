@@ -25,7 +25,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DATA = os.path.join(ROOT, "practice", "data")
 SITE = "https://www.learnvisually.fun"            # the main site: lessons, privacy, social image
 PRACTICE_SITE = "https://mock.learnvisually.fun"  # canonical address of the practice app, no slash at the end
-V = "20261225b"
+# the picture shown when a link is forwarded (WhatsApp, Telegram …). These apps remember a picture by its address: give a changed one a new name
+SHARE = f"{PRACTICE_SITE}/assets/share-practice.jpg"
+V = "20261226a"
 EXTRA_DIR = os.path.join(ROOT, "practice", "extra")
 # exams: id → name shown (same ids and names as LVPCore.EXAMS)
 EXAMS = {"gate": "GATE CSE", "net": "UGC NET", "isro": "ISRO", "bank": "Bank SO IT"}
@@ -77,8 +79,9 @@ def many(n, one, more=None):
     return f"{n:,} {one if n == 1 else more or one + 's'}"
 
 
-def head(title, desc, url, assets, ld=None, scripts=("pages.js",), extra="", robots=""):
-    """assets = relative path from the page to practice/assets/"""
+def head(title, desc, url, assets, ld=None, scripts=("pages.js",), extra="", robots="", share=None):
+    """assets = relative path from the page to practice/assets/; share = (title, text) shown when the link is forwarded"""
+    stitle, sdesc = share or (title.replace(" | Learn Visually", ""), desc)
     ld_tag = f'\n    <script type="application/ld+json">{jsafe(ld)}</script>' if ld else ""
     js = "".join(f'\n    <script defer src="{assets}{f}?v={V}"></script>' for f in ("practice-core.js", "ui.js") + tuple(scripts))
     icon = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' "
@@ -97,13 +100,17 @@ def head(title, desc, url, assets, ld=None, scripts=("pages.js",), extra="", rob
     <link rel="icon" href="{icon}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Learn Visually" />
-    <meta property="og:title" content="{esc(title)}" />
-    <meta property="og:description" content="{esc(desc)}" />
+    <meta property="og:title" content="{esc(stitle)}" />
+    <meta property="og:description" content="{esc(sdesc)}" />
     <meta property="og:url" content="{url}" />
-    <meta property="og:image" content="{SITE}/assets/og-image.jpg" />
+    <meta property="og:image" content="{SHARE}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Learn Visually: real exam questions for GATE CSE, UGC NET, ISRO and bank SO IT, explained" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{esc(title)}" />
-    <meta name="twitter:description" content="{esc(desc)}" />
+    <meta name="twitter:title" content="{esc(stitle)}" />
+    <meta name="twitter:description" content="{esc(sdesc)}" />
+    <meta name="twitter:image" content="{SHARE}" />
     <!-- meta:end -->{ld_tag}
     <script>
       (function () {{
@@ -249,7 +256,7 @@ def topic_page(s, t, title, stitle, items, learn, extras=()):
 
     out = [f'<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Practice</a> / <a href="index.html">{esc(stitle)}</a></nav>',
            f'<header class="page-head"><h1>{esc(title)}</h1>',
-           f'<p class="lede">Answer one question at a time and see the reason straight away. {"Each set takes" if n + xn > 10 else "It takes"} about 15 minutes, and you can stop anywhere.</p>']
+           f'<p class="lede">Solve all questions of a set on one page or one by one, check any answer as you go, and submit for your score. {"Each set takes" if n + xn > 10 else "It takes"} about 15 minutes, and you can stop anywhere.</p>']
     if learn:
         out.append(f'<p style="margin-top:12px"><a href="{SITE}/cs/{s}/{t}.html">Read the lesson first</a> if this topic is new to you.</p>')
     out.append("</header>")
@@ -337,7 +344,7 @@ def home_page(subj, root):
             "10 full GATE mock tests and your progress saved. Free, no sign-up needed.")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": f"{url}#website", "url": url, "name": "Learn Visually", "description": desc, "inLanguage": "en"},
-        {"@type": "EducationalOrganization", "name": "Learn Visually", "url": f"{SITE}/", "logo": f"{SITE}/assets/og-image.jpg"}]}
+        {"@type": "EducationalOrganization", "name": "Learn Visually", "url": f"{SITE}/", "logo": SHARE}]}
     tags = "".join("\n    " + x for x in (ROOT_HEAD if root else ROOT_HEAD[:1]))  # ownership proof on both domains, ads only on the main one
     starter = {k: q[k] for k in ("id", "label", "subject", "topic", "type", "marks", "q", "options", "answer", "solution")}
     main_html = f"""<div class="now">
@@ -369,7 +376,8 @@ def home_page(subj, root):
 <div class="sec-head"><div><h2>Lessons</h2><p style="margin-top:10px">Stuck on an idea? <a href="cs/index.html">Computer science lessons</a> let you step through scheduling, paging, SQL, sorting and more.
 <a href="ml.html">Machine Learning Studio</a> does the same for machine learning.</p></div></div>
 </section>"""
-    return page(head(title, desc, url, files, ld, extra=tags), "home", main_html, app, "", SOURCES)
+    return page(head(title, desc, url, files, ld, extra=tags, share=(f"{total:,} real exam questions, explained",
+                "GATE CSE, UGC NET, ISRO and bank SO IT. Solve in sets of 10, check each answer, get your score. Free, no sign-up needed.")), "home", main_html, app, "", SOURCES)
 
 
 def mock_page(subj):
@@ -413,12 +421,7 @@ def stats_page():
 <section class="sec"><div class="sec-head"><h2>By subject</h2></div><div id="subjects"></div></section>
 <section class="sec"><div class="sec-head"><h2>Sets and tests you finished</h2><p>Open one to see your answers again.</p></div><div id="history"></div></section>
 </div>
-<section class="sec" id="account"><h2>Keep your progress</h2></section>
-<section class="sec"><h2>Your data</h2><p class="muted" style="margin:10px 0 18px">Take a copy to another browser, or start over.</p>
-<div class="row"><button type="button" class="btn btn-quiet" id="export">Export a copy</button>
-<input class="sr" type="file" id="import" accept="application/json,.json" /><label class="btn btn-quiet" for="import">Import a copy</label>
-<button type="button" class="btn btn-danger" id="clear">Delete all progress</button></div>
-<p class="err" id="data-note" role="status" style="margin-top:12px"></p></section>"""
+<section class="sec" id="account"><h2>Keep your progress</h2></section>"""
     return page(head("Your progress | Learn Visually", "Your practice progress: streak, weakest topics, accuracy and time per question by subject, and every set and mock test you finished.",
                      f"{PRACTICE_SITE}/stats.html", "assets/"), "progress", main_html, "")
 

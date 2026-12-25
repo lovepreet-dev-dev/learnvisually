@@ -22,6 +22,9 @@
     if (on) changed(on.value);
   }
 
+  /* an unfinished set as bubbles: checked questions with their result, picked ones inked */
+  function picks(r) { return r.answers.map(function (a, i) { return (r.states && r.states[i]) || (a == null ? "" : "full"); }); }
+
   /* =============== home =============== */
   function home() {
     var data = null;
@@ -54,7 +57,7 @@
     function now(cat) {
       var box = $("#now"), open = C.openResumes(), r = open[0], html;
       if (r) {
-        var states = r.states || r.answers.map(function (a) { return a == null ? null : "full"; }), n = states.filter(Boolean).length;
+        var states = picks(r), n = states.filter(Boolean).length;
         html = "<h1>" + esc(r.title) + '</h1><div class="now-set">' + U.strip(states.map(function (x) { return x || ""; }), states.length > 20 ? "many" : "") + '<p class="num">' + n + " of " + states.length + " answered" + (r.exam ? ", " + U.time(r.left) + " left on the clock" : "") + "</p></div>" +
           '<div class="row"><a class="btn btn-ink btn-big" href="' + U.BASE + "test.html" + esc(r.url) + '">Continue</a></div>' +
           (open.length > 1 ? '<p class="muted" style="margin-top:22px">Also unfinished: ' + open.slice(1, 4).map(function (x) { return '<a href="' + U.BASE + "test.html" + esc(x.url) + '">' + esc(x.title) + "</a>"; }).join(", ") + "</p>" : "");
@@ -160,7 +163,7 @@
       });
       var next = rows.filter(function (r) { return r.open; })[0] || rows.filter(function (r) { return !r.best; })[0]; // the one solid button
       rows.forEach(function (r) {
-        var states = r.open && (r.open.states || r.open.answers.map(function (a) { return a == null ? "" : "full"; })), btn = $(".btn", r.el);
+        var states = r.open && picks(r.open), btn = $(".btn", r.el);
         $(".strip", r.el).innerHTML = r.ids.map(function (id, i) { return U.bub(states ? states[i] || "" : qs[id] ? qs[id].last : ""); }).join("");
         $(".count", r.el).textContent = r.open && on ? U.time(r.open.left) + " left" : states ? states.filter(function (x) { return !x; }).length + " to go" : r.best ? "Best " + r.best.right + " / " + r.best.items.length : U.many(r.ids.length, "question");
         btn.textContent = r.open ? "Continue" : r.best ? "Do again" : "Start";
@@ -193,11 +196,11 @@
   }
 
   /* =============== progress =============== */
-  /* last result of every question that was really tried. "I don't know" in practice counts as not right; a question left open
-     in a timed test says nothing about the topic, so it is left out. */
+  /* last result of every question that was really tried. A question left open says nothing about the topic, so it is left out;
+     in attempts with "peeked" (until the end of 2026) it was an "I don't know", which counts as not right. */
   function tried(attempts) {
     var out = {}, seen = {}, all = C.get("questions", {});
-    attempts.forEach(function (a) { a.items.forEach(function (i) { seen[i.id] = 1; if (i.state !== "skip" || a.mode === "practice") out[i.id] = { s: i.s, t: i.t, last: i.state }; }); });
+    attempts.forEach(function (a) { a.items.forEach(function (i) { seen[i.id] = 1; if (i.state !== "skip" || a.peeked) out[i.id] = { s: i.s, t: i.t, last: i.state }; }); });
     Object.keys(all).forEach(function (id) { if (!seen[id] && all[id].last !== "skip") out[id] = all[id]; }); // from an old export
     return out;
   }
@@ -207,7 +210,6 @@
     Object.keys(counts).forEach(function (k) { total += counts[k]; });
     $("#facts").innerHTML = "<div><dt>different questions tried</dt><dd>" + ids.length + "</dd></div><div><dt>right on the last try</dt><dd>" + (ids.length ? U.pct(right, ids.length) + "%" : "–") + "</dd></div><div><dt>answers in total</dt><dd>" + total + "</dd></div><div><dt>day streak</dt><dd>" + C.streak(counts) + "</dd></div>";
     calendar(counts);
-    dataTools();
     if (!at.length) {
       $("#mine").innerHTML = '<section class="sec"><h2>Nothing to measure yet</h2><p class="muted" style="margin:10px 0 22px">Finish one set of 10 and this page will show your weakest topics, time per question and every score.</p><a class="btn btn-ink" href="' + U.BASE + 'index.html">Start a set</a></section>';
       return;
@@ -248,21 +250,6 @@
     }
     var box = $("#cal"); box.innerHTML = html; box.scrollLeft = box.scrollWidth;
     box.setAttribute("aria-label", U.many(active, "day") + " with practice in the last " + weeks + " weeks.");
-  }
-  function dataTools() {
-    $("#export").addEventListener("click", function () {
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(C.exportAll(), null, 1)], { type: "application/json" })); a.download = "learnvisually-practice-" + new Date().toISOString().slice(0, 10) + ".json";
-      document.body.appendChild(a); a.click(); a.remove();
-    });
-    $("#import").addEventListener("change", function (e) {
-      var f = e.target.files[0]; if (!f) return;
-      f.text().then(function (txt) { return C.importAll(JSON.parse(txt)); }).then(function () { location.reload(); }, function (err) { $("#data-note").textContent = "This file could not be read: " + err.message + "."; e.target.value = ""; });
-    });
-    $("#clear").addEventListener("click", function () {
-      U.ask("Delete all your progress?", "<p>Every score, answer, bookmark and unfinished set is deleted from this browser" + (C.get("sync", null) ? " and from your account" : "") + ". This cannot be undone. Export first if you want a copy.</p>", [["Delete everything", 1, "btn-danger"], ["Keep it", 0]])
-        .then(function (v) { if (v) { C.clearAll(); location.reload(); } });
-    });
   }
 
   function init() { ({ home: home, subject: subject, topic: topic, tests: tests, progress: progress }[document.body.getAttribute("data-lvp-page")] || function () {})(); }

@@ -273,7 +273,7 @@
   }
   function resumeAll() { return get("resume", {}); }
   function resumeOf(key) { var x = resumeAll()[key]; return x && !x.done ? x : null; }
-  function saveResume(key, state) { var m = resumeAll(); state.at = new Date().toISOString(); m[key] = state; put("resume", trimResume(m, Date.now())); put("resume-at", Date.now()); }
+  function saveResume(key, state) { var m = resumeAll(); state.at = new Date().toISOString(); m[key] = state; put("resume", trimResume(m, Date.now())); put("resume-at", Date.now()); changed(true); }
   function endResume(key) { var m = resumeAll(); m[key] = { at: new Date().toISOString(), done: true }; put("resume", trimResume(m, Date.now())); put("resume-at", Date.now()); }
   function openResumes() {
     var m = resumeAll();
@@ -314,7 +314,7 @@
   }
   function byFinished(a, b) { return a.finished < b.finished ? -1 : a.finished > b.finished ? 1 : 0; }
   /* cloud.js sets api.onChange to sync soon after a change; without it nothing happens */
-  function changed() { if (api.onChange) api.onChange(); }
+  function changed(later) { if (api.onChange) api.onChange(later); }
 
   /* ---------- account sync: what to send, fetch and remove (pure; practice/assets/cloud.js does the requests) ----------
      base = what this browser and the account agreed on after the last sync: { user, attempts: [ids], bookmarks: [ids] }.

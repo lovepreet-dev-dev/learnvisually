@@ -245,9 +245,9 @@
     row.className = "row"; note.className = "note"; note.setAttribute("role", "status");
     if (s) {
       h.textContent = "Saved to your account";
-      text.textContent = "Signed in as " + (s.user.email || "your Google account") + ". Scores, answers, bookmarks, unfinished sets and your daily goal follow you to every device.";
-      row.appendChild(button("Sync now", run)); row.appendChild(button("Sign out", signOut));
-      note.textContent = message || (at ? "Last synced " + new Date(at).toLocaleString() + "." : "");
+      text.textContent = "Signed in as " + (s.user.email || "your Google account") + ". Scores, answers, bookmarks, unfinished sets and your daily goal are saved automatically and follow you to every device.";
+      row.appendChild(button("Sign out", signOut));
+      note.textContent = message || (at ? "Last saved " + new Date(at).toLocaleString() + "." : "");
     } else {
       h.textContent = "Keep your progress";
       text.innerHTML = 'Right now it is saved only in this browser. Sign in to keep it safe and continue on any device. <a href="https://www.learnvisually.fun/privacy.html">What we store</a>';
@@ -257,7 +257,17 @@
     [h, text, row, note].forEach(function (x) { panel.appendChild(x); });
   }
 
-  C.onChange = function () { clearTimeout(timer); timer = setTimeout(run, 1500); };
+  /* syncing needs no button: a finished set, a bookmark or a setting goes at once, picks in an unfinished set are collected for
+     15 seconds, and whatever is left goes when the browser is online again or the page is looked at again */
+  var due = 0;
+  C.onChange = function (later) {
+    var t = Date.now() + (later ? 15000 : 1500);
+    if (timer && due <= t) return;
+    clearTimeout(timer); due = t;
+    timer = setTimeout(function () { timer = 0; run(); }, t - Date.now());
+  };
+  function catchUp() { if (C.get("auth", null) && !document.hidden && (pending() || Date.now() - C.get("synced-at", 0) > RECHECK)) run(); }
+  if (window.addEventListener) { window.addEventListener("online", catchUp); document.addEventListener("visibilitychange", catchUp); }
   panel = document.getElementById("account");
   draw();
   finishSignIn().then(function () {

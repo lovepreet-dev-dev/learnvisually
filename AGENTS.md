@@ -26,7 +26,13 @@ Do not extract new questions, do not redesign content pages, improve explanation
 
 ## Done (state on 2026-12-25)
 - **Design**: every question page rebuilt (home, subject, topic, solver, timed exam, results, review of old attempts, mock tests, progress), light + dark + phone.
-- **Working**: one question at a time with the reason at once; or timed with the GATE palette; keyboard (A–E, 1–5, Enter); continue where you left;
+- **Two ways to solve a set** (user, second round on 2026-12-25; the switch is on top of the set and both share the same answers, `practice()` in `player.js`):
+  *All questions* (default): every question on one page, "Check now" under each (optional), "Submit" at the end; the same page then shows Correct / Wrong with the
+  right answer and the reason under every question, and the score out of 10 at the bottom. *One by one*: "Check" and "Continue" (also without an answer), then the score.
+- **Progress page**: only "Sign out" for signed-in students; syncing is automatic (`onChange`, `catchUp` in `cloud.js`). Export, import and delete were removed at the
+  user's wish (`exportAll` / `importAll` / `clearAll` stay in the core: `move.html` needs them).
+- **Link preview**: `practice/assets/share-practice.jpg` (source `practice/tools/share-practice.html`, screenshot 1200×630), set as `SHARE` in the generator. ML pages keep theirs.
+- **Working**: timed sets and mocks with the GATE palette; keyboard (A–E, 1–5, Enter) one by one; continue where you left;
   "Fix these now" and "Fix N mistakes"; daily goal, streak, bookmarks; weak topics, time per question; choice of exam filters everything.
 - **Supabase**: tables live with Row Level Security, trial-tested for two users and signed-out visitors (all refused as they should). Stored: every attempt with
   each answer, time and marks; bookmarks; exam, daily goal, unfinished sets.
@@ -39,11 +45,10 @@ Do not extract new questions, do not redesign content pages, improve explanation
    `https://mock.learnvisually.fun/**`. Better also set Site URL to `https://mock.learnvisually.fun/`. Until then Google sign-in from mock probably fails.
 2. **Sign-in was never tried with a real Google account.** After 1: sign in on mock, finish a set, check the row in `practice_attempts`, open a second browser,
    sign in, see the same progress; "Clear all"; sign out. (The sync rules themselves are tested in `cloud_test.mjs` against an in-memory server.)
-3. **Run `browser_check.mjs` and `extra_check.mjs` to the end.** Both passed on 2026-12-25 before the subdomain wiring (`BASE`/`FILES`, `fetchOld` in `ui.js`,
-   root home links, `move.html`); the run after it was interrupted. The node tests (22 core, 8 sync, topic pages) pass on the final version.
-4. **Fix what the pre-launch review found** (finished 2026-12-25 after going live): no blocker, 8 major, 30 minor; one major is already fixed (85ca427).
-   Details, evidence and suggested fixes: `../PRACTICE-REVIEW.md` in the private wrapper repo `learn_AND_fun`. Fix first: the last answer of a practice set is
-   only saved when "See your score" is pressed; table cells break words on phones; the question list on phones leaves the exam buttons active underneath;
+3. Browser checks: done, all pass on the present version (`browser_check` 48, `extra_check` 14, core 22, sync 8, topic pages).
+4. **Fix what the pre-launch review found** (finished 2026-12-25 after going live): no blocker, 8 major, 30 minor. Fixed so far: 1, 5, 7, 12, 13, 32 and
+   for practice sets 26 and 29; 24 and 21 no longer apply (buttons removed).
+   Details, evidence and suggested fixes: `../PRACTICE-REVIEW.md` in the private wrapper repo `learn_AND_fun`. Fix first: the question list on phones leaves the exam buttons active underneath;
    two tabs on one test overwrite each other; what is chosen on the www home (exam, goal, mistakes link) does not reach mock.
 5. Known small things: the streak in the top bar does not refresh after answering the first question on the home page; `pages/algorithm.html?id=k-means`
    is 391 px wide on a 375 px phone (maybe old); not tested on real phones or Safari.
@@ -68,7 +73,11 @@ Do not extract new questions, do not redesign content pages, improve explanation
 - `vercel.json` redirects www `/practice/*` to mock, except `practice/assets/*` and `practice/topics.json`, which the www home page loads.
 - Browsers keep progress per address. `move.html` (www, in a hidden frame opened by `fetchOld()` in `ui.js`) hands the old www progress to mock and then clears it.
 - After changing anything in `practice/assets/`: raise `V` in `build_topic_pages.py` and run it, so browsers fetch the new files.
-- Going back: Vercel → project → Deployments → an older one → "Promote to production".
+- **Going back to an earlier version.** Restore points are git tags on GitHub: `site-v1` (before 25 December: ML home page, old practice pages), `site-v2` (new design,
+  one question at a time only), `site-v3` (all questions on one page or one by one, new link preview). Add a tag for every bigger change.
+  - Fastest, no code: Vercel → each of the two projects → Deployments → the older one → "Promote to production" (or "Instant Rollback").
+  - In git, keeping the history: `git restore --source=site-v2 --staged --worktree . && git commit -m "Back to site-v2"`, then push `main`.
+  - `site-v1` has no mock subdomain: its practice pages work only under www, so mock would look broken. Students' progress in the browser and in Supabase stays in every case.
 
 ## Layout
 - `practice/` — the practice app. **Self-contained: nothing in it may load a file from outside `practice/`** (it is the root of
